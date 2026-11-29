@@ -88,7 +88,8 @@ console.log('\n== 262) En salle : haut / bas sur quatre jours, chaque muscle deu
   ok(s.sam === 'Bas · charnière' && s.samS2 === 'Bas · charnière' && bch.length === 7, 'le samedi est le second bas, au régime combat comme après (' + s.sam + ' / ' + s.samS2 + ')');
   ok(hv.includes('Élévations latérales') && hl.includes('Élévations latérales') && bch.includes('Élévations latérales') && !bc.includes('Élévations latérales'), 'élévations latérales lundi, jeudi et samedi');
   ok(hv.indexOf('Élévations latérales') < hv.indexOf('Flexion du cou'), 'lundi : le cou reste le finisseur');
-  ok(bc.includes('Squat barre') && bc.includes('Soulevé de terre roumain barre') && bch.includes('Split squat bulgare') && bch.includes('Nordic ischios'), 'les jambes deux fois : squat et soulevé de terre roumain le mardi, split squat et Nordic le samedi');
+  /* 29 novembre (v9) : la barre hexagonale remplace le soulevé de terre roumain le mardi -- la force qui soulève du sol */
+  ok(bc.includes('Squat barre') && bc.includes('Soulevé de terre barre hexagonale') && !bc.includes('Soulevé de terre roumain barre') && bch.includes('Split squat bulgare') && bch.includes('Nordic ischios'), 'les jambes deux fois : squat et soulevé de terre à la barre hexagonale le mardi, split squat et Nordic le samedi');
   /* 31 octobre : athletique, pas massif -- la puissance en tete de seance, sans charge.
      7 novembre (v8) : la rotation remplace les sauts en longueur le samedi. */
   ok(bc[0] === 'Sauts sur box' && hl[0] === 'Pompes claquées' && bch[0] === 'Lancers rotatifs médecine-ball', 'la puissance ouvre le mardi, le jeudi et le samedi (' + [bc[0], hl[0], bch[0]].join(' / ') + ')');
@@ -97,7 +98,8 @@ console.log('\n== 262) En salle : haut / bas sur quatre jours, chaque muscle deu
      'le sac finit le mardi (rounds techniques) et le samedi (intervalles), jamais les jours du haut (' + [bc[bc.length - 1], bch[bch.length - 1]].join(' / ') + ')');
   ok(!bc.includes('Leg curl assis') && !bc.includes('Mollets debout à la machine') && !bch.includes('Hip thrust barre') && !bch.includes('Sauts en longueur'), 'leg curl assis, mollets, hip thrust et sauts en longueur sont sortis');
   ok(!bc.includes('Leg extension') && !hl.includes('Curl barre EZ'), 'leg extension et curl EZ sont sortis');
-  ok(hv[8] === 'Face pulls' && hl.includes('Face pulls'), 'face pulls lundi (en dernier) et jeudi : 6 séries pour l\'arrière d\'épaule');
+  /* 29 novembre (v9) : les dips prennent la dernière place du lundi (pectoraux 12 séries, triceps 9) ; les face pulls restent le jeudi */
+  ok(hv[8] === 'Dips' && !hv.includes('Face pulls') && hl.includes('Face pulls') && hl.includes('Dips'), 'dips lundi (en dernier) et jeudi ; face pulls le jeudi');
   const p = await fr.evaluate(() => {
     const ex = {}; window.__bcSessionsSport().forEach(s => s.exercises.forEach(e => { if(!ex[e.name]) ex[e.name] = e; }));
     const c = window.__bcCibleProchaine(ex['Sauts sur box']);

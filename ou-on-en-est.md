@@ -1,5 +1,30 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 29 novembre, le soir — programme v9 : le corps des photos et la force fonctionnelle
+> **Ses mots** : les trois mêmes photos qu'au 27 (la plage retouchée, l'affiche en studio, l'affiche assise), puis « je veux
+> un corps comme ça, donc ajuste le programme d'alimentation et d'entraînement, je veux avoir une très bonne force
+> fonctionnelle ». Avant : « je mets de la crème solaire ? » (pas chaque jour avant mars : l'indice UV de midi est à
+> ≈ 3 en décembre, 4 en janvier, 6 en avril, 9 en juin ; dès mars, chaque matin, SPF 50 sans parfum, non comédogène, en
+> dernier après le Skinoren ; son spray s'il est SPF 30-50 avec le logo UVA, pour le visage et pas périmé, vaporisé dans
+> la main), puis « j'ai un spray comme ça » (pas encore de nom ni de photo de l'étiquette).
+> **Le constat** : le programme v8 visait déjà ce corps (haut / bas, polyarticulaire, puissance, cou, abdos). Deux
+> écarts : 9 séries de pectoraux et 3 de triceps par semaine, alors que les trois photos ont des pecs et des bras pleins ;
+> et pour la force fonctionnelle, aucun soulevé du sol. Les séances étant déjà à 55 minutes, tout se fait par échange.
+> **Fait (v9)** : mardi, le soulevé de terre à la barre hexagonale (3 × 4-6) remplace le roumain (Swinton 2011 : plus
+>   lourd, moins de charge lombaire, plus de force, de vitesse et de puissance ; sans barre hexagonale, le classique) ;
+>   lundi, les dips (3 × 8-15, 2-3 reps en réserve, repos 90 s) remplacent les face pulls, et le développé militaire passe
+>   debout (Saeterbakken 2013). Pectoraux 12 séries, triceps 9, arrière d'épaule 3 + les rowings ; lundi ≈ 55 min, mardi
+>   ≈ 51. Mêmes places dans les séances (cases et journal intacts) ; les dips partagent leur progression lundi-jeudi.
+>   Aide de l'onglet Sport (la barre hexagonale, la prudence tant que le médecin n'a pas vu la poitrine ; le développé
+>   debout et les dips), `programme-sport.md` (v9), « Cinq minutes d'étirements » v1.2 (les exercices qu'elle citait
+>   dataient des anciens programmes : dips quatre fois, mollets, fentes, curl des poignets, shrugs). test106 recalé,
+>   test128 ajouté.
+> **L'alimentation** : inchangée — le surplus (+0,29 kg par semaine), 2,3 g de protéines par kilo et la créatine sont
+>   ceux d'une prise sèche ; le ventre des photos vient de la fin (entretien, puis une sèche courte, au poids visé).
+> **En attente de lui** : le nettoyant, la vitamine D, l'enveloppe (320 ou 300 €), son spray solaire (nom ou photo).
+> **Vérifié** : campagne 120 sur 120 ; les sept audits verts ; saisons A (191 jours) et B vertes. **Publié** : Batcave v218,
+>   « Cinq minutes d'étirements » v1.2.
+
 > ### Dimanche 29 novembre — la routine de peau relue contre la notice du Skinoren, et un trou dans l'agenda
 > **Ses questions, depuis le 27** : les compléments (réponse : la vitamine D3, 10 à 25 µg par jour jusqu'à fin mars, sans
 > analyse à cette dose ; rien d'autre — pas de whey, il a retiré le lait pour sa peau) ; le nettoyant (le CeraVe « Gel

@@ -1,6 +1,13 @@
-# Programme de sport — La Batcave · Programme v8, athlétique et combat
+# Programme de sport — La Batcave · Programme v9, athlétique, fort et combat
 
 Copie de référence du programme appliqué dans la Batcave (onglet Sport). **Depuis le 27 octobre 2026, la muscu se fait en salle**, avec des poids, pour de bon (« il fait froid dehors, je vais passer à la salle de sport » ; une chaîne, l'horaire d'ouverture reste à confirmer : 05:30 gardé d'ici là). Le même soir : « je veux le meilleur programme possible, base-toi sur la science et inspire-toi des meilleurs splits ». Jour 1 du programme : **dimanche 1er novembre** (31 octobre : « on commence tout dimanche matin » — rien n'avait commencé le 22 octobre). **Le 7 novembre, rien n'avait encore commencé** : la première séance n'est plus une date écrite, c'est la première séance faite, et la montée en charge part d'elle (voir « Les règles de séance »).
+
+**v9, le 29 novembre** : trois photos de physiques secs et musclés, et « je veux un corps comme ça, donc ajuste le programme d'alimentation et d'entraînement, je veux avoir une très bonne force fonctionnelle ». Le programme visait déjà ce corps ; il change à trois endroits, à la même place dans les séances, qui gardent leurs 55 minutes :
+- **mardi, le soulevé de terre à la barre hexagonale** (3 × 4-6) remplace le soulevé de terre roumain : la force qui soulève du sol, la plus utile hors de la salle. À la barre hexagonale, on soulève plus lourd qu'à la barre droite, avec moins de charge sur le bas du dos et plus de force, de vitesse et de puissance (Swinton 2011). Les ischios gardent le Nordic du samedi. Sans barre hexagonale dans ta salle : le soulevé de terre classique, mêmes séries ;
+- **lundi, les dips** (3 × 8-15, au poids du corps, 2 ou 3 reps en réserve) remplacent les face pulls : les trois photos ont des pectoraux et des bras pleins, et le programme n'avait que 9 séries de pectoraux et 3 de triceps. Pectoraux 12, triceps 9. L'arrière d'épaule garde les face pulls du jeudi et les six séries de rowing ;
+- **lundi, le développé militaire passe debout**, aux haltères : la plus haute activité des deltoïdes des quatre variantes (Saeterbakken 2013), et le tronc qui tient la charge.
+
+L'alimentation ne change pas : le surplus (≈ +0,29 kg par semaine), les protéines (2,3 g par kilo) et la créatine sont déjà ceux d'une prise de muscle sèche. Ce qui donne le ventre des photos, c'est la fin : une fois le poids visé atteint, quelques semaines à l'entretien puis une sèche courte (voir `programme-alimentation.md`). Huit semaines sans changer d'exercice à partir du lundi 30 novembre.
 
 **v8, le 7 novembre** : « j'ai pris un abonnement à la salle, je fais du JJB, j'ai acheté des gants de boxe pour faire des entraînements sur le sac. Je veux un programme pour avoir un corps athlétique et qui me sert aussi dans mes sports, un beau corps mais pas trop massif ; n'hésite pas à mettre des exos polyarticulaires ». Le haut du corps (lundi, jeudi) ne bouge pas ; le mardi et le samedi font de la place au sac, à durée égale (voir « Pourquoi ces choix » et « Le sac de frappe » plus bas) :
 - **le sac**, seul, en fin de séance : rounds techniques le mardi, intervalles le samedi (14 × 3 s à fond, 10 s légers) ; le shadow boxing remplace le vélo en échauffement ces deux jours-là ;
@@ -45,6 +52,8 @@ Le squelette est un **haut / bas sur quatre jours**, celui des programmes de ré
 | Sac en intervalles | 3 rounds de 14 × 3 s à fond (10 s de repos), 3 fois par semaine : la force du coup, sa tenue sur trois rounds et la puissance aérobie du haut du corps progressent en 4 semaines | Le samedi, 3 rounds de 3 min sur ce format ; le mardi, des rounds techniques | Kamandulis 2018 |
 | Intensité du sac | Frapper le sac à 180 coups par minute ≈ 62 % de la VO₂max et 83 % de la FC max ; à 60 coups, 40 % et 68 % | Le mardi, à 7 sur 10 : de l'endurance et de la technique ; le cardio dur reste le JJB | Arseneau 2011 |
 | Triceps | L'extension **au-dessus de la tête** fait plus grossir (+20 % contre +14 %) | Extension à la poulie au-dessus de la tête le jeudi | Maeo 2023 |
+| Barre hexagonale | Plus lourd qu'à la barre droite (265 contre 245 kg chez des powerlifters), moins de charge sur le bas du dos et les hanches, plus de force, de vitesse et de puissance à charge égale | Soulevé de terre hexagonal le mardi, 3 × 4-6 | Swinton 2011 |
+| Développé debout | Debout aux haltères : l'activité des deltoïdes la plus haute des quatre variantes (debout ou assis, barre ou haltères), pour la charge la plus basse | Développé militaire haltères debout le lundi | Saeterbakken 2013 |
 | Repos | 3 min de repos font plus de force et plus de muscle qu'1 min | 3 à 4 min par muscle sur les gros exercices, grâce aux paires | Schoenfeld 2016 (repos) |
 | Charges lourdes | À l'échec ou près, charges légères et lourdes font grossir autant ; les lourdes font nettement plus de force | Les gros exercices entre 5 et 8 reps : plus fort pour le même gabarit | Schoenfeld 2017 (charges) |
 | Pliométrie | Les sauts augmentent la détente de 4,7 à 8,7 % ; force lourde et sauts dans la même séance font mieux que chacun seul | 3 × 5 sauts ou pompes claquées en tête de trois séances | Markovic 2007 ; JSSM 2025 |
@@ -66,12 +75,12 @@ JJB à 10:30 : **2 à 3 reps en réserve**, jamais l'échec. Repos : 60 s / 90 s
 | 1 A | Tractions | 3 × 8-12 |
 | 1 B | Développé incliné haltères | 3 × 8-12 |
 | 2 A | Rowing haltère poitrine appuyée | 3 × 10-15 |
-| 2 B | Développé militaire haltères assis | 3 × 8-12 |
+| 2 B | Développé militaire haltères debout (29 novembre) | 3 × 8-12 |
 | 3 A | Élévations latérales | 4 × 12-20 |
 | 3 B | Curl incliné haltères | 3 × 10-15 |
 | 4 A | Flexion du cou | 3 × 12-20 |
 | 4 B | Extension du cou | 3 × 12-20 |
-| 5 | Face pulls | 3 × 15-20, seul, repos 60 s |
+| 5 | Dips, au poids du corps (29 novembre) | 3 × 8-15, seul, repos 90 s |
 
 ### Mardi · Bas complet (55 min)
 Échauffement : 2 rounds de 2 min de shadow boxing à la place du vélo. Les sauts en paire avec le squat, puis la charnière, puis le sac. Repos : 90 s / 2 min 30 · 90 s / 2 min · 1 min entre les rounds.
@@ -80,7 +89,7 @@ JJB à 10:30 : **2 à 3 reps en réserve**, jamais l'échec. Repos : 60 s / 90 s
 |---|---|---|
 | 1 A | Sauts sur box | 3 × 5, sans charge |
 | 1 B | Squat barre | 4 × 5-8 |
-| 2 A | Soulevé de terre roumain barre | 3 × 6-10 |
+| 2 A | Soulevé de terre barre hexagonale (29 novembre) | 3 × 4-6 |
 | 2 B | Inclinaisons latérales du cou | 3 × 12-20 par côté |
 | 3 | Sac · rounds techniques | 3 × 3 min, seul, 1 min de repos |
 
@@ -129,14 +138,14 @@ Les exercices et leur ordre ne changent pas : le journal et la progression des c
 | Muscle | Séries | Où |
 |---|---|---|
 | Dos (grand dorsal, haut du dos) | 14 | tractions et rowings lundi et jeudi, tractions serviette |
-| Pectoraux | 9 + les pompes claquées | incliné lundi, couché et dips jeudi |
+| Pectoraux | 12 + les pompes claquées | incliné et dips lundi, couché et dips jeudi |
 | Épaules latérales | 10 | élévations lundi, jeudi, samedi |
-| Arrière d'épaule | 6 + les rowings | face pulls lundi et jeudi |
+| Arrière d'épaule | 3 + les rowings | face pulls jeudi |
 | Biceps | 6 + les tirages | curl incliné, curl marteau |
-| Triceps | 3 + les poussées | extension au-dessus de la tête |
+| Triceps | 9 + les poussées | dips lundi et jeudi, extension au-dessus de la tête |
 | Quadriceps | 7 + les sauts | squat, split squat |
-| Ischios | 6 | soulevé de terre roumain, Nordic |
-| Fessiers | 10 | squat, soulevé de terre roumain, split squat |
+| Ischios | 3 + le soulevé de terre | Nordic, soulevé de terre hexagonal |
+| Fessiers | 10 | squat, soulevé de terre hexagonal, split squat |
 | Mollets | — | les sauts et le sac, sur l'avant des pieds |
 | Cou | 12 | flexion lundi et jeudi, extension lundi, inclinaisons mardi |
 | Abdos | 6 + le JJB + la rotation | relevés de jambes le samedi (le bas), crunch à la poulie le jeudi (le haut), lancers rotatifs |
@@ -176,6 +185,8 @@ Tractions et dips reviennent lundi et jeudi avec des fourchettes différentes : 
 ## Athlétique, pas massif
 
 **D'abord, la réalité.** À 64 kg pour 1,82 m, sans produits, devenir « trop massif » ne peut pas arriver par accident : un débutant prend au mieux quelques kilos de muscle la première année, puis de moins en moins chaque année. Ce qui donne l'air massif, c'est surtout **le gras** pris pendant une prise de masse trop rapide, et des années d'entraînement de bodybuilder. Le levier principal, c'est donc **le rythme de prise de poids** (voir `programme-alimentation.md`) ; une prise plus rapide donne surtout plus de gras, pas plus de muscle ni de force (Helms 2023).
+
+**La force fonctionnelle** (29 novembre, « je veux avoir une très bonne force fonctionnelle ») : soulever du sol (soulevé de terre hexagonal), pousser avec les jambes, sur deux pieds et sur un seul (squat, split squat), tirer et tenir (tractions lestées, tractions serviette, rowings), pousser debout en tenant le tronc (développé debout, dips), exploser (sauts, pompes claquées), tourner (lancers rotatifs), freiner (Nordic) et encaisser (le cou). Elle se mesure aux retests (tractions et dips) et aux charges du carnet.
 
 **Ce que le programme fait pour l'athlétique :**
 - **La puissance** (sauts, pompes claquées) : 3 × 5 en tête de séance, frais, chaque rep à fond, en paire avec le gros exercice du jour (une série de sauts, une série lourde) : c'est le travail combiné qui fait le plus progresser la détente. Ça rend plus explosif sans ajouter de masse. Pas de charge : ce qui progresse, c'est la hauteur de la box ou la distance. Dès qu'une rep ralentit, la série s'arrête. La box : descendre en marchant, jamais en sautant en arrière.
@@ -254,6 +265,8 @@ Si la santé suit (le médecin d'abord), avec au moins 9 séances sur 10 faites,
 - Schumann M et al. *Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function.* Sports Med, 2022. https://pubmed.ncbi.nlm.nih.gov/34757594/
 - Maeo S et al. *Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position.* Eur J Sport Sci, 2023. https://pubmed.ncbi.nlm.nih.gov/35819335/
 - Schoenfeld BJ et al. *Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men.* J Strength Cond Res, 2016. https://pubmed.ncbi.nlm.nih.gov/26605807/
+- Swinton PA et al. *A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads.* J Strength Cond Res, 2011. https://pubmed.ncbi.nlm.nih.gov/21659894/
+- Saeterbakken AH, Fimland MS. *Effects of body position and loading modality on muscle activity and strength in shoulder presses.* J Strength Cond Res, 2013. https://pubmed.ncbi.nlm.nih.gov/23096062/
 - Schoenfeld BJ et al. *Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis.* J Strength Cond Res, 2017. https://pubmed.ncbi.nlm.nih.gov/28834797/
 - Markovic G. *Does plyometric training improve vertical jump height? A meta-analytical review.* Br J Sports Med, 2007. https://pubmed.ncbi.nlm.nih.gov/17347316/
 - *Effects of Physical Training Programs on Healthy Athletes' Vertical Jump Height* (revue systématique et méta-analyse en réseau). J Sports Sci Med, 2025 (le travail combiné, force et sauts, devant chacun seul). https://www.jssm.org/jssm-24-236.xml%3EFulltext
