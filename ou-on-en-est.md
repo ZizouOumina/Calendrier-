@@ -1,5 +1,34 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 29 novembre — la routine de peau relue contre la notice du Skinoren, et un trou dans l'agenda
+> **Ses questions, depuis le 27** : les compléments (réponse : la vitamine D3, 10 à 25 µg par jour jusqu'à fin mars, sans
+> analyse à cette dose ; rien d'autre — pas de whey, il a retiré le lait pour sa peau) ; le nettoyant (le CeraVe « Gel
+> Limpiador Espumoso », sans parfum, non comédogène, 7 à 11 € les 236 ml, ou le Deliplus qu'il a) ; « Yuka donne 39/100,
+> c'est fiable ? » (l'ingrédient le plus « risqué » fixe le plafond — orange, 49 au plus — puis 2 à 12 points par
+> ingrédient signalé ; Yuka ne connaît ni les doses, ni le rinçage, ni la tolérance d'une peau acnéique ; la formule
+> espagnole du CeraVe n'a ni parfum ni parabènes) ; puis « donc c'est quoi le programme pour la peau final ? pas besoin
+> de le revoir ? ».
+> **Ce qui contredisait la notice** (Skinoren 200 mg/g, prospecto espagnol) : « là où tu as des boutons » — la notice dit
+>   « sur les zones atteintes, deux fois par jour, environ 2,5 cm de crème pour tout le visage », les mains lavées
+>   après ; le soir, le visage à l'eau seule — NICE NG198 : un nettoyant doux, deux fois par jour ; rien sur
+>   l'irritation — la notice : moins de crème, ou une fois par jour, jusqu'à ce qu'elle passe.
+> **Fait** : la douche du matin (deux variantes), celle du soir, et le bloc « Douche + brossage de dents » — 90 soirs de
+>   la saison, dont ceux des examens de janvier, n'avaient AUCUNE consigne : ni nettoyant ni Skinoren le soir. Le
+>   nettoyant toutes les 5 semaines au lieu de 10 (matin et soir). « Ta journée, pas à pas » suit. Guide re-extrait :
+>   chacun des 58 jours porte deux Skinoren et deux nettoyages ; test126 le vérifie sur les 191 jours de la saison.
+> **L'agenda** : le lundi 30 n'avait plus de « Douche du soir ». La cause : le relevé range les blocs par leur place
+>   (« p14 ») ; après un changement de grille, deux places visaient le même événement — la douche, « déjà envoyée »,
+>   pointait vers l'événement que le brossage de dents avait repris. Et au prochain changement de la douche (celui
+>   d'aujourd'hui), c'est le brossage qui aurait disparu. test127 reproduit les deux pertes sur l'ancien code (8 échecs).
+>   Corrigé dans `pousserRappelsJour` : un bloc « déjà envoyé » doit retrouver SON événement (son titre, son heure) ; un
+>   événement pris par un bloc n'est plus adopté par un autre, ni retiré par le nettoyage, dans le même envoi. À la main :
+>   les douches du 29 au soir, du 30 au matin, du 1er décembre matin et soir réécrites ; la douche du 30 au soir revient
+>   à la prochaine ouverture de la Batcave (la nouvelle version la recrée).
+> **En attente de lui** : le nettoyant (CeraVe ou Deliplus), la vitamine D, l'enveloppe (320 ou 300 €).
+> **Vérifié** : campagne 119 sur 119 (test126 et test127 compris) ; audit, audit-suivi, audit-cablage, contraste,
+>   verif-profonde, verif-pages, données réelles : verts ; saison A (191 jours, 5 007 lignes, 3 616 cases, le pas à pas
+>   égal à la grille) et B : vertes.
+
 > ### Vendredi 27 novembre — la viande à 100 g par repas (« ok passe la viande a 100g des maintenant »)
 > **Ses mots** : « cest bien comme cest on laisse » (les cinq améliorations proposées après l'audit : aucune n'est à
 > faire) ; puis ses questions sur le physique (trois photos : il vise le plus sec des trois, ≈ 75 kg à 10-11 % pour
