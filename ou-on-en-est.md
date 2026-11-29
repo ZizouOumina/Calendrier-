@@ -22,9 +22,10 @@
 >   d'aujourd'hui), c'est le brossage qui aurait disparu. test127 reproduit les deux pertes sur l'ancien code (8 échecs).
 >   Corrigé dans `pousserRappelsJour` : un bloc « déjà envoyé » doit retrouver SON événement (son titre, son heure) ; un
 >   événement pris par un bloc n'est plus adopté par un autre, ni retiré par le nettoyage, dans le même envoi. À la main :
->   les douches du 29 au soir, du 30 au matin, du 1er décembre matin et soir réécrites ; la douche du 30 au soir revient
->   à la prochaine ouverture de la Batcave (la nouvelle version la recrée).
+>   les douches du 29 au soir, du 30 au matin, du 1er décembre matin et soir réécrites ; la douche du 30 au soir recréée
+>   (20:45, sans rappel) après la publication de la v217 — à la prochaine ouverture, la Batcave l'adopte par son titre.
 > **En attente de lui** : le nettoyant (CeraVe ou Deliplus), la vitamine D, l'enveloppe (320 ou 300 €).
+> **Publié** : Batcave v217, Ta semaine v23, Ta semaine type v16, Ta journée pas à pas v145.
 > **Vérifié** : campagne 119 sur 119 (test126 et test127 compris) ; audit, audit-suivi, audit-cablage, contraste,
 >   verif-profonde, verif-pages, données réelles : verts ; saison A (191 jours, 5 007 lignes, 3 616 cases, le pas à pas
 >   égal à la grille) et B : vertes.
