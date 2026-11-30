@@ -5,7 +5,10 @@
    3. Des vacances de Noël au dernier examen, les blocs d'étude disent quelle matière réviser.
    4. Un mardi sans cours, le batch n'est annoncé qu'une fois ; le départ de 15:00 porte la bonne consigne.
    5. Le record d'une série n'est jamais sous la série en cours ; le dimanche, la clôture porte la revue ; le jour 1 sans boîte
-      se lit dans l'onglet Repas ; les jours sans cours ne promettent plus un coucher à 21:00. */
+      se lit dans l'onglet Repas ; les jours sans cours ne promettent plus un coucher à 21:00.
+   30 novembre : le jour 1 passe au mercredi 2 décembre (« décale. ») -- la veille est le mardi 1er (le batch de 19:10, le
+   sac du JJB), la séance de référence le jeudi 3, le premier retest le lundi 28 décembre ; le rattrapage court jusqu'au
+   vendredi 25 : la révision d'examen prend les blocs d'étude ensuite. */
 import { chromium } from 'playwright';
 const URL = 'http://127.0.0.1:8199/host.html';
 let errs = 0;
@@ -34,49 +37,51 @@ const EXAMENS = {'batcave-examens': {'Anatomía I': '2027-01-07', 'Epidemiologí
 
 console.log('\n== 1) La veille du jour 1, rien n\'est compté ==');
 {
-  const { ctx, page, fr } = await ouvrir('2026-11-27T20:30:00+01:00');
+  const { ctx, page, fr } = await ouvrir('2026-12-01T20:30:00+01:00');
   const plan = await texte(fr, 'dash-plan');
-  ok(/Demain, jour 1\./.test(plan) && /sac de salle/.test(plan) && /séance de référence à 07:00/.test(plan) && /coucher 21:35/.test(plan), 'le plan dit quoi préparer ce soir : le sac de salle, la séance de référence de 07:00, le coucher');
+  ok(/Demain, jour 1\./.test(plan) && /Ce soir, 19:10 : le batch de mercredi à samedi/.test(plan) && /Le sac du JJB prêt ce soir/.test(plan) && /jeudi à 07:00, la séance de référence/.test(plan) && /coucher 21:35/.test(plan),
+     'le plan dit quoi préparer ce soir : le batch de 19:10, le sac du JJB, la séance de référence de jeudi, le coucher');
   ok(!/Clôturer la journée/.test(plan), 'pas de clôture réclamée la veille');
   ok(!/pas encore cochée/.test(plan), 'pas de cases comptées la veille');
   ok(!/Révision — /.test(plan) && !/Hors rythme/.test(plan) && !/Bloc manqué/.test(plan), 'ni révision du jour, ni rythme, ni bloc manqué');
   const dans = await texte(fr, 'pb-dans');
   ok(!/aucun Pomodoro/.test(dans || ''), 'aucun Pomodoro réclamé sur le bloc en cours (' + dans + ')');
   const num = await texte(fr, 'dash-score-num'), note = await texte(fr, 'dash-score-detail');
-  ok(num === 'J-1' && /Le programme commence le samedi 28 novembre\. Rien n’est compté avant\./.test(note), 'l\'anneau : « J-1 », et « Le programme commence le samedi 28 novembre » (' + num + ' · ' + note + ')');
+  ok(num === 'J-1' && /Le programme commence le mercredi 2 décembre\. Rien n’est compté avant\./.test(note), 'l\'anneau : « J-1 », et « Le programme commence le mercredi 2 décembre » (' + num + ' · ' + note + ')');
   const temps = await texte(fr, 'dash-temps');
   ok(!/\/ \d/.test(temps.split('💻')[0]), 'la cellule Révision n\'a pas de cible (' + temps.split('💻')[0].trim() + ')');
-  ok(/2<\/b> jours|2 jours/.test(await fr.evaluate(() => document.getElementById('dash-semaine').innerHTML)), 'la semaine ne compte que ses deux jours de programme');
+  ok(/5<\/b> jours|5 jours/.test(await fr.evaluate(() => document.getElementById('dash-semaine').innerHTML)), 'la semaine ne compte que ses cinq jours de programme (du mercredi au dimanche)');
   const releve = await fr.evaluate(() => document.querySelector('#bc-cloture .v').textContent);
   ok(releve === 'dès le jour 1', 'le relevé CLÔTURE : « dès le jour 1 » (' + releve + ')');
   await aller(fr, page, 'journee');
   const mj = await fr.evaluate(() => (document.querySelector('.page.active .mj-alerte') || {}).textContent || '');
-  ok(/Le programme commence le samedi 28 novembre : rien n’est compté avant/.test(mj), '« Ma journée » le dit aussi : ' + mj.slice(0, 80) + '…');
+  ok(/Le programme commence le mercredi 2 décembre : rien n’est compté avant/.test(mj), '« Ma journée » le dit aussi : ' + mj.slice(0, 80) + '…');
   await ctx.close();
 }
 {
-  const { ctx, fr } = await ouvrir('2026-11-28T20:10:00+01:00');
+  const { ctx, fr } = await ouvrir('2026-12-02T20:10:00+01:00');
   const plan = await texte(fr, 'dash-plan'), num = await texte(fr, 'dash-score-num');
   ok(/Clôturer la journée — 60 secondes/.test(plan) && /Révision — /.test(plan), 'le soir du jour 1, tout compte de nouveau : la clôture, la révision');
-  ok(num === '1', 'et l\'anneau dit « 1 » sur 191 (' + num + ')');
+  ok(num === '1', 'et l\'anneau dit « 1 » sur 187 (' + num + ')');
   await ctx.close();
-  /* le vendredi matin, veille du jour 1 : le plan n'annonce aucun bloc de travail de la grille type, il garde les repères réels */
-  const v = await ouvrir('2026-11-27T08:00:00+01:00');
+  /* le mardi matin, veille du jour 1 : le plan n'annonce aucun bloc de travail de la grille type, ni la micro-sieste (pas de
+     sieste ce jour-là), il garde les repères réels */
+  const v = await ouvrir('2026-12-01T08:00:00+01:00');
   const pv = await texte(v.fr, 'dash-plan');
-  ok(!/Étudier en avance|Question ouverte|Projets perso|Anki/.test(pv) && /Déjeuner/.test(pv) && /Trajet mosquée/.test(pv), 'la veille au matin, le plan n\'annonce aucun bloc de travail ; il garde le déjeuner et la mosquée');
+  ok(!/Étudier en avance|Question ouverte|Projets perso|Anki|Micro-sieste/.test(pv) && /Déjeuner/.test(pv), 'la veille au matin, le plan n\'annonce aucun bloc de travail ni la micro-sieste ; il garde le déjeuner');
   await v.ctx.close();
-  const m = await ouvrir('2026-11-28T05:25:00+01:00');
+  const m = await ouvrir('2026-12-02T05:25:00+01:00');
   ok(/Ma journée : \d+ cases pas encore cochées/.test(await texte(m.fr, 'dash-plan')), 'le matin du jour 1, les cases de « Ma journée » sont comptées');
   await m.ctx.close();
 }
 
 console.log('\n== 2) Les maximums : la séance de référence, puis les retests ==');
 {
-  const { ctx, page, fr } = await ouvrir('2026-11-28T07:05:00+01:00', null, 390);
+  const { ctx, page, fr } = await ouvrir('2026-12-03T07:05:00+01:00', null, 390);
   ok(/Séance de référence — tes maximums d’abord \(tractions, dips, pompes, suspension\), notés dans Sport ; puis la séance du jour, à la moitié des tours/.test(await texte(fr, 'dash-plan')),
-     'le plan du jour 1 : les maximums d\'abord, puis la séance du jour');
-  ok(/séance de référence : tes maximums d’abord/.test(await texte(fr, 'dash-sport')) && /Bas · charnière/.test(await texte(fr, 'dash-sport')), 'la carte Sport du tableau de bord le dit, avec la séance du jour');
-  const cons = await fr.evaluate(() => window.__bcConsigne('Sport', 6, '2026-11-28', '07:00'));
+     'le plan du jeudi 3, la première séance : les maximums d\'abord, puis la séance du jour');
+  ok(/séance de référence : tes maximums d’abord/.test(await texte(fr, 'dash-sport')) && /Haut lourd/.test(await texte(fr, 'dash-sport')), 'la carte Sport du tableau de bord le dit, avec la séance du jour (le haut lourd)');
+  const cons = await fr.evaluate(() => window.__bcConsigne('Sport', 4, '2026-12-03', '07:00'));
   ok(/^Séance de référence : après l'échauffement, tes maximums/.test(cons) && /La salle à 07:00/.test(cons), 'la consigne du bloc Sport aussi, avant la consigne ordinaire');
   await aller(fr, page, 'sport');
   const carte = await fr.evaluate(() => { const x = document.getElementById('sport-maximums'); return { cache: x.hidden, texte: x.innerText.replace(/\s+/g, ' '), champs: [...x.querySelectorAll('input[data-max]')].map(i => i.dataset.max) }; });
@@ -87,42 +92,42 @@ console.log('\n== 2) Les maximums : la séance de référence, puis les retests 
   await fr.evaluate(() => { [['tractions', 6], ['dips', 8], ['pompes', 22], ['suspension', 45]].forEach(([k, v]) => { document.getElementById('max-' + k).value = v; }); document.getElementById('max-ok').click(); });
   await page.waitForTimeout(250);
   const garde = await fr.evaluate(() => JSON.parse(localStorage.getItem('batcave-maximums')));
-  ok(JSON.stringify(garde) === JSON.stringify({'2026-11-28': {tractions:6, dips:8, pompes:22, suspension:45}}), 'les quatre chiffres sont gardés au jour dit : ' + JSON.stringify(garde));
+  ok(JSON.stringify(garde) === JSON.stringify({'2026-12-03': {tractions:6, dips:8, pompes:22, suspension:45}}), 'les quatre chiffres sont gardés au jour dit : ' + JSON.stringify(garde));
   ok(/notés ✓/.test(await texte(fr, 'sport-maximums')) && (await fr.evaluate(() => [...document.querySelectorAll('#sport-maximums input')].map(i => i.value).join())) === '6,8,22,45', 'la carte les relit');
   await aller(fr, page, 'dashboard');
   ok(!/Séance de référence/.test(await texte(fr, 'dash-plan')) && /notés ✓/.test(await texte(fr, 'dash-sport')), 'la ligne quitte le plan du jour, la carte Sport dit « notés ✓ »');
   await ctx.close();
 }
 {
-  const fait = {'batcave-sport-log': [{id: 'l-premiere', date: '2026-11-28', type: 'Bas · charnière', exo: 'Relevés de jambes suspendus', series: [10, 10, 10], charge: 0, unite: 'reps'}],
-                'batcave-maximums': {'2026-11-28': {tractions:6, dips:8, pompes:22, suspension:45}}};
-  const { ctx, page, fr } = await ouvrir('2026-12-21T07:05:00+01:00', fait);
+  const fait = {'batcave-sport-log': [{id: 'l-premiere', date: '2026-12-03', type: 'Haut lourd', exo: 'Développé couché barre', series: [8, 8], charge: 40, unite: 'reps'}],
+                'batcave-maximums': {'2026-12-03': {tractions:6, dips:8, pompes:22, suspension:45}}};
+  const { ctx, page, fr } = await ouvrir('2026-12-28T07:05:00+01:00', fait);
   await aller(fr, page, 'sport');
   const r = await fr.evaluate(() => { const x = document.getElementById('sport-maximums'); return { texte: x.innerText.replace(/\s+/g, ' '), champs: [...x.querySelectorAll('input[data-max]')].map(i => i.dataset.max) }; });
-  ok(/Retest : tractions et dips au maximum/.test(r.texte) && r.champs.join() === 'tractions,dips', 'le lundi 21 décembre, le retest : deux champs (' + r.champs.join(', ') + ')');
-  ok(/28 nov\. · référence — tractions 6 · dips 8 · pompes 22 · suspension 45 s/.test(r.texte), 'avec la référence du 28 novembre sous les yeux');
+  ok(/Retest : tractions et dips au maximum/.test(r.texte) && r.champs.join() === 'tractions,dips', 'le lundi 28 décembre, le retest : deux champs (' + r.champs.join(', ') + ')');
+  ok(/0?3 déc\. · référence — tractions 6 · dips 8 · pompes 22 · suspension 45 s/.test(r.texte), 'avec la référence du 3 décembre sous les yeux');
   await aller(fr, page, 'dashboard');
   ok(/Retest — tractions et dips au maximum avant la séance, notés dans Sport/.test(await texte(fr, 'dash-plan')), 'le plan du jour annonce le retest');
-  ok(/^Retest d'abord : après l'échauffement, tractions au maximum/.test(await fr.evaluate(() => window.__bcConsigne('Sport', 1, '2026-12-21', '07:00'))), 'la consigne du bloc Sport aussi');
+  ok(/^Retest d'abord : après l'échauffement, tractions au maximum/.test(await fr.evaluate(() => window.__bcConsigne('Sport', 1, '2026-12-28', '07:00'))), 'la consigne du bloc Sport aussi');
   await aller(fr, page, 'sport');
   await fr.evaluate(() => { document.getElementById('max-tractions').value = 9; document.getElementById('max-dips').value = 12; document.getElementById('max-ok').click(); });
   await page.waitForTimeout(250);
   const g = await fr.evaluate(() => JSON.parse(localStorage.getItem('batcave-maximums')));
-  ok(g['2026-12-21'] && g['2026-12-21'].tractions === 9 && g['2026-12-21'].dips === 12 && g['2026-11-28'].pompes === 22, 'le retest s\'ajoute, la référence reste');
+  ok(g['2026-12-28'] && g['2026-12-28'].tractions === 9 && g['2026-12-28'].dips === 12 && g['2026-12-03'].pompes === 22, 'le retest s\'ajoute, la référence reste');
   await ctx.close();
-  const b = await ouvrir('2026-12-03T07:05:00+01:00', fait);
+  const b = await ouvrir('2026-12-07T07:05:00+01:00', fait);
   await aller(b.fr, b.page, 'sport');
   const o = await b.fr.evaluate(() => { const x = document.getElementById('sport-maximums'); return { cache: x.hidden, n: x.querySelectorAll('input').length, texte: x.innerText.replace(/\s+/g, ' ') }; });
-  ok(!o.cache && o.n === 0 && /Tes maximums/.test(o.texte) && /28 nov\. · référence/.test(o.texte), 'un jour ordinaire : la liste seule, sans champ');
+  ok(!o.cache && o.n === 0 && /Tes maximums/.test(o.texte) && /0?3 déc\. · référence/.test(o.texte), 'un jour ordinaire (lundi 7) : la liste seule, sans champ');
   ok(!/Séance de référence/.test(await texte(b.fr, 'dash-plan') || ''), 'et aucune séance de référence redemandée');
   await b.ctx.close();
-  const c = await ouvrir('2026-12-03T07:05:00+01:00', {'batcave-sport-log': fait['batcave-sport-log']});
+  const c = await ouvrir('2026-12-07T07:05:00+01:00', {'batcave-sport-log': fait['batcave-sport-log']});
   await aller(c.fr, c.page, 'sport');
   ok(await c.fr.evaluate(() => document.getElementById('sport-maximums').hidden), 'rien de noté, séance faite : la carte ne s\'affiche pas');
   await c.ctx.close();
   /* des maximums notés mais aucun exercice coché : la « première séance » glisse, la référence ne se redemande pas */
-  const d = await ouvrir('2026-11-30T07:05:00+01:00', {'batcave-maximums': fait['batcave-maximums']});
-  ok(!/Séance de référence/.test(await texte(d.fr, 'dash-plan')), 'maximums déjà notés le 28 : le lundi 30, pas de seconde séance de référence');
+  const d = await ouvrir('2026-12-05T07:05:00+01:00', {'batcave-maximums': fait['batcave-maximums']});
+  ok(!/Séance de référence/.test(await texte(d.fr, 'dash-plan')), 'maximums déjà notés le 3 : le samedi 5, pas de seconde séance de référence');
   await d.ctx.close();
 }
 
@@ -130,9 +135,10 @@ console.log('\n== 3) Des vacances de Noël au dernier examen, les blocs d\'étud
 {
   const { ctx, fr } = await ouvrir('2026-11-28T10:00:00+01:00', EXAMENS);
   const C = (iso, label, heure) => fr.evaluate(([i, l, h]) => window.__bcConsigne(l, new Date(i + 'T12:00:00').getDay(), i, h), [iso, label, heure]);
-  ok(/^📚 /.test(await C('2026-12-21', 'Étudier en avance', '09:00')), 'lundi 21 décembre : encore le rattrapage');
-  ok(/^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-16\) d’abord\./.test(await C('2026-12-22', 'Étudier en avance', '10:00')), 'mardi 22, dernier jour de cours : « Révision d\'examen — Anatomía I, le jeudi 7 janvier (J-16) »');
-  ok(/^Annales — Anatomía I, le jeudi 7 janvier \(J-15\)\./.test(await C('2026-12-23', 'Approfondir', '13:00')), 'mercredi 23 : « Approfondir » devient des annales d\'Anatomía I');
+  ok(/^📚 /.test(await C('2026-12-21', 'Étudier en avance', '09:00')) && /^📚 /.test(await C('2026-12-25', 'Étudier en avance', '08:20')), 'lundi 21 et vendredi 25 décembre : encore le rattrapage (il passe avant la révision : un tema jamais étudié ne se révise pas)');
+  ok(/^Anatomía I, le jeudi 7 janvier \(J-13\) : relis/.test(await C('2026-12-25', 'Lire', '17:00')), 'vendredi 25, un bloc que le rattrapage ne prend pas : déjà la révision d\'examen');
+  ok(/^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-10\) d’abord\./.test(await C('2026-12-28', 'Étudier en avance', '09:00')), 'lundi 28, le rattrapage fini : « Révision d\'examen — Anatomía I, le jeudi 7 janvier (J-10) »');
+  ok(/^Annales — Anatomía I, le jeudi 7 janvier \(J-12\)\./.test(await C('2026-12-26', 'Approfondir', '09:00')), 'samedi 26 : « Approfondir » devient des annales d\'Anatomía I');
   ok(/^Examen blanc — Anatomía I, le jeudi 7 janvier \(J-11\)/.test(await C('2026-12-27', 'Simulation dentaire', '09:20')), 'dimanche 27 : la simulation est un examen blanc d\'Anatomía I');
   ok(/^Anatomía I, le jeudi 7 janvier \(J-8\) : relis/.test(await C('2026-12-30', 'Lire', '17:00')), 'mercredi 30 : « Lire » relit le tema le moins sûr');
   ok(/Anatomía I, demain d’abord/.test(await C('2027-01-06', 'Étudier en avance', '08:20')), 'la veille : « demain »');
@@ -151,7 +157,7 @@ console.log('\n== 3) Des vacances de Noël au dernier examen, les blocs d\'étud
   ok(/^Examen d’Epidemiología demain/.test(await C('2027-01-10', 'Projets perso 3', '17:30')), 'dimanche 10 : « Examen d\'Epidemiología demain »');
   await ctx.close();
   const s = await ouvrir('2026-11-28T10:00:00+01:00');
-  ok(/^Un tema que le prof n'a pas encore donné/.test(await s.fr.evaluate(() => window.__bcConsigne('Étudier en avance', 3, '2026-12-23', '08:20'))), 'sans date d\'examen saisie : aucune révision d\'examen inventée');
+  ok(/^Un tema que le prof n'a pas encore donné/.test(await s.fr.evaluate(() => window.__bcConsigne('Étudier en avance', 3, '2026-12-30', '08:20'))), 'sans date d\'examen saisie : aucune révision d\'examen inventée (mercredi 30, le rattrapage fini)');
   await s.ctx.close();
 }
 
@@ -178,18 +184,21 @@ console.log('\n== 5) Record, clôture du dimanche, jour 1 sans boîte, coucher d
   ok(/Snus 20j · rec\. 20/.test(tuiles) && /Masturbation 28j · rec\. 32/.test(tuiles), 'le record n\'est jamais sous la série en cours : ' + tuiles.slice(0, 60));
   await aller(fr, page, 'addictions');
   ok(/RECORD 20j/.test(await texte(fr, 'addiction-grid')), 'dans l\'onglet aussi : RECORD 20j');
-  await aller(fr, page, 'repas');
-  const desc = await texte(fr, 'repas-desc');
-  ok(/Aujourd’hui, exception : Déjeuner — Jour 1 : pas de boîte/.test(desc) && /Dîner — Jour 1 : pas de boîte ce soir/.test(desc), 'le jour 1, l\'onglet Repas dit l\'exception du déjeuner et du dîner');
   const corps = await fr.evaluate(() => document.body.innerHTML);
   ok(!/coucher à 21:00/.test(corps) && /le coucher ne bouge pas/.test(corps), 'plus aucun « coucher à 21:00 » les jours sans cours');
   await ctx.close();
-  const d = await ouvrir('2026-11-29T20:10:00+01:00');
+  /* 30 novembre : le jour 1 au mercredi 2 -- l'onglet Repas dit ce que le déjeuner et le dîner ajoutent ce jour-là */
+  const j1 = await ouvrir('2026-12-02T12:30:00+01:00');
+  await aller(j1.fr, j1.page, 'repas');
+  const desc = await texte(j1.fr, 'repas-desc');
+  ok(/Aujourd’hui, exception : Déjeuner — Jour 1 : pas de boîte/.test(desc) && /Dîner — Pas de boîte ce soir non plus/.test(desc), 'le jour 1, l\'onglet Repas dit l\'exception du déjeuner et du dîner (sans le batch de mardi)');
+  await j1.ctx.close();
+  const d = await ouvrir('2026-12-06T20:10:00+01:00');
   ok(/Clôturer la journée — avec la revue de la semaine, dix minutes/.test(await texte(d.fr, 'dash-plan')), 'le dimanche soir : « Clôturer la journée — avec la revue de la semaine »');
   await aller(d.fr, d.page, 'repas');
-  ok(!/exception/.test(await texte(d.fr, 'repas-desc')), 'et le dimanche 29, l\'onglet Repas n\'annonce aucune exception');
+  ok(!/exception/.test(await texte(d.fr, 'repas-desc')), 'et le dimanche 6, l\'onglet Repas n\'annonce aucune exception');
   await aller(d.fr, d.page, 'etudes');
-  ok(/Jusqu’au lundi 21 décembre, les créneaux « Approfondir » portent le rattrapage/.test(await d.fr.evaluate(() => document.querySelector('.page.active').innerText)), 'Études : pendant le rattrapage, les créneaux « Approfondir » sont pris, et la Batcave le dit');
+  ok(/Jusqu’au vendredi 25 décembre, les créneaux « Approfondir » portent le rattrapage/.test(await d.fr.evaluate(() => document.querySelector('.page.active').innerText)), 'Études : pendant le rattrapage, les créneaux « Approfondir » sont pris, et la Batcave le dit');
   await d.ctx.close();
 }
 

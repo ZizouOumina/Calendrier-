@@ -79,7 +79,7 @@ console.log('\n== 120) Boucle poids → calories ==');
   await aller(fr, page, 'repas');
   let k = await fr.evaluate(() => ({ note: document.getElementById('kcal-note').innerText, txt: document.getElementById('kcal-analyse').innerText.replace(/\s+/g,' '), sub: document.getElementById('meal-kcal-sub').innerText, btn: document.getElementById('kcal-appliquer').hidden }));
   ok(/recommandation : \+150 kcal/.test(k.note), 'poids stable deux semaines → +150 kcal recommandé : ' + k.note);
-  ok(/Rythme visé : \+0,29 kg \/ semaine/.test(k.txt), 'rythme visé dérivé de l\'objectif poids (64 → 72 sur l\'horizon du 28 novembre au 6 juin) : ' + (k.txt.match(/Rythme visé[^.]*/) || [''])[0]);
+  ok(/Rythme visé : \+0,30 kg \/ semaine/.test(k.txt), 'rythme visé dérivé de l\'objectif poids (64 → 72 sur l\'horizon du 2 décembre au 6 juin ; 30 novembre : le jour 1 au mercredi 2) : ' + (k.txt.match(/Rythme visé[^.]*/) || [''])[0]);
   ok(/Tendance : \+0,00 kg/.test(k.txt) && !k.btn, 'tendance +0,00 kg, bouton « Appliquer » visible');
   /* 23 octobre au soir, le plan dense (riz midi et soir, huile crue, amandes, dattes) : 3 173 kcal ce jour-la. */
   /* 27 novembre : la viande à 100 g par repas dès la semaine du jour 1 (VIANDE_100_DEBUT) -- +73 kcal, 3 311 un mardi. */
@@ -177,8 +177,9 @@ console.log('\n== 120b) Le saut de depart ne doit JAMAIS faire retirer des calor
      18 novembre : jour 1 au jeudi 19 -- rien avant le 10 decembre.
      19 novembre : jour 1 au vendredi 20 -- rien avant le 11 decembre.
      24 novembre : jour 1 au mardi 24 -- rien avant le 15 decembre.
-     26 novembre : jour 1 au samedi 28 -- rien avant le 19 decembre. */
-  ok(/rien avant le 19 d\u00e9c\./.test(txt) && /glyc\u00e8ne|glycog\u00e8ne/.test(txt),
+     26 novembre : jour 1 au samedi 28 -- rien avant le 19 decembre.
+     30 novembre : jour 1 au mercredi 2 decembre -- rien avant le 23 decembre. */
+  ok(/rien avant le 23 d\u00e9c\./.test(txt) && /glyc\u00e8ne|glycog\u00e8ne/.test(txt),
      'elle explique l\'attente au lieu de rester muette : ' + txt.slice(-190));
   await ctx.close();
 }

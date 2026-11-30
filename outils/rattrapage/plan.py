@@ -18,6 +18,11 @@ sauvegarde), jamais l'espagnol, ni la clôture du cours, ni la préparation d'un
 
 Pour le régénérer (un départ qui bouge, des temas déjà faits) : changer DEBUT, retirer de FILE ce qui est fait, relancer
 grilles.mjs puis ce script, puis ré-extraire les semaines du guide (outils/semaine/LISEZMOI.md).
+
+30 novembre : le jour 1 passe au mercredi 2 décembre (« on décale [...] tout tout tout le mercredi », malade le week-end).
+Rien des 28-30 novembre n'a été fait : Antropología 4, Anatomía 10.1 à 13.2 et Biología 10 à 12, que les échéances
+passées réclamaient, rentrent dans la file ; l'actividad 1 (avant le 30) n'a plus de bloc. Le cuestionario 3 et les
+láminas 3 d'Anatomía sont le jour 1 à 17:30 : la matinée entière pour eux, en tri.
 """
 import json, os, sys
 
@@ -25,8 +30,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
 G = json.load(open(os.path.join(ICI, 'grilles.json'), encoding='utf-8'))
 
-DEBUT = '2026-11-28'          # le samedi 28, le jour 1
-FILE_DES = '2026-12-01'       # avant : seulement les échéances de la semaine (le système nerveux, la génétique)
+DEBUT = '2026-12-02'          # le mercredi 2 décembre, le jour 1 (avant : le samedi 28 novembre)
+FILE_DES = '2026-12-02'       # la file dès le jour 1 (avant : seulement les échéances des 28-30 novembre)
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
         "Cartes d'erreurs de la semaine", 'Simulation dentaire', 'Réexpliquer', 'Projets perso 3', 'Projets perso matinal'}
 mn = lambda h: int(h[:2]) * 60 + int(h[3:])
@@ -60,12 +65,8 @@ ANKI = lambda: x('Anki', 'les cartes des jours d’avant', 15)
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
 FORCE = {
- '2026-11-28': [at('4'), x('Actividad 1 d’Antropología', 'à rendre avant le lundi 30 sur Canvas (10 %) : lis la consigne, identifie et interprète les restes, cite tes sources, puis rends-la. Déjà rendue : prends le tema suivant', 120), an('10.1'), an('10.2')],
- '2026-11-29': [an('11'), an('12.1'), an('12.2'), an('13.1')],
- '2026-11-30': [an('13.2'), bi('10'), bi('11'), bi('12')],
- '2026-12-01': [x('Láminas 3', 'celles de demain, le sistema muscular : les planches du cours sur Canvas, nomme chaque muscle sans regarder la légende', 50),
-                x('Cuestionario 3 d’Anatomía', 'celui de demain : T10 à T13 de tête sur une feuille, puis vérifiés dans le cours', 60)],
- '2026-12-02': [x('Cuestionario 3 d’Anatomía', 'celui de cet après-midi : dernier passage, tes cartes de T10 à T13', 45)],
+ '2026-12-02': [x('Cuestionario 3 d’Anatomía', 'celui de 17:30, T10 à T13 (le système nerveux), jamais étudiés : le tri. Pour chaque tema, les titres et les schémas du cours sur Canvas, puis de tête sur une feuille ce que tu en retiens, vérifié ; ce que les diapos répètent d’abord', 180),
+                x('Láminas 3', 'celles de 17:30, le sistema muscular : les planches du cours sur Canvas, nomme chaque muscle sans regarder la légende', 60)],
  '2026-12-03': [at('7'), at('8'), at('9')],
  '2026-12-04': [x('Cuestionario d’Antropología', 'celui de cet après-midi : T7 à T9 de tête, puis vérifiés ; le T10 est donné aujourd’hui, parcours ses diapos si elles sont sur Canvas', 45)],
  '2026-12-05': [an('7'), an('8')],
@@ -79,11 +80,7 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-11-28': 'L’Actividad 1 d’Antropología se rend avant lundi : elle passe ce matin. Puis le système nerveux : le cuestionario 3 d’Anatomía (T10 à T13) est mercredi.',
- '2026-11-29': 'Le système nerveux toute la journée : le cuestionario 3 d’Anatomía (T10 à T13) est mercredi.',
- '2026-11-30': 'La génétique de Biología avant le séminaire de demain, 15:30.',
- '2026-12-01': 'Biología 12 finie avant le séminaire de 15:30 ; puis les láminas et le cuestionario 3 de demain.',
- '2026-12-02': 'Le cuestionario 3 et les láminas 3 d’Anatomía sont à 17:30 : un dernier passage ce matin.',
+ '2026-12-02': 'Jour 1. Le cuestionario 3 (T10 à T13) et les láminas 3 d’Anatomía sont à 17:30 : toute la matinée pour eux, en tri — on vise ce qui tombe. L’actividad 1 d’Antropología (avant le lundi 30) n’est pas rendue ? Regarde ce soir sur Canvas si elle s’accepte encore.',
  '2026-12-03': 'Antropología 7 à 9 : le cuestionario T7 à T10 est demain, 17:30.',
  '2026-12-04': 'Le cuestionario d’Antropología est à 17:30 : T7 à T9 de tête ce matin.',
  '2026-12-05': 'Anatomía 7 et 8, données mercredi et jeudi : le cuestionario 4 (T7 à T9) est le 16 décembre.',
@@ -101,10 +98,11 @@ ARRIVEES = {
  '2026-12-10': [bi('14')], '2026-12-11': [ep('19')], '2026-12-12': [ep('20')], '2026-12-18': [ep('21')],
 }
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise
-A = [an(k) for k in ['1.1', '1.2', '2.1 I', '2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3']]
+A = [an(k) for k in ['1.1', '1.2', '2.1 I', '2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3',
+                     '10.1', '10.2', '11', '12.1', '12.2', '13.1', '13.2']]   # 10 à 13 : vus en tri le jour 1, étudiés ici
 E = [ep(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15']]
-B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9']]
-T = [at(k) for k in ['1', '2', '3', '5', '6']]
+B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']]
+T = [at(k) for k in ['1', '2', '3', '4', '5', '6']]
 
 def construire():
     file = []

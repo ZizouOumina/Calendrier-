@@ -17,7 +17,7 @@
    {
     "h": "07:00",
     "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, bas complet (squat), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, le second bas et les bras, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Squat et développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
+    "c": "Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre —, une série de chaque, 3 min de repos entre deux, notés dans l'onglet Sport (la carte du haut). Puis la séance du jour à la moitié des tours. La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, bas complet (squat), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, le second bas et les bras, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Squat et développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
    },
    {
     "h": "07:55",
@@ -3164,7 +3164,7 @@
     "label": "Photos — peau et corps",
     "icon": "📸",
     "cycle": 4,
-    "ancre": "2026-11-29",
+    "ancre": "2026-12-06",
     "quinzaine": false
    },
    {
@@ -3180,7 +3180,7 @@
     "label": "Brosse à dents changée",
     "icon": "🪥",
     "cycle": 12,
-    "ancre": "2026-11-29",
+    "ancre": "2026-12-06",
     "quinzaine": false
    },
    {
@@ -3212,7 +3212,7 @@
     "label": "Ongles — mains ; pieds les dimanches de photo",
     "icon": "✂️",
     "cycle": 2,
-    "ancre": "2026-11-29",
+    "ancre": "2026-12-06",
     "quinzaine": false
    },
    {
@@ -3439,11 +3439,6 @@
     "id": "core-menage",
     "label": "Ménage du dimanche",
     "icon": "🧽"
-   },
-   {
-    "id": "core-ongles",
-    "label": "Ongles — mains ; pieds les dimanches de photo",
-    "icon": "✂️"
    },
    {
     "id": "core-creatine",

@@ -31,14 +31,14 @@ console.log('\n== 101) Horizon des objectifs : dérivé du stockage, éditable =
   await aller(fr, page, 'objectifs');
   /* 15 novembre : l'horizon par défaut va du jour 1 (16 novembre) au dimanche 6 juin -- « 72 kg en juin » */
   ok((await texte(fr, '#goal-deadline-days')) === '275', 'par défaut : 275 jours jusqu\'au 6 juin 2027 (obtenu ' + await texte(fr, '#goal-deadline-days') + ')');
-  ok((await texte(fr, '#goal-titre')) === 'Objectifs sur 6\u00a0mois', 'titre dérivé : « Objectifs sur 6 mois » (28 novembre → 6 juin, 190 jours)');
-  ok(/nov/.test(await texte(fr, '#goal-periode')) && /juin/.test(await texte(fr, '#goal-periode')), 'période affichée depuis l\'horizon');
+  ok((await texte(fr, '#goal-titre')) === 'Objectifs sur 6\u00a0mois', 'titre dérivé : « Objectifs sur 6 mois » (2 décembre → 6 juin, 186 jours ; 30 novembre : le jour 1 au mercredi 2)');
+  ok(/déc/.test(await texte(fr, '#goal-periode')) && /juin/.test(await texte(fr, '#goal-periode')), 'période affichée depuis l\'horizon (' + await texte(fr, '#goal-periode') + ')');
   ok(await fr.evaluate(() => document.getElementById('goal-horizon-fin').value) === '2027-06-06', 'champ date pré-rempli');
   /* on avance la fin au 31 décembre */
   await fr.evaluate(() => { const i = document.getElementById('goal-horizon-fin'); i.value = '2026-12-31'; i.dispatchEvent(new Event('change', {bubbles:true})); });
   await page.waitForTimeout(250);
   ok((await texte(fr, '#goal-deadline-days')) === '118', 'après modification : 118 jours (obtenu ' + await texte(fr, '#goal-deadline-days') + ')');
-  ok((await texte(fr, '#goal-titre')) === 'Objectifs sur 1\u00a0mois', 'titre recalculé : 1 mois (28 novembre → 31 décembre)');
+  ok((await texte(fr, '#goal-titre')) === 'Objectifs sur 1\u00a0mois', 'titre recalculé : 1 mois (2 décembre → 31 décembre)');
   ok((await lire(fr, 'batcave-horizon') || {}).fin === '2026-12-31', 'horizon enregistré');
   /* une fin avant le début est refusée */
   await fr.evaluate(() => { const i = document.getElementById('goal-horizon-fin'); i.value = '2026-01-01'; i.dispatchEvent(new Event('change', {bubbles:true})); });

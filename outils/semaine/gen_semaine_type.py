@@ -4,9 +4,9 @@ import json, re, html, sys, os
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'batcave.html')
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'semaine-type.html')
-LUNDI = '2026-12-14'   # 26 novembre (jour 1 au samedi 28) : la semaine du 23 n'a que le week-end, celle du 7 decembre
-# porte le ferie du 8, celle du 21 les vacances -- la semaine du 14 est la plus ordinaire des semaines pleines ; ses blocs
-# d'etude portent le rattrapage (il finit le lundi 21)
+LUNDI = '2026-12-14'   # 30 novembre (jour 1 au mercredi 2 decembre) : la semaine du 30 commence le mercredi, celle du 7
+# decembre porte le ferie du 8, celle du 21 les vacances -- la semaine du 14 est la plus ordinaire des semaines pleines ;
+# ses blocs d'etude portent le rattrapage (il finit le vendredi 25)
 
 s = open(SRC, encoding='utf-8').read()
 G = json.loads(re.search(r'<script type="application/json" id="journees-guide">(.*?)</script>', s, re.S).group(1))
@@ -133,7 +133,7 @@ html{scroll-behavior:smooth}
 <div class="wrap">
   <header>
     <h1>Ta semaine type</h1>
-    <p class="intro">La semaine du lundi 14 au dimanche 20 décembre, une semaine pleine et ordinaire, telle que la Batcave et l’onglet « Ma journée » te la donnent : chaque tâche à son heure, dans l’ordre, avec tes vraies échéances (l’évaluation des problèmes de génétique mardi, le simulacro de Biología et le cuestionario 4 d’Anatomía mercredi, chacun préparé la veille au soir). Touche une ligne pour voir ses étapes. Le JJB lundi, mercredi et vendredi à 10:30, à la place du bloc de 10:20 ; l’espagnol jusqu’au dimanche 27 décembre. Jusqu’au lundi 21 décembre, chaque bloc d’étude porte en plus le rattrapage, tema par tema. À partir du lundi 28 décembre, les blocs « Projets perso » passent à l’e-commerce. S’il manque quelque chose, dis-le-moi.</p>
+    <p class="intro">La semaine du lundi 14 au dimanche 20 décembre, une semaine pleine et ordinaire, telle que la Batcave et l’onglet « Ma journée » te la donnent : chaque tâche à son heure, dans l’ordre, avec tes vraies échéances (l’évaluation des problèmes de génétique mardi, le simulacro de Biología et le cuestionario 4 d’Anatomía mercredi, chacun préparé la veille au soir). Touche une ligne pour voir ses étapes. Le JJB lundi, mercredi et vendredi à 10:30, à la place du bloc de 10:20 ; l’espagnol jusqu’au vendredi 1er janvier. Jusqu’au vendredi 25 décembre, chaque bloc d’étude porte en plus le rattrapage, tema par tema. À partir du samedi 2 janvier, les blocs « Projets perso » passent à l’e-commerce. S’il manque quelque chose, dis-le-moi.</p>
   </header>
   <nav class="jours" aria-label="Les jours">''' + nav + '''<button type="button" id="tout" aria-pressed="false">Tout déplier</button></nav>
 ''' + '\n'.join(jours) + '''

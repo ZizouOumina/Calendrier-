@@ -1,6 +1,7 @@
 /* 17 novembre, sa demande : « je veux pouvoir cocher dans ma journée […] l'onglet ma journée doit tout afficher
-   correctement, il ne peut pas y avoir d'erreurs ». « Ma journée » vérifiée pour chaque jour de la saison, du samedi 28
-   novembre (le jour 1, verrouillé, « une dernière fois », le 26 novembre) au dimanche 6 juin, avec SES données (DONNEES=<sauvegarde.json>).
+   correctement, il ne peut pas y avoir d'erreurs ». « Ma journée » vérifiée pour chaque jour de la saison, du mercredi 2
+   décembre (le jour 1, de nouveau verrouillé le 30 novembre, après « décale. ») au dimanche 6 juin, avec SES données
+   (DONNEES=<sauvegarde.json>).
    A. Une seule ouverture, puis chaque jour à la suite (comme les flèches « Lendemain ») :
       - aucune erreur de page ;
       - chaque ligne a son heure (HH:MM, dans l'ordre de la journée) et un titre ; un bloc de travail a sa consigne ;
@@ -12,7 +13,7 @@
    node zz-journee-saison.mjs [début] [fin] [A|B|AB] */
 import { chromium } from 'playwright';
 import fs from 'fs';
-const [debut = '2026-11-28', fin = '2027-06-06', quoi = 'AB'] = process.argv.slice(2);
+const [debut = '2026-12-02', fin = '2027-06-06', quoi = 'AB'] = process.argv.slice(2);
 const URL = process.env.BC_HOST || 'http://127.0.0.1:8199/host.html';
 const DONNEES = process.env.DONNEES ? JSON.parse(fs.readFileSync(process.env.DONNEES, 'utf8')) : null;
 let echecs = 0;

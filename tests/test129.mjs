@@ -1,0 +1,167 @@
+/* 30 novembre, de retour du médecin, ses mots : « je veux me brusquer, pour les snus et le sommeil [...] on décale le
+   premier jour de la batcave et de tout tout tout le mercredi », puis, le verrou rappelé, « décale. ». Le jour 1 passe du
+   samedi 28 novembre au mercredi 2 décembre :
+   1. Le jour 1 : PROGRAMME_DEBUT, « jour 1 sur 187 » au réveil, la saison du 2 décembre au 6 juin.
+   2. La veille (mardi 1er) : le plan du jour dit le batch de 19:10 et ce qu'il demande, le sac du JJB, le coucher ; pas
+      de sieste ce jour-là ; pas encore de rattrapage.
+   3. Le jour 1 : le premier JJB (malade : pas de tatami ; sinon la licence et décembre), le déjeuner et le dîner disent
+      quoi manger sans boîte, la matinée va au cuestionario 3 d'Anatomía de 17:30.
+   4. La séance de référence est calculée, plus écrite à une date : le jeudi 3 ; le demi-volume jusqu'au mercredi 16 ; le
+      premier retest le lundi 28 décembre.
+   5. Le mois d'espagnol, du mercredi 2 décembre au vendredi 1er janvier ; l'e-commerce le samedi 2 ; quatre épreuves.
+   6. Les migrations : les ancres du dimanche passent au 6 décembre (une date posée à la main reste), l'horizon enregistré
+      au 28 novembre suit, le compteur de snus repart du mardi 1er (une rechute plus récente ne bouge pas ; une horloge
+      d'avant le 30 novembre n'y touche pas).
+   7. Le rattrapage : 24 jours, du mercredi 2 au vendredi 25 décembre. */
+import { chromium } from 'playwright';
+const URL = 'http://127.0.0.1:8199/host.html';
+let errs = 0;
+const ok = (c, m) => { if(c) console.log('  ok  ' + m); else { errs++; console.log('  FAIL ' + m); } };
+const browser = await chromium.launch();
+
+async function ouvrir(quand, graine){
+  const ctx = await browser.newContext({ viewport:{width:1440, height:900}, timezoneId:'Europe/Madrid', locale:'fr-FR' });
+  await ctx.addInitScript(() => { window.claude = undefined; });
+  if(graine) await ctx.addInitScript(x => { if(!sessionStorage.getItem('__graine')){ Object.keys(x).forEach(k => localStorage.setItem(k, JSON.stringify(x[k]))); sessionStorage.setItem('__graine', '1'); } }, graine);
+  const page = await ctx.newPage();
+  page.on('pageerror', e => { errs++; console.log('  PAGEERROR: ' + e.message); });
+  await page.clock.install({ time: new Date(quand) });
+  await page.goto(URL, {timeout:20000}).catch(() => {});
+  await page.frameLocator('#f').locator('#dash-plan').waitFor({ state:'attached', timeout:20000 });
+  const fr = page.frames().find(x => x.url().includes('batcave.html'));
+  await fr.waitForFunction(() => window.__bcInitFini === true, null, {timeout:20000});
+  await fr.evaluate(() => { document.querySelectorAll('.overlay').forEach(o => o.hidden = true); });
+  await page.waitForTimeout(400);
+  return { ctx, page, fr };
+}
+/* consigneBloc(label, dow, iso, heure) */
+const C = (fr, label, iso, heure) => fr.evaluate(([l, i, h]) => window.__bcConsigne(l, new Date(i + 'T12:00:00').getDay(), i, h) || '', [label, iso, heure || '']);
+const G = (fr, iso) => fr.evaluate(i => { const d = new Date(i + 'T12:00:00'); return window.__bcGrille(window.__bcCle(d.getDay()), i).map(b => b[1]); }, iso);
+const lire = (fr, k) => fr.evaluate(x => JSON.parse((window.__bcLire || (k => localStorage.getItem(k)))(x) || 'null'), k);
+
+console.log('\n== 1) Le jour 1, le mercredi 2 décembre ==');
+{
+  const { ctx, fr } = await ouvrir('2026-12-02T05:25:00+01:00');
+  ok(await fr.evaluate(() => window.__bcProgrammeDebut) === '2026-12-02', 'PROGRAMME_DEBUT = 2026-12-02');
+  const corps = await fr.evaluate(() => document.body.innerText);
+  ok(/Jour 1 sur 187/.test(corps) || /\/187/.test(corps), 'au réveil : jour 1 sur 187, la saison va du 2 décembre au 6 juin');
+  const g = await G(fr, '2026-12-02');
+  ok(g.includes('🥋 JJB') && !g.includes('Sport'), 'le jour 1 est un jour de JJB, sans salle (' + g.filter(x => /JJB|Sport/.test(x)).join(', ') + ')');
+  await ctx.close();
+}
+
+console.log('\n== 2) La veille, mardi 1er décembre ==');
+{
+  const { ctx, fr } = await ouvrir('2026-12-01T09:00:00+01:00');
+  const plan = await fr.evaluate(() => (document.getElementById('dash-plan') || {}).innerText || '');
+  ok(/Demain, jour 1\. Ce soir, 19:10 : le batch de mercredi à samedi, huit boîtes/.test(plan), 'le plan du jour : demain, jour 1 ; ce soir, le batch de mercredi à samedi');
+  ok(/400 g de blanc de poulet, 400 g de viande hachée de bœuf 5 %, 500 g de pâtes, 320 g de brocoli et 320 g d’épinards surgelés, 9 œufs/.test(plan),
+     'ce que le batch demande, si les courses de samedi n\'ont pas eu lieu (4 × 100 g de poulet et de viande hachée, 4 × 125 g de pâtes, 4 × 80 g de légumes, les œufs durs de 3 collations)');
+  ok(/100 € sur la carte \(la licence et décembre\)/.test(plan) && /Demain : le JJB à 10:30 ; jeudi à 07:00, la séance de référence/.test(plan) && /coucher 21:35 : réveil 05:20/.test(plan),
+     'le sac du JJB, 100 € pour le club, demain le JJB, jeudi la référence, coucher 21:35 et réveil 05:20');
+  ok(/^Pas de sieste aujourd'hui : tu recales ton sommeil/.test(await C(fr, '😴 Micro-sieste', '2026-12-01', '12:40')), 'pas de micro-sieste la veille : il recale son sommeil d\'un coup');
+  ok(/^20 min, alarme mise/.test(await C(fr, '😴 Micro-sieste', '2026-12-02', '12:40')), 'le jour 1, la micro-sieste revient');
+  ok(!/Rattrapage/.test(await C(fr, 'Anki 1', '2026-12-01', '05:30')), 'la veille n\'a pas de rattrapage : il part du jour 1');
+  await ctx.close();
+}
+
+console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
+{
+  const { ctx, fr } = await ouvrir('2026-12-01T21:00:00+01:00');
+  const jjb = await C(fr, '🥋 JJB', '2026-12-02', '10:30');
+  ok(/^Jour 1, premier JJB depuis la pause\. Encore de la fièvre, mal au ventre ou à la gorge \? Pas de tatami aujourd'hui/.test(jjb) && /la licence \(30 €\) et décembre \(70 €\)/.test(jjb) && /1 h 30 de JJB\. Protège-dents/.test(jjb),
+     'le JJB du jour 1 : malade, pas de tatami ; sinon la licence et décembre ; puis la consigne ordinaire');
+  ok(!/Jour 1/.test(await C(fr, '🥋 JJB', '2026-12-04', '10:30')), 'le vendredi 4, la consigne ordinaire');
+  const dej = await C(fr, 'Déjeuner', '2026-12-02', '12:20'), din = await C(fr, 'Dîner', '2026-12-02', '20:00');
+  ok(/^La boîte du jour : les pâtes \(125 g crus, cuites au batch du mardi\), poulet 100 g/.test(dej) && /Jour 1 : pas de boîte \(le batch d'hier soir n'a pas eu lieu\) \? Un repas simple/.test(dej),
+     'le déjeuner : la boîte du batch de mardi, sinon un repas simple');
+  ok(/viande hachée 100 g/.test(din) && /Pas de boîte ce soir non plus \? Le riz du matin, 3 œufs ou une boîte de thon/.test(din) && /la créatine, 5 g\.$/.test(din),
+     'le dîner : la boîte, sinon de quoi manger, la créatine');
+  ok(!/pas de boîte/.test(await C(fr, 'Déjeuner', '2026-12-03', '12:20')), 'le jeudi 3, le déjeuner ordinaire');
+  const anki = await C(fr, 'Anki matinal', '2026-12-02', '05:30');
+  ok(/Rattrapage, jour 1 sur 24/.test(anki) && /Le cuestionario 3 \(T10 à T13\) et les láminas 3 d’Anatomía sont à 17:30 : toute la matinée pour eux/.test(anki),
+     'le rattrapage commence au jour 1 : la matinée pour le cuestionario 3 et les láminas 3 de 17:30');
+  await ctx.close();
+}
+
+console.log('\n== 4) La séance de référence, le demi-volume, les retests ==');
+{
+  const { ctx, fr } = await ouvrir('2026-12-02T08:00:00+01:00');
+  ok(await fr.evaluate(() => window.__bcPremierJourSport()) === '2026-12-03', 'aucune séance faite : la première, la séance de référence, est le jeudi 3 (le mercredi est off en salle)');
+  const s3 = await C(fr, 'Sport', '2026-12-03', '07:00'), s5 = await C(fr, 'Sport', '2026-12-05', '07:00');
+  ok(/^Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre/.test(s3) && /La salle à 07:00/.test(s3),
+     'jeudi 3 : la consigne de la salle commence par la séance de référence (calculée, plus écrite à une date)');
+  ok(!/Séance de référence/.test(s5), 'samedi 5 : la séance ordinaire');
+  const f = await fr.evaluate(() => [window.__bcFacteurTours('2026-12-03'), window.__bcFacteurTours('2026-12-16'), window.__bcFacteurTours('2026-12-17')]);
+  ok(f.join(' ') === '0.5 0.5 1', 'la moitié des tours du jeudi 3 au mercredi 16, le programme entier dès le jeudi 17 (' + f.join(' ') + ')');
+  ok(/^Retest d'abord/.test(await C(fr, 'Sport', '2026-12-28', '07:00')) && !/Retest/.test(await C(fr, 'Sport', '2026-12-21', '07:00')),
+     'le premier retest : le lundi 28 décembre (semaine 5 de muscu, la semaine du jeudi 3 étant la première), pas le 21');
+  await ctx.close();
+}
+
+console.log('\n== 5) Le mois d\'espagnol, l\'e-commerce, l\'épreuve ==');
+{
+  const { ctx, page, fr } = await ouvrir('2026-12-02T08:00:00+01:00');
+  const es = async iso => (await G(fr, iso)).filter(x => /^Español/.test(x)).length;
+  const pr = async iso => (await G(fr, iso)).filter(x => /^Projets perso/.test(x)).length;
+  ok(await es('2026-12-02') > 0 && await es('2027-01-01') > 0, 'des blocs Español du mercredi 2 décembre au vendredi 1er janvier');
+  ok(await es('2027-01-02') === 0 && await pr('2027-01-02') > 0, 'le samedi 2 janvier : plus de blocs Español, les projets reviennent (l\'e-commerce)');
+  const p = await fr.evaluate(() => window.__bcEpreuve().map(x => x.date));
+  ok(p.join(' ') === '2026-12-06 2026-12-13 2026-12-20 2026-12-27', 'quatre épreuves du dimanche : le diagnostic le 6, puis les 13, 20 et 27 décembre (' + p.join(' ') + ')');
+  await fr.evaluate(() => document.querySelector('.nav-btn[data-page="etudes"]').click());
+  await page.waitForTimeout(300);
+  const t = await fr.evaluate(() => document.body.innerText);
+  ok(/L'espagnol s'arrête d'être une matière le 2 janvier/.test(t) && /quatre dimanches/.test(t), '« L\'espagnol s\'arrête d\'être une matière le 2 janvier », quatre dimanches');
+  await ctx.close();
+}
+
+console.log('\n== 6) Les migrations ==');
+{
+  const habits = [{id:'core-photos-dim', label:'Photos — peau et corps', icon:'📸', jours:[0], cycleSemaines:4, ancre:'2026-11-29'},
+                  {id:'core-brosse-dents', label:'Brosse à dents neuve', icon:'🪥', jours:[0], cycleSemaines:12, ancre:'2026-11-29'},
+                  {id:'core-ongles', label:'Ongles — mains et pieds', icon:'💅', jours:[0], cycleSemaines:2, ancre:'2026-12-13'}];
+  const graine = {'batcave-habits': habits, 'batcave-horizon': {debut:'2026-11-28', fin:'2027-06-06'},
+                  'batcave-addictions': {snus:{start:'2026-11-08', record:9, log:[]}}};
+  const { ctx, fr } = await ouvrir('2026-11-30T21:30:00+01:00', graine);
+  const h = await lire(fr, 'batcave-habits'), a = id => (h.find(x => x.id === id) || {}).ancre;
+  ok(a('core-photos-dim') === '2026-12-06' && a('core-brosse-dents') === '2026-12-06', 'les photos et la brosse à dents repartent du dimanche 6 décembre (ancre-dimanche-v7)');
+  ok(a('core-ongles') === '2026-12-13', 'une date posée à la main ne bouge pas (13 décembre)');
+  ok((await lire(fr, 'batcave-horizon') || {}).debut === '2026-12-02', 'l\'horizon enregistré au 28 novembre passe au mercredi 2 décembre');
+  const sn = (await lire(fr, 'batcave-addictions') || {}).snus || {};
+  ok(sn.start === '2026-12-01' && sn.record === 9, 'le snus : le compteur parti du 8 novembre (il en reprenait) repart du mardi 1er décembre, le record reste 9 (' + sn.start + ', ' + sn.record + ')');
+  ok(await lire(fr, 'batcave-snus-arret-v5') === true && await lire(fr, 'batcave-ancre-dimanche-v7') === true, 'les deux migrations posent leur drapeau');
+  ok(Number(await lire(fr, 'batcave-schema')) === 74, 'le schéma passe à 74');
+  await ctx.close();
+}
+{
+  const { ctx, fr } = await ouvrir('2026-12-04T09:00:00+01:00', {'batcave-addictions': {snus:{start:'2026-12-03', record:9, log:[{date:'2026-12-03'}]}}});
+  ok(((await lire(fr, 'batcave-addictions') || {}).snus || {}).start === '2026-12-03', 'une rechute notée après le 1er décembre ne bouge pas');
+  await ctx.close();
+}
+{
+  /* une horloge du 20 novembre (les tests de novembre), un départ du 10 (après celui de la v4) : la v5 attend */
+  const { ctx, fr } = await ouvrir('2026-11-20T09:00:00+01:00', {'batcave-addictions': {snus:{start:'2026-11-10', record:3, log:[]}}});
+  ok(((await lire(fr, 'batcave-addictions') || {}).snus || {}).start === '2026-11-10' && await lire(fr, 'batcave-snus-arret-v5') === 'attente',
+     'une horloge d\'avant le 30 novembre n\'y touche pas (le drapeau attend)');
+  await ctx.close();
+}
+
+console.log('\n== 7) Le rattrapage, du 2 au 25 décembre ==');
+{
+  const { ctx, fr } = await ouvrir('2026-12-02T08:00:00+01:00');
+  const r = await fr.evaluate(() => {
+    const out = {};
+    ['2026-12-02', '2026-12-25', '2026-12-26'].forEach(iso => {
+      const d = new Date(iso + 'T12:00:00'), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
+      out[iso] = g.map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
+    });
+    return out;
+  });
+  ok(/Rattrapage, jour 1 sur 24/.test(r['2026-12-02']) && /Rattrapage, jour 24 sur 24/.test(r['2026-12-25']) && !/Rattrapage, jour/.test(r['2026-12-26']),
+     'jour 1 sur 24 le mercredi 2, jour 24 sur 24 le vendredi 25, plus rien le 26');
+  await ctx.close();
+}
+
+await browser.close();
+console.log(errs ? '\nÉCHEC : ' + errs + ' erreur(s)' : '\nTOUT EST VERT');
+process.exit(errs ? 1 : 0);

@@ -5,11 +5,11 @@ Copie de référence du plan appliqué dans la Batcave (onglets Repas, Préparat
 prise de masse »), **finalisée le 29 octobre** (« il faut qu'il soit parfait ») : l'audit des
 vitamines et des minéraux, plus bas. **Le 8 novembre**, le cottage cheese sort (« enlève le cottage cheese,
 ça me dégoûte ») : un 3e œuf dur reprend sa place. **Dès le 16 novembre**, des pâtes à midi et le riz le soir
-(« le riz, ça monte vite au cerveau ; au pire, pâtes à midi tous les jours et riz le soir tous les jours »). **Dès le samedi 28 novembre, le jour 1**, la viande passe de 70 à **100 g par repas** (27 novembre : « on m'a dit que je mangeais pas assez de viande », puis « ok passe la viande à 100 g dès maintenant »). Si un chiffre diverge, c'est l'application qui fait foi : les macros, la liste
+(« le riz, ça monte vite au cerveau ; au pire, pâtes à midi tous les jours et riz le soir tous les jours »). **Depuis le 27 novembre**, la viande passe de 70 à **100 g par repas** (le jour 1 est le mercredi 2 décembre ; 27 novembre : « on m'a dit que je mangeais pas assez de viande », puis « ok passe la viande à 100 g dès maintenant »). Si un chiffre diverge, c'est l'application qui fait foi : les macros, la liste
 de courses et la préparation sortent toutes de la même source (`compoRepas`).
 
 ## Le cadre
-- 64 kg · 182 cm · 20 ans · objectif **72 kg le 6 juin 2027** (la fin de la saison depuis le 15 novembre), soit ≈ +0,29 kg par semaine depuis le samedi 28 novembre, le jour 1.
+- 64 kg · 182 cm · 20 ans · objectif **72 kg le 6 juin 2027** (la fin de la saison depuis le 15 novembre), soit ≈ +0,30 kg par semaine depuis le mercredi 2 décembre, le jour 1.
 - Dépense estimée : environ 2 900 à 3 000 kcal par jour en moyenne (métabolisme de base
   ≈ 1 680 kcal, muscu quatre fois à 07:00 en salle, JJB trois fois à partir du 2 décembre ; plus de piscine depuis le 30 octobre).
 - **Peu de volume, beaucoup de calories** (23 octobre au soir : « il me faut du faible volume pour
@@ -19,7 +19,7 @@ de courses et la préparation sortent toutes de la même source (`compoRepas`).
   141 à 147 g (2,2 à 2,3 g par kilo) · glucides ≈ 403 g · lipides ≈ 125 à 132 g**, en quatre prises.
 - **Jours de JJB** (lundi, mercredi, vendredi, à partir du 2 décembre) : **≈ 3 905 kcal ·
   protéines 156 g**, avec deux prises de plus.
-- Avant le 28 novembre, à 70 g de viande : 3 240 à 3 330 kcal et 131 à 134 g les jours normaux,
+- Avant le 27 novembre, à 70 g de viande : 3 240 à 3 330 kcal et 131 à 134 g les jours normaux,
   3 830 kcal et 142 g les jours de JJB.
 - **Plus de sauces depuis le 30 octobre** : l'huile d'olive, le sel iodé et les épices (plus bas).
 - Les valeurs : CIQUAL/USDA pour les aliments bruts, les étiquettes pour la boisson d'avoine
@@ -36,7 +36,7 @@ chiffre de la colonne « science » vient du résumé publié de la source, vér
 | Point | La science | Le plan | Source |
 |---|---|---|---|
 | Surplus | +10 à 20 % au-dessus de l'entretien | ≈ 3 580 kcal en moyenne sur la semaine, ≈ +21 % : un cran au-dessus depuis la viande à 100 g ; la boucle poids → calories corrige si la prise dépasse 0,5 % par semaine | Iraki 2019 |
-| Rythme de prise | 0,25 à 0,5 % du poids par semaine (0,16 à 0,32 kg à 64 kg) ; plus vite, c'est surtout du gras | vise 0,29 kg (64 → 72 kg du 28 novembre au 6 juin) ; la Batcave propose −100 kcal au-dessus de 0,5 % | Iraki 2019 ; Helms 2023 |
+| Rythme de prise | 0,25 à 0,5 % du poids par semaine (0,16 à 0,32 kg à 64 kg) ; plus vite, c'est surtout du gras | vise 0,30 kg (64 → 72 kg du 2 décembre au 6 juin) ; la Batcave propose −100 kcal au-dessus de 0,5 % | Iraki 2019 ; Helms 2023 |
 | Protéines par jour | 1,6 à 2,2 g par kilo ; au-delà de ≈ 1,6, plus de gain mesurable | **2,3 en moyenne à 64 kg (2,4 les jours de JJB) : un peu au-dessus**, voir plus bas | Morton 2018 ; Iraki 2019 |
 | Protéines par repas | 0,40 à 0,55 g par kilo, sur 3 à 6 repas ; 4 × 20 g battent 2 × 40 et 8 × 10 | 4 repas, de 0,49 à 0,63 g par kilo | Iraki 2019 ; Schoenfeld et Aragon 2018 ; Areta 2013 |
 | Autour de l'entraînement | des protéines dans les 1 à 2 h avant ou après | le shake (40 g) 35 min après la séance de 07:00 ; après le JJB, la récup et le déjeuner (47 g) | Iraki 2019 ; Jäger 2017 (ISSN) |
@@ -55,7 +55,7 @@ pour l'entraînement ; ici ils sont déjà à 6,3 g par kilo, au-dessus des 3 à
 Et l'huile d'olive est ce qui donne des calories sans volume : la retirer voudrait dire plus de
 riz dans l'assiette, ce qu'il ne peut pas manger.
 
-**Second écart, les protéines, depuis le 28 novembre : 100 g de viande par repas.** Sa décision
+**Second écart, les protéines, depuis le 27 novembre : 100 g de viande par repas.** Sa décision
 du 27 novembre (« on m'a dit que je mangeais pas assez de viande », puis « ok passe la viande à
 100 g dès maintenant »). À 70 g, le plan était déjà complet : c'était le plus petit grammage qui
 mettait chaque repas à 0,4 g de protéines par kilo, et la journée à 2,1 g par kilo. Les 30 g de plus
@@ -119,9 +119,9 @@ plus de gain de muscle mesurable à en attendre. La fourchette le rattrape quand
 | Repas | Heure | Contenu | kcal · protéines |
 |---|---|---|---|
 | **Shake** | 08:30 les jours de muscu, 35 min après la séance (06:45 les autres jours) | boisson d'avoine au calcium 400 ml, skyr 150 g, flocons d'avoine 80 g, banane 120 g, fruits rouges surgelés 100 g, **miel 20 g**, amandes ou noix 30 g | ≈ 960 · 40 g |
-| **Déjeuner** | 12:20 | **riz 125 g** (rice cooker ; **dès le 16 novembre, pâtes 125 g, cuites au batch, dans la boîte**), **poulet 100 g** (70 g avant le 28 novembre), **brocoli 80 g**, **huile d'olive 30 ml** (10 de cuisson, 20 crus sur les pâtes — ou 20 g de beurre), sel iodé, épices. **Le dimanche midi, dès le 22 novembre : un repas frais**, pâtes 125 g, **3 œufs** au plat ou brouillés, brocoli 80 g, huile 20 ml | ≈ 850 · 40 g (le dimanche, ≈ 870 · 36 g) |
+| **Déjeuner** | 12:20 | **riz 125 g** (rice cooker ; **dès le 16 novembre, pâtes 125 g, cuites au batch, dans la boîte**), **poulet 100 g** (70 g avant le 27 novembre), **brocoli 80 g**, **huile d'olive 30 ml** (10 de cuisson, 20 crus sur les pâtes — ou 20 g de beurre), sel iodé, épices. **Le dimanche midi, dès le 22 novembre : un repas frais**, pâtes 125 g, **3 œufs** au plat ou brouillés, brocoli 80 g, huile 20 ml | ≈ 850 · 40 g (le dimanche, ≈ 870 · 36 g) |
 | **Collation** | 14:50 (16:50 le lundi), à la maison | **amandes ou noix 50 g**, **3 œufs durs**, **7 dattes (70 g)** | ≈ 700 · 31 g |
-| **Dîner** | 20:00 (18:00 le mardi, 19:00 le dimanche, 19:30 le samedi) | **riz 125 g**, **viande hachée 5 % 100 g** (70 g avant le 28 novembre), **épinards 80 g**, huile d'olive 25 ml (10 de cuisson, 15 crus sur le riz), sel iodé, épices, créatine 5 g | ≈ 835 · 33 g |
+| **Dîner** | 20:00 (18:00 le mardi, 19:00 le dimanche, 19:30 le samedi) | **riz 125 g**, **viande hachée 5 % 100 g** (70 g avant le 27 novembre), **épinards 80 g**, huile d'olive 25 ml (10 de cuisson, 15 crus sur le riz), sel iodé, épices, créatine 5 g | ≈ 835 · 33 g |
 
 - **Le mardi et le jeudi**, une boîte de sardines ou de maquereau (≈ 85 g égouttés) remplace les
   trois œufs de la collation : les oméga-3.
@@ -207,7 +207,7 @@ de parmesan.
 (50 g au lieu de 40 : +58 kcal, +2 g de protéines). Pas plus d'huile : à 60 ml par jour, le
 bidon de 2 L ne tenait plus les cinq semaines, il en aurait fallu deux. Les amandes tiennent
 dans les trois sachets de 200 g (560 g pour 600). La semaine passait alors de ≈ 3 490 à ≈ 3 510 kcal,
-les protéines restaient entre 128 et 141 g par jour (c'était avant la viande à 100 g du 28 novembre :
+les protéines restaient entre 128 et 141 g par jour (c'était avant la viande à 100 g du 27 novembre :
 ≈ 3 580 kcal et 141 à 156 g depuis).
 
 Le seul laitier qui reste : le skyr (le cottage cheese est sorti le 8 novembre). La carte
@@ -215,7 +215,7 @@ Condiments de l'onglet Courses a disparu avec les sauces.
 
 ## La boucle poids → calories
 Une pesée **chaque dimanche, à jeun**. Rien ne se lit pendant les trois premières semaines
-(jusqu'au 19 décembre : le plan commence le samedi 28 novembre) : la balance monte d'un à trois kilos d'eau et de glycogène, ce n'est pas
+(jusqu'au 23 décembre : le plan commence le mercredi 2 décembre) : la balance monte d'un à trois kilos d'eau et de glycogène, ce n'est pas
 du gras. Ensuite, dès quatre pesées, la Batcave calcule la pente : trop lente (moins de la moitié
 du rythme visé), elle propose **+150 kcal**, soit +40 g de riz cru au dîner ; trop rapide
 (au-delà de 0,5 % du poids par semaine — ≈ 0,32 kg à 64 kg —, ou de 1,5 fois le rythme visé),
@@ -234,7 +234,7 @@ pèse plus que la carrure (Xia 2025).
 
 ## Les courses
 Le samedi à 13:30, la liste de l'onglet Courses, calculée pour le plan entier : poulet 600 g et
-viande hachée 700 g (pesés au comptoir ; 420 et 490 g avant le 28 novembre), skyr, 18 œufs (3 boîtes de 6 : les 15 de la collation, les 3 du
+viande hachée 700 g (pesés au comptoir ; 420 et 490 g avant le 27 novembre), skyr, 18 œufs (3 boîtes de 6 : les 15 de la collation, les 3 du
 dimanche midi), bananes,
 amandes, sardines ou maquereau, légumes verts surgelés, boisson d'avoine (en briks de 1 L),
 fruits rouges, galettes de riz, dattes, riz, flocons, huile d'olive, miel (un pot de 750 g toutes
@@ -247,7 +247,7 @@ leur depuis le 30 octobre : le mélange Auchan d'Alcampo, 2,85 € les 450 g.
 Depuis le 9 novembre au soir, la même liste porte aussi le soin, la santé et le ménage, en deux rayons à part
 (« Soin et santé », « Maison et ménage », 28 produits, dus pour la première fois le samedi 14) : ils ne
 touchent pas au plan de repas, et ont leurs propres postes dans le budget. Le plan de repas coûte ≈ 228 € par mois
-en caisse depuis le 28 novembre (la viande à 100 g : +17 € ; 211 € avant, les dattes à 5 € le kilo). Depuis le 12 novembre,
+en caisse depuis le 27 novembre (la viande à 100 g : +17 € ; 211 € avant, les dattes à 5 € le kilo). Depuis le 12 novembre,
 une seule enveloppe de 300 € par mois tient la nourriture, le soin, le ménage et la laverie.
 
 ## La préparation (batch cooking)

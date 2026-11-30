@@ -1,5 +1,5 @@
-/* Ouvre la Batcave avec SES DONNÉES RÉELLES (DONNEES=<fichier.json>) : le samedi 28 (jour 1, au réveil), le samedi 28 midi
-   sur téléphone et le dimanche 29 (ménage, brosses, photos). Signale erreurs, débordements, et montre « Ma journée ».
+/* Ouvre la Batcave avec SES DONNÉES RÉELLES (DONNEES=<fichier.json>) : le mercredi 2 décembre (jour 1, au réveil ; 30
+   novembre : avant, le samedi 28), le mercredi 2 midi sur téléphone et le dimanche 6 (ménage, brosses, photos du départ). Signale erreurs, débordements, et montre « Ma journée ».
    Puis compare, pour chaque jour du pas à pas embarqué, sa grille d'origine à la grille vivante de la Batcave. */
 import { chromium } from 'playwright';
 import fs from 'fs';
@@ -7,7 +7,7 @@ const seed = JSON.parse(fs.readFileSync(process.env.DONNEES, 'utf8'));
 console.log('clés réelles chargées :', Object.keys(seed).length);
 const b = await chromium.launch();
 let errs = 0;
-for(const [w, h, quand, voir] of [[1440, 900, '2026-11-28T05:25:00+01:00', 'jour1'], [390, 844, '2026-11-28T12:00:00+01:00', ''], [390, 844, '2026-11-29T15:00:00+01:00', 'dimanche']]){
+for(const [w, h, quand, voir] of [[1440, 900, '2026-12-02T05:25:00+01:00', 'jour1'], [390, 844, '2026-12-02T12:00:00+01:00', ''], [390, 844, '2026-12-06T15:00:00+01:00', 'dimanche']]){
   const ctx = await b.newContext({viewport:{width:w,height:h}, timezoneId:'Europe/Madrid', locale:'fr-FR'});
   await ctx.addInitScript(() => { window.claude = undefined; });
   await ctx.addInitScript(x => { Object.keys(x).forEach(k => localStorage.setItem(k, JSON.stringify(x[k]))); }, seed);

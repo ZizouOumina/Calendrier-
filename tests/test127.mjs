@@ -64,7 +64,9 @@ async function ouvrir(quand){
   return { ctx, page, fr };
 }
 const pousser = async (fr, page) => { await fr.evaluate(() => document.getElementById('gcal-pousser').click()); await page.waitForTimeout(900); };
-const JOUR = '2026-12-02';   /* le mercredi 2 décembre, demain du mardi 1er : poussé en entier */
+/* 30 novembre : jour 1 au mercredi 2 décembre -- le mardi 1er est avant le programme, où rien n'est envoyé (pousserRappels) :
+   le mardi de référence passe au 15, comme dans test52, et son lendemain, le mercredi 16, a la même grille que le 2. */
+const JOUR = '2026-12-16';   /* le mercredi 16 décembre, demain du mardi 15 : poussé en entier */
 
 /* l'état du jour dans l'agenda simulé, et le relevé de la Batcave */
 const etat = fr => fr.evaluate(j => {
@@ -93,11 +95,11 @@ const corrompre = (fr, autreConsigne) => fr.evaluate(([j, autre]) => {
 for(const [titre, autre] of [['1) La douche, « déjà envoyée », visait l\'événement du brossage', false],
                              ['2) Même chose, la consigne de la douche ayant changé entre-temps', true]]){
   console.log('\n== ' + titre + ' ==');
-  const { ctx, page, fr } = await ouvrir('2026-12-01T06:30:00+01:00');
+  const { ctx, page, fr } = await ouvrir('2026-12-15T06:30:00+01:00');
   await fr.evaluate(() => document.getElementById('gcal-toggle').click());
   await page.waitForTimeout(900);
   const avant = await etat(fr);
-  ok(avant.faux.length === 0 && avant.douche.join() === '20:45' && avant.brossage.join() === '21:30', 'premier envoi : chaque bloc du mercredi 2 a son événement (' + avant.n + ' pour ' + avant.blocs + ' blocs)');
+  ok(avant.faux.length === 0 && avant.douche.join() === '20:45' && avant.brossage.join() === '21:30', 'premier envoi : chaque bloc du mercredi 16 a son événement (' + avant.n + ' pour ' + avant.blocs + ' blocs)');
   const c = await corrompre(fr, autre);
   ok(c.id && c.douche !== c.brossage, 'le relevé corrompu : ' + c.douche + ' (douche) et ' + c.brossage + ' (brossage) visent le même événement, celui de la douche a disparu');
   await pousser(fr, page);

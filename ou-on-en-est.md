@@ -1,5 +1,46 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 30 novembre, le soir — le jour 1 au mercredi 2 décembre (verrou levé par lui, après rappel), le snus et le sommeil
+> **Ses mots** : malade depuis le week-end (gorge, tête, ventre) ; le centro de salud, deux minutes : Algidol (paracétamol
+> 650 mg, codéine 10 mg, vitamine C ; un sachet toutes les 4 à 6 h, 6 au plus par jour), pas d'antibiotique. Puis « je veux
+> me brusquer, pour les snus et le sommeil, je peux le faire quitte à galérer quelques jours. on décale le premier jour de
+> la batcave et de tout tout tout le mercredi, demain j'ai plein de trucs à faire qui ne sont pas des choses de l'école ».
+> Le verrou lui a été rappelé ; sa réponse : « décale. ». Puis : « quand j'ai une envie je fais comment. et je me lève à
+> quelle heure demain » (réponse : une envie dure cinq minutes — de l'eau, un chewing-gum sans sucre, bouger, jamais « une
+> seule » ; demain, debout à 09:00 au plus tard, pas de sieste, au lit à 21:35, mercredi 05:20).
+> **Le verrou** : posé par lui le 24, levé le 26 (« une dernière fois »), levé encore le 30, en connaissance de cause. Il
+>   est **reposé sur le mercredi 2 décembre** : s'il redemande, on lui rappelle le verrou et la ligne du jour ; il tranche.
+> **Le recalage** : `PROGRAMME_DEBUT`, `MUSCU_DEBUT`, `HORIZON_DEFAUT` (et l'horizon enregistré au 28 qui suit) = 2
+>   décembre ; la séance de référence le jeudi 3 (le mercredi est off en salle) — elle n'est plus écrite à une date :
+>   `SEANCE_REFERENCE_TEXTE` suit `jourMaximums` ; demi-volume jusqu'au mercredi 16 ; retests les lundis 28 décembre, 1er
+>   février, 8 mars. Le mois d'espagnol du mercredi 2 décembre au vendredi 1er janvier, un mois pile ; l'e-commerce le
+>   samedi 2 janvier ; quatre épreuves (6, 13, 20, 27 décembre). `ANCRE_DIMANCHE` au 6 décembre (`ancre-dimanche-v7` :
+>   photos et pesée de départ, brosse à dents ; photos les 3 janvier, 31 janvier, 28 février) ; bilan peau le 28 février.
+>   Saison de 187 jours, +0,30 kg par semaine ; la boucle des calories muette jusqu'au 23 décembre. Schéma 74.
+> **Le snus** : il en reprenait (« je mets des pochettes de nicotine ») ; arrêt net le 30 au soir. `snus-arret-v5` : le
+>   compteur repart du mardi 1er (0 jour jusque-là) ; une rechute notée après ne bouge pas ; une horloge d'avant le 30 n'y
+>   touche pas (le drapeau attend).
+> **La veille, mardi 1er** : réveil à 09:00 au plus tard, pas de sieste (la micro-sieste a sa consigne datée, et le plan
+>   du jour ne la liste plus avant le jour 1). Le plan du jour dit le batch de 19:10 (les boîtes de mercredi à samedi) et,
+>   si les courses du samedi 28 n'ont pas eu lieu, ce qu'il demande (400 g de poulet, 400 g de viande hachée, 500 g de
+>   pâtes, 320 g de brocoli et d'épinards, 9 œufs) ; le sac du JJB, 100 € pour le club, le coucher.
+> **Le jour 1, mercredi 2** : le premier JJB depuis la pause (encore malade : pas de tatami ; sinon la licence et décembre) ;
+>   le déjeuner et le dîner : la boîte, sinon un repas simple (consigne « ensuite » : l'ordinaire d'abord, puis ce que le
+>   jour ajoute ; l'onglet Repas le dit) ; le cuestionario 3 et les láminas 3 d'Anatomía à 17:30 : la matinée pour eux.
+> **Le rattrapage** (`plan.py`, régénéré) : 24 jours, du 2 au 25 décembre, 70 temas — 14 faits le 6 décembre, 36 le 13,
+>   54 le 20, 70 le 25. Antropología 4, Anatomía 10.1 à 13.2 et Biología 10 à 12, que les échéances des 28-30 novembre
+>   réclamaient, rentrent dans la file ; l'actividad 1 d'Antropología (avant le 30) : à regarder sur Canvas. Après le 25,
+>   la révision d'examen prend les blocs d'étude (le 28 : « Anatomía I, J-10 »).
+> **Les pages** : le guide (54 jours, 8 semaines ; « 1er » dans les dates), Ta semaine type, Ta journée pas à pas (cases
+>   v6, vides : u12 la veille, u11 la référence du jeudi), Le plan machine (quinze dates, le snus, le médecin), Dossier
+>   E-commerce (samedi 2 janvier, semaine 1 de 30 h 10), Dossier Español (≈ 66 h de blocs, la première semaine du 2 au 8),
+>   Paliers, À quoi sert la Batcave, `programme-alimentation.md`, `programme-sport.md`, `outils/semaine/LISEZMOI.md`.
+> **Google Agenda** : mardi 1er, les 17 blocs de travail retirés (le brossage de 05:25 compris), un rappel « Debout, au plus
+>   tard 09:00 » avec les courses et le batch ; gardés : les cours, la veille du cuestionario, le batch de 19:10, la douche,
+>   l'écran off, les dents, le coucher. Mercredi 2 : dix événements réécrits au texte exact de la Batcave (le rattrapage, le
+>   JJB, les repas, les deux douches). Le reste se reconstruit à sa prochaine ouverture (son relevé date d'un autre jour 1).
+> **Tests** : à compléter.
+
 > ### Dimanche 29 novembre, le soir — programme v9 : le corps des photos et la force fonctionnelle
 > **Ses mots** : les trois mêmes photos qu'au 27 (la plage retouchée, l'affiche en studio, l'affiche assise), puis « je veux
 > un corps comme ça, donc ajuste le programme d'alimentation et d'entraînement, je veux avoir une très bonne force
