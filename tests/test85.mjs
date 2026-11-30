@@ -64,12 +64,16 @@ const CHARNIERES = [
      decembre. Du 23 au 27, les vacances de Noel : la periode se lit « vacances » (ces jours gardent leurs blocs
      d'espagnol) ; le lundi 28 decembre, premier jour sans phase, est en vacances lui aussi. Le vendredi 27 novembre, la
      veille, est encore hors phase. */
-  ['la veille du jour 1',       '2026-11-27', null],
-  ['jour 1, mois repris',       '2026-11-28', 'es-1-reprise'],
-  ['fin novembre, mois repris', '2026-11-29', 'es-1-reprise'],
-  ['dans le mois repris',       '2026-12-02', 'es-1-reprise'],
+  /* 30 novembre : le jour 1 au mercredi 2 decembre (« décale. ») -- un mois pile, du mercredi 2 decembre au vendredi 1er
+     janvier. Du 23 decembre au 1er janvier, les vacances de Noel : la periode se lit « vacances » (ces jours gardent leurs
+     blocs d'espagnol) ; le samedi 2 janvier, premier jour sans phase, est en vacances lui aussi. Le mardi 1er decembre, la
+     veille, est encore hors phase ; le premier dimanche du mois est le 6. */
+  ['la veille du jour 1',       '2026-12-01', null],
+  ['jour 1, mois repris',       '2026-12-02', 'es-1-reprise'],
+  ['le premier dimanche, mois repris', '2026-12-06', 'es-1-reprise'],
+  ['dans le mois repris',       '2026-12-09', 'es-1-reprise'],
   ['dernier jour de cours du mois repris','2026-12-22', 'es-1-reprise'],
-  ['premier jour sans phase, en vacances', '2026-12-28', 'vacances'],
+  ['premier jour sans phase, en vacances', '2027-01-02', 'vacances'],
   ['pendant les vacances',      '2026-12-30', 'vacances'],
   ['en mode partiels',          '2027-01-19', 'partiels'],
   ['apres les partiels',        '2027-02-08', null],
@@ -141,8 +145,10 @@ console.log('\n== 276) Les 182 jours, un par un : la grille ne trébuche jamais 
      19 novembre : du vendredi 20 novembre au samedi 19 decembre (30 jours aussi)
      24 novembre : du mardi 24 novembre au mercredi 23 decembre -- 29 jours de periode, le 23 se lisant « vacances »
      26 novembre : du samedi 28 novembre au dimanche 27 decembre -- 25 jours de periode (28 novembre → 22 decembre) ; les
-     cinq derniers, du 23 au 27, se lisent « vacances » et gardent leurs blocs d'espagnol */
-  ok(bilan.phases['es-1'] === 55 && bilan.phases['es-1-reprise'] === 25 && bilan.phases['es-2'] === undefined, 'es-1 sur 55 jours (14 septembre → 7 novembre), le mois repris sur 25 jours de période (28 novembre → 22 décembre ; du 23 au 27, les vacances gardent leurs blocs d\'espagnol) (obtenu ' + bilan.phases['es-1'] + ' / ' + bilan.phases['es-1-reprise'] + ' / ' + bilan.phases['es-2'] + ')');
+     cinq derniers, du 23 au 27, se lisent « vacances » et gardent leurs blocs d'espagnol
+     30 novembre : du mercredi 2 decembre au vendredi 1er janvier -- 21 jours de periode (2 → 22 decembre) ; les dix
+     derniers, du 23 decembre au 1er janvier, se lisent « vacances » et gardent leurs blocs d'espagnol */
+  ok(bilan.phases['es-1'] === 55 && bilan.phases['es-1-reprise'] === 21 && bilan.phases['es-2'] === undefined, 'es-1 sur 55 jours (14 septembre → 7 novembre), le mois repris sur 21 jours de période (2 → 22 décembre ; du 23 décembre au 1er janvier, les vacances gardent leurs blocs d\'espagnol) (obtenu ' + bilan.phases['es-1'] + ' / ' + bilan.phases['es-1-reprise'] + ' / ' + bilan.phases['es-2'] + ')');
   ok(bilan.phases['partiels'] > 0, 'le mode partiels occupe ' + bilan.phases['partiels'] + ' jours de janvier');
   /* La revision est la seule constante du programme : elle ne depend pas de la phase.
      Sur 182 jours moins les 15 de vacances et le regime de partiels, elle reste massive. */

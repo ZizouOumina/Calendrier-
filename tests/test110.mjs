@@ -105,7 +105,9 @@ console.log('\n== 412) Feuilles de saisie et thème pur noir ==');
   });
   ok(r.theme === 'noir' && /rgb\(0, 0, 0\)/.test(r.bg), 'thème pur noir : fond ' + r.bg);
   ok(r.bouton === '⚫', 'le bouton de thème le dit : ' + r.bouton);
-  ok(r.align === 'flex-end' && r.radius === '18px' && r.poignee && r.poigneeVisible, 'sur iPhone, la clôture monte du bas, coins arrondis en haut, avec sa poignée');
+  /* 30 novembre : le Chromium des tests (158, Playwright 1.63) écrit la valeur calculée de « align-items: flex-end »
+     « flow-end » (vérifié sur un simple div flex) ; les versions d'avant écrivaient « flex-end ». Même règle CSS, même bas. */
+  ok(/^(flex-end|flow-end)$/.test(r.align) && r.radius === '18px' && r.poignee && r.poigneeVisible, 'sur iPhone, la clôture monte du bas, coins arrondis en haut, avec sa poignée (' + r.align + ')');
   /* balayage vers le bas : la feuille se ferme */
   const box = await page.frameLocator('#f').locator('#cloture-overlay .overlay-panel').boundingBox();
   const fermee = await fr.evaluate(() => new Promise(res => {

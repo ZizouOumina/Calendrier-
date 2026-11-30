@@ -27,9 +27,9 @@ console.log('\n== 400) Un seul numéro de schéma ==');
 {
   const { ctx, fr } = await ouvrir('2026-09-28T10:00:00+02:00');
   const r = await fr.evaluate(() => ({ s: window.__bcSchema(), m: window.__bcDrapeaux(), fini: window.__bcInitFini === true }));
-  ok(r.s.attendu === 73 && r.s.enregistre === 73, 'batcave-schema écrit au démarrage : ' + r.s.enregistre + ' (attendu ' + r.s.attendu + ')');
+  ok(r.s.attendu === 74 && r.s.enregistre === 74, 'batcave-schema écrit au démarrage : ' + r.s.enregistre + ' (attendu ' + r.s.attendu + ')');
   ok(r.m.length === 0, 'toutes les migrations ont posé leur drapeau au premier chargement (manquants : ' + (r.m.join(', ') || 'aucun') + ')');
-  ok(await lire(fr, 'batcave-schema') === 73, 'la clé batcave-schema vaut 73 (les brosses de douche et l\'ancre du dimanche 29, le 24 novembre)');
+  ok(await lire(fr, 'batcave-schema') === 74, 'la clé batcave-schema vaut 74 (30 novembre : l\'ancre du dimanche 6 décembre, ancre-dimanche-v7, et l\'arrêt du snus au 1er décembre, snus-arret-v5)');
   ok(r.fini, 'le second temps du démarrage (les autres onglets) est terminé');
   await ctx.close();
 }
@@ -55,9 +55,10 @@ console.log('\n== 401) Santé de la Batcave : six contrôles, un relevé qui ne 
      18 novembre : jour 1 au jeudi 19 -- clôture du samedi 14, cinq jours avant.
      19 novembre : jour 1 au vendredi 20 -- clôture du dimanche 15, cinq jours avant.
      24 novembre : jour 1 au mardi 24 -- clôture du jeudi 19, cinq jours avant.
-     26 novembre : jour 1 au samedi 28 (« une derniere fois ») -- clôture du lundi 23, cinq jours avant. */
-  const seed = {'batcave-journal-2026-11-23': {sommeil:'7', cloture:'21:20'}};   /* 26 novembre : le jour 1 au samedi 28, la derniere cloture cinq jours avant */
-  const { ctx, page, fr } = await ouvrir('2026-11-28T10:00:00+01:00', seed);
+     26 novembre : jour 1 au samedi 28 (« une derniere fois ») -- clôture du lundi 23, cinq jours avant.
+     30 novembre : jour 1 au mercredi 2 décembre -- clôture du vendredi 27 novembre, cinq jours avant. */
+  const seed = {'batcave-journal-2026-11-27': {sommeil:'7', cloture:'21:20'}};   /* 30 novembre : le jour 1 au mercredi 2 decembre, la derniere cloture cinq jours avant */
+  const { ctx, page, fr } = await ouvrir('2026-12-02T10:00:00+01:00', seed);
   const r = await fr.evaluate(() => ({ vide: window.__bcAppVide(), sante: window.__bcSante().filter(c => !c.ok).map(c => c.id), releve: document.getElementById('bc-sante').hidden, txt: document.querySelector('#bc-sante .v').textContent }));
   ok(r.vide === false, 'une clôture suffit : l\'appli n\'est plus neuve');
   ok(r.sante.join(',') === 'sauvegarde,exercice,cloture', 'trois défauts : aucune sauvegarde, aucun exercice, clôture vieille de 5 jours (' + r.sante.join(', ') + ')');
@@ -166,10 +167,12 @@ console.log('\n== 403) Les bornes de saisie et l\'annulation d\'un geste ==');
 console.log('\n== 404) Le rappel de clôture part dans l\'agenda, et disparaît une fois la journée close ==');
 {
   /* le lundi 28 est passé avant le jour 1 : on lit le lundi 5 et le mardi 6 */
-  const { ctx, fr } = await ouvrir('2026-11-30T10:00:00+01:00');   /* 24 novembre : le lundi 30 et le mardi 1er decembre (jour 1 au mardi 24) ; 18 novembre : le lundi 23 et le mardi 24 (jour 1 au jeudi 19) ; 11 novembre : le lundi 16 et le mardi 17 (jour 1 au jeudi 12) ; 31 octobre : le lundi 2 et le mardi 3 (jour 1 au dimanche 1er) ; 12 octobre : un lundi et un mardi du programme (jour 1 au mardi 13) ; 19 octobre : le 26 et le 27 (jour 1 au mardi 20) */
+  /* 30 novembre : jour 1 au mercredi 2 décembre -- le lundi 30 et le mardi 1er sont avant lui, le mardi 8 est férié : on lit
+     le lundi 14 et le mardi 15 décembre, un lundi et un mardi ordinaires */
+  const { ctx, fr } = await ouvrir('2026-12-14T10:00:00+01:00');   /* 24 novembre : le lundi 30 et le mardi 1er decembre (jour 1 au mardi 24) ; 18 novembre : le lundi 23 et le mardi 24 (jour 1 au jeudi 19) ; 11 novembre : le lundi 16 et le mardi 17 (jour 1 au jeudi 12) ; 31 octobre : le lundi 2 et le mardi 3 (jour 1 au dimanche 1er) ; 12 octobre : un lundi et un mardi du programme (jour 1 au mardi 13) ; 19 octobre : le 26 et le 27 (jour 1 au mardi 20) */
   const r = await fr.evaluate(() => ({
-    lun: window.__bcRappels('2026-11-30').filter(b => b.cle === 'cloture')[0],
-    mar: window.__bcRappels('2026-12-01').filter(b => b.cle === 'cloture')[0],
+    lun: window.__bcRappels('2026-12-14').filter(b => b.cle === 'cloture')[0],
+    mar: window.__bcRappels('2026-12-15').filter(b => b.cle === 'cloture')[0],
     avant: window.__bcRappels('2026-09-20').filter(b => b.cle === 'cloture').length,
     ete: window.__bcRappels('2027-07-05').filter(b => b.cle === 'cloture').length
   }));

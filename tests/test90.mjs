@@ -131,10 +131,11 @@ for (const [d, nom, du] of [['2026-09-20','dim. 20 sept (avant l\'ancre)',false]
                             ['2026-11-08','dim. 8 nov (avant l\'ancre)',false],
                             ['2026-11-15','dim. 15 nov (l\'ancienne ancre, la veille du jour 1)',false],
                             ['2026-11-22','dim. 22 nov (l\'ancienne ancre, avant le jour 1)',false],
-                            ['2026-11-29','dim. 29 nov (la première)',true],
-                            ['2026-12-27','dim. 27 déc (l\'ancien rythme)',false],
-                            ['2027-02-14','dim. 14 févr',false],
-                            ['2027-02-21','dim. 21 févr',true]]) {   /* 24 novembre : jour 1 au mardi 24 -- l'ancre au dimanche 29 (ancre-dimanche-v6) : la brosse neuve le 29, puis le 21 fevrier */
+                            ['2026-11-29','dim. 29 nov (l\'ancienne ancre, avant le jour 1)',false],
+                            ['2026-12-06','dim. 6 déc (la première)',true],
+                            ['2027-01-03','dim. 3 janv (l\'ancien rythme)',false],
+                            ['2027-02-21','dim. 21 févr',false],
+                            ['2027-02-28','dim. 28 févr',true]]) {   /* 24 novembre : jour 1 au mardi 24 -- l'ancre au dimanche 29 (ancre-dimanche-v6) : la brosse neuve le 29, puis le 21 fevrier. 30 novembre : jour 1 au mercredi 2 decembre -- l'ancre au dimanche 6 (ancre-dimanche-v7) : la brosse neuve le 6, puis le 28 fevrier */
   const { ctx, fr } = await jour(d + 'T09:00:00+02:00');
   const l = await duJour(fr);
   ok(l.some(t => /Brosse à dents/.test(t)) === du, nom + ' : brosse ' + (du ? 'due' : 'pas due'));
@@ -168,16 +169,20 @@ for (const [d, nom, pesee, photos, shamp] of [['2026-09-20','dim. 20 sept (avant
                                               ['2026-11-01','dim. 1er nov',true,false,false],
                                               ['2026-11-15','dim. 15 nov (la veille du jour 1)',true,false,false],
                                               ['2026-11-22','dim. 22 nov (l\'ancienne ancre, avant le jour 1)',true,false,false],
-                                              ['2026-11-29','dim. 29 nov (l\'ancre : le point de départ)',true,true,false],
+                                              ['2026-11-29','dim. 29 nov (l\'ancienne ancre, avant le jour 1)',true,false,false],
+                                              ['2026-12-06','dim. 6 déc (l\'ancre : le point de départ)',true,true,false],
                                               ['2026-12-13','dim. 13 déc (le rideau, pas les photos)',true,false,false],
                                               ['2026-12-20','dim. 20 déc',true,false,false],
-                                              ['2026-12-27','dim. 27 déc',true,true,false],
+                                              ['2026-12-27','dim. 27 déc',true,false,false],
+                                              ['2027-01-03','dim. 3 janv',true,true,false],
                                               ['2027-01-10','dim. 10 janv',true,false,false],
                                               ['2027-01-17','dim. 17 janv',true,false,false],
-                                              ['2027-01-24','dim. 24 janv',true,true,false],
+                                              ['2027-01-24','dim. 24 janv',true,false,false],
+                                              ['2027-01-31','dim. 31 janv',true,true,false],
                                               ['2027-02-07','dim. 7 févr',true,false,false],
                                               ['2027-02-14','dim. 14 févr',true,false,false],
-                                              ['2027-02-21','dim. 21 févr (le bilan peau)',true,true,false],   /* 24 novembre : l'ancre au dimanche 29 -- photos les 29 novembre, 27 decembre, 24 janvier et 21 fevrier */
+                                              ['2027-02-21','dim. 21 févr',true,false,false],
+                                              ['2027-02-28','dim. 28 févr (le bilan peau)',true,true,false],   /* 24 novembre : l'ancre au dimanche 29 -- photos les 29 novembre, 27 decembre, 24 janvier et 21 fevrier. 30 novembre : jour 1 au mercredi 2 decembre, l'ancre au dimanche 6 (ancre-dimanche-v7) -- photos les 6 decembre, 3 janvier, 31 janvier et 28 fevrier (BILAN_PEAU_ISO) */
                                               ['2026-09-14','lun. 14 (muscu)',false,false,true],
                                               ['2026-09-15','mar. 15 (muscu)',false,false,true],
                                               ['2026-09-16','mer. 16 (repos)',false,false,false],
@@ -210,13 +215,14 @@ for (const [d, nom, du] of [['2026-09-20','dim. 20 sept (avant l\'ancre)',false]
                             ['2026-10-18','dim. 18 oct',false],
                             ['2026-11-15','dim. 15 nov (la veille du jour 1)',false],
                             ['2026-11-22','dim. 22 nov (l\'ancienne ancre, avant le jour 1)',false],
-                            ['2026-11-29','dim. 29 nov',true],
-                            ['2026-12-06','dim. 6 déc',false],
-                            ['2026-12-13','dim. 13 déc',true],
-                            ['2026-12-20','dim. 20 déc',false],
-                            ['2026-12-27','dim. 27 déc',true],
-                            ['2027-02-14','dim. 14 févr',false],
-                            ['2027-02-21','dim. 21 févr',true],   /* 24 novembre : l'ancre au dimanche 29 (jour 1 au mardi 24) */
+                            ['2026-11-29','dim. 29 nov (l\'ancienne ancre, avant le jour 1)',false],
+                            ['2026-12-06','dim. 6 déc',true],
+                            ['2026-12-13','dim. 13 déc',false],
+                            ['2026-12-20','dim. 20 déc',true],
+                            ['2026-12-27','dim. 27 déc',false],
+                            ['2027-02-14','dim. 14 févr',true],
+                            ['2027-02-21','dim. 21 févr',false],
+                            ['2027-02-28','dim. 28 févr',true],   /* 24 novembre : l'ancre au dimanche 29 (jour 1 au mardi 24). 30 novembre : l'ancre au dimanche 6 decembre (jour 1 au mercredi 2) */
                             ['2026-09-14','lun. 14',false],
                             ['2026-09-19','sam. 19',false]]) {
   const { ctx, fr } = await jour(d + 'T09:00:00+02:00');
@@ -231,7 +237,7 @@ for (const [d, nom, du] of [['2026-09-20','dim. 20 sept (avant l\'ancre)',false]
   await ctx.close();
 }
 {
-  const { ctx, fr } = await jour('2026-11-29T09:00:00+01:00');
+  const { ctx, fr } = await jour('2026-12-06T09:00:00+01:00');   /* 30 novembre : le premier dimanche d'ongles, le 6 decembre */
   const t = (await duJour(fr)).find(x => /Ongles/.test(x)) || '';
   ok(/mains/.test(t) && /pieds les dimanches de photo/.test(t),
      'le libellé porte la règle : « ' + t.trim() + ' »');

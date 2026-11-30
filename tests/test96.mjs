@@ -319,7 +319,7 @@ console.log('\n== 303) Trois créneaux par semaine, lus dans la grille ==');
 console.log('\n== 304) Le compteur de la semaine ==');
 {
   const seed = {'batcave-appro': {seq:1, liste:[
-    {id:'a1', sujet:'Anatomía I T1 · homéostasie', matiere:'Anatomía I', tema:'1', nom:'homéostasie', date:'2026-12-23', notes:[]}
+    {id:'a1', sujet:'Anatomía I T1 · homéostasie', matiere:'Anatomía I', tema:'1', nom:'homéostasie', date:'2026-12-30', notes:[]}
   ]}};
   /* 21 octobre au matin : jour 1 au jeudi 22 -- le mercredi 21 tombe avant le programme, la
      semaine lue devient celle du 26 (mercredi 28, samedi 31).
@@ -337,13 +337,16 @@ console.log('\n== 304) Le compteur de la semaine ==');
      la semaine lue devient celle du 7 decembre (mercredi 9, samedi 12).
      26 novembre, le soir : le jour 1 au samedi 28 (« une derniere fois ») -- le rattrapage va jusqu'au lundi 21 decembre et
      prend tous les Approfondir d'ici la (aucun creneau du 28 novembre au 21 decembre) ; la semaine lue devient celle du
-     21 decembre (mercredi 23 a 13:00, samedi 26 a 09:00 et 10:00). */
-  const { ctx, fr, page } = await ouvrir('2026-12-26T12:00:00+01:00', seed);
+     21 decembre (mercredi 23 a 13:00, samedi 26 a 09:00 et 10:00).
+     30 novembre : jour 1 au mercredi 2 décembre — le rattrapage va jusqu'au vendredi 25 et prend l'Approfondir du mercredi
+     23 ; la semaine lue devient celle du 28 décembre (mercredi 30 à 13:00, samedi 2 janvier à 09:00 et 10:00), samedi 2 à
+     12:00. */
+  const { ctx, fr, page } = await ouvrir('2027-01-02T12:00:00+01:00', seed);
   await fr.evaluate(() => document.querySelector('.nav-btn[data-page="etudes"]').click());
   await page.waitForTimeout(250);
   const v = await fr.evaluate(() => ({
     note: document.getElementById('appro-note').textContent,
-    bil: window.__bcBilanAppro(['2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-27'], 12*60)
+    bil: window.__bcBilanAppro(['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'], 12*60)
   }));
   ok(v.bil.creneaux === 3 && v.bil.saisis === 1, 'trois créneaux écoulés, un sujet écrit (' + v.bil.creneaux + '/' + v.bil.saisis + ')');
   ok(/1\/3 créneaux cette semaine/.test(v.note), 'et le panneau l\'affiche : ' + v.note);
@@ -351,9 +354,9 @@ console.log('\n== 304) Le compteur de la semaine ==');
   /* Même samedi à 10:30 : depuis la salle à 07:00 (30 octobre), Approfondir va de 09:00 à 11:20 --
      la séance de 09:00 s'est terminée à 10:00, celle de 10:00 court jusqu'à 11:00 : elle est EN
      COURS, elle ne compte pas encore. Mercredi + une séance. */
-  const onze = await fr.evaluate(() => window.__bcBilanAppro(['2026-12-23','2026-12-26'], 10*60 + 30).creneaux);
+  const onze = await fr.evaluate(() => window.__bcBilanAppro(['2026-12-30','2027-01-02'], 10*60 + 30).creneaux);
   ok(onze === 2, 'à 10:30, la séance en cours ne compte pas encore comme ratée (' + onze + ')');
-  const dix = await fr.evaluate(() => window.__bcBilanAppro(['2026-12-23','2026-12-26'], 9*60 + 30).creneaux);
+  const dix = await fr.evaluate(() => window.__bcBilanAppro(['2026-12-30','2027-01-02'], 9*60 + 30).creneaux);
   ok(dix === 1, 'à 09:30, aucune des deux séances du samedi n\'est finie (' + dix + ')');
   await ctx.close();
 }
@@ -476,11 +479,13 @@ console.log('\n== 308) Les notes 0-3 entrent dans la revue du dimanche ==');
      programme (le mercredi 30 tombe avant le jour 1 du jeudi 1er octobre). */
   const seed = {'batcave-appro': {seq:2, liste:[
     {id:'a1', sujet:'Anatomía I T1 · homéostasie', matiere:'Anatomía I', tema:'1', nom:'homéostasie',
-     date:'2026-12-23', notes:[{lag:7, n:1, d:'2026-12-27'}]},
+     date:'2026-12-30', notes:[{lag:7, n:1, d:'2027-01-03'}]},
     {id:'a2', sujet:'Anatomía I T4 · le tissu osseux', matiere:'Anatomía I', tema:'4', nom:'le tissu osseux',
-     date:'2026-12-26', notes:[]}
+     date:'2027-01-02', notes:[]}
   ]}};
-  const { ctx, fr } = await ouvrir('2026-12-27T20:00:00+01:00', seed)   /* 31 octobre : la semaine du 2 novembre ; 11 novembre : celle du 16 ; 18 novembre : celle du 23 (le mercredi 18 est avant le jour 1) ; 26 novembre : celle du 7 decembre (le rattrapage prend l'Approfondir du samedi 28) ; 26 novembre, le soir (jour 1 au samedi 28) : celle du 21 decembre (le rattrapage prend les Approfondir jusqu'au 21) */;
+  /* 30 novembre : jour 1 au mercredi 2 décembre — le rattrapage prend l'Approfondir du mercredi 23 : la semaine du 28
+     décembre (mercredi 30, samedi 2 janvier), revue du dimanche 3 janvier. */
+  const { ctx, fr } = await ouvrir('2027-01-03T20:00:00+01:00', seed)   /* 31 octobre : la semaine du 2 novembre ; 11 novembre : celle du 16 ; 18 novembre : celle du 23 (le mercredi 18 est avant le jour 1) ; 26 novembre : celle du 7 decembre (le rattrapage prend l'Approfondir du samedi 28) ; 26 novembre, le soir (jour 1 au samedi 28) : celle du 21 decembre (le rattrapage prend les Approfondir jusqu'au 21) */;
   const c = await fr.evaluate(() => window.__bcConstats());
   const ligne = c.find(x => /🔬/.test(x)) || '';
   ok(ligne, 'la revue du dimanche porte une ligne Approfondir : ' + ligne);

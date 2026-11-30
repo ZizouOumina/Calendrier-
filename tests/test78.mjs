@@ -33,7 +33,9 @@ console.log('\n== 1) Le réacteur et la cellule disent la même chose : projets 
 /* 7 novembre : le mois d'espagnol repris court jusqu'au 8 decembre -- le lundi sans phase est le 14 */
 /* 18 novembre : le mois va jusqu'au vendredi 18 decembre -- le lundi sans phase est le 21 */
 /* 24 novembre : le mois va jusqu'au mercredi 23 decembre -- le lundi sans phase est le 28 */
-for(const [d, desc] of [['2026-12-28','regime combat, projets perso au programme'],
+/* 30 novembre : jour 1 au mercredi 2 decembre, le mois va jusqu'au vendredi 1er janvier -- le premier lundi sans phase est
+   le 4 janvier (les vacances : les blocs de projets de la journee sans cours) */
+for(const [d, desc] of [['2027-01-04','regime combat, projets perso au programme'],
                         ['2027-02-15','semestre 2']]){
   const {ctx, fr} = await ouvrir({'batcave-sessions':[es(d,60)]}, d+'T21:00:00+02:00');
   const l = await legend(fr), t = await temps(fr);
@@ -84,10 +86,10 @@ console.log('\n== 3) Sans bloc de projets dans la journée, la cellule dit pourq
   await ctx.close();
 }
 {
-  const {ctx, fr} = await ouvrir({}, '2026-12-28T09:00:00+01:00');   /* 24 novembre : le mois repris finit le mercredi 23 decembre ; 18 novembre : le mois repris finit le vendredi 18 decembre ; la phase Español finit le 15 novembre (depuis le 15 octobre) ; le mois repris, le 8 decembre (7 novembre) */
+  const {ctx, fr} = await ouvrir({}, '2027-01-04T09:00:00+01:00');   /* 30 novembre : le mois repris finit le vendredi 1er janvier, le premier lundi apres lui est le 4 ; 24 novembre : le mois repris finit le mercredi 23 decembre ; 18 novembre : le mois repris finit le vendredi 18 decembre ; la phase Español finit le 15 novembre (depuis le 15 octobre) ; le mois repris, le 8 decembre (7 novembre) */
   const t = await temps(fr);
   ok(!/Español à leur place/.test(t) && /Projets perso \| 0 \| \d+ h( \d+)? au planning, sans minuteur/.test(t),
-     'le 28 décembre, la mention disparaît et la grille redonne des blocs de projets, toujours sans minuteur : ' + (t.match(/Projets perso[^|]*\|[^|]*\|[^|]*/)||[''])[0].trim());
+     'le lundi 4 janvier, la mention disparaît et la grille redonne des blocs de projets, toujours sans minuteur : ' + (t.match(/Projets perso[^|]*\|[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();
 }
 
@@ -130,14 +132,19 @@ console.log('\n== 5) Les durées s\'écrivent en heures et minutes, jamais en di
 {
   /* 15 novembre : avant le jour 1, le plan ne reproche plus la révision -- la scène se joue le lundi 23, dans le programme */
   /* 24 novembre : le lundi 23 est avant le jour 1 -- le lundi 30, meme grille (le mois d'espagnol, pas encore de JJB) */
-  const {ctx, fr} = await ouvrir({'batcave-sessions':[{id:'s1',date:'2026-11-30',
-    debut:Date.parse('2026-11-30T05:30:00+01:00'), fin:Date.parse('2026-11-30T06:25:00+01:00'),
-    duree:55, type:'cours', label:'Anatomie'}]}, '2026-11-30T21:00:00+01:00');
+  /* 30 novembre : jour 1 au mercredi 2 decembre -- le lundi 30 est avant le programme ; le lundi 7, le premier du programme
+     (le mois d'espagnol, le JJB de 10:30, le rattrapage) */
+  const {ctx, fr} = await ouvrir({'batcave-sessions':[{id:'s1',date:'2026-12-07',
+    debut:Date.parse('2026-12-07T05:30:00+01:00'), fin:Date.parse('2026-12-07T06:25:00+01:00'),
+    duree:55, type:'cours', label:'Anatomie'}]}, '2026-12-07T21:00:00+01:00');
   const t = await plan(fr), c = await temps(fr), l = await legend(fr);
   const ligne = t.split('\n').filter(x=>/Révision —/.test(x))[0] || '';
   /* 19 novembre : pas de JJB avant le 2 decembre -- le lundi 23, la matinee du club est du travail : 4 h 21 au lieu de 3 h 13.
-     26 novembre : le rattrapage du 30 donne aussi le bloc de projets de 11:20 aux revisions -- 5 h 16 */
-  ok(/Révision — 55 min sur 5 h 16 — il reste 4 h 21/.test(ligne), 'plan : ' + ligne.trim());
+     26 novembre : le rattrapage du 30 donne aussi le bloc de projets de 11:20 aux revisions -- 5 h 16
+     30 novembre : le lundi 7 decembre, le JJB de 10:30 prend la matinee -- Anki 1 (05:30), Étudier en avance (09:00) et la
+     question ouverte (13:00) : 3 h 35 dans la journee, 3 h 13 au minuteur (le guide dit la meme chose) ; 55 min faites,
+     il reste 2 h 18 */
+  ok(/Révision — 55 min sur 3 h 13 — il reste 2 h 18/.test(ligne), 'plan : ' + ligne.trim());
   ok(!/\d,\dh|\d,\d h/.test(t + c + l), 'plus une seule durée en dixièmes d\'heure sur le tableau de bord');
   ok(/55 min/.test(c), 'cellule : ' + (c.match(/Révision[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();
@@ -190,7 +197,8 @@ console.log('\n== 7) Rattrapage unique après une absence ==');
      19 novembre : jour 1 au vendredi 20 -- retour le dimanche 22, les 20 et 21 sans cloture.
      24 novembre : jour 1 au mardi 24 -- retour le jeudi 26, les 24 et 25 sans cloture.
      26 novembre : jour 1 au samedi 28 -- retour le lundi 30, les 28 et 29 sans cloture. */
-  const {ctx, page, fr} = await ouvrir({'batcave-last-open':'2026-09-16'}, '2026-11-30T10:00:00+01:00');
+  /* 30 novembre : jour 1 au mercredi 2 decembre -- retour le vendredi 4, les 2 et 3 sans cloture. */
+  const {ctx, page, fr} = await ouvrir({'batcave-last-open':'2026-09-16'}, '2026-12-04T10:00:00+01:00');
   const t = await plan(fr);
   const l = t.split('\n').filter(x=>/Absence —/.test(x))[0] || '';
   ok(/2 journées sans clôture/.test(l), 'un seul item pour toute l\'absence : ' + l.trim().slice(0, 90));

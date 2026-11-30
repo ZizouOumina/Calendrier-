@@ -23,7 +23,10 @@ async function ouvrir(quand, local){
   return { ctx, page, fr };
 }
 const local = (fr,k) => fr.evaluate(x => JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))(x) || 'null'), k);
-const MERCREDI = '2026-12-02T09:00:00+01:00';   /* 31 octobre : jour 1 au 1er novembre, tours complets des le 16 */   /* semaine 3 (jour 1 au mardi 13) : tours complets, jour off. 19 octobre : jour 1 au mardi 20, la semaine 3 commence le 2 novembre. 21 octobre : la muscu commence le 26, tours complets des le 9 novembre -- mercredi 11 */
+/* 30 novembre : jour 1 au mercredi 2 decembre -- le 2 est le jour 1 lui-meme : aucune seance n'y est encore « prevue » (le mardi
+   1er est avant le programme), et l'attendu de l'objectif sport y vaut legitimement 0. Le mercredi de lecture passe au 9, un
+   jour off de la deuxieme semaine, apres les seances prevues des 3, 5, 7 et 8. */
+const MERCREDI = '2026-12-09T09:00:00+01:00';   /* 31 octobre : jour 1 au 1er novembre, tours complets des le 16 */   /* semaine 3 (jour 1 au mardi 13) : tours complets, jour off. 19 octobre : jour 1 au mardi 20, la semaine 3 commence le 2 novembre. 21 octobre : la muscu commence le 26, tours complets des le 9 novembre -- mercredi 11 */
 /* 7 novembre : la montee en charge part de la premiere seance FAITE -- un squat le lundi 2 en
    fait la premiere ; le jeudi 19 tombe 17 jours plus tard, aux tours complets. */
 /* 18 novembre : jour 1 au jeudi 19 -- la premiere seance est ce jour-la (un Haut lourd) ; le jeudi 3 decembre, quatorze jours
@@ -51,7 +54,7 @@ console.log('\n== 271) Choisir une séance la rend cochable et la compte comme t
   const { ctx, fr, page } = await ouvrir(MERCREDI);
   await fr.evaluate(() => document.querySelector('[data-seance="Haut lourd"]').click());
   await page.waitForTimeout(250);
-  ok(await local(fr, 'batcave-sport-jour-2026-12-02') === 'Haut lourd', 'le choix est écrit dans batcave-sport-jour-<date>');
+  ok(await local(fr, 'batcave-sport-jour-2026-12-09') === 'Haut lourd', 'le choix est écrit dans batcave-sport-jour-<date>');
   ok(await fr.evaluate(() => (document.querySelector('.sport-card.today .stitle') || {}).textContent) === 'Haut lourd', 'la carte Haut lourd devient la séance du jour');
   ok(/choisie à la main/.test(await fr.evaluate(() => document.getElementById('seance-choix').innerText)), 'le bandeau signale que le choix est manuel');
   const strip = await fr.evaluate(() => document.getElementById('week-strip').innerText);
@@ -72,7 +75,8 @@ console.log('\n== 272) Le prévu du mois ignore la séance bonus ==');
   });
   ok(prevuMerc.length > 0, 'la ligne « Séances de sport tenues » existe (' + prevuMerc.slice(0, 70) + ')');
   /* 11 novembre : le mercredi 2 decembre, decembre commence -- « attendu 0,9 séance » ; l'expression prenait le
-     0 de « 0,9 » pour un zero. Seul un vrai zero (« 0 » ou « 0,0 séance ») est une faute. */
+     0 de « 0,9 » pour un zero. Seul un vrai zero (« 0 » ou « 0,0 séance ») est une faute.
+     30 novembre : lu le mercredi 9 -- quatre seances prevues avant lui dans le mois (3, 5, 7, 8 decembre). */
   ok(!/attendu\s*0(,0+)?\s*séance/.test(prevuMerc), 'la cible reste calculée sur la grille, pas sur les séances bonus (' + (prevuMerc.match(/attendu [^ ]+ séances?/) || [''])[0] + ')');
   await ctx.close();
 }
@@ -136,7 +140,7 @@ console.log('\n== 276) Revenir au plan ==');
   await page.waitForTimeout(200);
   await fr.evaluate(() => document.querySelector('.sc-annule').click());
   await page.waitForTimeout(200);
-  ok(await local(fr, 'batcave-sport-jour-2026-12-02') === null, 'la surcharge est supprimée');
+  ok(await local(fr, 'batcave-sport-jour-2026-12-09') === null, 'la surcharge est supprimée');
   ok(/Repos/.test(await fr.evaluate(() => document.getElementById('seance-choix').innerText)), 'la journée redevient un repos');
   await ctx.close();
 }

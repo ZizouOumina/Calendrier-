@@ -162,18 +162,21 @@ console.log('\n== 289) Le mode partiels passe devant, même un jour sans cours =
      28 decembre est un lundi de vacances de Noel ET en mode partiels. Les partiels passent
      devant les vacances : la semaine d'un examen, on travaille. Depuis le 23 septembre, ce
      travail est simplement la journee sans cours -- plus de grille « ciblée ». */
-  const { ctx, fr } = await ouvrir('2026-12-28T09:00:00+01:00', {'batcave-examens':{'Anatomía I':'2027-01-04'}});
+  /* 30 novembre : jour 1 au mercredi 2 decembre -- le mois d'espagnol va jusqu'au vendredi 1er janvier : le lundi 28 decembre
+     porte encore ses blocs d'espagnol. Le lundi de vacances d'apres le mois est le 4 janvier : un examen le lundi 11 ouvre
+     les partiels du 4 au 11, et le 4 est un lundi de vacances de Noel ET en mode partiels. */
+  const { ctx, fr } = await ouvrir('2027-01-04T09:00:00+01:00', {'batcave-examens':{'Anatomía I':'2027-01-11'}});
   const v = await fr.evaluate(() => ({
-    p: (window.__bcPeriode('2026-12-28') || {}).id || null, sans: window.__bcSansCours('2026-12-28'),
-    g: window.__bcGrille('monday', '2026-12-28').map(b => b[0] + ' ' + b[1]),
-    c: window.__bcCibleJour('monday', '2026-12-28')
+    p: (window.__bcPeriode('2027-01-04') || {}).id || null, sans: window.__bcSansCours('2027-01-04'),
+    g: window.__bcGrille('monday', '2027-01-04').map(b => b[0] + ' ' + b[1]),
+    c: window.__bcCibleJour('monday', '2027-01-04')
   }));
-  ok(v.p === 'partiels' && v.sans === true, 'le 28 décembre : sans cours ET en mode partiels');
+  ok(v.p === 'partiels' && v.sans === true, 'le 4 janvier : sans cours ET en mode partiels');
   ok(v.g.includes('05:30 Anki 1') && v.g.includes('09:00 Étudier en avance') && v.g.includes('13:00 Question ouverte ou autre'),
      'les vacances ne gagnent pas : la matinée de travail est là, avec le JJB du lundi (' + v.g.filter(x => /07:20|09:20|11:20/.test(x)).join(' · ') + ')');
   ok(v.g.includes('07:00 Sport') && v.g.includes('17:00 Projets perso 5') && v.g.includes('21:35 Coucher'),
      'c\'est la journée sans cours d\'un lundi : salle à 07:00, projets l\'après-midi, coucher 21:35');
-  ok(!v.g.some(x => /ciblée|Fiches de synthèse|Español/.test(x)), 'ni bloc « ciblé », ni bloc Español (la phase est finie depuis le 22 octobre)');
+  ok(!v.g.some(x => /ciblée|Fiches de synthèse|Español/.test(x)), 'ni bloc « ciblé », ni bloc Español (le mois d\'espagnol a fini le vendredi 1er janvier)');
   ok(v.c.proj === 0 && v.c.rev > 0, 'la cible du jour suit cette grille : révision ' + v.c.rev + ' min, projets sans cible (' + v.c.proj + ')');
   await ctx.close();
 }

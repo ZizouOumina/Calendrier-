@@ -44,8 +44,9 @@ console.log('\n== 1) Les paliers du plan sommeil, matin et soir ==');
      18 novembre, « on vas decaler le premier jour a demain, jeudi 19/11 » : au jeudi 19.
      19 novembre, « on commence tout demain vendredi » : au vendredi 20.
      23 novembre, « on decale tout a demain » : au mardi 24, verrouille.
-     26 novembre, « on commence tout tout tout samedi [...] une derniere fois » : au samedi 28, de nouveau verrouille. */
-  ok(debut === '2026-11-28', 'le jour 1 est le samedi 28 novembre (' + debut + ')');
+     26 novembre, « on commence tout tout tout samedi [...] une derniere fois » : au samedi 28, de nouveau verrouille.
+     30 novembre, « on décale [...] tout tout tout le mercredi », puis « décale. » : au mercredi 2 décembre, de nouveau verrouillé. */
+  ok(debut === '2026-12-02', 'le jour 1 est le mercredi 2 décembre (' + debut + ')');
   const mer = await grille(fr, '2026-10-21');
   ok(mer[0] === '07:15 ⏰ Lever' && mer.includes('07:20 Douche + préparation') && mer.includes('07:30 Petit-déjeuner + Coran (1 page)') && mer.includes('07:45 Anki 1'),
      'mercredi 21 : lever 07:15, douche, petit-déjeuner, et le premier bloc à 07:45 (' + mer.slice(0, 4).join(' · ') + ')');
@@ -71,24 +72,26 @@ console.log('\n== 1) Les paliers du plan sommeil, matin et soir ==');
   await ctx.close();
 }
 
-console.log('\n== 2) La muscu attend le samedi 28 novembre, la montée en charge part de là ==');
+console.log('\n== 2) La muscu attend le jeudi 3 décembre, la montée en charge part de là ==');
 {
   const { ctx, fr } = await ouvrir('2026-10-21T07:20:00+02:00');
   const r = await fr.evaluate(() => ({
     premier: window.__bcPremierJourSport(),
-    types: ['2026-11-21', '2026-11-23', '2026-11-24', '2026-11-26', '2026-11-28', '2026-12-03'].map(d => window.__bcTypeSport(d)),
-    f: ['2026-11-28', '2026-12-11', '2026-12-12'].map(d => window.__bcFacteurTours(d))
+    types: ['2026-11-21', '2026-11-28', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03'].map(d => window.__bcTypeSport(d)),
+    f: ['2026-12-03', '2026-12-16', '2026-12-17'].map(d => window.__bcFacteurTours(d))
   }));
   /* 11 novembre : jour 1 au jeudi 12, la salle attend le medecin jusqu'au dimanche 15 (MUSCU_DEBUT).
      18 novembre : la salle reprend avec le jour 1, le jeudi 19 (MUSCU_DEBUT) -- rien le lundi 16 ni le mardi 17.
      19 novembre : jour 1 au vendredi 20, jour sans salle -- la premiere seance est le samedi 21.
      23 novembre : jour 1 au mardi 24, jour de salle -- la premiere seance est ce mardi, le bas complet de reference.
      26 novembre : jour 1 au samedi 28, jour de salle -- la premiere seance est ce samedi, le second bas (charniere), la
-     seance de reference ; rien le samedi 21, le lundi 23, le mardi 24 ni le jeudi 26 ; le haut lourd revient le jeudi 3. */
-  ok(r.premier === '2026-11-28', 'la première séance est le samedi 28 novembre (' + r.premier + ')');
-  ok(r.types[0] === 'Off' && r.types[1] === 'Off' && r.types[2] === 'Off' && r.types[3] === 'Off' && r.types[4] === 'Bas · charnière' && r.types[5] === 'Haut lourd',
-     'du samedi 21 au jeudi 26 sans muscu, puis bas · charnière le samedi 28, haut lourd le jeudi 3 décembre : ' + r.types.join(' / '));
-  ok(r.f[0] === 0.5 && r.f[1] === 0.5 && r.f[2] === 1, 'tours × ½ du 28 novembre au 11 décembre, complets le 12 (' + r.f.join(' / ') + ')');
+     seance de reference ; rien le samedi 21, le lundi 23, le mardi 24 ni le jeudi 26 ; le haut lourd revient le jeudi 3.
+     30 novembre : jour 1 au mercredi 2 decembre, jour sans salle (le JJB) -- la premiere seance est le jeudi 3, le haut lourd,
+     la seance de reference ; rien le samedi 21 ni le samedi 28 novembre, ni le lundi 30, le mardi 1er ou le mercredi 2. */
+  ok(r.premier === '2026-12-03', 'la première séance est le jeudi 3 décembre (' + r.premier + ')');
+  ok(r.types.slice(0, 5).every(t => t === 'Off') && r.types[5] === 'Haut lourd',
+     'du samedi 21 novembre au mercredi 2 décembre sans muscu, puis haut lourd le jeudi 3 : ' + r.types.join(' / '));
+  ok(r.f[0] === 0.5 && r.f[1] === 0.5 && r.f[2] === 1, 'tours × ½ du 3 au 16 décembre, complets le 17 (' + r.f.join(' / ') + ')');
   await ctx.close();
 }
 
@@ -196,8 +199,9 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
   const pesee = r.habits.filter(h => h.id === 'core-pesee-dim')[0], lumiere = r.habits.filter(h => h.id === 'core-lumiere')[0];
   ok(pesee && !pesee.cycleSemaines && !pesee.ancre, 'la pesée tombe chaque dimanche (' + JSON.stringify(pesee) + ')');
   ok(lumiere && !lumiere.jours, 'la lumière du matin est une habitude de chaque jour (' + JSON.stringify(lumiere) + ')');
-  /* 10 novembre (v4) : le compteur part du dimanche 8, le jour ou il a vraiment arrete -- pas du jour 1 */
-  ok(r.snus && r.snus.start === '2026-11-08', 'le compteur de snus part du dimanche 8, le jour de l\'arrêt (' + JSON.stringify(r.snus) + ')');
+  /* 10 novembre (v4) : le compteur part du dimanche 8, le jour ou il a vraiment arrete -- pas du jour 1.
+     30 novembre (v5) : il reprenait le snus ; arrêt net le lundi 30 au soir, le compteur part du mardi 1er décembre. */
+  ok(r.snus && r.snus.start === '2026-12-01', 'le compteur de snus part du mardi 1er décembre, le premier jour entier sans (' + JSON.stringify(r.snus) + ')');
   await fr.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', {key:'c', bubbles:true})); });
   await page.waitForTimeout(300);
   const sac = await fr.evaluate(() => document.getElementById('cl-sac').textContent);
@@ -224,7 +228,7 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
   }));
   const pesee = r.habits.filter(h => h.id === 'core-pesee-dim')[0];
   ok(pesee && !pesee.cycleSemaines && !pesee.ancre, 'migration : la pesée enregistrée une semaine sur deux passe à chaque dimanche');
-  ok(r.snus.start === '2026-11-08' && r.snus.record === 4, 'migration : un départ ancien passe au 8 novembre, le record ne bouge pas (' + JSON.stringify(r.snus) + ')');
+  ok(r.snus.start === '2026-12-01' && r.snus.record === 4, 'migration : un départ ancien passe au 1er décembre (v5, après la v4 du 8 novembre), le record ne bouge pas (' + JSON.stringify(r.snus) + ')');
   await fr.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', {key:'c', bubbles:true})); });
   await page.waitForTimeout(300);
   const sac = await fr.evaluate(() => document.getElementById('cl-sac').textContent);
@@ -237,6 +241,13 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
   const { ctx, fr } = await ouvrir('2026-11-12T09:00:00+01:00', {'batcave-addictions': {snus:{start:'2026-11-10', record:8, log:[{id:'lg1', date:'2026-11-10', note:''}]}}});
   const snus = await fr.evaluate(() => JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))('batcave-addictions') || '{}').snus);
   ok(snus.start === '2026-11-10', 'un départ après le 8 (une rechute notée) reste tel quel (' + snus.start + ')');
+  await ctx.close();
+}
+{
+  /* 30 novembre (v5) : une rechute notée après le 1er décembre ne recule pas, le record non plus */
+  const { ctx, fr } = await ouvrir('2026-12-14T09:00:00+01:00', {'batcave-addictions': {snus:{start:'2026-12-05', record:3, log:[{id:'lg2', date:'2026-12-05', note:''}]}}});
+  const snus = await fr.evaluate(() => JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))('batcave-addictions') || '{}').snus);
+  ok(snus.start === '2026-12-05' && snus.record === 3, 'v5 : un départ après le 1er décembre (une rechute notée le 5) reste tel quel (' + JSON.stringify(snus) + ')');
   await ctx.close();
 }
 {
@@ -260,16 +271,17 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
 {
   /* 9 novembre : le traitement n'avait pas commencé ; il part du mardi 10, le bilan passe au dimanche 7 février 2027.
      15 novembre : le jour 1 au lundi 16, la premiere serie de photos le dimanche 22 -- le bilan au dimanche 14 fevrier.
-     23 novembre : le jour 1 au mardi 24, la premiere serie de photos le dimanche 29 -- le bilan au dimanche 21 fevrier. */
-  const { ctx, fr } = await ouvrir('2027-02-21T09:00:00+01:00');
+     23 novembre : le jour 1 au mardi 24, la premiere serie de photos le dimanche 29 -- le bilan au dimanche 21 fevrier.
+     30 novembre : le jour 1 au mercredi 2 décembre, la première série de photos le dimanche 6 -- le bilan au dimanche 28 février. */
+  const { ctx, fr } = await ouvrir('2027-02-28T09:00:00+01:00');
   const plan = await fr.evaluate(() => document.getElementById('dash-plan').innerText);
-  ok(/Bilan peau des 12 semaines/.test(plan), 'dimanche 21 février : le plan du jour demande le bilan peau');
+  ok(/Bilan peau des 12 semaines/.test(plan), 'dimanche 28 février : le plan du jour demande le bilan peau');
   await ctx.close();
 }
-{
-  const { ctx, fr } = await ouvrir('2027-02-14T09:00:00+01:00');
+for(const ancien of ['2027-02-14', '2027-02-21']){
+  const { ctx, fr } = await ouvrir(ancien + 'T09:00:00+01:00');
   const plan = await fr.evaluate(() => document.getElementById('dash-plan').innerText);
-  ok(!/Bilan peau/.test(plan), 'et pas un autre dimanche, ni l\'ancien 14 février');
+  ok(!/Bilan peau/.test(plan), 'et pas un autre dimanche, ni l\'ancien ' + (ancien === '2027-02-14' ? '14' : '21') + ' février');
   await ctx.close();
 }
 
@@ -300,7 +312,7 @@ console.log('\n== 7) Le rattrapage serré : retiré le 15 novembre, le jour 1 pa
     sam14a: window.__bcConsigne('Anki 1', 6, '2026-11-14', '07:20'),
     sam14b: window.__bcConsigne('Anki 2', 6, '2026-11-14', '08:20'),
     dim15: window.__bcConsigne('Projets perso matinal', 0, '2026-11-15', '05:30'),
-    dim29sim: window.__bcConsigne('Español · simulación', 0, '2026-11-29', '11:20'),
+    dim6sim: window.__bcConsigne('Español · simulación', 0, '2026-12-06', '11:20'),
     lun16: window.__bcConsigne('Anki 1', 1, '2026-11-16', '05:30'),
     fin: window.__bcConsigne('Anki 2', 2, '2026-11-24', '09:00'),
     apres: window.__bcConsigne('Anki 1', 3, '2026-11-25', '07:20')
@@ -324,7 +336,8 @@ console.log('\n== 7) Le rattrapage serré : retiré le 15 novembre, le jour 1 pa
   /* 15 novembre, « on s'en fout de cette semaine [...] recale tout sur lundi » : plus de rattrapage le samedi 14 ni le dimanche 15 */
   ok(!/Rattrapage|jour \d sur/.test(c.sam14 + c.sam14a + c.sam14b), 'samedi 14 : plus de rattrapage daté (' + c.sam14.slice(0, 60) + '…)');
   ok(!/Rattrapage|jour \d sur/.test(c.dim15), 'dimanche 15 : plus de rattrapage non plus, c\'est la veille du jour 1 (' + c.dim15.slice(0, 60) + '…)');
-  ok(/premier passage/.test(c.dim29sim) && /diagnostic/.test(c.dim29sim), 'le diagnostic d\'espagnol passe au dimanche 29, premier dimanche du mois repris');
+  /* 30 novembre : jour 1 au mercredi 2 décembre -- le premier dimanche du mois repris est le 6 */
+  ok(/premier passage/.test(c.dim6sim) && /diagnostic/.test(c.dim6sim), 'le diagnostic d\'espagnol passe au dimanche 6 décembre, premier dimanche du mois repris');
   ok(!/📚|Rattrapage/.test(c.lun16) && !/📚|Rattrapage/.test(c.fin), 'dès le lundi 16, la grille ordinaire : plus rien de daté, ni le 16 ni le 24');
   ok(!/Rattrapage/.test(c.apres), 'mercredi 25 : plus de rattrapage');
   await ctx.close();
@@ -336,19 +349,22 @@ console.log('\n== 8) Le 11 novembre au soir : la tenue de salle avec le kimono, 
      19 novembre : pas de JJB en novembre -- le premier club est le mercredi 2 decembre, la semaine pleine celle du 14.
      23 novembre : la salle reprend le mardi 24 -- le sac se lit sur la premiere semaine, du mardi 24 au lundi 30.
      26 novembre : la salle reprend le samedi 28 -- le sac se lit sur ses quatre premieres seances, du samedi 28 au jeudi 3
-     decembre (samedi 28, lundi 30, mardi 1er, jeudi 3), lu la veille du jour 1 au soir. */
-  const { ctx, fr } = await ouvrir('2026-11-27T20:00:00+01:00');
+     decembre (samedi 28, lundi 30, mardi 1er, jeudi 3), lu la veille du jour 1 au soir.
+     30 novembre : jour 1 au mercredi 2 décembre, le premier club ; la salle reprend le jeudi 3 -- le mercredi 2 n'a aucune
+     tenue de salle d'avant (pas de salle le mardi 1er, avant le programme), et le sac se lit sur les premières séances :
+     jeudi 3, samedi 5, lundi 7, et le mardi 15 (le mardi 8 est férié), lu la veille du jour 1 au soir. */
+  const { ctx, fr } = await ouvrir('2026-12-01T20:00:00+01:00');
   const c = await fr.evaluate(() => ({
     ven20: window.__bcConsigne('Retour du club', 3, '2026-12-02', '12:00'),
     lun23: window.__bcConsigne('Retour du club', 1, '2026-12-14', '12:00'),
     mer25: window.__bcConsigne('Retour du club', 3, '2026-12-16', '12:00'),
     ven27: window.__bcConsigne('Retour du club', 5, '2026-12-18', '12:00'),
     sal19: window.__bcConsigne('Trajet salle', 4, '2026-12-03', '06:40'),
-    sal21: window.__bcConsigne('Trajet salle', 6, '2026-11-28', '06:40'),
-    sal23: window.__bcConsigne('Trajet salle', 1, '2026-11-30', '06:40'),
-    sal24: window.__bcConsigne('Trajet salle', 2, '2026-12-01', '06:40')
+    sal21: window.__bcConsigne('Trajet salle', 6, '2026-12-05', '06:40'),
+    sal23: window.__bcConsigne('Trajet salle', 1, '2026-12-07', '06:40'),
+    sal24: window.__bcConsigne('Trajet salle', 2, '2026-12-15', '06:40')
   }));
-  ok(/à l'envers, avec la tenue de salle de mardi —/.test(c.ven20) && !/lundi|samedi|ce matin/.test(c.ven20.split('—')[0]), 'mercredi 2 décembre, le premier club : la tenue de mardi seulement — rien d\'avant');
+  ok(/à l'envers — jamais d'adoucissant/.test(c.ven20) && !/tenue de salle/.test(c.ven20), 'mercredi 2 décembre, le premier club : le kimono seul — aucune tenue de salle d\'avant (' + c.ven20.slice(0, 120) + '…)');
   ok(/avec la tenue de salle de mardi —/.test(c.mer25) && /avec la tenue de salle de jeudi —/.test(c.ven27), 'mercredi : celle de mardi ; vendredi : celle de jeudi');
   ok(/avec la tenue de salle de ce matin et celle de samedi —/.test(c.lun23), 'lundi 14 décembre : celle de ce matin et celle de samedi');
   ok(/jamais d'adoucissant sur le sport/.test(c.ven20), 'et jamais d\'adoucissant sur le sport');

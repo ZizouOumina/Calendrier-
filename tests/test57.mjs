@@ -38,7 +38,10 @@ const texte = (fr, sel) => fr.evaluate(s => (document.querySelector(s) || {inner
 /* 18 novembre : jour 1 au jeudi 19 -- le mardi 17 est avant le programme (l'objectif n'y attend rien) : le mardi 24 */
 /* 26 novembre : jour 1 au samedi 28 -- le mardi 24 est avant le programme (l'objectif n'y attend rien) : le mardi 1er
    decembre, premier mardi du programme ; la fenetre des quatorze jours qui le precedent suit, du 17 au 30 novembre. */
-const MARDI29 = '2026-12-01T10:00:00+01:00';   /* 31 octobre : jour 1 au dimanche 1er novembre -- le premier mardi dont les quatorze jours d'avant sont tous dans le programme */
+/* 30 novembre : jour 1 au mercredi 2 decembre -- le mardi 1er est avant le programme ; le mardi 8 est ferie (une grille sans
+   cours, une autre cible du jour) : le mardi de reference passe au 15, et la fenetre des deux semaines qui le precedent
+   (du lundi 30 novembre au dimanche 13 decembre) ne compte que les jours du programme, du mercredi 2 au dimanche 13. */
+const MARDI29 = '2026-12-15T10:00:00+01:00';   /* 31 octobre : jour 1 au dimanche 1er novembre -- le premier mardi dont les quatorze jours d'avant sont tous dans le programme */
 function sessionsMoitieDu(jours){
   const out = [];
   jours.forEach((iso, i) => {
@@ -55,7 +58,9 @@ function sessionsMoitie(){
      mardi de reference au 29, et la fenetre suit : du 14 au 27. Sans ce decalage, la
      semaine du 21 au 27 serait vide et la regle « non-usage n'est pas infidelite »
      supprimerait la proposition -- le bloc ne testerait plus rien. */
-  const jours = ['2026-11-17','2026-11-18','2026-11-19','2026-11-20','2026-11-21','2026-11-22','2026-11-23','2026-11-24','2026-11-25','2026-11-26','2026-11-27','2026-11-28','2026-11-29','2026-11-30'];
+  /* 30 novembre : du mercredi 2 au lundi 14 decembre, les jours du programme d'avant le mardi 15 (le lundi 30 et le mardi 1er
+     sont hors programme : une session ces jours-la gonflerait la fidelite d'une semaine qui ne les prevoit pas) */
+  const jours = ['2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
   jours.forEach((iso, i) => {
     const t0 = new Date(iso + 'T07:20:00+01:00').getTime();
     out.push({id:'c' + i, date: iso, type:'cours', label:'Anatomía', duree:150, debut:t0, fin:t0 + 150*60000});       /* 2,5 h sur 4-5 h */
@@ -81,11 +86,11 @@ console.log('\n== 210) Deux semaines à ~50 % : la proposition apparaît dans le
   await fr.evaluate(() => document.querySelector('[data-plan-charge-oui]').click());
   await page.waitForTimeout(250);
   const ch = await local(fr, 'batcave-charge');
-  ok(ch && ch.facteur === 0.8 && ch.depuis === '2026-12-01' && ch.jusqua === '2026-12-14', 'charge réduite de 20 % pendant deux semaines, du 1er au 14 déc. (' + JSON.stringify(ch) + ')');
+  ok(ch && ch.facteur === 0.8 && ch.depuis === '2026-12-15' && ch.jusqua === '2026-12-28', 'charge réduite de 20 % pendant deux semaines, du 15 au 28 déc. (' + JSON.stringify(ch) + ')');
   const temps2 = await texte(fr, '#dash-temps');
   ok(/\/ 4 h 2[45]/.test(temps2), 'après : cible du jour réduite de 20 % (≈ 4 h 25 au lieu de 5 h 31) (' + temps2.slice(0, 50) + ')');
   const sem = await texte(fr, '#dash-semaine');
-  ok(/Charge réduite de 20 % jusqu'au 14 déc\./.test(sem), 'la note de la semaine le dit : ' + sem.slice(0, 60));
+  ok(/Charge réduite de 20 % jusqu'au 28 déc\./.test(sem), 'la note de la semaine le dit : ' + sem.slice(0, 60));
   const objApres = await fr.evaluate(() => { document.querySelector('.nav-btn[data-page="objectifs"]').click(); const r = [...document.querySelectorAll('#obj-liste .obj-row')].find(x => /^Révision/.test(x.innerText)); return r ? r.innerText.replace(/\s+/g,' ') : ''; });
   const attenduApres = Number((objApres.match(/attendu ([\d,]+)/) || ['', '0'])[1].replace(',', '.'));
   ok(attenduAvant > 0 && attenduApres < attenduAvant, 'le rythme attendu de l\'objectif Révision baisse (' + attenduAvant + ' → ' + attenduApres + ' h), la cible du mois ne bouge pas');
@@ -99,7 +104,7 @@ console.log('\n== 211) Refuser : plus proposé cette semaine ; sans aucune sessi
   await fr.evaluate(() => document.querySelector('[data-plan-charge-non]').click());
   await page.waitForTimeout(200);
   const ch = await local(fr, 'batcave-charge');
-  ok(ch && ch.refus === '2026-11-30', 'le refus est noté pour la semaine du 30 nov. (' + JSON.stringify(ch) + ')');
+  ok(ch && ch.refus === '2026-12-14', 'le refus est noté pour la semaine du 14 déc. (' + JSON.stringify(ch) + ')');
   ok(!/réduire la cible du jour/.test(await texte(fr, '#dash-plan')), 'et la proposition disparaît');
   ok(/\/ 5 h 31/.test(await texte(fr, '#dash-temps')), 'la cible reste à 5 h 31');
   await ctx.close();
@@ -110,10 +115,11 @@ console.log('\n== 211) Refuser : plus proposé cette semaine ; sans aucune sessi
 
 console.log('\n== 212) La réduction se termine toute seule ==');
 {
-  const { ctx, fr } = await ouvrir('2026-12-01T10:00:00+01:00', {'batcave-charge': {facteur:0.8, depuis:'2026-11-24', jusqua:'2026-11-30', motif:'test'}});
+  /* 30 novembre : le mardi 1er est avant le jour 1 (aucune cible) -- le mardi 15, au lendemain d'une reduction du 1er au 14 */
+  const { ctx, fr } = await ouvrir('2026-12-15T10:00:00+01:00', {'batcave-charge': {facteur:0.8, depuis:'2026-12-01', jusqua:'2026-12-14', motif:'test'}});
   /* 30 octobre : la salle a 07:00 -- le mardi 10 novembre perd la demi-heure du trajet (5 h 40 -> 5 h 11). */
   /* 30 octobre : plus de piscine -- « Clore le cours » du mardi reprend ses quarante minutes (5 h 11 -> 5 h 31). */
-  ok(/\/ 5 h 31/.test(await texte(fr, '#dash-temps')), 'le 1er décembre, la veille passée : cible de nouveau pleine, 5 h 31 (salle à 07:00, plus de piscine)');
+  ok(/\/ 5 h 31/.test(await texte(fr, '#dash-temps')), 'le 15 décembre, la veille passée : cible de nouveau pleine, 5 h 31 (salle à 07:00, plus de piscine)');
   ok(!/Charge réduite/.test(await texte(fr, '#dash-semaine')), 'plus de mention de charge réduite');
   await ctx.close();
 }
@@ -129,8 +135,10 @@ console.log('\n== 213) Relevé OBJECTIF dans la barre ==');
      19 novembre : jour 1 au vendredi 20 -- on lit le mardi 24, quatre jours de programme a moitie de la grille. */
   /* 24 novembre : jour 1 au mardi 24 -- on lit le samedi 28, quatre jours de programme a moitie de la grille. */
   /* 26 novembre : jour 1 au samedi 28 -- on lit le samedi 5 decembre, apres quatre jours de decembre (du mardi 1er au
-     vendredi 4) a moitie de la grille. */
-  const { ctx, fr } = await ouvrir('2026-12-05T10:00:00+01:00', {'batcave-sessions': sessionsMoitie().concat(sessionsMoitieDu(['2026-12-01','2026-12-02','2026-12-03','2026-12-04']))});
+     vendredi 4) a moitie de la grille.
+     30 novembre : jour 1 au mercredi 2 -- on lit toujours le samedi 5, apres les trois jours du programme (du mercredi 2 au
+     vendredi 4) a moitie de la grille ; plus de sessions d'avant (elles tomberaient desormais apres le 5). */
+  const { ctx, fr } = await ouvrir('2026-12-05T10:00:00+01:00', {'batcave-sessions': sessionsMoitieDu(['2026-12-02','2026-12-03','2026-12-04'])});
   const r = await fr.evaluate(() => ({ txt: document.querySelector('#bc-objectif .v').textContent, titre: document.querySelector('#bc-objectif .v').title }));
   /* Lot 42 : le relevé ne montre plus un écart négatif nu (« Révision −90,7 h »), qui ne
      dit pas quoi faire, mais le réel sur l'attendu du jour. */

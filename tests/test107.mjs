@@ -30,8 +30,8 @@ console.log('\n== 265) Le jour 1 au jeudi 24, la phase Español au 23 octobre ==
   const { ctx, fr } = await ouvrir('2026-09-23T10:00:00+02:00');
   const r = await fr.evaluate(() => ({
     debut: window.__bcProgrammeDebut,
-    es23: !!window.__bcPhaseEspanol('2026-12-27'), es24: !!window.__bcPhaseEspanol('2026-12-28'),
-    es7: !!window.__bcPhaseEspanol('2026-11-07'), es8: !!window.__bcPhaseEspanol('2026-11-08'), es11: !!window.__bcPhaseEspanol('2026-11-27'), es9: !!window.__bcPhaseEspanol('2026-11-28'),
+    es23: !!window.__bcPhaseEspanol('2027-01-01'), es24: !!window.__bcPhaseEspanol('2027-01-02'),
+    es7: !!window.__bcPhaseEspanol('2026-11-07'), es8: !!window.__bcPhaseEspanol('2026-11-08'), es11: !!window.__bcPhaseEspanol('2026-12-01'), es9: !!window.__bcPhaseEspanol('2026-12-02'),
     nom23: (window.__bcPeriode('2026-10-23') || {}).id || null
   }));
   /* 28 septembre au soir, « tout commence demain » : jour 1 au mardi 29, et la phase
@@ -74,10 +74,13 @@ console.log('\n== 265) Le jour 1 au jeudi 24, la phase Español au 23 octobre ==
      Du dimanche 8 au lundi 23, hors phase.
      26 novembre, « on commence tout tout tout samedi [...] on va le faire une derniere fois » : jour 1 au samedi 28, de
      nouveau VERROUILLE, et le mois repris avec lui -- du samedi 28 novembre au dimanche 27 decembre ; l'e-commerce reprend
-     le lundi 28 decembre. Du dimanche 8 au vendredi 27 novembre, hors phase. */
-  ok(r.debut === '2026-11-28', 'PROGRAMME_DEBUT = ' + r.debut);
-  ok(r.es7 && !r.es8 && !r.es11 && r.es9, 'es-1 jusqu\'au samedi 7, rien du dimanche 8 au vendredi 27, la reprise dès le samedi 28 (' + [r.es7, r.es8, r.es11, r.es9].join(' / ') + ')');
-  ok(r.es23 && !r.es24, 'le mois repris court jusqu\'au dimanche 27 décembre, plus le lundi 28 (' + r.es23 + ' / ' + r.es24 + ')');
+     le lundi 28 decembre. Du dimanche 8 au vendredi 27 novembre, hors phase.
+     30 novembre, « on décale [...] tout tout tout le mercredi », puis « décale. » après le rappel du verrou : jour 1 au
+     mercredi 2 décembre, de nouveau VERROUILLÉ, et le mois repris avec lui -- du mercredi 2 décembre au vendredi 1er
+     janvier ; l'e-commerce reprend le samedi 2 janvier. Du dimanche 8 novembre au mardi 1er décembre, hors phase. */
+  ok(r.debut === '2026-12-02', 'PROGRAMME_DEBUT = ' + r.debut);
+  ok(r.es7 && !r.es8 && !r.es11 && r.es9, 'es-1 jusqu\'au samedi 7, rien du dimanche 8 novembre au mardi 1er décembre, la reprise dès le mercredi 2 (' + [r.es7, r.es8, r.es11, r.es9].join(' / ') + ')');
+  ok(r.es23 && !r.es24, 'le mois repris court jusqu\'au vendredi 1er janvier, plus le samedi 2 (' + r.es23 + ' / ' + r.es24 + ')');
   await ctx.close();
 }
 
@@ -102,8 +105,10 @@ console.log('\n== 266) Le controle des series : rien avant le jour 1, puis la pr
      18 novembre : le jeudi 19, jour 1 -- J+2 a J+8, du samedi 21 au vendredi 27.
      19 novembre : le vendredi 20, jour 1 -- J+2 a J+8, du dimanche 22 au samedi 28.
      23 novembre : le mardi 24, jour 1 -- J+2 a J+8, du jeudi 26 au mercredi 2 decembre.
-     26 novembre : le samedi 28, jour 1 -- J+2 a J+8, du lundi 30 novembre au dimanche 6 decembre. */
-  const { ctx, fr } = await ouvrir('2026-11-28T10:00:00+01:00');
+     26 novembre : le samedi 28, jour 1 -- J+2 a J+8, du lundi 30 novembre au dimanche 6 decembre.
+     30 novembre : le mercredi 2 décembre, jour 1 -- J+2 a J+8, du vendredi 4 au jeudi 10 ; le mardi 8 est férié (un jour sans
+     cours, sauté par le contrôle) : six jours relus, la requête couvre toujours du 4 au 11. */
+  const { ctx, fr } = await ouvrir('2026-12-02T10:00:00+01:00');
   const r = await fr.evaluate(async () => {
     const jours = window.__bcJoursAControler();
     const mm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
@@ -118,12 +123,12 @@ console.log('\n== 266) Le controle des series : rien avant le jour 1, puis la pr
              plan: document.getElementById('dash-plan').innerText,
              sauve: JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))('batcave-gcal-controle') || 'null') };
   });
-  ok(r.appel && r.appel.tool === 'list_events' && /^2026-11-30T00:00:00\+01:00$/.test(r.appel.args.startTime) && /^2026-12-07T00:00:00\+01:00$/.test(r.appel.args.endTime),
-     'un seul list_events, du 30 novembre au 7 décembre (' + (r.appel && r.appel.args.startTime) + ' → ' + (r.appel && r.appel.args.endTime) + ')');
-  ok(r.jours.length === 7 && r.jours[0] === '2026-11-30' && r.jours[6] === '2026-12-06', 'sept jours relus, J+2 à J+8 : ' + r.jours.join(' '));
+  ok(r.appel && r.appel.tool === 'list_events' && /^2026-12-04T00:00:00\+01:00$/.test(r.appel.args.startTime) && /^2026-12-11T00:00:00\+01:00$/.test(r.appel.args.endTime),
+     'un seul list_events, du 4 au 11 décembre (' + (r.appel && r.appel.args.startTime) + ' → ' + (r.appel && r.appel.args.endTime) + ')');
+  ok(r.jours.join(' ') === '2026-12-04 2026-12-05 2026-12-06 2026-12-07 2026-12-09 2026-12-10', 'six jours relus, J+2 à J+8 sans le mardi 8 (férié) : ' + r.jours.join(' '));
   ok(r.n === 0 && /tout suit la grille/.test(r.statut), 'chaque rappel à son heure (' + r.blocs + ') : aucun écart — ' + r.statut);
   ok(!/Agenda Google : \d+ séries? 🦇/.test(r.plan), 'le Plan du jour n\'en dit rien');
-  ok(r.sauve && r.sauve.date === '2026-11-28', 'le contrôle est gardé pour la journée');
+  ok(r.sauve && r.sauve.date === '2026-12-02', 'le contrôle est gardé pour la journée');
   await ctx.close();
 }
 
