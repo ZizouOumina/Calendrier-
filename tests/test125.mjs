@@ -4,7 +4,8 @@
    1. Les repas : les grammes, les macros du repas et du jour, le libellé de l'item.
    2. La liste de courses et le coût : 600 g de poulet, 700 g de viande hachée, ≈ 228 € par mois en caisse.
    3. Le batch : dimanche 200 g et 300 g (deux fournées), mardi 400 g et 400 g ; au rangement, 400 g et 400 g au congélateur.
-   4. Le jour 1 : les consignes des courses et du dîner disent 100 g (800 g de viande hachée au lieu de 700).
+   4. Le jour 1 : les consignes des courses et du dîner disent 100 g (800 g de viande hachée au lieu de 700). 30 novembre :
+      le jour 1 au mercredi 2 -- la veille, le batch (400 + 400 g) ; le jour 1, les repas à 100 g.
    5. Le jour 1, l'onglet Meal prep ne mêle pas 70 et 100 g. */
 import { chromium } from 'playwright';
 const URL = 'http://127.0.0.1:8199/host.html';
@@ -107,21 +108,24 @@ console.log('\n== 3) Le batch : les quantités à cuire ==');
   await ctx.close();
 }
 
-console.log('\n== 4) Le jour 1 : les courses et le dîner du samedi 28 ==');
+console.log('\n== 4) Le jour 1, mercredi 2 : la veille, le batch ; le jour, les repas à 100 g ==');
 {
-  const { ctx, page, fr } = await ouvrir('2026-11-28T13:35:00+01:00');
-  const courses = await C(fr, '🛒 Courses de la semaine', '2026-11-28', '13:30');
-  ok(/100 g de viande hachée pour le dîner \(800 g au lieu de 700\)/.test(courses), 'les courses : 100 g de viande hachée en plus pour ce soir, 800 g au lieu de 700');
-  const diner = await C(fr, 'Dîner', '2026-11-28', '19:30');
-  ok(/100 g de la viande hachée achetée cet après-midi/.test(diner) && !/70 g/.test(diner), 'le dîner : 100 g de la viande hachée achetée cet après-midi');
-  const rangement = await C(fr, 'Rangement des courses', '2026-11-28', '15:30');
-  ok(/400 g de poulet et 400 g de viande hachée/.test(rangement), 'le rangement : 400 g et 400 g au congélateur');
+  /* 30 novembre : le jour 1 au mercredi 2 décembre -- plus de courses ni de dîner datés (le samedi 28 est avant le
+     programme, ses consignes sont retirées). La veille, le plan du jour dit ce que le batch de mercredi à samedi demande,
+     à 100 g par repas ; le jour 1, les consignes ordinaires disent 100 g, et le repli sans boîte aussi. */
+  const v = await ouvrir('2026-12-01T13:35:00+01:00');
+  const plan = await texte(v.fr, 'dash-plan');
+  ok(/400 g de blanc de poulet, 400 g de viande hachée de bœuf 5 %/.test(plan), 'la veille, le plan du jour : le batch de mercredi à samedi demande 400 g de poulet et 400 g de viande hachée (4 × 100 g)');
+  await v.ctx.close();
+  const { ctx, page, fr } = await ouvrir('2026-12-02T12:30:00+01:00');
+  const dej = await C(fr, 'Déjeuner', '2026-12-02', '12:20'), diner = await C(fr, 'Dîner', '2026-12-02', '20:00');
+  ok(/poulet 100 g/.test(dej) && /viande hachée 100 g/.test(diner) && !/70 g/.test(dej + diner), 'le déjeuner et le dîner du jour 1 : 100 g, plus aucun 70 g');
   await aller(fr, page, 'journee');
   const mj = await fr.evaluate(() => document.querySelector('.page.active').innerText);
-  ok(/100 g de viande hachée pour le dîner \(800 g au lieu de 700\)/.test(mj) && !/560 g au lieu de 490/.test(mj), '« Ma journée » le dit aussi, sans reste des anciens grammes');
+  ok(/poulet 100 g/.test(mj) && !/poulet 70 g|hachée 70 g/.test(mj), '« Ma journée » le dit aussi, sans reste des anciens grammes');
   await aller(fr, page, 'repas');
   const desc = await texte(fr, 'repas-desc');
-  ok(/3348 kcal, P 144 g/.test(desc) && /100 g de la viande hachée/.test(desc), 'l\'onglet Repas : 3 348 kcal, 144 g, et l\'exception du jour 1 à 100 g');
+  ok(/3905 kcal, P 155 g/.test(desc) && /Jour 1 : pas de boîte/.test(desc), 'l\'onglet Repas : 3 905 kcal et 155 g (le jour 1 est un jour de JJB), et l\'exception du jour 1 (' + desc.slice(0, 70) + '…)');
 
   console.log('\n== 5) Le jour 1, l\'onglet Meal prep ne mêle pas 70 et 100 g ==');
   await sous(fr, page, 'prep');

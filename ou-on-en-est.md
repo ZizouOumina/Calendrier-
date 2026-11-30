@@ -39,7 +39,21 @@
 >   tard 09:00 » avec les courses et le batch ; gardés : les cours, la veille du cuestionario, le batch de 19:10, la douche,
 >   l'écran off, les dents, le coucher. Mercredi 2 : dix événements réécrits au texte exact de la Batcave (le rattrapage, le
 >   JJB, les repas, les deux douches). Le reste se reconstruit à sa prochaine ouverture (son relevé date d'un autre jour 1).
-> **Tests** : à compléter.
+> **Tests** : test129 (le décalage, en sept parties : le jour 1, la veille, le JJB et les repas, la référence calculée,
+>   le mois d'espagnol, les migrations, le rattrapage). 44 tests recalés sur le nouveau calendrier (trois agents en
+>   parallèle, relus : 41, 43, 47, 48, 49, 52, 57, 59, 64, 65, 66, 68, 70, 73, 74, 75, 76, 78, 81 à 88, 90, 92, 96, 97,
+>   101, 106 à 109, 115, 116, 118, 120, 121, 124, 125, 127, 128), plus audit-suivi, _verif-reel-28 (le 2 et le 6 décembre) et
+>   zz-journee-saison (du 2 décembre). Aucun défaut de la Batcave trouvé par le recalage. L'environnement a changé avec le
+>   conteneur (Playwright 1.63, un Chromium récent) : le focus programmé dans l'iframe des tests était bloqué (test23, 63,
+>   71 et 95 échouaient aussi sur la version précédente) — `tests/host.html` autorise « focus-without-user-activation » ;
+>   « align-items: flex-end » se lit « flow-end » (test110 accepte les deux). En chemin, deux retouches de la Batcave : la
+>   fin du rattrapage se calcule dans le guide (« jusqu'au vendredi 25 décembre ») ; la veille, le plan du jour ne liste
+>   plus la micro-sieste.
+> **Vérifié** : campagne 121 sur 121 (118 du premier coup, puis test116, test125 et test128 recalés et verts seuls) ; audit, audit-suivi, audit-cablage, contraste, verif-profonde, verif-pages : verts ; ses
+>   données réelles (sauvegardes du 19 et du 29 novembre), le 2 décembre au réveil, à midi sur téléphone, le dimanche 6 :
+>   aucune erreur ; saisons A (187 jours, 4 875 lignes, 3 540 cases, le pas à pas égal à la grille) et B (187 jours ouverts
+>   comme aujourd'hui) : vertes.
+> **Publié** : PUBLIE.
 
 > ### Dimanche 29 novembre, le soir — programme v9 : le corps des photos et la force fonctionnelle
 > **Ses mots** : les trois mêmes photos qu'au 27 (la plage retouchée, l'affiche en studio, l'affiche assise), puis « je veux

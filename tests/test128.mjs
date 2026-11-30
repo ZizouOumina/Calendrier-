@@ -28,11 +28,13 @@ async function ouvrir(quand, graine){
   return { ctx, page, fr };
 }
 const log = (date, type, exo, series, charge) => ({id: 'l' + date + exo, date, type, exo, series, charge, unite: 'reps'});
-/* la première séance faite, le samedi 28 novembre ; un jeudi de dips ; tout le reste vide */
-const GRAINE = {'batcave-sport-log': [log('2026-11-28', 'Bas · charnière', 'Split squat bulgare', [8, 8], 12),
-                                      log('2026-12-10', 'Haut lourd', 'Dips', [12, 12, 12], 0)]};
+/* la première séance faite, le samedi 28 novembre ; un jeudi de dips ; tout le reste vide.
+   30 novembre : le jour 1 au mercredi 2 décembre -- la première séance passe au jeudi 3 (le haut lourd), le demi-volume
+   court jusqu'au mercredi 16 : le jeudi de dips devient le 17, la lecture le lundi 21, au volume entier. */
+const GRAINE = {'batcave-sport-log': [log('2026-12-03', 'Haut lourd', 'Développé couché barre', [8, 8], 40),
+                                      log('2026-12-17', 'Haut lourd', 'Dips', [12, 12, 12], 0)]};
 
-const { ctx, page, fr } = await ouvrir('2026-12-14T07:00:00+01:00', GRAINE);
+const { ctx, page, fr } = await ouvrir('2026-12-21T07:00:00+01:00', GRAINE);
 const S = await fr.evaluate(() => { const o = {}; window.__bcSessionsSport().forEach(s => { o[s.type] = JSON.parse(JSON.stringify(s)); }); return o; });
 const hv = S['Haut volume'], bc = S['Bas complet'], hl = S['Haut lourd'], bch = S['Bas · charnière'];
 
@@ -96,7 +98,7 @@ console.log('\n== 4) Les séances tiennent dans 07:00 → 07:55 ==');
 console.log('\n== 5) Les dips partagent leur progression, comme les tractions ==');
 {
   const c = await fr.evaluate(() => { const s = window.__bcSessionsSport().filter(x => x.type === 'Haut volume')[0]; return window.__bcCibleProchaine(s.exercises[8]); });
-  ok(c.charge === 0 && c.series.join('/') === '13/13/13' && !c.monter, 'lundi 14 décembre : après 12/12/12 au poids du corps le jeudi, la cible des dips est 13/13/13 (' + c.series.join('/') + ' @ ' + c.charge + ' kg)');
+  ok(c.charge === 0 && c.series.join('/') === '13/13/13' && !c.monter, 'lundi 21 décembre : après 12/12/12 au poids du corps le jeudi 17, la cible des dips est 13/13/13 (' + c.series.join('/') + ' @ ' + c.charge + ' kg)');
 }
 
 console.log('\n== 6) La carte du lundi et l\'aide de l\'onglet Sport ==');
