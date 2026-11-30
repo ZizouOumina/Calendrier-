@@ -53,7 +53,10 @@
 >   données réelles (sauvegardes du 19 et du 29 novembre), le 2 décembre au réveil, à midi sur téléphone, le dimanche 6 :
 >   aucune erreur ; saisons A (187 jours, 4 875 lignes, 3 540 cases, le pas à pas égal à la grille) et B (187 jours ouverts
 >   comme aujourd'hui) : vertes.
-> **Publié** : PUBLIE.
+> **Publié** : Batcave v219, Ta semaine v24, Ta semaine type v17, Ta journée pas à pas v146, Le plan machine v6, Dossier
+>   E-commerce v40, Dossier Español v39, Paliers de physique v16, À quoi sert la Batcave v12. Les connecteurs de la Batcave
+>   (météo, Drive, Notion, Spotify, Shopify) sont repris tels quels, non re-testés ce jour-là ; Google Agenda a servi
+>   (lecture, suppression, écriture), Google Drive aussi (ses sauvegardes du 19 et du 29 novembre).
 
 > ### Dimanche 29 novembre, le soir — programme v9 : le corps des photos et la force fonctionnelle
 > **Ses mots** : les trois mêmes photos qu'au 27 (la plage retouchée, l'affiche en studio, l'affiche assise), puis « je veux
