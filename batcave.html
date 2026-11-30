@@ -3755,11 +3755,11 @@
      comme inconnu. DRAPEAUX_MIGRATION est desormais LA liste ; les autres la reprennent.
      SCHEMA_VERSION est ecrit dans « batcave-schema » quand toutes ont tourne : le panneau
      Sante compare, et une sauvegarde plus ancienne se reconnait a ce seul chiffre. */
-  var SCHEMA_VERSION = 74;   /* 30 novembre : ancre-dimanche-v7 (le jour 1 au mercredi 2 décembre : les photos du point de départ le dimanche 6) et snus-arret-v5 (l'arrêt du snus, de nouveau, au mardi 1er décembre) ; 24 novembre : habits-seed-v16 (les brosses de douche en silicone, chaque dimanche) et ancre-dimanche-v6 (le jour 1 au mardi 24 : les photos du point de départ le dimanche 29) ; 17 novembre : le tri des habitudes (la revue du soir, la marche, les courses et le cou du jeudi soir retirés, HABITUDES_RETIREES, sans drapeau), tout se coche dans « Ma journée » et l'onglet Habitudes disparaît (sa décision) ; 16 novembre : sans-case-v1 (la routine sort des cases à cocher, sa décision) ; 15 novembre, tard le soir : habits-seed-v15 (les pièces du robot et de l'aspirateur, l'oreiller, la couette, le matelas) et horizon-juin-v1 (les objectifs du 16 novembre au 6 juin) ; 15 novembre au soir : habits-seed-v14 (l'entretien du robot, de l'aspirateur-serpillière, de la machine à laver, du lave-vaisselle, le détartrage et le frigo) ; 15 novembre : ancre-dimanche-v5 (le jour 1 au lundi 16 : photos, brosse a dents et ongles repartent du dimanche 22) ; 14 novembre : habits-seed-v13 (le rideau de douche à la machine, un dimanche sur quatre dès le 13 décembre) ; 13 novembre : taches-octobre-v1 (onze consignes d'octobre, perimees, quittent sa liste) ; 13 novembre : ancre-dimanche-v4 (ses ancres du 13 septembre, restées après une synchro, repartent du dimanche 15 : photos, brosse, ongles) ; 12 novembre, le soir : enveloppe-courses-v1 (300 EUR pour les courses, le soin, le menage et la laverie) ; 12 novembre : plafond-nourriture-v11 (les dattes a 5 EUR le kilo) ; 11 novembre, la nuit : ancre-dimanche-v3 (photos, brosse a dents et ongles repartent du dimanche 15) ; 11 novembre au soir : postes-soin-maison-v4 (le plafond reste a 14 rattrape) ; 11 novembre : postes-soin-maison-v3 (la laverie) ; 10 novembre, 18 h : snus-arret-v4 (le depart au mercredi 11) */   /* 9 novembre au soir : courses-plan-v12 et postes-soin-maison-v1 ; 10 novembre : postes-soin-maison-v2 */
+  var SCHEMA_VERSION = 75;   /* 30 novembre, tard : masturbation-arret-v1 (le même arrêt net que le snus, le compteur au mardi 1er) ; 30 novembre : ancre-dimanche-v7 (le jour 1 au mercredi 2 décembre : les photos du point de départ le dimanche 6) et snus-arret-v5 (l'arrêt du snus, de nouveau, au mardi 1er décembre) ; 24 novembre : habits-seed-v16 (les brosses de douche en silicone, chaque dimanche) et ancre-dimanche-v6 (le jour 1 au mardi 24 : les photos du point de départ le dimanche 29) ; 17 novembre : le tri des habitudes (la revue du soir, la marche, les courses et le cou du jeudi soir retirés, HABITUDES_RETIREES, sans drapeau), tout se coche dans « Ma journée » et l'onglet Habitudes disparaît (sa décision) ; 16 novembre : sans-case-v1 (la routine sort des cases à cocher, sa décision) ; 15 novembre, tard le soir : habits-seed-v15 (les pièces du robot et de l'aspirateur, l'oreiller, la couette, le matelas) et horizon-juin-v1 (les objectifs du 16 novembre au 6 juin) ; 15 novembre au soir : habits-seed-v14 (l'entretien du robot, de l'aspirateur-serpillière, de la machine à laver, du lave-vaisselle, le détartrage et le frigo) ; 15 novembre : ancre-dimanche-v5 (le jour 1 au lundi 16 : photos, brosse a dents et ongles repartent du dimanche 22) ; 14 novembre : habits-seed-v13 (le rideau de douche à la machine, un dimanche sur quatre dès le 13 décembre) ; 13 novembre : taches-octobre-v1 (onze consignes d'octobre, perimees, quittent sa liste) ; 13 novembre : ancre-dimanche-v4 (ses ancres du 13 septembre, restées après une synchro, repartent du dimanche 15 : photos, brosse, ongles) ; 12 novembre, le soir : enveloppe-courses-v1 (300 EUR pour les courses, le soin, le menage et la laverie) ; 12 novembre : plafond-nourriture-v11 (les dattes a 5 EUR le kilo) ; 11 novembre, la nuit : ancre-dimanche-v3 (photos, brosse a dents et ongles repartent du dimanche 15) ; 11 novembre au soir : postes-soin-maison-v4 (le plafond reste a 14 rattrape) ; 11 novembre : postes-soin-maison-v3 (la laverie) ; 10 novembre, 18 h : snus-arret-v4 (le depart au mercredi 11) */   /* 9 novembre au soir : courses-plan-v12 et postes-soin-maison-v1 ; 10 novembre : postes-soin-maison-v2 */
   var DRAPEAUX_MIGRATION = ['objectifs-seed-v1','objectifs-v2-55','objectifs-v5-espanol',
     'habits-ecran-v2','habitlog-hebdo-v1','habits-seed-v2','habits-seed-v3','habits-seed-v4','habits-seed-v5','habits-seed-v6','habits-seed-v7','habits-seed-v8','habits-seed-v9','habits-seed-v10','habits-seed-v11','habits-seed-v12','habits-seed-v13','habits-seed-v14','habits-seed-v15','habits-seed-v16','horizon-juin-v1','sans-case-v1',
     'courses-plan-v2','courses-plan-v3','courses-plan-v4','courses-plan-v5','courses-plan-v6','courses-plan-v7','courses-plan-v8','courses-plan-v9','courses-plan-v10','courses-plan-v11','courses-plan-v12',
-    'charges-v2','plafond-nourriture-v2','plafond-nourriture-v3','plafond-nourriture-v4','plafond-nourriture-v5','plafond-nourriture-v6','plafond-nourriture-v7','plafond-nourriture-v8','plafond-nourriture-v9','plafond-nourriture-v10','postes-soin-maison-v1','postes-soin-maison-v2','ancre-dimanche-v1','ancre-dimanche-v2','serviettes-v1','coiffeur-v1','shampoing-dim-v1','marche-cible-v1','fc-migration-v1','fc-migration-v2','fc-migration-v3','fc-migration-v4','fc-migration-v5','revision-fusionnee','pesee-hebdo-v1','snus-arret-v3','snus-arret-v4','postes-soin-maison-v3','postes-soin-maison-v4','ancre-dimanche-v3','plafond-nourriture-v11','enveloppe-courses-v1','ancre-dimanche-v4','taches-octobre-v1','ancre-dimanche-v5','ancre-dimanche-v6','ancre-dimanche-v7','snus-arret-v5'];
+    'charges-v2','plafond-nourriture-v2','plafond-nourriture-v3','plafond-nourriture-v4','plafond-nourriture-v5','plafond-nourriture-v6','plafond-nourriture-v7','plafond-nourriture-v8','plafond-nourriture-v9','plafond-nourriture-v10','postes-soin-maison-v1','postes-soin-maison-v2','ancre-dimanche-v1','ancre-dimanche-v2','serviettes-v1','coiffeur-v1','shampoing-dim-v1','marche-cible-v1','fc-migration-v1','fc-migration-v2','fc-migration-v3','fc-migration-v4','fc-migration-v5','revision-fusionnee','pesee-hebdo-v1','snus-arret-v3','snus-arret-v4','postes-soin-maison-v3','postes-soin-maison-v4','ancre-dimanche-v3','plafond-nourriture-v11','enveloppe-courses-v1','ancre-dimanche-v4','taches-octobre-v1','ancre-dimanche-v5','ancre-dimanche-v6','ancre-dimanche-v7','snus-arret-v5','masturbation-arret-v1'];
   /* Drapeaux que rien ne pose plus (migrations retirees) ou poses seulement quand il y a
      eu quelque chose a migrer : connus et gardes, jamais exiges. */
   var DRAPEAUX_ANCIENS = ['objectifs-v3-trajet','objectifs-v4-dimanche','habits-retirees-v1','shampoing-combat-v1','shampoing-samedi-v1','snus-arret-v1','snus-arret-v2'];   /* snus-arret-v1 puis v2 : remplacees par la v3 (jour 1 au 22, puis au dimanche 1er novembre) ; les deux d'avant n'ecrivent qu'a partir du 28 septembre */
@@ -8178,9 +8178,11 @@
   }
 
   /* ================= ADDICTIONS ================= */
+  /* 30 novembre : chaque carte dit quoi faire quand l'envie arrive (« quand j'ai une envie je fais comment ») -- la
+     phrase qu'il lit au moment où il ouvre la Batcave pour ça. */
   var ADDICTIONS = [
-    {id:'snus', label:'Snus'},
-    {id:'masturbation', label:'Masturbation'},
+    {id:'snus', label:'Snus', conseil:"Une envie dure environ cinq minutes : un grand verre d'eau froide, un chewing-gum sans sucre, tu bouges (vingt pompes, deux minutes dehors). Jamais « une seule » : une pochette relance tout."},
+    {id:'masturbation', label:'Masturbation', conseil:"Une envie : tu te lèves et tu sors de la pièce, de l'eau froide sur le visage ou vingt pompes — elle retombe en quelques minutes. Le téléphone ne va ni au lit ni aux toilettes, et le soir il charge hors de la chambre."},
     {id:'malbouffe', label:'Malbouffe'},
     {id:'sucreries', label:'Boissons sucrées'}
   ];
@@ -8288,6 +8290,31 @@
     if(!snusArretDecembre()) return false;
     renderAddictions(); renderDashboard(); return true;
   }});
+  /* 30 novembre, le soir, ses mots : « la même chose pour la masturbation, c'est trop, je me masturbe 7 fois par jour ».
+     Comme le snus : arrêt net ce soir-là, le compteur part du mardi 1er décembre. Un départ absent ou plus ancien passe
+     au 1er ; un départ plus récent (un écart noté par lui) ne bouge pas, le record non plus ; une horloge d'avant le 30
+     novembre n'y touche pas (le drapeau attend). */
+  function masturbationArretDecembre(){
+    var drap = load('batcave-masturbation-arret-v1', false);
+    if(drap === true) return false;
+    if(todayISO < '2026-11-30'){ if(drap !== 'attente') saveInternal('batcave-masturbation-arret-v1', 'attente'); return false; }
+    var etat = load('batcave-addictions', {});
+    if(!etat || typeof etat !== 'object' || Array.isArray(etat)) etat = {};
+    var a = (etat.masturbation && typeof etat.masturbation === 'object' && !Array.isArray(etat.masturbation)) ? etat.masturbation : {record:0, log:[]};
+    var bouge = !(typeof a.start === 'string' && a.start >= SNUS_ARRET_DECEMBRE);
+    if(bouge){
+      a.start = SNUS_ARRET_DECEMBRE; etat.masturbation = a;
+      save('batcave-addictions', etat);
+      if(addictionState && addictionState.masturbation) addictionState.masturbation.start = SNUS_ARRET_DECEMBRE;
+    }
+    saveInternal('batcave-masturbation-arret-v1', true);
+    return bouge;
+  }
+  masturbationArretDecembre();
+  MIGRATIONS_DEMARRAGE.push({cle:'batcave-masturbation-arret-v1', rejouer: function(){
+    if(!masturbationArretDecembre()) return false;
+    renderAddictions(); renderDashboard(); return true;
+  }});
   function currentStreak(a){
     if(!a.start) return null;
     /* un depart pose a une date future (nouveau depart du 14 septembre) compte 0, pas un negatif */
@@ -8326,6 +8353,7 @@
           :
           '<div class="streak-display"><span class="streak-num">'+streak+'</span><span class="streak-unit">jour'+(streak>1?'s':'')+' sans</span>'+streakMilestoneBadge(streak)+'</div>'+
           '<div class="card-row">Depuis le <input type="date" data-date="'+def.id+'" value="'+a.start+'" max="'+todayISO+'"></div>'+
+          (def.conseil ? '<p class="card-row addiction-conseil" style="display:block; line-height:1.5; margin:6px 0 0;">'+escapeHtml(def.conseil)+'</p>' : '')+
           '<div class="card-actions"><button class="btn btn-danger" data-relapse="'+def.id+'">J\'ai craqué</button></div>'+
           (logHtml ? '<ul class="log-list">'+logHtml+'</ul>' : '')+
           '<button class="heat-toggle" data-showheat-a="'+def.id+'">Historique (35 jours) '+(openHeatmaps['a-'+def.id]?'▴':'▾')+'</button>'+

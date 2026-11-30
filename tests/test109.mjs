@@ -27,9 +27,9 @@ console.log('\n== 400) Un seul numéro de schéma ==');
 {
   const { ctx, fr } = await ouvrir('2026-09-28T10:00:00+02:00');
   const r = await fr.evaluate(() => ({ s: window.__bcSchema(), m: window.__bcDrapeaux(), fini: window.__bcInitFini === true }));
-  ok(r.s.attendu === 74 && r.s.enregistre === 74, 'batcave-schema écrit au démarrage : ' + r.s.enregistre + ' (attendu ' + r.s.attendu + ')');
+  ok(r.s.attendu === 75 && r.s.enregistre === 75, 'batcave-schema écrit au démarrage : ' + r.s.enregistre + ' (attendu ' + r.s.attendu + ')');
   ok(r.m.length === 0, 'toutes les migrations ont posé leur drapeau au premier chargement (manquants : ' + (r.m.join(', ') || 'aucun') + ')');
-  ok(await lire(fr, 'batcave-schema') === 74, 'la clé batcave-schema vaut 74 (30 novembre : l\'ancre du dimanche 6 décembre, ancre-dimanche-v7, et l\'arrêt du snus au 1er décembre, snus-arret-v5)');
+  ok(await lire(fr, 'batcave-schema') === 75, 'la clé batcave-schema vaut 75 (30 novembre : l\'ancre du dimanche 6 décembre, ancre-dimanche-v7, l\'arrêt du snus au 1er décembre, snus-arret-v5, puis celui de la masturbation, masturbation-arret-v1)');
   ok(r.fini, 'le second temps du démarrage (les autres onglets) est terminé');
   await ctx.close();
 }

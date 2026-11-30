@@ -1,5 +1,18 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 30 novembre, tard — la masturbation, arrêtée comme le snus
+> **Ses mots** : « la même chose pour la masturbation, c'est trop, je me masturbe 7 fois par jour ».
+> **Fait** : `masturbation-arret-v1` (le même arrêt net que le snus : le compteur repart du mardi 1er décembre ; un écart
+>   noté après ne bouge pas, le record non plus ; une horloge d'avant le 30 novembre n'y touche pas). Chaque carte de
+>   l'onglet Addictions dit quoi faire quand l'envie arrive (le snus : de l'eau, un chewing-gum, bouger, jamais « une
+>   seule » ; la masturbation : se lever, sortir de la pièce, l'eau froide ou vingt pompes ; le téléphone ni au lit ni aux
+>   toilettes, hors de la chambre le soir). Ta journée pas à pas : u13. Schéma 75.
+> **Conseillé** : les déclencheurs d'abord (le téléphone au lit, le porno, l'ennui seul dans la chambre, les nuits tardives) ;
+>   un filtre adulte sur le téléphone ; un écart n'annule rien. Si ça reste incontrôlable malgré tout, en parler à un
+>   médecin ou à un psychologue — c'est fréquent et ça se traite.
+> **Vérifié** : test129 (les deux compteurs, les conseils des cartes), test109 (schéma 75), test124, test115, test55,
+>   test56 ; contraste, audit, verif-profonde, verif-pages : verts. **Publié** : Batcave v220, Ta journée pas à pas v147.
+
 > ### Lundi 30 novembre, le soir — le jour 1 au mercredi 2 décembre (verrou levé par lui, après rappel), le snus et le sommeil
 > **Ses mots** : malade depuis le week-end (gorge, tête, ventre) ; le centro de salud, deux minutes : Algidol (paracétamol
 > 650 mg, codéine 10 mg, vitamine C ; un sachet toutes les 4 à 6 h, 6 au plus par jour), pas d'antibiotique. Puis « je veux

@@ -11,7 +11,8 @@
    5. Le mois d'espagnol, du mercredi 2 décembre au vendredi 1er janvier ; l'e-commerce le samedi 2 ; quatre épreuves.
    6. Les migrations : les ancres du dimanche passent au 6 décembre (une date posée à la main reste), l'horizon enregistré
       au 28 novembre suit, le compteur de snus repart du mardi 1er (une rechute plus récente ne bouge pas ; une horloge
-      d'avant le 30 novembre n'y touche pas).
+      d'avant le 30 novembre n'y touche pas). Le soir même, ses mots : « la même chose pour la masturbation, c'est trop,
+      je me masturbe 7 fois par jour » -- son compteur aussi, et chaque carte dit quoi faire quand l'envie arrive.
    7. Le rattrapage : 24 jours, du mercredi 2 au vendredi 25 décembre. */
 import { chromium } from 'playwright';
 const URL = 'http://127.0.0.1:8199/host.html';
@@ -121,7 +122,7 @@ console.log('\n== 6) Les migrations ==');
                   {id:'core-brosse-dents', label:'Brosse à dents neuve', icon:'🪥', jours:[0], cycleSemaines:12, ancre:'2026-11-29'},
                   {id:'core-ongles', label:'Ongles — mains et pieds', icon:'💅', jours:[0], cycleSemaines:2, ancre:'2026-12-13'}];
   const graine = {'batcave-habits': habits, 'batcave-horizon': {debut:'2026-11-28', fin:'2027-06-06'},
-                  'batcave-addictions': {snus:{start:'2026-11-08', record:9, log:[]}}};
+                  'batcave-addictions': {snus:{start:'2026-11-08', record:9, log:[]}, masturbation:{start:'2026-10-31', record:32, log:[]}}};
   const { ctx, fr } = await ouvrir('2026-11-30T21:30:00+01:00', graine);
   const h = await lire(fr, 'batcave-habits'), a = id => (h.find(x => x.id === id) || {}).ancre;
   ok(a('core-photos-dim') === '2026-12-06' && a('core-brosse-dents') === '2026-12-06', 'les photos et la brosse à dents repartent du dimanche 6 décembre (ancre-dimanche-v7)');
@@ -129,13 +130,21 @@ console.log('\n== 6) Les migrations ==');
   ok((await lire(fr, 'batcave-horizon') || {}).debut === '2026-12-02', 'l\'horizon enregistré au 28 novembre passe au mercredi 2 décembre');
   const sn = (await lire(fr, 'batcave-addictions') || {}).snus || {};
   ok(sn.start === '2026-12-01' && sn.record === 9, 'le snus : le compteur parti du 8 novembre (il en reprenait) repart du mardi 1er décembre, le record reste 9 (' + sn.start + ', ' + sn.record + ')');
-  ok(await lire(fr, 'batcave-snus-arret-v5') === true && await lire(fr, 'batcave-ancre-dimanche-v7') === true, 'les deux migrations posent leur drapeau');
-  ok(Number(await lire(fr, 'batcave-schema')) === 74, 'le schéma passe à 74');
+  const ma = (await lire(fr, 'batcave-addictions') || {}).masturbation || {};
+  ok(ma.start === '2026-12-01' && ma.record === 32, 'la masturbation aussi : le compteur repart du mardi 1er décembre, le record reste 32 (' + ma.start + ', ' + ma.record + ')');
+  ok(await lire(fr, 'batcave-snus-arret-v5') === true && await lire(fr, 'batcave-ancre-dimanche-v7') === true && await lire(fr, 'batcave-masturbation-arret-v1') === true, 'les trois migrations posent leur drapeau');
+  ok(Number(await lire(fr, 'batcave-schema')) === 75, 'le schéma passe à 75');
+  await fr.evaluate(() => document.querySelector('.nav-btn[data-page="addictions"]').click());
+  await new Promise(r => setTimeout(r, 300));
+  const cartes = await fr.evaluate(() => document.getElementById('addiction-grid').innerText.replace(/\s+/g, ' '));
+  ok(/Une envie dure environ cinq minutes : un grand verre d'eau froide, un chewing-gum sans sucre/.test(cartes) && /Une envie : tu te lèves et tu sors de la pièce/.test(cartes) && /Le téléphone ne va ni au lit ni aux toilettes/.test(cartes),
+     'les cartes du snus et de la masturbation disent quoi faire quand l\'envie arrive');
   await ctx.close();
 }
 {
-  const { ctx, fr } = await ouvrir('2026-12-04T09:00:00+01:00', {'batcave-addictions': {snus:{start:'2026-12-03', record:9, log:[{date:'2026-12-03'}]}}});
-  ok(((await lire(fr, 'batcave-addictions') || {}).snus || {}).start === '2026-12-03', 'une rechute notée après le 1er décembre ne bouge pas');
+  const { ctx, fr } = await ouvrir('2026-12-04T09:00:00+01:00', {'batcave-addictions': {snus:{start:'2026-12-03', record:9, log:[{date:'2026-12-03'}]}, masturbation:{start:'2026-12-02', record:0, log:[{date:'2026-12-02'}]}}});
+  const ad = await lire(fr, 'batcave-addictions') || {};
+  ok((ad.snus || {}).start === '2026-12-03' && (ad.masturbation || {}).start === '2026-12-02', 'un écart noté après le 1er décembre ne bouge pas (snus le 3, masturbation le 2)');
   await ctx.close();
 }
 {
