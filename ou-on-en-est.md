@@ -51,6 +51,17 @@
 > **Tests** : test130 (les paliers, la cible, les cases, le plancher bloc par bloc, les consignes, le rattrapage, les blocs
 >   manqués, le lundi 14). Recalés : test41, test43, test48 (décembre : 107,6 h au lieu de 123,4), test57, test78, test96,
 >   test120, test122, test124, test129.
+> **Vérifié** : la campagne, 122 sur 122 ; audit, audit-suivi, audit-cablage, contraste, verif-profonde, verif-pages :
+>   verts ; `_verif-reel-28` avec sa sauvegarde du 29 (le jour 1 et le dimanche 6) : aucun problème ; la saison simulée du
+>   2 décembre au 6 juin, 187 jours, 0 erreur, premier semestre sans contradiction (les deux points du second semestre, sa
+>   grille provisoire, sont ceux d'avant). À l'œil, sur téléphone : le tableau de bord, « Ma journée » (le sous-titre du
+>   palier, les 8 cases, « Plus tard » déplié).
+> **Publié** : Batcave v222, Ta semaine v26, Ta semaine type v19, À quoi sert la Batcave v14, Le plan machine v7, Ta
+>   journée pas à pas v148, Dossier E-commerce v41.
+> **L'agenda** : les blocs d'étude, d'espagnol et de sport du mercredi 2 et du jeudi 3 réécrits à la main avec le texte
+>   exact de la Batcave (14 rappels, `tests/_agenda-jour.mjs`) ; la suite, elle la réécrit à chaque ouverture.
+> **Dit dans la réponse, et à corriger auprès de lui** : sur la nicotine, l'essai le plus direct donne l'avantage à
+>   l'arrêt net, mais la synthèse Cochrane ne trouve pas de différence — « au moins aussi bien », pas « mieux ».
 > **À trancher par lui** : un créneau libre par semaine (le samedi dès 18:00, conseillé) ; la boutique au 21 janvier,
 >   après le dernier examen, plutôt qu'au samedi 2 (conseillé) ; le rendez-vous médical (pris ?).
 
