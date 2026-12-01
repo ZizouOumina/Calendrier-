@@ -1,5 +1,29 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 1er décembre, le soir — du blanc de poulet midi et soir
+> **La nuit** : couché à 22:30, debout à 03:40, pas fatigué à 08:42 (réponse : la nuit est finie, pas de sieste, lumière
+>   du jour, au lit à 21:35 — ou dès 21:00 —, debout à 05:20 le jour 1). La veille au soir, « je sens ma santé diminuer de jour
+>   en jour » : un rappel à 09:30 dans son agenda pour prendre rendez-vous (bilan, douleurs à la poitrine, 4 kg perdus,
+>   prise de sang ; la phrase en espagnol ; les signes d'urgence).
+> **Ses mots, 19:03** : « je me suis rendu compte que j'aime pas trop la viande hachée, on passe au blanc de poulet pour
+>   chaque repas ».
+> **Fait** : `POULET_SOIR_DEBUT` (dimanche 29 novembre, le début de la semaine du jour 1, pour que Meal prep ne mêle pas les
+>   deux) et `dinerAuPoulet` : `proteineDuJour` rend le poulet le soir — 100 g, la même huile. Suivent d'eux-mêmes les
+>   macros, la liste (1,3 kg de poulet, plus de ligne de viande hachée), le coût, Meal prep (500 g le dimanche, 800 g le
+>   mardi, en deux fournées au-delà de 450 g). À la main : la consigne du dîner (« poulet 100 g »), le lundi (« le poulet
+>   cru du mardi »), le batch du dimanche et du mardi, le rangement des courses, l'onglet Repas, la veille du jour 1, le
+>   batch du mardi dans `build_guide.py`.
+> **Les chiffres** (la Batcave, recomptés) : un jour normal 3 280 à 3 340 kcal et 141 à 147 g de protéines (3 310 à 3 370
+>   avant) ; un jour de JJB 3 874 kcal et 156 g (3 905 et 155) ; ≈ 3 550 kcal et ≈ 150 g en moyenne. Ce qu'il mange vaut
+>   46,48 € par semaine, en caisse ≈ 214 € par mois (228 avant : le poulet à 7,50 € le kilo, la viande hachée à 12 €).
+> **L'agenda** : le rappel du matin dit 800 g de blanc de poulet pour le batch de ce soir (plus de viande hachée). Réécrits
+>   à la main avec le texte exact de la Batcave (`tests/_agenda-jour.mjs`) : le batch de ce soir, les dîners du 2 au 7, le
+>   rangement du samedi 5 (800 g de poulet au congélateur), le batch du dimanche 6 (500 g, en deux fournées). Au-delà du 7,
+>   la Batcave les réécrit à sa prochaine ouverture.
+> **L'enveloppe** : le plan coûte maintenant ≈ 292 € par mois (nourriture 214, laverie 35, soin et ménage ≈ 43), toujours
+>   sans les sardines, les galettes et le Nutella, sans prix : il rentre de nouveau dans les 300 €. La question des 320 €
+>   tombe, sauf s'il veut de la marge.
+
 > ### Lundi 30 novembre, tard — la masturbation, arrêtée comme le snus
 > **Ses mots** : « la même chose pour la masturbation, c'est trop, je me masturbe 7 fois par jour ».
 > **Fait** : `masturbation-arret-v1` (le même arrêt net que le snus : le compteur repart du mardi 1er décembre ; un écart

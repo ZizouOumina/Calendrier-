@@ -97,7 +97,7 @@
    {
     "h": "20:00",
     "l": "Dîner",
-    "c": "D'abord, trente secondes : la viande crue du mardi (poulet et viande hachée) passe du congélateur au frigo, dans une assiette creuse, en bas. Elle décongèle en 24 h pour la session de demain soir. La boîte de riz du matin (125 g crus) et la boîte du jour : viande hachée 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "D'abord, trente secondes : le poulet cru du mardi passe du congélateur au frigo, dans une assiette creuse, en bas. Il décongèle en 24 h pour la session de demain soir. La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
    },
    {
     "h": "20:25",
@@ -477,7 +477,7 @@
      "q": 125
     },
     {
-     "c": "hachee",
+     "c": "poulet",
      "q": 100
     },
     {
@@ -591,7 +591,7 @@
    {
     "h": "18:00",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : viande hachée 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
    },
    {
     "h": "18:30",
@@ -601,7 +601,7 @@
    {
     "h": "19:10",
     "l": "Temps libre",
-    "c": "La deuxième session de batch cooking, une heure : les pâtes des midis, le poulet, la viande hachée et les légumes de mercredi à samedi, puis huit boîtes, toutes au frigo (le détail dans l'onglet Meal prep). Le reste est libre."
+    "c": "La deuxième session de batch cooking, une heure : les pâtes des midis, le poulet du midi et du soir et les légumes de mercredi à samedi, puis huit boîtes, toutes au frigo (le détail dans l'onglet Meal prep). Le reste est libre."
    },
    {
     "h": "20:45",
@@ -950,7 +950,7 @@
      "q": 125
     },
     {
-     "c": "hachee",
+     "c": "poulet",
      "q": 100
     },
     {
@@ -1064,7 +1064,7 @@
    {
     "h": "20:00",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : viande hachée 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain. Pas de boîte ce soir non plus ? Le riz du matin, 3 œufs ou une boîte de thon, 80 g d'épinards surgelés (5 min à couvert), 15 ml d'huile d'olive crue ; la créatine, 5 g."
+    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain. Pas de boîte ce soir non plus ? Le riz du matin, 3 œufs ou une boîte de thon, 80 g d'épinards surgelés (5 min à couvert), 15 ml d'huile d'olive crue ; la créatine, 5 g."
    },
    {
     "h": "20:25",
@@ -1457,7 +1457,7 @@
      "q": 125
     },
     {
-     "c": "hachee",
+     "c": "poulet",
      "q": 100
     },
     {
@@ -1571,7 +1571,7 @@
    {
     "h": "20:00",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : viande hachée 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
    },
    {
     "h": "20:25",
@@ -1925,7 +1925,7 @@
      "q": 125
     },
     {
-     "c": "hachee",
+     "c": "poulet",
      "q": 100
     },
     {
@@ -2039,7 +2039,7 @@
    {
     "h": "20:00",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : viande hachée 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
    },
    {
     "h": "20:25",
@@ -2419,7 +2419,7 @@
      "q": 125
     },
     {
-     "c": "hachee",
+     "c": "poulet",
      "q": 100
     },
     {
@@ -2503,7 +2503,7 @@
    {
     "h": "15:30",
     "l": "Rangement des courses",
-    "c": "La viande de la session du mardi va au congélateur tout de suite, crue : 400 g de poulet et 400 g de viande hachée (mercredi à samedi), à plat dans deux sacs congélation, la date dessus. Le reste de la viande au frigo, en bas : c'est celle de demain. Les surgelés au congélateur, puis le frais, puis le sec, puis les produits de salle de bain et de ménage à leur place. Les tickets dans Budget : la nourriture dans Nourriture, le reste dans Soin et santé ou Maison et ménage."
+    "c": "La viande de la session du mardi va au congélateur tout de suite, crue : 800 g de poulet (mercredi à samedi, midi et soir), coupé en morceaux, à plat dans deux sacs congélation, la date dessus. Le reste de la viande au frigo, en bas : c'est celle de demain. Les surgelés au congélateur, puis le frais, puis le sec, puis les produits de salle de bain et de ménage à leur place. Les tickets dans Budget : la nourriture dans Nourriture, le reste dans Soin et santé ou Maison et ménage."
    },
    {
     "h": "16:00",
@@ -2523,7 +2523,7 @@
    {
     "h": "19:30",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : viande hachée 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
    },
    {
     "h": "20:00",
@@ -2906,7 +2906,7 @@
      "q": 125
     },
     {
-     "c": "hachee",
+     "c": "poulet",
      "q": 100
     },
     {
@@ -2990,7 +2990,7 @@
    {
     "h": "14:30",
     "l": "🍲 Batch cooking de la semaine",
-    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (200 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert. La viande hachée (300 g), en deux fournées, 10 min chacune. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — le matelas tourné tête-pieds et aspiré, pendant que le lit est défait — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Tes 20 pages en espagnol pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
+    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — le matelas tourné tête-pieds et aspiré, pendant que le lit est défait — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Tes 20 pages en espagnol pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
    },
    {
     "h": "16:30",
@@ -3005,7 +3005,7 @@
    {
     "h": "19:00",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : viande hachée 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
    },
    {
     "h": "19:30",
@@ -3592,7 +3592,7 @@
      "q": 125
     },
     {
-     "c": "hachee",
+     "c": "poulet",
      "q": 100
     },
     {

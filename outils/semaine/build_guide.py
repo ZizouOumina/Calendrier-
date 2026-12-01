@@ -357,16 +357,19 @@ def construire(J, semaine, k):
     if batch_mardi:
         h0 = mn(batch_mardi[0])
         q = lambda nom, cle: sum(somme(j['repas'], nom, cle) for j in semaine[k + 1:k + 5])
-        pates, poulet, hachee = q('Déjeuner', 'pates'), q('Déjeuner', 'poulet'), q('Dîner', 'hachee')
+        # 1er décembre : le dîner au blanc de poulet (« on passe au blanc de poulet pour chaque repas ») -- le poulet du soir
+        # se cuit avec celui du midi, en deux fournées au-delà de 450 g ; la ligne de la viande hachée ne reste que s'il y en a
+        pates, hachee = q('Déjeuner', 'pates'), q('Dîner', 'hachee')
+        poulet = q('Déjeuner', 'poulet') + q('Dîner', 'poulet')
         leg = q('Déjeuner', 'legumes') + q('Dîner', 'legumes')
-        rows.append({'t': batch_mardi[0], 'k': 'maison', 'titre': 'Lance la machine, puis la seconde session de batch', 'd': '', 'pas': [
-            'La machine : tes vêtements de la semaine, programme rapide, 30 à 40 °C, une dose d’adoucissant. La tenue de salle de ce matin attend le kimono de demain : jamais d’adoucissant sur le sport.',
-            'Une grande casserole d’eau salée sur le feu. Quand elle bout : %d g de pâtes (mercredi à samedi midi), une minute de moins que le paquet, égouttées, un filet d’huile.' % pates,
-            'Pendant ce temps, le poulet (%d g, décongelé depuis hier soir) à la poêle, feu vif : 4 min par face, puis 3 min à couvert.' % poulet,
-            'La viande hachée (%d g), en deux fournées, 10 min chacune.' % hachee,
-            'Les légumes surgelés (%d g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert.' % leg,
-            'Tout refroidir 20 min à découvert ; pendant ce temps, la vaisselle et le plan de travail.',
-            '8 boîtes, toutes au frigo, le jour écrit dessus : mercredi à samedi, midi (pâtes, poulet, brocoli) et soir (viande hachée, épinards).']})
+        pas = ['La machine : tes vêtements de la semaine, programme rapide, 30 à 40 °C, une dose d’adoucissant. La tenue de salle de ce matin attend le kimono de demain : jamais d’adoucissant sur le sport.',
+               'Une grande casserole d’eau salée sur le feu. Quand elle bout : %d g de pâtes (mercredi à samedi midi), une minute de moins que le paquet, égouttées, un filet d’huile.' % pates,
+               ('Pendant ce temps, le poulet (%d g, décongelé depuis hier soir) à la poêle, feu vif : 4 min par face, puis 3 min à couvert' % poulet) + (', en deux fournées pour qu’il grille au lieu de bouillir.' if poulet > 450 else '.')]
+        if hachee: pas.append('La viande hachée (%d g), en deux fournées, 10 min chacune.' % hachee)
+        pas += ['Les légumes surgelés (%d g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert.' % leg,
+                'Tout refroidir 20 min à découvert ; pendant ce temps, la vaisselle et le plan de travail.',
+                '8 boîtes, toutes au frigo, le jour écrit dessus : mercredi à samedi, midi (pâtes, poulet, brocoli) et soir (' + ('viande hachée' if hachee else 'poulet') + ', épinards).']
+        rows.append({'t': batch_mardi[0], 'k': 'maison', 'titre': 'Lance la machine, puis la seconde session de batch', 'd': '', 'pas': pas})
         t = h0 + 75
         diner = next((b for b in g if b['l'] == 'Dîner'), None)
         if diner:

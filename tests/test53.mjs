@@ -63,7 +63,8 @@ console.log('\n== 180) Sans ajustement : plan de base, liste = plan × 7 ==');
   /* 9 novembre au soir : le Nutella des galettes entre dans les reserves de cinq semaines -- 19 articles. */
   /* 12 novembre : le gratte-langue rejoint le soin -- 28 produits */
   /* 15 novembre, tard le soir : le vinaigre blanc (le frigo et le detartrage) -- 29 produits de soin et de menage */
-  ok(c.n === 48 && alim === 19 && soinMaison === 29, '48 articles au total : 19 de nourriture et 29 de soin et de menage (' + alim + ' + ' + soinMaison + ') ; la nourriture : 19 articles, tous rythmes confondus — plus de pain, de fruits ni de pâtes depuis le 23 octobre, les dattes entrent, le fromage sort le 26, le cottage cheese entre le 27 et sort le 8 novembre, les pâtes du midi entrent le 9, le Nutella le même soir (' + c.n + ')');
+  /* 1er décembre : le dîner au blanc de poulet -- la viande hachée sort de la liste : 18 articles de nourriture, 47 en tout */
+  ok(c.n === 47 && alim === 18 && soinMaison === 29, '47 articles au total : 18 de nourriture et 29 de soin et de menage (' + alim + ' + ' + soinMaison + ') ; la nourriture : 18 articles (plus de viande hachée depuis le 1er décembre), tous rythmes confondus — plus de pain, de fruits ni de pâtes depuis le 23 octobre, les dattes entrent, le fromage sort le 26, le cottage cheese entre le 27 et sort le 8 novembre, les pâtes du midi entrent le 9, le Nutella le même soir (' + c.n + ')');
   /* Deux chiffres par ligne, et il faut les deux : ce qu'on ACHETE (un multiple du
      conditionnement) et ce que le PLAN demande (la somme des 7 jours de repas). Riz
      135 g/jour -> 945/semaine -> 3 780 sur 4 semaines, donc 4 paquets de 1 kg ;
@@ -87,9 +88,11 @@ console.log('\n== 180) Sans ajustement : plan de base, liste = plan × 7 ==');
   /* 9 novembre au soir, deux sessions de batch : le dimanche midi devient un repas frais, 3 oeufs a la place
      du poulet -- 420 g de poulet (six midis), toujours 490 g de viande hachee (sept soirs). */
   /* 27 novembre, « ok passe la viande à 100 g dès maintenant » : 600 g de poulet (six midis), 700 g de viande hachée
-     (sept soirs) -- la liste sort de la semaine type du 14 décembre. */
-  ok(c.items.some(t => /^Poulet — 600 g .*pesé au comptoir/.test(t) && !/demande/.test(t))
-  && c.items.some(t => /^Viande hachée 5 % — 700 g .*pesée au comptoir/.test(t))
+     (sept soirs) -- la liste sort de la semaine type du 14 décembre.
+     1er décembre, « on passe au blanc de poulet pour chaque repas » : 1,3 kg de poulet (six midis et sept soirs), plus de
+     viande hachée. */
+  ok(c.items.some(t => /^Poulet — 1,3 kg .*pesé au comptoir/.test(t) && !/demande/.test(t))
+  && !c.items.some(t => /^Viande hachée/.test(t))
   && !c.items.some(t => /^Saumon/.test(t)),
      'viande au gramme près, pesée au comptoir, et plus de poisson : ' + c.items.filter(t => /^(Poulet|Viande|Saumon)/.test(t)).join(' · '));
   /* Les fruits se comptent, ils ne se pesent pas. */
@@ -208,7 +211,7 @@ console.log('\n== 181) Avec +150 kcal : le dîner et les courses l\'écrivent ==
   ok(/\+150 kcal\/jour/.test(c.note) && /\+40 g de riz cru/.test(c.note) && /\+280 g sur la semaine/.test(c.note), 'note : ' + c.note.slice(0, 120));
   /* La boucle kcal ne touche QUE le feculent du diner : les proteines gardent la quantite
      de la rotation, 560 g de poulet par semaine. */
-  ok(c.items.filter(t => /^Poulet/.test(t)).length === 1 && /600 g/.test(c.items.find(t => /^Poulet/.test(t))), 'les protéines ne bougent pas');   /* 420 g depuis les deux batchs du 9 novembre ; 600 g depuis la viande à 100 g du 27 novembre */
+  ok(c.items.filter(t => /^Poulet/.test(t)).length === 1 && /1,3 kg/.test(c.items.find(t => /^Poulet/.test(t))), 'les protéines ne bougent pas');   /* 1,3 kg depuis le poulet du soir, le 1er décembre */   /* 420 g depuis les deux batchs du 9 novembre ; 600 g depuis la viande à 100 g du 27 novembre */
   await ctx.close();
 }
 
@@ -318,13 +321,14 @@ console.log('\n== 183) La liste de courses sort du MEME plan que les repas ==');
   });
   const cles = Object.keys(r.recompte).sort();
   const faux = cles.filter(k => Math.abs(r.recompte[k] - r.lu[k]) > 0.001);
-  ok(faux.length === 0 && cles.length === 18,
-     'les 18 besoins de la semaine (le Nutella des galettes depuis le 10 novembre, le riz le soir et les pâtes à midi depuis le 16 novembre, les dattes, plus de pain ni de fruits depuis le 23 octobre au soir, plus de fromage depuis le 26, plus de cottage cheese depuis le 8 novembre) sont exactement la somme des repas' + (faux.length ? ' — ' + faux.map(k => k + ' : ' + r.lu[k] + ' vs ' + r.recompte[k]).join(', ') : ' (' + cles.length + ')'));
+  ok(faux.length === 0 && cles.length === 17,
+     'les 17 besoins de la semaine (plus de viande hachée depuis le 1er décembre ; le Nutella des galettes depuis le 10 novembre, le riz le soir et les pâtes à midi depuis le 16 novembre, les dattes, plus de pain ni de fruits depuis le 23 octobre au soir, plus de fromage depuis le 26, plus de cottage cheese depuis le 8 novembre) sont exactement la somme des repas' + (faux.length ? ' — ' + faux.map(k => k + ' : ' + r.lu[k] + ' vs ' + r.recompte[k]).join(', ') : ' (' + cles.length + ')'));
   /* Et aucun aliment du plan ne manque a la liste de courses. */
   const manquants = await fr.evaluate(() => {
     const noms = ['Petit-déjeuner','Déjeuner','Collation entraînement','Dîner','Collation combat','Récup combat'];
     const dans = {};
-    for(let j = 16; j <= 22; j++) noms.forEach(n => window.__bcCompoRepas(n, '2026-11-' + String(j).padStart(2, '0'), true).forEach(x => { if(!window.__bcAliments[x.c].condiment) dans[x.c] = true; }));
+    /* 1er décembre : la semaine lue est celle de la liste (14 au 20 décembre) -- celle du 16 novembre avait encore la viande hachée */
+    for(let j = 14; j <= 20; j++) noms.forEach(n => window.__bcCompoRepas(n, '2026-12-' + String(j).padStart(2, '0'), true).forEach(x => { if(!window.__bcAliments[x.c].condiment) dans[x.c] = true; }));
     const alias = {banane:'bananes', fruit:'fruits'};
     return Object.keys(dans).filter(c => !((alias[c] || c) in window.__bcBesoinSemaine));
   });

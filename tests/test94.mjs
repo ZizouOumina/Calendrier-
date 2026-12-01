@@ -52,7 +52,8 @@ console.log('\n== 330) Cinq catégories, toutes alimentaires, et le frais seul e
      paquet couvre presque trois semaines. Il portait déjà ce cycle-là tout en restant
      rangé dans le frais, et la catégorie annonçait donc un rythme qu'un de ses articles
      ne suivait pas. */
-  ok(/Chaque semaine/.test(hebdo.titre) && hebdo.n === 7, 'la liste hebdomadaire fait 7 articles — le pain et les fruits sortent le 23 octobre au soir (le volume) ; les amandes entrent le 24 septembre à la place du beurre de cacahuète, les sardines le 21 octobre, le cottage cheese le 27, sorti le 8 novembre (' + hebdo.n + ')');
+  /* 1er décembre : le dîner au blanc de poulet, la viande hachée sort -- six articles chaque semaine */
+  ok(/Chaque semaine/.test(hebdo.titre) && hebdo.n === 6, 'la liste hebdomadaire fait 6 articles (plus de viande hachée depuis le 1er décembre) — le pain et les fruits sortent le 23 octobre au soir (le volume) ; les amandes entrent le 24 septembre à la place du beurre de cacahuète, les sardines le 21 octobre, le cottage cheese le 27, sorti le 8 novembre (' + hebdo.n + ')');
   const t = await fr.evaluate(() => document.querySelector('.page[data-page="courses"]').textContent);
   ok(!/Riz/.test(hebdo.titre + '') && /Riz — 4 kg/.test(t) && /Pâtes — 3,5 kg/.test(t) && !/Couscous/.test(t), 'le riz est en réserve : 4 kg pour quatre semaines (125 g le soir ; depuis le 16 novembre, les pâtes à midi, 3,5 kg ; plus de semoule ; avant, les mêmes grammes les jours de combat ; avant : 125 g par jour, 170 les jours de combat, depuis le 21 octobre)');
   const tAlim = await fr.evaluate(() => [...document.querySelectorAll('#courses-grid .cat-card, #courses-grid-plus .cat-card')]
@@ -82,7 +83,7 @@ console.log('\n== 331) Samedi 26 septembre : l\'ancre, tout est dû ==');
   /* Aucun stock n'est suppose : le 19, TOUTES les categories sont dues et toutes leurs
      lignes comptent. 9 frais + 1 surgele + 4 reserves + 2 (cycle de 5 semaines) + 1 pot de
      creatine = 17. Ce qu'il a deja, il le coche quand meme. */
-  ok(/\/19 articles/.test(somme), '19 articles le 26 (le Nutella des galettes depuis le 9 novembre) : tout part de zéro (' + somme + ')');
+  ok(/\/18 articles/.test(somme), '18 articles le 26 (le Nutella des galettes depuis le 9 novembre ; la viande hachée sortie le 1er décembre) : tout part de zéro (' + somme + ')');
   await ctx.close();
 }
 {
@@ -131,7 +132,7 @@ console.log('\n== 333) L\'habitude « Courses faites » reste validable ==');
     await new Promise(r => setTimeout(r, 120));
   }
   const somme = await fr.evaluate(() => document.getElementById('courses-summary').textContent);
-  ok(/^7\/7/.test(somme), 'cocher le frais suffit : ' + somme + ' (' + avant + ' cases)');
+  ok(/^6\/6/.test(somme), 'cocher le frais suffit : ' + somme + ' (' + avant + ' cases)');   /* 1er décembre : six articles frais, la viande hachée sortie */
   /* 16 novembre, sa décision : « Courses faites » est de la routine -- plus de case, la liste de l'onglet Courses fait foi */
   const coche = await fr.evaluate(() => {
     window.__bcJournee.rendre();
@@ -233,7 +234,8 @@ console.log('\n== 334d) La liste ne porte QUE de la nourriture ==');
      qu'il portait deja. L'ordre attendu suit donc le DOM, categorie par categorie. */
   /* 23 octobre au soir, le plan dense : le pain et les fruits sortent, le riz remplace semoule et
      pates (une seule ligne), les dattes entrent en fin des « 2 semaines ». */
-  const ATTENDU = ['Poulet', 'Viande hachée 5 %', 'Skyr', 'Œufs',
+  /* 1er décembre : « on passe au blanc de poulet pour chaque repas » -- la viande hachée sort */
+  const ATTENDU = ['Poulet', 'Skyr', 'Œufs',
                    'Bananes',
                    'Amandes ou noix nature',
                    /* 21 octobre : les sardines, en fin de « Chaque semaine » */
@@ -253,9 +255,9 @@ console.log('\n== 334d) La liste ne porte QUE de la nourriture ==');
                    'Huile d\'olive', 'Miel',
                    /* 9 novembre : le Nutella des galettes du JJB, en fin des réserves de cinq semaines */
                    'Nutella', 'Créatine monohydrate'];
-  ok(lignes.length === 19, '19 lignes, pas une de plus (' + lignes.length + ')');
+  ok(lignes.length === 18, '18 lignes, pas une de plus (' + lignes.length + ')');
   ok(JSON.stringify(lignes) === JSON.stringify(ATTENDU),
-     'et ce sont exactement les dix-neuf attendues' +
+     'et ce sont exactement les dix-huit attendues' +
      (JSON.stringify(lignes) === JSON.stringify(ATTENDU) ? '' : ' — reçu : ' + lignes.join(' · ')));
   /* Nommement, les rayons qui sont sortis : hygiene, maison, menage, brosse a dents. */
   const SORTIS = ['Shampooing', 'Après-shampooing', 'Gel douche', 'Nettoyant visage', 'Dentifrice',

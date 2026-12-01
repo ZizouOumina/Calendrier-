@@ -15,10 +15,14 @@ de courses et la préparation sortent toutes de la même source (`compoRepas`).
 - **Peu de volume, beaucoup de calories** (23 octobre au soir : « il me faut du faible volume pour
   beaucoup de calories, j'arriverai pas à manger autant ») : un shake le matin, l'huile d'olive
   versée crue sur le riz (10 ml = 88 kcal sans une bouchée de plus), des amandes et des dattes.
-- **Jours normaux** (mardi, jeudi, samedi, dimanche) : **≈ 3 310 à 3 370 kcal · protéines
-  141 à 147 g (2,2 à 2,3 g par kilo) · glucides ≈ 403 g · lipides ≈ 125 à 132 g**, en quatre prises.
-- **Jours de JJB** (lundi, mercredi, vendredi, à partir du 2 décembre) : **≈ 3 905 kcal ·
+- **Jours normaux** (mardi, jeudi, samedi, dimanche) : **≈ 3 280 à 3 340 kcal · protéines
+  141 à 147 g (2,2 à 2,3 g par kilo) · glucides ≈ 403 g · lipides ≈ 122 à 128 g**, en quatre prises.
+- **Jours de JJB** (lundi, mercredi, vendredi, à partir du 2 décembre) : **≈ 3 874 kcal ·
   protéines 156 g**, avec deux prises de plus.
+- **Du poulet midi et soir depuis le 1er décembre** (« je me suis rendu compte que j'aime pas trop la
+  viande hachée, on passe au blanc de poulet pour chaque repas ») : ≈ 31 kcal et 4 g de lipides de moins
+  par jour, ≈ 1,5 g de protéines de plus. Avant, avec la viande hachée le soir : 3 310 à 3 370 kcal les
+  jours normaux, 3 905 kcal et 155 g les jours de JJB.
 - Avant le 27 novembre, à 70 g de viande : 3 240 à 3 330 kcal et 131 à 134 g les jours normaux,
   3 830 kcal et 142 g les jours de JJB.
 - **Plus de sauces depuis le 30 octobre** : l'huile d'olive, le sel iodé et les épices (plus bas).
@@ -35,7 +39,7 @@ chiffre de la colonne « science » vient du résumé publié de la source, vér
 
 | Point | La science | Le plan | Source |
 |---|---|---|---|
-| Surplus | +10 à 20 % au-dessus de l'entretien | ≈ 3 580 kcal en moyenne sur la semaine, ≈ +21 % : un cran au-dessus depuis la viande à 100 g ; la boucle poids → calories corrige si la prise dépasse 0,5 % par semaine | Iraki 2019 |
+| Surplus | +10 à 20 % au-dessus de l'entretien | ≈ 3 550 kcal en moyenne sur la semaine, ≈ +20 % (≈ 3 580 avec la viande hachée, jusqu'au 1er décembre) ; la boucle poids → calories corrige si la prise dépasse 0,5 % par semaine | Iraki 2019 |
 | Rythme de prise | 0,25 à 0,5 % du poids par semaine (0,16 à 0,32 kg à 64 kg) ; plus vite, c'est surtout du gras | vise 0,30 kg (64 → 72 kg du 2 décembre au 6 juin) ; la Batcave propose −100 kcal au-dessus de 0,5 % | Iraki 2019 ; Helms 2023 |
 | Protéines par jour | 1,6 à 2,2 g par kilo ; au-delà de ≈ 1,6, plus de gain mesurable | **2,3 en moyenne à 64 kg (2,4 les jours de JJB) : un peu au-dessus**, voir plus bas | Morton 2018 ; Iraki 2019 |
 | Protéines par repas | 0,40 à 0,55 g par kilo, sur 3 à 6 repas ; 4 × 20 g battent 2 × 40 et 8 × 10 | 4 repas, de 0,49 à 0,63 g par kilo | Iraki 2019 ; Schoenfeld et Aragon 2018 ; Areta 2013 |
@@ -64,6 +68,16 @@ semaine passe à ≈ 149 g de protéines par jour en moyenne : 2,3 g par kilo à
 des 1,6 à 2,2 de Morton. Chez quelqu'un en bonne santé, c'est sans danger ; il n'y a simplement
 plus de gain de muscle mesurable à en attendre. La fourchette le rattrape quand le poids monte :
 2,2 à 68 kg, 2,1 à 72 kg. Pour le budget : ≈ +17 € par mois.
+
+**Troisième écart, le 1er décembre : du blanc de poulet midi et soir.** Sa décision (« je me suis rendu
+compte que j'aime pas trop la viande hachée, on passe au blanc de poulet pour chaque repas »). Le dîner
+garde ses 100 g, son huile et son riz ; le poulet (106 kcal, 23 g de protéines, 1,2 g de lipides pour
+100 g cru) remplace la viande hachée à 5 % (137 kcal, 21,5 g, 5 g) : ≈ 31 kcal et 4 g de lipides de moins
+par jour, ≈ 1,5 g de protéines de plus, ≈ 150 g par jour en moyenne sur la semaine. Les ≈ 210 kcal de
+moins par semaine pèsent ≈ 0,03 kg : la boucle poids → calories les rattrape si la balance ralentit. Ce
+que le bœuf apportait de plus que le poulet — le fer, le zinc, la vitamine B12 — les œufs, les sardines, les
+flocons et les épinards en donnent aussi ; la prise de sang qu'il va demander dira s'il en manque.
+Pour le budget : ≈ −14 € par mois (le poulet à 7,50 € le kilo au comptoir, la viande hachée à 12 €).
 
 ### Les sources
 - Iraki J, Fitschen P, Espinar S, Helms E. *Nutrition Recommendations for Bodybuilders in the
@@ -121,7 +135,7 @@ plus de gain de muscle mesurable à en attendre. La fourchette le rattrape quand
 | **Shake** | 08:30 les jours de muscu, 35 min après la séance (06:45 les autres jours) | boisson d'avoine au calcium 400 ml, skyr 150 g, flocons d'avoine 80 g, banane 120 g, fruits rouges surgelés 100 g, **miel 20 g**, amandes ou noix 30 g | ≈ 960 · 40 g |
 | **Déjeuner** | 12:20 | **riz 125 g** (rice cooker ; **dès le 16 novembre, pâtes 125 g, cuites au batch, dans la boîte**), **poulet 100 g** (70 g avant le 27 novembre), **brocoli 80 g**, **huile d'olive 30 ml** (10 de cuisson, 20 crus sur les pâtes — ou 20 g de beurre), sel iodé, épices. **Le dimanche midi, dès le 22 novembre : un repas frais**, pâtes 125 g, **3 œufs** au plat ou brouillés, brocoli 80 g, huile 20 ml | ≈ 850 · 40 g (le dimanche, ≈ 870 · 36 g) |
 | **Collation** | 14:50 (16:50 le lundi), à la maison | **amandes ou noix 50 g**, **3 œufs durs**, **7 dattes (70 g)** | ≈ 700 · 31 g |
-| **Dîner** | 20:00 (18:00 le mardi, 19:00 le dimanche, 19:30 le samedi) | **riz 125 g**, **viande hachée 5 % 100 g** (70 g avant le 27 novembre), **épinards 80 g**, huile d'olive 25 ml (10 de cuisson, 15 crus sur le riz), sel iodé, épices, créatine 5 g | ≈ 835 · 33 g |
+| **Dîner** | 20:00 (18:00 le mardi, 19:00 le dimanche, 19:30 le samedi) | **riz 125 g**, **blanc de poulet 100 g** (la viande hachée à 5 % jusqu'au 1er décembre ; 70 g avant le 27 novembre), **épinards 80 g**, huile d'olive 25 ml (10 de cuisson, 15 crus sur le riz), sel iodé, épices, créatine 5 g | ≈ 835 · 33 g |
 
 - **Le mardi et le jeudi**, une boîte de sardines ou de maquereau (≈ 85 g égouttés) remplace les
   trois œufs de la collation : les oméga-3.
@@ -208,7 +222,7 @@ de parmesan.
 bidon de 2 L ne tenait plus les cinq semaines, il en aurait fallu deux. Les amandes tiennent
 dans les trois sachets de 200 g (560 g pour 600). La semaine passait alors de ≈ 3 490 à ≈ 3 510 kcal,
 les protéines restaient entre 128 et 141 g par jour (c'était avant la viande à 100 g du 27 novembre :
-≈ 3 580 kcal et 141 à 156 g depuis).
+≈ 3 580 kcal et 141 à 156 g ensuite, ≈ 3 550 kcal depuis le poulet du soir).
 
 Le seul laitier qui reste : le skyr (le cottage cheese est sorti le 8 novembre). La carte
 Condiments de l'onglet Courses a disparu avec les sauces.
@@ -233,8 +247,9 @@ surtout grasse. Pourquoi la taille : le rapport taille / poitrine explique à lu
 pèse plus que la carrure (Xia 2025).
 
 ## Les courses
-Le samedi à 13:30, la liste de l'onglet Courses, calculée pour le plan entier : poulet 600 g et
-viande hachée 700 g (pesés au comptoir ; 420 et 490 g avant le 27 novembre), skyr, 18 œufs (3 boîtes de 6 : les 15 de la collation, les 3 du
+Le samedi à 13:30, la liste de l'onglet Courses, calculée pour le plan entier : blanc de poulet
+1,3 kg, pesé au comptoir (depuis le 1er décembre, midi et soir ; avant, 600 g de poulet et 700 g de
+viande hachée, et 420 et 490 g avant le 27 novembre), skyr, 18 œufs (3 boîtes de 6 : les 15 de la collation, les 3 du
 dimanche midi), bananes,
 amandes, sardines ou maquereau, légumes verts surgelés, boisson d'avoine (en briks de 1 L),
 fruits rouges, galettes de riz, dattes, riz, flocons, huile d'olive, miel (un pot de 750 g toutes
@@ -246,19 +261,20 @@ leur depuis le 30 octobre : le mélange Auchan d'Alcampo, 2,85 € les 450 g.
 
 Depuis le 9 novembre au soir, la même liste porte aussi le soin, la santé et le ménage, en deux rayons à part
 (« Soin et santé », « Maison et ménage », 28 produits, dus pour la première fois le samedi 14) : ils ne
-touchent pas au plan de repas, et ont leurs propres postes dans le budget. Le plan de repas coûte ≈ 228 € par mois
-en caisse depuis le 27 novembre (la viande à 100 g : +17 € ; 211 € avant, les dattes à 5 € le kilo). Depuis le 12 novembre,
+touchent pas au plan de repas, et ont leurs propres postes dans le budget. Le plan de repas coûte ≈ 214 € par mois
+en caisse depuis le 1er décembre (le poulet le soir : −14 € ; 228 € avec la viande hachée, depuis la viande à 100 g du
+27 novembre ; 211 € avant, les dattes à 5 € le kilo). Depuis le 12 novembre,
 une seule enveloppe de 300 € par mois tient la nourriture, le soin, le ménage et la laverie.
 
 ## La préparation (batch cooking)
 **Deux sessions d'environ une heure, tout au frigo, depuis le dimanche 15 novembre** (9 novembre au
 soir : « si je divise le batch cooking en deux jours, comme ça je congèle ni riz ni pâtes ») :
 - **le dimanche à 14:30**, pour le dîner du dimanche, puis lundi et mardi, midi et soir : les pâtes
-  (250 g crus, une minute de moins que le paquet), le poulet (200 g), la viande hachée (300 g, en deux fournées), les
+  (250 g crus, une minute de moins que le paquet), le poulet (500 g, midi et soir, en deux fournées), les
   légumes (400 g : le brocoli pour les midis, les épinards pour les soirs) et les 15 œufs durs de la
   semaine. Cinq boîtes ;
 - **le mardi à 19:10**, après le dîner (son seul soir libre), pour mercredi à samedi : les pâtes
-  (500 g), le poulet (400 g), la viande hachée (400 g en deux fournées), les légumes (640 g). Huit boîtes.
+  (500 g), le poulet (800 g, midi et soir, en deux fournées), les légumes (640 g). Huit boîtes.
 
 Chaque boîte se mange dans les quatre jours (la viande cuite tient quatre jours à 4 °C) : ni les pâtes
 ni la viande ne passent au congélateur. Seule la viande crue du mardi, achetée le samedi, y va dès le

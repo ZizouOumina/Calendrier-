@@ -56,8 +56,9 @@ console.log('\n== 2) La veille, mardi 1er décembre ==');
   const { ctx, fr } = await ouvrir('2026-12-01T09:00:00+01:00');
   const plan = await fr.evaluate(() => (document.getElementById('dash-plan') || {}).innerText || '');
   ok(/Demain, jour 1\. Ce soir, 19:10 : le batch de mercredi à samedi, huit boîtes/.test(plan), 'le plan du jour : demain, jour 1 ; ce soir, le batch de mercredi à samedi');
-  ok(/400 g de blanc de poulet, 400 g de viande hachée de bœuf 5 %, 500 g de pâtes, 320 g de brocoli et 320 g d’épinards surgelés, 9 œufs/.test(plan),
-     'ce que le batch demande, si les courses de samedi n\'ont pas eu lieu (4 × 100 g de poulet et de viande hachée, 4 × 125 g de pâtes, 4 × 80 g de légumes, les œufs durs de 3 collations)');
+  /* 1er décembre : « on passe au blanc de poulet pour chaque repas » -- 8 × 100 g de poulet, plus de viande hachée */
+  ok(/800 g de blanc de poulet, 500 g de pâtes, 320 g de brocoli et 320 g d’épinards surgelés, 9 œufs/.test(plan) && !/viande hachée/.test(plan),
+     'ce que le batch demande, si les courses de samedi n\'ont pas eu lieu (8 × 100 g de poulet, midi et soir, 4 × 125 g de pâtes, 4 × 80 g de légumes, les œufs durs de 3 collations)');
   ok(/100 € sur la carte \(la licence et décembre\)/.test(plan) && /Demain : le JJB à 10:30 ; jeudi à 07:00, la séance de référence/.test(plan) && /coucher 21:35 : réveil 05:20/.test(plan),
      'le sac du JJB, 100 € pour le club, demain le JJB, jeudi la référence, coucher 21:35 et réveil 05:20');
   ok(/^Pas de sieste aujourd'hui : tu recales ton sommeil/.test(await C(fr, '😴 Micro-sieste', '2026-12-01', '12:40')), 'pas de micro-sieste la veille : il recale son sommeil d\'un coup');
@@ -76,7 +77,7 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
   const dej = await C(fr, 'Déjeuner', '2026-12-02', '12:20'), din = await C(fr, 'Dîner', '2026-12-02', '20:00');
   ok(/^La boîte du jour : les pâtes \(125 g crus, cuites au batch du mardi\), poulet 100 g/.test(dej) && /Jour 1 : pas de boîte \(le batch d'hier soir n'a pas eu lieu\) \? Un repas simple/.test(dej),
      'le déjeuner : la boîte du batch de mardi, sinon un repas simple');
-  ok(/viande hachée 100 g/.test(din) && /Pas de boîte ce soir non plus \? Le riz du matin, 3 œufs ou une boîte de thon/.test(din) && /la créatine, 5 g\.$/.test(din),
+  ok(/poulet 100 g/.test(din) && !/viande hachée/.test(din) && /Pas de boîte ce soir non plus \? Le riz du matin, 3 œufs ou une boîte de thon/.test(din) && /la créatine, 5 g\.$/.test(din),
      'le dîner : la boîte, sinon de quoi manger, la créatine');
   ok(!/pas de boîte/.test(await C(fr, 'Déjeuner', '2026-12-03', '12:20')), 'le jeudi 3, le déjeuner ordinaire');
   const anki = await C(fr, 'Anki matinal', '2026-12-02', '05:30');
