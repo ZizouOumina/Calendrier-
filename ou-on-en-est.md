@@ -23,6 +23,13 @@
 > **L'enveloppe** : le plan coûte maintenant ≈ 292 € par mois (nourriture 214, laverie 35, soin et ménage ≈ 43), toujours
 >   sans les sardines, les galettes et le Nutella, sans prix : il rentre de nouveau dans les 300 €. La question des 320 €
 >   tombe, sauf s'il veut de la marge.
+> **Tests** : test125 réécrit pour le poulet du soir (le dîner 805 kcal et 34 g ; les journées ; 1,3 kg et plus de ligne
+>   de viande hachée ; 46,48 € et ≈ 214 € ; le batch en deux fournées, 500 et 800 g ; la veille et le jour 1) ; test49,
+>   test53, test94, test99, test103, test114, test117, test119 (plus de « NaN g » le 14 novembre), test129 recalés.
+>   Campagne : 121 sur 121 (test17, le minuteur, tombé sous la charge, vert seul) ; audit, audit-suivi, audit-cablage,
+>   contraste, verif-profonde, verif-pages : verts. La semaine du 30 novembre ré-extraite : identique au guide.
+> **Publié** : Batcave v221, Ta semaine v25, Ta semaine type v18, À quoi sert la Batcave v13.
+> **En attente de lui** : le nettoyant, la vitamine D, son spray solaire (nom ou photo) ; l'enveloppe, si 300 € lui va.
 
 > ### Lundi 30 novembre, tard — la masturbation, arrêtée comme le snus
 > **Ses mots** : « la même chose pour la masturbation, c'est trop, je me masturbe 7 fois par jour ».
