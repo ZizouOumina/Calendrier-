@@ -71,8 +71,9 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
 {
   const { ctx, fr } = await ouvrir('2026-12-01T21:00:00+01:00');
   const jjb = await C(fr, '🥋 JJB', '2026-12-02', '10:30');
-  ok(/^Jour 1, premier JJB depuis la pause\. Encore de la fièvre, mal au ventre ou à la gorge \? Pas de tatami aujourd'hui/.test(jjb) && /la licence \(30 €\) et décembre \(70 €\)/.test(jjb) && /1 h 30 de JJB\. Protège-dents/.test(jjb),
-     'le JJB du jour 1 : malade, pas de tatami ; sinon la licence et décembre ; puis la consigne ordinaire');
+  /* 1er décembre, le crescendo : au palier 1, la séance s'annonce facultative avant le reste */
+  ok(/^Palier 1 sur 4 : jusqu’au 05 déc\., la séance est facultative\. Encore malade, ou la poitrine qui tire : pas de séance, vingt minutes de marche dehors à la place\. Jour 1, premier JJB depuis la pause\. Encore de la fièvre, mal au ventre ou à la gorge \? Pas de tatami aujourd'hui/.test(jjb) && /la licence \(30 €\) et décembre \(70 €\)/.test(jjb) && /1 h 30 de JJB\. Protège-dents/.test(jjb),
+     'le JJB du jour 1 : facultatif au palier 1 ; malade, pas de tatami ; sinon la licence et décembre ; puis la consigne ordinaire');
   ok(!/Jour 1/.test(await C(fr, '🥋 JJB', '2026-12-04', '10:30')), 'le vendredi 4, la consigne ordinaire');
   const dej = await C(fr, 'Déjeuner', '2026-12-02', '12:20'), din = await C(fr, 'Dîner', '2026-12-02', '20:00');
   ok(/^La boîte du jour : les pâtes \(125 g crus, cuites au batch du mardi\), poulet 100 g/.test(dej) && /Jour 1 : pas de boîte \(le batch d'hier soir n'a pas eu lieu\) \? Un repas simple/.test(dej),
@@ -81,7 +82,7 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
      'le dîner : la boîte, sinon de quoi manger, la créatine');
   ok(!/pas de boîte/.test(await C(fr, 'Déjeuner', '2026-12-03', '12:20')), 'le jeudi 3, le déjeuner ordinaire');
   const anki = await C(fr, 'Anki matinal', '2026-12-02', '05:30');
-  ok(/Rattrapage, jour 1 sur 24/.test(anki) && /Le cuestionario 3 \(T10 à T13\) et les láminas 3 d’Anatomía sont à 17:30 : toute la matinée pour eux/.test(anki),
+  ok(/Rattrapage, jour 1 sur 28/.test(anki) && /Palier 1 sur 4 — ton plancher du jour/.test(anki) && /Le cuestionario 3 \(T10 à T13\) et les láminas 3 d’Anatomía sont à 17:30 : toute la matinée pour eux/.test(anki),
      'le rattrapage commence au jour 1 : la matinée pour le cuestionario 3 et les láminas 3 de 17:30');
   await ctx.close();
 }
@@ -91,8 +92,8 @@ console.log('\n== 4) La séance de référence, le demi-volume, les retests ==')
   const { ctx, fr } = await ouvrir('2026-12-02T08:00:00+01:00');
   ok(await fr.evaluate(() => window.__bcPremierJourSport()) === '2026-12-03', 'aucune séance faite : la première, la séance de référence, est le jeudi 3 (le mercredi est off en salle)');
   const s3 = await C(fr, 'Sport', '2026-12-03', '07:00'), s5 = await C(fr, 'Sport', '2026-12-05', '07:00');
-  ok(/^Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre/.test(s3) && /La salle à 07:00/.test(s3),
-     'jeudi 3 : la consigne de la salle commence par la séance de référence (calculée, plus écrite à une date)');
+  ok(/^Palier 1 sur 4 : jusqu’au 05 déc\., la séance est facultative\. [^.]*\. Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre/.test(s3) && /La salle à 07:00/.test(s3),
+     'jeudi 3 : facultative au palier 1, puis la séance de référence (calculée, plus écrite à une date)');
   ok(!/Séance de référence/.test(s5), 'samedi 5 : la séance ordinaire');
   const f = await fr.evaluate(() => [window.__bcFacteurTours('2026-12-03'), window.__bcFacteurTours('2026-12-16'), window.__bcFacteurTours('2026-12-17')]);
   ok(f.join(' ') === '0.5 0.5 1', 'la moitié des tours du jeudi 3 au mercredi 16, le programme entier dès le jeudi 17 (' + f.join(' ') + ')');
@@ -161,14 +162,15 @@ console.log('\n== 7) Le rattrapage, du 2 au 25 décembre ==');
   const { ctx, fr } = await ouvrir('2026-12-02T08:00:00+01:00');
   const r = await fr.evaluate(() => {
     const out = {};
-    ['2026-12-02', '2026-12-25', '2026-12-26'].forEach(iso => {
+    ['2026-12-02', '2026-12-29', '2026-12-30'].forEach(iso => {
       const d = new Date(iso + 'T12:00:00'), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
       out[iso] = g.map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
     });
     return out;
   });
-  ok(/Rattrapage, jour 1 sur 24/.test(r['2026-12-02']) && /Rattrapage, jour 24 sur 24/.test(r['2026-12-25']) && !/Rattrapage, jour/.test(r['2026-12-26']),
-     'jour 1 sur 24 le mercredi 2, jour 24 sur 24 le vendredi 25, plus rien le 26');
+  /* 1er décembre, le crescendo : le plan ne remplit que le plancher les douze premiers jours -- quatre jours de plus */
+  ok(/Rattrapage, jour 1 sur 28/.test(r['2026-12-02']) && /Rattrapage, jour 28 sur 28/.test(r['2026-12-29']) && !/Rattrapage, jour/.test(r['2026-12-30']),
+     'jour 1 sur 28 le mercredi 2, jour 28 sur 28 le mardi 29, plus rien le 30');
   await ctx.close();
 }
 

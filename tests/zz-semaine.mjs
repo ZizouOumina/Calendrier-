@@ -45,7 +45,11 @@ const res = await fr.evaluate(([debut, n]) => {
     const repas = {};
     ['Petit-déjeuner', 'Collation combat', 'Récup combat', 'Déjeuner', 'Collation entraînement', 'Dîner'].forEach(nm => { repas[nm] = window.__bcCompoRepas(nm, iso, false); });
     const per = window.__bcPeriode ? (window.__bcPeriode(iso) || null) : null;
-    r.push({iso, dow, cle, blocs, habits: hab, duJour, repas, cible: window.__bcCibleJour(cle, iso),
+    /* 1er décembre, le crescendo : le palier du jour, et les cases qui attendent le leur (avec celles qu'elles regroupent) */
+    const palier = window.__bcPalier ? window.__bcPalier(iso) : null;
+    const attente = [];
+    if (window.__bcCasesAttente) window.__bcCasesAttente(dow, iso).forEach(h => { attente.push(h.id); (h.avec || []).forEach(c => attente.push(c.id)); });
+    r.push({iso, dow, cle, blocs, habits: hab, duJour, palier, attente, repas, cible: window.__bcCibleJour(cle, iso),
             periode: per ? per.id : null, espagnol: !!(window.__bcPhaseEspanol && window.__bcPhaseEspanol(iso))});
   }
   return r;

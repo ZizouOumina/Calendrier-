@@ -1,5 +1,59 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 1er décembre, 20 h — le crescendo : un plancher qui monte tous les quatre jours
+> **Ses mots** : « j'ai trop d'habitudes à développer et je peux pas tout faire du jour au lendemain, je veux que tu me donnes
+>   le meilleur protocole possible pour devenir une machine de guerre dans tout ce que j'entreprends, j'avais ces habitudes
+>   de révision et de bosser auparavant mais j'ai tout perdu. donc je veux y aller crescendo sans pour autant gaspiller de
+>   temps, fais tes recherches », puis « je dois absolument me lock in, tu penses que dans mon programme j'ai pas assez de
+>   temps libre etc fais moi part de tes inquiétudes, mais en tout cas je veux maximiser le temps que je passe à bosser, sur
+>   l'école et sur mon espagnol, puis éventuellement sur ma boutique shopify ».
+> **Le constat, dit tel quel** : 0 minute sur 26 h la semaine du 16 novembre, un jour 1 posé à quinze dates ; chaque départ
+>   demandait toute la grille dès le premier matin (4 h 31 de révision, 7 séances, 20 cases). La grille entière : 58 h de
+>   travail par semaine (16 h de cours, 31 h 30 d'étude et 10 h 36 d'espagnol au minuteur), 8 h de sport, aucun jour de repos,
+>   ≈ 2 h 25 vraiment libres. Les examens du 7 au 20 janvier, 70 temas, aucun commencé. La santé : 60 kg pour 1,82 m, la
+>   poitrine pas encore vue.
+> **Les recherches** (trois balayages, sources primaires ; ce qui n'a pu être lu qu'en résumé est dit) :
+> - *Habitudes* : 66 jours en médiane, de 18 à 254, un jour manqué sans effet (Lally 2010) ; 59 à 66 jours en médiane, 4 à
+>   335 (Singh 2024) ; la salle, 4 à 7 mois (Buyalskaya 2023). 2 ou 3 changements à la fois, d = 0,29, contre 0,11 pour un
+>   seul et 0,14 pour quatre et plus (Wilson 2015), contredit par Zhang 2024 (plus on en change, mieux c'est). Tout à la fois
+>   n'a marché que sous encadrement, 5 h par jour (Mrazek 2016). Un objectif ajusté à ses neuf derniers jours : tenu 58 % des
+>   jours contre 22,5 % (Adams 2013, n = 20). Si-alors, d = 0,65 (Gollwitzer et Sheeran 2006) ; un suivi noté et montré,
+>   d = 0,40 (Harkin 2016). « Graded tasks » : méta-régressions contradictoires. Aucun essai sur la vitesse d'une remontée
+>   d'heures d'étude : les quatre jours par palier sont un choix.
+> - *Travail* : les meilleurs violonistes, 3 h 30 de pratique seule par jour, 8 h 36 de sommeil, 3 h 30 de loisir, rien
+>   au-delà de 4 h (Ericsson 1993) ; la production proportionnelle aux heures jusqu'à 49 h par semaine, plafond vers 63
+>   (Pencavel 2015, des ouvrières de 1916). Une heure d'étude de plus par jour : +0,36 de moyenne (Stinebrickner 2008).
+>   L'endurance se travaille (Brown 2025). Se tester et espacer, pas relire (Dunlosky 2013). Une heure de sommeil en plus,
+>   +0,07 de moyenne ; sous 6 h, ça casse (Creswell 2023) ; cinq nuits à 5 h, 26 à 65 % d'oubli en plus (Cousins 2019).
+> - *Corps* : le sevrage de nicotine culmine vers le troisième jour, la concentration gênée deux à quatre semaines (Hughes
+>   2007) ; l'arrêt net, 49 % contre 39 % à quatre semaines dans l'essai le plus direct (Lindson-Hawley 2016), égalité dans
+>   la synthèse Cochrane 2019 ; une séance coupe l'envie jusqu'à 50 minutes (Haasova 2013). Avancer le sommeil d'une heure
+>   par jour au plus, avec la lumière du matin (Burgess 2003). Après deux semaines d'arrêt, la moitié du volume la première
+>   semaine (consensus NSCA 2019).
+> **Le protocole** : le jour 1 ne bouge pas, la grille non plus. Un **plancher** monte tous les quatre jours — 40 % de la
+>   cible d'école et d'espagnol du mercredi 2 au samedi 5, 60 % du dimanche 6 au mercredi 9, 80 % du jeudi 10 au dimanche
+>   13, la grille entière le lundi 14. Il se fait dans les premiers blocs ; au-delà, c'est du bonus, et il compte. Les
+>   cases : 8 au palier 1 (ses prières, la sadaqah, le téléphone hors de la chambre, la lumière du matin), 12 au palier 2,
+>   ≈ 17 au palier 3. La salle et le JJB facultatifs au palier 1. Six règles (le plancher d'abord ; jamais zéro ; on monte à
+>   3 jours tenus sur 4, sinon on refait le palier ; le téléphone hors de la pièce ; le sommeil ne se touche pas ; de tête
+>   d'abord). Une ligne chaque soir avec ses minutes.
+> **Dans la Batcave** : `palierCrescendo`, `partCrescendo` (ils suivent `PROGRAMME_DEBUT`) ; `facteurCharge` = la réduction
+>   × le palier, donc la cible du jour, la semaine, la fidélité, et — parce que la montée est le plan — les objectifs de
+>   temps (`prevuSurPeriode`). `plancherEtude` et `plancherEspagnol` disent, bloc par bloc, où s'arrête le plancher ;
+>   `blocsManques` ne compte qu'eux. `HABITUDES_PALIER` : les cases qui attendent vont sous « Plus tard » (repliées,
+>   cochables, jamais comptées). Le plan du jour dit le palier ; les consignes disent « Palier… » ou « Bonus… ».
+> **Le rattrapage** (`plan.py`) : il ne remplit que le plancher les douze premiers jours, la suite de la file est écrite en
+>   bonus (simulée, sans avancer la vraie) ; ce qu'une échéance du jour même demandait ne se reporte pas. 28 jours au lieu
+>   de 24 : 7 temas le dimanche 6, 23 le 13, 42 le 20, 67 le 27, les 70 le **mardi 29 décembre** ; huit jours de révision
+>   avant le 7 janvier. `grilles.mjs` donne à `plan.py` le travail réel de chaque bloc et l'heure du plancher.
+> **Les pages** : le guide (8 semaines), la semaine type, « Le plan machine » (sept règles, les jalons), « Ta journée pas à
+>   pas », le dossier E-commerce, « À quoi sert la Batcave ».
+> **Tests** : test130 (les paliers, la cible, les cases, le plancher bloc par bloc, les consignes, le rattrapage, les blocs
+>   manqués, le lundi 14). Recalés : test41, test43, test48 (décembre : 107,6 h au lieu de 123,4), test57, test78, test96,
+>   test120, test122, test124, test129.
+> **À trancher par lui** : un créneau libre par semaine (le samedi dès 18:00, conseillé) ; la boutique au 21 janvier,
+>   après le dernier examen, plutôt qu'au samedi 2 (conseillé) ; le rendez-vous médical (pris ?).
+
 > ### Mardi 1er décembre, le soir — du blanc de poulet midi et soir
 > **La nuit** : couché à 22:30, debout à 03:40, pas fatigué à 08:42 (réponse : la nuit est finie, pas de sieste, lumière
 >   du jour, au lit à 21:35 — ou dès 21:00 —, debout à 05:20 le jour 1). La veille au soir, « je sens ma santé diminuer de jour

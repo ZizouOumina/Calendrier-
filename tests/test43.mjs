@@ -105,12 +105,14 @@ async function ordre(quand, dueISO){
      26 novembre : le rattrapage du 27 au 6 decembre donne aussi les blocs de projets aux revisions (le dernier bloc du
      samedi passe a 18:00, celui du dimanche a 17:30) -- les memes cas, un week-end ordinaire, le 12 et le 13 decembre.
      26 novembre (au soir) : le jour 1 au samedi 28, et le rattrapage court du 28 novembre au lundi 21 decembre -- le premier
-     week-end ordinaire est celui du 26 et du 27 decembre (les deux derniers jours du mois d'espagnol). */
-  let o = await ordre('2026-12-26T15:00:00+01:00', '2026-12-26');   /* samedi : dernier bloc (Cartes d'erreurs) à 16:00 */
+     week-end ordinaire est celui du 26 et du 27 decembre (les deux derniers jours du mois d'espagnol).
+     1er decembre, le crescendo : le rattrapage va jusqu'au mardi 29 decembre -- le premier week-end ordinaire est celui du
+     2 et du 3 janvier. */
+  let o = await ordre('2027-01-02T15:00:00+01:00', '2027-01-02');   /* samedi : dernier bloc (Cartes d'erreurs) à 16:00 */
   ok(o.iRev > o.iTache && o.iTache >= 0, 'samedi 15:00 : révision pas encore urgente (Cartes d\'erreurs à 16:00)');
-  o = await ordre('2026-12-26T16:30:00+01:00', '2026-12-26');
+  o = await ordre('2027-01-02T16:30:00+01:00', '2027-01-02');
   ok(o.iRev >= 0 && o.iRev < o.iTache, 'samedi 16:30 : révision urgente, passe devant la tâche du jour');
-  o = await ordre('2026-12-27T11:00:00+01:00', '2026-12-27');       /* dimanche : dernier bloc (Réexpliquer) à 10:20 */
+  o = await ordre('2027-01-03T11:00:00+01:00', '2027-01-03');       /* dimanche : dernier bloc (Réexpliquer) à 10:20 */
   ok(o.iRev >= 0 && o.iRev < o.iTache, 'dimanche 11:00 : urgente dès 10:20 (dernier bloc du jour)');
   /* mercredi : dernier bloc (Clore le cours du jour) à 20:30. 26 novembre : le mercredi 25 est avant le jour 1 -- le premier
      mercredi du programme est le 2 decembre (le rattrapage n'y prend aucun bloc apres 14:00 : le dernier reste la cloture) */

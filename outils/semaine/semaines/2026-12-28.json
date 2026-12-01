@@ -7,7 +7,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "📚 Epidemiología 19 (suite) — Rattrapage, jour 27 sur 28 : 2 temas finis aujourd’hui, 3 h 48 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : la suite d’Epidemiología 19 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "06:40",
@@ -37,7 +37,7 @@
    {
     "h": "09:00",
     "l": "Étudier en avance",
-    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-10) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
+    "c": "📚 Epidemiología 19 (fin) · Epidemiología 20 — 09:00 → 09:15 : la fin d’Epidemiología 19. 09:15 → 10:05 : Epidemiología 20 · Diabetes y obesidad (la suite au bloc suivant)."
    },
    {
     "h": "10:05",
@@ -72,7 +72,7 @@
    {
     "h": "13:00",
     "l": "Question ouverte ou autre",
-    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
+    "c": "📚 Epidemiología 20 (fin) · Epidemiología 21 — 13:00 → 13:40 : la fin d’Epidemiología 20. 13:40 → 14:00 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas (la suite au bloc suivant)."
    },
    {
     "h": "14:00",
@@ -97,7 +97,7 @@
    {
     "h": "18:00",
     "l": "Lire",
-    "c": "Anatomía I, le jeudi 7 janvier (J-10) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
+    "c": "📚 Epidemiología 21 (suite) — 18:00 → 19:00 : la suite d’Epidemiología 21 (la fin au bloc suivant)."
    },
    {
     "h": "19:00",
@@ -381,6 +381,8 @@
     "icon": "☀️"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -511,7 +513,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "📚 Epidemiología 21 (fin) — Rattrapage, jour 28 sur 28 : 1 tema fini aujourd’hui, 5 h 46 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 05:55 : la fin d’Epidemiología 21. Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "06:40",
@@ -854,6 +856,8 @@
     "icon": "☀️"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -1366,6 +1370,8 @@
     "icon": "☀️"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -1839,6 +1845,8 @@
     "icon": "☀️"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2338,6 +2346,8 @@
     "icon": "☀️"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2830,6 +2840,8 @@
     "icon": "☀️"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -3511,6 +3523,8 @@
     "icon": "🫧"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {

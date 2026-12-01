@@ -82,7 +82,8 @@ console.log('\n== 2) Les maximums : la séance de référence, puis les retests 
      'le plan du jeudi 3, la première séance : les maximums d\'abord, puis la séance du jour');
   ok(/séance de référence : tes maximums d’abord/.test(await texte(fr, 'dash-sport')) && /Haut lourd/.test(await texte(fr, 'dash-sport')), 'la carte Sport du tableau de bord le dit, avec la séance du jour (le haut lourd)');
   const cons = await fr.evaluate(() => window.__bcConsigne('Sport', 4, '2026-12-03', '07:00'));
-  ok(/^Séance de référence : après l'échauffement, tes maximums/.test(cons) && /La salle à 07:00/.test(cons), 'la consigne du bloc Sport aussi, avant la consigne ordinaire');
+  /* 1er décembre, le crescendo : au palier 1 (jusqu'au samedi 5), la séance s'annonce facultative avant le reste */
+  ok(/^Palier 1 sur 4 : jusqu’au 05 déc\., la séance est facultative\. [^.]*\. Séance de référence : après l'échauffement, tes maximums/.test(cons) && /La salle à 07:00/.test(cons), 'la consigne du bloc Sport aussi (facultative au palier 1), avant la consigne ordinaire');
   await aller(fr, page, 'sport');
   const carte = await fr.evaluate(() => { const x = document.getElementById('sport-maximums'); return { cache: x.hidden, texte: x.innerText.replace(/\s+/g, ' '), champs: [...x.querySelectorAll('input[data-max]')].map(i => i.dataset.max) }; });
   ok(!carte.cache && /Séance de référence : tes maximums/.test(carte.texte) && carte.champs.join() === 'tractions,dips,pompes,suspension', 'l\'onglet Sport porte la carte, quatre champs : ' + carte.champs.join(', '));
@@ -136,10 +137,13 @@ console.log('\n== 3) Des vacances de Noël au dernier examen, les blocs d\'étud
   const { ctx, fr } = await ouvrir('2026-11-28T10:00:00+01:00', EXAMENS);
   const C = (iso, label, heure) => fr.evaluate(([i, l, h]) => window.__bcConsigne(l, new Date(i + 'T12:00:00').getDay(), i, h), [iso, label, heure]);
   ok(/^📚 /.test(await C('2026-12-21', 'Étudier en avance', '09:00')) && /^📚 /.test(await C('2026-12-25', 'Étudier en avance', '08:20')), 'lundi 21 et vendredi 25 décembre : encore le rattrapage (il passe avant la révision : un tema jamais étudié ne se révise pas)');
-  ok(/^Anatomía I, le jeudi 7 janvier \(J-13\) : relis/.test(await C('2026-12-25', 'Lire', '17:00')), 'vendredi 25, un bloc que le rattrapage ne prend pas : déjà la révision d\'examen');
-  ok(/^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-10\) d’abord\./.test(await C('2026-12-28', 'Étudier en avance', '09:00')), 'lundi 28, le rattrapage fini : « Révision d\'examen — Anatomía I, le jeudi 7 janvier (J-10) »');
-  ok(/^Annales — Anatomía I, le jeudi 7 janvier \(J-12\)\./.test(await C('2026-12-26', 'Approfondir', '09:00')), 'samedi 26 : « Approfondir » devient des annales d\'Anatomía I');
-  ok(/^Examen blanc — Anatomía I, le jeudi 7 janvier \(J-11\)/.test(await C('2026-12-27', 'Simulation dentaire', '09:20')), 'dimanche 27 : la simulation est un examen blanc d\'Anatomía I');
+  /* 1er décembre, le crescendo : le rattrapage va jusqu'au mardi 29 (dix minutes ce matin-là) ; la révision d'examen
+     prend les blocs qu'il laisse dès le 29, puis tout dès le 30 */
+  ok(/^📚 /.test(await C('2026-12-28', 'Étudier en avance', '09:00')) && /^📚 /.test(await C('2026-12-26', 'Approfondir', '09:00')), 'samedi 26 et lundi 28 : encore le rattrapage');
+  ok(/^Anatomía I, le jeudi 7 janvier \(J-9\) : relis/.test(await C('2026-12-29', 'Lire', '13:00')), 'mardi 29, un bloc que le rattrapage ne prend pas : déjà la révision d\'examen');
+  ok(/^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-8\) d’abord\./.test(await C('2026-12-30', 'Étudier en avance', '08:20')), 'mercredi 30, le rattrapage fini : « Révision d\'examen — Anatomía I, le jeudi 7 janvier (J-8) »');
+  ok(/^Annales — Anatomía I, le jeudi 7 janvier \(J-5\)\./.test(await C('2027-01-02', 'Approfondir', '09:00')), 'samedi 2 janvier : « Approfondir » devient des annales d\'Anatomía I');
+  ok(/^Examen blanc — Anatomía I, le jeudi 7 janvier \(J-4\)/.test(await C('2027-01-03', 'Simulation dentaire', '09:20')), 'dimanche 3 janvier : la simulation est un examen blanc d\'Anatomía I');
   ok(/^Anatomía I, le jeudi 7 janvier \(J-8\) : relis/.test(await C('2026-12-30', 'Lire', '17:00')), 'mercredi 30 : « Lire » relit le tema le moins sûr');
   ok(/Anatomía I, demain d’abord/.test(await C('2027-01-06', 'Étudier en avance', '08:20')), 'la veille : « demain »');
   ok(/Anatomía I, aujourd’hui d’abord/.test(await C('2027-01-07', 'Étudier en avance', '10:00')), 'le matin de l\'épreuve : « aujourd\'hui »');
@@ -198,7 +202,7 @@ console.log('\n== 5) Record, clôture du dimanche, jour 1 sans boîte, coucher d
   await aller(d.fr, d.page, 'repas');
   ok(!/exception/.test(await texte(d.fr, 'repas-desc')), 'et le dimanche 6, l\'onglet Repas n\'annonce aucune exception');
   await aller(d.fr, d.page, 'etudes');
-  ok(/Jusqu’au vendredi 25 décembre, les créneaux « Approfondir » portent le rattrapage/.test(await d.fr.evaluate(() => document.querySelector('.page.active').innerText)), 'Études : pendant le rattrapage, les créneaux « Approfondir » sont pris, et la Batcave le dit');
+  ok(/Jusqu’au mardi 29 décembre, les créneaux « Approfondir » portent le rattrapage/.test(await d.fr.evaluate(() => document.querySelector('.page.active').innerText)), 'Études : pendant le rattrapage, les créneaux « Approfondir » sont pris, et la Batcave le dit');
   await d.ctx.close();
 }
 

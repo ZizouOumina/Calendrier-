@@ -36,7 +36,9 @@ const plan = fr => fr.evaluate(() => document.getElementById('dash-plan').innerT
    ou le coucher est a 21:35 tous les soirs, le week-end compris. */
 const JOURS = [
   ['mercredi',  '2026-12-02T20:00:00+01:00', '21:35'],   /* 26 novembre : le jour 1 au samedi 28 -- le mercredi 25 et le vendredi 27 sont avant lui, */
-  ['vendredi',  '2026-12-04T19:00:00+01:00', '21:35'],   /* ceux de la première semaine pleine les remplacent. 30 novembre : jour 1 au mercredi 2 */
+  /* 1er décembre, le crescendo : le vendredi 4 est au palier 1 (66 min de révision) -- à 19:00 il restait 2 h 35 avant le
+     coucher, plus d'alerte ; à 20:45, il en reste 50 : l'alerte revient */
+  ['vendredi',  '2026-12-04T20:45:00+01:00', '21:35'],   /* ceux de la première semaine pleine les remplacent. 30 novembre : jour 1 au mercredi 2 */
   ['samedi',    '2026-12-05T20:00:00+01:00', '21:35'],   /* décembre -- le samedi 28 et le dimanche 29 sont avant lui : le premier week-end du */
   ['dimanche',  '2026-12-06T19:00:00+01:00', '21:35']    /* programme, les 5 et 6 décembre, les remplace (le mercredi 2 est le jour 1 lui-même) */
 ];

@@ -159,7 +159,10 @@ def construire(J, semaine, k):
     prec = PAR_ISO.get(_decale(iso, -1)) or (semaine[k - 1] if k > 0 else None)
     suiv = PAR_ISO.get(_decale(iso, 1)) or (semaine[k + 1] if k + 1 < len(semaine) else None)
     labs = [b['l'] for b in g]
-    hab = [h['label'] for h in (J.get('duJour') or [])]
+    # 1er décembre, le crescendo : une case qui attend son palier ne demande rien ce jour-là -- ni ligne, ni étape, ni rappel
+    att = set(J.get('attente') or [])
+    pal = J.get('palier') or None
+    hab = [h['label'] for h in (J.get('duJour') or []) if h.get('id') not in att]
     a = lambda mot: any(mot in h for h in hab)
     consigne = {b['l']: b['c'] for b in g}
     rows = []
@@ -491,7 +494,7 @@ def construire(J, semaine, k):
     # a ne pas oublier
     N = []
     if iso == JOUR_1:
-        N.append('Jour 1 : tout commence ce matin, réveil 05:20. D’abord la copie vierge (bouton Sauvegarde), avant toute saisie.')
+        N.append(('Jour 1 : le palier 1 commence ce matin, réveil 05:20.' if pal else 'Jour 1 : tout commence ce matin, réveil 05:20.') + ' D’abord la copie vierge (bouton Sauvegarde), avant toute saisie.')
         # 26 novembre : le jour 1 un samedi -- le centro de salud ne donne pas de rendez-vous le week-end ; l'appel passe au lundi
         if dow in (6, 0):
             N.append('Pas encore vu le médecin pour les douleurs à la poitrine ? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui (cita previa de la GVA), sinon appelle lundi à 08:00. Une douleur forte, qui serre ou qui coupe le souffle : les urgences, sans attendre.')
@@ -565,7 +568,7 @@ def construire(J, semaine, k):
     if iso[8:] == '24': N.append('Le 24 : les factures et le budget relus (onglet Budget), avant le virement du 25.')
     if linge_manque: N.append('Une machine aujourd’hui : la tenue de salle des derniers jours, 30 °C, à l’envers, sans adoucissant.')
     en_plus, routine = [], []
-    du_jour = J.get('duJour') or []
+    du_jour = [hb for hb in (J.get('duJour') or []) if hb.get('id') not in att]
     # 17 novembre, « et la 5 » : comme dans la Batcave (REGROUPES), le jour où sa case mère tombe, l'entretien se range
     # dans le ménage du dimanche et le linge rare dans les draps -- une seule case, « avec : … »
     presents = {hb.get('id'): hb for hb in du_jour}
@@ -583,9 +586,18 @@ def construire(J, semaine, k):
         (routine if est_routine else en_plus).append(x)
     cib = J.get('cible') or {}
     rev = cib.get('rev') or 0
+    duree = lambda m: ((('%d h %02d' % (m // 60, m % 60)) if m % 60 else ('%d h' % (m // 60))) if m >= 60 else ('%d min' % m))
     ligne = 'Révisions : %d h %02d dans la journée' % (total // 60, total % 60)
     if rev:
-        ligne += ' · %s au minuteur, comme le tableau de bord' % ((('%d h %02d' % (rev // 60, rev % 60)) if rev % 60 else ('%d h' % (rev // 60))) if rev >= 60 else ('%d min' % rev))
+        ligne += ' · %s au minuteur, comme le tableau de bord' % duree(rev)
+    if pal:
+        # le crescendo : ce que le palier demande aujourd'hui (la cible du tableau de bord), et jusqu'à quand il dure
+        es = cib.get('es') or 0
+        ligne = 'Palier %d sur %d · ton plancher : %s d’école%s au minuteur, comme le tableau de bord' % (pal['n'], pal['sur'], duree(rev), (' et %s d’espagnol' % duree(es)) if es else '')
+        import datetime as _dtp
+        fin_p = _dtp.date.fromisoformat(pal['au'])
+        N.insert(1 if iso == JOUR_1 else 0, 'Palier %d sur %d, jusqu’au %s : seul le plancher est demandé, dans tes premiers blocs. Le reste de la grille est du bonus, et il compte.'
+                 % (pal['n'], pal['sur'], date_longue(pal['au'], (fin_p.weekday() + 1) % 7)))
     return {'iso': iso, 'dow': dow, 'jour': JOURS[dow], 'court': COURT[dow], 'num': int(iso[8:]), 'mois': nom_mois(iso),
             'rattrapage': ligne, 'prieres': prieres(iso), 'notes': N, 'enPlus': en_plus, 'routine': routine, 'rows': rows}
 

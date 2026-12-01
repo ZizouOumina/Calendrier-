@@ -3,4675 +3,6513 @@
   [
    "05:30",
    "06:30",
-   "Anki matinal"
+   "Anki matinal",
+   50,
+   "06:30"
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   "08:20"
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   "08:35"
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Approfondir"
+   "Approfondir",
+   55,
+   "13:00"
   ],
   [
    "14:00",
    "14:50",
-   "Español · gramática"
+   "Español · gramática",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   "20:25"
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-03": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   "06:40"
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   "10:00"
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   "10:00"
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 3"
+   "Projets perso 3",
+   55,
+   "11:20"
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Préparer · ANTROPOLOGÍA DENTAL E HISTORIA DE LA ODONTOLOGÍA · Q3: T7-T10"
+   "Préparer · ANTROPOLOGÍA DENTAL E HISTORIA DE LA ODONTOLOGÍA · Q3: T7-T10",
+   20,
+   "20:25"
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-04": [
   [
    "05:30",
    "06:30",
-   "Español · escribir largo"
+   "Español · escribir largo",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   "08:20"
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   "08:40"
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "13:15",
-   "Déjeuner"
+   "Déjeuner",
+   55,
+   ""
   ],
   [
    "13:15",
    "13:30",
-   "Trajet mosquée"
+   "Trajet mosquée",
+   15,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Jumu'ah (khutba + prière ~14h)"
+   "Jumu'ah (khutba + prière ~14h)",
+   55,
+   ""
   ],
   [
    "14:30",
    "14:50",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   "20:25"
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-05": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   "06:40"
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "11:20",
-   "Approfondir"
+   "Approfondir",
+   128,
+   "10:20"
   ],
   [
    "11:20",
    "12:20",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "15:30",
-   "🛒 Courses de la semaine"
+   "🛒 Courses de la semaine",
+   110,
+   ""
   ],
   [
    "15:30",
    "16:00",
-   "Rangement des courses"
+   "Rangement des courses",
+   30,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Cartes d'erreurs de la semaine"
+   "Cartes d'erreurs de la semaine",
+   55,
+   "16:00"
   ],
   [
    "17:00",
    "18:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:30",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   "18:00"
   ],
   [
    "19:30",
    "20:00",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   45,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-06": [
   [
    "05:30",
    "06:30",
-   "Projets perso matinal"
+   "Projets perso matinal",
+   55,
+   "06:30"
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   "08:20"
   ],
   [
    "08:20",
    "09:20",
-   "Anki 2"
+   "Anki 2",
+   50,
+   "09:20"
   ],
   [
    "09:20",
    "10:20",
-   "Simulation dentaire"
+   "Simulation dentaire",
+   55,
+   "10:20"
   ],
   [
    "10:20",
    "11:20",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   "10:20"
   ],
   [
    "11:20",
    "12:20",
-   "Español · simulación"
+   "Español · simulación",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Español · balance de la semana"
+   "Español · balance de la semana",
+   55,
+   ""
   ],
   [
    "14:30",
    "16:30",
-   "🍲 Batch cooking de la semaine"
+   "🍲 Batch cooking de la semaine",
+   110,
+   ""
   ],
   [
    "16:30",
    "17:30",
-   "🧽 Ménage — sols, salle de bain, poussière"
+   "🧽 Ménage — sols, salle de bain, poussière",
+   55,
+   ""
   ],
   [
    "17:30",
    "19:00",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   "17:30"
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "19:40",
-   "🧘 Mobilité des hanches"
+   "🧘 Mobilité des hanches",
+   10,
+   ""
   ],
   [
    "19:40",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   60,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-07": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   "06:40"
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   60,
+   "10:05"
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   "13:00"
   ],
   [
    "14:00",
    "15:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "15:00",
    "16:50",
-   "Español · hablar"
+   "Español · hablar",
+   101,
+   ""
   ],
   [
    "16:50",
    "17:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "17:00",
    "17:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "17:30",
    "19:30",
-   "Cours"
+   "Cours",
+   110,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   "20:25"
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-08": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   "06:40"
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   "10:00"
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   "11:20"
   ],
   [
    "11:20",
    "12:20",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   "11:50"
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Lire"
+   "Lire",
+   55,
+   "13:00"
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar"
+   "Español · hablar",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   "17:00"
   ],
   [
    "18:00",
    "19:00",
-   "Temps libre"
+   "Temps libre",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-09": [
   [
    "05:30",
    "06:30",
-   "Anki matinal"
+   "Anki matinal",
+   50,
+   "06:30"
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   "08:20"
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   "09:30"
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Approfondir"
+   "Approfondir",
+   55,
+   "13:00"
   ],
   [
    "14:00",
    "14:50",
-   "Español · gramática"
+   "Español · gramática",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   "20:25"
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-10": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   "06:40"
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   "10:00"
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   "11:20"
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 3"
+   "Projets perso 3",
+   55,
+   "11:50"
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Préparer · ANTROPOLOGÍA DENTAL E HISTORIA DE LA ODONTOLOGÍA · Actividad 5"
+   "Préparer · ANTROPOLOGÍA DENTAL E HISTORIA DE LA ODONTOLOGÍA · Actividad 5",
+   20,
+   "20:25"
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-11": [
   [
    "05:30",
    "06:30",
-   "Español · escribir largo"
+   "Español · escribir largo",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   "08:20"
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   "10:05"
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "13:15",
-   "Déjeuner"
+   "Déjeuner",
+   55,
+   ""
   ],
   [
    "13:15",
    "13:30",
-   "Trajet mosquée"
+   "Trajet mosquée",
+   15,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Jumu'ah (khutba + prière ~14h)"
+   "Jumu'ah (khutba + prière ~14h)",
+   55,
+   ""
   ],
   [
    "14:30",
    "14:50",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   "20:25"
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-12": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   "06:40"
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "11:20",
-   "Approfondir"
+   "Approfondir",
+   128,
+   "11:20"
   ],
   [
    "11:20",
    "12:20",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "15:30",
-   "🛒 Courses de la semaine"
+   "🛒 Courses de la semaine",
+   110,
+   ""
   ],
   [
    "15:30",
    "16:00",
-   "Rangement des courses"
+   "Rangement des courses",
+   30,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Cartes d'erreurs de la semaine"
+   "Cartes d'erreurs de la semaine",
+   55,
+   "17:00"
   ],
   [
    "17:00",
    "18:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:30",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   "18:20"
   ],
   [
    "19:30",
    "20:00",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   45,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-13": [
   [
    "05:30",
    "06:30",
-   "Projets perso matinal"
+   "Projets perso matinal",
+   55,
+   "06:30"
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   "08:20"
   ],
   [
    "08:20",
    "09:20",
-   "Anki 2"
+   "Anki 2",
+   50,
+   "09:20"
   ],
   [
    "09:20",
    "10:20",
-   "Simulation dentaire"
+   "Simulation dentaire",
+   55,
+   "10:20"
   ],
   [
    "10:20",
    "11:20",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   "11:20"
   ],
   [
    "11:20",
    "12:20",
-   "Español · simulación"
+   "Español · simulación",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Español · balance de la semana"
+   "Español · balance de la semana",
+   55,
+   ""
   ],
   [
    "14:30",
    "16:30",
-   "🍲 Batch cooking de la semaine"
+   "🍲 Batch cooking de la semaine",
+   110,
+   ""
   ],
   [
    "16:30",
    "17:30",
-   "🧽 Ménage — sols, salle de bain, poussière"
+   "🧽 Ménage — sols, salle de bain, poussière",
+   55,
+   ""
   ],
   [
    "17:30",
    "19:00",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   "17:45"
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "19:40",
-   "🧘 Mobilité des hanches"
+   "🧘 Mobilité des hanches",
+   10,
+   ""
   ],
   [
    "19:40",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   60,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-14": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   60,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   ""
   ],
   [
    "14:00",
    "15:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "15:00",
    "16:50",
-   "Español · hablar"
+   "Español · hablar",
+   101,
+   ""
   ],
   [
    "16:50",
    "17:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "17:00",
    "17:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "17:30",
    "19:30",
-   "Cours"
+   "Cours",
+   110,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Préparer · Biología Celular y Genética Humana · Evaluación Problemas Genética"
+   "Préparer · Biología Celular y Genética Humana · Evaluación Problemas Genética",
+   20,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-15": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "17:30",
-   "Cours"
+   "Cours",
+   110,
+   ""
   ],
   [
    "17:30",
    "18:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "18:00",
    "18:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "18:30",
    "19:10",
-   "Préparer · Biología Celular y Genética Humana · Simulacro de prueba + Anatomia 1 · Q4: Sistema Muscular"
+   "Préparer · Biología Celular y Genética Humana · Simulacro de prueba + Anatomia 1 · Q4: Sistema Muscular",
+   40,
+   ""
   ],
   [
    "19:10",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   87,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-16": [
   [
    "05:30",
    "06:30",
-   "Anki matinal"
+   "Anki matinal",
+   50,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Approfondir"
+   "Approfondir",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · gramática"
+   "Español · gramática",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-17": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 3"
+   "Projets perso 3",
+   55,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-18": [
   [
    "05:30",
    "06:30",
-   "Español · escribir largo"
+   "Español · escribir largo",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "13:15",
-   "Déjeuner"
+   "Déjeuner",
+   55,
+   ""
   ],
   [
    "13:15",
    "13:30",
-   "Trajet mosquée"
+   "Trajet mosquée",
+   15,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Jumu'ah (khutba + prière ~14h)"
+   "Jumu'ah (khutba + prière ~14h)",
+   55,
+   ""
   ],
   [
    "14:30",
    "14:50",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "19:30",
-   "Cours"
+   "Cours",
+   220,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-19": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "11:20",
-   "Approfondir"
+   "Approfondir",
+   128,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "15:30",
-   "🛒 Courses de la semaine"
+   "🛒 Courses de la semaine",
+   110,
+   ""
   ],
   [
    "15:30",
    "16:00",
-   "Rangement des courses"
+   "Rangement des courses",
+   30,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Cartes d'erreurs de la semaine"
+   "Cartes d'erreurs de la semaine",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:30",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   45,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-20": [
   [
    "05:30",
    "06:30",
-   "Projets perso matinal"
+   "Projets perso matinal",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "09:20",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "09:20",
    "10:20",
-   "Simulation dentaire"
+   "Simulation dentaire",
+   55,
+   ""
   ],
   [
    "10:20",
    "11:20",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Español · simulación"
+   "Español · simulación",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Español · balance de la semana"
+   "Español · balance de la semana",
+   55,
+   ""
   ],
   [
    "14:30",
    "16:30",
-   "🍲 Batch cooking de la semaine"
+   "🍲 Batch cooking de la semaine",
+   110,
+   ""
   ],
   [
    "16:30",
    "17:30",
-   "🧽 Ménage — sols, salle de bain, poussière"
+   "🧽 Ménage — sols, salle de bain, poussière",
+   55,
+   ""
   ],
   [
    "17:30",
    "19:00",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "19:40",
-   "🧘 Mobilité des hanches"
+   "🧘 Mobilité des hanches",
+   10,
+   ""
   ],
   [
    "19:40",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   60,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-21": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   60,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   ""
   ],
   [
    "14:00",
    "15:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "15:00",
    "16:50",
-   "Español · hablar"
+   "Español · hablar",
+   101,
+   ""
   ],
   [
    "16:50",
    "17:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "17:00",
    "17:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "17:30",
    "19:30",
-   "Cours"
+   "Cours",
+   110,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:25",
-   "Dîner"
+   "Dîner",
+   25,
+   ""
   ],
   [
    "20:25",
    "20:45",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   20,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-22": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "15:30",
-   "Trajet cours"
+   "Trajet cours",
+   30,
+   ""
   ],
   [
    "15:30",
    "17:30",
-   "Cours"
+   "Cours",
+   110,
+   ""
   ],
   [
    "17:30",
    "18:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "18:00",
    "18:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "18:30",
    "19:10",
-   "Clore le cours du jour"
+   "Clore le cours du jour",
+   40,
+   ""
   ],
   [
    "19:10",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   87,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-23": [
   [
    "05:30",
    "06:30",
-   "Anki matinal"
+   "Anki matinal",
+   50,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Approfondir"
+   "Approfondir",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · gramática"
+   "Español · gramática",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar"
+   "Español · hablar",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-24": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 3"
+   "Projets perso 3",
+   55,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar"
+   "Español · hablar",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-25": [
   [
    "05:30",
    "06:30",
-   "Español · escribir largo"
+   "Español · escribir largo",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "13:15",
-   "Déjeuner"
+   "Déjeuner",
+   55,
+   ""
   ],
   [
    "13:15",
    "13:30",
-   "Trajet mosquée"
+   "Trajet mosquée",
+   15,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Jumu'ah (khutba + prière ~14h)"
+   "Jumu'ah (khutba + prière ~14h)",
+   55,
+   ""
   ],
   [
    "14:30",
    "14:50",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar"
+   "Español · hablar",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-26": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "11:20",
-   "Approfondir"
+   "Approfondir",
+   128,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "15:30",
-   "🛒 Courses de la semaine"
+   "🛒 Courses de la semaine",
+   110,
+   ""
   ],
   [
    "15:30",
    "16:00",
-   "Rangement des courses"
+   "Rangement des courses",
+   30,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Cartes d'erreurs de la semaine"
+   "Cartes d'erreurs de la semaine",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:30",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   45,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-27": [
   [
    "05:30",
    "06:30",
-   "Projets perso matinal"
+   "Projets perso matinal",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "09:20",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "09:20",
    "10:20",
-   "Simulation dentaire"
+   "Simulation dentaire",
+   55,
+   ""
   ],
   [
    "10:20",
    "11:20",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Español · simulación"
+   "Español · simulación",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Español · balance de la semana"
+   "Español · balance de la semana",
+   55,
+   ""
   ],
   [
    "14:30",
    "16:30",
-   "🍲 Batch cooking de la semaine"
+   "🍲 Batch cooking de la semaine",
+   110,
+   ""
   ],
   [
    "16:30",
    "17:30",
-   "🧽 Ménage — sols, salle de bain, poussière"
+   "🧽 Ménage — sols, salle de bain, poussière",
+   55,
+   ""
   ],
   [
    "17:30",
    "19:00",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "19:40",
-   "🧘 Mobilité des hanches"
+   "🧘 Mobilité des hanches",
+   10,
+   ""
   ],
   [
    "19:40",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   60,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-28": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   60,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   ""
   ],
   [
    "14:00",
    "15:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "15:00",
    "16:50",
-   "Español · hablar"
+   "Español · hablar",
+   101,
+   ""
   ],
   [
    "16:50",
    "17:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-29": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar"
+   "Español · hablar",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Temps libre"
+   "Temps libre",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-30": [
   [
    "05:30",
    "06:30",
-   "Anki matinal"
+   "Anki matinal",
+   50,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Approfondir"
+   "Approfondir",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · gramática"
+   "Español · gramática",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar"
+   "Español · hablar",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2026-12-31": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 3"
+   "Projets perso 3",
+   55,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Español · gramática"
+   "Español · gramática",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir"
+   "Español · escribir",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar"
+   "Español · hablar",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-01": [
   [
    "05:30",
    "06:30",
-   "Español · escribir largo"
+   "Español · escribir largo",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "13:15",
-   "Déjeuner"
+   "Déjeuner",
+   55,
+   ""
   ],
   [
    "13:15",
    "13:30",
-   "Trajet mosquée"
+   "Trajet mosquée",
+   15,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Jumu'ah (khutba + prière ~14h)"
+   "Jumu'ah (khutba + prière ~14h)",
+   55,
+   ""
   ],
   [
    "14:30",
    "14:50",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar"
+   "Español · hablar",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor"
+   "Español · tutor",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-02": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "11:20",
-   "Approfondir"
+   "Approfondir",
+   128,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 1"
+   "Projets perso 1",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "15:30",
-   "🛒 Courses de la semaine"
+   "🛒 Courses de la semaine",
+   110,
+   ""
   ],
   [
    "15:30",
    "16:00",
-   "Rangement des courses"
+   "Rangement des courses",
+   30,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Cartes d'erreurs de la semaine"
+   "Cartes d'erreurs de la semaine",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Projets perso 2"
+   "Projets perso 2",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:30",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   45,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-03": [
   [
    "05:30",
    "06:30",
-   "Projets perso matinal"
+   "Projets perso matinal",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "09:20",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "09:20",
    "10:20",
-   "Simulation dentaire"
+   "Simulation dentaire",
+   55,
+   ""
   ],
   [
    "10:20",
    "11:20",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 1"
+   "Projets perso 1",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Projets perso 2"
+   "Projets perso 2",
+   55,
+   ""
   ],
   [
    "14:30",
    "16:30",
-   "🍲 Batch cooking de la semaine"
+   "🍲 Batch cooking de la semaine",
+   110,
+   ""
   ],
   [
    "16:30",
    "17:30",
-   "🧽 Ménage — sols, salle de bain, poussière"
+   "🧽 Ménage — sols, salle de bain, poussière",
+   55,
+   ""
   ],
   [
    "17:30",
    "19:00",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "19:40",
-   "🧘 Mobilité des hanches"
+   "🧘 Mobilité des hanches",
+   10,
+   ""
   ],
   [
    "19:40",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   60,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-04": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   60,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   ""
   ],
   [
    "14:00",
    "15:00",
-   "Projets perso 1"
+   "Projets perso 1",
+   55,
+   ""
   ],
   [
    "15:00",
    "16:50",
-   "Projets perso 4"
+   "Projets perso 4",
+   101,
+   ""
   ],
   [
    "16:50",
    "17:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Projets perso 5"
+   "Projets perso 5",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-05": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Question ouverte ou autre"
+   "Question ouverte ou autre",
+   55,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Projets perso 2"
+   "Projets perso 2",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Projets perso 4"
+   "Projets perso 4",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Projets perso 5"
+   "Projets perso 5",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Temps libre"
+   "Temps libre",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-06": [
   [
    "05:30",
    "06:30",
-   "Projets perso matinal"
+   "Projets perso matinal",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "12:40",
-   "Déjeuner"
+   "Déjeuner",
+   20,
+   ""
   ],
   [
    "12:40",
    "13:00",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:00",
    "14:00",
-   "Approfondir"
+   "Approfondir",
+   55,
+   ""
   ],
   [
    "14:00",
    "14:50",
-   "Projets perso 1"
+   "Projets perso 1",
+   50,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Projets perso 4"
+   "Projets perso 4",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Projets perso 5"
+   "Projets perso 5",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Préparer · Examen · Anatomía I"
+   "Préparer · Examen · Anatomía I",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-07": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "10:00",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "10:00",
    "11:20",
-   "Étudier en avance"
+   "Étudier en avance",
+   73,
+   ""
   ],
   [
    "11:20",
    "12:00",
-   "Projets perso 3"
+   "Projets perso 3",
+   40,
+   ""
   ],
   [
    "12:00",
    "13:00",
-   "Préparer · Examen · Anatomía I"
+   "Préparer · Examen · Anatomía I",
+   55,
+   ""
   ],
   [
    "13:00",
    "13:30",
-   "Trajet · Examen · Anatomía I"
+   "Trajet · Examen · Anatomía I",
+   30,
+   ""
   ],
   [
    "13:30",
    "15:30",
-   "Examen · Anatomía I"
+   "Examen · Anatomía I",
+   110,
+   ""
   ],
   [
    "15:30",
    "16:00",
-   "Trajet retour"
+   "Trajet retour",
+   30,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Déjeuner"
+   "Déjeuner",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "21:25",
-   "Temps libre"
+   "Temps libre",
+   105,
+   ""
   ],
   [
    "21:25",
    "21:35",
-   "Douche + brossage de dents"
+   "Douche + brossage de dents",
+   10,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-08": [
   [
    "05:30",
    "06:30",
-   "Projets perso matinal"
+   "Projets perso matinal",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "10:05",
-   "Étudier en avance"
+   "Étudier en avance",
+   96,
+   ""
   ],
   [
    "10:05",
    "10:20",
-   "Collation combat"
+   "Collation combat",
+   15,
+   ""
   ],
   [
    "10:20",
    "10:30",
-   "Trajet club"
+   "Trajet club",
+   10,
+   ""
   ],
   [
    "10:30",
    "12:00",
-   "🥋 JJB"
+   "🥋 JJB",
+   83,
+   ""
   ],
   [
    "12:00",
    "12:20",
-   "Retour du club"
+   "Retour du club",
+   20,
+   ""
   ],
   [
    "12:20",
    "13:15",
-   "Déjeuner"
+   "Déjeuner",
+   55,
+   ""
   ],
   [
    "13:15",
    "13:30",
-   "Trajet mosquée"
+   "Trajet mosquée",
+   15,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Jumu'ah (khutba + prière ~14h)"
+   "Jumu'ah (khutba + prière ~14h)",
+   55,
+   ""
   ],
   [
    "14:30",
    "14:50",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement"
+   "Collation entraînement",
+   10,
+   ""
   ],
   [
    "15:00",
    "16:00",
-   "Projets perso 4"
+   "Projets perso 4",
+   55,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Projets perso 5"
+   "Projets perso 5",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Lire"
+   "Lire",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:00",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   69,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-09": [
   [
    "05:30",
    "06:40",
-   "Anki 1"
+   "Anki 1",
+   58,
+   ""
   ],
   [
    "06:40",
    "07:00",
-   "Trajet salle"
+   "Trajet salle",
+   20,
+   ""
   ],
   [
    "07:00",
    "07:55",
-   "Sport"
+   "Sport",
+   55,
+   ""
   ],
   [
    "07:55",
    "08:15",
-   "Retour de la salle"
+   "Retour de la salle",
+   20,
+   ""
   ],
   [
    "08:15",
    "08:30",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "08:30",
    "09:00",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   30,
+   ""
   ],
   [
    "09:00",
    "11:20",
-   "Approfondir"
+   "Approfondir",
+   128,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 1"
+   "Projets perso 1",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "15:30",
-   "🛒 Courses de la semaine"
+   "🛒 Courses de la semaine",
+   110,
+   ""
   ],
   [
    "15:30",
    "16:00",
-   "Rangement des courses"
+   "Rangement des courses",
+   30,
+   ""
   ],
   [
    "16:00",
    "17:00",
-   "Cartes d'erreurs de la semaine"
+   "Cartes d'erreurs de la semaine",
+   55,
+   ""
   ],
   [
    "17:00",
    "18:00",
-   "Projets perso 2"
+   "Projets perso 2",
+   55,
+   ""
   ],
   [
    "18:00",
    "19:30",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   ""
   ],
   [
    "19:30",
    "20:00",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "20:00",
    "20:45",
-   "Temps libre"
+   "Temps libre",
+   45,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ],
  "2027-01-10": [
   [
    "05:30",
    "06:30",
-   "Projets perso matinal"
+   "Projets perso matinal",
+   55,
+   ""
   ],
   [
    "06:30",
    "06:45",
-   "Douche + préparation"
+   "Douche + préparation",
+   15,
+   ""
   ],
   [
    "06:45",
    "07:20",
-   "Petit-déjeuner + Coran (1 page)"
+   "Petit-déjeuner + Coran (1 page)",
+   35,
+   ""
   ],
   [
    "07:20",
    "08:20",
-   "Anki 1"
+   "Anki 1",
+   50,
+   ""
   ],
   [
    "08:20",
    "09:20",
-   "Anki 2"
+   "Anki 2",
+   50,
+   ""
   ],
   [
    "09:20",
    "10:20",
-   "Simulation dentaire"
+   "Simulation dentaire",
+   55,
+   ""
   ],
   [
    "10:20",
    "11:20",
-   "Réexpliquer"
+   "Réexpliquer",
+   55,
+   ""
   ],
   [
    "11:20",
    "12:20",
-   "Projets perso 1"
+   "Projets perso 1",
+   55,
+   ""
   ],
   [
    "12:20",
    "13:10",
-   "Déjeuner"
+   "Déjeuner",
+   50,
+   ""
   ],
   [
    "13:10",
    "13:30",
-   "😴 Micro-sieste"
+   "😴 Micro-sieste",
+   20,
+   ""
   ],
   [
    "13:30",
    "14:30",
-   "Projets perso 2"
+   "Projets perso 2",
+   55,
+   ""
   ],
   [
    "14:30",
    "16:30",
-   "🍲 Batch cooking de la semaine"
+   "🍲 Batch cooking de la semaine",
+   110,
+   ""
   ],
   [
    "16:30",
    "17:30",
-   "🧽 Ménage — sols, salle de bain, poussière"
+   "🧽 Ménage — sols, salle de bain, poussière",
+   55,
+   ""
   ],
   [
    "17:30",
    "19:00",
-   "Projets perso 3"
+   "Projets perso 3",
+   83,
+   ""
   ],
   [
    "19:00",
    "19:30",
-   "Dîner"
+   "Dîner",
+   30,
+   ""
   ],
   [
    "19:30",
    "19:40",
-   "🧘 Mobilité des hanches"
+   "🧘 Mobilité des hanches",
+   10,
+   ""
   ],
   [
    "19:40",
    "20:45",
-   "Préparer · Examen · Epidemiología"
+   "Préparer · Examen · Epidemiología",
+   60,
+   ""
   ],
   [
    "20:45",
    "21:00",
-   "🚿 Douche du soir"
+   "🚿 Douche du soir",
+   15,
+   ""
   ],
   [
    "21:00",
    "21:30",
-   "📖 Écran off — lecture papier"
+   "📖 Écran off — lecture papier",
+   30,
+   ""
   ],
   [
    "21:30",
    "21:35",
-   "Brossage de dents"
+   "Brossage de dents",
+   5,
+   ""
   ],
   [
    "21:35",
    "",
-   "Coucher"
+   "Coucher",
+   0,
+   ""
   ]
  ]
 }

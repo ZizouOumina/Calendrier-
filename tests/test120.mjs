@@ -84,7 +84,8 @@ console.log('\n== 2) Mercredi 2 décembre à 10:00, jour 1 : la ligne en cours, 
     pasVisibles: [...document.querySelectorAll('#mj-fil > li[data-t="05:20"] .mj-pas')].some(o => o.offsetParent !== null)
   }));
   /* 30 novembre : le jour 1 au mercredi 2 -- 5 h 05 de révisions dans la journée (le guide, build_guide.py) */
-  ok(r.titre === 'Ma journée' && /^Mercredi 2 décembre · Révisions : 5 h 05 dans la journée/.test(r.sous), 'le titre et la date : ' + r.sous);
+  /* 1er décembre, le crescendo : pendant la montée, le sous-titre dit le palier et son plancher (la cible du tableau de bord) */
+  ok(r.titre === 'Ma journée' && /^Mercredi 2 décembre · Palier 1 sur 4 · ton plancher : 1 h 48 d’école et 20 min d’espagnol au minuteur$/.test(r.sous), 'le titre et la date : ' + r.sous);
   const now = await lignes(fr, '.now');
   /* 15 novembre : un bloc d'étude = une ligne, avec sa consigne (avant : « Révisions · 1 h 05 », sans rien dedans) */
   /* 19 novembre : jour 1 au vendredi 20, sans JJB -- 08:20 Étudier en avance jusqu'a 10:20, puis la question ouverte.
@@ -94,14 +95,15 @@ console.log('\n== 2) Mercredi 2 décembre à 10:00, jour 1 : la ligne en cours, 
      30 novembre : jour 1 au mercredi 2, sans salle (le JJB a 10:30) -- l'Étudier en avance de 08:20 a 10:05 porte le
      rattrapage (la fin du tri du cuestionario 3 d'Anatomía, puis les láminas 3 : la ligne prend leurs titres), puis la
      collation d'avant le JJB a 10:05 */
-  ok(now.join(' | ') === '08:20 Cuestionario 3 d’Anatomía (fin) · Láminas 3', 'la ligne en cours : ' + now.join(' | '));
+  /* le plancher du jour 1 s'arrête à 08:35 dans ce bloc : la fin du tri et les láminas y sont en bonus, le titre ne nomme que le plancher */
+  ok(now.join(' | ') === '08:20 Cuestionario 3 d’Anatomía (suite)', 'la ligne en cours : ' + now.join(' | '));
   ok(/Maintenant · 08:20 → 10:05/.test(r.carte) && /ensuite 10:05 · Collation avant le JJB/.test(r.carte), 'la carte « Maintenant » dit le bloc et le suivant');
   ok(r.pomo, 'un bloc de révision : le bouton du Pomodoro est dans la carte');
   /* 26 novembre : le jour 1 est un samedi sans batch -- pas de boite (le premier batch est le dimanche), les courses a 13:30.
      30 novembre : le jour 1 est un mercredi, le premier JJB depuis la pause -- la licence et decembre au club, sauf s'il
      est encore malade ; la collation a 10:05. Ni salle, ni « pas de boîte » (le batch du mardi soir fait les boîtes), ni
      courses, ni Jumu’ah un mercredi. */
-  ok(/^Jour 1 : tout commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && r.notes.some(n => /^Premier JJB depuis la pause\. Encore de la fièvre, mal au ventre ou à la gorge \? Pas de tatami aujourd’hui/.test(n) && /la licence \(30 €\) et le mois de décembre \(70 €\)/.test(n)) && r.notes.some(n => /^JJB à 10:30 : la collation à 10:05/.test(n)) && !r.notes.some(n => /La salle à 07:00|Pas de boîte|^13:30 :|Jumu/.test(n)),
+  ok(/^Jour 1 : le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au samedi 5 décembre : seul le plancher est demandé, dans tes premiers blocs\. Le reste de la grille est du bonus, et il compte\.$/.test(r.notes[1]) && r.notes.some(n => /^Premier JJB depuis la pause\. Encore de la fièvre, mal au ventre ou à la gorge \? Pas de tatami aujourd’hui/.test(n) && /la licence \(30 €\) et le mois de décembre \(70 €\)/.test(n)) && r.notes.some(n => /^JJB à 10:30 : la collation à 10:05/.test(n)) && !r.notes.some(n => /La salle à 07:00|Pas de boîte|^13:30 :|Jumu/.test(n)),
      'les rappels du jour : le premier JJB (la licence, et pas de tatami si encore malade), la collation de 10:05, ni salle ni courses ni Jumu’ah un mercredi (' + r.notes.length + ')');
   ok(r.prieres.length === 5 && /^Fajr 06:27/.test(r.prieres[0]), 'les cinq prières : ' + r.prieres.join(', '));   /* 30 novembre : le 2 décembre, Fajr à 06:27 (06:23 le 28 novembre) */
   ok(!r.alerte, 'la grille du jour est celle du pas à pas : aucune alerte');
@@ -137,24 +139,24 @@ console.log('\n== 2) Mercredi 2 décembre à 10:00, jour 1 : la ligne en cours, 
 
 console.log('\n== 3) Les cases du jour se cochent ici, et seulement ici (17 novembre) ==');
 {
-  const { ctx, fr } = await ouvrir('2026-12-02T10:00:00+01:00', {'batcave-echeances': ECHEANCES});   /* 30 novembre : le jour 1, le mercredi 2 (26 novembre : le samedi 28) */
+  const { ctx, fr } = await ouvrir('2026-12-16T10:00:00+01:00', {'batcave-echeances': ECHEANCES});   /* 1er décembre, le crescendo : un mercredi à la grille entière (le 16) -- les douze premiers jours, une partie des cases attend sous « Plus tard » (test130) */
   const avant = await fr.evaluate(() => document.getElementById('leg-hab').textContent);
   await ouvrirOnglet(fr);
   await fr.waitForTimeout(200);
   /* 17 novembre, sa décision : tout se coche ici -- ses habitudes, puis la routine dans sa propre liste */
-  const n = await fr.evaluate(() => ({ cases: document.querySelectorAll('#mj-cases input[data-mj-hab]').length, dues: window.__bcHabitsDuJour(3, '2026-12-02').filter(h => !h.sansCase).length,
-                                        routine: document.querySelectorAll('#mj-routine input[data-mj-hab]').length, duesR: window.__bcHabitsDuJour(3, '2026-12-02').filter(h => h.sansCase).length }));
+  const n = await fr.evaluate(() => ({ cases: document.querySelectorAll('#mj-cases input[data-mj-hab]').length, dues: window.__bcHabitsDuJour(3, '2026-12-16').filter(h => !h.sansCase).length,
+                                        routine: document.querySelectorAll('#mj-routine input[data-mj-hab]').length, duesR: window.__bcHabitsDuJour(3, '2026-12-16').filter(h => h.sansCase).length }));
   ok(n.cases === n.dues && n.cases > 10 && n.routine === n.duesR && n.routine > 0, 'une case par habitude due aujourd\'hui, et la routine aussi, dans sa liste (' + n.cases + ' + ' + n.routine + ')');
   await fr.evaluate(() => document.querySelector('#mj-cases input[data-mj-hab="core-etirements"]').click());
   await fr.waitForTimeout(150);
   const r = await fr.evaluate(() => ({ compte: document.getElementById('mj-cases-compte').textContent, fait: document.querySelector('#mj-cases input[data-mj-hab="core-etirements"]').closest('li').className,
                                         dash: document.getElementById('leg-hab').textContent,
-                                        log: (JSON.parse(localStorage.getItem('batcave-habitlog') || '{}')['core-etirements'] || []).indexOf('2026-12-02') > -1 }));
+                                        log: (JSON.parse(localStorage.getItem('batcave-habitlog') || '{}')['core-etirements'] || []).indexOf('2026-12-16') > -1 }));
   ok(/^1 \//.test(r.compte) && /fait/.test(r.fait), 'cochée ici : ' + r.compte);
   ok(r.log && r.dash !== avant, 'l\'anneau « ma journée » du tableau de bord suit (' + avant + ' → ' + r.dash + ')');
   await fr.evaluate(() => document.querySelector('#mj-cases input[data-mj-hab="core-etirements"]').click());
   await fr.waitForTimeout(150);
-  ok(await fr.evaluate(() => (JSON.parse(localStorage.getItem('batcave-habitlog') || '{}')['core-etirements'] || []).indexOf('2026-12-02') < 0 && /^0 \//.test(document.getElementById('mj-cases-compte').textContent)), 'décochée ici, décochée partout');
+  ok(await fr.evaluate(() => (JSON.parse(localStorage.getItem('batcave-habitlog') || '{}')['core-etirements'] || []).indexOf('2026-12-16') < 0 && /^0 \//.test(document.getElementById('mj-cases-compte').textContent)), 'décochée ici, décochée partout');
   await ctx.close();
 }
 

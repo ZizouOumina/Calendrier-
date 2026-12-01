@@ -23,8 +23,16 @@ grilles.mjs puis ce script, puis ré-extraire les semaines du guide (outils/sema
 Rien des 28-30 novembre n'a été fait : Antropología 4, Anatomía 10.1 à 13.2 et Biología 10 à 12, que les échéances
 passées réclamaient, rentrent dans la file ; l'actividad 1 (avant le 30) n'a plus de bloc. Le cuestionario 3 et les
 láminas 3 d'Anatomía sont le jour 1 à 17:30 : la matinée entière pour eux, en tri.
+
+1er décembre, le crescendo (« j'ai trop d'habitudes à développer et je peux pas tout faire du jour au lendemain […] je veux
+y aller crescendo sans pour autant gaspiller de temps ») : les douze premiers jours, le plan ne remplit que le PLANCHER du
+palier (40 %, 60 %, 80 % de la cible du jour, dans les premiers blocs -- l'heure où il s'arrête vient de la Batcave,
+grilles.json, cinquième valeur). Le reste de chaque bloc est écrit en bonus : la suite de la file, simulée sans la
+consommer (ce qui est fait en bonus ne se refait pas le lendemain : la consigne le dit). Ce qu'une échéance du jour même
+demandait et que le plancher n'a pas couvert ne se reporte pas au lendemain (jour=True) : après l'heure du quiz, il ne
+sert plus. 70 temas le mardi 29 décembre, au lieu du vendredi 25.
 """
-import json, os, sys
+import copy, json, os, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
@@ -60,22 +68,22 @@ def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').rep
 def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': 90, 'tema': True}
 def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': 90, 'tema': True}
 def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', version courte', 'min': 40, 'tema': True}
-def x(nom, det, m): return {'nom': nom, 'det': det, 'min': m, 'tema': False}
+def x(nom, det, m, jour=False): return {'nom': nom, 'det': det, 'min': m, 'tema': False, 'jour': jour}   # jour=True : pour une échéance du jour même, ne se reporte pas
 ANKI = lambda: x('Anki', 'les cartes des jours d’avant', 15)
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
 FORCE = {
- '2026-12-02': [x('Cuestionario 3 d’Anatomía', 'celui de 17:30, T10 à T13 (le système nerveux), jamais étudiés : le tri. Pour chaque tema, les titres et les schémas du cours sur Canvas, puis de tête sur une feuille ce que tu en retiens, vérifié ; ce que les diapos répètent d’abord', 180),
-                x('Láminas 3', 'celles de 17:30, le sistema muscular : les planches du cours sur Canvas, nomme chaque muscle sans regarder la légende', 60)],
+ '2026-12-02': [x('Cuestionario 3 d’Anatomía', 'celui de 17:30, T10 à T13 (le système nerveux), jamais étudiés : le tri. Pour chaque tema, les titres et les schémas du cours sur Canvas, puis de tête sur une feuille ce que tu en retiens, vérifié ; ce que les diapos répètent d’abord', 180, True),
+                x('Láminas 3', 'celles de 17:30, le sistema muscular : les planches du cours sur Canvas, nomme chaque muscle sans regarder la légende', 60, True)],
  '2026-12-03': [at('7'), at('8'), at('9')],
- '2026-12-04': [x('Cuestionario d’Antropología', 'celui de cet après-midi : T7 à T9 de tête, puis vérifiés ; le T10 est donné aujourd’hui, parcours ses diapos si elles sont sur Canvas', 45)],
+ '2026-12-04': [x('Cuestionario d’Antropología', 'celui de cet après-midi : T7 à T9 de tête, puis vérifiés ; le T10 est donné aujourd’hui, parcours ses diapos si elles sont sur Canvas', 45, True)],
  '2026-12-05': [an('7'), an('8')],
  '2026-12-10': [x('Actividad 5 d’Antropología', 'le jeu historique, en groupe (15 %, à rendre avant le 15) : ta part, et un message au groupe. Déjà faite : prends le tema suivant', 60)],
  '2026-12-12': [an('9.1'), an('9.2')],
  '2026-12-13': [x('Problemas de genética', 'ceux du séminaire du 1er, refaits sans regarder la correction : l’évaluation est mardi (15 %)', 60)],
  '2026-12-14': [x('Problemas de genética', 'un dernier entraînement : trois problèmes, réponses courtes et justifiées, comme demain', 60)],
  '2026-12-15': [x('Cuestionario 4 d’Anatomía', 'celui de demain : T7 à T9 de tête sur une feuille, puis vérifiés dans le cours', 60)],
- '2026-12-16': [x('Cuestionario 4 d’Anatomía', 'celui de cet après-midi : dernier passage, tes cartes de T7 à T9', 45)],
+ '2026-12-16': [x('Cuestionario 4 d’Anatomía', 'celui de cet après-midi : dernier passage, tes cartes de T7 à T9', 45, True)],
  '2026-12-17': [x('Actividad 3 d’Antropología', 'les casos éticos (10 %), à rendre avant demain sur Canvas. Déjà rendue : prends le tema suivant', 60)],
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
@@ -104,6 +112,28 @@ E = [ep(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '1
 B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']]
 T = [at(k) for k in ['1', '2', '3', '4', '5', '6']]
 
+def allouer(blocs, a_faire, file, iso, segs):
+    """Remplit les blocs (début, fin, libellé) avec a_faire puis la file ; a_faire et file sont consommés."""
+    i, t0 = 0, 0
+    while i < len(blocs):
+        deb, fin, lab = blocs[i]
+        t0 = max(t0, deb)
+        if t0 >= fin: i += 1; continue
+        if not a_faire:
+            if iso >= FILE_DES and file: a_faire.append(file.pop(0))
+            elif iso >= FILE_DES: break                                       # la file est vide : les blocs suivants gardent leur consigne
+            else:
+                segs[lab].append({'nom': 'Marge', 'det': 'tes cartes du jour dans Anki, et ce qui a pris du retard', 'de': t0, 'a': fin, 'suite': False, 'fin_de': False}); t0 = fin; continue
+        it = a_faire[0]
+        dispo = fin - t0
+        if dispo < 20 and it['min'] > dispo and not it.get('_entame'):       # on ne commence pas un morceau de moins de 20 min
+            segs[lab].append({'nom': 'Marge', 'det': 'tes cartes du jour dans Anki', 'de': t0, 'a': fin, 'suite': False, 'fin_de': False}); t0 = fin; continue
+        pris = min(dispo, it['min'])
+        segs[lab].append({'nom': it['nom'], 'det': it['det'], 'de': t0, 'a': t0 + pris, 'suite': pris < it['min'], 'fin_de': bool(it.get('_entame')), 'tema': it['tema'], 'jour': bool(it.get('jour'))})
+        t0 += pris; it['min'] -= pris
+        if it['min'] <= 0: a_faire.pop(0)
+        else: it['_entame'] = True
+
 def construire():
     file = []
     a, e, b, t = list(A), list(E), list(B), list(T)
@@ -113,83 +143,104 @@ def construire():
         if t and len(file) % 4 == 3: file.append(t.pop(0))
         if not (a or e or b) and t: file.append(t.pop(0))
     jours = [d for d in sorted(G) if d >= DEBUT]
-    plan, finis, reste = {}, {}, None
+    plan, finis, reste, paliers = {}, {}, None, {}
     for k, iso in enumerate(jours):
         file += ARRIVEES.get(iso, [])
-        blocs = [(mn(h), mn(f), lab) for h, f, lab in G[iso] if lab in PRIS]
+        lignes = [(mn(r[0]), mn(r[1]), r[2], (r[4] if len(r) > 4 else '')) for r in G[iso] if r[1]]
+        en_palier = any(fp for _, _, _, fp in lignes)                           # un jour du crescendo : la Batcave a donné un plancher
+        if en_palier and any(lab in PRIS and not fp for _, _, lab, fp in lignes):
+            raise SystemExit('grilles.json : un bloc du plan sans plancher le %s (PRIS diffère entre grilles.mjs et plan.py ?)' % iso)
+        blocs = [(d, (mn(fp) if en_palier else f), lab) for d, f, lab, fp in lignes if lab in PRIS and (not en_palier or mn(fp) > d)]
+        bonus = [(mn(fp), f, lab) for d, f, lab, fp in lignes if lab in PRIS and en_palier and mn(fp) < f]
         a_faire = ([ANKI()] if k > 0 else []) + list(FORCE.get(iso, []))
         if reste: a_faire.insert(1 if a_faire and a_faire[0]['nom'] == 'Anki' else 0, reste); reste = None
         if not (a_faire[1:] if k > 0 else a_faire) and not file: break          # plus rien à rattraper : la grille ordinaire revient
-        segs, i, t0 = {lab: [] for _, _, lab in blocs}, 0, 0
-        while i < len(blocs):
-            deb, fin, lab = blocs[i]
-            t0 = max(t0, deb)
-            if t0 >= fin: i += 1; continue
-            if not a_faire:
-                if iso >= FILE_DES and file: a_faire.append(file.pop(0))
-                elif iso >= FILE_DES: break                                       # la file est vide : les blocs suivants gardent leur consigne
-                else:
-                    segs[lab].append({'nom': 'Marge', 'det': 'tes cartes du jour dans Anki, et ce qui a pris du retard', 'de': t0, 'a': fin, 'suite': False, 'fin_de': False}); t0 = fin; continue
-            it = a_faire[0]
-            dispo = fin - t0
-            if dispo < 20 and it['min'] > dispo and not it.get('_entame'):       # on ne commence pas un morceau de moins de 20 min
-                segs[lab].append({'nom': 'Marge', 'det': 'tes cartes du jour dans Anki', 'de': t0, 'a': fin, 'suite': False, 'fin_de': False}); t0 = fin; continue
-            pris = min(dispo, it['min'])
-            segs[lab].append({'nom': it['nom'], 'det': it['det'], 'de': t0, 'a': t0 + pris, 'suite': pris < it['min'], 'fin_de': bool(it.get('_entame')), 'tema': it['tema']})
-            t0 += pris; it['min'] -= pris
-            if it['min'] <= 0: a_faire.pop(0)
-            else: it['_entame'] = True
+        segs = {lab: [] for _, _, lab, _ in lignes if lab in PRIS}               # dans l'ordre de la grille
+        allouer(blocs, a_faire, file, iso, segs)
+        if en_palier:
+            # au-delà du plancher : la suite, simulée sur des copies -- la vraie file n'avance qu'avec le plancher
+            af2, f2, sb = copy.deepcopy(a_faire), copy.deepcopy(file), {lab: [] for lab in segs}
+            allouer(bonus, af2, f2, iso, sb)
+            for lab, L in sb.items():
+                for s_ in L: s_['bonus'] = True
+                segs[lab] += L
+            fins = [mn(fp) for d, f, lab, fp in lignes if fp and mn(fp) > d]
+            paliers[iso] = {'fin': max(fins) if fins else None}
+        a_faire[:] = [y for y in a_faire if not y.get('jour')]                    # pour une échéance d'aujourd'hui : ne se reporte pas
         if a_faire:                                                               # ce qui déborde passe à demain, en tête
             reste = a_faire[0] if a_faire[0]['min'] > 0 else None
             for y in reversed(a_faire[1:]): file.insert(0, y)
         plan[iso] = {lab: L for lab, L in segs.items() if L}
-        finis[iso] = [s['nom'] for L in segs.values() for s in L if s.get('tema') and not s['suite']]
-    return plan, finis, [y['nom'] for y in file] + ([reste['nom']] if reste else [])
+        finis[iso] = [s['nom'] for L in segs.values() for s in L if s.get('tema') and not s['suite'] and not s.get('bonus')]
+    return plan, finis, [y['nom'] for y in file] + ([reste['nom']] if reste else []), paliers
 
 def de(n): return ("d’" if n[0] in 'AEIOUÁÉÍÓÚaeiou' else 'de ') + n
 
-def entrees(plan, finis):
+PAS, N_PALIERS = 4, 4          # le crescendo : quatre jours par palier, le quatrième est la grille entière (CRESCENDO_PAS, CRESCENDO_PARTS)
+def numero_palier(iso):
+    import datetime
+    return (datetime.date.fromisoformat(iso) - datetime.date.fromisoformat(DEBUT)).days // PAS + 1
+
+def entrees(plan, finis, paliers):
     jours, out = sorted(plan), []
     for k, iso in enumerate(jours, 1):
         blocs, labs, lignes = plan[iso], list(plan[iso]), []
+        pal = paliers.get(iso)
+        plancher = [s for lab in labs for s in blocs[lab] if not s.get('bonus')]
+        dernier = plancher[-1] if (pal and plancher) else None                 # le dernier morceau du plancher : sa suite est demain, ou en bonus
+        def phrase(s, bi_):
+            plage = hm(s['de']) + ' → ' + hm(s['a'])
+            if s['nom'] == 'Marge': return plage + ' : marge, ' + s['det'] + '.'
+            if s['nom'] == 'Anki': return plage + ' : Anki, ' + s['det'] + '.'
+            if s.get('bonus'):
+                if s['fin_de']: return plage + ' : ' + ('la suite ' if s['suite'] else 'la fin ') + de(s['nom']) + '.'
+                return plage + ' : ' + s['nom'] + ' · ' + s['det'] + (' (à continuer)' if s['suite'] else '') + '.'
+            if s['fin_de'] and s['suite']: return plage + ' : la suite ' + de(s['nom']) + ((' (la fin tout de suite, en bonus : c’est pour aujourd’hui).' if s.get('jour') else ' (la fin demain matin, ou tout de suite en bonus).') if s is dernier else ' (la fin au bloc suivant).')
+            if s['fin_de']: return plage + ' : la fin ' + de(s['nom']) + '.'
+            suite = ''
+            if s['suite']:
+                suite = (' (la suite tout de suite, en bonus : c’est pour aujourd’hui)' if s.get('jour') else ' (la suite demain matin, ou tout de suite en bonus)') if s is dernier else (' (la suite au bloc suivant)' if bi_ < len(labs) - 1 else ' (la suite demain matin)')
+            return plage + ' : ' + s['nom'] + ' · ' + s['det'] + suite + '.'
         for bi_, lab in enumerate(labs):
             segs, noms = blocs[lab], []
-            for s in segs:
+            du_plancher, en_bonus = [s for s in segs if not s.get('bonus')], [s for s in segs if s.get('bonus')]
+            for s in (du_plancher or en_bonus):
                 if s['nom'] in ('Marge', 'Anki'): continue
                 n = s['nom'] + ((' (suite)' if s['suite'] else ' (fin)') if s['fin_de'] else '')
                 if n not in noms: noms.append(n)
             if not noms: noms = ['Anki' if any(s['nom'] == 'Anki' for s in segs) else 'Marge']
+            if not du_plancher: noms.insert(0, 'Bonus')
             phrases = []
             if bi_ == 0:
                 n = len(finis[iso])
-                phrases.append('Rattrapage, jour %d sur %d : %s aujourd’hui, {MINUTEUR} au minuteur.' % (k, len(jours), ('%d tema%s fini%s' % (n, 's' if n > 1 else '', 's' if n > 1 else '')) if n else 'les échéances d’abord'))
-                if NOTE.get(iso): phrases.append(NOTE[iso])
-            for s in segs:
-                plage = hm(s['de']) + ' → ' + hm(s['a'])
-                if s['nom'] == 'Marge': phrases.append(plage + ' : marge, ' + s['det'] + '.')
-                elif s['nom'] == 'Anki': phrases.append(plage + ' : Anki, ' + s['det'] + '.')
-                elif s['fin_de'] and s['suite']: phrases.append(plage + ' : la suite ' + de(s['nom']) + ' (la fin au bloc suivant).')
-                elif s['fin_de']: phrases.append(plage + ' : la fin ' + de(s['nom']) + '.')
+                faits = ('%d tema%s fini%s' % (n, 's' if n > 1 else '', 's' if n > 1 else '')) if n else 'les échéances d’abord'
+                if pal:
+                    phrases.append('Palier %d sur %d — ton plancher du jour : {MINUTEUR} au minuteur%s ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour %d sur %d : %s aujourd’hui.'
+                                   % (numero_palier(iso), N_PALIERS, (', jusqu’à ' + hm(pal['fin'])) if pal.get('fin') else '', k, len(jours), faits))
                 else:
-                    suite = (' (la suite au bloc suivant)' if bi_ < len(labs) - 1 else ' (la suite demain matin)') if s['suite'] else ''
-                    phrases.append(plage + ' : ' + s['nom'] + ' · ' + s['det'] + suite + '.')
+                    phrases.append('Rattrapage, jour %d sur %d : %s aujourd’hui, {MINUTEUR} au minuteur.' % (k, len(jours), faits))
+                if NOTE.get(iso): phrases.append(NOTE[iso])
+            phrases += [phrase(s, bi_) for s in du_plancher]
+            if en_bonus:
+                phrases.append(('Bonus, au-delà du plancher :' if du_plancher else 'Bonus (palier %d sur %d), au-delà du plancher du jour — si tu le fais, il compte :' % (numero_palier(iso), N_PALIERS)))
+                phrases += [phrase(s, bi_) for s in en_bonus]
             txt = ' · '.join(noms[:3]) + ' — ' + ' '.join(phrases)
             lignes.append('%s: {t:%s%s}' % (json.dumps(lab, ensure_ascii=False), json.dumps(txt, ensure_ascii=False), ', p:1' if bi_ == 0 else ''))
         out.append('    %s: {%s}' % (json.dumps(iso), ',\n                   '.join(lignes)))
     return ',\n'.join(out)
 
 if __name__ == '__main__':
-    plan, finis, restants = construire()
+    plan, finis, restants, paliers = construire()
     total = 0
     for iso in sorted(plan):
         total += len(finis[iso])
-        print(iso, '· %d fini(s), %d en tout :' % (len(finis[iso]), total), ', '.join(finis[iso]))
+        print(iso, ('· palier %d' % numero_palier(iso)) if iso in paliers else '', '· %d fini(s), %d en tout :' % (len(finis[iso]), total), ', '.join(finis[iso]))
         if '--voir' in sys.argv:
             for lab, L in plan[iso].items():
-                print('     ', lab, '|', ' ; '.join(hm(s['de']) + '-' + hm(s['a']) + ' ' + ('fin ' if s['fin_de'] else '') + s['nom'] + (' →' if s['suite'] else '') for s in L))
+                print('     ', lab, '|', ' ; '.join(('[bonus] ' if s.get('bonus') else '') + hm(s['de']) + '-' + hm(s['a']) + ' ' + ('fin ' if s['fin_de'] else '') + s['nom'] + (' →' if s['suite'] else '') for s in L))
     print(len(plan), 'jours ·', total, 'temas finis · restent', len(restants), restants)
     if '--voir' in sys.argv: sys.exit(0)
-    js = entrees(plan, finis)
+    js = entrees(plan, finis, paliers)
     s = open(BATCAVE, encoding='utf-8').read()
     a, b = '    /* <rattrapage-genere> */\n', '\n    /* </rattrapage-genere> */'
     if s.count(a) != 1 or s.count(b) != 1: raise SystemExit('repères <rattrapage-genere> introuvables dans batcave.html')

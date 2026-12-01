@@ -144,7 +144,9 @@ console.log('\n== 5) Les durées s\'écrivent en heures et minutes, jamais en di
      30 novembre : le lundi 7 decembre, le JJB de 10:30 prend la matinee -- Anki 1 (05:30), Étudier en avance (09:00) et la
      question ouverte (13:00) : 3 h 35 dans la journee, 3 h 13 au minuteur (le guide dit la meme chose) ; 55 min faites,
      il reste 2 h 18 */
-  ok(/Révision — 55 min sur 3 h 13 — il reste 2 h 18/.test(ligne), 'plan : ' + ligne.trim());
+  /* 1er décembre, le crescendo : le lundi 7 est au palier 2 (60 % de la grille) -- 3 h 13 x 0,6 = 1 h 56 au minuteur ;
+     55 min faites, il reste 1 h 01 */
+  ok(/Révision — 55 min sur 1 h 56 — il reste 1 h 01/.test(ligne), 'plan : ' + ligne.trim());
   ok(!/\d,\dh|\d,\d h/.test(t + c + l), 'plus une seule durée en dixièmes d\'heure sur le tableau de bord');
   ok(/55 min/.test(c), 'cellule : ' + (c.match(/Révision[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();

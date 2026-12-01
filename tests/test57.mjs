@@ -63,8 +63,11 @@ function sessionsMoitie(){
   const jours = ['2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
   jours.forEach((iso, i) => {
     const t0 = new Date(iso + 'T07:20:00+01:00').getTime();
-    out.push({id:'c' + i, date: iso, type:'cours', label:'Anatomía', duree:150, debut:t0, fin:t0 + 150*60000});       /* 2,5 h sur 4-5 h */
-    out.push({id:'p' + i, date: iso, type:'projet', label:'Shopify', duree:60, debut:t0 + 5*3600e3, fin:t0 + 6*3600e3}); /* 1 h sur 1-3 h */
+    /* 1er décembre, le crescendo : du 2 au 13, la cible est le plancher du palier (40, 60, 80 % de la grille) -- 2 h 30 par
+       jour y feraient 78 à 130 % de fidélité, plus aucune proposition. Une heure d'étude et vingt minutes de projet par
+       jour : ≈ 49 % la première semaine (809 min prévues du 2 au 6), ≈ 30 % la seconde (1 886 min du 7 au 13). */
+    out.push({id:'c' + i, date: iso, type:'cours', label:'Anatomía', duree:60, debut:t0, fin:t0 + 60*60000});
+    out.push({id:'p' + i, date: iso, type:'projet', label:'Shopify', duree:20, debut:t0 + 5*3600e3, fin:t0 + 5*3600e3 + 20*60000});
   });
   return out;
 }

@@ -376,6 +376,8 @@
     "icon": "☀️"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -849,6 +851,8 @@
     "icon": "☀️"
    }
   ],
+  "palier": null,
+  "attente": [],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -979,7 +983,7 @@
    {
     "h": "05:30",
     "l": "Anki matinal",
-    "c": "📚 Cuestionario 3 d’Anatomía — Rattrapage, jour 1 sur 24 : les échéances d’abord aujourd’hui, 4 h 31 au minuteur. Jour 1. Le cuestionario 3 (T10 à T13) et les láminas 3 d’Anatomía sont à 17:30 : toute la matinée pour eux, en tri — on vise ce qui tombe. L’actividad 1 d’Antropología (avant le lundi 30) n’est pas rendue ? Regarde ce soir sur Canvas si elle s’accepte encore. 05:30 → 06:30 : Cuestionario 3 d’Anatomía · celui de 17:30, T10 à T13 (le système nerveux), jamais étudiés : le tri. Pour chaque tema, les titres et les schémas du cours sur Canvas, puis de tête sur une feuille ce que tu en retiens, vérifié ; ce que les diapos répètent d’abord (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
+    "c": "📚 Cuestionario 3 d’Anatomía — Palier 1 sur 4 — ton plancher du jour : 1 h 48 au minuteur, jusqu’à 08:35 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 1 sur 28 : les échéances d’abord aujourd’hui. Jour 1. Le cuestionario 3 (T10 à T13) et les láminas 3 d’Anatomía sont à 17:30 : toute la matinée pour eux, en tri — on vise ce qui tombe. L’actividad 1 d’Antropología (avant le lundi 30) n’est pas rendue ? Regarde ce soir sur Canvas si elle s’accepte encore. 05:30 → 06:30 : Cuestionario 3 d’Anatomía · celui de 17:30, T10 à T13 (le système nerveux), jamais étudiés : le tri. Pour chaque tema, les titres et les schémas du cours sur Canvas, puis de tête sur une feuille ce que tu en retiens, vérifié ; ce que les diapos répètent d’abord (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "06:30",
@@ -999,7 +1003,7 @@
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Cuestionario 3 d’Anatomía (fin) · Láminas 3 — 08:20 → 09:20 : la fin de Cuestionario 3 d’Anatomía. 09:20 → 10:05 : Láminas 3 · celles de 17:30, le sistema muscular : les planches du cours sur Canvas, nomme chaque muscle sans regarder la légende (la suite au bloc suivant)."
+    "c": "📚 Cuestionario 3 d’Anatomía (suite) — 08:20 → 08:35 : la suite de Cuestionario 3 d’Anatomía (la fin tout de suite, en bonus : c’est pour aujourd’hui). Bonus, au-delà du plancher : 08:35 → 09:20 : la fin de Cuestionario 3 d’Anatomía. 09:20 → 10:05 : Láminas 3 · celles de 17:30, le sistema muscular : les planches du cours sur Canvas, nomme chaque muscle sans regarder la légende (à continuer)."
    },
    {
     "h": "10:05",
@@ -1014,7 +1018,7 @@
    {
     "h": "10:30",
     "l": "🥋 JJB",
-    "c": "Jour 1, premier JJB depuis la pause. Encore de la fièvre, mal au ventre ou à la gorge ? Pas de tatami aujourd'hui : repos, tu reprends au prochain cours — le tatami passe ce que tu as aux autres, et l'effort intense le fait durer. Sinon : au club, la licence (30 €) et décembre (70 €), par carte. 1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
+    "c": "Palier 1 sur 4 : jusqu’au 05 déc., la séance est facultative. Encore malade, ou la poitrine qui tire : pas de séance, vingt minutes de marche dehors à la place. Jour 1, premier JJB depuis la pause. Encore de la fièvre, mal au ventre ou à la gorge ? Pas de tatami aujourd'hui : repos, tu reprends au prochain cours — le tatami passe ce que tu as aux autres, et l'effort intense le fait durer. Sinon : au club, la licence (30 €) et décembre (70 €), par carte. 1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
    },
    {
     "h": "12:00",
@@ -1034,12 +1038,12 @@
    {
     "h": "13:00",
     "l": "Approfondir",
-    "c": "📚 Láminas 3 (fin) · Anatomía 1.1 — 13:00 → 13:15 : la fin de Láminas 3. 13:15 → 14:00 : Anatomía 1.1 · Homeostasis I (la suite demain matin)."
+    "c": "📚 Bonus · Láminas 3 (fin) · Anatomía 1.1 — Bonus (palier 1 sur 4), au-delà du plancher du jour — si tu le fais, il compte : 13:00 → 13:15 : la fin de Láminas 3. 13:15 → 14:00 : Anatomía 1.1 · Homeostasis I (à continuer)."
    },
    {
     "h": "14:00",
     "l": "Español · gramática",
-    "c": "Le point de grammaire de la semaine (Dossier Español, section 07). Ordre de départ, tiré de ton oral du 25 sept. (A2+) : 1) le passé — indefinido avec ayer / el lunes (comí), perfecto avec hoy / esta semana — et les pronominaux au passé (me levanté, me duché) ; 2) la bonne personne du verbe (vengo, tenía) et le « yo » qu’on retire ; 3) les faux amis (celoso, brasileño, gradiente). « Balance » change l’ordre si tes chiffres du dimanche disent autre chose. Méthode : chaque règle lue → dix phrases écrites et dix dites à voix haute sur tes sujets, puis les exercices du livre corrigés à la main. Pomodoro Español « gramática »."
+    "c": "Palier 1 sur 4 : les 20 premières minutes sont ton plancher d’espagnol du jour ; la suite du bloc est du bonus. Le point de grammaire de la semaine (Dossier Español, section 07). Ordre de départ, tiré de ton oral du 25 sept. (A2+) : 1) le passé — indefinido avec ayer / el lunes (comí), perfecto avec hoy / esta semana — et les pronominaux au passé (me levanté, me duché) ; 2) la bonne personne du verbe (vengo, tenía) et le « yo » qu’on retire ; 3) les faux amis (celoso, brasileño, gradiente). « Balance » change l’ordre si tes chiffres du dimanche disent autre chose. Méthode : chaque règle lue → dix phrases écrites et dix dites à voix haute sur tes sujets, puis les exercices du livre corrigés à la main. Pomodoro Español « gramática »."
    },
    {
     "h": "14:50",
@@ -1069,7 +1073,7 @@
    {
     "h": "20:25",
     "l": "Clore le cours du jour",
-    "c": "Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
+    "c": "Bonus (palier 1 sur 4) : ton plancher d’étude du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
    },
    {
     "h": "20:45",
@@ -1356,6 +1360,27 @@
     "icon": "☀️"
    }
   ],
+  "palier": {
+   "n": 1,
+   "sur": 4,
+   "part": 0.4,
+   "du": "2026-12-02",
+   "au": "2026-12-05"
+  },
+  "attente": [
+   "core-lit",
+   "core-etirements",
+   "core-famille",
+   "hab1788303551564",
+   "hab1788303558397",
+   "core-es-conversacion",
+   "core-es-formulas",
+   "core-es-lectura",
+   "core-serviette-visage",
+   "core-creatine",
+   "core-taie-merc",
+   "core-douche-froide"
+  ],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -1471,9 +1496,9 @@
    ]
   },
   "cible": {
-   "rev": 271,
+   "rev": 108,
    "proj": 0,
-   "es": 50
+   "es": 20
   },
   "periode": "es-1-reprise",
   "espagnol": true
@@ -1486,7 +1511,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Anatomía 1.1 (fin) — Rattrapage, jour 2 sur 24 : 4 temas finis aujourd’hui, 4 h 16 au minuteur. Antropología 7 à 9 : le cuestionario T7 à T10 est demain, 17:30. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : la fin d’Anatomía 1.1. 06:30 → 06:40 : marge, tes cartes du jour dans Anki. Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
+    "c": "📚 Antropología 7 — Palier 1 sur 4 — ton plancher du jour : 1 h 42 au minuteur, jusqu’à 10:00 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 2 sur 28 : 2 temas finis aujourd’hui. Antropología 7 à 9 : le cuestionario T7 à T10 est demain, 17:30. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:25 : Antropología 7 · El Renacimiento, version courte. 06:25 → 06:40 : marge, tes cartes du jour dans Anki. Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "06:40",
@@ -1496,7 +1521,7 @@
    {
     "h": "07:00",
     "l": "Sport",
-    "c": "Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre —, une série de chaque, 3 min de repos entre deux, notés dans l'onglet Sport (la carte du haut). Puis la séance du jour à la moitié des tours. La salle à 07:00, dès l'ouverture : 5 minutes de vélo ou de rameur avec le podcast espagnol, les séries d'approche, puis la séance du jour dans l'onglet Sport. Fini à 07:55."
+    "c": "Palier 1 sur 4 : jusqu’au 05 déc., la séance est facultative. Encore malade, ou la poitrine qui tire : pas de séance, vingt minutes de marche dehors à la place. Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre —, une série de chaque, 3 min de repos entre deux, notés dans l'onglet Sport (la carte du haut). Puis la séance du jour à la moitié des tours. La salle à 07:00, dès l'ouverture : 5 minutes de vélo ou de rameur avec le podcast espagnol, les séries d'approche, puis la séance du jour dans l'onglet Sport. Fini à 07:55."
    },
    {
     "h": "07:55",
@@ -1516,17 +1541,17 @@
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "📚 Antropología 7 · Antropología 8 — 09:00 → 09:40 : Antropología 7 · El Renacimiento, version courte. 09:40 → 10:00 : Antropología 8 · El siglo XVIII, version courte (la suite au bloc suivant)."
+    "c": "📚 Antropología 8 · Antropología 9 — 09:00 → 09:40 : Antropología 8 · El siglo XVIII, version courte. 09:40 → 10:00 : Antropología 9 · El siglo XIX, version courte (la suite demain matin, ou tout de suite en bonus)."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Antropología 8 (fin) · Antropología 9 · Epidemiología 1 — 10:00 → 10:20 : la fin d’Antropología 8. 10:20 → 11:00 : Antropología 9 · El siglo XIX, version courte. 11:00 → 11:20 : Epidemiología 1 · Concepto de salud y determinantes (la suite au bloc suivant)."
+    "c": "📚 Bonus · Antropología 9 (fin) · Anatomía 1.1 — Bonus (palier 1 sur 4), au-delà du plancher du jour — si tu le fais, il compte : 10:00 → 10:20 : la fin d’Antropología 9. 10:20 → 11:20 : Anatomía 1.1 · Homeostasis I (à continuer)."
    },
    {
     "h": "11:20",
     "l": "Projets perso 3",
-    "c": "📚 Epidemiología 1 (suite) — 11:20 → 12:20 : la suite d’Epidemiología 1 (la fin au bloc suivant)."
+    "c": "📚 Bonus · Anatomía 1.1 (fin) · Epidemiología 1 — Bonus (palier 1 sur 4), au-delà du plancher du jour — si tu le fais, il compte : 11:20 → 11:50 : la fin d’Anatomía 1.1. 11:50 → 12:20 : Epidemiología 1 · Concepto de salud y determinantes (à continuer)."
    },
    {
     "h": "12:20",
@@ -1541,12 +1566,12 @@
    {
     "h": "13:00",
     "l": "Español · gramática",
-    "c": "Le point de grammaire de la semaine (Dossier Español, section 07). Ordre de départ, tiré de ton oral du 25 sept. (A2+) : 1) le passé — indefinido avec ayer / el lunes (comí), perfecto avec hoy / esta semana — et les pronominaux au passé (me levanté, me duché) ; 2) la bonne personne du verbe (vengo, tenía) et le « yo » qu’on retire ; 3) les faux amis (celoso, brasileño, gradiente). « Balance » change l’ordre si tes chiffres du dimanche disent autre chose. Méthode : chaque règle lue → dix phrases écrites et dix dites à voix haute sur tes sujets, puis les exercices du livre corrigés à la main. Pomodoro Español « gramática »."
+    "c": "Palier 1 sur 4 : les 42 premières minutes sont ton plancher d’espagnol du jour ; la suite du bloc est du bonus. Le point de grammaire de la semaine (Dossier Español, section 07). Ordre de départ, tiré de ton oral du 25 sept. (A2+) : 1) le passé — indefinido avec ayer / el lunes (comí), perfecto avec hoy / esta semana — et les pronominaux au passé (me levanté, me duché) ; 2) la bonne personne du verbe (vengo, tenía) et le « yo » qu’on retire ; 3) les faux amis (celoso, brasileño, gradiente). « Balance » change l’ordre si tes chiffres du dimanche disent autre chose. Méthode : chaque règle lue → dix phrases écrites et dix dites à voix haute sur tes sujets, puis les exercices du livre corrigés à la main. Pomodoro Español « gramática »."
    },
    {
     "h": "14:00",
     "l": "Español · escribir",
-    "c": "Une question ouverte d'examen sur un tema vu (Claude, « examen ») : 25 min sans dictionnaire, en espagnol, puis correction en deux temps — contenu, puis langue — et une carte par erreur. C'est de la révision qui se fait en espagnol : le Pomodoro Español la compte en espagnol, l'examen de janvier la note à 50 %."
+    "c": "Bonus (palier 1 sur 4) : ton plancher d’espagnol du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Une question ouverte d'examen sur un tema vu (Claude, « examen ») : 25 min sans dictionnaire, en espagnol, puis correction en deux temps — contenu, puis langue — et une carte par erreur. C'est de la révision qui se fait en espagnol : le Pomodoro Español la compte en espagnol, l'examen de janvier la note à 50 %."
    },
    {
     "h": "14:50",
@@ -1576,7 +1601,7 @@
    {
     "h": "20:25",
     "l": "Préparer · ANTROPOLOGÍA DENTAL E HISTORIA DE LA ODONTOLOGÍA · Q3: T7-T10",
-    "c": "Veille de « ANTROPOLOGÍA DENTAL E HISTORIA DE LA ODONTOLOGÍA · Q3: T7-T10 » : documents et matériel prêts, protocole ou programme relu, trois questions écrites, tenue et trajet préparés. Coucher à l'heure."
+    "c": "Bonus (palier 1 sur 4) : ton plancher d’étude du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Veille de « ANTROPOLOGÍA DENTAL E HISTORIA DE LA ODONTOLOGÍA · Q3: T7-T10 » : documents et matériel prêts, protocole ou programme relu, trois questions écrites, tenue et trajet préparés. Coucher à l'heure."
    },
    {
     "h": "20:45",
@@ -1824,6 +1849,24 @@
     "icon": "☀️"
    }
   ],
+  "palier": {
+   "n": 1,
+   "sur": 4,
+   "part": 0.4,
+   "du": "2026-12-02",
+   "au": "2026-12-05"
+  },
+  "attente": [
+   "core-lit",
+   "core-etirements",
+   "core-famille",
+   "hab1788303551564",
+   "core-es-conversacion",
+   "core-es-formulas",
+   "core-es-lectura",
+   "core-shampoing",
+   "core-creatine"
+  ],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -1939,9 +1982,9 @@
    ]
   },
   "cible": {
-   "rev": 256,
+   "rev": 102,
    "proj": 0,
-   "es": 105
+   "es": 42
   },
   "periode": "es-1-reprise",
   "espagnol": true
@@ -1954,7 +1997,7 @@
    {
     "h": "05:30",
     "l": "Español · escribir largo",
-    "c": "300 mots chronométrés (30 min) sur un sujet d'examen, sans dictionnaire, puis « corrige » et les cartes d'erreurs."
+    "c": "Palier 1 sur 4 : les 22 premières minutes sont ton plancher d’espagnol du jour ; la suite du bloc est du bonus. 300 mots chronométrés (30 min) sur un sujet d'examen, sans dictionnaire, puis « corrige » et les cartes d'erreurs."
    },
    {
     "h": "06:30",
@@ -1969,12 +2012,12 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 1 (fin) · Cuestionario d’Antropología — Rattrapage, jour 3 sur 24 : 2 temas finis aujourd’hui, 2 h 46 au minuteur. Le cuestionario d’Antropología est à 17:30 : T7 à T9 de tête ce matin. 07:20 → 07:35 : Anki, les cartes des jours d’avant. 07:35 → 07:45 : la fin d’Epidemiología 1. 07:45 → 08:20 : Cuestionario d’Antropología · celui de cet après-midi : T7 à T9 de tête, puis vérifiés ; le T10 est donné aujourd’hui, parcours ses diapos si elles sont sur Canvas (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
+    "c": "📚 Antropología 9 (fin) · Cuestionario d’Antropología — Palier 1 sur 4 — ton plancher du jour : 1 h 06 au minuteur, jusqu’à 08:40 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 3 sur 28 : 1 tema fini aujourd’hui. Le cuestionario d’Antropología est à 17:30 : T7 à T9 de tête ce matin. 07:20 → 07:35 : Anki, les cartes des jours d’avant. 07:35 → 07:55 : la fin d’Antropología 9. 07:55 → 08:20 : Cuestionario d’Antropología · celui de cet après-midi : T7 à T9 de tête, puis vérifiés ; le T10 est donné aujourd’hui, parcours ses diapos si elles sont sur Canvas (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Cuestionario d’Antropología (fin) · Biología 1 — 08:20 → 08:30 : la fin de Cuestionario d’Antropología. 08:30 → 10:00 : Biología 1 · Introducción a la Biología Celular. 10:00 → 10:05 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Cuestionario d’Antropología (fin) — 08:20 → 08:40 : la fin de Cuestionario d’Antropología. Bonus, au-delà du plancher : 08:40 → 10:05 : Anatomía 1.1 · Homeostasis I (à continuer)."
    },
    {
     "h": "10:05",
@@ -1989,7 +2032,7 @@
    {
     "h": "10:30",
     "l": "🥋 JJB",
-    "c": "1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
+    "c": "Palier 1 sur 4 : jusqu’au 05 déc., la séance est facultative. Encore malade, ou la poitrine qui tire : pas de séance, vingt minutes de marche dehors à la place. 1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
    },
    {
     "h": "12:00",
@@ -2044,7 +2087,7 @@
    {
     "h": "20:25",
     "l": "Clore le cours du jour",
-    "c": "Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
+    "c": "Bonus (palier 1 sur 4) : ton plancher d’étude du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
    },
    {
     "h": "20:45",
@@ -2318,6 +2361,26 @@
     "icon": "☀️"
    }
   ],
+  "palier": {
+   "n": 1,
+   "sur": 4,
+   "part": 0.4,
+   "du": "2026-12-02",
+   "au": "2026-12-05"
+  },
+  "attente": [
+   "core-lit",
+   "core-etirements",
+   "core-famille",
+   "hab1788303551564",
+   "hab1788303558397",
+   "core-es-conversacion",
+   "core-es-formulas",
+   "core-es-lectura",
+   "core-serviette-visage",
+   "core-creatine",
+   "core-douche-froide"
+  ],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2433,9 +2496,9 @@
    ]
   },
   "cible": {
-   "rev": 166,
+   "rev": 66,
    "proj": 0,
-   "es": 55
+   "es": 22
   },
   "periode": "es-1-reprise",
   "espagnol": true
@@ -2448,7 +2511,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Antropología 1 — Rattrapage, jour 4 sur 24 : 4 temas finis aujourd’hui, 5 h 24 au minuteur. Anatomía 7 et 8, données mercredi et jeudi : le cuestionario 4 (T7 à T9) est le 16 décembre. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:25 : Antropología 1 · Introducción a la Antropología, version courte. 06:25 → 06:40 : marge, tes cartes du jour dans Anki. Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
+    "c": "📚 Anatomía 7 — Palier 1 sur 4 — ton plancher du jour : 2 h 10 au minuteur, jusqu’à 10:20 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 4 sur 28 : 1 tema fini aujourd’hui. Anatomía 7 et 8, données mercredi et jeudi : le cuestionario 4 (T7 à T9) est le 16 décembre. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : Anatomía 7 · Sistema muscular (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "06:40",
@@ -2458,7 +2521,7 @@
    {
     "h": "07:00",
     "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture : 5 minutes de vélo ou de rameur avec le podcast espagnol, les séries d'approche, puis la séance du jour dans l'onglet Sport. Fini à 07:55."
+    "c": "Palier 1 sur 4 : jusqu’au 05 déc., la séance est facultative. Encore malade, ou la poitrine qui tire : pas de séance, vingt minutes de marche dehors à la place. La salle à 07:00, dès l'ouverture : 5 minutes de vélo ou de rameur avec le podcast espagnol, les séries d'approche, puis la séance du jour dans l'onglet Sport. Fini à 07:55."
    },
    {
     "h": "07:55",
@@ -2478,12 +2541,12 @@
    {
     "h": "09:00",
     "l": "Approfondir",
-    "c": "📚 Anatomía 7 · Anatomía 8 — 09:00 → 10:30 : Anatomía 7 · Sistema muscular. 10:30 → 11:20 : Anatomía 8 · Tejido muscular (la suite au bloc suivant)."
+    "c": "📚 Anatomía 7 (fin) · Anatomía 8 — 09:00 → 09:35 : la fin d’Anatomía 7. 09:35 → 10:20 : Anatomía 8 · Tejido muscular (la suite demain matin, ou tout de suite en bonus). Bonus, au-delà du plancher : 10:20 → 11:05 : la fin d’Anatomía 8. 11:05 → 11:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "11:20",
     "l": "Español · gramática",
-    "c": "Le point de grammaire de la semaine (Dossier Español, section 07). Ordre de départ, tiré de ton oral du 25 sept. (A2+) : 1) le passé — indefinido avec ayer / el lunes (comí), perfecto avec hoy / esta semana — et les pronominaux au passé (me levanté, me duché) ; 2) la bonne personne du verbe (vengo, tenía) et le « yo » qu’on retire ; 3) les faux amis (celoso, brasileño, gradiente). « Balance » change l’ordre si tes chiffres du dimanche disent autre chose. Méthode : chaque règle lue → dix phrases écrites et dix dites à voix haute sur tes sujets, puis les exercices du livre corrigés à la main. Pomodoro Español « gramática »."
+    "c": "Palier 1 sur 4 : les 44 premières minutes sont ton plancher d’espagnol du jour ; la suite du bloc est du bonus. Le point de grammaire de la semaine (Dossier Español, section 07). Ordre de départ, tiré de ton oral du 25 sept. (A2+) : 1) le passé — indefinido avec ayer / el lunes (comí), perfecto avec hoy / esta semana — et les pronominaux au passé (me levanté, me duché) ; 2) la bonne personne du verbe (vengo, tenía) et le « yo » qu’on retire ; 3) les faux amis (celoso, brasileño, gradiente). « Balance » change l’ordre si tes chiffres du dimanche disent autre chose. Méthode : chaque règle lue → dix phrases écrites et dix dites à voix haute sur tes sujets, puis les exercices du livre corrigés à la main. Pomodoro Español « gramática »."
    },
    {
     "h": "12:20",
@@ -2508,17 +2571,17 @@
    {
     "h": "16:00",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Anatomía 8 (fin) · Anatomía 1.2 — 16:00 → 16:40 : la fin d’Anatomía 8. 16:40 → 17:00 : Anatomía 1.2 · Homeostasis II (la suite au bloc suivant)."
+    "c": "📚 Bonus · Anatomía 1.1 — Bonus (palier 1 sur 4), au-delà du plancher du jour — si tu le fais, il compte : 16:00 → 17:00 : Anatomía 1.1 · Homeostasis I (à continuer)."
    },
    {
     "h": "17:00",
     "l": "Español · tutor",
-    "c": "Séance de tuteur : 3 min de conversation, 12 min à expliquer le cours de la veille, 10 min de corrections répétées, 5 min de jeu de rôle en usted. Dix cartes d'erreurs après. Sans tuteur réservé : « conversa » dans le projet Español, à voix haute, puis « cartas »."
+    "c": "Bonus (palier 1 sur 4) : ton plancher d’espagnol du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Séance de tuteur : 3 min de conversation, 12 min à expliquer le cours de la veille, 10 min de corrections répétées, 5 min de jeu de rôle en usted. Dix cartes d'erreurs après. Sans tuteur réservé : « conversa » dans le projet Español, à voix haute, puis « cartas »."
    },
    {
     "h": "18:00",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 1.2 (fin) · Epidemiología 2 — 18:00 → 19:10 : la fin d’Anatomía 1.2. 19:10 → 19:30 : Epidemiología 2 · Demografía estática (la suite demain matin)."
+    "c": "📚 Bonus · Anatomía 1.1 (fin) · Epidemiología 1 — Bonus (palier 1 sur 4), au-delà du plancher du jour — si tu le fais, il compte : 18:00 → 18:30 : la fin d’Anatomía 1.1. 18:30 → 19:30 : Epidemiología 1 · Concepto de salud y determinantes (à continuer)."
    },
    {
     "h": "19:30",
@@ -2805,6 +2868,25 @@
     "icon": "☀️"
    }
   ],
+  "palier": {
+   "n": 1,
+   "sur": 4,
+   "part": 0.4,
+   "du": "2026-12-02",
+   "au": "2026-12-05"
+  },
+  "attente": [
+   "core-lit",
+   "core-etirements",
+   "core-famille",
+   "hab1788303536189",
+   "hab1788303551564",
+   "core-es-conversacion",
+   "core-es-formulas",
+   "core-es-lectura",
+   "core-shampoing",
+   "core-creatine"
+  ],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2920,9 +3002,9 @@
    ]
   },
   "cible": {
-   "rev": 324,
+   "rev": 130,
    "proj": 0,
-   "es": 110
+   "es": 44
   },
   "periode": "es-1-reprise",
   "espagnol": true
@@ -2935,7 +3017,7 @@
    {
     "h": "05:30",
     "l": "Projets perso matinal",
-    "c": "📚 Epidemiología 2 (suite) — Rattrapage, jour 5 sur 24 : 4 temas finis aujourd’hui, 5 h 48 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : la suite d’Epidemiología 2 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
+    "c": "📚 Anatomía 8 (fin) — Palier 2 sur 4 — ton plancher du jour : 3 h 29 au minuteur, jusqu’à 10:20 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 5 sur 28 : 3 temas finis aujourd’hui. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : la fin d’Anatomía 8. Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "06:30",
@@ -2950,27 +3032,27 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 2 (fin) · Biología 2 — 07:20 → 07:45 : la fin d’Epidemiología 2. 07:45 → 08:20 : Biología 2 · Membrana plasmática (la suite au bloc suivant)."
+    "c": "📚 Anatomía 1.1 — 07:20 → 08:20 : Anatomía 1.1 · Homeostasis I (la suite au bloc suivant)."
    },
    {
     "h": "08:20",
     "l": "Anki 2",
-    "c": "📚 Biología 2 (fin) — 08:20 → 09:15 : la fin de Biología 2. 09:15 → 09:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 1.1 (fin) · Epidemiología 1 — 08:20 → 08:50 : la fin d’Anatomía 1.1. 08:50 → 09:20 : Epidemiología 1 · Concepto de salud y determinantes (la suite au bloc suivant)."
    },
    {
     "h": "09:20",
     "l": "Simulation dentaire",
-    "c": "📚 Antropología 2 · Anatomía 2.1 I — 09:20 → 10:00 : Antropología 2 · Los modelos asistenciales, version courte. 10:00 → 10:20 : Anatomía 2.1 I · Fisiología de la sangre I (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 1 (fin) — 09:20 → 10:20 : la fin d’Epidemiología 1."
    },
    {
     "h": "10:20",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 2.1 I (suite) — 10:20 → 11:20 : la suite d’Anatomía 2.1 I (la fin au bloc suivant)."
+    "c": "📚 Bonus · Biología 1 — Bonus (palier 2 sur 4), au-delà du plancher du jour — si tu le fais, il compte : 10:20 → 11:20 : Biología 1 · Introducción a la Biología Celular (à continuer)."
    },
    {
     "h": "11:20",
     "l": "Español · simulación",
-    "c": "Aujourd'hui, le premier passage de l'épreuve du dimanche : ta ligne de départ, le diagnostic. 45 min, dans cet ordre : 25 min pour écrire 200 mots sur un tema vu cette semaine, sans dictionnaire ni slides, puis « corrige » dans le projet Español (les erreurs pour 100 mots) ; 5 min à voix haute sur le même tema, enregistré au téléphone (les minutes avant ta première pause de trois secondes) ; 5 min, dix verbes × trois temps à voix haute, chronomètre en main (les secondes) ; 10 min, chaque erreur devient une carte dans Español::0 Errores. Les 15 min qui restent : une réponse de type examen sur un autre tema, puis « examen » avec Claude. Les trois chiffres se saisissent à la clôture du soir."
+    "c": "Palier 2 sur 4 : ce bloc est dans ton plancher du jour. Aujourd'hui, le premier passage de l'épreuve du dimanche : ta ligne de départ, le diagnostic. 45 min, dans cet ordre : 25 min pour écrire 200 mots sur un tema vu cette semaine, sans dictionnaire ni slides, puis « corrige » dans le projet Español (les erreurs pour 100 mots) ; 5 min à voix haute sur le même tema, enregistré au téléphone (les minutes avant ta première pause de trois secondes) ; 5 min, dix verbes × trois temps à voix haute, chronomètre en main (les secondes) ; 10 min, chaque erreur devient une carte dans Español::0 Errores. Les 15 min qui restent : une réponse de type examen sur un autre tema, puis « examen » avec Claude. Les trois chiffres se saisissent à la clôture du soir."
    },
    {
     "h": "12:20",
@@ -2985,7 +3067,7 @@
    {
     "h": "13:30",
     "l": "Español · balance de la semana",
-    "c": "« balance » dans le projet Español, avec les chiffres de la semaine : les trois de l'épreuve de ce matin (erreurs pour 100 mots, minutes d'oral sans pause, secondes de drill), les pages lues et les minutes de conversation. Le code d'erreur dominant devient le point de grammaire de la semaine prochaine. Les trois de l'épreuve se saisissent aussi à la clôture du soir."
+    "c": "Palier 2 sur 4 : les 11 premières minutes sont ton plancher d’espagnol du jour ; la suite du bloc est du bonus. « balance » dans le projet Español, avec les chiffres de la semaine : les trois de l'épreuve de ce matin (erreurs pour 100 mots, minutes d'oral sans pause, secondes de drill), les pages lues et les minutes de conversation. Le code d'erreur dominant devient le point de grammaire de la semaine prochaine. Les trois de l'épreuve se saisissent aussi à la clôture du soir."
    },
    {
     "h": "14:30",
@@ -3000,7 +3082,7 @@
    {
     "h": "17:30",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 2.1 I (fin) · Epidemiología 3 — 17:30 → 17:40 : la fin d’Anatomía 2.1 I. 17:40 → 19:00 : Epidemiología 3 · Demografía dinámica (la suite demain matin)."
+    "c": "📚 Bonus · Biología 1 (fin) · Antropología 1 — Bonus (palier 2 sur 4), au-delà du plancher du jour — si tu le fais, il compte : 17:30 → 18:00 : la fin de Biología 1. 18:00 → 18:40 : Antropología 1 · Introducción a la Antropología, version courte. 18:40 → 19:00 : Anatomía 1.2 · Homeostasis II (à continuer)."
    },
    {
     "h": "19:00",
@@ -3491,6 +3573,20 @@
     "icon": "🫧"
    }
   ],
+  "palier": {
+   "n": 2,
+   "sur": 4,
+   "part": 0.6,
+   "du": "2026-12-06",
+   "au": "2026-12-09"
+  },
+  "attente": [
+   "core-etirements",
+   "core-es-conversacion",
+   "core-es-formulas",
+   "core-es-lectura",
+   "core-douche-froide"
+  ],
   "repas": {
    "Petit-déjeuner": [
     {
@@ -3606,9 +3702,9 @@
    ]
   },
   "cible": {
-   "rev": 348,
+   "rev": 209,
    "proj": 0,
-   "es": 110
+   "es": 66
   },
   "periode": "es-1-reprise",
   "espagnol": true
