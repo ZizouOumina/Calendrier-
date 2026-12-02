@@ -1,5 +1,22 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 2 décembre, 17 h — le jour 1 : « je dois forcément rattraper super vite les cours »
+> **Ses mots, 17:04** : « ok par contre je pense que je dois forcement rattraper super vite les cours, cest super important
+>   je ne peux pas rater mes etudes je payes super cher ».
+> **Lu avant de répondre** : sa sauvegarde automatique du jour (Drive, 17:01) — la Batcave ouverte pour la première fois
+>   de la journée à 17:01 (`batcave-last-open` au 1er), aucune session au minuteur, aucune case, aucun journal. Le plancher
+>   du matin (1 h 48) n'a donc pas été noté.
+> **Calculé** (`plan.py`, la file sur la grille réelle) : l'école à fond dès le jeudi 3, 70 temas le 25 décembre ; le
+>   plancher jusqu'au samedi 5 puis l'école à fond dès le dimanche 6, le 26 ; les paliers actuels, le 29. La journée du 2
+>   ne portait que le cuestionario 3 et les láminas (du jour même, non reportés) : aucun retard sur la file.
+> **Répondu** : les trois dates ; proposé le plancher jusqu'à samedi puis l'école à 100 % dès dimanche (l'espagnol, le
+>   sport et les cases gardent leurs paliers) — un jour de plus que le maximum possible ; rien n'est changé dans la Batcave
+>   tant qu'il n'a pas dit oui. Dit tel quel : rien de noté aujourd'hui avant 17:01, le problème est le départ du matin,
+>   pas la taille du plan. Ce soir : le cuestionario même sans révision, 20 minutes à 20:25 (« Clore le cours du jour »),
+>   couché 21:35. Le plancher est une quantité, pas une heure.
+> **En attente de lui** : oui ou non pour l'école à fond dès dimanche ; ce qui s'est passé ce matin (le réveil ?) ; et
+>   toujours le rendez-vous médical, le samedi libre, la boutique au 21 janvier.
+
 > ### Mardi 1er décembre, 20 h — le crescendo : un plancher qui monte tous les quatre jours
 > **Ses mots** : « j'ai trop d'habitudes à développer et je peux pas tout faire du jour au lendemain, je veux que tu me donnes
 >   le meilleur protocole possible pour devenir une machine de guerre dans tout ce que j'entreprends, j'avais ces habitudes
