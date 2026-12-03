@@ -1,5 +1,15 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 3 décembre, 19:14 — « je vais faire les courses, j'ai rien dans le frigo, j'achète quoi »
+> **Compris** : le batch du mardi 1er n'a pas eu lieu, le frigo est vide. Il n'a pas répondu aux questions du mercredi
+>   (l'école à fond dès dimanche ? ce qui s'est passé le matin ?) : pas relancé ici, sauf la ligne du soir.
+> **Répondu, sans toucher à la Batcave** : de quoi manger de ce soir au samedi soir, compté dans le plan (5 parts de
+>   poulet, 2 midis de pâtes, 3 soirs de riz, 2 petits-déjeuners, 2 collations) — 500 g de blanc de poulet à sa boucherie
+>   halal, 12 œufs, 2 boîtes de thon (si la boucherie est fermée : œufs ou thon, le poulet le lendemain), skyr, 1 L de
+>   boisson d'avoine, 5 bananes, fruits rouges, brocoli et épinards surgelés ; le sec seulement si le placard est vide.
+>   Ce soir : le riz, tout le poulet en deux fournées et 250 g de pâtes, en boîtes. Les courses de la semaine restent le
+>   samedi 5 à 13:30 (onglet Courses), le batch le dimanche 6.
+
 > ### Mercredi 2 décembre, 17 h — le jour 1 : « je dois forcément rattraper super vite les cours »
 > **Ses mots, 17:04** : « ok par contre je pense que je dois forcement rattraper super vite les cours, cest super important
 >   je ne peux pas rater mes etudes je payes super cher ».
