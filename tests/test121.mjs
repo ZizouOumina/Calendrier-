@@ -50,8 +50,11 @@ console.log('\n== 1) La routine sort des cases, et garde ses dates ==');
   await aller(fr, page, 'journee');
   const j = await fr.evaluate(() => ({ cases: [...document.querySelectorAll('#mj-cases input[data-mj-hab]')].map(x => x.dataset.mjHab),
                                        routine: [...document.querySelectorAll('#mj-routine input[data-mj-hab]')].map(x => x.dataset.mjHab) }));
-  ok(!j.cases.includes('core-menage') && j.routine.includes('core-menage') && j.routine.includes('core-brosse-dents') && j.cases.includes('core-pesee-dim'),
-     '« Ma journée » range la routine dans sa liste, à cocher aussi : ' + j.routine.length + ' cases');
+  /* 4 décembre, la montée par paliers repart le samedi 5 : le dimanche 6 est au palier 1 -- le ménage (palier 2) attend sous
+     « Plus tard », toujours cochable ; la brosse à dents neuve (un soin rare, palier 1) reste dans la routine du jour */
+  const plusTard = await fr.evaluate(() => [...document.querySelectorAll('#mj-plus-tard input[data-mj-hab]')].map(x => x.dataset.mjHab));
+  ok(!j.cases.includes('core-menage') && !j.routine.includes('core-menage') && plusTard.includes('core-menage') && j.routine.includes('core-brosse-dents') && j.cases.includes('core-pesee-dim'),
+     '« Ma journée » range la routine dans sa liste, à cocher aussi : ' + j.routine.length + ' cases ; le ménage attend son palier (' + plusTard.length + ' sous « Plus tard »)');
   const menage = await fr.evaluate(() => window.__bcConsigne('🧽 Ménage — sols, salle de bain, poussière', 0, '2026-12-06', '16:30'));
   ok(/brosses démêlées/.test(menage), 'et la consigne du ménage dit toujours l\'entretien du robot, le jour dit');
   await ctx.close();

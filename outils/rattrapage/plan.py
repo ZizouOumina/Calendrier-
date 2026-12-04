@@ -31,6 +31,12 @@ grilles.json, cinquième valeur). Le reste de chaque bloc est écrit en bonus : 
 consommer (ce qui est fait en bonus ne se refait pas le lendemain : la consigne le dit). Ce qu'une échéance du jour même
 demandait et que le plancher n'a pas couvert ne se reporte pas au lendemain (jour=True) : après l'heure du quiz, il ne
 sert plus. 70 temas le mardi 29 décembre, au lieu du vendredi 25.
+
+4 décembre, 02:15 (« on va commencer tout samedi, donc on va faire en sorte de commencer les habitudes le samedi ») : rien
+n'a été noté les 2, 3 et 4. Le jour 1 reste le mercredi 2 ; la montée repart le samedi 5, trois jours par palier (la grille
+entière le lundi 14), et le plan avec elle : DEBUT au samedi 5. Antropología 7 à 9, que le cuestionario du vendredi 4
+réclamait, rentrent dans la file (à la suite des six premiers) ; Biología 13 et Epidemiología 16, donnés les 2 et 3,
+aussi ; le cuestionario 3, les láminas 3 et le cuestionario d'Antropología sont passés : plus de bloc.
 """
 import copy, json, os, sys
 
@@ -38,8 +44,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
 G = json.load(open(os.path.join(ICI, 'grilles.json'), encoding='utf-8'))
 
-DEBUT = '2026-12-02'          # le mercredi 2 décembre, le jour 1 (avant : le samedi 28 novembre)
-FILE_DES = '2026-12-02'       # la file dès le jour 1 (avant : seulement les échéances des 28-30 novembre)
+DEBUT = '2026-12-05'          # le samedi 5 décembre : la montée repart (le jour 1 reste le mercredi 2 ; avant : le 2, le 28 novembre)
+FILE_DES = '2026-12-05'       # la file dès le premier jour du plan
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
         "Cartes d'erreurs de la semaine", 'Simulation dentaire', 'Réexpliquer', 'Projets perso 3', 'Projets perso matinal'}
 mn = lambda h: int(h[:2]) * 60 + int(h[3:])
@@ -73,10 +79,6 @@ ANKI = lambda: x('Anki', 'les cartes des jours d’avant', 15)
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
 FORCE = {
- '2026-12-02': [x('Cuestionario 3 d’Anatomía', 'celui de 17:30, T10 à T13 (le système nerveux), jamais étudiés : le tri. Pour chaque tema, les titres et les schémas du cours sur Canvas, puis de tête sur une feuille ce que tu en retiens, vérifié ; ce que les diapos répètent d’abord', 180, True),
-                x('Láminas 3', 'celles de 17:30, le sistema muscular : les planches du cours sur Canvas, nomme chaque muscle sans regarder la légende', 60, True)],
- '2026-12-03': [at('7'), at('8'), at('9')],
- '2026-12-04': [x('Cuestionario d’Antropología', 'celui de cet après-midi : T7 à T9 de tête, puis vérifiés ; le T10 est donné aujourd’hui, parcours ses diapos si elles sont sur Canvas', 45, True)],
  '2026-12-05': [an('7'), an('8')],
  '2026-12-10': [x('Actividad 5 d’Antropología', 'le jeu historique, en groupe (15 %, à rendre avant le 15) : ta part, et un message au groupe. Déjà faite : prends le tema suivant', 60)],
  '2026-12-12': [an('9.1'), an('9.2')],
@@ -88,10 +90,7 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-02': 'Jour 1. Le cuestionario 3 (T10 à T13) et les láminas 3 d’Anatomía sont à 17:30 : toute la matinée pour eux, en tri — on vise ce qui tombe. L’actividad 1 d’Antropología (avant le lundi 30) n’est pas rendue ? Regarde ce soir sur Canvas si elle s’accepte encore.',
- '2026-12-03': 'Antropología 7 à 9 : le cuestionario T7 à T10 est demain, 17:30.',
- '2026-12-04': 'Le cuestionario d’Antropología est à 17:30 : T7 à T9 de tête ce matin.',
- '2026-12-05': 'Anatomía 7 et 8, données mercredi et jeudi : le cuestionario 4 (T7 à T9) est le 16 décembre.',
+ '2026-12-05': 'Le palier 1 commence ce matin. Anatomía 7 et 8, données mercredi et jeudi : le cuestionario 4 (T7 à T9) est le 16 décembre.',
  '2026-12-10': 'Le jeu historique d’Antropología (actividad 5, 15 %) se rend avant le 15 : ta part ce matin.',
  '2026-12-12': 'Anatomía 9.1 et 9.2, données mercredi et jeudi : le cuestionario 4 (T7 à T9) est mercredi.',
  '2026-12-13': 'L’évaluation des problèmes de génétique (15 %) est mardi : une heure d’entraînement.',
@@ -102,15 +101,15 @@ NOTE = {
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours (Anatomía 7 à 9 sont dans FORCE)
 ARRIVEES = {
- '2026-12-03': [bi('13')], '2026-12-04': [ep('16')], '2026-12-05': [ep('17'), at('10')],
+ '2026-12-05': [ep('17'), at('10')],                         # Biología 13 (le 2) et Epidemiología 16 (le 3) : dans la file au départ
  '2026-12-10': [bi('14')], '2026-12-11': [ep('19')], '2026-12-12': [ep('20')], '2026-12-18': [ep('21')],
 }
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise
 A = [an(k) for k in ['1.1', '1.2', '2.1 I', '2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3',
                      '10.1', '10.2', '11', '12.1', '12.2', '13.1', '13.2']]   # 10 à 13 : vus en tri le jour 1, étudiés ici
-E = [ep(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15']]
-B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']]
-T = [at(k) for k in ['1', '2', '3', '4', '5', '6']]
+E = [ep(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']]
+B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13']]
+T = [at(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9']]   # 7 à 9 : le cuestionario du vendredi 4 est passé, ils restent pour l'examen
 
 def allouer(blocs, a_faire, file, iso, segs):
     """Remplit les blocs (début, fin, libellé) avec a_faire puis la file ; a_faire et file sont consommés."""
@@ -176,7 +175,7 @@ def construire():
 
 def de(n): return ("d’" if n[0] in 'AEIOUÁÉÍÓÚaeiou' else 'de ') + n
 
-PAS, N_PALIERS = 4, 4          # le crescendo : quatre jours par palier, le quatrième est la grille entière (CRESCENDO_PAS, CRESCENDO_PARTS)
+PAS, N_PALIERS = 3, 4          # le crescendo : trois jours par palier depuis DEBUT (4 décembre ; quatre avant), le quatrième est la grille entière (CRESCENDO_PAS, CRESCENDO_PARTS)
 def numero_palier(iso):
     import datetime
     return (datetime.date.fromisoformat(iso) - datetime.date.fromisoformat(DEBUT)).days // PAS + 1
@@ -213,7 +212,10 @@ def entrees(plan, finis, paliers):
             phrases = []
             if bi_ == 0:
                 n = len(finis[iso])
-                faits = ('%d tema%s fini%s' % (n, 's' if n > 1 else '', 's' if n > 1 else '')) if n else 'les échéances d’abord'
+                # 4 décembre : un jour de palier court (le lundi 7 : 1 h 17 de plancher) ne finit aucun tema sans qu'une échéance
+                # en soit la cause -- « les échéances d'abord » ne se dit que si le jour en porte une (FORCE, hors tema)
+                faits = (('%d tema%s fini%s' % (n, 's' if n > 1 else '', 's' if n > 1 else '')) if n
+                         else 'les échéances d’abord' if any(not f.get('tema') for f in FORCE.get(iso, [])) else 'un tema avancé')
                 if pal:
                     phrases.append('Palier %d sur %d — ton plancher du jour : {MINUTEUR} au minuteur%s ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour %d sur %d : %s aujourd’hui.'
                                    % (numero_palier(iso), N_PALIERS, (', jusqu’à ' + hm(pal['fin'])) if pal.get('fin') else '', k, len(jours), faits))

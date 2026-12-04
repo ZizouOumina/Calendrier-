@@ -179,9 +179,14 @@ console.log('\n== 312b) Avant le premier jour, aucun bloc n\'est reproche ==');
 }
 {
   /* Et des le jour 1, la detection reprend : un bloc echu et non fait est bien signale. */
-  const { ctx, fr } = await ouvrir('2026-12-02T12:00:00+01:00');   /* 26 novembre : le jour 1 au samedi 28 ; 30 novembre : au mercredi 2 decembre */
+  /* 4 decembre : la montee par paliers repart le samedi 5 -- du mercredi 2 (le jour 1, qui ne bouge pas) au vendredi 4,
+     les jours ne doivent rien : aucun bloc manque. La detection reprend le samedi 5, sur le plancher du palier 1. */
+  const a = await ouvrir('2026-12-02T12:00:00+01:00');
+  ok(!/Bloc manqu\u00e9/.test(await a.fr.evaluate(() => document.getElementById('dash-plan').innerText)), 'le mercredi 2 décembre à midi, avant le palier 1 : aucun bloc manqué n\'est signalé');
+  await a.ctx.close();
+  const { ctx, fr } = await ouvrir('2026-12-05T12:00:00+01:00');
   const t = await fr.evaluate(() => document.getElementById('dash-plan').innerText);
-  ok(/Bloc manqu\u00e9/.test(t), 'le mercredi 2 décembre à midi, jour 1, les blocs échus non faits sont de nouveau signalés');
+  ok(/Bloc manqu\u00e9/.test(t), 'le samedi 5 décembre à midi, premier jour du palier 1, les blocs échus du plancher non faits sont de nouveau signalés');
   await ctx.close();
 }
 

@@ -143,6 +143,16 @@ def sport_texte(c, dow):
         out.append(p)
     return ' '.join(out)
 
+# 4 décembre : chaque semaine est extraite la veille de son lundi, sans aucune séance notée -- la Batcave y annonce donc la
+# séance de référence (elle glisse jusqu'à la première séance faite) au premier jour de salle de CHAQUE semaine : le 7, le
+# 14, le 21 décembre, le 4 janvier portaient « Séance de référence : … ». Elle n'a lieu qu'une fois, à PREMIERE_SALLE (sa
+# ligne à elle) : ailleurs, la phrase sort de la consigne.
+def SANS_REFERENCE(c): return re.sub(r"Séance de référence : .*?à la moitié des tours\.\s*", '', c)
+# au palier 1 (ou avant), la Batcave dit la séance facultative : les deux phrases de tête de sa consigne
+def FACULTATIVE(c):
+    m = re.match(r"((?:Palier 1 sur \d+ : [^.]*\., la séance est facultative\.|Avant le palier 1[^:]*: rien n’est demandé aujourd’hui\.)[^.]*\.)\s*", c)
+    return (m.group(1) + ' ') if m else ''
+
 def somme(repas, nom, cle): return sum(x['q'] for x in repas.get(nom, []) if x['c'] == cle)
 
 # ---------- un jour construit depuis la Batcave ----------
@@ -273,11 +283,12 @@ def construire(J, semaine, k):
         elif lab == 'Trajet salle': r = ('sport', 'Départ pour la salle', c, None)
         elif lab == 'Sport' and iso == PREMIERE_SALLE:
             # 19 novembre : la premiere seance est la seance de reference -- la Batcave le dit au plan du jour (seanceReferenceDue)
-            r = ('sport', 'La salle · la séance de référence', 'Échauffement : 5 minutes de vélo ou de rameur. Puis tes maximums, une série de chaque, 3 min de repos entre deux : tractions, dips, pompes, suspension à la barre (en secondes). Note les quatre chiffres dans l’onglet Sport, dans la carte du haut. Si le médecin n’a pas encore vu tes douleurs à la poitrine : garde une ou deux reps en réserve, et arrête tout au moindre serrement. Ensuite, la séance du jour à la moitié des tours : cherche tes charges, loin de l’échec, et coche chaque exercice.', None)
+            # 4 décembre : au palier 1, la Batcave la dit facultative -- la ligne le garde, avant les maximums
+            r = ('sport', 'La salle · la séance de référence', FACULTATIVE(c) + 'Échauffement : 5 minutes de vélo ou de rameur. Puis tes maximums, une série de chaque, 3 min de repos entre deux : tractions, dips, pompes, suspension à la barre (en secondes). Note les quatre chiffres dans l’onglet Sport, dans la carte du haut. Si le médecin n’a pas encore vu tes douleurs à la poitrine : garde une ou deux reps en réserve, et arrête tout au moindre serrement. Ensuite, la séance du jour à la moitié des tours : cherche tes charges, loin de l’échec, et coche chaque exercice.', None)
         elif lab == 'Sport' and iso in RETESTS:
             # 26 novembre : le lundi de retest, la ligne de la salle le dit (la carte des maximums de l'onglet Sport porte les deux champs)
-            r = ('sport', 'La salle · le retest, puis ' + SEANCE.get(dow, 'la séance du jour'), (c if 'Retest' in c else 'Retest : après l’échauffement, tractions au maximum, 3 min de repos, dips au maximum, au poids du corps — les deux chiffres dans l’onglet Sport, dans la carte du haut. ' + sport_texte(c, dow)), None)
-        elif lab == 'Sport': r = ('sport', 'La salle · ' + SEANCE.get(dow, 'la séance du jour'), sport_texte(c, dow), None)
+            r = ('sport', 'La salle · le retest, puis ' + SEANCE.get(dow, 'la séance du jour'), (c if 'Retest' in c else 'Retest : après l’échauffement, tractions au maximum, 3 min de repos, dips au maximum, au poids du corps — les deux chiffres dans l’onglet Sport, dans la carte du haut. ' + sport_texte(SANS_REFERENCE(c), dow)), None)
+        elif lab == 'Sport': r = ('sport', 'La salle · ' + SEANCE.get(dow, 'la séance du jour'), sport_texte(SANS_REFERENCE(c), dow), None)
         elif lab == 'Retour de la salle': r = ('sport', 'Retour à pied', c, None)
         elif lab == 'Trajet club': r = ('sport', 'Départ pour le club', c, None)
         elif lab == '🥋 JJB': r = ('sport', 'JJB, jusqu’à ' + fin, c, None)
@@ -349,7 +360,7 @@ def construire(J, semaine, k):
         texte = '50 g d’amandes, 3 œufs durs, 7 dattes. Tant qu’il reste du fromage de ta mère : une portion en plus (2 Vache qui rit, 30 g de Caprice des Dieux ou 30 g de Philadelphia).'
         # 26 novembre : le jour 1 un samedi, aucun batch avant lui -- les oeufs durs de la semaine ne sont cuits que le dimanche
         if iso == JOUR_1 and dow == 6:
-            texte = 'Jour 1 : pas encore d’œufs durs, le batch de demain les cuit. 50 g d’amandes, 7 dattes, et 3 œufs au plat ou brouillés, cinq minutes à la poêle (la boîte d’œufs prise en plus aux courses).'
+            texte = 'Pas encore d’œufs durs : le batch de demain les cuit. 50 g d’amandes, 7 dattes, et 3 œufs au plat ou brouillés, cinq minutes à la poêle (la boîte d’œufs prise en plus aux courses).'
         # 26 novembre : le dimanche à 15:45, il est à la laverie (départ 15:35) -- la collation part avec lui
         if dow == 0:
             texte = 'À emporter dans une boîte, pour pendant que la machine tourne : ' + texte
@@ -494,7 +505,8 @@ def construire(J, semaine, k):
     # a ne pas oublier
     N = []
     if iso == JOUR_1:
-        N.append(('Jour 1 : le palier 1 commence ce matin, réveil 05:20.' if pal else 'Jour 1 : tout commence ce matin, réveil 05:20.') + ' D’abord la copie vierge (bouton Sauvegarde), avant toute saisie.')
+        # 4 décembre : le départ est le samedi 5, le premier jour du palier 1 -- le jour 1 du programme reste le mercredi 2
+        N.append(('Le palier 1 commence ce matin, réveil 05:20.' if pal else 'Jour 1 : tout commence ce matin, réveil 05:20.') + ' D’abord la copie vierge (bouton Sauvegarde), avant toute saisie.')
         # 26 novembre : le jour 1 un samedi -- le centro de salud ne donne pas de rendez-vous le week-end ; l'appel passe au lundi
         if dow in (6, 0):
             N.append('Pas encore vu le médecin pour les douleurs à la poitrine ? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui (cita previa de la GVA), sinon appelle lundi à 08:00. Une douleur forte, qui serre ou qui coupe le souffle : les urgences, sans attendre.')
@@ -628,7 +640,10 @@ def tete(S, jours, lundi=None):
     elif inter: sous = 'Réveil 05:20 · coucher 21:35 · entre les deux semestres'
     # 19 novembre : pas de JJB avant le mercredi 2 decembre (« ce mois ci j'aurais pas assez pour le JJB ») -- la semaine le dit
     jjb = [j for j in S if any(b['l'] == '🥋 JJB' for b in j['blocs'])]
-    if len(jjb) == 0: club = 'pas de JJB cette semaine : il reprend le mercredi 2 décembre, lundi, mercredi et vendredi à 10:30'
+    # 4 décembre : la première semaine ne montre plus que le samedi 5 et le dimanche 6 (la montée repart le samedi) -- deux
+    # jours sans tatami : le JJB reprend le lundi 7 (facultatif au palier 1), et la licence se règle ce jour-là
+    if len(jjb) == 0 and lundi == '2026-11-30': club = 'le JJB reprend lundi 7 décembre à 10:30 (lundi, mercredi et vendredi ; la licence et décembre au club), facultatif au palier 1'
+    elif len(jjb) == 0: club = 'pas de JJB cette semaine : il reprend le mercredi 2 décembre, lundi, mercredi et vendredi à 10:30'
     elif len(jjb) < 3 and lundi <= '2026-12-01': club = 'le JJB reprend le mercredi 2 décembre, lundi, mercredi et vendredi à 10:30'
     else: club = 'le JJB lundi, mercredi et vendredi à 10:30'
     L = ['La salle lundi, mardi, jeudi et samedi à 07:00 ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
@@ -643,7 +658,9 @@ def tete(S, jours, lundi=None):
         # rattrapage partent avec lui ; pas de batch avant le dimanche 29 : les courses du samedi 13:30 portent le diner.
         # 30 novembre : le jour 1 au mercredi 2 decembre (« décale. ») -- le JJB, le mois d'espagnol et le rattrapage partent
         # avec lui, la salle le jeudi 3 (la seance de reference) ; les boites de mercredi a samedi viennent du batch du mardi 1er.
-        L.insert(0, 'Le jour 1, c’est le mercredi 2 décembre : le mois d’espagnol, le rattrapage et le JJB (10:30, la licence et décembre au club) commencent avec lui ; la salle jeudi 3 à 07:00, la séance de référence. Le cuestionario 3 et les láminas 3 d’Anatomía sont le jour 1 à 17:30 : la matinée est pour eux. Les boîtes de mercredi à samedi viennent du batch de mardi soir ; sans lui, le jour 1 mange simple.')
+        # 4 décembre, 02:15 (« on va commencer tout samedi, donc on va faire en sorte de commencer les habitudes le samedi ») : le
+        # jour 1 du programme reste le mercredi 2 (verrouillé) ; la montée par paliers repart du samedi 5, trois jours par palier.
+        L.insert(0, 'La montée par paliers repart ce samedi 5 décembre : palier 1 jusqu’au lundi 7, palier 2 du mardi 8 au jeudi 10, palier 3 du vendredi 11 au dimanche 13, la grille entière le lundi 14. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. Samedi : la salle à 07:00 (la séance de référence, facultative au palier 1), les courses de la semaine à 13:30 ; dimanche à 14:30, le premier batch. Sans boîte d’ici là, les repas le disent : un repas simple.')
     ev = []   # les evenements de la semaine, dans l'ordre des jours
     for j in S:
         ls = [b['l'] for b in j['blocs']]
@@ -729,8 +746,8 @@ def vers_batcave(data, sig):
     open(chemin, 'w', encoding='utf-8').write(bc[:m.start(2)] + s + bc[m.end(2):])
     return len(s)
 
-JOUR_1 = '2026-12-02'            # PROGRAMME_DEBUT dans la Batcave (30 novembre : le mercredi 2 decembre, « décale. », de nouveau VERROUILLE ; avant, le samedi 28, le mardi 24, le vendredi 20, le jeudi 19, le lundi 16)
-PREMIERE_SALLE = '2026-12-03'    # premierJourSport dans la Batcave : le jeudi 3, le haut lourd, la seance de reference (le mercredi 2, jour 1, est off en salle)
+JOUR_1 = '2026-12-05'            # le DÉPART : debutCrescendo() dans la Batcave, le samedi 5 décembre (4 décembre, 02:15 : « on va commencer tout samedi » -- la montée repart, le jour 1 du programme, PROGRAMME_DEBUT, reste le mercredi 2 ; avant : PROGRAMME_DEBUT (30 novembre : le mercredi 2 decembre, « décale. », de nouveau VERROUILLE ; avant, le samedi 28, le mardi 24, le vendredi 20, le jeudi 19, le lundi 16)
+PREMIERE_SALLE = '2026-12-05'    # premierJourSport dans la Batcave : le samedi 5, la seance de reference (aucune seance faite le jeudi 3 : elle glisse a la premiere seance ; avant : le jeudi 3)
 PREMIER_JJB = '2026-12-02'       # le lendemain de COMBAT_PAUSE_2.fin : le premier JJB, la licence et le mois se paient au club ce jour-la
 RETESTS = ('2026-12-28',)        # datesRetest() dans la Batcave, dans les dates du guide : le lundi de la semaine 5 de muscu (semaine 1 : celle du jeudi 3)
 PREMIERES_PHOTOS = '2026-12-06'  # ANCRE_DIMANCHE : le premier dimanche du programme (30 novembre : le 6 decembre, ancre-dimanche-v7)

@@ -1,5 +1,47 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 4 décembre, 02:15 — « on va commencer tout samedi, donc on va faire en sorte de commencer les habitudes le samedi »
+> **Lu avant de répondre** : sa sauvegarde du mercredi 2 (aucune session, aucune case, journaux vides) ; rien les 3 et 4.
+> **Tranché, et dit** : le jour 1 reste le mercredi 2 (`PROGRAMME_DEBUT` inchangé, le verrou tient : rien ne recommence).
+>   C'est la **montée** qui repart le samedi 5, trois jours par palier au lieu de quatre, pour garder la grille entière le
+>   lundi 14. Du 2 au 4, rien n'est dû. Dit aussi : « si tu veux déplacer le jour 1 lui-même, dis-le-moi : c'est toi qui
+>   tranches ». Pour ce vendredi : debout 09:30 au plus tard, pas de sieste, cours 15:30, cuestionario d'Antropología
+>   17:30, au lit 21:35.
+> **Dans la Batcave** : `CRESCENDO_DEBUT = '2026-12-05'`, `CRESCENDO_PAS = 3`, `debutCrescendo()` ; un « palier 0 » du 2 au
+>   4 (ni cible, ni bloc manqué, ni avis d'absence) ; salle et JJB facultatifs jusqu'au lundi 7 ; les cases suivent le
+>   palier. La **copie vierge** se prend le matin du départ (`departVierge()`, le samedi 5) : le plan la réclamait dès le
+>   2, et une copie du 5 se lisait « prise après le premier jour » ; la sienne date du 12 novembre, elle sera à remplacer
+>   samedi. `GCAL_RECONSTRUCTION_TACHES` passe à 3 : à sa prochaine ouverture, la Batcave repose l'agenda jour par jour
+>   jusqu'au 24 janvier (sans ça, les jours de cours du 14 au 22 gardaient l'ancien tema jusqu'à leur veille).
+> **Les paliers, sur sa grille réelle** : P1 du samedi 5 au lundi 7 (40 %) — samedi 2 h 10 d'école (05:30 → 06:40 et
+>   09:00 → 10:20 : Anatomía 7, puis le début de 8) et 44 min d'espagnol, 8 cases ; P2 du mardi 8 au jeudi 10 (60 %) ;
+>   P3 du vendredi 11 au dimanche 13 (80 %) ; la grille entière le lundi 14 (3 h 13 et 2 h 36).
+> **Le rattrapage** (`plan.py`, départ le 5, 25 jours) : les 70 temas restent faits le **mardi 29 décembre** ; jalons 3
+>   (dimanche 6), 8 (mercredi 9), 18 (dimanche 13), 38 (20), 63 (27). Le 29 devient un jour plein de rattrapage, la
+>   révision des examens part le 30. Un jour de palier court sans échéance (le lundi 7) dit « un tema avancé », plus
+>   « les échéances d'abord ».
+> **Le guide** (`build_guide.py`) : part du samedi 5 (« le départ »), 51 jours jusqu'au 24 janvier ; les 2, 3 et 4 n'y
+>   sont plus — « Ma journée » y montre la grille, avec un avis.
+> **Les pages** : *Ta journée, pas à pas* (liste « une fois » v7, remise dans l'ordre : vendredi 4, le médecin, les
+>   projets, la copie vierge samedi, la séance de référence, la pesée de dimanche, le club lundi 7) ; *Le plan machine*
+>   (« tu es ici » du 5 au 9, jalons, demi-volume 14 jours après la première séance, actividad 5 en classe le 11 et à
+>   rendre avant le 15, actividad 3 avant le 18) ; *À quoi sert la Batcave* (paliers, cases, épreuve du dimanche les 6,
+>   13, 20 et 27, et les dates d'allumage des analyses recalculées par simulation pour un départ le 5 : 5, 6, 8, 10, 14
+>   et 23 décembre).
+> **L'agenda** : du vendredi 4 au dimanche 13, chaque bloc 🦇 reposé à la main avec la consigne exacte de la Batcave (8,
+>   43, 45 et 39 mises à jour, aucun échec, aucune création ni suppression ; les cours et ses trois rappels à lui non
+>   touchés). Le reste par la reconstruction de la Batcave. Vu dans son agenda, pas touché : « 💶 Paie le club (70 €) »
+>   le samedi 5 à 12:40.
+> **Vérifié** : la campagne complète sur la version finale, 122 tests verts en trois lots (recalés : 41, 43, 48, 57, 68, 74,
+>   75, 78, 96, 118, 120, 121, 124, 129, 130) ; les sept audits sans défaut (contraste, gabarits, câblage, vérification
+>   profonde, suivi, pages, et ses données réelles du 2 décembre lues le vendredi 4, le samedi 5 au réveil et le
+>   dimanche 6 : le pas à pas et la grille vivante disent la même chose sur les 51 jours).
+> **Publié** : Batcave v223 ; Ta semaine v27 ; Ta semaine type v20 ; À quoi sert la Batcave v15 ; Le plan machine v8 ;
+>   Ta journée, pas à pas v149.
+> **En attente de lui** : le rendez-vous médical (douleurs à la poitrine) ; le samedi libre dès 18:00 (recommandé) ; la
+>   boutique au 21 janvier, après le dernier examen, plutôt qu'au 2 (recommandé) ; l'école à fond dès dimanche (proposée
+>   le 2, jamais confirmée, pas faite) ; plus anciens : le nettoyant, la vitamine D, l'étiquette du spray solaire.
+
 > ### Jeudi 3 décembre, 19:14 — « je vais faire les courses, j'ai rien dans le frigo, j'achète quoi »
 > **Compris** : le batch du mardi 1er n'a pas eu lieu, le frigo est vide. Il n'a pas répondu aux questions du mercredi
 >   (l'école à fond dès dimanche ? ce qui s'est passé le matin ?) : pas relancé ici, sauf la ligne du soir.

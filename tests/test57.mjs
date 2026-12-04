@@ -60,7 +60,10 @@ function sessionsMoitie(){
      supprimerait la proposition -- le bloc ne testerait plus rien. */
   /* 30 novembre : du mercredi 2 au lundi 14 decembre, les jours du programme d'avant le mardi 15 (le lundi 30 et le mardi 1er
      sont hors programme : une session ces jours-la gonflerait la fidelite d'une semaine qui ne les prevoit pas) */
-  const jours = ['2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
+  /* 4 decembre : la montee par paliers repart le samedi 5 -- du mercredi 2 au vendredi 4 rien n'est prevu (une session ces
+     jours-la gonflerait la fidelite d'une semaine qui ne les compte pas) : les sessions vont du samedi 5 au lundi 14.
+     ≈ 45 % la premiere semaine (357 min prevues les 5 et 6), ≈ 32 % la seconde (1 743 min du 7 au 13). */
+  const jours = ['2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
   jours.forEach((iso, i) => {
     const t0 = new Date(iso + 'T07:20:00+01:00').getTime();
     /* 1er décembre, le crescendo : du 2 au 13, la cible est le plancher du palier (40, 60, 80 % de la grille) -- 2 h 30 par
@@ -141,7 +144,11 @@ console.log('\n== 213) Relevé OBJECTIF dans la barre ==');
      vendredi 4) a moitie de la grille.
      30 novembre : jour 1 au mercredi 2 -- on lit toujours le samedi 5, apres les trois jours du programme (du mercredi 2 au
      vendredi 4) a moitie de la grille ; plus de sessions d'avant (elles tomberaient desormais apres le 5). */
-  const { ctx, fr } = await ouvrir('2026-12-05T10:00:00+01:00', {'batcave-sessions': sessionsMoitieDu(['2026-12-02','2026-12-03','2026-12-04'])});
+  /* 4 decembre : la montee par paliers repart le samedi 5 -- du 2 au 4 rien n'est du, et le samedi 5 a 10:00 le mois vient
+     a peine de commencer (« dans les clous », trop tot pour juger). On lit le vendredi 11 a 10:00 : des sessions les 5, 6
+     et 7 (2 h 30 par jour), puis plus rien -- 7,5 h faites pour ≈ 13,8 h attendues (les planchers du 5 au 10 et le matin
+     du 11) : en retard. */
+  const { ctx, fr } = await ouvrir('2026-12-11T10:00:00+01:00', {'batcave-sessions': sessionsMoitieDu(['2026-12-05','2026-12-06','2026-12-07'])});
   const r = await fr.evaluate(() => ({ txt: document.querySelector('#bc-objectif .v').textContent, titre: document.querySelector('#bc-objectif .v').title }));
   /* Lot 42 : le relevé ne montre plus un écart négatif nu (« Révision −90,7 h »), qui ne
      dit pas quoi faire, mais le réel sur l'attendu du jour. */

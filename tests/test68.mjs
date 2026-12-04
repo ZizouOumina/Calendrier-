@@ -75,16 +75,18 @@ console.log('\n== 265) Un jour de TP et les partiels ne créent aucun retard =='
      plus rien : 10 h avec comme sans) ; la premiere entiere est celle du 30 novembre au 6 decembre, TP le jeudi 3. Le rattrapage y
      compte « Projets perso 3 » en revision : le jour du TP se compare donc aussi au meme jeudi sans TP, pas seulement au seuil.
      30 novembre : jour 1 au mercredi 2 -- la semaine du 30 novembre garde ses cinq jours de programme (du mercredi 2 au dimanche
-     6), le jeudi 3 et son TP compris : rien ne change ici. */
-  const TP = {'batcave-journees': {'2026-12-03': {type:'tp', label:'Anatomía I', debut:'11:00', fin:'13:00', trajet:30}}};
+     6), le jeudi 3 et son TP compris : rien ne change ici.
+     4 decembre : la montee par paliers repart le samedi 5 -- le jeudi 3 ne doit plus rien (un TP n'y change rien : 4 h avec
+     comme sans). La semaine testee est la premiere a la grille entiere, celle du 14 au 20 decembre, TP le jeudi 17. */
+  const TP = {'batcave-journees': {'2026-12-17': {type:'tp', label:'Anatomía I', debut:'11:00', fin:'13:00', trajet:30}}};
   const { ctx, fr } = await ouvrir('2026-09-15T09:00:00+02:00');
-  const sans = await fr.evaluate(() => window.__bcCibleGrille('revision_h', '2026-11-30', '2026-12-06'));
-  const prevuSans = await fr.evaluate(() => window.__bcPrevu('2026-12-03'));
+  const sans = await fr.evaluate(() => window.__bcCibleGrille('revision_h', '2026-12-14', '2026-12-20'));
+  const prevuSans = await fr.evaluate(() => window.__bcPrevu('2026-12-17'));
   await ctx.close();
   const b = await ouvrir('2026-09-15T09:00:00+02:00', TP);
-  const avec = await b.fr.evaluate(() => window.__bcCibleGrille('revision_h', '2026-11-30', '2026-12-06'));
+  const avec = await b.fr.evaluate(() => window.__bcCibleGrille('revision_h', '2026-12-14', '2026-12-20'));
   ok(avec < sans, 'la semaine du TP demande moins de révision : ' + avec + ' h au lieu de ' + sans + ' h');
-  const prevuTP = await b.fr.evaluate(() => window.__bcPrevu('2026-12-03'));
+  const prevuTP = await b.fr.evaluate(() => window.__bcPrevu('2026-12-17'));
   ok(prevuTP.rev < 265 && prevuTP.rev < prevuSans.rev, 'le jour du TP, la grille prévoit moins de révision (' + prevuTP.rev + ' min, contre ' + prevuSans.rev + ' le même jeudi sans TP)');
   await b.ctx.close();
   /* Partiels : depuis le 23 septembre, un jour de partiels est un jour SANS COURS. La cible

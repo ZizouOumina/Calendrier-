@@ -7,7 +7,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 19 (suite) — Rattrapage, jour 27 sur 28 : 2 temas finis aujourd’hui, 3 h 48 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : la suite d’Epidemiología 19 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
+    "c": "📚 Anatomía 13.2 — Rattrapage, jour 24 sur 25 : 3 temas finis aujourd’hui, 3 h 48 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : Anatomía 13.2 · Sistema nervioso autónomo (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "06:40",
@@ -37,7 +37,7 @@
    {
     "h": "09:00",
     "l": "Étudier en avance",
-    "c": "📚 Epidemiología 19 (fin) · Epidemiología 20 — 09:00 → 09:15 : la fin d’Epidemiología 19. 09:15 → 10:05 : Epidemiología 20 · Diabetes y obesidad (la suite au bloc suivant)."
+    "c": "📚 Anatomía 13.2 (fin) · Epidemiología 17 — 09:00 → 09:35 : la fin d’Anatomía 13.2. 09:35 → 10:05 : Epidemiología 17 · Transmisión aérea, tuberculosis y gripe (la suite au bloc suivant)."
    },
    {
     "h": "10:05",
@@ -72,7 +72,7 @@
    {
     "h": "13:00",
     "l": "Question ouverte ou autre",
-    "c": "📚 Epidemiología 20 (fin) · Epidemiología 21 — 13:00 → 13:40 : la fin d’Epidemiología 20. 13:40 → 14:00 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 17 (fin) — 13:00 → 14:00 : la fin d’Epidemiología 17."
    },
    {
     "h": "14:00",
@@ -97,7 +97,7 @@
    {
     "h": "18:00",
     "l": "Lire",
-    "c": "📚 Epidemiología 21 (suite) — 18:00 → 19:00 : la suite d’Epidemiología 21 (la fin au bloc suivant)."
+    "c": "📚 Antropología 10 · Biología 14 — 18:00 → 18:40 : Antropología 10 · El siglo XX, version courte. 18:40 → 19:00 : Biología 14 · Técnicas de análisis en genética humana (la suite demain matin)."
    },
    {
     "h": "19:00",
@@ -513,7 +513,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 21 (fin) — Rattrapage, jour 28 sur 28 : 1 tema fini aujourd’hui, 5 h 46 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 05:55 : la fin d’Epidemiología 21. Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
+    "c": "📚 Biología 14 (suite) — Rattrapage, jour 25 sur 25 : 4 temas finis aujourd’hui, 5 h 46 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : la suite de Biología 14 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets. Les blocs d'espagnol restent à l'espagnol : « escribir » fait une question d'examen en espagnol sur un tema que tu viens de rattraper."
    },
    {
     "h": "06:40",
@@ -543,17 +543,17 @@
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "Suite des échéances de dentaire. Les 5 dernières minutes : les dix formules du jour (paquet Español)."
+    "c": "📚 Biología 14 (fin) · Epidemiología 19 — 09:00 → 09:15 : la fin de Biología 14. 09:15 → 10:00 : Epidemiología 19 · Cáncer (la suite au bloc suivant)."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-9) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
+    "c": "📚 Epidemiología 19 (fin) · Epidemiología 20 — 10:00 → 10:45 : la fin d’Epidemiología 19. 10:45 → 11:20 : Epidemiología 20 · Diabetes y obesidad (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Question ouverte ou autre",
-    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
+    "c": "📚 Epidemiología 20 (fin) — 11:20 → 12:15 : la fin d’Epidemiología 20. 12:15 → 12:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "12:20",
@@ -568,7 +568,7 @@
    {
     "h": "13:00",
     "l": "Lire",
-    "c": "Anatomía I, le jeudi 7 janvier (J-9) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
+    "c": "📚 Epidemiología 21 — 13:00 → 14:00 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas (la suite au bloc suivant)."
    },
    {
     "h": "14:00",
@@ -593,7 +593,7 @@
    {
     "h": "17:00",
     "l": "Réexpliquer",
-    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
+    "c": "📚 Epidemiología 21 (fin) — 17:00 → 17:30 : la fin d’Epidemiología 21."
    },
    {
     "h": "18:00",

@@ -116,8 +116,12 @@ async function ordre(quand, dueISO){
   ok(o.iRev >= 0 && o.iRev < o.iTache, 'dimanche 11:00 : urgente dès 10:20 (dernier bloc du jour)');
   /* mercredi : dernier bloc (Clore le cours du jour) à 20:30. 26 novembre : le mercredi 25 est avant le jour 1 -- le premier
      mercredi du programme est le 2 decembre (le rattrapage n'y prend aucun bloc apres 14:00 : le dernier reste la cloture) */
-  o = await ordre('2026-12-02T19:00:00+01:00', '2026-12-02');
+  /* 4 decembre : la montee par paliers repart le samedi 5 -- le mercredi 2 ne doit plus rien (pas de ligne « Révision »).
+     Le meme cas, un mercredi a la grille entiere : le 16. */
+  o = await ordre('2026-12-16T19:00:00+01:00', '2026-12-16');
   ok(o.iRev > o.iTache && o.iTache >= 0, 'mercredi 19:00 : pas encore urgente (Clore le cours du jour à 20:30) — l\'ancien seuil 18:00 l\'aurait déjà rougie');
+  o = await ordre('2026-12-02T19:00:00+01:00', '2026-12-02');
+  ok(o.iRev < 0 && o.iTache >= 0, 'mercredi 2, avant le palier 1 : pas de ligne « Révision »');
   o = await ordre('2026-11-27T19:00:00+01:00', '2026-11-27');       /* la veille du jour 1 (samedi 28) : rien à reprocher */
   ok(o.iRev < 0 && o.iTache >= 0, 'vendredi 27, la veille du jour 1 : pas de ligne « Révision »');
 }

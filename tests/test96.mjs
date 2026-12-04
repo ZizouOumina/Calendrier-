@@ -153,18 +153,20 @@ console.log('\n== 299) Plusieurs sujets, plusieurs échéances, et le retard =='
      dimanche suivant, le 27 : meme grille, meme mois d'espagnol, plus de rattrapage -- le J+30 du 19 octobre a 69 jours.
      1er decembre, le crescendo : le rattrapage va jusqu'au mardi 29 a 05:55, et le « Réexpliquer » du dimanche 27 porte un
      tema (Antropología 10, Biología 14). Le scenario passe au mardi 29, dont le « Réexpliquer » de 17:00 est libre : le
-     J+30 du 19 octobre a 71 jours. */
-  const { ctx, fr } = await ouvrir('2026-12-29T16:30:00+01:00', seed);
+     J+30 du 19 octobre a 71 jours.
+     4 decembre : la montee repart le samedi 5 -- le rattrapage remplit tout le mardi 29 (quatre temas). Le scenario passe au
+     mercredi 30, le premier jour sans rattrapage, dont le « Réexpliquer » est a 18:00 : le J+30 du 19 octobre a 72 jours. */
+  const { ctx, fr } = await ouvrir('2026-12-30T17:30:00+01:00', seed);
   const v = await fr.evaluate(() => ({
-    dus: window.__bcApproDus('2026-12-29').map(x => x.sujet + '/J+' + x.lag + '/retard' + x.retard),
-    consigne: window.__bcConsigne('Réexpliquer', 2, '2026-12-29', '17:00'),
-    lags: window.__bcApproDus('2026-12-29').map(x => x.lag)
+    dus: window.__bcApproDus('2026-12-30').map(x => x.sujet + '/J+' + x.lag + '/retard' + x.retard),
+    consigne: window.__bcConsigne('Réexpliquer', 3, '2026-12-30', '18:00'),
+    lags: window.__bcApproDus('2026-12-30').map(x => x.lag)
   }));
   /* a1 : J+7 déjà noté, restent J+30 (19 oct.) et J+90 (18 déc.).
      a2 : J+7 (21 nov.) et J+30 (14 déc.). Soit quatre. */
   ok(v.dus.length === 4, 'quatre rappels dus, le J+7 déjà noté ne revient pas : ' + v.dus.join(' | '));
   ok(v.lags[0] === 90, 'le plus long passe en premier — c\'est le plus fragile (' + v.lags.join(',') + ')');
-  ok(/dû depuis 71 j/.test(v.consigne), 'la consigne dit le retard, elle ne le cache pas');
+  ok(/dû depuis 72 j/.test(v.consigne), 'la consigne dit le retard, elle ne le cache pas');
   ok(!/undefined|NaN/.test(v.consigne), 'et elle reste propre : ' + v.consigne.slice(0, 80));
   await ctx.close();
 }

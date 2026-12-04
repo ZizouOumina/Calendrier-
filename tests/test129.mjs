@@ -71,9 +71,15 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
 {
   const { ctx, fr } = await ouvrir('2026-12-01T21:00:00+01:00');
   const jjb = await C(fr, '🥋 JJB', '2026-12-02', '10:30');
-  /* 1er décembre, le crescendo : au palier 1, la séance s'annonce facultative avant le reste */
-  ok(/^Palier 1 sur 4 : jusqu’au 05 déc\., la séance est facultative\. Encore malade, ou la poitrine qui tire : pas de séance, vingt minutes de marche dehors à la place\. Jour 1, premier JJB depuis la pause\. Encore de la fièvre, mal au ventre ou à la gorge \? Pas de tatami aujourd'hui/.test(jjb) && /la licence \(30 €\) et décembre \(70 €\)/.test(jjb) && /1 h 30 de JJB\. Protège-dents/.test(jjb),
-     'le JJB du jour 1 : facultatif au palier 1 ; malade, pas de tatami ; sinon la licence et décembre ; puis la consigne ordinaire');
+  /* 1er décembre, le crescendo : au palier 1, la séance s'annonce facultative avant le reste.
+     4 décembre : la montée repart le samedi 5 -- le mercredi 2 est avant le palier 1 (« rien n'est demandé ») ; le premier JJB
+     du palier 1 est le lundi 7, facultatif, et c'est lui qui porte la licence et décembre */
+  ok(/^Avant le palier 1 \(il commence samedi 5 décembre\) : rien n’est demandé aujourd’hui\. Si tu fais ce bloc, il compte\. Jour 1, premier JJB depuis la pause\. Encore de la fièvre, mal au ventre ou à la gorge \? Pas de tatami aujourd'hui/.test(jjb) && /la licence \(30 €\) et décembre \(70 €\)/.test(jjb) && /1 h 30 de JJB\. Protège-dents/.test(jjb),
+     'le JJB du jour 1 : avant le palier 1, rien n\'est demandé ; malade, pas de tatami ; sinon la licence et décembre ; puis la consigne ordinaire');
+  const jjb7 = await C(fr, '🥋 JJB', '2026-12-07', '10:30');
+  ok(/^Palier 1 sur 4 : jusqu’au 07 déc\., la séance est facultative\. Encore malade, ou la poitrine qui tire : pas de séance, vingt minutes de marche dehors à la place\. Premier JJB depuis la pause\. Encore de la fièvre, mal au ventre ou à la gorge \? Pas de tatami aujourd'hui/.test(jjb7) && /la licence \(30 €\) et décembre \(70 €\)/.test(jjb7) && /1 h 30 de JJB\. Protège-dents/.test(jjb7),
+     'le JJB du lundi 7, le premier du palier 1 : facultatif ; malade, pas de tatami ; sinon la licence et décembre ; puis la consigne ordinaire');
+  ok(/^1 h 30 de JJB\. Protège-dents/.test(await C(fr, '🥋 JJB', '2026-12-09', '10:30')), 'le mercredi 9 (palier 2), la consigne ordinaire');
   ok(!/Jour 1/.test(await C(fr, '🥋 JJB', '2026-12-04', '10:30')), 'le vendredi 4, la consigne ordinaire');
   const dej = await C(fr, 'Déjeuner', '2026-12-02', '12:20'), din = await C(fr, 'Dîner', '2026-12-02', '20:00');
   ok(/^La boîte du jour : les pâtes \(125 g crus, cuites au batch du mardi\), poulet 100 g/.test(dej) && /Jour 1 : pas de boîte \(le batch d'hier soir n'a pas eu lieu\) \? Un repas simple/.test(dej),
@@ -82,23 +88,29 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
      'le dîner : la boîte, sinon de quoi manger, la créatine');
   ok(!/pas de boîte/.test(await C(fr, 'Déjeuner', '2026-12-03', '12:20')), 'le jeudi 3, le déjeuner ordinaire');
   const anki = await C(fr, 'Anki matinal', '2026-12-02', '05:30');
-  ok(/Rattrapage, jour 1 sur 28/.test(anki) && /Palier 1 sur 4 — ton plancher du jour/.test(anki) && /Le cuestionario 3 \(T10 à T13\) et les láminas 3 d’Anatomía sont à 17:30 : toute la matinée pour eux/.test(anki),
-     'le rattrapage commence au jour 1 : la matinée pour le cuestionario 3 et les láminas 3 de 17:30');
+  /* 4 décembre : la montée et le rattrapage repartent le samedi 5 -- le mercredi 2 ne porte plus de rattrapage (le
+     cuestionario 3 et les láminas 3 sont passés) ; le jour 1 sur 25 est le samedi 5, sur le plancher du palier 1 */
+  ok(/^Avant le palier 1 \(il commence samedi 5 décembre\)/.test(anki) && !/Rattrapage/.test(anki), 'le mercredi 2 : plus de rattrapage, « avant le palier 1 »');
+  const anki5 = await C(fr, 'Anki 1', '2026-12-05', '05:30');
+  ok(/^📚 Anatomía 7 — Palier 1 sur 4 — ton plancher du jour : 2 h 10 au minuteur, jusqu’à 10:20/.test(anki5) && /Rattrapage, jour 1 sur 25 : 1 tema fini aujourd’hui\. Le palier 1 commence ce matin\./.test(anki5),
+     'le rattrapage commence le samedi 5, jour 1 sur 25 : Anatomía 7, sur le plancher du palier 1 (2 h 10, jusqu\'à 10:20)');
   await ctx.close();
 }
 
 console.log('\n== 4) La séance de référence, le demi-volume, les retests ==');
 {
-  const { ctx, fr } = await ouvrir('2026-12-02T08:00:00+01:00');
-  ok(await fr.evaluate(() => window.__bcPremierJourSport()) === '2026-12-03', 'aucune séance faite : la première, la séance de référence, est le jeudi 3 (le mercredi est off en salle)');
-  const s3 = await C(fr, 'Sport', '2026-12-03', '07:00'), s5 = await C(fr, 'Sport', '2026-12-05', '07:00');
-  ok(/^Palier 1 sur 4 : jusqu’au 05 déc\., la séance est facultative\. [^.]*\. Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre/.test(s3) && /La salle à 07:00/.test(s3),
-     'jeudi 3 : facultative au palier 1, puis la séance de référence (calculée, plus écrite à une date)');
-  ok(!/Séance de référence/.test(s5), 'samedi 5 : la séance ordinaire');
-  const f = await fr.evaluate(() => [window.__bcFacteurTours('2026-12-03'), window.__bcFacteurTours('2026-12-16'), window.__bcFacteurTours('2026-12-17')]);
-  ok(f.join(' ') === '0.5 0.5 1', 'la moitié des tours du jeudi 3 au mercredi 16, le programme entier dès le jeudi 17 (' + f.join(' ') + ')');
+  /* 4 décembre : aucune séance faite le jeudi 3 -- lue le vendredi 4, la première séance est le samedi 5 (la séance de
+     référence glisse avec elle), facultative au palier 1 ; la moitié des tours suit : du samedi 5 au vendredi 18 */
+  const { ctx, fr } = await ouvrir('2026-12-04T12:00:00+01:00');
+  ok(await fr.evaluate(() => window.__bcPremierJourSport()) === '2026-12-05', 'aucune séance faite : la première, la séance de référence, est le samedi 5 (le vendredi est off en salle)');
+  const s5 = await C(fr, 'Sport', '2026-12-05', '07:00'), s8 = await C(fr, 'Sport', '2026-12-08', '07:00');
+  ok(/^Palier 1 sur 4 : jusqu’au 07 déc\., la séance est facultative\. [^.]*\. Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre/.test(s5) && /La salle à 07:00/.test(s5),
+     'samedi 5 : facultative au palier 1, puis la séance de référence (calculée, plus écrite à une date)');
+  ok(!/Séance de référence/.test(s8) && /^La salle à 07:00/.test(s8), 'mardi 8 (palier 2) : la séance ordinaire');
+  const f = await fr.evaluate(() => [window.__bcFacteurTours('2026-12-05'), window.__bcFacteurTours('2026-12-18'), window.__bcFacteurTours('2026-12-19')]);
+  ok(f.join(' ') === '0.5 0.5 1', 'la moitié des tours du samedi 5 au vendredi 18, le programme entier dès le samedi 19 (' + f.join(' ') + ')');
   ok(/^Retest d'abord/.test(await C(fr, 'Sport', '2026-12-28', '07:00')) && !/Retest/.test(await C(fr, 'Sport', '2026-12-21', '07:00')),
-     'le premier retest : le lundi 28 décembre (semaine 5 de muscu, la semaine du jeudi 3 étant la première), pas le 21');
+     'le premier retest : le lundi 28 décembre (semaine 5 de muscu, la semaine du samedi 5 étant la première), pas le 21');
   await ctx.close();
 }
 
@@ -157,20 +169,21 @@ console.log('\n== 6) Les migrations ==');
   await ctx.close();
 }
 
-console.log('\n== 7) Le rattrapage, du 2 au 25 décembre ==');
+console.log('\n== 7) Le rattrapage, du 5 au 29 décembre ==');
 {
   const { ctx, fr } = await ouvrir('2026-12-02T08:00:00+01:00');
   const r = await fr.evaluate(() => {
     const out = {};
-    ['2026-12-02', '2026-12-29', '2026-12-30'].forEach(iso => {
+    ['2026-12-02', '2026-12-04', '2026-12-05', '2026-12-29', '2026-12-30'].forEach(iso => {
       const d = new Date(iso + 'T12:00:00'), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
       out[iso] = g.map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
     });
     return out;
   });
-  /* 1er décembre, le crescendo : le plan ne remplit que le plancher les douze premiers jours -- quatre jours de plus */
-  ok(/Rattrapage, jour 1 sur 28/.test(r['2026-12-02']) && /Rattrapage, jour 28 sur 28/.test(r['2026-12-29']) && !/Rattrapage, jour/.test(r['2026-12-30']),
-     'jour 1 sur 28 le mercredi 2, jour 28 sur 28 le mardi 29, plus rien le 30');
+  /* 1er décembre, le crescendo : le plan ne remplit que le plancher les douze premiers jours -- quatre jours de plus.
+     4 décembre : il repart le samedi 5 (rien du 2 au 4), 25 jours, et finit toujours le mardi 29 */
+  ok(!/Rattrapage, jour/.test(r['2026-12-02'] + r['2026-12-04']) && /Rattrapage, jour 1 sur 25/.test(r['2026-12-05']) && /Rattrapage, jour 25 sur 25/.test(r['2026-12-29']) && !/Rattrapage, jour/.test(r['2026-12-30']),
+     'rien du 2 au 4, jour 1 sur 25 le samedi 5, jour 25 sur 25 le mardi 29, plus rien le 30');
   await ctx.close();
 }
 
