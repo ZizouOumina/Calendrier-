@@ -1,5 +1,21 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 5 décembre, 16:07 — « je peux envoyer quoi à mon coach »
+> **Ses mots** : « Dcp je peux envoyer quoi à mon coach. Je veux juste un document simple qui pour chaque routine. Me
+>   donne un plan d'action sur les prochaines semaines. Et les déclencheurs etc. On a dit qu'on fait petit à petit. Pas
+>   trop de bla-bla ».
+> **Fait** : un document Claude Docs, *Mes routines — plan d'action* (https://claude.ai/artifact/66gKzeDUcJS94oMp66iQQ7),
+>   écrit à la première personne pour un lecteur qui ne connaît pas la Batcave : un chapeau de deux phrases ; « Sommeil,
+>   travail, sport » (coucher 21:35 et réveil 05:20 ; le plancher de travail 40, 60, 80 % puis le programme entier ; la
+>   salle et le JJB facultatifs jusqu'au 7) ; puis les routines par date d'entrée (5, 8, 11 et 14 décembre), chacune
+>   avec son déclencheur, et les doses par période pour les cinq qui montent ; quatre règles. Les routines, les dates et
+>   les déclencheurs sont relevés dans la Batcave sur ses données du 2 décembre (37 jours sondés), pas recopiés de
+>   mémoire. Un PDF de trois pages tiré du document lui est envoyé avec.
+> **Laissé hors du document, et dit** : le snus et la masturbation, les soins du corps (rasage, ongles, brosse à dents,
+>   serviette, taie, coiffeur), les douleurs à la poitrine. C'est lui qui choisit ce que son coach doit savoir ; s'il
+>   suit son sport, lui parler au moins de la poitrine.
+> **Pas de dessin** : une frise des paliers serait illisible sur téléphone ; les titres datés des sections la portent.
+
 > ### Samedi 5 décembre, 14:43 — « je veux que ça aille crescendo. Selon les règles d'accroche d'une habitude »
 > **Ses mots** : « Et en fait, je veux que ça aille cresencendo. Selon les règles d'accroche d'une habitude. C'est à dire
 >   avoir un élément déclencheur. Plusieurs palier de temps. Une facilité dans la tâche, pas forcément ne pas faire de
