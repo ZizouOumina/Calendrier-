@@ -1,5 +1,22 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 5 décembre, 16:35 — « Je veux faire les courses là je dois acheter quoi »
+> **Répondu** avec la liste de l'onglet Courses, sondée sur ses données du 2 décembre (aucune sauvegarde plus
+>   récente : la Batcave n'est pas ouverte depuis mercredi) : « Chaque semaine » seule est due ce samedi — poulet,
+>   skyr (7 pots de 150 g), bananes (13), amandes ou noix (3 sachets de 200 g), œufs, sardines ou maquereau (2 boîtes,
+>   cochées « j'en ai » le 2). Les autres rayons tombent le 12 (deux et cinq semaines, soin, ménage) et le 26
+>   (réserves, créatine).
+> **Deux quantités relevées, et dites** : la liste affiche 1,3 kg de poulet et 18 œufs, soit la semaine type (les
+>   deux batchs et le midi frais du dimanche). Le guide de ce samedi sans boîte demande en plus 100 g de poulet « des
+>   courses de cet après-midi » pour le dîner et « la boîte d'œufs prise en plus » pour la collation : il lui faut
+>   donc **1,4 kg et 4 boîtes de 6**. L'écart n'existe qu'un samedi de reprise sans batch la veille
+>   (`premieresCourses` ne couvre que le 14 novembre) ; non corrigé dans la Batcave, à reprendre si une reprise revient.
+> **Le placard** : la liste ne suppose aucun stock, et ses coches ne disent pas ce qui lui reste. Donné avec la liste,
+>   le minimum à avoir chez lui pour tenir jusqu'au prochain passage de chaque rayon (légumes surgelés 1,2 kg,
+>   boisson d'avoine 3,6 L, fruits rouges 700 g, dattes 550 g, huile 40 cl, miel 150 g, 6 galettes et le Nutella
+>   jusqu'au 12 ; riz 2,8 kg, pâtes 2,7 kg, flocons 1,9 kg, créatine jusqu'au 26). Dimanche et mardi 8 (férié), les
+>   magasins sont fermés : ce qui manque se prend aujourd'hui.
+
 > ### Samedi 5 décembre, 16:07 — « je peux envoyer quoi à mon coach »
 > **Ses mots** : « Dcp je peux envoyer quoi à mon coach. Je veux juste un document simple qui pour chaque routine. Me
 >   donne un plan d'action sur les prochaines semaines. Et les déclencheurs etc. On a dit qu'on fait petit à petit. Pas
