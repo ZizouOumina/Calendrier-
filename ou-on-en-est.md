@@ -1,5 +1,70 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 5 décembre, 14:43 — « je veux que ça aille crescendo. Selon les règles d'accroche d'une habitude »
+> **Ses mots** : « Et en fait, je veux que ça aille cresencendo. Selon les règles d'accroche d'une habitude. C'est à dire
+>   avoir un élément déclencheur. Plusieurs palier de temps. Une facilité dans la tâche, pas forcément ne pas faire de
+>   chose dure mais avoir une facilité d'exécution. En suite base toi sur d'autres principes ». Juste avant (14:34) :
+>   « Donne moi le bilan de mes habitudes sur la prochaine semaine » — répondu, les cases par palier du 5 au 13.
+> **Compris** : chaque habitude s'accroche par un **déclencheur**, une **dose qui monte** par paliers et un **geste
+>   préparé** qui la rend facile à lancer ; puis d'autres principes, vérifiés dans la recherche. Rien ne recommence : le
+>   jour 1 reste le mercredi 2, les paliers d'entrée gardent leurs dates (5, 8, 11 et 14 décembre).
+> **Dans la Batcave** : les tables `ACCROCHES` (par identifiant) et `ACCROCHES_NOM` (ses trois cases à lui) donnent à
+>   chaque case son déclencheur (`apres`), son geste facile (`pret`, affiché pendant son premier cran seulement), son
+>   rang dans la journée (`ordre`) et, pour cinq cases, ses doses. `cranHabitude()` compte les pas de trois jours depuis
+>   l'entrée de la case ; `libelleCase()` et `doseCourte()` donnent le nom et la dose du jour ; `contexteAccroche()` lit
+>   la grille du jour (salle, cours, JJB, bloc d'espagnol avec le tuteur, temps libre) pour dire le bon déclencheur.
+>   « Ma journée » : les cases dans l'ordre de la journée, le déclencheur sous chacune (une prière dit son heure) ;
+>   « Plus tard » annonce la date d'entrée et les doses suivantes ; le rappel de la clôture nomme la dose du jour ; sous
+>   les cases, la règle du déclencheur raté (« la plus petite version au suivant, le jour même. Un jour manqué n'efface
+>   rien »). Les consignes — planning, agenda, guide — sont à la dose du jour (`consigneBloc` enveloppe
+>   `consigneBlocPalier` et ajoute `ACCROCHES_BLOC`) : l'eau froide n'est citée qu'une fois sa case ouverte, « Écran
+>   off » dit les étirements et les pages du jour, le déjeuner porte les formules (« pendant que ça chauffe »), la
+>   laverie la lecture. `GCAL_RECONSTRUCTION_TACHES` passe à 4 : à sa prochaine ouverture, la Batcave repose l'agenda
+>   jusqu'au 24 janvier. Une case qu'il a renommée garde son nom, une case supprimée disparaît des consignes.
+> **Les doses** (sur ses données réelles) : étirements 2 min du 11 au 13, 5 min dès le 14 ; lecture 5 pages du 11 au
+>   13, 10 du 14 au 16, 20 dès le 17 ; formules trois, cinq, dix aux mêmes dates ; conversation avec un natif 10, 20,
+>   30 min aux mêmes dates ; eau froide (dimanche, mercredi, vendredi) 15 s du 14 au 16, 30 s du 17 au 19, 30 à 60 s
+>   dès le 20. Les cases sans dose (lit, vaisselle, créatine, téléphone hors de la chambre…) ont un déclencheur et un
+>   geste facile, pas de palier de dose.
+> **Le guide** : `zz-semaine.mjs` relève les doses de chaque jour ; `build_guide.py` écrit les étapes et la liste
+>   « chaque jour » à la dose du jour ; huit semaines réextraites (seules les consignes de dose changent, la grille est
+>   la même), *Ta semaine* et *Ta semaine type* régénérées, le pas à pas embarqué dans la Batcave aussi (51 jours).
+> **Les pages** : *Le plan machine* (règle 2 : les trois accroches, le déclencheur raté) ; *Dossier Español* (les
+>   formules au déjeuner et plus en fin d'Anki 2, la lecture le soir sur papier, la montée 10 min / 3 formules / 5 pages
+>   → 20 / 5 / 10 → la dose entière le 17) ; *Ta journée, pas à pas* et *À quoi sert la Batcave* (une phrase chacune).
+> **Les recherches** (sous-agent, chiffres relus un par un). *Solide* : le plan « si… alors » (d = 0,65 sur 94 tests,
+>   Gollwitzer et Sheeran 2006 ; plus faible pour le sport, 0,31, et pour arrêter quelque chose, 0,29 contre 0,51 pour
+>   ajouter) ; noter ses progrès (d = 0,40 sur 138 études, Harkin 2016, davantage quand c'est écrit) ; une habitude se
+>   pose en semaines ou en mois, pas en 21 jours (médiane 66 jours, de 18 à 254, Lally 2010 ; revue de Singh 2024 : de
+>   4 à 335 jours). *Moyen* : un plan pour l'obstacle (95, 113 puis 179 min de sport par semaine, Sniehotta 2006) ;
+>   éloigner la tentation (Hollands 2019) ; deux ou trois changements à la fois (d = 0,33 contre 0,19 pour quatre et
+>   plus, Wilson 2015) ; un jour manqué ne coûte rien de durable (Lally) ; un nouveau décor défait les habitudes (Wood
+>   2005). *Faible ou mitigé* : « commencer petit » (les objectifs qui s'adaptent battent les objectifs fixes, mais une
+>   montée graduelle imposée n'a pas battu le contrôle, Patel 2021) ; l'avantage du matin ; associer une tentation à
+>   l'effort (+51 % au début, puis ça s'efface, Milkman 2014). Pour le snus et la masturbation : pas de plan « si X,
+>   alors pas Y » (il se retourne), un geste de remplacement — c'est déjà ce que disent leurs deux cartes.
+> **Vérifié** : la campagne complète, 122 tests en trois lots (recalés : 118 — reconstruction de l'agenda, taches 4 —,
+>   120, 123, 130 ; le 17, le minuteur, tombe sous charge et passe seul) ; `test131` nouveau (doses par date, « Ma
+>   journée » du 11, case cochée à dose réduite, « Plus tard », consignes, accord du guide sur 51 jours, case renommée
+>   ou supprimée, la règle du déclencheur raté). Après ce dernier ajout : les 17 tests de « Ma journée » et de l'agenda
+>   relancés, verts ; les sept audits deux fois sans défaut (contraste, gabarits, câblage, vérification profonde,
+>   suivi, pages, ses données réelles du 2 décembre).
+> **L'agenda** : 45 événements du samedi 5 au dimanche 20 (« Écran off », « Douche du soir », « Douche +
+>   préparation » des jours d'eau froide, « Déjeuner » dès le 11, le batch des dimanches) reposés à la consigne du
+>   jour : 44 mis à jour, 1 déjà identique (la douche du 20), aucun échec, rien créé ni supprimé. Relus après coup : le
+>   déjeuner du 11 (« tes trois formules du jour ») et le batch du 13 (« Tes 5 pages »). Le batch du 20 parlait encore
+>   de viande hachée : remplacé. Le reste, jusqu'au 24 janvier, par la reconstruction de la Batcave à son ouverture —
+>   il ne l'a pas ouverte depuis le mercredi 2 à 17:01.
+> **Publié** : Batcave v224 ; Ta semaine v28 ; Ta semaine type v21 ; Le plan machine v9 ; Dossier Español v40 ; Ta
+>   journée, pas à pas v150 ; À quoi sert la Batcave v16.
+> **Limite, dite à lui** : le palier 2 fait entrer quatre cases d'un coup (le 8) et le palier 3 cinq (le 11), plus que
+>   les « deux ou trois » de la recherche. Gardé tel quel : ce sont des gestes courts, chacun avec son déclencheur ;
+>   s'il cale à un palier, on l'étale.
+> **En attente de lui** : le rendez-vous médical (douleurs à la poitrine) ; le samedi libre dès 18:00 (recommandé) ; la
+>   boutique au 21 janvier, après le dernier examen, plutôt qu'au 2 (recommandé) ; l'école à fond dès dimanche
+>   (proposée le 2, jamais confirmée, pas faite) ; plus anciens : le nettoyant, la vitamine D, l'étiquette du spray
+>   solaire.
+
 > ### Vendredi 4 décembre, 02:15 — « on va commencer tout samedi, donc on va faire en sorte de commencer les habitudes le samedi »
 > **Lu avant de répondre** : sa sauvegarde du mercredi 2 (aucune session, aucune case, journaux vides) ; rien les 3 et 4.
 > **Tranché, et dit** : le jour 1 reste le mercredi 2 (`PROGRAMME_DEBUT` inchangé, le verrou tient : rien ne recommence).
