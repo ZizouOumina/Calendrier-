@@ -56,10 +56,18 @@ def prieres(iso):
             ['Maghrib', fmt(tang(.833, 18, j, False) + 1 / 60)], ['Isha', fmt(tang(17, 18, j, False))]]
 
 # 17 novembre : le cou du jeudi soir, à la maison, est retiré -- il passe dans la séance du jeudi, à la salle (sa demande)
-def pas_ecrans():
-    return ['La clôture du jour dans la Batcave (2 min), et un coup d’œil à demain sur cette page.',
-            'Téléphone en charge hors de la chambre, réveil posé loin du lit.', 'Fenêtre ouverte 10 min, puis fermée.',
-            '5 min d’étirements.', 'Tes 20 pages en espagnol, sur papier.']
+# 5 décembre, les accroches (« avoir un élément déclencheur, plusieurs paliers de temps ») : les étirements et la lecture
+# ont leur déclencheur ici, le téléphone en charge ; ils s'écrivent à la dose du jour (J['doses'], doseCourte dans la
+# Batcave) et pas avant le palier de leur case -- le soir ne demande alors qu'un livre papier
+PLEINES = {'core-etirements': '5 min', 'core-es-lectura': '20 pages', 'core-es-formulas': 'dix formules',
+           'core-es-conversacion': '30 min', 'core-douche-froide': '30 à 60 s'}
+def doses_de(J): return J['doses'] if 'doses' in J else PLEINES   # une semaine extraite avant le 5 décembre : la dose entière
+def pas_ecrans(doses):
+    et, pg = doses.get('core-etirements'), doses.get('core-es-lectura')
+    return (['La clôture du jour dans la Batcave (2 min), et un coup d’œil à demain sur cette page.',
+             'Téléphone en charge hors de la chambre, réveil posé loin du lit.', 'Fenêtre ouverte 10 min, puis fermée.']
+            + ([et + ' d’étirements.'] if et else [])
+            + [('Tes ' + pg + ' en espagnol, sur papier.') if pg else 'Un livre papier, sans objectif de pages.'])
 
 JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi']
 COURT = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam']
@@ -175,6 +183,7 @@ def construire(J, semaine, k):
     hab = [h['label'] for h in (J.get('duJour') or []) if h.get('id') not in att]
     a = lambda mot: any(mot in h for h in hab)
     consigne = {b['l']: b['c'] for b in g}
+    doses = doses_de(J)
     rows = []
 
     # le reveil
@@ -306,7 +315,7 @@ def construire(J, semaine, k):
             else: r = ('libre', 'Temps libre', '' if c.strip() in ('', 'Libre.') else c, None)
         elif lab == "Repos après l'examen": r = ('libre', 'Repos après l’examen', c, None)
         elif lab == '🚿 Douche du soir': r = ('soin', 'Douche du soir', '', phrases(c))
-        elif lab == '📖 Écran off — lecture papier': r = ('soin', 'Écrans coupés', '', pas_ecrans())
+        elif lab == '📖 Écran off — lecture papier': r = ('soin', 'Écrans coupés', '', pas_ecrans(doses))
         elif lab == 'Brossage de dents': r = ('soin', 'Brossage de dents', '', ['2 min, avec le dentifrice au fluor : toutes les faces, le bord des gencives.', 'Le fil dentaire, entre chaque dent.', 'Crache sans rincer.', 'Toilettes.'])
         elif lab == 'Douche + brossage de dents':
             r = ('soin', 'Douche, puis brossage de dents', '', phrases(c) or ['La clôture du jour dans la Batcave (2 min), téléphone en charge hors de la chambre.',
@@ -395,7 +404,8 @@ def construire(J, semaine, k):
         rows.append({'t': '15:30', 'k': 'maison', 'titre': 'La laverie', 'd': '', 'pas': [
             'Défais le lit : draps, taies, serviettes et lavettes dans le sac.', 'Départ 15:35 : la laverie est à 5 min à pied.',
             'À la laverie : un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage — 45 min en tout, 8 €. Le linge sorti vers 16:25, de retour vers 16:30.',
-            'Tes 20 pages en espagnol pendant que ça tourne.', 'Le ticket dans la Batcave : Budget, catégorie Maison et ménage.']})
+            ('Tes ' + doses['core-es-lectura'] + ' en espagnol pendant que ça tourne.') if doses.get('core-es-lectura') else 'Un livre papier pendant que ça tourne.',
+            'Le ticket dans la Batcave : Budget, catégorie Maison et ménage.']})
     # le soir : preparer demain, d'apres la grille de demain
     if suiv is not None or dow == 0:
         ls = [b['l'] for b in suiv['blocs']] if suiv else []
@@ -429,7 +439,7 @@ def construire(J, semaine, k):
     # un soir sans cours (vacances, partiels) n'a pas de bloc « Écran off » : ses étapes manquaient
     coucher = next((b['h'] for b in g if b['l'] == 'Coucher'), None)
     if '📖 Écran off — lecture papier' not in labs and coucher:
-        rows.append({'t': hh(mn(coucher) - 35), 'k': 'soin', 'titre': 'Écrans coupés', 'd': '', 'pas': pas_ecrans()})
+        rows.append({'t': hh(mn(coucher) - 35), 'k': 'soin', 'titre': 'Écrans coupés', 'd': '', 'pas': pas_ecrans(doses)})
         for r_ in rows:
             if r_['titre'] == 'Douche, puis brossage de dents' and r_.get('pas') and r_['pas'][0].startswith('La clôture du jour'):
                 r_['pas'] = r_['pas'][1:]
@@ -443,15 +453,16 @@ def construire(J, semaine, k):
         cible = (next((r_ for r_ in rows if r_['k'] == 'esp' and re.search('tuteur|compañero', texte(r_))), None)
                  or next((r_ for r_ in rows if r_['titre'] == 'Départ pour le cours'), None)
                  or next((r_ for r_ in rows if r_['titre'].startswith('JJB')), None))
-        if cible: cible['d'] = (cible.get('d') or '').rstrip() + ' Ce sont aussi tes 30 min d’espagnol avec un natif (la case du jour).'
+        natif = doses.get('core-es-conversacion') or '30 min'
+        if cible: cible['d'] = (cible.get('d') or '').rstrip() + ' Ce sont aussi tes ' + natif + ' d’espagnol avec un natif (la case du jour).'
         else:
             soir = next((r_ for r_ in rows if r_['titre'] == 'Temps libre' and mn(r_['t']) >= mn('17:00')), None) or next((r_ for r_ in rows if r_['titre'] == 'Dîner'), None)
-            if soir: soir['pas'] = (soir.get('pas') or []) + ['Tes 30 min d’espagnol avec un natif, si ce n’est pas fait : un appel à un compañero ou à ton tuteur.']
-    # les dix formules : Anki 2 les prend pendant le mois d'espagnol ; sans lui (ou après, quand ses 5 dernières minutes
-    # vont au paquet Business), la fin du premier bloc Anki
+            if soir: soir['pas'] = (soir.get('pas') or []) + ['Tes ' + natif + ' d’espagnol avec un natif, si ce n’est pas fait : un appel à un compañero ou à ton tuteur.']
+    # les formules du jour : depuis le 5 décembre, un seul déclencheur, tous les jours -- le déjeuner, pendant que le repas
+    # chauffe. La consigne du déjeuner le dit (ACCROCHES_BLOC dans la Batcave) ; cette ligne ne sert que si elle manquait.
     if a('formules') and 'formules' not in tout():
-        anki = next((r_ for r_ in rows if r_['titre'] in ('Anki 1', 'Anki matinal')), None) or next((r_ for r_ in rows if r_['titre'] == 'Retour'), None)
-        if anki: anki['pas'] = (anki.get('pas') or []) + ['Les 5 dernières minutes : les dix formules du jour (paquet Español).']
+        dej = next((r_ for r_ in rows if r_['titre'].startswith('Déjeuner')), None)
+        if dej: dej['pas'] = (dej.get('pas') or []) + ['Pendant que ça chauffe : tes ' + (doses.get('core-es-formulas') or 'dix formules') + ' du jour (Anki, paquet Español).']
     linge_manque = a('Linge') and not re.search('linge|machine', tout())
     rows.sort(key=lambda r: (mn(r['t']), -1 if r.get('_avant') else (3 if r.get('en') else (2 if r.get('fin') else 1))))
 
@@ -542,7 +553,7 @@ def construire(J, semaine, k):
     if batch_mardi: N.append(batch_mardi[0] + ' : la seconde session de batch, avec une machine de vêtements en même temps.')
     if 'sardines' in consigne.get('Collation entraînement', ''): N.append('Collation : les sardines à la place des œufs.')
     if a('Taie d’oreiller changée') and not a('Draps'): N.append('Serviettes et taie d’oreiller propres.')
-    if a('Douche froide'): N.append('Douche du matin : finis par 30 à 60 s d’eau froide.')
+    if a('Douche froide'): N.append('Douche du matin : finis par ' + (doses.get('core-douche-froide') or '30 à 60 s') + ' d’eau froide.')
     if dow == 4:
         pl = next((r_ for r_ in rows if r_['titre'].startswith('Plie le linge')), None)
         N.append((pl['t'] if pl else '20:40') + ' : plie et range le linge.')
@@ -596,6 +607,22 @@ def construire(J, semaine, k):
         avec = [COURTS.get(presents[c]['label'], presents[c]['label']) for c in REGROUPES.get(hb.get('id'), []) if mere.get(c) == hb.get('id')]
         if avec: x += ', avec : ' + ' · '.join(y[:1].lower() + y[1:] for y in avec)
         (routine if est_routine else en_plus).append(x)
+    # 5 décembre, les accroches : la liste « chaque jour » de la page se lit jour par jour pendant la montée -- seulement
+    # les cases ouvertes ce jour-là, à leur dose (« Étirements, 2 min », « 5 pages en espagnol »). À la dose entière, elle
+    # redevient la liste commune (CHAQUE_JOUR) et le jour n'en porte pas.
+    ids = {hb.get('id') for hb in du_jour}
+    chaque = []
+    if 'core-lumiere' in ids: chaque.append('Lumière du matin')
+    if 'core-fajr' in ids: chaque.append('Les cinq prières')
+    if 'core-etirements' in ids: chaque.append('Étirements' + ('' if doses.get('core-etirements', '5 min') == '5 min' else ', ' + doses['core-etirements']))
+    if 'core-ecran' in ids: chaque.append('Téléphone hors de la chambre')
+    if 'core-sadaqah' in ids: chaque.append('Sadaqah')
+    if 'core-famille' in ids: chaque.append('Nouvelles à la famille')
+    if 'core-es-conversacion' in ids: chaque.append((doses.get('core-es-conversacion') or '30 min') + ' d’espagnol avec un natif')
+    if 'core-es-formulas' in ids:
+        f = doses.get('core-es-formulas') or 'dix formules'
+        chaque.append('Les dix formules' if f == 'dix formules' else f[:1].upper() + f[1:])
+    if 'core-es-lectura' in ids: chaque.append((doses.get('core-es-lectura') or '20 pages') + ' en espagnol')
     cib = J.get('cible') or {}
     rev = cib.get('rev') or 0
     duree = lambda m: ((('%d h %02d' % (m // 60, m % 60)) if m % 60 else ('%d h' % (m // 60))) if m >= 60 else ('%d min' % m))
@@ -610,8 +637,10 @@ def construire(J, semaine, k):
         fin_p = _dtp.date.fromisoformat(pal['au'])
         N.insert(1 if iso == JOUR_1 else 0, 'Palier %d sur %d, jusqu’au %s : seul le plancher est demandé, dans tes premiers blocs. Le reste de la grille est du bonus, et il compte.'
                  % (pal['n'], pal['sur'], date_longue(pal['au'], (fin_p.weekday() + 1) % 7)))
-    return {'iso': iso, 'dow': dow, 'jour': JOURS[dow], 'court': COURT[dow], 'num': int(iso[8:]), 'mois': nom_mois(iso),
+    jour = {'iso': iso, 'dow': dow, 'jour': JOURS[dow], 'court': COURT[dow], 'num': int(iso[8:]), 'mois': nom_mois(iso),
             'rattrapage': ligne, 'prieres': prieres(iso), 'notes': N, 'enPlus': en_plus, 'routine': routine, 'rows': rows}
+    if chaque != CHAQUE_JOUR: jour['chaque'] = chaque
+    return jour
 
 # ---------- l'en-tete de chaque semaine ----------
 COMMUNS = ['Les révisions : tu choisis quoi réviser, la page te dit seulement quand.',

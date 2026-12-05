@@ -102,7 +102,7 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 5 au dimanche 1
   const attendues = await fr.evaluate(() => window.__bcCasesAttente(6, '2026-12-05').length);
   const pt = await fr.evaluate(() => { const d = document.getElementById('mj-plus-tard'); return d ? {n: d.querySelectorAll('input[data-mj-hab]').length, sommaire: d.querySelector('summary').textContent, ouvert: d.open, texte: d.textContent.replace(/\s+/g, ' ')} : null; });
   ok(pt && pt.n === attendues && pt.n >= 8 && new RegExp('Plus tard : ' + attendues + ' cases qui attendent leur palier').test(pt.sommaire) && pt.ouvert === false, '« Ma journée » : les cases en attente repliées sous « Plus tard » (' + (pt ? pt.sommaire : 'absent') + ')');
-  ok(pt && /Lit fait palier 2, dès le 08 déc\./.test(pt.texte) && /20 pages lues en espagnol palier 3, dès le 11 déc\./.test(pt.texte), 'chacune dit son palier et sa date');
+  ok(pt && /Lit fait palier 2, dès le 08 déc\./.test(pt.texte) && /5 pages lues en espagnol palier 3, dès le 11 déc\. · ensuite 10 pages dès le 14 déc\., 20 pages dès le 17 déc\./.test(pt.texte), 'chacune dit son palier et sa date ; une case qui se mesure s\'annonce à sa première dose (5 décembre)');
   const avant = await fr.evaluate(() => document.querySelectorAll('#mj-cases input[data-mj-hab], #mj-routine input[data-mj-hab]').length);
   ok(avant === 8, 'huit cases à cocher dans les deux listes du jour (' + avant + ')');
   /* une case en attente reste cochable, et ne compte pas */

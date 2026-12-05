@@ -325,7 +325,8 @@ console.log('\n== 7) Téléphone : l\'heure en marge, rien ne déborde ; le Pomo
   });
   ok(r.large <= 390, 'aucun débordement horizontal (' + r.large + ' px)');
   ok(r.h >= 0 && r.q > 200, 'l\'heure dans sa marge, le texte sur toute la largeur (' + r.q + ' px)');
-  ok(r.cols === 2, 'les cases du jour sur deux colonnes');
+  /* 5 décembre, les accroches : chaque case porte son déclencheur sous son nom -- sur téléphone, une seule colonne */
+  ok(r.cols === 1, 'les cases du jour sur une colonne, chacune avec son déclencheur (' + r.cols + ')');
   await fr.evaluate(() => document.querySelector('[data-mj-pomodoro]').click());
   await fr.waitForTimeout(250);
   ok(await fr.evaluate(() => [...document.querySelectorAll('.overlay')].some(o => !o.hidden)), 'le bouton 🍅 ouvre le lanceur du Pomodoro');

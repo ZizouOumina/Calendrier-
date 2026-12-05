@@ -62,7 +62,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "12:40",
@@ -117,7 +117,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
    },
    {
     "h": "21:30",
@@ -383,6 +383,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {
@@ -558,7 +565,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "12:40",
@@ -618,7 +625,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
    },
    {
     "h": "21:30",
@@ -858,6 +865,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {
@@ -1033,7 +1047,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "12:40",
@@ -1093,7 +1107,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
    },
    {
     "h": "21:30",
@@ -1372,6 +1386,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {
@@ -1567,7 +1588,7 @@
    {
     "h": "16:00",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "17:00",
@@ -1827,6 +1848,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2002,7 +2030,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "13:15",
@@ -2062,7 +2090,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
    },
    {
     "h": "21:30",
@@ -2328,6 +2356,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2498,7 +2533,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "13:10",
@@ -2548,7 +2583,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
    },
    {
     "h": "21:30",
@@ -2817,6 +2852,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2987,7 +3029,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "Un repas frais, le dimanche (la boîte du mardi aurait cinq jours), vingt minutes : 125 g de pâtes dans une grande casserole d'eau bouillante salée, le temps du paquet ; pendant ce temps, 80 g de brocoli surgelé à la poêle, 7 min à couvert, puis 3 œufs au plat ou brouillés dans 10 ml d'huile. 10 ml d'huile d'olive crue sur les pâtes, sel iodé, épices."
+    "c": "Un repas frais, le dimanche (la boîte du mardi aurait cinq jours), vingt minutes : 125 g de pâtes dans une grande casserole d'eau bouillante salée, le temps du paquet ; pendant ce temps, 80 g de brocoli surgelé à la poêle, 7 min à couvert, puis 3 œufs au plat ou brouillés dans 10 ml d'huile. 10 ml d'huile d'olive crue sur les pâtes, sel iodé, épices. Pendant que ça cuit : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "13:10",
@@ -3037,7 +3079,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
    },
    {
     "h": "21:30",
@@ -3490,6 +3532,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {

@@ -49,7 +49,11 @@ const res = await fr.evaluate(([debut, n]) => {
     const palier = window.__bcPalier ? window.__bcPalier(iso) : null;
     const attente = [];
     if (window.__bcCasesAttente) window.__bcCasesAttente(dow, iso).forEach(h => { attente.push(h.id); (h.avec || []).forEach(c => attente.push(c.id)); });
-    r.push({iso, dow, cle, blocs, habits: hab, duJour, palier, attente, repas, cible: window.__bcCibleJour(cle, iso),
+    /* 5 décembre, les accroches : la dose du jour des cases qui montent par crans (« 5 pages », « 2 min », « trois formules ») ;
+       rien pour une case qui attend encore son palier */
+    const doses = {};
+    if (window.__bcDoseCourte) ['core-etirements', 'core-es-lectura', 'core-es-formulas', 'core-es-conversacion', 'core-douche-froide'].forEach(id => { const x = window.__bcDoseCourte(id, iso); if (x) doses[id] = x; });
+    r.push({iso, dow, cle, blocs, habits: hab, duJour, palier, attente, doses, repas, cible: window.__bcCibleJour(cle, iso),
             periode: per ? per.id : null, espagnol: !!(window.__bcPhaseEspanol && window.__bcPhaseEspanol(iso))});
   }
   return r;

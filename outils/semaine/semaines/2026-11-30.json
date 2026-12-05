@@ -52,7 +52,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "12:40",
@@ -112,7 +112,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
    },
    {
     "h": "21:30",
@@ -378,6 +378,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {
@@ -553,7 +560,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
    },
    {
     "h": "12:40",
@@ -613,7 +620,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
    },
    {
     "h": "21:30",
@@ -853,6 +860,13 @@
   ],
   "palier": null,
   "attente": [],
+  "doses": {
+   "core-etirements": "5 min",
+   "core-es-lectura": "20 pages",
+   "core-es-formulas": "dix formules",
+   "core-es-conversacion": "30 min",
+   "core-douche-froide": "30 à 60 s"
+  },
   "repas": {
    "Petit-déjeuner": [
     {
@@ -988,7 +1002,7 @@
    {
     "h": "06:30",
     "l": "Douche + préparation",
-    "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux ; pour finir, 30 à 60 s d'eau froide. Sèche en tamponnant, sans frotter : serviettes de visage et de corps propres. Le Skinoren en couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage. Les mains lavées après. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
+    "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux. Sèche en tamponnant, sans frotter : serviettes de visage et de corps propres. Le Skinoren en couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage. Les mains lavées après. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
     "h": "06:45",
@@ -1078,12 +1092,12 @@
    {
     "h": "20:45",
     "l": "🚿 Douche du soir",
-    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds ; la fin à l'eau froide (dimanche, mercredi, vendredi) se fait le matin. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
+    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
    },
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -1381,6 +1395,7 @@
    "core-taie-merc",
    "core-douche-froide"
   ],
+  "doses": {},
   "repas": {
    "Petit-déjeuner": [
     {
@@ -1541,7 +1556,7 @@
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "Avant le palier 1 (il commence samedi 5 décembre) : rien n’est demandé aujourd’hui. Si tu fais ce bloc, il compte. Suite des échéances de dentaire. Les 5 dernières minutes : les dix formules du jour (paquet Español)."
+    "c": "Avant le palier 1 (il commence samedi 5 décembre) : rien n’est demandé aujourd’hui. Si tu fais ce bloc, il compte. Suite des échéances de dentaire."
    },
    {
     "h": "10:00",
@@ -1606,12 +1621,12 @@
    {
     "h": "20:45",
     "l": "🚿 Douche du soir",
-    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds ; la fin à l'eau froide (dimanche, mercredi, vendredi) se fait le matin. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
+    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
    },
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -1867,6 +1882,7 @@
    "core-shampoing",
    "core-creatine"
   ],
+  "doses": {},
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2002,7 +2018,7 @@
    {
     "h": "06:30",
     "l": "Douche + préparation",
-    "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux ; pour finir, 30 à 60 s d'eau froide. Sèche en tamponnant, sans frotter : serviette de visage propre. Le Skinoren en couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage. Les mains lavées après. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
+    "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux. Sèche en tamponnant, sans frotter : serviette de visage propre. Le Skinoren en couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage. Les mains lavées après. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
     "h": "06:45",
@@ -2092,12 +2108,12 @@
    {
     "h": "20:45",
     "l": "🚿 Douche du soir",
-    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds ; la fin à l'eau froide (dimanche, mercredi, vendredi) se fait le matin. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
+    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
    },
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -2381,6 +2397,7 @@
    "core-creatine",
    "core-douche-froide"
   ],
+  "doses": {},
   "repas": {
    "Petit-déjeuner": [
     {
@@ -2596,12 +2613,12 @@
    {
     "h": "20:45",
     "l": "🚿 Douche du soir",
-    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds ; la fin à l'eau froide (dimanche, mercredi, vendredi) se fait le matin. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
+    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
    },
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -2887,6 +2904,7 @@
    "core-shampoing",
    "core-creatine"
   ],
+  "doses": {},
   "repas": {
    "Petit-déjeuner": [
     {
@@ -3022,7 +3040,7 @@
    {
     "h": "06:30",
     "l": "Douche + préparation",
-    "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le corps au gel doux ; le rasage (aisselles et parties intimes) ; pour finir, 30 à 60 s d'eau froide. Sèche en tamponnant : serviettes de visage et de corps propres. Le Skinoren en couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage. Les mains lavées après. Déodorant. La barbe brossée, et taillée si besoin. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
+    "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le corps au gel doux ; le rasage (aisselles et parties intimes). Sèche en tamponnant : serviettes de visage et de corps propres. Le Skinoren en couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage. Les mains lavées après. Déodorant. La barbe brossée, et taillée si besoin. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
     "h": "06:45",
@@ -3072,7 +3090,7 @@
    {
     "h": "14:30",
     "l": "🍲 Batch cooking de la semaine",
-    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — le matelas tourné tête-pieds et aspiré, pendant que le lit est défait — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Tes 20 pages en espagnol pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
+    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — le matelas tourné tête-pieds et aspiré, pendant que le lit est défait — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Un livre papier pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
    },
    {
     "h": "16:30",
@@ -3102,12 +3120,12 @@
    {
     "h": "20:45",
     "l": "🚿 Douche du soir",
-    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds ; la fin à l'eau froide (dimanche, mercredi, vendredi) se fait le matin. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
+    "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante : visage et dos restent tièdes (Skinoren). Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds. Sèche en tamponnant ; cinq minutes plus tard, le Skinoren, comme le matin. S'il brûle ou si la peau pèle : une seule fois par jour, le soir, jusqu'à ce que ça passe. Lumières basses : une lampe, plus le plafonnier."
    },
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -3598,6 +3616,7 @@
    "core-creatine",
    "core-douche-froide"
   ],
+  "doses": {},
   "repas": {
    "Petit-déjeuner": [
     {
