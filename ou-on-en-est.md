@@ -14,6 +14,11 @@
 > **Laissé hors du document, et dit** : le snus et la masturbation, les soins du corps (rasage, ongles, brosse à dents,
 >   serviette, taie, coiffeur), les douleurs à la poitrine. C'est lui qui choisit ce que son coach doit savoir ; s'il
 >   suit son sport, lui parler au moins de la poitrine.
+> **Confirmé par lui à 16:29** : « Ya pas de mention de snus on est bien d'accord il ne faut pas que ça apparaisse ».
+>   Vérifié avant de répondre : aucune mention dans le PDF (texte extrait et octets du fichier) ni dans le document
+>   (révision 11, inchangé depuis sa création). **Règle** : le snus n'apparaît jamais dans ce qui part chez son coach.
+>   Dit à lui : n'envoyer que ce PDF ou ce document ; la Batcave, « Ta semaine », « Ta journée, pas à pas », « À quoi
+>   sert la Batcave » et la page du protocole en parlent.
 > **Pas de dessin** : une frise des paliers serait illisible sur téléphone ; les titres datés des sections la portent.
 
 > ### Samedi 5 décembre, 14:43 — « je veux que ça aille crescendo. Selon les règles d'accroche d'une habitude »
