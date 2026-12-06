@@ -14,6 +14,8 @@
 >   postes (Nourriture, Soin et santé, Maison et ménage) se comptent dessus, et la barre l'écrit : « Du 25 nov. au
 >   24 déc. · Reste 193 € ». Les autres postes restent au mois civil ; avant le 25 novembre, rien ne change.
 >   `test117` : sept vérifications de plus (le 6 décembre et le 26 décembre).
+> **Vérifié et publié** : `test117` et les dix autres tests qui ouvrent le Budget (5, 16, 18, 22, 23, 27, 77, 108, 112,
+>   114) au vert, les sept audits aussi, l'affichage contrôlé à 390 px sur ses données. Batcave **v225**.
 
 > ### Samedi 5 décembre, 16:35 — « Je veux faire les courses là je dois acheter quoi »
 > **Répondu** avec la liste de l'onglet Courses, sondée sur ses données du 2 décembre (aucune sauvegarde plus
