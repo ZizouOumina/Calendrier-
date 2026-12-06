@@ -181,6 +181,44 @@ console.log('— le budget : « Sante » devient « Soin et sante », « Maison 
   ok(b.sel.includes('Soin et santé') && b.sel.includes('Maison et ménage'), 'et on peut y saisir un ticket');
   await ctx.close();
 }
+
+console.log('— 6 decembre : l\'enveloppe se compte sur sa periode, du 25 au 24, pas sur le mois civil');
+{
+  /* Sa question du 6 decembre : « c'est quoi le budget courses estime restant pour le mois ». Le ticket du 28 novembre
+     et la laverie du 29 sont dans l'enveloppe qui finit le 24 decembre ; celui du 20 novembre est dans celle d'avant. */
+  const tx = [
+    {id:'e0', date:'2026-11-20', type:'Dépense', categorie:'Nourriture', montant:40, methode:'Carte', label:'Courses, la periode d\'avant'},
+    {id:'e1', date:'2026-11-28', type:'Dépense', categorie:'Nourriture', montant:67.47, methode:'Carte', label:'Courses'},
+    {id:'e2', date:'2026-11-29', type:'Dépense', categorie:'Maison et ménage', montant:8, methode:'Carte', label:'Laverie'},
+    {id:'e3', date:'2026-12-05', type:'Dépense', categorie:'Nourriture', montant:32.01, methode:'Carte', label:'Courses'},
+    {id:'e4', date:'2026-12-03', type:'Dépense', categorie:'Autres', montant:22, methode:'Carte', label:'Hors enveloppe'}
+  ];
+  const postes = fr => fr.evaluate(() => { const o = {}; document.querySelectorAll('#budget-cats-list .bud-cat').forEach(x => { const n = x.querySelector('.bc-nom'), r = x.querySelector('.bc-reglage'); if(n && r) o[n.textContent] = r.textContent.trim(); }); return o; });
+  {
+    const {ctx, page, fr} = await ouvrir('2026-12-06T06:30:00+01:00', {stock: {'batcave-transactions': tx}});
+    await fr.evaluate(() => document.querySelector('.nav-btn[data-page="budget"]').click());
+    await page.waitForTimeout(400);
+    const env = await fr.evaluate(() => (document.querySelector('.bud-env') || {}).textContent || '');
+    ok(/107 \/ 300 € · 36%/.test(env), 'le 6 decembre : 67,47 + 8 + 32,01 comptes, le ticket du 20 novembre non — 107 / 300 € (' + env + ')');
+    ok(/Du 25 nov\. au 24 déc\. · Reste 193 € : il part dans la cagnotte le 24/.test(env), 'la periode est ecrite, et le reste est le sien : 193 € (' + env + ')');
+    const P = await postes(fr);
+    ok(/^99 € · dans l’enveloppe/.test(P['Nourriture'] || '') && /^8 € · dans l’enveloppe/.test(P['Maison et ménage'] || '') && /^0 € · dans l’enveloppe/.test(P['Soin et santé'] || ''), 'les trois postes sur la meme periode : 99 + 8 + 0 = le total de l\'enveloppe (' + JSON.stringify([P['Nourriture'], P['Maison et ménage'], P['Soin et santé']]) + ')');
+    /* « Autres » porte aussi le coiffeur, charge fixe posee le 1er (30 €) : 22 + 30, sur le mois civil. */
+    ok(/^52 \/ 30 €/.test(P['Autres'] || ''), 'un poste hors enveloppe reste au mois civil : 22 saisis + 30 du coiffeur (' + P['Autres'] + ')');
+    await ctx.close();
+  }
+  {
+    const suite = tx.concat([{id:'e5', date:'2026-12-26', type:'Dépense', categorie:'Nourriture', montant:30, methode:'Carte', label:'Courses'}]);
+    const {ctx, page, fr} = await ouvrir('2026-12-26T16:30:00+01:00', {stock: {'batcave-transactions': suite}});
+    await fr.evaluate(() => document.querySelector('.nav-btn[data-page="budget"]').click());
+    await page.waitForTimeout(400);
+    const env = await fr.evaluate(() => (document.querySelector('.bud-env') || {}).textContent || '');
+    ok(/30 \/ 300 € · 10%/.test(env) && /Du 25 déc\. au 24 janv\. · Reste 270 € : il part dans la cagnotte le 24/.test(env), 'le 26 decembre : une enveloppe neuve, le ticket du 5 decembre n\'y est plus — 30 / 300 € (' + env + ')');
+    const P = await postes(fr);
+    ok(/^30 € · dans l’enveloppe/.test(P['Nourriture'] || ''), 'et la Nourriture ne compte que le ticket du 26 (' + P['Nourriture'] + ')');
+    await ctx.close();
+  }
+}
 {
   const {ctx, fr} = await ouvrir('2026-11-09T21:00:00+01:00');
   const bl = await fr.evaluate(() => JSON.parse((window.__bcLire || (k => localStorage.getItem(k)))('batcave-budget-limits')));

@@ -1,5 +1,20 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 6 décembre, 06:00 — « c'est quoi le budget courses estimé restant pour le mois »
+> **Répondu** : environ **193 €** sur l'enveloppe de 300 € de la période du 25 novembre au 24 décembre. C'est une
+>   estimation du plan, dite comme telle : aucun ticket n'est saisi depuis le 25 novembre (et la Batcave n'est
+>   toujours pas rouverte depuis le mercredi 2). Le calcul, avec `__bcAchatsDuSamedi` sur ses données et ses prix de
+>   septembre : 300 − 67,47 (courses du 28 novembre) − 8 (laverie du 29) − 32,01 (la liste d'hier, avec les 100 g de
+>   poulet et la boîte d'œufs en plus). Encore prévu d'ici le 24 : 74,94 (12 décembre) + 29,58 (19 décembre) + 24
+>   (trois laveries : 6, 13 et 20) = 128,52 €. Marge : environ 64 € pour le soin, le ménage et les trois articles
+>   sans prix (sardines, galettes, Nutella) ; le reste part à la cagnotte le 24.
+> **Corrigé dans la Batcave** : dans Budget, la barre « L'enveloppe » comptait le mois civil alors que l'enveloppe
+>   court du 25 au 24 (sa propre phrase : « il part dans la cagnotte le 24 »). Un ticket du 28 novembre n'y était
+>   pas, et après le 25 deux enveloppes se mêlaient. `periodeEnveloppe(iso)` donne la période ; la barre et ses trois
+>   postes (Nourriture, Soin et santé, Maison et ménage) se comptent dessus, et la barre l'écrit : « Du 25 nov. au
+>   24 déc. · Reste 193 € ». Les autres postes restent au mois civil ; avant le 25 novembre, rien ne change.
+>   `test117` : sept vérifications de plus (le 6 décembre et le 26 décembre).
+
 > ### Samedi 5 décembre, 16:35 — « Je veux faire les courses là je dois acheter quoi »
 > **Répondu** avec la liste de l'onglet Courses, sondée sur ses données du 2 décembre (aucune sauvegarde plus
 >   récente : la Batcave n'est pas ouverte depuis mercredi) : « Chaque semaine » seule est due ce samedi — poulet,

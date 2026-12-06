@@ -21362,6 +21362,15 @@
         '</span></div>';
     }).join('');
   }
+  /* La période de l'enveloppe qui contient « iso » : du 25 au 24 (REVENU_MOIS.jour), ou rien avant sa première
+     période (ENVELOPPE_COURSES.depuis). */
+  function periodeEnveloppe(iso){
+    var j = new Date(iso + 'T00:00:00');
+    var debut = localISO(new Date(j.getFullYear(), j.getMonth() - (j.getDate() < REVENU_MOIS.jour ? 1 : 0), REVENU_MOIS.jour));
+    if(debut < ENVELOPPE_COURSES.depuis) return null;
+    var d = new Date(debut + 'T00:00:00');
+    return {debut: debut, fin: localISO(new Date(d.getFullYear(), d.getMonth() + 1, REVENU_MOIS.jour - 1))};
+  }
   function renderBudgetCats(){
     var el = document.getElementById('budget-cats-list');
     if(!el) return;
@@ -21369,7 +21378,15 @@
     var monthDep = txState.filter(function(t){ return t.date && t.date.slice(0,7)===monthKey && t.type==='Dépense'; });
     /* 12 novembre : l'enveloppe -- nourriture, soin et sante, maison et menage (laverie comprise) sous un seul plafond. */
     var envCats = ENVELOPPE_COURSES.cats, envLim = ENVELOPPE_COURSES.montant;
-    var envSpent = monthDep.filter(function(t){ return envCats.indexOf(t.categorie) > -1; }).reduce(function(s,t){ return s+Number(t.montant); }, 0);
+    /* 6 décembre, sa question : « c'est quoi le budget courses estimé restant pour le mois ». L'enveloppe se compte sur
+       SA période, du 25 au 24 -- celle du virement et du balayage vers la cagnotte -- et plus sur le mois civil : un
+       ticket du 28 novembre appartient à l'enveloppe qui finit le 24 décembre, et un ticket du 26 décembre à la
+       suivante. Compté au mois civil, le « reste » oubliait les tickets du 25 au 30 et mêlait deux enveloppes après
+       le 25. Avant la première période de l'enveloppe (25 novembre), le mois civil, comme avant. */
+    var envPer = periodeEnveloppe(todayISO);
+    var envDep = envPer ? txState.filter(function(t){ return t.date && t.date >= envPer.debut && t.date <= envPer.fin && t.type==='Dépense'; }) : monthDep;
+    var envQuand = envPer ? 'Du ' + fmtDate(envPer.debut) + ' au ' + fmtDate(envPer.fin) + ' · ' : '';
+    var envSpent = envDep.filter(function(t){ return envCats.indexOf(t.categorie) > -1; }).reduce(function(s,t){ return s+Number(t.montant); }, 0);
     var envPct = Math.round(100*envSpent/envLim), envOver = envSpent > envLim;
     var envHtml = '<div class="bud-env" style="margin-bottom:16px;">'+
         '<div class="bud-cat">'+
@@ -21377,10 +21394,11 @@
           '<span class="bc-reglage"><span class="sub-note" style="font-size:11.5px; color:'+(envOver?'var(--danger)':'var(--ink-faint)')+';">'+envSpent.toFixed(0)+' / '+envLim.toFixed(0)+' € · '+envPct+'%</span></span>'+
         '</div>'+
         '<div class="progress-track"><div class="progress-fill" style="width:'+Math.min(envPct,100)+'%; background:'+(envOver?'var(--danger)':'linear-gradient(90deg, var(--cyan-dim), var(--cyan-bright))')+';"></div></div>'+
-        '<p class="sub-note" style="font-size:11.5px; margin-top:4px;">'+(envOver ? 'D\u00e9pass\u00e9e de '+(envSpent-envLim).toFixed(0)+' €.' : 'Reste '+(envLim-envSpent).toFixed(0)+' € : il part dans la cagnotte le '+(REVENU_MOIS.jour-1)+'.')+'</p>'+
+        '<p class="sub-note" style="font-size:11.5px; margin-top:4px;">'+envQuand+(envOver ? 'D\u00e9pass\u00e9e de '+(envSpent-envLim).toFixed(0)+' €.' : 'Reste '+(envLim-envSpent).toFixed(0)+' € : il part dans la cagnotte le '+(REVENU_MOIS.jour-1)+'.')+'</p>'+
       '</div>';
     el.innerHTML = envHtml + CATS_DEPENSE.map(function(cat){
-      var spent = monthDep.filter(function(t){ return t.categorie===cat; }).reduce(function(s,t){ return s+Number(t.montant); }, 0);
+      /* les trois postes de l'enveloppe se comptent sur la même période qu'elle : leur somme est son total */
+      var spent = (envCats.indexOf(cat) > -1 ? envDep : monthDep).filter(function(t){ return t.categorie===cat; }).reduce(function(s,t){ return s+Number(t.montant); }, 0);
       if(envCats.indexOf(cat) > -1)
         return '<div style="margin-bottom:12px;"><div class="bud-cat"><span class="bc-nom">'+escapeHtml(cat)+'</span><span class="bc-reglage"><span class="sub-note" style="font-size:11.5px;">'+spent.toFixed(0)+' € \u00b7 dans l\u2019enveloppe</span></span></div></div>';
       var limit = Number(budgetLimits[cat])||0;
