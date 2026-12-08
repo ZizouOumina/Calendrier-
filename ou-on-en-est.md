@@ -32,14 +32,38 @@
 > **Dit sans détour** : dimanche il sera à l'heure, son corps aura encore 2 à 3 h de retard ; la semaine du 14 sera
 >   lourde le matin, avec des réveils la nuit ; une à deux semaines si le lever tient sept jours sur sept. Au
 >   médecin : la poitrine, le sommeil (des mois, onze heures d'affilée), le moral si ça ne va pas.
-> **Agenda** : huit événements isolés « Recalage », en rouge, de cette nuit au samedi 12 à 07:30 (quatre couchers
->   avec un rappel une heure avant, quatre levers) ; les séries 🦇 ne sont pas touchées — la Batcave ne retire que ses
->   propres relevés (`batcave-gcal-AAAA-MM-JJ`). À partir de samedi soir, la grille reprend seule.
-> **Non fait, et dit** : jusqu'à samedi la Batcave et la grille de l'agenda affichent toujours 21:35 et 05:20
->   (`RECALAGE_SOMMEIL` ne sait écrire ni un lever à 13:30 ni un coucher après minuit) ; consigne : ne suivre que la
->   cible de minutes du jour, au minuteur ; salle et JJB facultatifs cette semaine.
-> **En attente de lui** : le rendez-vous médical ; s'il veut la version brutale ; le crescendo (palier 1 non tenu :
->   laissé tel quel, palier 2 jusqu'au 10, grille entière le 14, sauf s'il veut le relancer).
+> **19:25, sa réponse — « je veux le faire plus rapidement que cz »** : il choisit la vitesse ; le risque a été dit
+>   une fois (c'est la version qui casse le plus souvent le lendemain matin), pas rediscuté. **L'escalier est
+>   annulé.** La version brutale, donnée heure par heure, à l'heure **jeudi 05:20** — le protocole du décalage
+>   horaire, comme au retour d'un vol de 8 fuseaux vers l'est :
+>   - *Cette nuit* : travail au minuteur jusqu'à 05:00, dîner tout de suite et une collation vers 01:00 ; lampe de
+>     bureau seule dès 02:00 ; jamais allongé ; café à 06:45 et à 10:00, plus rien après 13:00 ; pas de snus.
+>   - *Mercredi* : 05:20 douche, 06:30 Fajr, 06:45 petit-déjeuner ; 08:30 hors de l'appartement avec lunettes de
+>     soleil ou casquette — le centro de salud pour la poitrine, puis bibliothèque jusqu'au déjeuner (le plus dur
+>     est entre 09:00 et 13:00) ; pas de JJB, pas de sieste ; 13:00–15:20 dehors en plein jour, sans lunettes ;
+>     cours 15:30–19:30 ; dîner léger 20:00 ; lumière basse 20:30 ; **au lit 21:00**, réveil 05:20.
+>   - *À partir de jeudi* : la grille telle quelle, 05:20 → 21:35, sept jours sur sept, avec quatre règles — le grand
+>     jour pas avant 11:00 jeudi, 10:00 vendredi, 09:00 samedi, puis dès le lever du soleil (avant : intérieur,
+>     lunettes de soleil dehors) ; le matin jamais seul chez lui, sieste de 20 min au plus, assis, jamais au lit ;
+>     réveillé vers 02:00–03:00, ni écran ni plafonnier, debout à 05:20 quand même ; s'il craque un matin, debout
+>     dès qu'il ouvre l'œil et au lit à 21:35 — pas de nouvelle nuit blanche.
+>   - *Mélatonine* : 1 mg ou moins au coucher, de mercredi à samedi, à demander au pharmacien. *Sécurité* :
+>     poitrine qui serre, palpitations ou malaise → il arrête, il dort, on reprend l'escalier ; pas de nuit blanche
+>     s'il a déjà fait une crise d'épilepsie ; ni volant ni trottinette mercredi.
+> **Recherches ajoutées** (résumés) : après un décalage de 8 h vers l'est, éviter le soleil avant midi et le chercher
+>   dans les 3 à 6 h qui suivent (Roach et Sargent 2019) ; la mélatonine prise au coucher réduit le décalage horaire
+>   dans neuf essais sur dix, de 0,5 à 5 mg pour un effet voisin (Herxheimer et Petrie, Cochrane ; Suhner 1998 :
+>   0,5 mg presque autant que 5 mg, quatre soirs après un vol vers l'est).
+> **Agenda, état final** : sept événements isolés « Recalage », en rouge — mercredi 08:30 (sortir de
+>   l'appartement), 12:40 (pas de sieste), 13:00–15:00 (le grand jour), 20:30 (lumière basse, au lit à 21:00) ;
+>   jeudi 11:00, vendredi 10:00, samedi 09:00 (le grand jour, pas avant). Des huit posés pour l'escalier, six sont
+>   réemployés et deux supprimés. Les séries 🦇 ne sont pas touchées — la Batcave ne retire que ses propres relevés
+>   (`batcave-gcal-AAAA-MM-JJ`) : mercredi, la micro-sieste de 12:40 et le JJB de 10:30 sonnent donc encore, et
+>   l'événement rouge voisin dit non.
+> **La Batcave n'est pas modifiée** : la grille s'applique telle quelle dès jeudi. Seul écart, dit : la case
+>   « lumière du matin » demande le jour au lever, la règle du recalage le retarde jusqu'à samedi.
+> **En attente de lui** : le rendez-vous médical (proposé mercredi matin : il sera debout) ; le crescendo (palier 1
+>   non tenu : laissé tel quel, palier 2 jusqu'au 10, grille entière le 14, sauf s'il veut le relancer).
 
 > ### Dimanche 6 décembre, 06:00 — « c'est quoi le budget courses estimé restant pour le mois »
 > **Répondu** : environ **193 €** sur l'enveloppe de 300 € de la période du 25 novembre au 24 décembre. C'est une
