@@ -87,7 +87,9 @@ console.log('\n== 262) En salle : haut / bas sur quatre jours, chaque muscle deu
   const hv = s['Haut volume'].noms, hl = s['Haut lourd'].noms, bc = s['Bas complet'].noms, bch = s['Bas · charnière'].noms;
   /* 7 novembre (v8) : le mardi perd les mollets et le leg curl, gagne le sac -- cinq exercices */
   ok(hv.length === 9 && hl.length === 11 && bc.length === 5 && hl[8] === 'Tractions serviette (grip kimono)' && hl[9] === 'Crunch à la poulie' && hl[10] === 'Flexion du cou', 'neuf le lundi (face pulls ajoutés le 31 octobre), onze le jeudi (tractions serviette + crunch à la poulie, 7 novembre, + flexion du cou, 17 novembre), cinq le mardi (' + [hv.length, hl.length, bc.length].join(' / ') + ')');
-  ok(s.sam === 'Bas · charnière' && s.samS2 === 'Bas · charnière' && bch.length === 7, 'le samedi est le second bas, au régime combat comme après (' + s.sam + ' / ' + s.samS2 + ')');
+  /* 8 décembre, 22:50 (« je veux faire 3 fois le haut du corps par semaine ») : le samedi est le haut du corps, bras et épaules ;
+     le second bas reste dans la liste, pour l'historique */
+  ok(s.sam === 'Haut · bras-épaules' && s.samS2 === 'Haut · bras-épaules' && bch.length === 7, 'le samedi est le haut du corps (bras et épaules), au régime combat comme après (' + s.sam + ' / ' + s.samS2 + ')');
   ok(hv.includes('Élévations latérales') && hl.includes('Élévations latérales') && bch.includes('Élévations latérales') && !bc.includes('Élévations latérales'), 'élévations latérales lundi, jeudi et samedi');
   ok(hv.indexOf('Élévations latérales') < hv.indexOf('Flexion du cou'), 'lundi : le cou reste le finisseur');
   /* 29 novembre (v9) : la barre hexagonale remplace le soulevé de terre roumain le mardi -- la force qui soulève du sol */
@@ -141,7 +143,7 @@ console.log('\n== 263) Le samedi du régime combat : lever 05:30, bras et épaul
   ok(r.lever === '05:30' && r.g[0] === '05:30 Sport', 'lever 05:30, la séance bras et épaules d\'abord (' + r.g[0] + ')');
   ok(r.g.includes('18:00 Projets perso 3') && r.g.includes('19:30 Dîner') && !r.g.some(x => /Course à pied/.test(x)), 'projets 18:00 → 19:30, dîner 19:30, plus de course');
   ok(r.g.filter(x => / Sport$/.test(x)).length === 1, 'une séance de muscu le samedi, à 05:30, et une seule');
-  ok(r.sport === 'Bas · charnière' && r.prevu.sport > 0, 'le samedi compte comme séance : le second bas depuis la salle (' + r.sport + ')');
+  ok(r.sport === 'Haut · bras-épaules' && r.prevu.sport > 0, 'le samedi compte comme séance : le haut du corps, bras et épaules (' + r.sport + ')');
   ok(Math.abs(r.som - (24 - 21 - 35/60 + 5.5)) < 0.01, 'nuit du vendredi : 21:35 → 05:30 = 7 h 55 (' + r.som.toFixed(2) + ' h)');
   ok(r.g.includes('09:20 Approfondir') && r.g.some(x => /^16:00 Cartes d'erreurs/.test(x)), 'aucun bloc de travail n\'a bougé');
   const c = await fr.evaluate(() => [window.__bcConsigne('Projets perso 3', 6, '2026-10-10'), window.__bcConsigne('Sport', 1, '2026-10-05')]);
@@ -174,7 +176,7 @@ console.log('\n== 264) « Phase Español » ne veut dire que la phase Español =
     oct2: (window.__bcPhaseEspanol('2026-10-02') || {}).id || null,
     oct13: window.__bcPhaseEspanol('2026-10-13'), oct13p: (window.__bcPeriode('2026-10-13') || {}).id,
     dec2: (window.__bcPhaseEspanol('2026-12-02') || {}).id || null, nov28: window.__bcPhaseEspanol('2026-11-28'),
-    dec16: window.__bcPhaseEspanol('2026-12-16'), dec16p: (window.__bcPeriode('2026-12-16') || {}).id,
+    dec16: window.__bcPhaseEspanol('2026-12-16'), dec16p: (window.__bcPeriode('2026-12-16') || {}).id, dec16s: (window.__bcPeriode('2026-12-16') || {}).sous,
     dec21: window.__bcPhaseEspanol('2027-01-11'), dec21p: (window.__bcPeriode('2027-01-11') || {}).id,
     dec28: window.__bcPhaseEspanol('2026-12-28'), dec28p: (window.__bcPeriode('2026-12-28') || {}).id,
     juil: window.__bcPhaseEspanol('2027-07-10'), juilp: (window.__bcPeriode('2027-07-10') || {}).id
@@ -182,7 +184,8 @@ console.log('\n== 264) « Phase Español » ne veut dire que la phase Español =
   ok(r.oct2 === 'es-1', 'le 2 octobre : phase Español');
   ok(r.oct13p === 'partiels' && r.oct13 && r.oct13.sous === 'es-1', 'le 13 octobre, partiels dans la phase : la phase est toujours vue dessous');
   ok(r.dec2 === 'es-1-reprise' && r.nov28 === null, 'le 2 décembre, jour 1 : le mois d\'espagnol repris ; le samedi 28 novembre, avant lui, hors phase (' + r.dec2 + ' / ' + r.nov28 + ')');
-  ok(r.dec16p === 'partiels' && r.dec16 && r.dec16.sous === 'es-1-reprise', 'le 16 décembre, partiels dans le mois repris : la phase est toujours vue dessous');
+  /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- le 16, des partiels dans la période boutique, qui est vue dessous */
+  ok(r.dec16p === 'partiels' && r.dec16 === null && r.dec16s === 'boutique-1', 'le 16 décembre, partiels dans la période boutique : elle est vue dessous, et pas de phase Español (' + r.dec16s + ')');
   ok(r.dec21p === 'partiels' && r.dec21 === null, 'le 11 janvier, partiels hors phase : pas de phase Español');
   ok(r.dec28p === 'vacances' && r.dec28 === null, 'le 28 décembre, vacances : pas de phase Español (' + r.dec28p + ')');
   ok(r.juilp === 'ete' && r.juil === null, 'en juillet, l\'été : pas de phase Español');

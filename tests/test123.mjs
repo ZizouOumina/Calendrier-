@@ -113,10 +113,14 @@ console.log('\n== 3) Le dimanche : l\'entretien avec le ménage, le linge rare a
   const coches = await fr.evaluate(() => [...document.querySelectorAll('#mj-cases input[data-mj-hab], #mj-routine input[data-mj-hab]')].filter(x => x.checked).length);
   ok(!plan || new RegExp('Ma journée : ' + (total - coches) + ' case').test(plan), 'le plan du jour compte les cases affichées (' + (plan || 'pas de ligne') + ', ' + (total - coches) + ' attendues)');
   /* le mercredi, la serviette de corps n'a pas de draps où se ranger : sa case reste */
-  const mer = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-16'); return { ids: window.__bcJournee.cases('2026-12-16').map(x => x.id), brut: window.__bcHabitsDuJour(3, '2026-12-16').map(h => h.id) }; });
-  ok(!mer.brut.includes('core-serviette-corps') || mer.ids.includes('core-serviette-corps'), 'un autre jour, une tâche sans sa case mère garde sa propre case');
-  const sem = await fr.evaluate(() => { const n = []; for(const iso of ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19']) n.push(window.__bcJournee.cases(iso).length === window.__bcHabitsDuJour(new Date(iso + 'T12:00:00Z').getUTCDay(), iso).length); return n; });
-  ok(sem.every(Boolean), 'du lundi au samedi, rien ne change');
+  /* 8 décembre : la montée repart le mercredi 9 -- la semaine du 14 est encore dans les paliers (palier 2 le lundi 14,
+     palier 3 du mardi 15 au jeudi 17 : des cases y attendent dans « Plus tard », et la serviette de corps du mercredi 16
+     en est). Le « rien ne change » se lit sur la première semaine à la grille entière, celle du lundi 21 : le mercredi 23
+     et du lundi 21 au samedi 26. */
+  const mer = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-23'); return { ids: window.__bcJournee.cases('2026-12-23').map(x => x.id), brut: window.__bcHabitsDuJour(3, '2026-12-23').map(h => h.id) }; });
+  ok(mer.brut.includes('core-serviette-corps') && mer.ids.includes('core-serviette-corps'), 'un autre jour (le mercredi 23), une tâche sans sa case mère garde sa propre case');
+  const sem = await fr.evaluate(() => { const n = []; for(const iso of ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26']) n.push(window.__bcJournee.cases(iso).length === window.__bcHabitsDuJour(new Date(iso + 'T12:00:00Z').getUTCDay(), iso).length); return n; });
+  ok(sem.every(Boolean), 'du lundi 21 au samedi 26, rien ne change (' + sem.join(' ') + ')');
   await ctx.close();
 }
 

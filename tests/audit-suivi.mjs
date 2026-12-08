@@ -10,7 +10,7 @@ const note = m => { avert++; console.log('  ⚠     '+m); };
 
 /* 18 novembre : le jour 1 passe au jeudi 19. Les calculs d'un lundi se lisent au premier lundi du programme, le 23 ;
    le jour 1 lui-même (section 10) au jeudi 19. Avant : le lundi 16 (15 novembre), le lundi 14 septembre. */
-const JOUR = '2026-12-14';   /* lundi de JJB, dans le mois d'espagnol (19 novembre : pas de JJB avant le 2 decembre, et la semaine du 7 a un ferie) */
+const JOUR = '2026-12-21';   /* lundi de JJB, dans le mois d'espagnol (19 novembre : pas de JJB avant le 2 decembre, et la semaine du 7 a un ferie). 8 decembre : la montee repart le mercredi 9 -- le lundi 14 est au palier 2 (1 h 56) ; le premier lundi a la grille entiere est le 21 */
 const JOUR1 = '2026-12-02';  /* mercredi, jour 1 du programme, de nouveau verrouille (30 novembre, « décale. » ; avant, le samedi 28 (« une derniere fois »), le mardi 24, le vendredi 20, le jeudi 19) */
 async function ouvrir(seed, quand){
   const ctx = await b.newContext({viewport:{width:1440,height:1200}, timezoneId:'Europe/Madrid', locale:'fr-FR'});
@@ -238,8 +238,11 @@ console.log('\n═══ 11. Le réacteur et les cellules disent-ils la même ch
     const {ctx, page, fr} = await ouvrir({}, d+'T21:00:00+01:00');
     const cel = await fr.evaluate(()=>((document.getElementById('dash-temps').innerText.replace(/\n/g,' ').match(/Projets perso 0 ([^·]+)/)||[])[1] || ''));
     /* 26 novembre : le mois d'espagnol va du samedi 28 novembre au dimanche 27 decembre.
-       30 novembre : du mercredi 2 decembre au vendredi 1er janvier */
-    ok(/Español à leur place jusqu’au 0?1 janv\./.test(cel), d + ' : dans le mois d\'espagnol, la cellule le dit — « Projets perso 0 ' + cel.trim() + ' »');
+       30 novembre : du mercredi 2 decembre au vendredi 1er janvier.
+       8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : l'espagnol s'arrête le mardi 8 ;
+       dès le 9, ses blocs sont des blocs de projets (la boutique). Le lundi 14 n'a plus d'espagnol à la place des projets :
+       la cellule dit ce que la grille leur donne, sans minuteur, comme les autres jours. */
+    ok(/au planning, sans minuteur/.test(cel) && !/Español/.test(cel), d + ' : l\'espagnol en pause, ses blocs vont aux projets — « Projets perso 0 ' + cel.trim() + ' »');
     await ctx.close();
   }
   for(const d of ['2027-01-04','2027-02-15']){   /* 24 novembre : le mois d'espagnol va jusqu'au 23 decembre -- le 28, l'e-commerce. 30 novembre : il va jusqu'au 1er janvier -- le lundi 4, l'e-commerce */

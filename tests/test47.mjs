@@ -95,14 +95,16 @@ console.log('\n== 109) Double progression ==');
   ok(/cible 6\/6\/6 @42,5 kg · monter/.test(t), 'Rowing barre 10/10/10 à 40 kg (haut de 6-10) → monter : 6/6/6 @42,5 kg : ' + (t.match(/cible 6\/6\/6[^\n]*/) || [''])[0]);
   ok(/charge/i.test(t) && /barre et disques, au total/.test(t) && /lest/i.test(t) && /0 = poids du corps/.test(t), 'la saisie dit « Charge » à la barre, « Lest » aux tractions');
   await ctx.close();
-  /* Après le régime combat (S2) aussi, le samedi est le second bas, en salle.
+  /* Après le régime combat (S2) aussi, le samedi est en salle (le second bas jusqu'au 8 décembre ; le haut, bras et épaules, depuis).
      26 novembre : la premiere seance notee doit etre dans le programme (jour 1 au samedi 28) -- le premier Bas complet est le mardi 1er decembre.
      30 novembre : jour 1 au mercredi 2 decembre -- le mardi 1er est avant lui (une seance notee ce jour-la ne compte plus, et la
      premiere serait celle du 23 janvier, a demi-volume le 30) : le premier Bas complet du programme est le mardi 8 */
   const s2 = await ouvrir(SAMEDI, { 'batcave-sport-log': [{id:'p', date:'2026-12-08', type:'Bas complet', exo:'Squat barre', series:[8,8,8,8], charge:40, unite:'reps'},
-                                                            {id:'c', date:'2027-01-23', type:'Bas · charnière', exo:'Relevés de jambes suspendus', series:[15,15,15], charge:0, unite:'reps'}] });
+                                                            {id:'c', date:'2027-01-23', type:'Haut · bras-épaules', exo:'Relevés de jambes suspendus', series:[15,15,15], charge:0, unite:'reps'}] });
   const t2 = await s2.fr.evaluate(() => document.querySelector('.sport-card.today').innerText);
-  ok(/Bas · charnière/.test(t2) && /cible 8\/8\/8 @2 kg · monter/.test(t2), 'relevés 15/15/15 au poids du corps → un haltère de 2 kg entre les pieds : 8/8/8 @2 kg');
+  /* 8 décembre, 22:50 (« je veux faire 3 fois le haut du corps par semaine ») : le samedi est le haut du corps, bras et épaules ;
+     les relevés de jambes y sont, avec la même progression */
+  ok(/Haut · bras-épaules/.test(t2) && /cible 8\/8\/8 @2 kg · monter/.test(t2), 'relevés 15/15/15 au poids du corps → un haltère de 2 kg entre les pieds : 8/8/8 @2 kg');
   await s2.ctx.close();
 }
 

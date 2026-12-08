@@ -7,7 +7,7 @@
    {
     "h": "05:30",
     "l": "Anki matinal",
-    "c": "Jour off de sport : une heure de cartes de dentaire, deux Pomodoros 25 + 5. Toutes les échéances, puis les cartes des matières faibles. Le 2 janvier, la fin de la phase Español, ce créneau passe aux projets comme les autres — la file se vide alors dans Anki 1 et Anki 2."
+    "c": "Jour off de sport : une heure de cartes de dentaire, deux Pomodoros 25 + 5. Toutes les échéances, puis les cartes des matières faibles. Le 2 janvier, ce créneau passe aux projets comme les autres — la file se vide alors dans Anki 1 et Anki 2."
    },
    {
     "h": "06:30",
@@ -47,7 +47,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
    },
    {
     "h": "12:40",
@@ -321,21 +321,6 @@
     "icon": "🧺"
    },
    {
-    "id": "core-es-conversacion",
-    "label": "30 min en espagnol avec un natif",
-    "icon": "🗣️"
-   },
-   {
-    "id": "core-es-formulas",
-    "label": "Les dix formules du jour",
-    "icon": "💬"
-   },
-   {
-    "id": "core-es-lectura",
-    "label": "20 pages lues en espagnol",
-    "icon": "📖"
-   },
-   {
     "id": "core-shampoing",
     "label": "Shampoing",
     "icon": "🧴"
@@ -360,9 +345,6 @@
   "attente": [],
   "doses": {
    "core-etirements": "5 min",
-   "core-es-lectura": "20 pages",
-   "core-es-formulas": "dix formules",
-   "core-es-conversacion": "30 min",
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
@@ -505,7 +487,7 @@
    {
     "h": "07:00",
     "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, bas complet (squat), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, le second bas et les bras, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Squat et développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
+    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
    },
    {
     "h": "07:55",
@@ -540,7 +522,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
    },
    {
     "h": "12:40",
@@ -600,7 +582,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -808,21 +790,6 @@
     "icon": "🍽️"
    },
    {
-    "id": "core-es-conversacion",
-    "label": "30 min en espagnol avec un natif",
-    "icon": "🗣️"
-   },
-   {
-    "id": "core-es-formulas",
-    "label": "Les dix formules du jour",
-    "icon": "💬"
-   },
-   {
-    "id": "core-es-lectura",
-    "label": "20 pages lues en espagnol",
-    "icon": "📖"
-   },
-   {
     "id": "core-shampoing",
     "label": "Shampoing",
     "icon": "🧴"
@@ -842,9 +809,6 @@
   "attente": [],
   "doses": {
    "core-etirements": "5 min",
-   "core-es-lectura": "20 pages",
-   "core-es-formulas": "dix formules",
-   "core-es-conversacion": "30 min",
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
@@ -1037,7 +1001,7 @@
    {
     "h": "16:00",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
    },
    {
     "h": "17:00",
@@ -1294,21 +1258,6 @@
     "icon": "🧺"
    },
    {
-    "id": "core-es-conversacion",
-    "label": "30 min en espagnol avec un natif",
-    "icon": "🗣️"
-   },
-   {
-    "id": "core-es-formulas",
-    "label": "Les dix formules du jour",
-    "icon": "💬"
-   },
-   {
-    "id": "core-es-lectura",
-    "label": "20 pages lues en espagnol",
-    "icon": "📖"
-   },
-   {
     "id": "core-serviette-visage",
     "label": "Serviette de visage changée",
     "icon": "🧼"
@@ -1338,9 +1287,6 @@
   "attente": [],
   "doses": {
    "core-etirements": "5 min",
-   "core-es-lectura": "20 pages",
-   "core-es-formulas": "dix formules",
-   "core-es-conversacion": "30 min",
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
@@ -1483,7 +1429,7 @@
    {
     "h": "07:00",
     "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, bas complet (squat), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, le second bas et les bras, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Squat et développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
+    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
    },
    {
     "h": "07:55",
@@ -1518,7 +1464,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
    },
    {
     "h": "12:40",
@@ -1578,7 +1524,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -1786,21 +1732,6 @@
     "icon": "🍽️"
    },
    {
-    "id": "core-es-conversacion",
-    "label": "30 min en espagnol avec un natif",
-    "icon": "🗣️"
-   },
-   {
-    "id": "core-es-formulas",
-    "label": "Les dix formules du jour",
-    "icon": "💬"
-   },
-   {
-    "id": "core-es-lectura",
-    "label": "20 pages lues en espagnol",
-    "icon": "📖"
-   },
-   {
     "id": "core-shampoing",
     "label": "Shampoing",
     "icon": "🧴"
@@ -1820,9 +1751,6 @@
   "attente": [],
   "doses": {
    "core-etirements": "5 min",
-   "core-es-lectura": "20 pages",
-   "core-es-formulas": "dix formules",
-   "core-es-conversacion": "30 min",
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
@@ -2000,7 +1928,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
    },
    {
     "h": "13:15",
@@ -2060,7 +1988,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -2289,21 +2217,6 @@
     "icon": "🧺"
    },
    {
-    "id": "core-es-conversacion",
-    "label": "30 min en espagnol avec un natif",
-    "icon": "🗣️"
-   },
-   {
-    "id": "core-es-formulas",
-    "label": "Les dix formules du jour",
-    "icon": "💬"
-   },
-   {
-    "id": "core-es-lectura",
-    "label": "20 pages lues en espagnol",
-    "icon": "📖"
-   },
-   {
     "id": "core-serviette-visage",
     "label": "Serviette de visage changée",
     "icon": "🧼"
@@ -2328,9 +2241,6 @@
   "attente": [],
   "doses": {
    "core-etirements": "5 min",
-   "core-es-lectura": "20 pages",
-   "core-es-formulas": "dix formules",
-   "core-es-conversacion": "30 min",
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
@@ -2473,7 +2383,7 @@
    {
     "h": "07:00",
     "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, bas complet (squat), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, le second bas et les bras, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Squat et développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
+    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
    },
    {
     "h": "07:55",
@@ -2503,7 +2413,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux). Pendant que ça chauffe : tes dix formules du jour (Anki, paquet Español)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
    },
    {
     "h": "13:10",
@@ -2553,7 +2463,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -2790,21 +2700,6 @@
     "icon": "🍽️"
    },
    {
-    "id": "core-es-conversacion",
-    "label": "30 min en espagnol avec un natif",
-    "icon": "🗣️"
-   },
-   {
-    "id": "core-es-formulas",
-    "label": "Les dix formules du jour",
-    "icon": "💬"
-   },
-   {
-    "id": "core-es-lectura",
-    "label": "20 pages lues en espagnol",
-    "icon": "📖"
-   },
-   {
     "id": "core-shampoing",
     "label": "Shampoing",
     "icon": "🧴"
@@ -2824,9 +2719,6 @@
   "attente": [],
   "doses": {
    "core-etirements": "5 min",
-   "core-es-lectura": "20 pages",
-   "core-es-formulas": "dix formules",
-   "core-es-conversacion": "30 min",
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
@@ -2999,7 +2891,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "Un repas frais, le dimanche (la boîte du mardi aurait cinq jours), vingt minutes : 125 g de pâtes dans une grande casserole d'eau bouillante salée, le temps du paquet ; pendant ce temps, 80 g de brocoli surgelé à la poêle, 7 min à couvert, puis 3 œufs au plat ou brouillés dans 10 ml d'huile. 10 ml d'huile d'olive crue sur les pâtes, sel iodé, épices. Pendant que ça cuit : tes dix formules du jour (Anki, paquet Español)."
+    "c": "Un repas frais, le dimanche (la boîte du mardi aurait cinq jours), vingt minutes : 125 g de pâtes dans une grande casserole d'eau bouillante salée, le temps du paquet ; pendant ce temps, 80 g de brocoli surgelé à la poêle, 7 min à couvert, puis 3 œufs au plat ou brouillés dans 10 ml d'huile. 10 ml d'huile d'olive crue sur les pâtes, sel iodé, épices."
    },
    {
     "h": "13:10",
@@ -3014,7 +2906,7 @@
    {
     "h": "14:30",
     "l": "🍲 Batch cooking de la semaine",
-    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — la couette dans un second sac : la grande machine de la laverie, le programme de son étiquette, puis un séchage long, compte 8 à 10 € de plus — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Tes 20 pages en espagnol pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
+    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — la couette dans un second sac : la grande machine de la laverie, le programme de son étiquette, puis un séchage long, compte 8 à 10 € de plus — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Un livre papier pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
    },
    {
     "h": "16:30",
@@ -3049,7 +2941,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Tes vingt pages en espagnol, sur papier."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -3425,21 +3317,6 @@
     "icon": "🍽️"
    },
    {
-    "id": "core-es-conversacion",
-    "label": "30 min en espagnol avec un natif",
-    "icon": "🗣️"
-   },
-   {
-    "id": "core-es-formulas",
-    "label": "Les dix formules du jour",
-    "icon": "💬"
-   },
-   {
-    "id": "core-es-lectura",
-    "label": "20 pages lues en espagnol",
-    "icon": "📖"
-   },
-   {
     "id": "core-pesee-dim",
     "label": "Pesée, à jeun",
     "icon": "⚖️"
@@ -3504,9 +3381,6 @@
   "attente": [],
   "doses": {
    "core-etirements": "5 min",
-   "core-es-lectura": "20 pages",
-   "core-es-formulas": "dix formules",
-   "core-es-conversacion": "30 min",
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {

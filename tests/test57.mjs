@@ -41,7 +41,12 @@ const texte = (fr, sel) => fr.evaluate(s => (document.querySelector(s) || {inner
 /* 30 novembre : jour 1 au mercredi 2 decembre -- le mardi 1er est avant le programme ; le mardi 8 est ferie (une grille sans
    cours, une autre cible du jour) : le mardi de reference passe au 15, et la fenetre des deux semaines qui le precedent
    (du lundi 30 novembre au dimanche 13 decembre) ne compte que les jours du programme, du mercredi 2 au dimanche 13. */
-const MARDI29 = '2026-12-15T10:00:00+01:00';   /* 31 octobre : jour 1 au dimanche 1er novembre -- le premier mardi dont les quatorze jours d'avant sont tous dans le programme */
+/* 8 decembre : la montee repart le mercredi 9 (« on commence tout demain ») -- le mardi 15 est au palier 3 : 80 % de la
+   grille (4 h 25 et non 5 h 31), et pas de proposition de charge pendant la montee (elle monte deja par paliers). Le mardi
+   de reference passe au 22, premier mardi sur la grille entiere (elle revient le vendredi 18) : meme grille que le 15,
+   5 h 31 (le mardi 29 en porte une autre, 5 h 46). La fenetre des deux semaines qui le precedent (du lundi 7 au dimanche
+   20) ne compte que les jours ou quelque chose est du, du mercredi 9 au dimanche 20. */
+const MARDI29 = '2026-12-22T10:00:00+01:00';   /* 31 octobre : jour 1 au dimanche 1er novembre -- le premier mardi dont les quatorze jours d'avant sont tous dans le programme */
 function sessionsMoitieDu(jours){
   const out = [];
   jours.forEach((iso, i) => {
@@ -63,7 +68,11 @@ function sessionsMoitie(){
   /* 4 decembre : la montee par paliers repart le samedi 5 -- du mercredi 2 au vendredi 4 rien n'est prevu (une session ces
      jours-la gonflerait la fidelite d'une semaine qui ne les compte pas) : les sessions vont du samedi 5 au lundi 14.
      ≈ 45 % la premiere semaine (357 min prevues les 5 et 6), ≈ 32 % la seconde (1 743 min du 7 au 13). */
-  const jours = ['2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
+  /* 8 decembre : la montee repart le mercredi 9 -- du mercredi 2 au mardi 8 rien n'est prevu (une session ces jours-la
+     gonflerait la fidelite d'une semaine qui ne les compte pas) : les sessions vont du mercredi 9 au lundi 21, la veille
+     du mardi 22. L'heure d'etude par jour (les projets n'ont plus de minuteur : ils ne comptent pas) fait 34 % la
+     premiere semaine (895 min prevues du 9 au 13, 300 faites), 19 % la seconde (2 174 min du 14 au 20, 420 faites). */
+  const jours = ['2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20','2026-12-21'];
   jours.forEach((iso, i) => {
     const t0 = new Date(iso + 'T07:20:00+01:00').getTime();
     /* 1er décembre, le crescendo : du 2 au 13, la cible est le plancher du palier (40, 60, 80 % de la grille) -- 2 h 30 par
@@ -92,11 +101,12 @@ console.log('\n== 210) Deux semaines à ~50 % : la proposition apparaît dans le
   await fr.evaluate(() => document.querySelector('[data-plan-charge-oui]').click());
   await page.waitForTimeout(250);
   const ch = await local(fr, 'batcave-charge');
-  ok(ch && ch.facteur === 0.8 && ch.depuis === '2026-12-15' && ch.jusqua === '2026-12-28', 'charge réduite de 20 % pendant deux semaines, du 15 au 28 déc. (' + JSON.stringify(ch) + ')');
+  /* 8 decembre : la montee repart le mercredi 9 -- acceptee le mardi 22, la reduction court quatorze jours, jusqu'au lundi 4 janvier */
+  ok(ch && ch.facteur === 0.8 && ch.depuis === '2026-12-22' && ch.jusqua === '2027-01-04', 'charge réduite de 20 % pendant deux semaines, du 22 déc. au 4 janv. (' + JSON.stringify(ch) + ')');
   const temps2 = await texte(fr, '#dash-temps');
   ok(/\/ 4 h 2[45]/.test(temps2), 'après : cible du jour réduite de 20 % (≈ 4 h 25 au lieu de 5 h 31) (' + temps2.slice(0, 50) + ')');
   const sem = await texte(fr, '#dash-semaine');
-  ok(/Charge réduite de 20 % jusqu'au 28 déc\./.test(sem), 'la note de la semaine le dit : ' + sem.slice(0, 60));
+  ok(/Charge réduite de 20 % jusqu'au 04 janv\./.test(sem), 'la note de la semaine le dit : ' + sem.slice(0, 60));
   const objApres = await fr.evaluate(() => { document.querySelector('.nav-btn[data-page="objectifs"]').click(); const r = [...document.querySelectorAll('#obj-liste .obj-row')].find(x => /^Révision/.test(x.innerText)); return r ? r.innerText.replace(/\s+/g,' ') : ''; });
   const attenduApres = Number((objApres.match(/attendu ([\d,]+)/) || ['', '0'])[1].replace(',', '.'));
   ok(attenduAvant > 0 && attenduApres < attenduAvant, 'le rythme attendu de l\'objectif Révision baisse (' + attenduAvant + ' → ' + attenduApres + ' h), la cible du mois ne bouge pas');
@@ -110,7 +120,8 @@ console.log('\n== 211) Refuser : plus proposé cette semaine ; sans aucune sessi
   await fr.evaluate(() => document.querySelector('[data-plan-charge-non]').click());
   await page.waitForTimeout(200);
   const ch = await local(fr, 'batcave-charge');
-  ok(ch && ch.refus === '2026-12-14', 'le refus est noté pour la semaine du 14 déc. (' + JSON.stringify(ch) + ')');
+  /* 8 decembre : la montee repart le mercredi 9 -- refusee le mardi 22, la proposition est ecartee pour la semaine du lundi 21 */
+  ok(ch && ch.refus === '2026-12-21', 'le refus est noté pour la semaine du 21 déc. (' + JSON.stringify(ch) + ')');
   ok(!/réduire la cible du jour/.test(await texte(fr, '#dash-plan')), 'et la proposition disparaît');
   ok(/\/ 5 h 31/.test(await texte(fr, '#dash-temps')), 'la cible reste à 5 h 31');
   await ctx.close();
@@ -122,10 +133,12 @@ console.log('\n== 211) Refuser : plus proposé cette semaine ; sans aucune sessi
 console.log('\n== 212) La réduction se termine toute seule ==');
 {
   /* 30 novembre : le mardi 1er est avant le jour 1 (aucune cible) -- le mardi 15, au lendemain d'une reduction du 1er au 14 */
-  const { ctx, fr } = await ouvrir('2026-12-15T10:00:00+01:00', {'batcave-charge': {facteur:0.8, depuis:'2026-12-01', jusqua:'2026-12-14', motif:'test'}});
+  /* 8 decembre : la montee repart le mercredi 9 -- le mardi 15 est au palier 3 (4 h 25, quelle que soit la reduction) : le
+     mardi 22, sur la grille entiere, au lendemain d'une reduction du 8 au 21 */
+  const { ctx, fr } = await ouvrir('2026-12-22T10:00:00+01:00', {'batcave-charge': {facteur:0.8, depuis:'2026-12-08', jusqua:'2026-12-21', motif:'test'}});
   /* 30 octobre : la salle a 07:00 -- le mardi 10 novembre perd la demi-heure du trajet (5 h 40 -> 5 h 11). */
   /* 30 octobre : plus de piscine -- « Clore le cours » du mardi reprend ses quarante minutes (5 h 11 -> 5 h 31). */
-  ok(/\/ 5 h 31/.test(await texte(fr, '#dash-temps')), 'le 15 décembre, la veille passée : cible de nouveau pleine, 5 h 31 (salle à 07:00, plus de piscine)');
+  ok(/\/ 5 h 31/.test(await texte(fr, '#dash-temps')), 'le 22 décembre, la veille passée : cible de nouveau pleine, 5 h 31 (salle à 07:00, plus de piscine)');
   ok(!/Charge réduite/.test(await texte(fr, '#dash-semaine')), 'plus de mention de charge réduite');
   await ctx.close();
 }
@@ -148,7 +161,11 @@ console.log('\n== 213) Relevé OBJECTIF dans la barre ==');
      a peine de commencer (« dans les clous », trop tot pour juger). On lit le vendredi 11 a 10:00 : des sessions les 5, 6
      et 7 (2 h 30 par jour), puis plus rien -- 7,5 h faites pour ≈ 13,8 h attendues (les planchers du 5 au 10 et le matin
      du 11) : en retard. */
-  const { ctx, fr } = await ouvrir('2026-12-11T10:00:00+01:00', {'batcave-sessions': sessionsMoitieDu(['2026-12-05','2026-12-06','2026-12-07'])});
+  /* 8 decembre : la montee repart le mercredi 9 -- du 2 au 8 rien n'est du, et le vendredi 11 a 10:00 les sessions depassent
+     encore les planchers (« mois dans les clous »). On lit le mardi 15 a 10:00 : des sessions les 9, 10 et 11 (2 h 30 par
+     jour), puis plus rien -- 7,5 h faites pour 13,1 h attendues (les planchers du 9 au 14 et le matin du 15), et aucune
+     des deux seances de salle qui comptent deja (samedi 12, lundi 14 : 1,8 attendue) : en retard. */
+  const { ctx, fr } = await ouvrir('2026-12-15T10:00:00+01:00', {'batcave-sessions': sessionsMoitieDu(['2026-12-09','2026-12-10','2026-12-11'])});
   const r = await fr.evaluate(() => ({ txt: document.querySelector('#bc-objectif .v').textContent, titre: document.querySelector('#bc-objectif .v').title }));
   /* Lot 42 : le relevé ne montre plus un écart négatif nu (« Révision −90,7 h »), qui ne
      dit pas quoi faire, mais le réel sur l'attendu du jour. */

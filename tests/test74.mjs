@@ -151,20 +151,21 @@ console.log('\n== 308) La copie vierge : revenir exactement au 21, premier jour 
   /* 4 octobre : le jour 1 passe au lundi 5 octobre. 12 octobre : au mardi 13. 14 octobre : au jeudi 15. 15 octobre : au vendredi 16. 16 octobre : au samedi 17. */
   /* 4 décembre : la copie se prend le matin du DÉPART (la montée, le samedi 5), plus le jour 1 du calendrier (le mercredi 2) :
      le guide et la liste « une fois » la placent samedi au réveil */
+  /* 8 décembre : la montée repart le mercredi 9 -- la copie se prend le matin du mercredi 9 ; la veille est le mardi 8 */
   {
-    const tot = await ouvrir('2026-12-04T10:00:00+01:00');
+    const tot = await ouvrir('2026-12-08T10:00:00+01:00');
     const planTot = await tot.fr.evaluate(() => document.getElementById('dash-plan').innerText);
-    ok(!/Copie vierge à/.test(planTot), 'le vendredi 4, avant le départ, le plan ne la réclame pas encore');
+    ok(!/Copie vierge à/.test(planTot), 'le mardi 8, avant le départ, le plan ne la réclame pas encore');
     await tot.ctx.close();
   }
-  const { ctx, fr, page } = await ouvrir('2026-12-05T07:20:00+01:00');   /* 4 décembre : le départ au samedi 5. 30 novembre : au mercredi 2 decembre (« decale. », reverrouille). 26 novembre : au samedi 28 (« une derniere fois », verrouille). 24 novembre : au mardi 24 (verrouille). 19 novembre : au vendredi 20. 18 novembre : au jeudi 19. 15 novembre : au lundi 16. 13 novembre : au samedi 14. 12 novembre : au vendredi 13. 11 novembre : au jeudi 12. 31 octobre : au dimanche 1er novembre. 19 octobre : au mardi 20. 21 octobre : au mercredi 21, lever 07:15, puis au jeudi 22, lever 06:45 */
+  const { ctx, fr, page } = await ouvrir('2026-12-09T07:20:00+01:00');   /* 8 décembre : le départ au mercredi 9. 4 décembre : le départ au samedi 5. 30 novembre : au mercredi 2 decembre (« decale. », reverrouille). 26 novembre : au samedi 28 (« une derniere fois », verrouille). 24 novembre : au mardi 24 (verrouille). 19 novembre : au vendredi 20. 18 novembre : au jeudi 19. 15 novembre : au lundi 16. 13 novembre : au samedi 14. 12 novembre : au vendredi 13. 11 novembre : au jeudi 12. 31 octobre : au dimanche 1er novembre. 19 octobre : au mardi 20. 21 octobre : au mercredi 21, lever 07:15, puis au jeudi 22, lever 06:45 */
   const item = await fr.evaluate(() => [...document.querySelectorAll('#dash-plan li')].map(l => l.innerText).join(' | '));
-  ok(/Copie vierge à prendre/.test(item), 'le samedi 5 décembre, le départ, le plan du jour la réclame avant la première saisie');
+  ok(/Copie vierge à prendre/.test(item), 'le mercredi 9 décembre, le départ, le plan du jour la réclame avant la première saisie');
 
   await fr.evaluate(() => document.querySelector('[data-plan-vierge]').click());
   await page.waitForTimeout(400);
   const v = await local(fr, 'batcave-copie-vierge');
-  ok(v && v.date === '2026-12-05' && v.n > 0, 'copie prise : ' + (v && v.n) + ' entrées, état du ' + (v && v.date));
+  ok(v && v.date === '2026-12-09' && v.n > 0, 'copie prise : ' + (v && v.n) + ' entrées, état du ' + (v && v.date));
   ok(v && !v.data['batcave-copie-vierge'], 'la copie ne se contient jamais elle-même');
   const item2 = await fr.evaluate(() => [...document.querySelectorAll('#dash-plan li')].map(l => l.innerText).join(' | '));
   ok(!/Copie vierge à prendre/.test(item2), 'une fois prise, le rappel disparaît du plan');
@@ -174,15 +175,15 @@ console.log('\n== 308) La copie vierge : revenir exactement au 21, premier jour 
 console.log('\n== 308 bis) Une copie d\'un ancien départ (la sienne, du 22 septembre) : le jour 1 la fait refaire ==');
 {
   const ancienne = {'batcave-copie-vierge': {date:'2026-09-22', pris:'2026-09-22T18:46:59.448Z', n: 79, data:{'batcave-poids':[{date:'2026-09-20', valeur:64}]}}};
-  const avant = await ouvrir('2026-12-04T21:00:00+01:00', ancienne);   /* 4 décembre : la veille du départ est le vendredi 4 (30 novembre : la veille du jour 1 était le mardi 1er) */
+  const avant = await ouvrir('2026-12-08T21:00:00+01:00', ancienne);   /* 8 décembre : la montée repart le mercredi 9 -- la veille du départ est le mardi 8 (4 décembre : le vendredi 4 ; 30 novembre : la veille du jour 1 était le mardi 1er) */
   const etat0 = await avant.fr.evaluate(() => { document.querySelector('.backup-trigger').click(); return document.getElementById('vierge-etat').textContent; });
-  ok(/prise avant le départ/.test(etat0) && /0?5 déc/.test(etat0), 'la veille, le panneau dit qu\'elle date d\'avant le départ (' + etat0.slice(0, 110) + ')');
+  ok(/prise avant le départ/.test(etat0) && /0?9 déc/.test(etat0), 'la veille, le panneau dit qu\'elle date d\'avant le départ (' + etat0.slice(0, 110) + ')');
   const plan0 = await avant.fr.evaluate(() => document.getElementById('dash-plan').innerText);
   ok(!/Copie vierge à/.test(plan0), 'et le plan de la veille n\'en parle pas encore');
   await avant.ctx.close();
-  const { ctx, fr, page } = await ouvrir('2026-12-05T05:22:00+01:00', ancienne);
+  const { ctx, fr, page } = await ouvrir('2026-12-09T05:22:00+01:00', ancienne);   /* 8 décembre : le réveil du départ, le mercredi 9 */
   const item = await fr.evaluate(() => [...document.querySelectorAll('#dash-plan li')].map(l => l.innerText).join(' | '));
-  ok(/Copie vierge à refaire — celle du 22 sept/.test(item), 'le samedi 5 au réveil, le plan la fait refaire : ' + ((item.match(/Copie vierge[^|]*/) || [''])[0]).slice(0, 110));
+  ok(/Copie vierge à refaire — celle du 22 sept/.test(item), 'le mercredi 9 au réveil, le plan la fait refaire : ' + ((item.match(/Copie vierge[^|]*/) || [''])[0]).slice(0, 110));
   await fr.evaluate(() => document.querySelector('[data-plan-vierge]').click());
   await page.waitForTimeout(300);
   const q = await fr.evaluate(() => document.getElementById('ask-msg').textContent);
@@ -190,7 +191,7 @@ console.log('\n== 308 bis) Une copie d\'un ancien départ (la sienne, du 22 sept
   await fr.evaluate(() => document.getElementById('ask-ok').click());
   await page.waitForTimeout(400);
   const v = await local(fr, 'batcave-copie-vierge');
-  ok(v && v.date === '2026-12-05', 'la copie est celle du samedi 5 (' + (v && v.date) + ')');
+  ok(v && v.date === '2026-12-09', 'la copie est celle du mercredi 9 (' + (v && v.date) + ')');
   const item2 = await fr.evaluate(() => [...document.querySelectorAll('#dash-plan li')].map(l => l.innerText).join(' | '));
   ok(!/Copie vierge à/.test(item2), 'puis le rappel disparaît');
   await ctx.close();
@@ -198,12 +199,13 @@ console.log('\n== 308 bis) Une copie d\'un ancien départ (la sienne, du 22 sept
 
 console.log('\n== 309) La copie vierge survit à un nouveau départ ==');
 {
-  const { ctx, fr } = await ouvrir('2026-12-06T09:00:00+01:00',
-    {'batcave-copie-vierge': {date:'2026-12-05', pris:'2026-12-05T04:20:00.000Z', n: 3, data:{'batcave-poids':[{date:'2026-12-05', valeur:64}]}}});   /* 30 novembre : le jour 1 au mercredi 2 decembre (26 novembre : au samedi 28 ; 24 novembre : au mardi 24) */
+  /* 8 décembre : la montée repart le mercredi 9 -- la copie du départ est celle du mercredi 9, relue le lendemain (jeudi 10) */
+  const { ctx, fr } = await ouvrir('2026-12-10T09:00:00+01:00',
+    {'batcave-copie-vierge': {date:'2026-12-09', pris:'2026-12-09T04:20:00.000Z', n: 3, data:{'batcave-poids':[{date:'2026-12-09', valeur:64}]}}});   /* 30 novembre : le jour 1 au mercredi 2 decembre (26 novembre : au samedi 28 ; 24 novembre : au mardi 24) */
   const garde = await fr.evaluate(() => window.__bcReinitGarder ? window.__bcReinitGarder('batcave-copie-vierge') : null);
   ok(garde === true, '« Remettre à zéro » ne l\'efface pas — sinon elle ne protège de rien');
   const etat = await fr.evaluate(() => { document.querySelector('.backup-trigger').click(); return document.getElementById('vierge-etat').textContent; });
-  ok(/0?5 déc/.test(etat) && /état du départ/.test(etat), 'le panneau reconnaît une copie prise le matin du départ (' + etat.slice(0, 80) + ')');
+  ok(/0?9 déc/.test(etat) && /état du départ/.test(etat), 'le panneau reconnaît une copie prise le matin du départ (' + etat.slice(0, 80) + ')');
   const boutons = await fr.evaluate(() => ({ restaurer: !document.getElementById('vierge-restaurer').hidden,
                                              prendre: document.getElementById('vierge-prendre').textContent }));
   ok(boutons.restaurer && /Remplacer/.test(boutons.prendre), 'le retour est proposé, et reprendre une copie dit clairement qu\'on remplace');

@@ -12,17 +12,33 @@ python3 outils/semaine/build_guide.py
 - Les mêmes jours sont écrits dans `batcave.html` (bloc `#journees-guide`) : c'est l'onglet « Ma journée » de la
   Batcave. Chaque jour y porte la grille d'où il a été écrit (`sig`) ; la Batcave prévient si la sienne a changé depuis.
   Après toute ré-extraction, relancer `build_guide.py` puis republier la Batcave.
-- Depuis le 30 novembre (« on décale le premier jour de la batcave et de tout tout tout le mercredi », puis « décale. »
-  après le rappel du verrou), le guide commence le **mercredi 2 décembre**, le jour 1. Le verrou qu'il avait demandé le 24
+- Depuis le 8 décembre (« on commence tout demain », après une nuit décalée : couché à 6 h, levé à 17 h, puis une nuit
+  blanche pour se recaler d'un coup), le guide commence le **mercredi 9 décembre** (`JOUR_1`) : c'est la montée par
+  paliers qui repart (palier 1 du 9 au 11, palier 2 du 12 au 14, palier 3 du 15 au 17, la grille entière le vendredi
+  18). Le jour 1 de la Batcave ne bouge pas : il reste le mercredi 2 décembre (son verrou). `SEMAINES` part de la semaine
+  du 7 décembre, dont il ne reste que mercredi → dimanche ; `semaines/2026-11-30.json` reste là comme archive. Le
+  mercredi 9 suit la nuit blanche (`NUIT_BLANCHE`) : pas de sieste, pas de tatami, et la ligne « Au lit à 21:00 » à la
+  place de la lecture, du brossage et du coucher. La première séance de salle est le mercredi 9 à 10:30, dans le créneau
+  du JJB (`PREMIERE_SALLE`, la séance de référence ; `SEANCES_DATEES` dans la Batcave), suivie des courses et du batch de
+  12:20 ; le jeudi 10 est un repos (vingt minutes de marche à 06:40). Le premier JJB depuis la pause est le vendredi 11
+  (`PREMIER_JJB` : la licence et décembre au club). Le programme depuis le 8 décembre au soir : le haut du corps lundi,
+  jeudi et samedi, les jambes aux machines le mardi (`SEANCE`).
+  Les photos du point de départ restent ancrées au dimanche 6 (`PREMIERES_PHOTOS`) ; le dimanche 13 les rappelle si
+  elles n'ont pas été prises (`RATTRAPAGE_PHOTOS`). Le rattrapage (`outils/rattrapage`) remplit les blocs d'étude du 9
+  décembre au vendredi 1er janvier (24 jours ; le 9 : Anatomía 7 puis 8). Le premier retest suit la première séance : il passe du lundi 28
+  décembre au lundi 4 janvier (`RETESTS`). L'espagnol s'arrête le mardi 8 décembre au soir (`ES_FIN`, « je ferai ça au
+  S2 ») : ses blocs vont à la boutique dès le 9, ses trois cases et l'épreuve du dimanche sont en pause jusqu'au 24
+  janvier (`ES_PAUSE` dans la Batcave), et `CHAQUE_JOUR` ne les liste plus ;
+  `prec`/`suiv` traversent les semaines (`PAR_ISO`).
+- Avant, depuis le 30 novembre (« on décale le premier jour de la batcave et de tout tout tout le mercredi », puis « décale. »
+  après le rappel du verrou), le guide commençait le **mercredi 2 décembre**, le jour 1. Le verrou qu'il avait demandé le 24
   (« Oui, verrouille-le ») a été levé par lui le 26 (« une dernière fois »), puis le 30, malade le week-end, en le sachant ;
   il est **reposé** : s'il redemande de décaler, on lui rappelle le verrou et la ligne du jour ; c'est lui qui tranche.
-  `SEMAINES` part de la semaine du 30 novembre ; `build_guide.py` n'en garde que mercredi → dimanche (`JOUR_1`). Le jour 1
-  est le premier JJB depuis la pause (la licence et décembre au club ; malade, pas de tatami). La première séance de
-  salle est le jeudi 3 (`PREMIERE_SALLE`) : sa ligne dit la séance de référence ; les photos du point de départ sont le
-  dimanche 6 (`PREMIERES_PHOTOS`, l'ancre du dimanche) ; le premier retest le lundi 28 décembre (`RETESTS`). Le mois
-  d'espagnol finit le vendredi 1er janvier (`ES_FIN`), l'e-commerce commence le samedi 2. Les boîtes de mercredi à
-  samedi viennent du batch du mardi 1er ; sans lui, le déjeuner et le dîner du jour 1 disent quoi manger. Le rattrapage
-  (`outils/rattrapage`) remplit les blocs d'étude du 2 au 25 décembre (le jour 1 : le cuestionario 3 et les láminas 3
+  `SEMAINES` partait de la semaine du 30 novembre ; `build_guide.py` n'en gardait que mercredi → dimanche. Le jour 1
+  était le premier JJB depuis la pause (la licence et décembre au club ; malade, pas de tatami). La première séance de
+  salle était le jeudi 3 (`PREMIERE_SALLE`) ; les photos du point de départ, le dimanche 6 (`PREMIERES_PHOTOS`, l'ancre du
+  dimanche). Les boîtes de mercredi à samedi venaient du batch du mardi 1er ; sans lui, le déjeuner et le dîner du jour 1
+  disaient quoi manger. Le rattrapage (`outils/rattrapage`) remplissait les blocs d'étude du 2 au 25 décembre (le jour 1 : le cuestionario 3 et les láminas 3
   d'Anatomía de 17:30, toute la matinée) ; `prec`/`suiv` traversent les semaines (`PAR_ISO`). Avant : le samedi 28
   novembre (26 novembre), le mardi 24 (verrouillé le 24), le vendredi 20, le jeudi 19, le lundi 16 — `build11.py` et
   `build16.py` ne servent plus qu'aux deux pages d'origine.

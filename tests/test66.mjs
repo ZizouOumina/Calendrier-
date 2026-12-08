@@ -108,7 +108,9 @@ console.log('\n== 252) Mode partiels : J-7 avant le premier examen, jusqu\'au de
   ok(g.includes('07:00 Sport'), 'le sport du mardi reste à sa place (07:00, à la salle) : les séances ne bougent pas');
   /* Regime combat : depuis le 1er octobre, plus de Muay Thai -- un mardi sans cours finit comme les autres jours, diner 19:00, coucher 21:35. */
   /* 12 octobre : jusqu'au 12 novembre, la phase Español renomme les blocs de projet de l'apres-midi libere. */
-  ok(g.includes('13:00 Lire') && g.includes('15:00 Español · hablar') && g.includes('17:00 Réexpliquer') && g.includes('19:00 Dîner') && !g.some(x => /Muay Thai|club/i.test(x)) && g.includes('21:35 Coucher'),
+  /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le 15 décembre, la période « boutique » --
+     le bloc de 15:00 est un bloc de projets */
+  ok(g.includes('13:00 Lire') && g.includes('15:00 Projets perso 4') && g.includes('17:00 Réexpliquer') && g.includes('19:00 Dîner') && !g.some(x => /Muay Thai|club/i.test(x)) && g.includes('21:35 Coucher'),
      'l\'après-midi libérée comme un jour sans cours : Lire, projets, Réexpliquer, dîner 19:00, pas de Muay Thai, coucher 21:35 (' + g.filter(x => /^1[3-9]|^2/.test(x)).join(' · ') + ')');
   ok(!g.some(x => /ciblée|Fiches de synthèse/.test(x)), 'aucun bloc « ciblé » : la grille de partiels n\'existe plus');
   const gl = await grille(fr, 'monday', '2026-11-23');
@@ -163,7 +165,8 @@ console.log('\n== 253) Jour d\'examen et veille ==');
   const jour1 = await fr.evaluate(() => ({ p: window.__bcPeriode('2026-12-18'), g: window.__bcGrille('friday', '2026-12-18').map(b => b[1]) }));
   /* 7 novembre : apres les partiels, c'est le mois d'espagnol repris qui reprend (jusqu'au 8 decembre) */
   /* 26 novembre : le mois repris court jusqu'au dimanche 27 decembre -- le vendredi 11, lendemain du dernier examen, les cours reviennent. */
-  ok(jour1.p && jour1.p.id === 'es-1-reprise' && jour1.g.some(x => /Español · escribir largo/.test(x)) && jour1.g.includes('Cours'), 'le vendredi 18 : fin des partiels, le mois d\'espagnol reprend (vendredi 05:30 : escribir largo) et les cours reviennent');
+  /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- après les partiels, c'est la période « boutique » (le matinal du vendredi aux projets) */
+  ok(jour1.p && jour1.p.id === 'boutique-1' && jour1.g.includes('Projets perso matinal') && !jour1.g.some(x => /Español/.test(x)) && jour1.g.includes('Cours'), 'le vendredi 18 : fin des partiels, la période boutique (vendredi 05:30 : le matinal aux projets) et les cours reviennent');
   await ctx.close();
 }
 

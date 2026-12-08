@@ -47,7 +47,9 @@ console.log('\n== tours : moitie deux semaines, puis complet ==');
    sont a moitie, le jeudi 17 a tours complets. Une seance du samedi 28 (avant le programme) ne compterait plus : la
    premiere seance faite est cherchee a partir du depart. */
 const PREMIERE = {'batcave-sport-log': [{id:'p0', date:'2026-12-03', type:'Haut lourd', exo:'Développé couché barre', series:[6,6], charge:40, unite:'reps'}]};
-for (const [q, attendu, moitie] of [['2026-12-03T05:35:00+01:00',2,true],['2026-12-10T05:35:00+01:00',2,true],['2026-12-17T05:35:00+01:00',3,false]]) {   /* 15 octobre : le jeudi 15 est avant le jour 1. 19 octobre : jour 1 au mardi 20, semaines 1-2 du 19 octobre au 1er novembre. 21 octobre : la muscu commence le lundi 26, ses deux semaines a moitie vont jusqu'au 8 novembre */
+/* 8 décembre, 22:50 : le jeudi 10 est un repos daté (SEANCES_DATEES : sa première séance est le mercredi 9) -- le lundi 14, le Haut
+   volume (les tractions en tête), est encore à moitié */
+for (const [q, attendu, moitie] of [['2026-12-03T05:35:00+01:00',2,true],['2026-12-14T05:35:00+01:00',2,true],['2026-12-17T05:35:00+01:00',3,false]]) {   /* 15 octobre : le jeudi 15 est avant le jour 1. 19 octobre : jour 1 au mardi 20, semaines 1-2 du 19 octobre au 1er novembre. 21 octobre : la muscu commence le lundi 26, ses deux semaines a moitie vont jusqu'au 8 novembre */
   const d = q.slice(0, 10);
   const {ctx, fr} = await jour(q, PREMIERE);
   const t = await fr.evaluate(()=>{const c=document.getElementById('dash-sport'); return c?c.innerText.replace(/\s+/g,' '):'';});

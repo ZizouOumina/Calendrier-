@@ -226,7 +226,8 @@ console.log('\n== 294) Le panneau « Jours sans cours » : la saisie fait foi ==
     st: JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))('batcave-jours-sans-cours')),
     note: document.getElementById('sans-cours-note').textContent
   }));
-  ok(ap.sans === true && ap.g.includes('15:00 Español · hablar') && ap.g.includes('21:35 Coucher'),
+  /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- le 15, dans la période « boutique », la plage libérée porte des projets */
+  ok(ap.sans === true && ap.g.includes('15:00 Projets perso 4') && ap.g.includes('21:35 Coucher'),
      'le 15 décembre devient un jour sans cours, grille comprise');
   ok(ap.st.ajoutes.length === 1 && ap.st.ajoutes[0] === '2026-12-15' && !ap.st.retires.length,
      'on ne garde que l\'écart à la liste de départ : ' + JSON.stringify(ap.st));

@@ -71,8 +71,11 @@ const CHARNIERES = [
   ['la veille du jour 1',       '2026-12-01', null],
   ['jour 1, mois repris',       '2026-12-02', 'es-1-reprise'],
   ['le premier dimanche, mois repris', '2026-12-06', 'es-1-reprise'],
-  ['dans le mois repris',       '2026-12-09', 'es-1-reprise'],
-  ['dernier jour de cours du mois repris','2026-12-22', 'es-1-reprise'],
+  /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le mois repris finit le mardi 8 ; du
+     mercredi 9 au 22 décembre, la période « boutique » (ses blocs sont des projets) */
+  ['le dernier jour du mois repris', '2026-12-08', 'es-1-reprise'],
+  ['l\'espagnol en pause : la boutique', '2026-12-09', 'boutique-1'],
+  ['dernier jour de cours avant Noël, la boutique','2026-12-22', 'boutique-1'],
   ['premier jour sans phase, en vacances', '2027-01-02', 'vacances'],
   ['pendant les vacances',      '2026-12-30', 'vacances'],
   ['en mode partiels',          '2027-01-19', 'partiels'],
@@ -148,7 +151,9 @@ console.log('\n== 276) Les 182 jours, un par un : la grille ne trébuche jamais 
      cinq derniers, du 23 au 27, se lisent « vacances » et gardent leurs blocs d'espagnol
      30 novembre : du mercredi 2 decembre au vendredi 1er janvier -- 21 jours de periode (2 → 22 decembre) ; les dix
      derniers, du 23 decembre au 1er janvier, se lisent « vacances » et gardent leurs blocs d'espagnol */
-  ok(bilan.phases['es-1'] === 55 && bilan.phases['es-1-reprise'] === 21 && bilan.phases['es-2'] === undefined, 'es-1 sur 55 jours (14 septembre → 7 novembre), le mois repris sur 21 jours de période (2 → 22 décembre ; du 23 décembre au 1er janvier, les vacances gardent leurs blocs d\'espagnol) (obtenu ' + bilan.phases['es-1'] + ' / ' + bilan.phases['es-1-reprise'] + ' / ' + bilan.phases['es-2'] + ')');
+  /* 8 décembre, 23:45 : le mois repris s'arrête le mardi 8 -- 7 jours (2 → 8 décembre) ; la boutique, 14 jours de période (9 → 22
+     décembre ; du 23 décembre au 1er janvier, les vacances) */
+  ok(bilan.phases['es-1'] === 55 && bilan.phases['es-1-reprise'] === 7 && bilan.phases['boutique-1'] === 14 && bilan.phases['es-2'] === undefined, 'es-1 sur 55 jours (14 septembre → 7 novembre), le mois repris sur 7 jours (2 → 8 décembre), la boutique sur 14 jours de période (9 → 22 décembre) (obtenu ' + bilan.phases['es-1'] + ' / ' + bilan.phases['es-1-reprise'] + ' / ' + bilan.phases['boutique-1'] + ' / ' + bilan.phases['es-2'] + ')');
   ok(bilan.phases['partiels'] > 0, 'le mode partiels occupe ' + bilan.phases['partiels'] + ' jours de janvier');
   /* La revision est la seule constante du programme : elle ne depend pas de la phase.
      Sur 182 jours moins les 15 de vacances et le regime de partiels, elle reste massive. */

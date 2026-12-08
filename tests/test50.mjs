@@ -21,7 +21,7 @@ async function ouvrir(quand, local, garderClaude){
   return { ctx, page, fr };
 }
 const local = (fr,k) => fr.evaluate(x => JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))(x) || 'null'), k);
-const MARDI = '2026-09-08T06:30:00+02:00';   /* Bas complet : Split squat bulgare en premier -- le squat barre depuis la salle (27 octobre) */
+const MARDI = '2026-09-08T06:30:00+02:00';   /* Jambes · machines (8 décembre, « pour les jambes utilise les machines ») : la presse à cuisses en premier ; avant, le Bas complet et le squat barre */
 const LUNDI = '2026-09-07T06:30:00+02:00';   /* Haut lourd : Tractions en premier */
 
 console.log('\n== 150) Décocher un exercice retire ses séries du jour ==');
@@ -31,7 +31,7 @@ console.log('\n== 150) Décocher un exercice retire ses séries du jour ==');
   await saisirSeries(fr, [6, 6, 5]);
   await page.waitForTimeout(200);
   let log = await local(fr, 'batcave-sport-log');
-  ok(Array.isArray(log) && log.length === 1 && log[0].exo === 'Squat barre', 'les séries sont dans le journal (' + (log && log.length) + ' entrée)');
+  ok(Array.isArray(log) && log.length === 1 && log[0].exo === 'Presse à cuisses', 'les séries sont dans le journal (' + (log && log.length) + ' entrée)');
   let coche = await fr.evaluate(() => document.querySelector('.sport-card.today li:not(.puissance) input[type="checkbox"]').checked);
   ok(coche === true, 'l\'exercice est coché');
   await fr.evaluate(() => { const cb = document.querySelector('.sport-card.today li:not(.puissance) input[type="checkbox"]'); cb.checked = false; cb.dispatchEvent(new Event('change', {bubbles:true})); });
@@ -39,7 +39,7 @@ console.log('\n== 150) Décocher un exercice retire ses séries du jour ==');
   log = await local(fr, 'batcave-sport-log');
   const st = await local(fr, 'batcave-sport-2026-09-08');
   ok(Array.isArray(log) && log.length === 0, 'décoché → le journal du jour est vidé pour cet exercice (' + log.length + ' entrée)');
-  ok(st && st['Bas complet-1'] === false, 'et la case reste décochée dans l\'état de la séance');
+  ok(st && st['Jambes · machines-0'] === false, 'et la case reste décochée dans l\'état de la séance');
   const champ = await fr.evaluate(() => document.querySelector('.sport-card.today li:not(.puissance) .saisie [data-valider]').textContent.trim());
   ok(champ === 'Enregistrer', 'le bloc de saisie est revenu à l\'état « rien d\'enregistré » (' + champ + ')');
   await ctx.close();

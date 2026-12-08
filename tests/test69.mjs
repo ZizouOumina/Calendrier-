@@ -58,8 +58,9 @@ console.log('\n== 276) Partiels : le sport et le sommeil ne bougent pas ==');
     horsMar: window.__bcTypeSport('2026-12-08'), horsSam: window.__bcTypeSport('2026-12-12')
   }));
   ok(sport.lun === 'Haut volume' && sport.jeu === 'Haut lourd', 'lundi et jeudi gardent leur séance (volume le lundi, lourd le jeudi depuis le régime combat) (' + sport.lun + ' · ' + sport.jeu + ')');
-  ok(sport.mar === sport.horsMar && sport.mar === 'Bas complet', 'le mardi reste Bas complet pendant les partiels (' + sport.mar + ')');
-  ok(sport.sam === sport.horsSam && sport.sam === 'Bas · charnière', 'le samedi garde sa séance -- le second bas depuis la salle (27 octobre) (' + sport.sam + ')');
+  /* 8 décembre, 22:50 : les jambes aux machines le mardi, le haut du corps le samedi (« 3 fois le haut du corps par semaine ») */
+  ok(sport.mar === sport.horsMar && sport.mar === 'Jambes · machines', 'le mardi reste Jambes · machines pendant les partiels (' + sport.mar + ')');
+  ok(sport.sam === sport.horsSam && sport.sam === 'Haut · bras-épaules', 'le samedi garde sa séance -- le haut du corps, bras et épaules (' + sport.sam + ')');
   const som = await fr.evaluate(() => ({ cible: window.__bcSommeilCible('2027-01-15'), coucher: window.__bcCoucher(window.__bcCle(4), '2027-01-14'), lever: window.__bcLever(window.__bcCle(5), '2027-01-15') }));
   const [hc, mc] = som.coucher.split(':').map(Number), [hl, ml] = som.lever.split(':').map(Number);
   const attendu = (24 * 60 - (hc * 60 + mc) + hl * 60 + ml) / 60;

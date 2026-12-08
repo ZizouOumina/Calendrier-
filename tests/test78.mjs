@@ -59,12 +59,18 @@ console.log('\n== 2) L\'espagnol manqué est une dette d\'espagnol, pas de proje
      19 novembre : jour 1 au vendredi 20 -- on lit le jeudi 26.
      26 novembre : jour 1 au samedi 28 -- on lit le jeudi 3 decembre (le rattrapage ne touche pas aux blocs d'espagnol).
      4 decembre : la montee par paliers repart le samedi 5 -- du 2 au 4 rien n'est du. On lit le jeudi 10 (palier 2 : le
-     plancher d'espagnol est de 1 h 03, gramática 13:00 en entier et le debut d'escribir 14:00). */
+     plancher d'espagnol est de 1 h 03, gramática 13:00 en entier et le debut d'escribir 14:00).
+     8 décembre : la montée repart le mercredi 9 -- du 2 au 8 rien n'est dû. Le jeudi 10 reste le premier jeudi dû, au
+     palier 1 cette fois (40 %) : le plancher d'espagnol est de 42 min, pris dans gramática 13:00. */
+  /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : l'espagnol s'arrête le mardi 8, et
+     du 2 au 8 rien n'était dû -- plus aucun jour du programme n'a de bloc d'espagnol avant le S2. Le jeudi 10, les blocs de
+     13:00 et 14:00 sont des blocs de projets : aucun bloc manqué ne parle d'espagnol, et la cible d'espagnol est nulle. */
   const {ctx, fr} = await ouvrir({}, '2026-12-10T21:00:00+01:00');
   const t = await plan(fr);
-  const l = t.split('\n').filter(x=>/Bloc manqué/.test(x) && /Español/.test(x))[0] || '';
-  ok(/d'espagnol/.test(l), 'libellé : ' + (l.trim() || '(aucun bloc Español manqué)'));
-  ok(!/projets perso/.test(l), 'plus jamais « projets perso » sur des blocs Español');
+  const l = t.split('\n').filter(x=>/Bloc manqué/.test(x) && /Español|espagnol/.test(x))[0] || '';
+  ok(!l, 'jeudi 10 : aucun bloc d\'espagnol manqué, l\'espagnol est en pause (' + (l.trim() || 'aucun') + ')');
+  const g = await fr.evaluate(() => window.__bcGrille('weekday', '2026-12-10').filter(b => b[0] === '13:00' || b[0] === '14:00').map(b => b[1]).join(' · '));
+  ok(g === 'Projets perso 1 · Projets perso 2', 'les blocs de 13:00 et 14:00 sont des blocs de projets (' + g + ')');
   await ctx.close();
 }
 {
@@ -113,6 +119,9 @@ console.log('\n== 4) Un rendez-vous dans l\'agenda Google n\'est pas un bloc man
   /* 4 decembre : la montee repart le samedi 5 -- le mercredi 2 ne doit rien ; on lit le mercredi 9 (palier 2 : le plancher
      prend Anki matinal 05:30, Anki 1 07:20 et le debut d'Étudier en avance 08:20 ; le rendez-vous couvre les deux derniers,
      il reste Anki matinal a reprocher) */
+  /* 8 décembre : la montée repart le mercredi 9 -- le mercredi 9 est le jour du départ, au palier 1 (40 %) : le plancher
+     prend toujours Anki matinal 05:30, Anki 1 07:20 et le début d'Étudier en avance 08:20 ; le rendez-vous couvre les
+     deux derniers, il reste les 50 min d'Anki matinal à reprocher */
   const {ctx, page, fr} = await ouvrir({}, '2026-12-09T21:00:00+01:00');
   const avant = (await plan(fr)).split('\n').filter(l=>/Bloc manqué/.test(l)).length;
   await fr.evaluate(()=>{
@@ -139,9 +148,11 @@ console.log('\n== 5) Les durées s\'écrivent en heures et minutes, jamais en di
   /* 24 novembre : le lundi 23 est avant le jour 1 -- le lundi 30, meme grille (le mois d'espagnol, pas encore de JJB) */
   /* 30 novembre : jour 1 au mercredi 2 decembre -- le lundi 30 est avant le programme ; le lundi 7, le premier du programme
      (le mois d'espagnol, le JJB de 10:30, le rattrapage) */
-  const {ctx, fr} = await ouvrir({'batcave-sessions':[{id:'s1',date:'2026-12-07',
-    debut:Date.parse('2026-12-07T05:30:00+01:00'), fin:Date.parse('2026-12-07T06:25:00+01:00'),
-    duree:55, type:'cours', label:'Anatomie'}]}, '2026-12-07T21:00:00+01:00');
+  /* 8 décembre : la montée repart le mercredi 9 -- le lundi 7 ne doit rien (palier 0) ; le premier lundi de la montée est
+     le 14, même grille (Anki 1 05:30, Étudier en avance 09:00, la question ouverte 13:00 : 3 h 13 au minuteur) */
+  const {ctx, fr} = await ouvrir({'batcave-sessions':[{id:'s1',date:'2026-12-14',
+    debut:Date.parse('2026-12-14T05:30:00+01:00'), fin:Date.parse('2026-12-14T06:25:00+01:00'),
+    duree:55, type:'cours', label:'Anatomie'}]}, '2026-12-14T21:00:00+01:00');
   const t = await plan(fr), c = await temps(fr), l = await legend(fr);
   const ligne = t.split('\n').filter(x=>/Révision —/.test(x))[0] || '';
   /* 19 novembre : pas de JJB avant le 2 decembre -- le lundi 23, la matinee du club est du travail : 4 h 21 au lieu de 3 h 13.
@@ -152,8 +163,10 @@ console.log('\n== 5) Les durées s\'écrivent en heures et minutes, jamais en di
   /* 1er décembre, le crescendo : le lundi 7 est au palier 2 (60 % de la grille) -- 3 h 13 x 0,6 = 1 h 56 au minuteur ;
      55 min faites, il reste 1 h 01.
      4 décembre : la montée repart le samedi 5, trois jours par palier -- le lundi 7 est le dernier jour du palier 1
-     (40 %) : 3 h 13 x 0,4 = 1 h 17 au minuteur ; 55 min faites, il reste 22 min */
-  ok(/Révision — 55 min sur 1 h 17 — il reste 22 min/.test(ligne), 'plan : ' + ligne.trim());
+     (40 %) : 3 h 13 x 0,4 = 1 h 17 au minuteur ; 55 min faites, il reste 22 min
+     8 décembre : la montée repart le mercredi 9 -- le lundi 14 est le dernier jour du palier 2 (60 %) :
+     3 h 13 x 0,6 = 1 h 56 au minuteur ; 55 min faites, il reste 1 h 01 */
+  ok(/Révision — 55 min sur 1 h 56 — il reste 1 h 01/.test(ligne), 'plan : ' + ligne.trim());
   ok(!/\d,\dh|\d,\d h/.test(t + c + l), 'plus une seule durée en dixièmes d\'heure sur le tableau de bord');
   ok(/55 min/.test(c), 'cellule : ' + (c.match(/Révision[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();
@@ -208,11 +221,13 @@ console.log('\n== 7) Rattrapage unique après une absence ==');
      26 novembre : jour 1 au samedi 28 -- retour le lundi 30, les 28 et 29 sans cloture. */
   /* 30 novembre : jour 1 au mercredi 2 decembre -- retour le vendredi 4, les 2 et 3 sans cloture.
      4 decembre : la montee repart le samedi 5 -- les 2, 3 et 4 ne devaient rien, ils ne sont pas des journees manquees ;
-     retour le lundi 7, les 5 et 6 sans cloture. */
-  const {ctx, page, fr} = await ouvrir({'batcave-last-open':'2026-09-16'}, '2026-12-07T10:00:00+01:00');
+     retour le lundi 7, les 5 et 6 sans cloture.
+     8 décembre : la montée repart le mercredi 9 -- du 2 au 8 rien n'était dû, ce ne sont pas des journées manquées ;
+     retour le vendredi 11, les 9 et 10 sans clôture. */
+  const {ctx, page, fr} = await ouvrir({'batcave-last-open':'2026-09-16'}, '2026-12-11T10:00:00+01:00');
   const t = await plan(fr);
   const l = t.split('\n').filter(x=>/Absence —/.test(x))[0] || '';
-  ok(/2 journées sans clôture/.test(l), 'un seul item pour toute l\'absence : ' + l.trim().slice(0, 90));
+  ok(/2 journées sans clôture \(09 déc\., 10 déc\.\)/.test(l), 'un seul item pour toute l\'absence : ' + l.trim().slice(0, 90));
   ok((t.match(/Absence —/g)||[]).length === 1, 'un seul, pas un par jour manqué');
   ok(/Rien n'a été rempli à ta place/.test(l), 'aucune donnée inventée à la place des jours manqués');
   await fr.evaluate(()=>document.querySelector('[data-plan-rattrapage]').click());

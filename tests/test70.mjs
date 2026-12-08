@@ -26,7 +26,10 @@ const local = (fr,k) => fr.evaluate(x => JSON.parse((window.__bcLire || ((k) => 
 /* 30 novembre : jour 1 au mercredi 2 decembre -- le 2 est le jour 1 lui-meme : aucune seance n'y est encore « prevue » (le mardi
    1er est avant le programme), et l'attendu de l'objectif sport y vaut legitimement 0. Le mercredi de lecture passe au 9, un
    jour off de la deuxieme semaine, apres les seances prevues des 3, 5, 7 et 8. */
-const MERCREDI = '2026-12-09T09:00:00+01:00';   /* 31 octobre : jour 1 au 1er novembre, tours complets des le 16 */   /* semaine 3 (jour 1 au mardi 13) : tours complets, jour off. 19 octobre : jour 1 au mardi 20, la semaine 3 commence le 2 novembre. 21 octobre : la muscu commence le 26, tours complets des le 9 novembre -- mercredi 11 */
+/* 8 décembre : la montée repart le mercredi 9 -- du 2 au 8 rien n'est dû, et la salle reste facultative au palier 1 (du 9
+   au 11) : le mercredi 9, aucune séance n'est encore « prévue », et l'attendu de l'objectif sport y vaut légitimement 0.
+   Le mercredi de lecture passe au 16, un jour off du palier 3, après les séances prévues des 12, 14 et 15. */
+const MERCREDI = '2026-12-16T09:00:00+01:00';   /* 31 octobre : jour 1 au 1er novembre, tours complets des le 16 */   /* semaine 3 (jour 1 au mardi 13) : tours complets, jour off. 19 octobre : jour 1 au mardi 20, la semaine 3 commence le 2 novembre. 21 octobre : la muscu commence le 26, tours complets des le 9 novembre -- mercredi 11 */
 /* 7 novembre : la montee en charge part de la premiere seance FAITE -- un squat le lundi 2 en
    fait la premiere ; le jeudi 19 tombe 17 jours plus tard, aux tours complets. */
 /* 18 novembre : jour 1 au jeudi 19 -- la premiere seance est ce jour-la (un Haut lourd) ; le jeudi 3 decembre, quatorze jours
@@ -43,7 +46,8 @@ console.log('\n== 270) Un jour off, le bandeau propose de choisir une séance ==
   const { ctx, fr } = await ouvrir(MERCREDI);
   const b = await fr.evaluate(() => document.getElementById('seance-choix').innerText);
   ok(/Repos/.test(b), 'la séance du jour est « Repos »');
-  ok(/Haut lourd/.test(b) && /Bas complet/.test(b) && /Haut volume/.test(b) && /Bas · charnière/.test(b) && !/Bras/.test(b), 'les quatre séances de la salle sont proposées, pas celles du parc');
+  /* 8 décembre, 22:50 : le haut du corps trois fois (lundi, jeudi, samedi), les jambes aux machines le mardi */
+  ok(/Haut lourd/.test(b) && /Jambes · machines/.test(b) && /Haut volume/.test(b) && /Haut · bras-épaules/.test(b) && !/Bas complet|Bas · charnière|Bras/.test(b), 'les quatre séances de la salle sont proposées, pas les anciennes ni celles du parc');
   ok(/compte comme séance tenue/.test(b) && /ne bouge pas/.test(b), 'le bandeau dit que c\'est un bonus qui ne change pas la cible');
   ok(await fr.evaluate(() => !document.querySelector('.sport-card.today .saisie')), 'sans choix, aucune saisie n\'est offerte');
   await ctx.close();
@@ -54,7 +58,7 @@ console.log('\n== 271) Choisir une séance la rend cochable et la compte comme t
   const { ctx, fr, page } = await ouvrir(MERCREDI);
   await fr.evaluate(() => document.querySelector('[data-seance="Haut lourd"]').click());
   await page.waitForTimeout(250);
-  ok(await local(fr, 'batcave-sport-jour-2026-12-09') === 'Haut lourd', 'le choix est écrit dans batcave-sport-jour-<date>');
+  ok(await local(fr, 'batcave-sport-jour-2026-12-16') === 'Haut lourd', 'le choix est écrit dans batcave-sport-jour-<date>');
   ok(await fr.evaluate(() => (document.querySelector('.sport-card.today .stitle') || {}).textContent) === 'Haut lourd', 'la carte Haut lourd devient la séance du jour');
   ok(/choisie à la main/.test(await fr.evaluate(() => document.getElementById('seance-choix').innerText)), 'le bandeau signale que le choix est manuel');
   const strip = await fr.evaluate(() => document.getElementById('week-strip').innerText);
@@ -76,7 +80,9 @@ console.log('\n== 272) Le prévu du mois ignore la séance bonus ==');
   ok(prevuMerc.length > 0, 'la ligne « Séances de sport tenues » existe (' + prevuMerc.slice(0, 70) + ')');
   /* 11 novembre : le mercredi 2 decembre, decembre commence -- « attendu 0,9 séance » ; l'expression prenait le
      0 de « 0,9 » pour un zero. Seul un vrai zero (« 0 » ou « 0,0 séance ») est une faute.
-     30 novembre : lu le mercredi 9 -- quatre seances prevues avant lui dans le mois (3, 5, 7, 8 decembre). */
+     30 novembre : lu le mercredi 9 -- quatre seances prevues avant lui dans le mois (3, 5, 7, 8 decembre).
+     8 décembre : la montée repart le mercredi 9 -- lu le mercredi 16 : trois séances prévues avant lui dans le mois
+     (12, 14 et 15 décembre), « attendu 2,8 séances ». */
   ok(!/attendu\s*0(,0+)?\s*séance/.test(prevuMerc), 'la cible reste calculée sur la grille, pas sur les séances bonus (' + (prevuMerc.match(/attendu [^ ]+ séances?/) || [''])[0] + ')');
   await ctx.close();
 }
@@ -136,11 +142,11 @@ console.log('\n== 275) « Effacer » retire la séance du jour ==');
 console.log('\n== 276) Revenir au plan ==');
 {
   const { ctx, fr, page } = await ouvrir(MERCREDI);
-  await fr.evaluate(() => document.querySelector('[data-seance="Bas complet"]').click());
+  await fr.evaluate(() => document.querySelector('[data-seance="Jambes · machines"]').click());
   await page.waitForTimeout(200);
   await fr.evaluate(() => document.querySelector('.sc-annule').click());
   await page.waitForTimeout(200);
-  ok(await local(fr, 'batcave-sport-jour-2026-12-09') === null, 'la surcharge est supprimée');
+  ok(await local(fr, 'batcave-sport-jour-2026-12-16') === null, 'la surcharge est supprimée');
   ok(/Repos/.test(await fr.evaluate(() => document.getElementById('seance-choix').innerText)), 'la journée redevient un repos');
   await ctx.close();
 }
@@ -148,9 +154,9 @@ console.log('\n== 276) Revenir au plan ==');
 console.log('\n== 277) Échanger la séance d\'un jour d\'entraînement ==');
 {
   const { ctx, fr, page } = await ouvrir(LUNDI);
-  await fr.evaluate(() => document.querySelector('[data-seance="Bas complet"]').click());
+  await fr.evaluate(() => document.querySelector('[data-seance="Jambes · machines"]').click());
   await page.waitForTimeout(250);
-  ok(await fr.evaluate(() => (document.querySelector('.sport-card.today .stitle') || {}).textContent) === 'Bas complet', 'le jour lourd peut porter le bas du corps');
+  ok(await fr.evaluate(() => (document.querySelector('.sport-card.today .stitle') || {}).textContent) === 'Jambes · machines', 'le jour lourd peut porter les jambes');
   ok(/le plan disait Haut lourd/.test(await fr.evaluate(() => document.getElementById('seance-choix').innerText)), 'le bandeau rappelle ce que le plan prévoyait');
   await ctx.close();
 }

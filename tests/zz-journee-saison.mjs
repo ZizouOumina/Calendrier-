@@ -47,6 +47,9 @@ function tombe(h, iso){
   if (Array.isArray(h.jours)){ const u = [...new Set(h.jours.filter(j => Number.isInteger(j) && j >= 0 && j <= 6))].sort(); if (u.length && u.length < 7) js = u; }
   if (js === null && Number.isInteger(h.jour) && h.jour >= 0 && h.jour <= 6) js = [h.jour];
   if (js && !js.includes(dow)) return false;
+  /* 8 décembre, 23:45, « on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 » : ses trois cases ne tombent pas
+     du 9 décembre au 24 janvier (le S2 commence le 25) -- la règle, réécrite ici à part */
+  if (['core-es-conversacion', 'core-es-formulas', 'core-es-lectura'].includes(h.id) && iso >= '2026-12-09' && iso <= '2027-01-24') return false;
   const n = h.cycleSemaines > 1 ? h.cycleSemaines : (h.quinzaine ? 2 : 0);
   if (n < 2) return true;
   const a = h.ancre || (h.quinzaine ? '2026-10-04' : '2026-11-28');   /* PROGRAMME_DEBUT, le jour 1 (26 novembre : le samedi 28, verrouille) */
@@ -78,7 +81,7 @@ if (quoi.includes('A')){
   const habs = await fr.evaluate(() => JSON.parse(localStorage.getItem('batcave-habits') || '[]'));
   const retirees = habs.filter(h => ['core-revue', 'core-marche', 'core-courses', 'core-cou-jeudi'].includes(h.id));
   if (retirees.length) ko('habitudes retirées encore là : ' + retirees.map(h => h.id).join(', '));
-  let nGuide = 0, nVivant = 0, nChange = 0, nLignes = 0, nCases = 0;
+  let nGuide = 0, nVivant = 0, nChange = 0, nLignes = 0, nCases = 0, nMontee = 0;
   for (const iso of jours){
     const dow = new Date(iso + 'T12:00:00Z').getUTCDay();
     const r = await fr.evaluate(x => {
@@ -106,14 +109,23 @@ if (quoi.includes('A')){
     const dus = habs.filter(h => tombe(h, iso) && !['core-revue', 'core-marche', 'core-courses', 'core-cou-jeudi'].includes(h.id));
     const g = regrouper(dus);
     const attendu = { cases: g.filter(x => !x.h.sansCase).map(x => texte(x, dow)), routine: g.filter(x => x.h.sansCase).map(x => texte(x, dow)) };
-    for (const cle of ['cases', 'routine']){
+    /* 8 décembre : pendant la montée (un palier ouvert, des cases qui attendent le leur, ou une dose encore réduite), les
+       deux listes ne sont PAS toutes les habitudes du jour à leur dose entière -- ce recalcul-ci ne connaît ni les paliers
+       ni les doses (test130 et test131 les vérifient, date par date). Ces jours-là, seules les lignes sont contrôlées. */
+    const montee = await fr.evaluate(([x, w]) => {
+      const pleines = {'core-etirements': '5 min', 'core-es-lectura': '20 pages', 'core-es-formulas': 'dix formules', 'core-es-conversacion': '30 min', 'core-douche-froide': '30 à 60 s'};
+      return !!(window.__bcPalier && window.__bcPalier(x)) || (window.__bcCasesAttente ? window.__bcCasesAttente(w, x).length > 0 : false)
+        || (window.__bcDoseCourte ? Object.keys(pleines).some(id => { const d = window.__bcDoseCourte(id, x); return d && d !== pleines[id]; }) : false);
+    }, [iso, dow]);
+    if (montee) nMontee++;
+    for (const cle of (montee ? [] : ['cases', 'routine'])){
       const a = [...attendu[cle]].sort().join(' | '), b = [...r[cle]].sort().join(' | ');
       if (a !== b) ko(iso + ' ' + cle + ' : attendu [' + a + '] / affiché [' + b + ']');
     }
     nCases += r.cases.length + r.routine.length;
   }
   if (erreurs.length) ko('erreurs de page : ' + erreurs.slice(0, 5).join(' · '));
-  console.log('  ' + jours.length + ' jours · ' + nLignes + ' lignes · ' + nCases + ' cases · pas à pas écrit ' + nGuide + ' j, grille de la Batcave ' + nVivant + ' j, grille changée depuis l\'écriture ' + nChange + ' j');
+  console.log('  ' + jours.length + ' jours · ' + nLignes + ' lignes · ' + nCases + ' cases · pas à pas écrit ' + nGuide + ' j, grille de la Batcave ' + nVivant + ' j, grille changée depuis l\'écriture ' + nChange + ' j · ' + nMontee + ' j de montée (cases : test130, test131)');
   await ctx.close();
 }
 
@@ -129,7 +141,10 @@ if (quoi.includes('B')){
     try {
       await versJournee(fr, page);
       const habs = await fr.evaluate(() => JSON.parse(localStorage.getItem('batcave-habits') || '[]'));
-      const dus = regrouper(habs.filter(h => tombe(h, iso))).map(x => x.h.id);
+      /* 8 décembre : pendant la montée, les cases qui attendent leur palier ne sont pas affichées -- c'est voulu (elles sont
+         dites en une ligne, « elles ouvrent à leur palier »). L'attendu est donc : ce qui tombe ce jour-là, moins celles-là. */
+      const attente = await fr.evaluate(([w, x]) => window.__bcCasesAttente ? window.__bcCasesAttente(w, x).map(h => h.id) : [], [dow, iso]);
+      const dus = regrouper(habs.filter(h => tombe(h, iso))).map(x => x.h.id).filter(id => !attente.includes(id));
       const ids = await fr.evaluate(() => [...document.querySelectorAll('#mj-cases input[data-mj-hab], #mj-routine input[data-mj-hab]')].map(x => x.dataset.mjHab));
       if ([...ids].sort().join() !== [...dus].sort().join()) ko(iso + ' : cases [' + ids.join(', ') + '] / attendues [' + dus.join(', ') + ']');
       for (const id of ids){

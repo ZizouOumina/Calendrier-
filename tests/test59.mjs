@@ -10,7 +10,7 @@ const ctx = await browser.newContext({ viewport:{width:1440,height:900}, timezon
 await ctx.addInitScript(() => { window.claude = undefined; try{ localStorage.setItem('batcave-duree-bloc', '25'); }catch(e){} });
 const page = await ctx.newPage();
 page.on('pageerror', e => { errs++; console.log('  PAGEERROR: ' + e.message); });
-await page.clock.install({ time: new Date('2026-09-01T10:00:00+02:00') });   /* mardi : Bas complet, Cartes du dernier cours */
+await page.clock.install({ time: new Date('2026-09-01T10:00:00+02:00') });   /* mardi : Jambes · machines (le Bas complet jusqu'au 8 décembre), Cartes du dernier cours */
 await page.goto(URL, {timeout:20000}).catch(() => {});
 await page.frameLocator('#f').locator('#dash-plan').waitFor({ state:'attached', timeout:15000 });
 let fr = page.frames().find(x => x.url().includes('batcave.html'));
@@ -128,11 +128,12 @@ console.log('\n== 195) Séries de sport → Sport, tableau de bord, Objectifs ==
   await aller('sport');
   await saisirSeries(fr, [10, 10]);
   await page.waitForTimeout(200);
-  ok(await fr.evaluate(() => document.querySelector('.sport-card.today li:not(.puissance)').classList.contains('checked')), 'Sport : Split squat bulgare coché');
+  ok(await fr.evaluate(() => document.querySelector('.sport-card.today li:not(.puissance)').classList.contains('checked')), 'Sport : la presse à cuisses cochée');
   await aller('dashboard');
   await fr.evaluate(() => { const b = document.getElementById('dash-more-toggle'); if(document.getElementById('dash-more').hidden) b.click(); });
   /* 7 novembre (v8) : cinq exercices le mardi -- le sac remplace les mollets et le leg curl */
-  ok(/Bas complet[\s\S]*?1\/5/.test(await txt('#dash-sport')), 'Tableau de bord : Bas complet 1/5 (le sac en fin de séance)');
+  /* 8 décembre, 22:50 (« pour les jambes utilise les machines ») : cinq exercices le mardi -- presse, leg curl, leg extension, le cou, le sac */
+  ok(/Jambes · machines[\s\S]*?1\/5/.test(await txt('#dash-sport')), 'Tableau de bord : Jambes · machines 1/5 (le sac en fin de séance)');
 }
 
 console.log('\n== 196) Tâche, dépense, Coran → tableau de bord et Bilan ==');

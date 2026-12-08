@@ -16,7 +16,7 @@ import json, math, os, re, subprocess
 SP = os.path.dirname(os.path.abspath(__file__)) + '/'
 # 15 novembre, « recale tout sur lundi » : le jour 1 passe au lundi 16 et la semaine du 16 se construit comme les
 # autres, depuis la Batcave et SES donnees (semaines/2026-11-16.json) -- plus de week-end du depart ni de page ecrite a part.
-SEMAINES = ['2026-11-30', '2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18']
+SEMAINES = ['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18']
 # 12 novembre, « que je n'aie plus besoin de toucher quoi que ce soit avant le debut du 2e semestre » : jusqu'au dimanche 24 janvier.
 # Les jours sans cours de la Batcave (JOURS_SANS_COURS_LISTE, periodeGrille) : le 8 decembre ferie, les vacances de Noel
 # (du 23 decembre au 6 janvier), les partiels (periode « partiels » des semaines extraites), puis les 21 et 22 janvier entre
@@ -24,7 +24,7 @@ SEMAINES = ['2026-11-30', '2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28'
 FERIES = {'2026-12-08': 'l’Immaculée Conception'}
 VACANCES = ('2026-12-23', '2027-01-06')
 INTERSEMESTRE = ('2027-01-21', '2027-01-22')
-ES_FIN = '2027-01-01'                     # le dernier jour du mois d'espagnol (ES_REPRISE_FIN dans la Batcave) : 30 novembre, un mois pile depuis le mercredi 2 decembre (avant : le 27, le 23, le 19, le 18 decembre)
+ES_FIN = '2026-12-08'                     # le dernier jour du mois d'espagnol (ES_REPRISE_FIN dans la Batcave) : 8 decembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ca au S2 ») -- l'espagnol s'arrete le mardi 8, ses blocs vont a la boutique des le 9 ; avant : 30 novembre, un mois pile depuis le mercredi 2 decembre (avant : le 27, le 23, le 19, le 18 decembre)
 
 def hh(m): return '%02d:%02d' % (m // 60, m % 60)
 def de(x): return ('d’' if x[:1] in 'AEIOUÁÉÍÓÚHaeiouáéíóúh' else 'de ') + x
@@ -81,7 +81,7 @@ PROJ = {'Projets perso 1', 'Projets perso 2', 'Projets perso 3', 'Projets perso 
 ESP = {'Español · gramática': 'Espagnol · gramática', 'Español · hablar': 'Espagnol · hablar', 'Español · escribir': 'Espagnol · escribir',
        'Español · escribir largo': 'Espagnol · escribir largo', 'Español · tutor': 'Espagnol · tutor',
        'Español · simulación': 'Espagnol · l’épreuve du dimanche', 'Español · balance de la semana': 'Espagnol · bilan de la semaine'}
-SEANCE = {1: 'haut du corps, en volume', 2: 'bas du corps (squat), puis le sac', 4: 'haut du corps, lourd', 6: 'le second bas et les bras, puis le sac'}
+SEANCE = {1: 'haut du corps, en volume', 2: 'les jambes aux machines, puis le sac', 4: 'haut du corps, lourd', 6: 'le haut du corps (bras et épaules), puis le sac'}   # 8 décembre (« pour les jambes utilise les machines », « 3 fois le haut du corps par semaine »)
 SAC_JJB = 'le sac de JJB (kimono propre ou short, rashguard, protège-dents, serviette, tongs)'
 # 16 novembre, sa décision : la routine (le ménage, le linge, les serviettes, l'entretien, la créatine…) a sa propre liste.
 # 17 novembre : elle se coche dans « Ma journée », comme le reste (« je veux pouvoir cocher dans ma journée, pas besoin de
@@ -194,6 +194,9 @@ def construire(J, semaine, k):
     if premieres_photos: pas.append('Les photos du point de départ, peau et corps : le visage et le dos, le corps de face et de profil. Note l’endroit et la lumière : les suivantes se prennent pareil.')
     elif a('Photos'): pas.append('Les photos de la peau et du corps : même endroit, même lumière qu’au point de départ.')
     pas += ['Un grand verre d’eau.', 'Le lit fait.']
+    if iso == NUIT_BLANCHE:
+        # 8 décembre : il ne s'est pas couché (son recalage du sommeil) -- pas de réveil ce matin-là, la journée commence
+        titre, pas = 'Tu n’as pas dormi : la journée commence', ['Lumières à fond.', 'Un grand verre d’eau.', 'Aujourd’hui : pas de sieste, pas de tatami, au lit à 21:00.']
     rows.append({'t': '05:20', 'k': 'soin', 'titre': titre, 'd': '', 'pas': pas})
     # 15 novembre, « je vois qu'un brossage de dents dans la journée » : le matin avait le sien, cache dans les etapes du
     # reveil ; il a maintenant sa ligne, comme celui du soir
@@ -205,7 +208,8 @@ def construire(J, semaine, k):
     batch_mardi = None
     tapis = any(b['l'] == 'Trajet cours' and b['h'] == '15:00' for b in g)
     tapis_courses = False
-    jjb = '🥋 JJB' in labs
+    jjb = '🥋 JJB' in labs and iso != NUIT_BLANCHE   # le lendemain de la nuit blanche : pas de tatami (la Batcave le dit dans le bloc)
+    blanche = iso == NUIT_BLANCHE
     for i, b in enumerate(g):
         lab, h, c = b['l'], b['h'], b['c']
         fin = g[i + 1]['h'] if i + 1 < len(g) else ''
@@ -283,13 +287,13 @@ def construire(J, semaine, k):
             if c.startswith('Jour 1'):
                 r = (r[0], r[1], r[2], [phrases(c)[0]] + r[3])
         elif lab == 'Déjeuner':
-            r = ('repas', 'Déjeuner' + (', un repas frais' if 'repas frais' in c else ''), '', phrases(c) + ['La vaisselle tout de suite.', 'Ta gourde remplie une deuxième fois.'])
+            r = ('repas', ('Le batch, puis ton déjeuner' if c.startswith('Le batch, maintenant') else 'Déjeuner' + (', un repas frais' if 'repas frais' in c else '')), '', phrases(c) + ['La vaisselle tout de suite.', 'Ta gourde remplie une deuxième fois.'])
             # 15 novembre, « rajoute un 3e brossage de dents après le déjeuner » : à la fin du repas, avant la sieste
 
-        elif lab == '😴 Micro-sieste': r = ('soin', 'Micro-sieste', c, None)
+        elif lab == '😴 Micro-sieste': r = ('soin', 'Pas de sieste aujourd’hui' if blanche else 'Micro-sieste', c, None)
         elif lab == 'Collation entraînement': r = ('repas', 'Collation', c, None)
-        elif lab == 'Collation combat': r = ('repas', 'Collation avant le JJB', c, None)
-        elif lab == 'Trajet salle': r = ('sport', 'Départ pour la salle', c, None)
+        elif lab == 'Collation combat': r = ('repas', 'Collation' if blanche else 'Collation avant le JJB', c, None)
+        elif lab == 'Trajet salle': r = ('sport', 'Vingt minutes dehors, au jour qui se lève' if c.startswith('Pas de salle') else 'Départ pour la salle', c, None)
         elif lab == 'Sport' and iso == PREMIERE_SALLE:
             # 19 novembre : la premiere seance est la seance de reference -- la Batcave le dit au plan du jour (seanceReferenceDue)
             # 4 décembre : au palier 1, la Batcave la dit facultative -- la ligne le garde, avant les maximums
@@ -297,11 +301,13 @@ def construire(J, semaine, k):
         elif lab == 'Sport' and iso in RETESTS:
             # 26 novembre : le lundi de retest, la ligne de la salle le dit (la carte des maximums de l'onglet Sport porte les deux champs)
             r = ('sport', 'La salle · le retest, puis ' + SEANCE.get(dow, 'la séance du jour'), (c if 'Retest' in c else 'Retest : après l’échauffement, tractions au maximum, 3 min de repos, dips au maximum, au poids du corps — les deux chiffres dans l’onglet Sport, dans la carte du haut. ' + sport_texte(SANS_REFERENCE(c), dow)), None)
+        elif lab == 'Sport' and 'Repos : pas de séance' in c: r = ('sport', 'Repos : pas de salle aujourd’hui', c, None)   # le jeudi 10 (SEANCES_DATEES : Off)
         elif lab == 'Sport': r = ('sport', 'La salle · ' + SEANCE.get(dow, 'la séance du jour'), sport_texte(SANS_REFERENCE(c), dow), None)
         elif lab == 'Retour de la salle': r = ('sport', 'Retour à pied', c, None)
-        elif lab == 'Trajet club': r = ('sport', 'Départ pour le club', c, None)
-        elif lab == '🥋 JJB': r = ('sport', 'JJB, jusqu’à ' + fin, c, None)
-        elif lab == 'Retour du club': r = ('sport', 'Retour : le shake de récup, la douche, la machine', '', phrases(c))
+        # 8 décembre, 22:50 : le mercredi 9, le créneau du tatami devient sa première séance de salle (la consigne datée le dit)
+        elif lab == 'Trajet club': r = ('sport', ('Départ pour la salle' if 'salle' in c else 'Sors de chez toi') if blanche else 'Départ pour le club', c, None)
+        elif lab == '🥋 JJB': r = ('sport', ('La salle · ta première séance, le haut du corps' if 'la salle à la place' in c else 'Pas de JJB aujourd’hui') if blanche else 'JJB, jusqu’à ' + fin, c, None)
+        elif lab == 'Retour du club': r = ('sport', ('Les courses du batch, puis le shake' if 'Mercadona' in c else 'Le shake') if blanche else 'Retour : le shake de récup, la douche, la machine', '', phrases(c))
         elif lab == 'Trajet cours': r = ('cours', 'Départ pour le cours', c, None)
         elif lab == 'Cours': r = ('cours', 'Cours, jusqu’à ' + fin, c, None)
         elif lab == 'Trajet retour': r = ('cours', 'Retour', '', phrases(c))
@@ -315,6 +321,11 @@ def construire(J, semaine, k):
             else: r = ('libre', 'Temps libre', '' if c.strip() in ('', 'Libre.') else c, None)
         elif lab == "Repos après l'examen": r = ('libre', 'Repos après l’examen', c, None)
         elif lab == '🚿 Douche du soir': r = ('soin', 'Douche du soir', '', phrases(c))
+        elif blanche and lab in ('Brossage de dents', 'Coucher'): continue          # ce soir-là, tout est dans la ligne de 21:00
+        elif lab == '📖 Écran off — lecture papier' and blanche:
+            r = ('soin', 'Au lit à 21:00', '', ['La clôture du jour dans la Batcave (2 min).', 'Les dents : 2 min, et le fil dentaire.',
+                 'Téléphone en charge hors de la chambre, réveil à 05:20, posé loin du lit.', 'Pas de lecture ce soir : tu dors.',
+                 'Si tu ne dors pas au bout de 20 min, lève-toi, lis 10 min sous une lumière faible, puis reviens.'])
         elif lab == '📖 Écran off — lecture papier': r = ('soin', 'Écrans coupés', '', pas_ecrans(doses))
         elif lab == 'Brossage de dents': r = ('soin', 'Brossage de dents', '', ['2 min, avec le dentifrice au fluor : toutes les faces, le bord des gencives.', 'Le fil dentaire, entre chaque dent.', 'Crache sans rincer.', 'Toilettes.'])
         elif lab == 'Douche + brossage de dents':
@@ -345,7 +356,8 @@ def construire(J, semaine, k):
         if p: row['pas'] = p
         rows.append(row)
         if lab == 'Déjeuner' and fin:
-            rows.append({'t': fin, 'k': 'soin', 'titre': 'Brossage de dents', 'd': '', '_avant': True, 'pas': [
+            # 8 décembre, 23:45 : le mercredi de la nuit blanche, le déjeuner sort du batch vers 13:15 -- les dents à 13:30
+            rows.append({'t': ('13:30' if blanche else fin), 'k': 'soin', 'titre': 'Brossage de dents', 'd': '', '_avant': True, 'pas': [
                 '2 min, avec le dentifrice au fluor : toutes les faces, le bord des gencives.', 'Crache sans rincer : le fluor reste sur l’émail.']})
 
     # les revisions, d'un seul tenant
@@ -410,13 +422,22 @@ def construire(J, semaine, k):
     if suiv is not None or dow == 0:
         ls = [b['l'] for b in suiv['blocs']] if suiv else []
         sacs = []
-        if 'Sport' in ls: sacs.append('le sac de salle (tenue, serviette, gourde, cadenas' + (', bandes et gants pour le sac' if suiv['dow'] in (2, 6) else '') + ')')
-        if '🥋 JJB' in ls: sacs.append(SAC_JJB)
+        # 8 décembre, 23:45 : un jour de repos daté (SEANCES_DATEES : le jeudi 10) garde ses blocs de salle dans la grille --
+        # le soir d'avant disait « le sac de salle prêt » pour une séance qui n'existe pas. Et le créneau du JJB qui va à la
+        # salle (le mercredi 9) demande le sac de salle, pas le kimono.
+        cons = {b['l']: b.get('c') or '' for b in suiv['blocs']} if suiv else {}
+        repos = 'Repos : pas de séance' in cons.get('Sport', '')
+        salle_jjb = 'la salle à la place' in cons.get('🥋 JJB', '')
+        if ('Sport' in ls and not repos) or salle_jjb: sacs.append('le sac de salle (tenue, serviette, gourde, cadenas' + (', bandes et gants pour le sac' if suiv['dow'] in (2, 6) and not salle_jjb else '') + ')')
+        if '🥋 JJB' in ls and not salle_jjb: sacs.append(SAC_JJB)
         if 'Cours' in ls: sacs.append('le sac de cours')
         exam = next((l for l in ls if l.startswith('Examen · ')), None)
         if exam: sacs.append('les affaires de l’examen ' + de(exam[len('Examen · '):]) + ' (pièce d’identité, convocation, stylos, montre)')
         d = ''
-        if dow == 4: d = 'Plie et range le linge de mardi (10 min). '
+        # 8 décembre, 23:45 : le mardi 8 n'a pas eu sa machine (le batch est passé au mercredi 9) -- rien à plier le jeudi 10
+        plier = dow == 4 and iso != '2026-12-10'
+        if plier: d = 'Plie et range le linge de mardi (10 min). '
+        if 'Sport' in ls and repos: d += 'Demain, pas de salle : tes chaussures et une veste près de la porte, pour les vingt minutes dehors de 06:40. '
         if sacs: d += (sacs[0][0].upper() + sacs[0][1:] + (', ' + ', '.join(sacs[1:-1]) if len(sacs) > 2 else '') + (' et ' + sacs[-1] if len(sacs) > 1 else '')) + (' prêts' if len(sacs) > 1 else ' prêt') + ', vêtements posés.'
         else: d += 'Vêtements posés.'
         if dow == 6: d += ' Rien à sortir du congélateur : demain midi, un repas frais.'
@@ -432,7 +453,7 @@ def construire(J, semaine, k):
             if any(r_['t'] == tp and 'Douche du soir' in r_['titre'] for r_ in rows):
                 apres = sorted(mn(r_['t']) for r_ in rows if mn(r_['t']) > mn(tp))
                 if apres: tp = hh(apres[0])
-            rows.append({'t': tp, 'k': 'maison', 'titre': ('Plie le linge, puis prépare demain' if dow == 4 else 'Prépare demain'), 'd': d})
+            rows.append({'t': tp, 'k': 'maison', 'titre': ('Plie le linge, puis prépare demain' if plier else 'Prépare demain'), 'd': d})
     # 15 novembre, « je veux que toutes les étapes soient dessus » : ce que la journée demande et qu'aucune ligne ne disait
     texte = lambda r: (r['titre'] + ' ' + (r.get('d') or '') + ' ' + ' '.join(r.get('pas') or [])).lower()
     tout = lambda: ' '.join(texte(r) for r in rows)
@@ -517,7 +538,9 @@ def construire(J, semaine, k):
     N = []
     if iso == JOUR_1:
         # 4 décembre : le départ est le samedi 5, le premier jour du palier 1 -- le jour 1 du programme reste le mercredi 2
-        N.append(('Le palier 1 commence ce matin, réveil 05:20.' if pal else 'Jour 1 : tout commence ce matin, réveil 05:20.') + ' D’abord la copie vierge (bouton Sauvegarde), avant toute saisie.')
+        N.append(('Le palier 1 commence ce matin.' if (pal and iso == NUIT_BLANCHE) else 'Le palier 1 commence ce matin, réveil 05:20.' if pal else 'Jour 1 : tout commence ce matin, réveil 05:20.') + ' D’abord la copie vierge (bouton Sauvegarde), avant toute saisie.')
+        # 8 décembre : le départ suit une nuit blanche (son recalage du sommeil, la version rapide)
+        if iso == NUIT_BLANCHE: N.append('Tu n’as pas dormi cette nuit : pas de sieste, pas de tatami. 10:20 : la salle, ta première séance (tes maximums d’abord). En rentrant, les courses chez Mercadona ; 12:20, le batch. Au lit à 21:00 ; demain, réveil 05:20.')
         # 26 novembre : le jour 1 un samedi -- le centro de salud ne donne pas de rendez-vous le week-end ; l'appel passe au lundi
         if dow in (6, 0):
             N.append('Pas encore vu le médecin pour les douleurs à la poitrine ? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui (cita previa de la GVA), sinon appelle lundi à 08:00. Une douleur forte, qui serre ou qui coupe le souffle : les urgences, sans attendre.')
@@ -529,7 +552,7 @@ def construire(J, semaine, k):
     if dow == 1 and _decale(iso, -2) <= JOUR_1 < iso:
         N.append('08:00 : appelle le centro de salud, si le rendez-vous pour les douleurs à la poitrine n’est pas encore pris.')
     if prec is not None and prec.get('espagnol') and not J.get('espagnol'):
-        N.append('Les blocs Projets perso reviennent : l’e-commerce commence aujourd’hui (Dossier E-commerce, semaine 1). Chaque bloc dit quoi faire.')
+        N.append(('L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui' if iso == '2026-12-09' else 'Les blocs Projets perso reviennent : l’e-commerce commence aujourd’hui') + ' (Dossier E-commerce, semaine 1). Chaque bloc dit quoi faire.')
     exam = next((b for b in g if b['l'].startswith('Examen · ')), None)
     if exam:
         dep = next((b['h'] for b in g if b['l'].startswith('Trajet · Examen · ')), None)
@@ -545,6 +568,7 @@ def construire(J, semaine, k):
     N += prepas
     if 'Sport' in labs and iso == PREMIERE_SALLE: N.append('La salle à 07:00 : la séance de référence. Tes maximums d’abord (tractions, dips, pompes, suspension), notés dans l’onglet Sport ; puis la séance du jour, à la moitié des tours.')
     elif 'Sport' in labs and iso in RETESTS: N.append('La salle à 07:00 : le retest d’abord — tractions et dips au maximum, notés dans l’onglet Sport —, puis la séance.')
+    elif 'Sport' in labs and 'Repos : pas de séance' in consigne.get('Sport', ''): N.append('Pas de salle aujourd’hui : repos. À 06:40, vingt minutes de marche dehors.')
     elif 'Sport' in labs: N.append('La salle à 07:00' + (' : bandes et gants dans le sac.' if dow in (2, 6) else '.'))
     if jjb and iso == PREMIER_JJB: N.append('Premier JJB depuis la pause. Encore de la fièvre, mal au ventre ou à la gorge ? Pas de tatami aujourd’hui : repos, tu reprends au prochain cours. Sinon : au club, la licence (30 €) et le mois de décembre (70 €), par carte. Les douleurs à la poitrine pas encore montrées au médecin ? Dis-le au professeur, vas-y doucement, et arrête au moindre serrement.')
     if jjb: N.append('JJB à 10:30 : la collation à 10:05, le kimono en machine en rentrant' + (', étendu avant la mosquée.' if 'Trajet mosquée' in labs else '.'))
@@ -562,6 +586,8 @@ def construire(J, semaine, k):
         N.append('Au rangement : la viande de mardi au congélateur, crue.')
     if dow == 0:
         N.append('Au réveil : pesée à jeun et tour de taille' + ((', puis les photos du point de départ : c’est à elles que tu compareras les suivantes.' if iso == PREMIERES_PHOTOS else ', puis les photos du point d’étape.') if a('Photos') else '.'))
+        # 8 décembre : le premier dimanche de la montée est le 13 -- les photos du point de départ et la brosse neuve tombaient le 6 (ANCRE_DIMANCHE), rien n'a été fait
+        if iso == RATTRAPAGE_PHOTOS: N.append('Les photos du point de départ et la brosse à dents neuve étaient prévues dimanche 6 : pas faites ? C’est ce matin, après la pesée (peau et corps, note l’endroit et la lumière).')
         if 'Español · simulación' in labs:
             m = re.search(r'passage (\d) sur (\d)', consigne['Español · simulación'])
             prem = 'premier passage' in consigne['Español · simulación']
@@ -671,14 +697,18 @@ def tete(S, jours, lundi=None):
     jjb = [j for j in S if any(b['l'] == '🥋 JJB' for b in j['blocs'])]
     # 4 décembre : la première semaine ne montre plus que le samedi 5 et le dimanche 6 (la montée repart le samedi) -- deux
     # jours sans tatami : le JJB reprend le lundi 7 (facultatif au palier 1), et la licence se règle ce jour-là
-    if len(jjb) == 0 and lundi == '2026-11-30': club = 'le JJB reprend lundi 7 décembre à 10:30 (lundi, mercredi et vendredi ; la licence et décembre au club), facultatif au palier 1'
+    # 8 décembre : la montée repart le mercredi 9, après une nuit blanche -- pas de tatami ce jour-là : le JJB reprend le vendredi 11
+    if lundi == '2026-12-07': club = None   # la première semaine a sa ligne à elle (la salle mercredi, le JJB vendredi)
     elif len(jjb) == 0: club = 'pas de JJB cette semaine : il reprend le mercredi 2 décembre, lundi, mercredi et vendredi à 10:30'
     elif len(jjb) < 3 and lundi <= '2026-12-01': club = 'le JJB reprend le mercredi 2 décembre, lundi, mercredi et vendredi à 10:30'
     else: club = 'le JJB lundi, mercredi et vendredi à 10:30'
-    L = ['La salle lundi, mardi, jeudi et samedi à 07:00 ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
+    # 8 décembre, 22:50 (« pour les jambes utilise les machines », « je veux faire 3 fois le haut du corps par semaine ») ; la
+    # première semaine : la salle le mercredi 9 dans le créneau du tatami, repos le jeudi 10
+    if club is None: L = ['La salle : ta première séance mercredi à 10:20, à la place du tatami ; jeudi, repos ; samedi à 07:00, le haut du corps. Le JJB reprend vendredi 11 décembre à 10:30 (lundi, mercredi et vendredi ; la licence et décembre au club), facultatif au palier 1. La séance du jour est dans l’onglet Sport de la Batcave.']
+    else: L = ['La salle lundi, mardi, jeudi et samedi à 07:00 (le haut du corps lundi, jeudi et samedi, les jambes aux machines le mardi) ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
     mardi = next((j for j in S if j['dow'] == 2), None)
     hb = next((b['h'] for b in mardi['blocs'] if b['l'] == 'Temps libre' and 'deuxième session de batch' in b['c']), '19:10') if mardi else '19:10'
-    L.append('Des pâtes tous les midis (un repas frais le dimanche), du riz tous les soirs. Le batch cooking : dimanche 14:30 et mardi ' + hb + ', tout au frigo.')
+    L.append('Des pâtes tous les midis (un repas frais le dimanche), du riz tous les soirs. Le batch cooking : ' + ('mercredi 12:20 (tes boîtes jusqu’à samedi soir), puis dimanche 14:30' if lundi == '2026-12-07' else 'dimanche 14:30 et mardi ' + hb) + ', tout au frigo.')
     # 18 novembre : le jour 1 au jeudi 19 -- la premiere semaine commence ce jour-la, et le batch de la veille au soir la nourrit.
     # 19 novembre : le jour 1 au vendredi 20 -- la salle reprend le samedi 21, le JJB le mercredi 2 decembre.
     if S[0]['iso'] == JOUR_1:
@@ -689,7 +719,9 @@ def tete(S, jours, lundi=None):
         # avec lui, la salle le jeudi 3 (la seance de reference) ; les boites de mercredi a samedi viennent du batch du mardi 1er.
         # 4 décembre, 02:15 (« on va commencer tout samedi, donc on va faire en sorte de commencer les habitudes le samedi ») : le
         # jour 1 du programme reste le mercredi 2 (verrouillé) ; la montée par paliers repart du samedi 5, trois jours par palier.
-        L.insert(0, 'La montée par paliers repart ce samedi 5 décembre : palier 1 jusqu’au lundi 7, palier 2 du mardi 8 au jeudi 10, palier 3 du vendredi 11 au dimanche 13, la grille entière le lundi 14. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. Samedi : la salle à 07:00 (la séance de référence, facultative au palier 1), les courses de la semaine à 13:30 ; dimanche à 14:30, le premier batch. Sans boîte d’ici là, les repas le disent : un repas simple.')
+        # 8 décembre, 21:05 (« on commence tout demain ») : rien n'a été noté du 5 au 8 ; la montée repart du mercredi 9, le
+        # lendemain d'une nuit blanche (son recalage du sommeil) ; le jour 1 du programme reste le mercredi 2.
+        L.insert(0, 'La montée par paliers repart ce mercredi 9 décembre : palier 1 jusqu’au vendredi 11, palier 2 du samedi 12 au lundi 14, palier 3 du mardi 15 au jeudi 17, la grille entière le vendredi 18. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. Mercredi, tu n’as pas dormi : pas de sieste ; 10:20, la salle ; en rentrant, les courses ; 12:20, le batch ; au lit à 21:00. Jeudi, réveil 05:20. Samedi à 13:30, les courses de la semaine ; dimanche à 14:30, le batch. L’espagnol est en pause jusqu’au S2 (25 janvier) : tu as choisi de lancer la boutique.')
     ev = []   # les evenements de la semaine, dans l'ordre des jours
     for j in S:
         ls = [b['l'] for b in j['blocs']]
@@ -732,7 +764,7 @@ def tete(S, jours, lundi=None):
     if n_ratt:
         # 30 novembre : la fin du rattrapage se lit dans les jours (elle était écrite « lundi 21 décembre » ; le plan finit le 25)
         dern = max((j for j in S if any(b['c'].startswith('📚') for b in j['blocs'])), key=lambda j: j['iso'])
-        communs[0] = ('Le rattrapage : chaque bloc d’étude dit quel tema faire, et de quelle heure à quelle heure ; l’espagnol garde ses blocs.' if n_ratt == len(S)
+        communs[0] = ('Le rattrapage : chaque bloc d’étude dit quel tema faire, et de quelle heure à quelle heure' + (' ; l’espagnol garde ses blocs.' if espagnol else '.') if n_ratt == len(S)
                       else 'Le rattrapage jusqu’au ' + date_longue(dern['iso'], dern['dow']) + ' : chaque bloc d’étude dit quel tema faire ; ensuite, les blocs d’étude disent quelle matière réviser — l’examen le plus proche d’abord.')
     elif n_exam:
         communs[0] = 'Les révisions : chaque bloc d’étude dit quelle matière réviser — l’examen le plus proche d’abord' + ('.' if n_exam == len(S) else ' ; après le dernier examen, tu choisis.')
@@ -775,14 +807,18 @@ def vers_batcave(data, sig):
     open(chemin, 'w', encoding='utf-8').write(bc[:m.start(2)] + s + bc[m.end(2):])
     return len(s)
 
-JOUR_1 = '2026-12-05'            # le DÉPART : debutCrescendo() dans la Batcave, le samedi 5 décembre (4 décembre, 02:15 : « on va commencer tout samedi » -- la montée repart, le jour 1 du programme, PROGRAMME_DEBUT, reste le mercredi 2 ; avant : PROGRAMME_DEBUT (30 novembre : le mercredi 2 decembre, « décale. », de nouveau VERROUILLE ; avant, le samedi 28, le mardi 24, le vendredi 20, le jeudi 19, le lundi 16)
-PREMIERE_SALLE = '2026-12-05'    # premierJourSport dans la Batcave : le samedi 5, la seance de reference (aucune seance faite le jeudi 3 : elle glisse a la premiere seance ; avant : le jeudi 3)
-PREMIER_JJB = '2026-12-02'       # le lendemain de COMBAT_PAUSE_2.fin : le premier JJB, la licence et le mois se paient au club ce jour-la
-RETESTS = ('2026-12-28',)        # datesRetest() dans la Batcave, dans les dates du guide : le lundi de la semaine 5 de muscu (semaine 1 : celle du jeudi 3)
+JOUR_1 = '2026-12-09'            # le DÉPART : debutCrescendo() dans la Batcave, le mercredi 9 décembre (8 décembre, 21:05 : « on commence tout demain » -- la montée repart, le jour 1 du programme, PROGRAMME_DEBUT, reste le mercredi 2 ; avant : le samedi 5 (4 décembre), le mercredi 2 (30 novembre, de nouveau VERROUILLÉ), le samedi 28, le mardi 24, le vendredi 20, le jeudi 19, le lundi 16 novembre)
+NUIT_BLANCHE = '2026-12-09'      # le départ suit une nuit sans sommeil (son recalage, « je veux le faire plus rapidement ») : ce jour-là, pas de sieste, pas de tatami, au lit à 21:00 (CONSIGNES_DATEES dans la Batcave)
+PREMIERE_SALLE = '2026-12-09'    # premierJourSport dans la Batcave : le mercredi 9, la séance de référence, dans le créneau du JJB (SEANCES_DATEES ; 8 décembre, 22:50 : « demain premiere seance de sport » -- avant : le jeudi 10) (aucune séance faite avant : elle glisse à la première séance ; avant : le samedi 5, le jeudi 3)
+PREMIER_JJB = '2026-12-11'       # le premier tatami depuis la pause : le vendredi 11 (ceux du 2 et du 7 n'ont pas eu lieu, pas de tatami le 9) ; la licence et le mois se paient au club ce jour-là
+RETESTS = ('2027-01-04',)        # datesRetest() dans la Batcave, dans les dates du guide : le lundi de la semaine 5 de muscu (8 décembre : la semaine 1 est celle du jeudi 10, la première séance -- le retest passe du lundi 28 décembre au lundi 4 janvier ; les suivants, 8 février et 15 mars, sont hors du guide)
+RATTRAPAGE_PHOTOS = '2026-12-13' # le premier dimanche de la montée repartie le mercredi 9 : les photos du point de départ, si celles du 6 n'ont pas été prises
 PREMIERES_PHOTOS = '2026-12-06'  # ANCRE_DIMANCHE : le premier dimanche du programme (30 novembre : le 6 decembre, ancre-dimanche-v7)
 # 17 novembre, le tri (sa décision) : la marche (les pas ne se notent plus) et la revue du jour (la clôture la fait) sortent
+# 8 décembre, 23:45 : l'espagnol en pause jusqu'au S2 (ES_PAUSE dans la Batcave, du 9 décembre au 24 janvier) -- ses trois
+# cases (le natif, les formules, les pages) sortent de la liste commune ; elles y reviendront avec le S2.
 CHAQUE_JOUR = ['Lumière du matin', 'Les cinq prières', 'Étirements', 'Téléphone hors de la chambre',
-               'Sadaqah', 'Nouvelles à la famille', '30 min d’espagnol avec un natif', 'Les dix formules', '20 pages en espagnol']
+               'Sadaqah', 'Nouvelles à la famille']
 MOIS_LISTE = ['Le frigo vidé et nettoyé, le samedi des courses, avant de ranger : {frigo}.',
               'Le rideau de douche à la machine, 40 °C, un dimanche sur quatre au début du ménage (13 décembre, 10 janvier, 7 février), puis raccroché humide, déplié : « Ma journée » le dit ces dimanches-là.',
               'L’entretien du mois des machines, au ménage du dimanche : le robot (capteurs de vide, contacts de charge, roue avant, brosse latérale), l’aspirateur-serpillière (brosse lavée, joint du réservoir), le filtre du lave-vaisselle — {entretien}.',

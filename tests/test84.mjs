@@ -130,10 +130,12 @@ console.log('\n== 84.6) Cibles hebdo : constantes en revision, croissantes en pr
   for (const [a, b] of apres) { const x = await jour(a), y = await jour(b); if (x.rev !== y.rev || x.proj !== y.proj || x.es !== y.es) ecarts.push(a + ' ' + x.rev + '/' + y.rev); }
   /* Regime combat : 29 h 13 de revision par semaine des le 28 septembre (33 h 12 sur la grille type d'avant). */
   ok(ecarts.length === 0,
-     'la revision ne bouge plus apres la phase (le mois repris finit le vendredi 1er janvier) : le samedi 2 et le dimanche 3 janvier valent ceux de la semaine du 11 janvier ' + (ecarts.join(', ') || ''));
-  const v18 = await jour('2027-01-01'), s19 = await jour('2027-01-02');   /* 30 novembre : le mois finit le vendredi 1er janvier */
+     'la revision ne bouge plus apres la phase (la période boutique, après le mois repris, finit le vendredi 1er janvier) : le samedi 2 et le dimanche 3 janvier valent ceux de la semaine du 11 janvier ' + (ecarts.join(', ') || ''));
+  /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le mois repris finit le mardi 8 ; dès
+     le mercredi 9, ses blocs vont à la boutique, sans minuteur (aucun temps de projet prévu) */
+  const v18 = await jour('2026-12-08'), s19 = await jour('2026-12-09');
   ok(v18.es > 0 && s19.es === 0 && s19.proj === 0,
-     'un mois pile : de l\'espagnol le vendredi 1er janvier (' + v18.es + ' min), plus rien le samedi 2 (' + s19.es + ')');
+     'l\'espagnol s\'arrête le mardi 8 décembre (' + v18.es + ' min), plus rien le mercredi 9 (' + s19.es + ')');
   /* 19 octobre : « Clore le cours » a vingt minutes les quatre soirs de cours -- 29 h 13 -> 27 h 53.
      21 octobre : la piscine du mardi -- le Clore du mardi passe a vingt minutes lui aussi : 27 h 33. */
   /* 30 octobre : la salle a 07:00 -- le trajet prend une demi-heure d'etude aux quatre matins de muscu : 25 h 43. */
@@ -156,7 +158,9 @@ console.log('\n== 84.6) Cibles hebdo : constantes en revision, croissantes en pr
      ferie du 8) : l'espagnol ne bouge pas, 10 h 36 (lundi 156 min, mardi 50, mercredi 50, jeudi 105, vendredi 55, samedi
      110, dimanche 110) ; la revision, rattrapage compris, le JJB lundi, mercredi et vendredi : 193 + 331 + 271 + 256
      + 166 + 324 + 348 = 1 889 min, 31 h 29 (le lundi 30 novembre, sans JJB, en portait 261) */
-  ok(pr(rep.es) === 10.6 && pr(rep.rev) === 31.48, 'la semaine du 14 decembre, une semaine ordinaire du mois repris : 10 h 36 d\'espagnol, et le mercredi 05:30 redevient de l\'Anki (31 h 29 de revision avec les blocs de projets du rattrapage, le JJB lundi, mercredi et vendredi) (' + pr(rep.es) + ' / ' + pr(rep.rev) + ')');
+  /* 8 décembre, 23:45 : la semaine du 14 est dans la période boutique -- plus d'espagnol ; la révision ne bouge pas (le rattrapage
+     garde ses blocs, le mercredi 05:30 reste « Anki matinal ») */
+  ok(pr(rep.es) === 0 && pr(rep.rev) === 31.48, 'la semaine du 14 decembre, dans la période boutique : plus d\'espagnol, et 31 h 29 de revision, comme avant (le mercredi 05:30 reste de l\'Anki, les blocs de projets du rattrapage, le JJB lundi, mercredi et vendredi) (' + pr(rep.es) + ' / ' + pr(rep.rev) + ')');
   ok(pr(t.proj) === 0, 'grille type : plus aucun projet prevu, sans minuteur depuis le 25 septembre (' + pr(t.proj) + ')');
 }
 

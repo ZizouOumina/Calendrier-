@@ -313,6 +313,8 @@ console.log('\n== 7) Le rattrapage serré : retiré le 15 novembre, le jour 1 pa
     sam14b: window.__bcConsigne('Anki 2', 6, '2026-11-14', '08:20'),
     dim15: window.__bcConsigne('Projets perso matinal', 0, '2026-11-15', '05:30'),
     dim6sim: window.__bcConsigne('Español · simulación', 0, '2026-12-06', '11:20'),
+    dim13sim: window.__bcConsigne('Español · simulación', 0, '2026-12-13', '11:20'),
+    dim20sim: window.__bcConsigne('Español · simulación', 0, '2026-12-20', '11:20'),
     lun16: window.__bcConsigne('Anki 1', 1, '2026-11-16', '05:30'),
     fin: window.__bcConsigne('Anki 2', 2, '2026-11-24', '09:00'),
     apres: window.__bcConsigne('Anki 1', 3, '2026-11-25', '07:20')
@@ -336,8 +338,13 @@ console.log('\n== 7) Le rattrapage serré : retiré le 15 novembre, le jour 1 pa
   /* 15 novembre, « on s'en fout de cette semaine [...] recale tout sur lundi » : plus de rattrapage le samedi 14 ni le dimanche 15 */
   ok(!/Rattrapage|jour \d sur/.test(c.sam14 + c.sam14a + c.sam14b), 'samedi 14 : plus de rattrapage daté (' + c.sam14.slice(0, 60) + '…)');
   ok(!/Rattrapage|jour \d sur/.test(c.dim15), 'dimanche 15 : plus de rattrapage non plus, c\'est la veille du jour 1 (' + c.dim15.slice(0, 60) + '…)');
-  /* 30 novembre : jour 1 au mercredi 2 décembre -- le premier dimanche du mois repris est le 6 */
-  ok(/premier passage/.test(c.dim6sim) && /diagnostic/.test(c.dim6sim), 'le diagnostic d\'espagnol passe au dimanche 6 décembre, premier dimanche du mois repris');
+  /* 30 novembre : jour 1 au mercredi 2 décembre -- le premier dimanche du mois repris est le 6.
+     8 décembre : la montée repart le mercredi 9 -- le dimanche 6 n'a pas eu lieu ; l'épreuve part du départ de la montée :
+     le diagnostic le dimanche 13, puis les 20 et 27 (trois passages). Le 6 redevient une simulación ordinaire. */
+  /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 (repris au S2) -- plus aucun dimanche d'épreuve, ni le 13 ni le 20 */
+  ok(!/passage|diagnostic/.test(c.dim13sim), 'le dimanche 13 décembre n\'est plus un jour d\'épreuve : l\'espagnol est en pause jusqu\'au S2');
+  ok(!/passage/.test(c.dim6sim) && /Deux réponses de type examen/.test(c.dim6sim), 'le dimanche 6 décembre (avant le départ) n\'est plus un jour d\'épreuve');
+  ok(!/passage/.test(c.dim20sim), 'le dimanche 20 non plus (' + c.dim20sim.slice(0, 80) + '…)');
   ok(!/📚|Rattrapage/.test(c.lun16) && !/📚|Rattrapage/.test(c.fin), 'dès le lundi 16, la grille ordinaire : plus rien de daté, ni le 16 ni le 24');
   ok(!/Rattrapage/.test(c.apres), 'mercredi 25 : plus de rattrapage');
   await ctx.close();

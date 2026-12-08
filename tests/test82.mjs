@@ -48,6 +48,9 @@ async function proposition(fr, page){
 /* 18 novembre : jour 1 au jeudi 19 -- le lundi 16 est avant le programme ; tout se joue une semaine plus tard, le lundi 23 */
 /* 30 novembre : jour 1 au mercredi 2 decembre -- le lundi 30 est avant le programme (rien n'y lance de Pomodoro) ; tout se
    joue le lundi 7 decembre, a 09:40, dans « Étudier en avance » (09:00 les jours de salle) */
+/* 8 decembre : la montee repart le mercredi 9 -- le lundi 7 est au palier 0 (rien n'y est demande au minuteur : le plan
+   n'y porte ni ligne « Révision » ni bouton Pomodoro) ; tout se joue une semaine plus tard, le lundi 14 (palier 2), a 09:40,
+   dans le meme bloc « Étudier en avance » */
 console.log('\n== 1) Hors partiels : la matière la plus délaissée, et le motif ==');
 {
   /* 12 h d'Anatomía I ces trente jours, 30 min de Bioquímica, rien ailleurs. L'ancienne
@@ -55,7 +58,7 @@ console.log('\n== 1) Hors partiels : la matière la plus délaissée, et le moti
   const seed = Object.assign(
     revision([{date:'2026-11-28', m:{'Anatomía I': 720}}, {date:'2026-11-27', m:{'Bioquímica': 30}}]),
     {'batcave-examens': {'Anatomía I':'2026-12-28', 'Bioquímica':'2026-12-30'}});
-  const {ctx, page, fr} = await ouvrir(seed, '2026-12-07T09:40:00+01:00');
+  const {ctx, page, fr} = await ouvrir(seed, '2026-12-14T09:40:00+01:00');
   const p = await proposition(fr, page);
   ok(p.ouvert, 'la fenêtre « Quelle matière ? » s’ouvre');
   ok(p.choisi !== 'Anatomía I', 'ce n’est plus la matière du dernier jour travaillé qui est proposée (' + p.choisi + ')');
@@ -65,11 +68,12 @@ console.log('\n== 1) Hors partiels : la matière la plus délaissée, et le moti
 }
 {
   /* à heures égales, c'est l'examen le plus proche qui passe devant (30 novembre : lu le lundi 7, l'examen une semaine plus tard) */
-  const seed = Object.assign(revision([]), {'batcave-examens': {'Bioquímica':'2026-12-30', 'Histología':'2026-12-14'}});
-  const {ctx, page, fr} = await ouvrir(seed, '2026-12-07T09:40:00+01:00');
+  /* 8 décembre : la montée repart le mercredi 9 -- lu le lundi 14, l'examen une semaine plus tard, le lundi 21 */
+  const seed = Object.assign(revision([]), {'batcave-examens': {'Bioquímica':'2026-12-30', 'Histología':'2026-12-21'}});
+  const {ctx, page, fr} = await ouvrir(seed, '2026-12-14T09:40:00+01:00');
   const p = await proposition(fr, page);
   ok(p.choisi === 'Histología', 'aucune heure faite : l’examen dans une semaine passe devant celui du mois prochain (' + p.choisi + ')');
-  ok(/examen le 14 déc\., J-7/.test(p.msg), 'et le motif donne la date et le J- : « ' + (p.msg.match(/Proposé :[^.]*\./) || [''])[0] + ' »');
+  ok(/examen le 21 déc\., J-7/.test(p.msg), 'et le motif donne la date et le J- : « ' + (p.msg.match(/Proposé :[^.]*\./) || [''])[0] + ' »');
   await ctx.close();
 }
 {
@@ -77,7 +81,7 @@ console.log('\n== 1) Hors partiels : la matière la plus délaissée, et le moti
   const seed = Object.assign(
     revision([{date:'2026-11-28', m:{'Bioquímica': 600}}]),
     {'batcave-examens': {'Bioquímica':'2026-12-30'}});
-  const {ctx, page, fr} = await ouvrir(seed, '2026-12-07T09:40:00+01:00');
+  const {ctx, page, fr} = await ouvrir(seed, '2026-12-14T09:40:00+01:00');
   const p = await proposition(fr, page);
   ok(p.choisi !== 'Bioquímica', 'la seule matière datée est aussi la plus travaillée : une autre est proposée (' + p.choisi + ')');
   ok(/pas d’examen daté/.test(p.msg), 'et le motif ne prétend pas connaître une date : « ' + (p.msg.match(/Proposé :[^.]*\./) || [''])[0] + ' »');

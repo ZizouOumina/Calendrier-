@@ -30,7 +30,7 @@ console.log('\n== 265) Le jour 1 au jeudi 24, la phase Español au 23 octobre ==
   const { ctx, fr } = await ouvrir('2026-09-23T10:00:00+02:00');
   const r = await fr.evaluate(() => ({
     debut: window.__bcProgrammeDebut,
-    es23: !!window.__bcPhaseEspanol('2027-01-01'), es24: !!window.__bcPhaseEspanol('2027-01-02'),
+    es23: !!window.__bcPhaseEspanol('2026-12-08'), es24: !!window.__bcPhaseEspanol('2026-12-09'), esJan: !!window.__bcPhaseEspanol('2027-01-01'),
     es7: !!window.__bcPhaseEspanol('2026-11-07'), es8: !!window.__bcPhaseEspanol('2026-11-08'), es11: !!window.__bcPhaseEspanol('2026-12-01'), es9: !!window.__bcPhaseEspanol('2026-12-02'),
     nom23: (window.__bcPeriode('2026-10-23') || {}).id || null
   }));
@@ -80,7 +80,8 @@ console.log('\n== 265) Le jour 1 au jeudi 24, la phase Español au 23 octobre ==
      janvier ; l'e-commerce reprend le samedi 2 janvier. Du dimanche 8 novembre au mardi 1er décembre, hors phase. */
   ok(r.debut === '2026-12-02', 'PROGRAMME_DEBUT = ' + r.debut);
   ok(r.es7 && !r.es8 && !r.es11 && r.es9, 'es-1 jusqu\'au samedi 7, rien du dimanche 8 novembre au mardi 1er décembre, la reprise dès le mercredi 2 (' + [r.es7, r.es8, r.es11, r.es9].join(' / ') + ')');
-  ok(r.es23 && !r.es24, 'le mois repris court jusqu\'au vendredi 1er janvier, plus le samedi 2 (' + r.es23 + ' / ' + r.es24 + ')');
+  /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le mois repris s'arrête le mardi 8 */
+  ok(r.es23 && !r.es24 && !r.esJan, 'le mois repris court jusqu\'au mardi 8 décembre, plus le mercredi 9 ni le 1er janvier (' + r.es23 + ' / ' + r.es24 + ' / ' + r.esJan + ')');
   await ctx.close();
 }
 

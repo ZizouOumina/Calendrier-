@@ -108,16 +108,18 @@ console.log('\n== 284) Le mode partiels n\'est pas touché par la suppression ==
      d'espagnol, ni jour sans cours) : l'examen passe au mercredi 2 decembre, on lit le mardi 1er (escribir a 14:00). */
   /* 30 novembre : jour 1 au mercredi 2 decembre -- le mardi 1er est avant le programme, le mardi 8 est ferie (sans cours de
      toute facon) : l'examen passe au mercredi 16, on lit le mardi 15 (escribir a 14:00, un mardi de cours ordinaire). */
+  /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- la période d'après (« boutique », jusqu'au 1er janvier) ne garde qu'un
+     renommage : le matinal du mercredi, « Anki matinal ». L'examen passe au jeudi 17, on lit le mercredi 16. */
   const { ctx, fr } = await ouvrir('2026-12-14T12:00:00+01:00',
-    Object.assign(SEED(3, 1.2), {'batcave-examens': {'Anatomía I':'2026-12-16'}}));
-  const p = await fr.evaluate(() => { const x = window.__bcPeriode('2026-12-15'); return x ? x.id : null; });
-  ok(p === 'partiels', 'le mardi 15 décembre est en mode partiels (' + p + ')');
-  const g = await grille(fr, '2026-12-15');
+    Object.assign(SEED(3, 1.2), {'batcave-examens': {'Anatomía I':'2026-12-17'}}));
+  const p = await fr.evaluate(() => { const x = window.__bcPeriode('2026-12-16'); return x ? x.id : null; });
+  ok(p === 'partiels', 'le mercredi 16 décembre est en mode partiels (' + p + ')');
+  const g = await grille(fr, '2026-12-16');
   /* Garde-fou du 23 septembre : les partiels ne remplacent plus rien, donc ils n'effacent
      plus la phase Español en dessous -- ils lui empruntent ses renommages. Sans ca, une
      semaine d'examen en octobre rendait tous les blocs Español au dropshipping. */
-  ok(g.some(x => /14:00 Español/.test(x)), 'et 14:00 reste le bloc Español de la phase : les partiels ne l\'effacent pas (' + g.filter(x => /^14:00/.test(x)) + ')');
-  ok(!g.some(x => /Cours$/.test(x)), 'le 15 décembre en partiels : pas de cours');
+  ok(g.some(x => /^05:30 Anki matinal/.test(x)), 'et 05:30 reste le matinal renommé de la période : les partiels ne l\'effacent pas (' + g.filter(x => /^05:30/.test(x)) + ')');
+  ok(!g.some(x => /Cours$/.test(x)), 'le 16 décembre en partiels : pas de cours');
   await ctx.close();
 }
 

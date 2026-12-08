@@ -181,12 +181,18 @@ console.log('\n== 312b) Avant le premier jour, aucun bloc n\'est reproche ==');
   /* Et des le jour 1, la detection reprend : un bloc echu et non fait est bien signale. */
   /* 4 decembre : la montee par paliers repart le samedi 5 -- du mercredi 2 (le jour 1, qui ne bouge pas) au vendredi 4,
      les jours ne doivent rien : aucun bloc manque. La detection reprend le samedi 5, sur le plancher du palier 1. */
+  /* 8 decembre : la montee repart le mercredi 9 (« on commence tout demain ») -- du mercredi 2 au mardi 8, les jours ne
+     doivent rien : le samedi 5, l'ancien depart, ne reproche plus rien non plus. La detection reprend le mercredi 9, sur
+     le plancher du palier 1 (il s'arrete a 08:35). */
   const a = await ouvrir('2026-12-02T12:00:00+01:00');
   ok(!/Bloc manqu\u00e9/.test(await a.fr.evaluate(() => document.getElementById('dash-plan').innerText)), 'le mercredi 2 décembre à midi, avant le palier 1 : aucun bloc manqué n\'est signalé');
   await a.ctx.close();
-  const { ctx, fr } = await ouvrir('2026-12-05T12:00:00+01:00');
+  const b5 = await ouvrir('2026-12-05T12:00:00+01:00');
+  ok(!/Bloc manqu\u00e9/.test(await b5.fr.evaluate(() => document.getElementById('dash-plan').innerText)), 'le samedi 5 décembre à midi, l\'ancien départ, avant le palier 1 : aucun bloc manqué n\'est signalé');
+  await b5.ctx.close();
+  const { ctx, fr } = await ouvrir('2026-12-09T12:00:00+01:00');
   const t = await fr.evaluate(() => document.getElementById('dash-plan').innerText);
-  ok(/Bloc manqu\u00e9/.test(t), 'le samedi 5 décembre à midi, premier jour du palier 1, les blocs échus du plancher non faits sont de nouveau signalés');
+  ok(/Bloc manqu\u00e9/.test(t), 'le mercredi 9 décembre à midi, premier jour du palier 1, les blocs échus du plancher non faits sont de nouveau signalés');
   await ctx.close();
 }
 

@@ -112,16 +112,17 @@ console.log('\n== 287) Un jour sans cours : la plage se libère, sans jamais dou
   /* 11 novembre : jour 1 au jeudi 12, la muscu et le JJB le lundi 16 -- le lundi declare sans cours devient le 16, dans le mois d'espagnol repris.
      18 novembre : jour 1 au jeudi 19 -- le lundi 16 est avant le programme ; le lundi declare sans cours devient le 23, premier lundi du mois repris.
      19 novembre : pas de JJB avant le 2 decembre -- le lundi declare sans cours devient le 14 decembre, un lundi de JJB encore dans le mois repris */
-  ok(i.sans === true && i.per === 'es-1-reprise', 'le lundi 14 décembre (déclaré sans cours) est sans cours, et dans le mois d\'espagnol repris');
+  /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- le lundi 14 est dans la période « boutique » (ses blocs sont des projets) */
+  ok(i.sans === true && i.per === 'boutique-1', 'le lundi 14 décembre (déclaré sans cours) est sans cours, et dans la période boutique (' + i.per + ')');
   ok(!g.some(x => /Cours|Trajet cours|Trajet retour/.test(x)), 'plus de cours, plus de trajets : ' + g.slice(13, 16).join(' | '));
   /* 6 octobre : plus de JJB avant le 26, « Lire » prend la place du club a 10:20 ; la plage du soir
      passe donc au suivant, « Réexpliquer ». Toujours un seul « Lire » dans la journee. */
-  ok(g.includes('16:50 Collation entraînement') && g.includes('17:00 Español · tutor') && g.includes('18:00 Lire')
+  ok(g.includes('16:50 Collation entraînement') && g.includes('17:00 Projets perso 5') && g.includes('18:00 Lire')
      && g.filter(x => / Lire$/.test(x)).length === 1 && g.includes('10:30 🥋 JJB'),
-     'la plage devient un bloc de projet (espagnol en phase 1) puis « Lire » — le JJB garde sa matinée à 10:30');
+     'la plage devient un bloc de projet puis « Lire » — le JJB garde sa matinée à 10:30');
   ok(g.includes('19:00 Dîner') && g.includes('21:35 Coucher'), 'le soir : dîner 19:00, coucher 21:35 (la même heure tous les jours au régime combat)');
-  const pp4 = g.filter(x => /Español · hablar/.test(x));
-  ok(pp4.length === 1 && pp4[0] === '15:00 Español · hablar',
+  const pp4 = g.filter(x => /Projets perso 4$/.test(x));
+  ok(pp4.length === 1 && pp4[0] === '15:00 Projets perso 4',
      'le bloc que le lundi du semestre 1 portait déjà à 15:00 n\'est pas reposé une seconde fois (' + pp4.join(' / ') + ')');
   ok(i.coucher === '21:35' && Math.abs(i.sommeil - 7.9167) < 0.01, 'coucher 21:35 et 7 h 55 au lit visées — la même nuit que les autres (' + i.coucher + ', ' + i.sommeil + ')');
 
