@@ -1,5 +1,115 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 8 décembre, 23:45 — « on décale tout tout tout a demain » · « on abandonne l'appretissage de l'espagnol »
+> **Ses mots, dans l'ordre** : « on décale tout tout tout a demain, je dois faire quoi avant demain, je veux tout soit
+>   parfait pour avoir aucune excuse. donc nettoyage etc tu me dis. et demain premiere seance de sport et je vais
+>   cuisiner etc » ; « et reverifie le programme de sport, si cest bien tu me dis » ; « pour les jambes utilises les
+>   machines cest mieux. » ; « et je veux faire 3 fois le haut du corps par semaine, je men fiche de mes jambes » ;
+>   « et j'ai plus d'argent, on abandonne l'appretissage de l'espagnol, je ferai ca au S2, la il faut absolument que
+>   je lance mon aventure ecommerce, je suis a sec d'argent ».
+> **Le mercredi 9** (`CONSIGNES_DATEES`, `SEANCES_DATEES`, `BATCH_MERCREDI`) : 05:20 → 08:35 le plancher (Anatomía 7
+>   puis 8 : le cuestionario 4 est le 16) ; 08:00 l'appel au centro de salud pour la poitrine ; 10:20 la salle, dans
+>   le créneau du JJB — sa première séance, le Haut volume, la séance de référence (tractions, dips, pompes,
+>   suspension au maximum, puis la séance à la moitié des tours ; la poitrine qui tire : vingt minutes de marche à
+>   la place) ; au retour, Mercadona ; 12:20 le batch (huit boîtes : le déjeuner, puis du mercredi soir au samedi
+>   soir) ; 14:00 la boutique ; 15:30 les cours ; pas de sieste, au lit à 21:00. Jeudi 10 : repos, vingt minutes de
+>   marche à 06:40 (`SEANCES_DATEES` : la case de la lumière le dit aussi). Vendredi 11 : le premier JJB, 10:30.
+> **Le programme de salle** : le haut du corps trois fois — lundi Haut lourd, jeudi Haut volume, samedi Haut ·
+>   bras-épaules (en régime combat : lundi Haut volume, jeudi Haut lourd) —, les jambes aux machines le mardi
+>   (`Jambes · machines`). Facultatif au palier 1 (jusqu'au 11), à la moitié des tours jusqu'au 22. Premier retest le
+>   lundi 4 janvier.
+> **L'espagnol en pause jusqu'au S2** (`ES_PAUSE`, du 9 décembre au 24 janvier ; `ES_REPRISE_FIN` au 8) : ses blocs
+>   deviennent les blocs de la boutique (période `boutique-1`, du 9 décembre au 1er janvier : les « Projets perso »,
+>   le dossier e-commerce) ; ses trois cases (conversation, formules, lecture) et l'épreuve du dimanche reviennent le
+>   25 janvier ; la cible d'espagnol est nulle dès le 9. Le protocole du rattrapage ne dit plus « les blocs
+>   d'espagnol restent à l'espagnol ». Le rattrapage, lui, ne change pas : fini le **vendredi 1er janvier** au
+>   plancher, le **mercredi 30 décembre** avec tous les blocs d'école (les blocs d'espagnol vont à la boutique, pas
+>   aux temas : la date du 25 décembre tombe).
+> **Agenda** : le mercredi 9 reposé à la main sur la Batcave (les consignes du jour ; « Español · gramática » 14:00
+>   devient « Projets perso 1 » ; le départ de 10:20 sonne 5 min avant). Les rappels rouges réécrits : 08:00
+>   « 📞 Appelle le centro de salud (poitrine) — et ne t'allonge pas », 13:35 « ⛔ PAS de sieste aujourd'hui — la
+>   vaisselle, puis la boutique à 14:00 » (le brossage d'après le déjeuner à 13:30), le « ☀️ Reste dehors au soleil
+>   jusqu'aux cours » de 13:00 retiré, 20:30 inchangé ; samedi 12, 07:55 « ☀️ Le retour de la salle à pied : ta
+>   lumière du matin ». `GCAL_RECONSTRUCTION_TACHES` passe à 6 : à sa prochaine ouverture, la Batcave repose le jour
+>   par jour jusqu'au 24 janvier (test118, 2 octies).
+> **Le document du coach** (« Mes routines — plan d'action ») : la montée aux dates du 9 · 12 · 15 · 18, le programme
+>   de salle, le premier JJB le vendredi 11, l'espagnol en pause (ses trois lignes retirées).
+> **Pages** : Ta semaine et Ta semaine type régénérées (la liste « chaque jour » sans l'espagnol), Le plan machine,
+>   Ta journée pas à pas, À quoi sert la Batcave, le bandeau du Dossier Español (en pause jusqu'au S2), le LISEZMOI du
+>   guide.
+> **Tests** (pour les deux entrées de ce soir) : test118, scénario 2 octies (la reconstruction 6 repart le mercredi 9
+>   à 05:20 : 47 jours lus, du 9 décembre au 24 janvier, rien de protégé supprimé). Recalés sur le départ du 9, le
+>   programme de salle et l'espagnol en pause : test41, test47, test48, test50, test57, test59, test64, test66, test69,
+>   test70, test74, test75, test76, test78 (le jeudi se lit sous la clé `weekday`), test82, test84 à test88, test96,
+>   test106, test107, test115, test120 (le brossage du mercredi 9 à 13:30, après le batch), test123, test124, test128
+>   à test131 ; audit-suivi (le 14 décembre, les blocs d'espagnol vont aux projets) ; la saison simulée (les trois
+>   cases d'espagnol ne tombent pas du 9 décembre au 24 janvier).
+> **Vérifié** : la campagne, 123 sur 123 (la machine a redémarré en cours de route : les 15 tests interrompus, repassés,
+>   verts) ; audit, audit-suivi, audit-cablage, contraste, verif-profonde, verif-pages : verts ; `_verif-reel-28` :
+>   aucun problème avec ses données réelles ; la saison simulée avec sa sauvegarde du 7 — A, chaque jour à la suite du 9
+>   décembre au 6 juin (180 jours, 4 639 lignes, 3 232 cases) : tout vert ; B, chaque jour comme « aujourd'hui » du 9
+>   décembre au 24 janvier : tout vert (47 jours : tout coché, une case décochée, rechargé).
+> **Publié** : la Batcave (version 226), Ta semaine, Ta semaine type, Le plan machine, le Dossier Español, Ta journée
+>   pas à pas, À quoi sert la Batcave.
+
+> ### Mardi 8 décembre, 21:05 — « on commence tout demain, comment je vais faire pour rattraper touts les cours que j'ai de retard le plus vite possible? »
+> **Ses mots, dans l'ordre** : 21:05, « on commence tout demain, comment je vais faire pour rattraper touts les cours
+>   que j'ai de retard le plus vite possible? » ; 21:10, « et j'ai rien compris a ton programme de me remettre dans le
+>   rythme ».
+> **Le programme du sommeil, redit en quatre lignes** (la version rapide qu'il a choisie à 19:25, rien n'y change) :
+>   cette nuit, il ne dort pas ; mercredi, pas de sieste, les cours à 15:30, au lit à 21:00 ; jeudi, réveil 05:20 ;
+>   ensuite 05:20 et 21:35 tous les jours. « Oublie le reste » : la lumière par paliers, les lunettes, la mélatonine ne
+>   lui sont plus demandées — seuls les rappels rouges de l'agenda restent, réécrits en mots simples : mercredi 08:30
+>   « 🚪 Sors de chez toi maintenant (sinon tu t'endors) : médecin, puis bibliothèque », 12:40 « ⛔ PAS de sieste
+>   aujourd'hui — reste debout », 13:00 « ☀️ Reste dehors au soleil jusqu'aux cours », 20:30 « 🌙 Au lit à 21:00 —
+>   réveil 05:20, loin du lit » ; jeudi 11:00, vendredi 10:00 et samedi 09:00 « ☀️ Sors au soleil (30 min ou plus) ».
+> **La leçon** : ses réponses doivent tenir en quelques lignes, concrètes, sans théorie. Une règle de plus que
+>   nécessaire, et il ne suit plus rien.
+> **« On commence tout demain »** — même règle que le 4 : le jour 1 reste le mercredi 2 (son verrou), c'est la montée
+>   qui repart. `CRESCENDO_DEBUT` au **mercredi 9**, toujours trois jours par palier : palier 1 du 9 au 11, palier 2 du
+>   12 au 14, palier 3 du 15 au 17, la grille entière le **vendredi 18**. Du 2 au 8, les jours ne doivent rien
+>   (palier 0). Les cases suivent : doses petites du 15 au 17, moyennes du 18 au 20, entières le 21.
+> **Le rattrapage, sa question** — répondu en cinq lignes à 21:30 (70 temas, environ 104 h ; la Batcave écrit le tema
+>   dans chaque bloc ; 1 h 30 par tema au minuteur, 40 min en Antropología, « fait » dans Notion ; le plancher d'abord,
+>   puis la suite de la file ; le plus rapide, c'est cette nuit : Anatomía 7, puis 8). `outils/rattrapage/plan.py`
+>   régénéré depuis le 9 (`DEBUT`, grilles ré-extraites avec sa sauvegarde du 7) : 24 jours, jour 1 sur 24 mercredi
+>   (Anatomía 7 puis 8 : le cuestionario 4 est le 16), 2 temas le jeudi 10, 7 le lundi 14, 14 le jeudi 17, 25 le
+>   dimanche 20, 52 le dimanche 27. **Les trois dates de fin**, calculées sur sa grille réelle :
+>   le plancher seul → **vendredi 1er janvier** ; tous les blocs d'école de la grille dès le 9 → **mercredi 30
+>   décembre** ; les blocs d'espagnol donnés aux temas en plus → **vendredi 25 décembre** (jamais confirmé : le 26
+>   novembre il voulait garder l'espagnol ; la question lui est reposée, oui ou non). Le premier examen est le 7
+>   janvier : la marge est mince, chaque tema fait en bonus compte.
+> **Le mercredi 9 dans la Batcave** (`CONSIGNES_DATEES`) : il n'aura pas dormi — pas de tatami (« c'est comme ça qu'on
+>   se blesse » : la bibliothèque, le médecin pour la poitrine), pas de sieste (debout, dehors au soleil jusqu'aux
+>   cours), au lit à 21:00, sans lecture ; la collation et le shake quand même. Du 9 au 12, le déjeuner et le dîner
+>   disent quoi manger sans boîte (le batch du mardi 8 n'a sans doute pas eu lieu). Le premier JJB depuis la pause
+>   passe au **vendredi 11** (la licence et décembre au club) ; la séance de référence est la première séance de
+>   salle, le jeudi 10, facultative au palier 1.
+> **Le guide** (`build_guide.py` : `JOUR_1` et `NUIT_BLANCHE` au 9, `PREMIERE_SALLE` au 10, `PREMIER_JJB` au 11) : 47
+>   jours, du mercredi 9 décembre au dimanche 24 janvier. Le 9 s'ouvre sur « Tu n'as pas dormi : la journée
+>   commence » et finit sur « Au lit à 21:00 » ; le dimanche 13 rappelle les photos du point de départ et la brosse
+>   neuve, prévues le 6 (l'ancre du dimanche ne bouge pas : elle suit le jour 1).
+> **Pages** recalées, puis relues phrase par phrase (toutes les phrases datées du texte visible) : Ta semaine, Ta
+>   semaine type, Le plan machine (l'étape 0 devient « du mercredi 9 au dimanche 13 décembre », l'étape 1 part du lundi
+>   14 ; paliers, jalons 6 · 25 · 52 · 70, le club le vendredi 11, la pesée et les photos le dimanche 13, les 9 séances
+>   sur 10 comptées depuis le jeudi 10, fin au 1er janvier), Ta journée pas à pas (« départ le mercredi 9 » ; la liste
+>   « une fois » repart vide, clé v8 : la nuit blanche, la copie vierge mercredi matin, la séance de référence jeudi
+>   10, le club vendredi 11, le point de départ dimanche 13), À quoi sert la Batcave (les analyses s'allument du 9 au
+>   30 décembre ; 8 cases par jour au palier 1, de 12 à 16 au palier 2), le Dossier Español en entier (version 2.28 :
+>   le bandeau, « La première semaine : mercredi 9 → mardi 15 décembre », les jalons, ≈ 53 h de blocs du 9 décembre
+>   au 1er janvier dont 44 h au minuteur, les doses du 15 au 21). Dans la Batcave, onglet Sport : « À partir du jeudi
+>   10 décembre » et le JJB « dès le vendredi 11 décembre ».
+> **L'épreuve d'espagnol du dimanche** : celle du 6 n'a pas eu lieu, et le dimanche 13 disait « passage 2 sur 4 — la
+>   même que le 6 décembre ». `epreuveDimanches()` part maintenant du départ de la montée (`debutCrescendo`) : **trois
+>   passages, le diagnostic le dimanche 13, puis les 20 et 27**. Le mois d'espagnol garde ses dates dans la grille (du
+>   2 décembre au 1er janvier) ; les objectifs, eux, ne comptent que depuis le 9.
+> **Le premier retest de muscu** suit la première séance (jeudi 10) : **lundi 4 janvier**, plus le 28 décembre
+>   (`RETESTS` dans le guide ; ensuite 8 février et 15 mars). Un vrai défaut trouvé au passage par test129 : hors du
+>   mois d'espagnol, le bloc de la salle ne disait pas « Retest d'abord » — corrigé (`RETEST_TEXTE`, posé par
+>   `consigneBlocHorsPalier` quelle que soit la période).
+> **Agenda** : `GCAL_RECONSTRUCTION_TACHES` passe à 5 — à sa prochaine ouverture, la Batcave repose le jour par jour
+>   jusqu'au 24 janvier (le palier et le tema de chaque bloc). Les sept rappels rouges du recalage restent.
+
 > ### Mardi 8 décembre, 18:51 — « j'ai dormi a 6h du matin et je me suis levé a 17h il faut que je me recale a 100% »
 > **Le constat** : couché à 06:00, levé à 17:00, onze heures d'affilée. Sa sauvegarde du lundi 7 (ouverte à 18:51, un
 >   soir aussi) : rien au minuteur, aucune case, aucune note, aucun ticket depuis le mercredi 2 — le palier 1 (5 au 7
