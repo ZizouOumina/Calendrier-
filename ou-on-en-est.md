@@ -1,5 +1,46 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 8 décembre, 18:51 — « j'ai dormi a 6h du matin et je me suis levé a 17h il faut que je me recale a 100% »
+> **Le constat** : couché à 06:00, levé à 17:00, onze heures d'affilée. Sa sauvegarde du lundi 7 (ouverte à 18:51, un
+>   soir aussi) : rien au minuteur, aucune case, aucune note, aucun ticket depuis le mercredi 2 — le palier 1 (5 au 7
+>   décembre) n'a pas été tenu. Son horloge a environ 8 h de retard sur la grille (21:35 → 05:20). Le rendez-vous
+>   médical n'est toujours pas confirmé.
+> **Répondu — pas de nuit blanche, un escalier de 2 h par jour sur le lever** : au lit dès que le sommeil vient cette
+>   nuit (06:45 au plus tard, après Fajr à 06:30), lever mercredi **13:30** ; au lit 03:30, lever jeudi **11:30** ;
+>   01:30, vendredi **09:30** ; 23:30, samedi **07:30** ; 21:35, dimanche **05:20** ; lundi 14, 05:20 et la grille
+>   entière. Ce soir : nuit de travail au minuteur (avant minuit pour mardi, après pour mercredi), lampe de bureau
+>   seule dès 02:00.
+> **Les six règles données** : le lever ne se négocie pas (réveil hors de portée, sortir de la chambre, un message à
+>   son coach à chaque lever) ; dehors dans l'heure qui suit le lever et le plus longtemps possible jusqu'aux cours
+>   (samedi et dimanche, dès le lever du soleil, 08:10) ; la dernière heure avant le lit, lumière basse et aucun
+>   écran ; au lit seulement s'il a sommeil et jamais avant l'heure du tableau, se relever après vingt minutes sans
+>   dormir ; pas de sieste jusqu'à lundi, dernier café 8 h avant le lit, premier repas dans l'heure du lever ; une
+>   marche ratée (plus d'une heure de retard) se refait le lendemain — arrivée lundi au lieu de dimanche. Fajr tombe
+>   dans son sommeil jeudi et vendredi : dit, à lui de voir (dans la pénombre, se recoucher aussitôt).
+> **Pourquoi pas la nuit blanche** (c'était la pente du 30 novembre, « je veux me brusquer », et elle n'a pas tenu) :
+>   elle change l'heure du lit, pas l'horloge — couché à 21:35 avec 8 h de retard, il referait la nuit qu'il décrit
+>   depuis des mois (réveil vers 02:00, rendormi à 05:00), puis l'effondrement du jeudi matin avant les cours de
+>   15:30. L'escalier garde ses cours et échoue en douceur. Proposée quand même en une ligne s'il la préfère.
+> **Les recherches** (résumés lus, pas les articles entiers) : un horaire avancé de 10 h en 5 jours, 14 hommes —
+>   l'horloge avance de 8,1 h avec 5 à 8 h de lumière forte après le sommeil, et pas du tout en lumière d'intérieur
+>   (Dijk 2012) ; le manque de sommeil réduit l'avance, 1,4 h contre 1,8 (Burgess 2010) ; la lumière du soir et les
+>   couchers tardifs l'annulent (Burgess 2013, Crowley 2018) ; avancer le lever pas à pas avance l'horloge de 2 h en
+>   deux semaines chez des jeunes en retard de phase, avec ou sans lampe (Saxvig 2014) ; mélatonine 0,5 mg une heure
+>   avant le coucher voulu, avec un horaire fixe : endormissement 34 minutes plus tôt, n = 116 (Sletten 2018) — à
+>   demander au médecin ou au pharmacien, pas prescrite ici. La lumière avant le creux de température retarde, après
+>   elle avance : d'où le lever comme ancre, et la lumière seulement après lui.
+> **Dit sans détour** : dimanche il sera à l'heure, son corps aura encore 2 à 3 h de retard ; la semaine du 14 sera
+>   lourde le matin, avec des réveils la nuit ; une à deux semaines si le lever tient sept jours sur sept. Au
+>   médecin : la poitrine, le sommeil (des mois, onze heures d'affilée), le moral si ça ne va pas.
+> **Agenda** : huit événements isolés « Recalage », en rouge, de cette nuit au samedi 12 à 07:30 (quatre couchers
+>   avec un rappel une heure avant, quatre levers) ; les séries 🦇 ne sont pas touchées — la Batcave ne retire que ses
+>   propres relevés (`batcave-gcal-AAAA-MM-JJ`). À partir de samedi soir, la grille reprend seule.
+> **Non fait, et dit** : jusqu'à samedi la Batcave et la grille de l'agenda affichent toujours 21:35 et 05:20
+>   (`RECALAGE_SOMMEIL` ne sait écrire ni un lever à 13:30 ni un coucher après minuit) ; consigne : ne suivre que la
+>   cible de minutes du jour, au minuteur ; salle et JJB facultatifs cette semaine.
+> **En attente de lui** : le rendez-vous médical ; s'il veut la version brutale ; le crescendo (palier 1 non tenu :
+>   laissé tel quel, palier 2 jusqu'au 10, grille entière le 14, sauf s'il veut le relancer).
+
 > ### Dimanche 6 décembre, 06:00 — « c'est quoi le budget courses estimé restant pour le mois »
 > **Répondu** : environ **193 €** sur l'enveloppe de 300 € de la période du 25 novembre au 24 décembre. C'est une
 >   estimation du plan, dite comme telle : aucun ticket n'est saisi depuis le 25 novembre (et la Batcave n'est
