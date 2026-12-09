@@ -190,9 +190,14 @@ console.log('\n== 312b) Avant le premier jour, aucun bloc n\'est reproche ==');
   const b5 = await ouvrir('2026-12-05T12:00:00+01:00');
   ok(!/Bloc manqu\u00e9/.test(await b5.fr.evaluate(() => document.getElementById('dash-plan').innerText)), 'le samedi 5 décembre à midi, l\'ancien départ, avant le palier 1 : aucun bloc manqué n\'est signalé');
   await b5.ctx.close();
-  const { ctx, fr } = await ouvrir('2026-12-09T12:00:00+01:00');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 n'a plus de grille (GRILLES_DATEES : malade) :
+     rien n'y est manqué ; le premier jour du palier 1 est le jeudi 10 */
+  const b9 = await ouvrir('2026-12-09T12:00:00+01:00');
+  ok(!/Bloc manqu\u00e9/.test(await b9.fr.evaluate(() => document.getElementById('dash-plan').innerText)), 'le mercredi 9 décembre à midi, malade, un jour sans grille : aucun bloc manqué n\'est signalé');
+  await b9.ctx.close();
+  const { ctx, fr } = await ouvrir('2026-12-10T12:00:00+01:00');
   const t = await fr.evaluate(() => document.getElementById('dash-plan').innerText);
-  ok(/Bloc manqu\u00e9/.test(t), 'le mercredi 9 décembre à midi, premier jour du palier 1, les blocs échus du plancher non faits sont de nouveau signalés');
+  ok(/Bloc manqu\u00e9/.test(t), 'le jeudi 10 décembre à midi, premier jour du palier 1, les blocs échus du plancher non faits sont de nouveau signalés');
   await ctx.close();
 }
 

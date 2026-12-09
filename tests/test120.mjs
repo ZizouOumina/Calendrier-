@@ -40,7 +40,10 @@ const lignes = (fr, sel) => fr.evaluate(sel => [...document.querySelectorAll('#m
    8 decembre : « on commence tout demain » -- le jour 1 reste le mercredi 2, la montee par paliers repart le mercredi 9 et
    le pas a pas ecrit avec elle : il part du 9 (47 jours, jusqu'au dimanche 24 janvier). Du 2 au 8, la grille de la Batcave
    (« avant le palier 1 ») ; le mercredi 9 suit une nuit blanche (pas de tatami, pas de sieste, au lit a 21:00), le premier
-   JJB est le vendredi 11 ; les veilles du pas a pas restent le jeudi 10, le lundi 14 et le mardi 15. */
+   JJB est le vendredi 11 ; les veilles du pas a pas restent le jeudi 10, le lundi 14 et le mardi 15.
+   9 decembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 n'a plus de grille (GRILLES_DATEES : malade) ;
+   la montee par paliers et le pas a pas ecrit partent du jeudi 10 (46 jours, jusqu'au dimanche 24 janvier), apres une
+   nuit de sommeil : plus de nuit blanche. Les veilles du pas a pas restent le jeudi 10, le lundi 14 et le mardi 15. */
 const ECHEANCES = [
   {id:'e1790127615851', date:'2026-11-17', heure:'15:30', type:'presentation', matiere:'Biología Celular y Genética Humana', label:'Exposiciones Orales', fait:false},
   {id:'e1790127635201', date:'2026-11-18', heure:'15:30', type:'tp', matiere:'Biología Celular y Genética Humana', label:'Práctica 5', fait:false},
@@ -75,11 +78,13 @@ console.log('\n== 1) Un onglet de plus, juste après le tableau de bord ; 2 l\'o
   await ctx.close();
 }
 
-console.log('\n== 2) Mercredi 9 décembre à 08:25, le premier jour du palier 1 : la ligne en cours, la carte « Maintenant », le passé replié ==');
+console.log('\n== 2) Jeudi 10 décembre à 10:25, le premier jour du palier 1 : la ligne en cours, la carte « Maintenant », le passé replié ==');
 {
   /* 8 décembre : la montée repart le mercredi 9 -- le premier jour du palier 1 est un mercredi, lendemain de nuit blanche ; lu
      à 08:25, dans le bloc de révision où finit le plancher (08:35), comme le samedi 5 se lisait à 10:00 (plancher à 10:20) */
-  const { ctx, fr } = await ouvrir('2026-12-09T08:25:00+01:00', {'batcave-echeances': ECHEANCES});
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le premier jour du palier 1 est le jeudi 10, après une nuit de
+     sommeil ; lu à 10:25, dans l'Étudier en avance de 10:00 à 11:20, un bloc de révision avec son Pomodoro */
+  const { ctx, fr } = await ouvrir('2026-12-10T10:25:00+01:00', {'batcave-echeances': ECHEANCES});
   await ouvrirOnglet(fr);
   await fr.waitForTimeout(200);
   const r = await fr.evaluate(() => ({
@@ -99,7 +104,10 @@ console.log('\n== 2) Mercredi 9 décembre à 08:25, le premier jour du palier 1 
   /* 8 décembre, 23:45 : l'espagnol en pause jusqu'au S2 -- le plancher ne compte plus que l'école */
   /* 9 décembre, le sprint (« ok on fais les 4 ») : plus de plancher -- toute l'étude compte dès le 9 (3 h 36 au minuteur ce jour-là :
      l'heure de 13:00 est passée au batch, GRILLES_DATEES) */
-  ok(r.titre === 'Ma journée' && /^Mercredi 9 décembre · Palier 1 sur 4 · toute ton étude compte : 3 h 36 au minuteur$/.test(r.sous), 'le titre et la date : ' + r.sous);
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le jeudi 10 : 4 h 16 au minuteur, soit Anki 1 (58 min), Anki 2
+     (50), l'Étudier en avance (73), le bloc de 13:00 (55, l'heure d'étude que le batch de 11:20 a prise) et la préparation de
+     l'Actividad 5 à 20:25 (20) : 256 min */
+  ok(r.titre === 'Ma journée' && /^Jeudi 10 décembre · Palier 1 sur 4 · toute ton étude compte : 4 h 16 au minuteur$/.test(r.sous), 'le titre et la date : ' + r.sous);
   const now = await lignes(fr, '.now');
   /* 15 novembre : un bloc d'étude = une ligne, avec sa consigne (avant : « Révisions · 1 h 05 », sans rien dedans) */
   /* 19 novembre : jour 1 au vendredi 20, sans JJB -- 08:20 Étudier en avance jusqu'a 10:20, puis la question ouverte.
@@ -117,8 +125,10 @@ console.log('\n== 2) Mercredi 9 décembre à 08:25, le premier jour du palier 1 
      la collation de 10:05 */
   /* 9 décembre, le sprint : 1 h 15 par tema -- l'Étudier en avance de 08:20 à 10:05 porte la fin d'Anatomía 8 (jusqu'à 08:50),
      puis Anatomía 1.1 ; plus de bonus : tout le bloc compte */
-  ok(now.join(' | ') === '08:20 Anatomía 8 (fin) · Anatomía 1.1', 'la ligne en cours : ' + now.join(' | '));
-  ok(/Maintenant · 08:20 → 10:05/.test(r.carte) && /ensuite 10:05 · Collation/.test(r.carte) && /08:20 → 08:50 : la fin d’Anatomía 8\. 08:50 → 10:05 : Anatomía 1\.1 · Homeostasis I\./.test(r.carte) && !/Bonus|plancher/.test(r.carte), 'la carte « Maintenant » dit le bloc, ses deux temas et le suivant ; ni bonus ni plancher');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le jeudi 10, l'Étudier en avance de 10:00 à 11:20 porte la fin
+     d'Anatomía 7 (jusqu'à 10:15), puis Anatomía 8 ; ensuite, à 11:20, les courses et le batch */
+  ok(now.join(' | ') === '10:00 Anatomía 7 (fin) · Anatomía 8', 'la ligne en cours : ' + now.join(' | '));
+  ok(/Maintenant · 10:00 → 11:20/.test(r.carte) && /ensuite 11:20 · Les courses, puis le batch/.test(r.carte) && /10:00 → 10:15 : la fin d’Anatomía 7\. 10:15 → 11:20 : Anatomía 8 · Tejido muscular/.test(r.carte) && !/Bonus|plancher/.test(r.carte), 'la carte « Maintenant » dit le bloc, ses deux temas et le suivant ; ni bonus ni plancher');
   ok(r.pomo, 'un bloc de révision : le bouton du Pomodoro est dans la carte');
   /* 26 novembre : le jour 1 est un samedi sans batch -- pas de boite (le premier batch est le dimanche), les courses a 13:30.
      30 novembre : le jour 1 est un mercredi, le premier JJB depuis la pause -- la licence et decembre au club, sauf s'il
@@ -134,9 +144,13 @@ console.log('\n== 2) Mercredi 9 décembre à 08:25, le premier jour du palier 1 
   /* 8 décembre, 22:50 : « demain premiere seance de sport et je vais cuisiner » -- 10:20, la salle à la place du tatami (sa
      première séance, les maximums d'abord) ; en rentrant, les courses du batch ; 12:20, le batch. 23:45 : l'espagnol en
      pause, ses blocs vont à la boutique : une note le dit ce matin-là */
-  ok(/^Le palier 1 commence ce matin\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au vendredi 11 décembre : tous tes blocs d’étude comptent, le rattrapage finit le jeudi 24 décembre au matin, avant l’avion\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && r.notes.some(n => /^Tu n’as pas dormi cette nuit : pas de sieste, pas de tatami\. 10:20 : la salle, ta première séance \(tes maximums d’abord\)\. En rentrant, les courses chez Mercadona ; 12:20, le batch\. Au lit à 21:00 ; demain, réveil 05:20\.$/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Appelle le centro de salud à 08:00 : rendez-vous et prise de sang\.$/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1/.test(n)),
-     'les rappels du jour : le palier 1 commence, la nuit blanche (ni sieste ni tatami ; la salle à 10:20, les courses, le batch à 12:20 ; au lit à 21:00), le médecin à 08:00, l\'espagnol en pause ; ni JJB, ni Jumu’ah un mercredi, et plus de « Jour 1 » (' + r.notes.length + ')');
-  ok(r.prieres.length === 5 && /^Fajr 06:32/.test(r.prieres[0]), 'les cinq prières : ' + r.prieres.join(', '));   /* 8 décembre : le 9 décembre, Fajr à 06:32 (06:29 le 5, 06:27 le 2) */
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le départ est un jeudi, après une nuit de sommeil : réveil 05:20,
+     la copie vierge d'abord ; 07:00, la salle, la séance de référence (ses maximums, puis la moitié des tours) ; le médecin
+     à 08:00, en rentrant de la salle ; l'espagnol en pause, ses blocs à la boutique ; ce soir, la préparation de l'Actividad 5.
+     Ni JJB (en pause jusqu'au 4 janvier), ni Jumu’ah un jeudi, ni nuit blanche, ni « Jour 1 » */
+  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au samedi 12 décembre : tous tes blocs d’étude comptent, le rattrapage finit le jeudi 24 décembre au matin, avant l’avion\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && r.notes.some(n => /^La salle à 07:00 : la séance de référence\. Tes maximums d’abord \(tractions, dips, pompes, suspension\), notés dans l’onglet Sport ; puis la séance du jour, à la moitié des tours\.$/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Appelle le centro de salud à 08:00, en rentrant de la salle : rendez-vous et prise de sang\.$/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^Ce soir à 20:25 : prépare « Actividad 5 »/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
+     'les rappels du jour : le palier 1 commence (réveil 05:20, la copie vierge), la séance de référence à 07:00, le médecin à 08:00, l\'espagnol en pause, l\'Actividad 5 à préparer ce soir ; ni JJB, ni Jumu’ah un jeudi, ni nuit blanche, ni « Jour 1 » (' + r.notes.length + ')');
+  ok(r.prieres.length === 5 && /^Fajr 06:33/.test(r.prieres[0]), 'les cinq prières : ' + r.prieres.join(', '));   /* 8 décembre : le 9 décembre, Fajr à 06:32 (06:29 le 5, 06:27 le 2) */   /* 9 décembre : le jeudi 10, Fajr à 06:33 */
   ok(!r.alerte, 'la grille du jour est celle du pas à pas : aucune alerte');
   ok(/\bpast\b/.test(r.reveil) && /\breplie\b/.test(r.reveil) && !r.pasVisibles, 'le réveil est passé, ses étapes repliées');
   ok(!/\bpast\b|\breplie\b/.test(r.espagnol), 'le bloc de 14:00 (la boutique, depuis le 8 décembre au soir), à venir, garde son détail');
@@ -144,7 +158,9 @@ console.log('\n== 2) Mercredi 9 décembre à 08:25, le premier jour du palier 1 
   const ouvert = await fr.evaluate(() => { const li = document.querySelector('#mj-fil > li[data-t="05:20"]'); return { c: li.className, n: li.querySelectorAll('.mj-pas li').length, vis: li.querySelector('.mj-pas').offsetParent !== null }; });
   /* 8 décembre : la montée repart le mercredi 9 -- ce matin-là, le réveil est « Tu n'as pas dormi : la journée commence », en
      trois étapes (les lumières, le verre d'eau, la consigne du jour) au lieu des quatre du réveil ordinaire */
-  ok(/\bouvert\b/.test(ouvert.c) && ouvert.vis && ouvert.n === 3, 'un toucher rouvre ses ' + ouvert.n + ' étapes');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- plus de nuit blanche : le réveil du jeudi 10 est le réveil
+     ordinaire, en quatre étapes */
+  ok(/\bouvert\b/.test(ouvert.c) && ouvert.vis && ouvert.n === 4, 'un toucher rouvre ses ' + ouvert.n + ' étapes');
   await fr.evaluate(() => document.querySelector('#mj-fil > li[data-t="05:20"] .mj-quoi > b').click());
   ok(await fr.evaluate(() => /\breplie\b/.test(document.querySelector('#mj-fil > li[data-t="05:20"]').className)), 'un second toucher les replie');
   /* la vue resserree : tout se replie, sauf la ligne en cours */
@@ -157,10 +173,12 @@ console.log('\n== 2) Mercredi 9 décembre à 08:25, le premier jour du palier 1 
   /* 8 décembre : la montée repart le mercredi 9 -- les deux rappels que portait le samedi 5 se lisent à leur nouveau jour : la
      séance de référence le jeudi 10 (la première séance de salle), les courses le samedi 12 (avec le coiffeur, dû ce
      samedi-là) */
-  const n10 = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-10'); return [...document.querySelectorAll('#mj-notes li')].map(li => li.textContent); });
-  /* 8 décembre, 22:50 : la séance de référence a lieu le mercredi 9 -- le jeudi 10 est un repos, vingt minutes dehors à 06:40 */
-  /* 9 décembre, 02:00 : le créneau de la salle du jeudi 10 va au rattrapage (GRILLES_DATEES) : la note le dit */
-  ok(n10.some(n => /^Pas de salle aujourd’hui : repos\. À 06:40, vingt minutes de marche dehors ; à 07:00, le rattrapage, l’heure d’étude que le batch a prise hier\.$/.test(n)) && !n10.some(n => /Jour 1|séance de référence/.test(n)), 'jeudi 10 : repos, vingt minutes dehors à 06:40 (' + n10.length + ')');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- la séance de référence et les courses du batch sont aujourd'hui
+     (lues plus haut) ; hier, le mercredi 9, malade, n'a plus de grille : aucun bloc de travail, aucun rappel */
+  const h9 = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-09'); return { titre: document.getElementById('mj-titre').textContent, sous: document.getElementById('mj-sous').textContent,
+    travail: [...document.querySelectorAll('#mj-fil > li')].filter(li => /mj-k-(etude|sport|cours|projet)/.test(li.className)).length, notes: document.querySelectorAll('#mj-notes li').length,
+    alerte: (document.querySelector('.mj-alerte.calme') || {}).textContent || '' }; });
+  ok(h9.titre === 'Mercredi 9 décembre' && h9.sous === 'Hier' && h9.travail === 0 && h9.notes === 0 && /^Malade : ce jour-là, repos, sans grille ; rien n’est dû\./.test(h9.alerte), 'hier, mercredi 9, malade : l\'avis le dit, ni bloc de travail ni rappel (' + h9.travail + ', ' + h9.notes + ', ' + h9.alerte.slice(0, 50) + ')');
   const n12 = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-12'); return [...document.querySelectorAll('#mj-notes li')].map(li => li.textContent); });
   ok(n12.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !n12.some(n => /JJB|Jumu|Jour 1/.test(n)), 'samedi 12 : les courses de 13:30 ; ni JJB ni Jumu’ah un samedi (' + n12.length + ')');
   await ctx.close();
@@ -189,6 +207,8 @@ console.log('\n== 3) Les cases du jour se cochent ici, et seulement ici (17 nove
 {
   /* 8 décembre : la montée repart le mercredi 9 -- le mercredi 16 est au palier 3 (deux cases y attendent encore sous « Plus
      tard ») ; le premier mercredi à la grille entière (elle revient le vendredi 18) est le 23 */
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 16 ouvre le palier 3 et la grille entière revient le
+     samedi 19 : le premier mercredi entier reste le 23 */
   const { ctx, fr } = await ouvrir('2026-12-23T10:00:00+01:00', {'batcave-echeances': ECHEANCES});   /* 1er décembre, le crescendo : un mercredi à la grille entière (le 23) -- pendant la montée, une partie des cases attend sous « Plus tard » (test130) */
   const avant = await fr.evaluate(() => document.getElementById('leg-hab').textContent);
   await ouvrirOnglet(fr);
@@ -214,6 +234,14 @@ console.log('\n== 4) Hier, demain : la journée d\'un autre jour, sans « mainte
 {
   const { ctx, fr } = await ouvrir('2026-12-09T08:25:00+01:00', {'batcave-echeances': ECHEANCES});   /* 8 décembre : la montée repart le mercredi 9 -- le mercredi 9, le premier jour du pas à pas (4 décembre : c'était le samedi 5) */
   await ouvrirOnglet(fr);
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- aujourd'hui, le mercredi 9, est un jour malade, sans grille : l'avis
+     dit « repos, rien n'est dû », « Heure par heure » dit « rien ce jour-là », ni « maintenant », ni palier, ni rappel */
+  const j9 = await fr.evaluate(() => ({ titre: document.getElementById('mj-titre').textContent, sous: document.getElementById('mj-sous').textContent,
+    alerte: (document.querySelector('.mj-alerte.calme') || {}).textContent || '', carte: !!document.getElementById('mj-maintenant') && !document.getElementById('mj-maintenant').hidden,
+    fil: !!document.getElementById('mj-fil'), lignes: document.querySelectorAll('#mj-fil > li').length, notes: document.querySelectorAll('#mj-notes li').length,
+    heure: [...document.querySelectorAll('.sub-head')].filter(h => /Heure par heure/.test(h.textContent)).map(h => (h.querySelector('.sub-note') || {}).textContent || '')[0] }));
+  ok(j9.titre === 'Ma journée' && j9.sous === 'Mercredi 9 décembre' && /^Malade : ce jour-là, repos, sans grille ; rien n’est dû\./.test(j9.alerte), 'aujourd\'hui, mercredi 9, malade : ' + j9.sous + ' — ' + j9.alerte.slice(0, 60));
+  ok(!j9.carte && j9.fil && j9.lignes === 0 && j9.heure === 'rien ce jour-là' && j9.notes === 0, 'ni « maintenant », ni ligne (« ' + j9.heure + ' »), ni rappel (' + j9.lignes + ', ' + j9.notes + ')');
   await fr.evaluate(() => document.getElementById('mj-suiv').click());
   await fr.waitForTimeout(150);
   const d = await fr.evaluate(() => ({ titre: document.getElementById('mj-titre').textContent, sous: document.getElementById('mj-sous').textContent,
@@ -222,7 +250,8 @@ console.log('\n== 4) Hier, demain : la journée d\'un autre jour, sans « mainte
     prec: document.getElementById('mj-prec').textContent, suiv: document.getElementById('mj-suiv').textContent,
     auj: document.getElementById('mj-auj').classList.contains('btn-primary') }));
   /* 8 décembre : la montée repart le mercredi 9 -- demain est le jeudi 10, au palier 1 : 1 h 42 d'école et 42 min d'espagnol */
-  ok(d.titre === 'Jeudi 10 décembre' && /^Demain · Palier 1 sur 4 · toute ton étude compte : 5 h 11 au minuteur$/.test(d.sous), 'demain : ' + d.titre + ' — ' + d.sous);   /* 9 décembre : le sprint, plus de plancher */   /* 8 décembre, 23:45 : plus d'espagnol */
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- demain, le jeudi 10, ouvre le palier 1 : 4 h 16 au minuteur (lu en 2) */
+  ok(d.titre === 'Jeudi 10 décembre' && /^Demain · Palier 1 sur 4 · toute ton étude compte : 4 h 16 au minuteur$/.test(d.sous), 'demain : ' + d.titre + ' — ' + d.sous);   /* 9 décembre : le sprint, plus de plancher */   /* 8 décembre, 23:45 : plus d'espagnol */
   ok(!d.carte && d.now === 0, 'pas de « maintenant », rien de passé');
   ok(d.cases === 0 && d.puces > 5, 'les cases de ce jour-là, à cocher le jour même (' + d.puces + ')');
   ok(d.prec === '‹ Veille' && d.suiv === 'Lendemain ›' && d.auj, 'les boutons se disent par rapport au jour affiché, et « Aujourd\'hui » ramène');
@@ -231,15 +260,18 @@ console.log('\n== 4) Hier, demain : la journée d\'un autre jour, sans « mainte
     batch: [...document.querySelectorAll('#mj-fil > li')].some(li => /seconde session de batch/.test(li.textContent)) }; });
   ok(batch.titre === 'Mardi 15 décembre' && !batch.alerte && batch.batch, 'mardi 15 décembre : la seconde session de batch est dans la journée');
   await fr.evaluate(() => document.getElementById('mj-auj').click());
-  ok(await fr.evaluate(() => document.getElementById('mj-titre').textContent === 'Ma journée' && !!document.getElementById('mj-maintenant')), '« Aujourd\'hui » revient au mercredi 9');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9, malade, n'a pas de « maintenant » */
+  ok(await fr.evaluate(() => document.getElementById('mj-titre').textContent === 'Ma journée' && document.getElementById('mj-sous').textContent === 'Mercredi 9 décembre' && !!document.getElementById('mj-maintenant') && document.getElementById('mj-maintenant').hidden), '« Aujourd\'hui » revient au mercredi 9, malade : la carte « Maintenant » reste cachée');
   await fr.evaluate(() => document.getElementById('mj-prec').click());
   /* 4 décembre : la veille du départ, le vendredi 4, est dans le programme (jour 3) mais hors du pas à pas écrit -- l'avis
      dit d'où part le pas à pas, la grille de la Batcave s'affiche avec ses consignes (« avant le palier 1 ») */
   /* 8 décembre : la montée repart le mercredi 9 -- la veille du départ est le mardi 8 (jour 7 du programme, férié), hors du pas
      à pas écrit, qui va du mercredi 9 décembre au dimanche 24 janvier */
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le pas à pas écrit va du jeudi 10 décembre au dimanche 24 janvier ; le
+     palier 1 commence le jeudi 10 */
   const v8 = await fr.evaluate(() => ({ titre: document.getElementById('mj-titre').textContent, sous: document.getElementById('mj-sous').textContent, alerte: (document.querySelector('.mj-alerte.calme') || {}).textContent || '',
-    avant: [...document.querySelectorAll('#mj-fil > li .mj-quoi p')].filter(p => /^Avant le palier 1 \(il commence mercredi 9 décembre\) : rien n’est demandé aujourd’hui\./.test(p.textContent)).length }));
-  ok(v8.titre === 'Mardi 8 décembre' && v8.sous === 'Hier' && /^Le pas à pas écrit va du mercredi 9 décembre au dimanche 24 janvier\. Pour ce jour, voici la grille de la Batcave/.test(v8.alerte), 'hier, le mardi 8, hors du pas à pas : ' + v8.alerte.slice(0, 70) + '…');
+    avant: [...document.querySelectorAll('#mj-fil > li .mj-quoi p')].filter(p => /^Avant le palier 1 \(il commence jeudi 10 décembre\) : rien n’est demandé aujourd’hui\./.test(p.textContent)).length }));
+  ok(v8.titre === 'Mardi 8 décembre' && v8.sous === 'Hier' && /^Le pas à pas écrit va du jeudi 10 décembre au dimanche 24 janvier\. Pour ce jour, voici la grille de la Batcave/.test(v8.alerte), 'hier, le mardi 8, hors du pas à pas : ' + v8.alerte.slice(0, 70) + '…');
   ok(v8.avant >= 3, 'ses blocs de travail disent « avant le palier 1 : rien n\'est demandé aujourd\'hui » (' + v8.avant + ')');
   await fr.evaluate(() => window.__bcJournee.aller('2026-12-01'));
   const h = await fr.evaluate(() => ({ titre: document.getElementById('mj-titre').textContent, alerte: (document.querySelector('.mj-alerte.calme') || {}).textContent || '',
@@ -324,18 +356,21 @@ console.log('\n== 5) La grille a changé depuis l\'écriture : l\'onglet le dit 
   await ctx.close();
 }
 
-console.log('\n== 6) Le guide embarqué : du mercredi 9 décembre au dimanche 24 janvier, chaque jour avec sa grille d\'origine ==');
+console.log('\n== 6) Le guide embarqué : du jeudi 10 décembre au dimanche 24 janvier, chaque jour avec sa grille d\'origine ==');
 {
   const { ctx, fr } = await ouvrir('2026-12-09T08:25:00+01:00', {'batcave-echeances': ECHEANCES});
   const g = await fr.evaluate(() => { const G = window.__bcJournee.guide(); return { n: G.isos.length, premier: G.isos[0], dernier: G.isos[G.isos.length - 1],
     sansSig: G.isos.filter(i => !G.parIso[i].jour.sig).length, minLignes: Math.min(...G.isos.map(i => G.parIso[i].jour.rows.length)),
-    identiques: ['2026-12-09','2026-12-12','2026-12-13','2026-12-17','2026-12-18'].filter(i => G.parIso[i].jour.sig === window.__bcJournee.signature(i)).length,
+    identiques: ['2026-12-12','2026-12-13','2026-12-17','2026-12-18','2026-12-19'].filter(i => G.parIso[i].jour.sig === window.__bcJournee.signature(i)).length,
     mois: G.mois.length, rare: G.plusRare.length }; });
   /* 30 novembre : le jour 1 au mercredi 2 -- 54 jours, du 2 décembre au 24 janvier.
      4 décembre : le pas à pas part du samedi 5 (la montée par paliers) -- 51 jours, du 5 décembre au 24 janvier
      8 décembre : la montée repart le mercredi 9 -- le pas à pas part du 9 : 47 jours, du 9 décembre au 24 janvier ; les cinq
-     jours sans échéance lus plus haut sont les 9, 12, 13, 17 et 18 (les 5, 6 et 7 sont sortis du guide) */
-  ok(g.n === 47 && g.premier === '2026-12-09' && g.dernier === '2027-01-24', '47 jours, du mercredi ' + g.premier + ' au ' + g.dernier);
+     jours sans échéance lus plus haut sont les 9, 12, 13, 17 et 18 (les 5, 6 et 7 sont sortis du guide)
+     9 décembre, 05:30 : malade, « on commence tout jeudi » -- le pas à pas part du jeudi 10 : 46 jours (22 en décembre, 24 en
+     janvier), du 10 décembre au 24 janvier ; le 9 sort du guide, le samedi 19 (sans échéance, la grille entière) le remplace
+     parmi les cinq jours lus */
+  ok(g.n === 46 && g.premier === '2026-12-10' && g.dernier === '2027-01-24', '46 jours, du jeudi ' + g.premier + ' au ' + g.dernier);
   ok(g.sansSig === 0 && g.minLignes >= 20, 'chacun avec sa grille d\'origine et au moins ' + g.minLignes + ' lignes');
   ok(g.identiques === 5, 'les jours sans échéance ont la même grille qu\'une Batcave neuve (' + g.identiques + '/5)');
   ok(g.mois >= 4 && g.rare >= 3, 'une fois par mois (' + g.mois + '), plus rarement (' + g.rare + ')');
@@ -347,12 +382,15 @@ console.log('\n== 6) Le guide embarqué : du mercredi 9 décembre au dimanche 24
       /* 8 décembre : la montée repart le mercredi 9 -- ce soir-là (nuit blanche, au lit à 21:00), le brossage du soir n'a plus sa
          ligne de 21:30 : il est une étape de « Au lit à 21:00 » (« Les dents : 2 min, et le fil dentaire. »). Ce jour-là
          seulement, le troisième brossage se lit donc dans cette ligne */
-      const auLit = i === '2026-12-09' ? rows.filter(r => r.titre === 'Au lit à 21:00' && (r.pas || []).some(x => /^Les dents : 2 min, et le fil dentaire\.$/.test(x))).length : 0;
-      if(d.length === 3 || (d.length === 2 && auLit === 1)) out.trois++;
+      /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le 9 sort du guide (plus de nuit blanche) : chaque jour du
+         pas à pas a ses trois lignes de brossage */
+      if(d.length === 3) out.trois++;
       /* a l'heure ou le dejeuner finit dans la grille (le bloc qui le suit) : 12:40, 13:10, 13:15 le vendredi, 17:00 un jour d'examen */
       const sig = G.parIso[i].jour.sig.split('|'), kd = sig.findIndex(x => / Déjeuner$/.test(x));
       /* 8 décembre, 23:45 : le mercredi 9, le déjeuner sort du batch vers 13:15 -- son brossage est à 13:30 */
-      const apres = i === '2026-12-09' ? '13:30' : (kd > -1 && sig[kd + 1] ? sig[kd + 1].slice(0, 5) : '');
+      /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le 9 sort du guide ; le jeudi 10, le batch finit à 12:20 et
+         le déjeuner à 12:40 : son brossage suit la règle commune */
+      const apres = kd > -1 && sig[kd + 1] ? sig[kd + 1].slice(0, 5) : '';
       if(apres && d.some(r => r.titre === 'Brossage de dents' && r.t === apres)) out.apresDej++;
       rows.filter(r => r.k === 'etude').forEach(r => { out.etudes++; if(!(r.d || (r.pas && r.pas.length))) out.etudeVide++; if(/^Révisions · /.test(r.titre)) out.fusion++; }); });
     return out; });
@@ -363,13 +401,16 @@ console.log('\n== 6) Le guide embarqué : du mercredi 9 décembre au dimanche 24
   /* 4 décembre : 51 jours, 242 lignes (4,7 par jour) -- le rattrapage du 5 au 29 décembre ; plancher à 230. */
   /* 8 décembre : la montée repart le mercredi 9 -- 47 jours, 223 lignes (4,7 par jour, comme avant) -- le rattrapage du 9
      décembre au 1er janvier ; plancher à 210. */
-  ok(b3.etudes > 210 && b3.etudeVide === 0 && b3.fusion === 0, 'chaque bloc d\'étude a sa ligne et sa consigne (' + b3.etudes + ' lignes, ' + b3.etudeVide + ' vides, ' + b3.fusion + ' fondues)');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- 46 jours, 234 lignes (5,1 par jour : depuis le sprint, la
+     soirée du rattrapage et les blocs de projet qu'il prend sont des lignes d'étude, de 5 à 9 par jour du 10 au 23 ; les
+     lundis 14 et 21, l'Approfondir de 15:00) ; plancher à 220. */
+  ok(b3.etudes > 220 && b3.etudeVide === 0 && b3.fusion === 0, 'chaque bloc d\'étude a sa ligne et sa consigne (' + b3.etudes + ' lignes, ' + b3.etudeVide + ' vides, ' + b3.fusion + ' fondues)');
   await ctx.close();
 }
 
 console.log('\n== 7) Téléphone : l\'heure en marge, rien ne déborde ; le Pomodoro de la carte ouvre le lanceur ==');
 {
-  const { ctx, fr } = await ouvrir('2026-12-09T08:25:00+01:00', {'batcave-echeances': ECHEANCES}, {width:390, height:844});   /* 8 décembre : la montée repart le mercredi 9 -- le mercredi 9, 08:25, un bloc de révision (4 décembre : le samedi 5, 10:00) */
+  const { ctx, fr } = await ouvrir('2026-12-10T10:25:00+01:00', {'batcave-echeances': ECHEANCES}, {width:390, height:844});   /* 8 décembre : la montée repart le mercredi 9 -- le mercredi 9, 08:25, un bloc de révision (4 décembre : le samedi 5, 10:00) */   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le jeudi 10, 10:25, l'Étudier en avance */
   await ouvrirOnglet(fr);
   await fr.waitForTimeout(200);
   const r = await fr.evaluate(() => {

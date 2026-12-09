@@ -88,7 +88,7 @@ console.log('\n== 2) Un jour exclu sort du plan ; des vacances, non ==');
      soir, le vendredi 4 exclu, des vacances du samedi 5 au mercredi 9. */
   const {ctx, page, fr} = await ouvrir({
     'batcave-jours-exclus': ['2026-12-04'],
-    'batcave-vacances': [{id:'v1', debut:'2026-12-05', fin:'2026-12-09', label:'Retour au bled'}]
+    'batcave-vacances': [{id:'v1', debut:'2026-12-05', fin:'2026-12-08', label:'Retour au bled'}]   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 n'a plus de grille : les vacances s'arrêtent au mardi 8 */
   }, '2026-12-03T21:00:00+01:00');
   const cs = await grille(fr, page, 'ag');
   ok(de(cs, '2026-12-04').horsPlan, 'le vendredi 4 décembre, marqué « ne compte pas », est hors plan');
@@ -98,9 +98,12 @@ console.log('\n== 2) Un jour exclu sort du plan ; des vacances, non ==');
      jours restent donc dans le plan — et c'est la conséquence à connaître : ne rien faire
      pendant des vacances déclarées crée bien une dette. La vraie coupure, c'est
      « Aujourd'hui ne compte pas », jour par jour, comme le 2 ci-dessus. */
-  const vac = ['2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09'].map(i => de(cs, i));
-  ok(vac.every(c => c && !c.horsPlan), 'les cinq jours de vacances restent dans le plan (' + vac.filter(c=>c&&!c.horsPlan).length + '/5)');
-  ok(!de(cs, '2026-12-09').horsPlan, 'et le mercredi 9 aussi, le dernier, évidemment');
+  const vac = ['2026-12-05','2026-12-06','2026-12-07','2026-12-08'].map(i => de(cs, i));
+  ok(vac.every(c => c && !c.horsPlan), 'les quatre jours de vacances restent dans le plan (' + vac.filter(c=>c&&!c.horsPlan).length + '/4)');
+  ok(!de(cs, '2026-12-08').horsPlan, 'et le mardi 8 aussi, le dernier, évidemment');
+  /* 9 décembre, 05:30 : malade -- le mercredi 9, lui, n'a pas de grille (GRILLES_DATEES : malade) : rien n'y est dû, il
+     sort du plan sans être une journée ratée */
+  ok(de(cs, '2026-12-09') && de(cs, '2026-12-09').horsPlan, 'le mercredi 9, malade, sans grille, est hors plan');
   await ctx.close();
 }
 

@@ -12,27 +12,30 @@ python3 outils/semaine/build_guide.py
 - Les mêmes jours sont écrits dans `batcave.html` (bloc `#journees-guide`) : c'est l'onglet « Ma journée » de la
   Batcave. Chaque jour y porte la grille d'où il a été écrit (`sig`) ; la Batcave prévient si la sienne a changé depuis.
   Après toute ré-extraction, relancer `build_guide.py` puis republier la Batcave.
-- Depuis le 8 décembre (« on commence tout demain », après une nuit décalée : couché à 6 h, levé à 17 h, puis une nuit
-  blanche pour se recaler d'un coup), le guide commence le **mercredi 9 décembre** (`JOUR_1`) : c'est la montée par
-  paliers qui repart (palier 1 du 9 au 11, palier 2 du 12 au 14, palier 3 du 15 au 17, la grille entière le vendredi
-  18). Le jour 1 de la Batcave ne bouge pas : il reste le mercredi 2 décembre (son verrou). `SEMAINES` part de la semaine
-  du 7 décembre, dont il ne reste que mercredi → dimanche ; `semaines/2026-11-30.json` reste là comme archive. Le
-  mercredi 9 suit la nuit blanche (`NUIT_BLANCHE`) : pas de sieste, pas de tatami, et la ligne « Au lit à 21:00 » à la
-  place de la lecture, du brossage et du coucher. La première séance de salle est le mercredi 9 à 10:30, dans le créneau
-  du JJB (`PREMIERE_SALLE`, la séance de référence ; `SEANCES_DATEES` dans la Batcave), suivie des courses et du batch de
-  12:20 ; le jeudi 10 est un repos (vingt minutes de marche à 06:40). Le premier JJB depuis la pause était le vendredi 11 ;
-  depuis le sprint du 9 décembre (00:35, « ok on fais les 4 »), c'est le lundi 4 janvier (`PREMIER_JJB` : la licence et
-  janvier au club ; `COMBAT_PAUSE_3` dans la Batcave). Le programme depuis le 8 décembre au soir : le haut du corps lundi,
-  jeudi et samedi, les jambes aux machines le mardi (`SEANCE`).
+- Depuis le 9 décembre au matin (« on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué
+  au lit »), le guide commence le **jeudi 10 décembre** (`JOUR_1`) : c'est la montée par paliers qui repart (palier 1
+  du 10 au 12, palier 2 du 13 au 15, palier 3 du 16 au 18, la grille entière le samedi 19). Le mercredi 9 est un jour de
+  repos, sans grille (`GRILLES_DATEES` dans la Batcave : `malade`). Le jour 1 de la Batcave ne bouge pas : il reste le
+  mercredi 2 décembre (son verrou). `SEMAINES` part de la semaine du 7 décembre, dont il ne reste que jeudi → dimanche ;
+  `semaines/2026-11-30.json` reste là comme archive. Plus de nuit blanche (`NUIT_BLANCHE` vaut `None`). La première
+  séance de salle est le jeudi 10 à 07:00, le haut lourd du jeudi (`PREMIERE_SALLE`, la séance de référence ;
+  `SEANCES_DATEES` est vide dans la Batcave), puis les courses et le batch de 11:20 (`BATCH_MERCREDI` : six portions,
+  jusqu'au samedi soir). Le premier JJB depuis la pause était le vendredi 11 ; depuis le sprint du 9 décembre (00:35,
+  « ok on fais les 4 »), c'est le lundi 4 janvier (`PREMIER_JJB` : la licence et janvier au club ; `COMBAT_PAUSE_3` dans
+  la Batcave). Le programme depuis le 8 décembre au soir : le haut du corps lundi, jeudi et samedi, les jambes aux
+  machines le mardi (`SEANCE`).
   Les photos du point de départ restent ancrées au dimanche 6 (`PREMIERES_PHOTOS`) ; le dimanche 13 les rappelle si
-  elles n'ont pas été prises (`RATTRAPAGE_PHOTOS`). Le rattrapage (`outils/rattrapage`) remplit les blocs d'étude du 9
-  au jeudi 24 décembre au matin (16 jours : le sprint du 9 décembre, toute l'étude compte, 1 h 15 par tema, la soirée
-  libre jusqu'au 23 ; le 9 : Anatomía 7, 8 et 1.1, Epidemiología 1). Du jeudi 24 au jeudi 31, le séjour au Luxembourg
-  (`SEJOUR_LUX` dans la Batcave) : ni salle, ni courses, ni batch, ni ménage. Le premier retest suit la première séance : il passe du lundi 28
-  décembre au lundi 4 janvier (`RETESTS`). L'espagnol s'arrête le mardi 8 décembre au soir (`ES_FIN`, « je ferai ça au
-  S2 ») : ses blocs vont à la boutique dès le 9, ses trois cases et l'épreuve du dimanche sont en pause jusqu'au 24
-  janvier (`ES_PAUSE` dans la Batcave), et `CHAQUE_JOUR` ne les liste plus ;
-  `prec`/`suiv` traversent les semaines (`PAR_ISO`).
+  elles n'ont pas été prises (`RATTRAPAGE_PHOTOS`). Le rattrapage (`outils/rattrapage`) remplit les blocs d'étude du 10
+  au jeudi 24 décembre au matin (15 jours : le sprint, toute l'étude compte, 1 h 15 par tema, la soirée libre jusqu'au
+  23 ; les lundis 14 et 21, le bloc boutique de 15:00 devient « Approfondir », pour finir le 24). Du jeudi 24 au jeudi
+  31, le séjour au Luxembourg (`SEJOUR_LUX` dans la Batcave) : ni salle, ni courses, ni batch, ni ménage. Le premier
+  retest suit la première séance : il passe du lundi 28 décembre au lundi 4 janvier (`RETESTS`). L'espagnol s'arrête le
+  mardi 8 décembre au soir (`ES_FIN`, « je ferai ça au S2 ») : ses blocs vont à la boutique dès le 9, ses trois cases et
+  l'épreuve du dimanche sont en pause jusqu'au 24 janvier (`ES_PAUSE` dans la Batcave), et `CHAQUE_JOUR` ne les liste
+  plus ; `prec`/`suiv` traversent les semaines (`PAR_ISO`).
+- Avant, le 8 décembre (« on commence tout demain », après une nuit décalée), le guide commençait le **mercredi 9
+  décembre**, après une nuit blanche pour se recaler (`NUIT_BLANCHE`) : pas de sieste, pas de tatami, la salle à 10:30
+  dans le créneau du JJB, les courses et le batch de 12:20, le jeudi 10 en repos. Malade, il ne l'a pas vécu.
 - Avant, depuis le 30 novembre (« on décale le premier jour de la batcave et de tout tout tout le mercredi », puis « décale. »
   après le rappel du verrou), le guide commençait le **mercredi 2 décembre**, le jour 1. Le verrou qu'il avait demandé le 24
   (« Oui, verrouille-le ») a été levé par lui le 26 (« une dernière fois »), puis le 30, malade le week-end, en le sachant ;

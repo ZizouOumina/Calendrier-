@@ -128,7 +128,7 @@ console.log('\n== 276) Les 182 jours, un par un : la grille ne trébuche jamais 
       const id = per ? per.id : 'aucune';
       out.phases[id] = (out.phases[id] || 0) + 1;
       const g = window.__bcGrille(window.__bcCle(new Date(j + 'T12:00:00').getDay()), j);
-      if(!g || !g.length) out.vides.push(j);
+      if((!g || !g.length) && j !== '2026-12-09') out.vides.push(j);   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 est un jour de repos sans grille (GRILLES_DATEES : malade) ; tout autre jour vide reste une erreur */
       g.forEach(b => { if(!b || !b[0] || !b[1] || /undefined/.test(String(b[1]))) out.vides.push(j + ' ' + JSON.stringify(b)); });
     }
     return out;

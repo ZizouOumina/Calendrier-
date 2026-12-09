@@ -50,6 +50,12 @@ en entier dès le 9 (la Batcave ne coupe plus les blocs d'étude au palier : ETU
 jusqu'au 3 janvier (ses matins de club deviennent des blocs d'étude : COMBAT_PAUSE_3), le temps libre du soir au
 rattrapage jusqu'au 23 (soireeRattrapage), et 1 h 15 par tema au lieu de 1 h 30 (35 min en Antropología). Avant : le
 vendredi 1er janvier au plancher, le mercredi 30 décembre avec tous les blocs d'école.
+
+9 décembre, 05:30 (« on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué au lit, donc je ne
+peux pas encore commencer a reviser ») : le mercredi 9 n'a plus de grille (un jour de repos), et le plan repart du jeudi 10
+(DEBUT). Ce qu'il demandait passe au 10 : ta part du jeu historique d'Antropología d'abord (actividad 5, avant le 15),
+puis Anatomía 7 et 8 (le cuestionario 4 est le 16) ; Epidemiología 17 et Antropología 10 entrent dans la file le 10. Le
+jeudi 10, la salle reprend à 07:00 et les courses et le batch prennent le bloc de 11:20 : son heure d'étude passe à 13:00.
 """
 import copy, json, os, sys
 
@@ -57,8 +63,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
 G = json.load(open(os.path.join(ICI, 'grilles.json'), encoding='utf-8'))
 
-DEBUT = '2026-12-09'          # le mercredi 9 décembre : la montée repart (le jour 1 reste le mercredi 2 ; avant : le 5, le 2, le 28 novembre)
-FILE_DES = '2026-12-09'       # la file dès le premier jour du plan
+DEBUT = '2026-12-10'          # le jeudi 10 décembre : la montée repart (le jour 1 reste le mercredi 2 ; avant : le 9, le 5, le 2, le 28 novembre)
+FILE_DES = '2026-12-10'       # la file dès le premier jour du plan
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
         "Cartes d'erreurs de la semaine", 'Simulation dentaire', 'Réexpliquer', 'Projets perso 3', 'Projets perso matinal'}
 mn = lambda h: int(h[:2]) * 60 + int(h[3:])
@@ -93,8 +99,8 @@ ANKI = lambda: x('Anki', 'les cartes des jours d’avant', 15)
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
 FORCE = {
- '2026-12-09': [an('7'), an('8')],
- '2026-12-10': [x('Actividad 5 d’Antropología', 'le jeu historique, en groupe (15 %, à rendre avant le 15) : ta part, et un message au groupe. Déjà faite : prends le tema suivant', 60)],
+ '2026-12-10': [x('Actividad 5 d’Antropología', 'le jeu historique, en groupe (15 %, à rendre avant le 15) : ta part, et un message au groupe. Déjà faite : prends le tema suivant', 60),
+                an('7'), an('8')],   # 9 décembre, 05:30 : Anatomía 7 et 8, prévues le 9 (malade), passent au 10
  '2026-12-12': [an('9.1'), an('9.2')],
  '2026-12-13': [x('Problemas de genética', 'ceux du séminaire du 1er, refaits sans regarder la correction : l’évaluation est mardi (15 %)', 60)],
  '2026-12-14': [x('Problemas de genética', 'un dernier entraînement : trois problèmes, réponses courtes et justifiées, comme demain', 60)],
@@ -104,8 +110,7 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-09': 'Le palier 1 commence ce matin. Anatomía 7 et 8 d’abord : le cuestionario 4 (T7 à T9) est mercredi prochain, le 16.',
- '2026-12-10': 'Le jeu historique d’Antropología (actividad 5, 15 %) se rend avant le 15 : ta part ce matin.',
+ '2026-12-10': 'Le palier 1 commence ce matin. D’abord ta part du jeu historique d’Antropología (actividad 5, 15 %, à rendre avant le 15), puis Anatomía 7 et 8 : le cuestionario 4 (T7 à T9) est mercredi prochain, le 16.',
  '2026-12-12': 'Anatomía 9.1 et 9.2, données mercredi et jeudi : le cuestionario 4 (T7 à T9) est mercredi.',
  '2026-12-13': 'L’évaluation des problèmes de génétique (15 %) est mardi : une heure d’entraînement.',
  '2026-12-14': 'Demain, 15:30 : l’évaluation des problèmes de génétique. Un dernier entraînement.',
@@ -115,8 +120,8 @@ NOTE = {
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours (Anatomía 7 à 9 sont dans FORCE)
 ARRIVEES = {
- '2026-12-09': [ep('17'), at('10')],                         # donnés avant le 5 : dans la file au départ (comme Biología 13 et Epidemiología 16)
- '2026-12-10': [bi('14')], '2026-12-11': [ep('19')], '2026-12-12': [ep('20')], '2026-12-18': [ep('21')],
+ '2026-12-10': [ep('17'), at('10'), bi('14')],              # Epidemiología 17 et Antropología 10, donnés avant le 5 : dans la file au départ
+ '2026-12-11': [ep('19')], '2026-12-12': [ep('20')], '2026-12-18': [ep('21')],
 }
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise
 A = [an(k) for k in ['1.1', '1.2', '2.1 I', '2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3',
@@ -252,7 +257,7 @@ def entrees(plan, finis, paliers):
                                    % (numero_palier(iso), N_PALIERS, (', jusqu’à ' + hm(pal['fin'])) if pal.get('fin') else '', k, len(jours), faits))
                 else:
                     phrases.append('Rattrapage, jour %d sur %d : %s aujourd’hui, {MINUTEUR} au minuteur.' % (k, len(jours), faits)
-                                   + (' Tous tes blocs d’étude comptent : le rattrapage finit le %s, avant le Luxembourg.' % date_fr(jours[-1]) if iso >= '2026-12-09' else ''))
+                                   + (' Tous tes blocs d’étude comptent : le rattrapage finit le %s, avant le Luxembourg.' % date_fr(jours[-1]) if iso >= '2026-12-10' else ''))
                 if NOTE.get(iso): phrases.append(NOTE[iso])
             phrases += [phrase(s, bi_) for s in du_plancher]
             if en_bonus:

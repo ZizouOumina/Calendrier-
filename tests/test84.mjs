@@ -162,7 +162,10 @@ console.log('\n== 84.6) Cibles hebdo : constantes en revision, croissantes en pr
      garde ses blocs, le mercredi 05:30 reste « Anki matinal ») */
   /* 8 décembre au soir, le sprint du rattrapage : pas de JJB jusqu'au 3 janvier (les matins de club redeviennent de l'étude),
      et la soirée va au rattrapage, sauf le batch du mardi : 316 + 331 + 395 + 256 + 290 + 369 + 408 = 2 365 min, 39 h 25 */
-  ok(pr(rep.es) === 0 && pr(rep.rev) === 39.42, 'la semaine du 14 decembre, dans la période boutique et le sprint : plus d\'espagnol, et 39 h 25 de revision (le mercredi 05:30 reste de l\'Anki, les blocs de projets du rattrapage, les matins sans JJB et les soirées du rattrapage) (' + pr(rep.es) + ' / ' + pr(rep.rev) + ')');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- pour finir le rattrapage le jeudi 24 malgré le jour perdu, le
+     long bloc boutique du lundi 14 (Projets perso 4, 15:00 → 16:50) devient « Approfondir » (GRILLES_DATEES) : le lundi
+     passe à 316 + 101 = 417 min ; 417 + 331 + 395 + 256 + 290 + 369 + 408 = 2 466 min, 41 h 06 */
+  ok(pr(rep.es) === 0 && pr(rep.rev) === 41.1, 'la semaine du 14 decembre, dans la période boutique et le sprint : plus d\'espagnol, et 41 h 06 de revision (le mercredi 05:30 reste de l\'Anki, les blocs de projets du rattrapage, les matins sans JJB, les soirées du rattrapage et l\'Approfondir du lundi 14) (' + pr(rep.es) + ' / ' + pr(rep.rev) + ')');
   ok(pr(t.proj) === 0, 'grille type : plus aucun projet prevu, sans minuteur depuis le 25 septembre (' + pr(t.proj) + ')');
 }
 

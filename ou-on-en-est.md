@@ -1,5 +1,29 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 9 décembre, 05:30 — « on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué au lit »
+> **Sa demande** : malade, au lit, pas de révision possible : tout commence jeudi. **Ce qui change** : le mercredi 9 est un
+>   jour de repos sans grille (`GRILLES_DATEES` : `malade`, `jourMalade`) ; le tableau de bord et « Ma journée » le disent
+>   (« 🛌 Malade : aujourd'hui, repos, rien n'est demandé »). La montée par paliers repart le jeudi 10 (`CRESCENDO_DEBUT`,
+>   `ETUDE_PLEINE_DES`, les soirées du rattrapage du 10 au 23) : palier 1 jusqu'au samedi 12, palier 2 du 13 au 15,
+>   palier 3 du 16 au 18, tout le samedi 19. Le jour 1 reste le mercredi 2.
+> **Jeudi 10** : 05:20 réveil ; 07:00 la salle, la séance de référence (le haut lourd du jeudi, facultative au palier 1 ;
+>   `SEANCES_DATEES` vide) ; 11:20 les courses puis un petit batch (`BATCH_MERCREDI` au jeudi : 600 g de poulet, 375 g de
+>   pâtes, six portions jusqu'à samedi soir) ; 13:00 l'heure d'étude que le batch a prise (« Projets perso 1 » devient
+>   « Projets perso 3 ») ; 14:00 la boutique ; 15:30 les cours ; 20:25 Actividad 5.
+> **Le rattrapage** : du jeudi 10 au jeudi 24 au matin, 15 jours, les 70 temas (le dernier, Epidemiología 21, vers
+>   11:00). Pour tenir le 24 malgré le jour perdu, les lundis 14 et 21, le long bloc boutique de 15:00 (« Projets perso 4 »)
+>   devient « Approfondir » : 3 h 20 de boutique en moins. Sans ça, la fin glisse au vendredi 25, au Luxembourg : à lui de
+>   choisir.
+> **L'agenda** : à 05:51, l'ancienne Batcave (v228), ouverte, avait reposé tout l'ancien mercredi (salle, batch, cours) et
+>   l'ancien jeudi (« jour 2 sur 16 », sans salle). Le mercredi est vidé à la main (restent l'appel au centro de salud à
+>   08:00 et « au lit à 21:00 ») ; le jeudi est remis au nouveau plan (Sport 07:00, Courses et batch 11:20, Projets perso 3
+>   à 13:00 ; le rappel « Sors au soleil » retiré). Désormais, un jour `malade` se nettoie aussi tout seul
+>   (`pousserRappelsJour`) ; la reconstruction (`GCAL_RECONSTRUCTION_TACHES` 8) refait tout, du jour au 24 janvier, à la
+>   première ouverture de la v229.
+> **Pages** : ta-semaine, semaine-type, plan-machine, prise-en-main (u14 : le mercredi 9 au repos ; u1 et u11 au jeudi 10 ;
+>   u4 avant jeudi 05:30 ; même clé v8), suivi (les analyses glissent d'un jour), LISEZMOI.
+> **Tests** : RESULTATS_TESTS
+
 > ### Mercredi 9 décembre, 02:00 — « Et en terme de nettoyage etc j'ai rien à faire ajd. »
 > **Sa question** : le ménage du jour. **La réponse** : rien de gros — pas de ménage, de draps, de linge ni de balai (le
 >   prochain ménage est le dimanche 13, avec les draps) ; les petits gestes de sa journée : 06:30 aérer 10 min, la vaisselle

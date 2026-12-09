@@ -101,7 +101,9 @@ if (quoi.includes('A')){
     }, iso);
     if (r.change) nChange++; else if (r.calme) nVivant++; else nGuide++;
     nLignes += r.lignes.length;
-    if (r.lignes.length < 8) ko(iso + ' : seulement ' + r.lignes.length + ' lignes');
+    if (iso === '2026-12-09'){   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- un jour sans grille (GRILLES_DATEES : malade) : aucune ligne, et l'alerte le dit */
+      if (r.lignes.length !== 0 || !/Malade : ce jour-là, repos, sans grille ; rien n’est dû\./.test(r.texte)) ko(iso + ' : le jour malade, sans ligne et avec son alerte (' + r.lignes.length + ' lignes)');
+    } else if (r.lignes.length < 8) ko(iso + ' : seulement ' + r.lignes.length + ' lignes');
     let avant = -1;
     r.lignes.forEach((l, i) => {
       if (!/^\d\d:\d\d$/.test(l.t || '')) ko(iso + ' ligne ' + i + ' sans heure (' + l.t + ') : ' + l.titre);
