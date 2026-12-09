@@ -1,5 +1,17 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 9 décembre, 19:13 — « J'ai le visage tout gonflé depuis que j'ai mis du skinoren c'est normal? »
+> **Réponse** : non. Le Skinoren pique, rougit, fait peler ; un visage qui gonfle peut être une allergie. Plus de
+>   Skinoren jusqu'à l'avis du pharmacien ou d'un médecin, eau froide (pas de chaleur), paracétamol plutôt qu'ibuprofène,
+>   la pharmacie ce soir. Le 112 si les lèvres, la langue ou la gorge gonflent ou s'il respire mal ; les urgences si ça
+>   gonfle vite ou si les yeux se ferment. D'un seul côté avec une dent qui fait mal : peut-être une dent infectée.
+> **Agenda seulement** (la Batcave n'est pas touchée) : le coucher du 9 (`r46f1ntqtcr02pvth6k502kdj8`) passe à l'eau
+>   froide, sans Skinoren ; jeudi 10, la douche du matin (`thi1lh09d4gbsubhvefajbntd8_20261210T071500Z`) et celle du soir
+>   (`47kddu7mrd0ndbogo28gjh6kns_20261210T194500Z`) disent « PAS de Skinoren » ; l'appel dentiste de 11:20
+>   (`prmnk4jb0qcrb5vv8rltkgcgq4`) ajoute la pharmacie (« Me puse Skinoren y se me ha hinchado la cara. »).
+>   **À savoir** : dès le vendredi 11, les douches de la Batcave remettent le Skinoren, et une régénération de l'agenda le
+>   remettrait le 10. À changer selon ce que dit le pharmacien.
+
 > ### Mercredi 9 décembre, 19:05 — « je fais du bruxisme sévère, je me suis réveillé pendant la nuit tellement j'avais mal »
 > **Agenda seulement** (la Batcave n'est pas touchée) : le coucher du 9 (`r46f1ntqtcr02pvth6k502kdj8`) commence par la
 >   mâchoire (chaleur 10 min, massage, lèvres fermées et dents séparées) ; jeudi 10 à 11:20, en allant chez Mercadona,
