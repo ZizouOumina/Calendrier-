@@ -1,5 +1,15 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 9 décembre, 09:07 — « Je dois m'entraîner pour un examen de problème de génétique que j'ai à 15h30. Donc je peux dormir un peu ? »
+> **Réponse** : oui. 09:15 → 12:15 dormir, 12:15 debout (eau, lumière), 12:30 déjeuner, 13:00 → 14:40 entraînement,
+>   14:40 le sac, départ 15:00, examen 15:30 (VL08). Six événements dans l'agenda, rappels à 0 min. La Batcave n'est pas
+>   touchée : le mercredi reste « malade », tout repart jeudi 10.
+> **La fiche** : « Problèmes de génétique », https://claude.ai/artifact/Dp5FPqgUDuHRiBTdSd1zvc (pas dans le dépôt : l'action
+>   `read` de l'artefact rend son HTML). Une copie modèle (les six étapes que le prof demande), quinze problèmes corrigés en
+>   trois blocs (Mendel ; ABO, Rh et STR ; arbres AR, AD, XR, mitochondrial et risques), les six pièges, un lexique
+>   français → espagnol. Lien dans l'événement de 13:00 (`9abq92s85gej1cs1sad2g9eve8`). L'épreuve, d'après le plan de
+>   trabajo : en groupe (4 au plus), en classe, questions courtes sur des cas, 15 % de la note.
+
 > ### Mercredi 9 décembre, 05:30 — « on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué au lit »
 > **Sa demande** : malade, au lit, pas de révision possible : tout commence jeudi. **Ce qui change** : le mercredi 9 est un
 >   jour de repos sans grille (`GRILLES_DATEES` : `malade`, `jourMalade`) ; le tableau de bord et « Ma journée » le disent
