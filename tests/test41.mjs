@@ -33,15 +33,21 @@ const plan = fr => fr.evaluate(() => document.getElementById('dash-plan').innerT
   await ctx.close();
   /* 4 décembre : la montée repart le samedi 5 -- le vendredi 4 au soir, avant le palier 1, rien n'est dû non plus.
      8 décembre : la montée repart le mercredi 9 (« on commence tout demain ») -- le vendredi 4 reste avant le palier 1, et
-     sa ligne annonce le mercredi 9 ; la veille est maintenant le mardi 8 : rien n'y est dû non plus. */
+     sa ligne annonce le mercredi 9 ; la veille est maintenant le mardi 8 : rien n'y est dû non plus.
+     9 décembre, 05:30 : malade (« on commence tout jeudi ») -- la montée repart le jeudi 10 : le vendredi 4 et le mardi 8
+     annoncent le jeudi 10 ; la veille est le mercredi 9, le jour malade : rien n'y est dû, et sa ligne dit le repos. */
   const v = await ouvrir('2026-12-04T20:00:00+01:00');
   const tv = await plan(v.fr);
-  ok(!/Hors rythme/.test(tv) && !/Révision — /.test(tv) && /Le palier 1 commence mercredi 9 décembre/.test(tv), 'vendredi 4 décembre, avant le palier 1 : ni « Révision — … » ni « Hors rythme », et la ligne du palier le dit');
+  ok(!/Hors rythme/.test(tv) && !/Révision — /.test(tv) && /Le palier 1 commence jeudi 10 décembre/.test(tv), 'vendredi 4 décembre, avant le palier 1 : ni « Révision — … » ni « Hors rythme », et la ligne du palier le dit');
   await v.ctx.close();
   const w = await ouvrir('2026-12-08T20:00:00+01:00');
   const tw = await plan(w.fr);
-  ok(!/Hors rythme/.test(tw) && !/Révision — /.test(tw) && /Le palier 1 commence mercredi 9 décembre/.test(tw), 'mardi 8 décembre, veille du palier 1 : ni « Révision — … » ni « Hors rythme », et la ligne du palier le dit');
+  ok(!/Hors rythme/.test(tw) && !/Révision — /.test(tw) && /Le palier 1 commence jeudi 10 décembre/.test(tw), 'mardi 8 décembre, avant le palier 1 : ni « Révision — … » ni « Hors rythme », et la ligne du palier le dit');
   await w.ctx.close();
+  const x = await ouvrir('2026-12-09T20:00:00+01:00');
+  const tx = await plan(x.fr);
+  ok(!/Hors rythme/.test(tx) && !/Révision — /.test(tx) && /Malade : aujourd’hui, repos, rien n’est demandé/.test(tx) && /Le palier 1 commence jeudi 10 décembre/.test(tx), 'mercredi 9 décembre, malade, veille du palier 1 : ni « Révision — … » ni « Hors rythme », la ligne dit le repos et le jeudi 10 (' + tx.replace(/\s+/g, ' ').slice(0, 160) + ')');
+  await x.ctx.close();
 }
 /* 15 novembre : avant le jour 1 (lundi 16), le plan ne reproche plus rien -- les jours se lisent donc dans le programme,
    ou le coucher est a 21:35 tous les soirs, le week-end compris. */
