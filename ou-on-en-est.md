@@ -1,5 +1,35 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 9 décembre, 02:00 — « Et en terme de nettoyage etc j'ai rien à faire ajd. »
+> **Sa question** : le ménage du jour. **La réponse** : rien de gros — pas de ménage, de draps, de linge ni de balai (le
+>   prochain ménage est le dimanche 13, avec les draps) ; les petits gestes de sa journée : 06:30 aérer 10 min, la vaisselle
+>   du batch après le déjeuner, 14:52 les tapis enlevés (le robot passe à 15:45 et 18:15), après le dîner le lave-vaisselle,
+>   la cuve du rice cooker et le plan de travail, 20:40 les tapis remis et le bac du robot vidé. Le gros morceau de la
+>   maison, ce sont les courses (12:00) et le batch (12:20).
+> **Le défaut trouvé en relisant sa journée** : le batch de 12:20 finit vers 13:15 (puis le déjeuner, les dents, la
+>   vaisselle), mais le bloc « Approfondir » de 13:00 portait Epidemiología 1 depuis le sprint : l'agenda lui aurait dit
+>   « Lance le Pomodoro » pendant qu'il cuisine. Corrigé : `GRILLES_DATEES` (dans `finDeGrille`) retire « Approfondir » de
+>   la grille du 9 (la micro-sieste sans sieste va jusqu'à 14:00, et sa consigne le dit) et fait du créneau de la salle du
+>   jeudi 10 (07:00 → 07:55, pas de séance ce jour-là) un bloc d'étude, « Lire ». Autant de minutes (55) : le plan
+>   régénéré (`grilles.mjs`, `plan.py`) ne change que le 9 après-midi et le 10 au matin (Actividad 5 d'Antropología à
+>   05:45, Epidemiología 1 à 07:05) ; la fin ne bouge pas, le jeudi 24 à 09:55. Le 9 : 3 h 36 au minuteur (au lieu de
+>   4 h 31) ; le 10 : 5 h 11.
+> **Le guide** : la semaine du 7 ré-extraite ; `build_guide.py` : la veille du 10 dit toujours « chaussures et veste près
+>   de la porte » (le « Trajet salle » de 06:40 reste), le bloc de 07:55 du 10 s'appelle « Lance le riz » (il ne rentre de
+>   nulle part), et la note du 10 dit où va l'heure de 07:00. Défaut plus ancien, trouvé au passage : la note du jeudi
+>   « 20:40 : plie et range le linge » sortait aussi le 10 (pas de machine le mardi 8) et les jeudis 24 et 31 (le
+>   Luxembourg) ; elle n'y est plus. Le plan machine : « 3 h 36 au minuteur le mercredi 9 ».
+> **Sa sauvegarde du 9** (00:00, automatique) : la Batcave était ouverte à minuit, dans l'ancienne version (elle a écrit le
+>   10 dans l'agenda à 00:19 avec le plan d'avant le sprint). À 05:20 : fermer cet onglet, rouvrir la Batcave par le lien.
+> **Agenda** (02:20) : le 9, la micro-sieste jusqu'à 14:00 avec sa nouvelle consigne, le bloc de 13:00 retiré, « 3 h 36 »
+>   dans le premier bloc ; le 10 et la suite, la Batcave les réécrit à la prochaine ouverture (la reconstruction 7).
+> **Tests** : test120, test124, test129, test130 recalés (3 h 36, 5 h 11, le 13:00 sorti, le « Lire » du 10 à la place
+>   du repos de la salle) ; la campagne des 123 : 120 verts du premier coup, puis test129 recalé et vert, test35 (le
+>   minuteur, sous la charge des cinq lots) vert seul ; test77 : son cas « enveloppé » écrit la page dans `tests/` alors
+>   que le serveur local sert la copie d'audit (défaut du banc, pas de la Batcave), vert lancé depuis le dossier servi ;
+>   les audits (contraste, audit, audit-cablage, verif-profonde, audit-suivi, verif-pages, `_verif-reel-28`) : verts.
+> **Publié** : la Batcave (version 228), Ta semaine, Le plan machine.
+
 > ### Mercredi 9 décembre, 00:35 — « je rentre au luxembourg le 24 decembre et je veux avoir fini avant » · « ok on fais les 4 »
 > **Ses mots, dans l'ordre** : « je fais comment pout rattraper le retard rapidement, je rentre au luxembourg le 24
 >   decembre et je veux avoir fini avant » ; puis, après les quatre leviers : « ok on fais les 4 alors cest mieux. je
