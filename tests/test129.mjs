@@ -113,9 +113,11 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
      la grille du mercredi (« Anki matinal », 05:30), sur le plancher du palier 1 (1 h 48 au minuteur, jusqu'à 08:35) */
   ok(/^Avant le palier 1 \(il commence mercredi 9 décembre\)/.test(anki) && !/Rattrapage/.test(anki), 'le mercredi 2 : plus de rattrapage, « avant le palier 1 »');
   const anki9 = await C(fr, 'Anki matinal', '2026-12-09', '05:30');
-  /* 9 décembre, le sprint : toute l'étude compte dès le 9, 1 h 15 par tema -- 16 jours, le dernier le jeudi 24 au matin */
-  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 16 : 3 temas finis aujourd’hui, 4 h 31 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg\. Le palier 1 commence ce matin\./.test(anki9) && !/plancher|Bonus/.test(anki9),
-     'le rattrapage commence le mercredi 9, jour 1 sur 16 : Anatomía 7, et toute l\'étude du jour compte (4 h 31)');
+  /* 9 décembre, le sprint : toute l'étude compte dès le 9, 1 h 15 par tema -- 16 jours, le dernier le jeudi 24 au matin
+     9 décembre, 02:00 : le bloc de 13:00 sort de la grille du 9 (le batch déborde), son heure passe au jeudi 10 à 07:00 --
+     3 h 36 au minuteur le 9 (au lieu de 4 h 31), toujours 3 temas finis */
+  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 16 : 3 temas finis aujourd’hui, 3 h 36 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg\. Le palier 1 commence ce matin\./.test(anki9) && !/plancher|Bonus/.test(anki9),
+     'le rattrapage commence le mercredi 9, jour 1 sur 16 : Anatomía 7, et toute l\'étude du jour compte (3 h 36)');
   await ctx.close();
 }
 
@@ -130,9 +132,11 @@ console.log('\n== 4) La séance de référence, le demi-volume, les retests ==')
   /* 8 décembre, 23:45 : la séance de référence a lieu le mercredi 9, à la salle, à la place du tatami (SEANCES_DATEES) ;
      le jeudi 10 est un repos ; la moitié des tours va du mercredi 9 au mardi 22 */
   ok(await fr.evaluate(() => window.__bcPremierJourSport()) === '2026-12-09', 'aucune séance faite : la première, la séance de référence, est le mercredi 9 (à la salle, à la place du tatami)');
-  const s10 = await C(fr, 'Sport', '2026-12-10', '07:00'), s12 = await C(fr, 'Sport', '2026-12-12', '07:00');
-  ok(/^Repos : pas de séance aujourd'hui\. La prochaine séance de salle : samedi à 07:00/.test(s10) && !/Séance de référence/.test(s10),
-     'jeudi 10 : repos, la prochaine séance samedi à 07:00');
+  /* 9 décembre, 02:00 : le jeudi 10, pas de séance -- le créneau de 07:00 devient un bloc d'étude (« Lire », GRILLES_DATEES) :
+     l'heure de 13:00 du mercredi 9, que le batch a prise */
+  const t10 = await C(fr, 'Trajet salle', '2026-12-10', '06:40'), l10 = await C(fr, 'Lire', '2026-12-10', '07:00'), s12 = await C(fr, 'Sport', '2026-12-12', '07:00');
+  ok(/^Pas de salle ce matin/.test(t10) && /À 07:00, à ton bureau : l'heure d'étude d'hier après-midi/.test(t10) && /^📚 .*Epidemiología 1/.test(l10) && !/Séance de référence/.test(t10 + l10),
+     'jeudi 10 : repos, pas de salle ; à 07:00, l\'heure d\'étude que le batch a prise la veille (Epidemiología 1)');
   ok(!/Séance de référence/.test(s12) && /^La salle à 07:00/.test(s12), 'samedi 12 (palier 2) : la séance ordinaire');
   const f = await fr.evaluate(() => [window.__bcFacteurTours('2026-12-09'), window.__bcFacteurTours('2026-12-22'), window.__bcFacteurTours('2026-12-23')]);
   ok(f.join(' ') === '0.5 0.5 1', 'la moitié des tours du mercredi 9 au mardi 22, le programme entier dès le mercredi 23 (' + f.join(' ') + ')');
