@@ -30,7 +30,19 @@
    8 décembre, 23:45, ses mots : « on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ». Les trois cases
    d'espagnol (les pages, les formules, le natif) sont en pause du mercredi 9 décembre au dimanche 24 janvier (ES_PAUSE) :
    ni dose, ni case, ni consigne pendant la pause ; la dose entière au retour. Les crans se lisent désormais sur les
-   étirements et l'eau froide ; le jeudi 10 est un repos (la lumière se prend pendant la marche de 06:40). */
+   étirements et l'eau froide ; le jeudi 10 est un repos (la lumière se prend pendant la marche de 06:40).
+   9 décembre, 05:30 : malade, « on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué au
+   lit » -- le mercredi 9 n'a plus de grille (rien n'est dû) et tout glisse d'un jour : le palier 1 du jeudi 10 au samedi
+   12, le palier 2 du dimanche 13 au mardi 15, le palier 3 (les cases à dose) du mercredi 16 au vendredi 18, la grille
+   entière le samedi 19. Les crans suivent : 16, 19, 22, et le 25 pour l'eau froide. Chaque scénario se lit au jour qui
+   garde son sens :
+   - le premier jour du palier 3 est le mercredi 16 : « Ma journée » et la case à dose cochée se lisent ce mercredi, la
+     case renommée le lendemain, jeudi 17 ;
+   - « Plus tard » se lit toujours le vendredi 11 (palier 1, un jour d'eau froide sans salle, la mosquée) ;
+   - le jeudi 10 redevient un jour de salle facultative (la séance de référence à 07:00) : la lumière se prend sur le
+     retour, à pied, ou pendant la marche de vingt minutes si la séance saute ;
+   - plus de nuit blanche : aucun soir sans lecture ; le mercredi 9, sans grille, n'a aucune consigne ;
+   - le pas-à-pas embarqué a 46 jours, du jeudi 10 décembre au dimanche 24 janvier. */
 import { chromium } from 'playwright';
 import fs from 'fs';
 const URL = 'http://127.0.0.1:8199/host.html';
@@ -68,11 +80,13 @@ const cases = (fr, sel) => fr.evaluate(s => [...document.querySelectorAll(s + ' 
 const DONNEES = process.env.DONNEES && fs.existsSync(process.env.DONNEES) ? JSON.parse(fs.readFileSync(process.env.DONNEES, 'utf8')) : null;
 /* 8 décembre : la montée repart le mercredi 9 -- avant le jour 1, la veille du départ (mardi 8), le départ (mercredi 9),
    la veille du palier 3 (lundi 14), puis chaque cran à son premier et à son dernier jour : 15-17, 18-20, 21-23, et le 24 */
-const JOURS = ['2026-12-01', '2026-12-08', '2026-12-09', '2026-12-14', '2026-12-15', '2026-12-17', '2026-12-18', '2026-12-20', '2026-12-21', '2026-12-23', '2026-12-24', '2027-02-01'];
+/* 9 décembre, 05:30 : malade, tout part le jeudi 10 -- la veille du départ devient le mercredi 9 (malade, sans grille), le
+   départ le jeudi 10, la veille du palier 3 le mardi 15, puis les crans 16-18, 19-21, 22-24, et le 25 */
+const JOURS = ['2026-12-01', '2026-12-09', '2026-12-10', '2026-12-15', '2026-12-16', '2026-12-18', '2026-12-19', '2026-12-21', '2026-12-22', '2026-12-24', '2026-12-25', '2027-02-01'];
 
 console.log('\n== 1) Les doses, date par date : rien avant le palier, puis un cran tous les trois jours ==');
 {
-  const { ctx, fr } = await ouvrir('2026-12-09T15:10:00+01:00', DONNEES);
+  const { ctx, fr } = await ouvrir('2026-12-10T15:10:00+01:00', DONNEES);
   const attendu = {
     'core-etirements':      ['5 min', '', '', '', '2 min', '2 min', '5 min', '5 min', '5 min', '5 min', '5 min', '5 min'],
     /* 8 décembre, 23:45 : l'espagnol en pause du 9 décembre au 24 janvier -- aucune dose ; le 1er février, la dose entière */
@@ -88,21 +102,23 @@ console.log('\n== 1) Les doses, date par date : rien avant le palier, puis un cr
   const lib = await libelles(fr, 'core-es-lectura', JOURS);
   ok(lib[0] === '20 pages lues en espagnol' && lib[11] === '20 pages lues en espagnol', 'la lecture en espagnol, avant et après la pause : son nom entier (' + lib[11] + ')');
   const et = await libelles(fr, 'core-etirements', JOURS), fo = await libelles(fr, 'core-es-formulas', JOURS), na = await libelles(fr, 'core-es-conversacion', JOURS), fr2 = await libelles(fr, 'core-douche-froide', JOURS);
-  ok(et[4] === 'Étirements — 2 min' && et[6] === 'Étirements faits', 'les étirements : 2 min du 15 au 17, la case entière dès le 18 (' + et[4] + ' · ' + et[6] + ')');
+  ok(et[4] === 'Étirements — 2 min' && et[6] === 'Étirements faits', 'les étirements : 2 min du 16 au 18, la case entière dès le 19 (' + et[4] + ' · ' + et[6] + ')');
   ok(et[2] === 'Étirements — 2 min', 'avant son palier, la case en attente s\'annonce à sa première dose (' + et[2] + ')');
   ok(fo[11] === 'Les dix formules du jour' && na[11] === '30 min en espagnol avec un natif', 'au retour de l\'espagnol, les formules et le natif à la dose entière (' + fo[11] + ' · ' + na[11] + ')');
-  ok(fr2[6] === 'Douche froide — 15 s en fin de douche' && fr2[8] === 'Douche froide — 30 s en fin de douche' && fr2[10] === 'Douche froide — 30 à 60 s en fin de douche', 'l\'eau froide : 15 s le 18, 30 s le 21, 30 à 60 s le 24');
+  ok(fr2[6] === 'Douche froide — 15 s en fin de douche' && fr2[8] === 'Douche froide — 30 s en fin de douche' && fr2[10] === 'Douche froide — 30 à 60 s en fin de douche', 'l\'eau froide : 15 s le 19, 30 s le 22, 30 à 60 s le 25');
   const h = await fr.evaluate(() => JSON.parse(localStorage.getItem('batcave-habits') || '[]').filter(x => /^core-(es-|etirements|douche-froide)/.test(x.id)).map(x => x.label).sort());
   ok(JSON.stringify(h) === JSON.stringify(['20 pages lues en espagnol', '30 min en espagnol avec un natif', 'Douche froide — 30 à 60 s en fin de douche', 'Les dix formules du jour', 'Étirements faits'].sort()),
      'les noms enregistrés ne changent pas : la dose n\'est qu\'un affichage');
   await ctx.close();
 }
 
-console.log('\n== 2) « Ma journée », mardi 15 décembre : le déclencheur, la dose, « Facile », « ensuite » ==');
+console.log('\n== 2) « Ma journée », mercredi 16 décembre : le déclencheur, la dose, « Facile », « ensuite » ==');
 let ETAT = null;
 {
-  /* 8 décembre : la montée repart le mercredi 9 -- le premier jour du palier 3 est le mardi 15 */
-  const { ctx, page, fr } = await ouvrir('2026-12-15T05:25:00+01:00', DONNEES);
+  /* 8 décembre : la montée repart le mercredi 9 -- le premier jour du palier 3 est le mardi 15
+     9 décembre, 05:30 : malade, tout part le jeudi 10 -- le premier jour du palier 3 est le mercredi 16 : dix cases, Dhuhr
+     chez lui, les étirements les derniers ; la case à dose cochée (section 3) se lit ce mercredi aussi */
+  const { ctx, page, fr } = await ouvrir('2026-12-16T05:25:00+01:00', DONNEES);
   await aller(fr, page, 'journee');
   const L = await cases(fr, '#mj-cases ul.mj-hab.mj-acc');
   const par = {}; L.forEach((x, i) => { par[x.id] = Object.assign({rang: i}, x); });
@@ -115,7 +131,7 @@ let ETAT = null;
   /* le mardi, Dhuhr se fait chez lui, à son heure ; le vendredi à la mosquée : c'est lu le vendredi 11, avec « Plus tard » */
   ok(/^À \d\d:\d\d$/.test(par['core-fajr'].acc) && /^À \d\d:\d\d$/.test(par['core-dhuhr'].acc), 'une prière dit son heure (' + par['core-fajr'].acc + ' · ' + par['core-dhuhr'].acc + ')');
   const e = par['core-etirements'];
-  ok(e.nom.indexOf('Étirements — 2 min') > -1 && /^À 21:00, dès que le téléphone est en charge · Facile : .+ · ensuite 5 min dès le 18 déc\.$/.test(e.acc), 'les étirements : ' + e.nom + ' — ' + e.acc);
+  ok(e.nom.indexOf('Étirements — 2 min') > -1 && /^À 21:00, dès que le téléphone est en charge · Facile : .+ · ensuite 5 min dès le 19 déc\.$/.test(e.acc), 'les étirements : ' + e.nom + ' — ' + e.acc);
   const s = par['core-sadaqah'], t = par['core-ecran'];
   ok(s.acc === 'Au petit-déjeuner, après ta page de Coran' && t.acc === 'À 21:00, après la clôture du jour', 'une case du palier 1, six jours après son entrée : le déclencheur seul, plus de « Facile » (' + s.acc + ')');
   const R = await cases(fr, '#mj-routine ul.mj-hab.mj-acc');
@@ -149,16 +165,18 @@ let ETAT = null;
 console.log('\n== 4) « Plus tard », vendredi 11 : la première dose et les dates des crans ==');
 {
   /* 8 décembre : la montée repart le mercredi 9 -- le palier 1 va du mercredi 9 au vendredi 11 ; le vendredi 11 est un
-     jour d'eau froide, sans salle, et le jour de la mosquée */
+     jour d'eau froide, sans salle, et le jour de la mosquée
+     9 décembre, 05:30 : malade, tout part le jeudi 10 -- le palier 1 va du jeudi 10 au samedi 12 : le vendredi 11 y reste ;
+     les étirements entrent le 16 (5 min le 19), l'eau froide le 19 (30 s le 22, 30 à 60 s le 25), le lit le 13 */
   const { ctx, page, fr } = await ouvrir('2026-12-11T05:25:00+01:00', DONNEES);
   await aller(fr, page, 'journee');
   const pt = await fr.evaluate(() => { const d = document.getElementById('mj-plus-tard'); if(!d) return null; d.open = true; return { sommaire: d.querySelector('summary').textContent, items: [...d.querySelectorAll('ul > li')].map(li => li.textContent.replace(/\s+/g, ' ').trim()) }; });
   ok(pt && /^Plus tard : \d+ cases qui attendent leur palier$/.test(pt.sommaire), pt ? pt.sommaire : 'pas de « Plus tard »');
   const a = m => (pt ? pt.items : []).filter(x => x.indexOf(m) > -1)[0] || '';
   ok(pt && !pt.items.some(x => /espagnol|formules/.test(x)), '« Plus tard » n\'annonce aucune case d\'espagnol : en pause jusqu\'au S2');
-  ok(/Étirements — 2 min palier 3, dès le 15 déc\. · ensuite 5 min dès le 18 déc\./.test(a('Étirements')), a('Étirements'));
-  ok(/Douche froide — 15 s en fin de douche palier 4, dès le 18 déc\. · ensuite 30 s dès le 21 déc\., 30 à 60 s dès le 24 déc\./.test(a('Douche froide')), a('Douche froide'));
-  ok(/Lit fait palier 2, dès le 12 déc\.$/.test(a('Lit fait')), 'une case sans dose : son palier et sa date, rien de plus (' + a('Lit fait') + ')');
+  ok(/Étirements — 2 min palier 3, dès le 16 déc\. · ensuite 5 min dès le 19 déc\./.test(a('Étirements')), a('Étirements'));
+  ok(/Douche froide — 15 s en fin de douche palier 4, dès le 19 déc\. · ensuite 30 s dès le 22 déc\., 30 à 60 s dès le 25 déc\./.test(a('Douche froide')), a('Douche froide'));
+  ok(/Lit fait palier 2, dès le 13 déc\.$/.test(a('Lit fait')), 'une case sans dose : son palier et sa date, rien de plus (' + a('Lit fait') + ')');
   const L = await cases(fr, '#mj-cases ul.mj-hab.mj-acc');
   const lu = L.filter(x => x.id === 'core-lumiere')[0];
   ok(lu && /^À 08:00, fenêtre grande ouverte · Facile : une alarme à 08:00, pendant ton bloc$/.test(lu.acc), 'un jour sans salle, la lumière : ' + (lu && lu.acc));
@@ -169,7 +187,9 @@ console.log('\n== 4) « Plus tard », vendredi 11 : la première dose et les dat
 {
   /* 8 décembre : la montée repart le mercredi 9 -- le dimanche de la pesée et des photos reste le 6. Les photos ne sont
      dues que le dimanche 6 décembre puis le 3 janvier, et le « Facile » de la pesée ne s'affiche que pendant son premier
-     cran, jusqu'au vendredi 11 : le dimanche 6 est le seul où les deux se lisent ensemble. */
+     cran, jusqu'au vendredi 11 : le dimanche 6 est le seul où les deux se lisent ensemble.
+     9 décembre, 05:30 : malade, tout part le jeudi 10 -- le premier cran de la pesée va jusqu'au samedi 12 ; le dimanche 13
+     est déjà au cran suivant : le dimanche 6 reste le seul. */
   const { ctx, page, fr } = await ouvrir('2026-12-06T05:25:00+01:00', DONNEES);
   await aller(fr, page, 'journee');
   const L = await cases(fr, '#mj-cases ul.mj-hab.mj-acc');
@@ -181,11 +201,13 @@ console.log('\n== 4) « Plus tard », vendredi 11 : la première dose et les dat
   /* un jour de salle facultative (palier 1) : la marche de vingt minutes porte la lumière si la séance saute */
   /* 8 décembre : la montée repart le mercredi 9 -- le seul jour de salle du palier 1 est le jeudi 10
      8 décembre, 22:50 : la salle passe au mercredi 9 (dans le créneau du JJB) ; le jeudi 10 est un repos -- la lumière se
-     prend pendant la marche de 06:40 */
+     prend pendant la marche de 06:40
+     9 décembre, 05:30 : malade le mercredi 9, la salle revient au jeudi 10 à 07:00 (la séance de référence, facultative au
+     palier 1) -- la lumière se prend sur le retour, à pied ; si la séance saute, pendant la marche de vingt minutes */
   const { ctx, page, fr } = await ouvrir('2026-12-10T05:25:00+01:00', DONNEES);
   await aller(fr, page, 'journee');
   const L = await cases(fr, '#mj-cases ul.mj-hab.mj-acc'), lu = L.filter(x => x.id === 'core-lumiere')[0];
-  ok(lu && /^Pendant ta marche de vingt minutes, à 06:40/.test(lu.acc), 'jeudi 10, jour de repos : ' + (lu && lu.acc));
+  ok(lu && /^Sur le retour de la salle, à pied — sans la salle, pendant ta marche de vingt minutes · Facile : c’est ton trajet, rien à ajouter$/.test(lu.acc), 'jeudi 10, la salle facultative : ' + (lu && lu.acc));
   await ctx.close();
 }
 
@@ -194,26 +216,32 @@ console.log('\n== 5) Les consignes des blocs suivent la dose du jour ==');
   /* 8 décembre : la montée repart le mercredi 9 -- la case de l'eau froide s'ouvre le vendredi 18 (15 s), 30 s le lundi 21,
      30 à 60 s le jeudi 24 ; les étirements, les pages et les formules s'ouvrent le mardi 15, montent le 18 et le 21. Le
      premier cran du palier 3 (mardi 15 au jeudi 17) n'a pas de dimanche : le repas frais et la laverie se lisent au
-     cran suivant, le dimanche 20 (cinq formules, 10 pages). */
-  const { ctx, fr } = await ouvrir('2026-12-09T15:10:00+01:00', DONNEES);
+     cran suivant, le dimanche 20 (cinq formules, 10 pages).
+     9 décembre, 05:30 : malade, tout part le jeudi 10 -- la case de l'eau froide s'ouvre le samedi 19 (15 s), mais le
+     samedi n'est pas un jour d'eau froide : la première est le dimanche 20 ; 30 s dès le mardi 22 (le mercredi 23 sous la
+     douche), 30 à 60 s dès le vendredi 25. Les étirements s'ouvrent le mercredi 16 et passent à 5 min le samedi 19. Le
+     repas frais reste le dimanche 20, la laverie les dimanches 13 et 20. */
+  const { ctx, fr } = await ouvrir('2026-12-10T15:10:00+01:00', DONNEES);
   const d = {};
-  for(const i of ['2026-12-16', '2026-12-19', '2026-12-18', '2026-12-23', '2026-12-27']) d[i] = await C(fr, 'Douche + préparation', i);
-  ok(d['2026-12-16'] && d['2026-12-19'] && !/eau froide/.test(d['2026-12-16']) && !/eau froide/.test(d['2026-12-19']), 'mercredi 16 (avant le palier de la case) et samedi 19 (pas un jour d\'eau froide) : la douche n\'en parle pas');
-  ok(/ ; pour finir, 15 s d'eau froide\. Sèche/.test(d['2026-12-18']) && / ; pour finir, 30 s d'eau froide\. Sèche/.test(d['2026-12-23']) && / ; pour finir, 30 à 60 s d'eau froide\. Sèche/.test(d['2026-12-27']), 'vendredi 18 : 15 s ; mercredi 23 : 30 s ; dimanche 27 : 30 à 60 s');
-  const s16 = await C(fr, '🚿 Douche du soir', '2026-12-16'), s23 = await C(fr, '🚿 Douche du soir', '2026-12-23');
-  ok(!/eau froide/.test(s16) && /aux pieds\. Sèche en tamponnant/.test(s16) && /la fin à l'eau froide \(dimanche, mercredi, vendredi\) se fait le matin/.test(s23), 'la douche du soir ne renvoie à l\'eau froide du matin qu\'une fois la case ouverte');
+  for(const i of ['2026-12-16', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-23', '2026-12-25']) d[i] = await C(fr, 'Douche + préparation', i);
+  ok(['2026-12-16', '2026-12-18', '2026-12-19'].every(i => d[i] && !/eau froide/.test(d[i])), 'mercredi 16 et vendredi 18 (avant le palier de la case), samedi 19 (son premier jour, pas un jour d\'eau froide) : la douche n\'en parle pas');
+  ok(/ ; pour finir, 15 s d'eau froide\. Sèche/.test(d['2026-12-20']) && / ; pour finir, 30 s d'eau froide\. Sèche/.test(d['2026-12-23']) && / ; pour finir, 30 à 60 s d'eau froide\. Sèche/.test(d['2026-12-25']), 'dimanche 20 : 15 s ; mercredi 23 : 30 s ; vendredi 25 : 30 à 60 s');
+  const s16 = await C(fr, '🚿 Douche du soir', '2026-12-16'), s18 = await C(fr, '🚿 Douche du soir', '2026-12-18'), s23 = await C(fr, '🚿 Douche du soir', '2026-12-23');
+  ok(!/eau froide/.test(s16) && !/eau froide/.test(s18) && /aux pieds\. Sèche en tamponnant/.test(s16) && /la fin à l'eau froide \(dimanche, mercredi, vendredi\) se fait le matin/.test(s23), 'la douche du soir ne renvoie à l\'eau froide du matin qu\'une fois la case ouverte');
   const e = {};
-  for(const i of ['2026-12-09', '2026-12-10', '2026-12-14', '2026-12-15', '2026-12-18', '2026-12-21']) e[i] = await C(fr, '📖 Écran off — lecture papier', i);
+  for(const i of ['2026-12-09', '2026-12-10', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-19', '2026-12-22']) e[i] = await C(fr, '📖 Écran off — lecture papier', i);
   /* le soir du départ, la nuit blanche : la consigne datée envoie au lit, sans lecture ; le livre papier se lit dès le jeudi 10 */
-  ok(/^Ce soir, pas de lecture : les dents, et au lit tout de suite \(21:00\)\./.test(e['2026-12-09']) && !/étirements|pages/.test(e['2026-12-09']), 'mercredi 9, la nuit blanche : pas de lecture, au lit à 21:00 (' + e['2026-12-09'] + ')');
-  ok(/noir complet\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-10']) && /Un livre papier, sans objectif de pages\.$/.test(e['2026-12-14']) && !/étirements/.test(e['2026-12-14']), 'avant le palier 3, l\'écran coupé ne demande qu\'un livre papier');
+  /* 9 décembre, 05:30 : malade -- le mercredi 9 n'a plus de grille, donc plus de bloc « Écran off » ; le jeudi 10, plus de
+     nuit blanche : le livre papier, comme chaque soir */
+  ok(e['2026-12-09'] === null && !/pas de lecture/.test(e['2026-12-10']), 'mercredi 9, malade : pas de grille, pas de consigne ; jeudi 10 : plus de « pas de lecture »');
+  ok(['2026-12-10', '2026-12-14', '2026-12-15'].every(i => /noir complet\. Un livre papier, sans objectif de pages\.$/.test(e[i]) && !/étirements/.test(e[i])), 'avant le palier 3 (jeudi 10, lundi 14, mardi 15), l\'écran coupé ne demande qu\'un livre papier');
   /* 8 décembre, 23:45 : les pages en espagnol en pause -- le livre papier, sans objectif de pages */
-  ok(/noir complet\. Tes 2 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-15']), 'mardi 15 : « Tes 2 min d\'étirements. Un livre papier, sans objectif de pages. »');
-  ok(/Tes 5 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-18']) && /Tes 5 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-21']), 'vendredi 18 et lundi 21 : 5 min d\'étirements, un livre papier');
+  ok(/noir complet\. Tes 2 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-16']), 'mercredi 16 : « Tes 2 min d\'étirements. Un livre papier, sans objectif de pages. »');
+  ok(/Tes 5 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-19']) && /Tes 5 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-22']), 'samedi 19 et mardi 22 : 5 min d\'étirements, un livre papier');
   const m = {};
-  for(const i of ['2026-12-14', '2026-12-15', '2026-12-20', '2026-12-18', '2026-12-21']) m[i] = await C(fr, 'Déjeuner', i);
-  ok(m['2026-12-14'] && !/formules/.test(m['2026-12-14']), 'lundi 14 : le déjeuner ne parle pas encore des formules');
-  ok(['2026-12-15', '2026-12-18', '2026-12-20', '2026-12-21'].every(i => m[i] && !/formules/.test(m[i])), 'les formules en pause : le déjeuner n\'en parle pas, ni le 15, ni le 18, ni le 20 (repas frais), ni le 21');
+  for(const i of ['2026-12-15', '2026-12-16', '2026-12-20', '2026-12-19', '2026-12-22']) m[i] = await C(fr, 'Déjeuner', i);
+  ok(m['2026-12-15'] && !/formules/.test(m['2026-12-15']), 'mardi 15 : le déjeuner ne parle pas encore des formules');
+  ok(['2026-12-16', '2026-12-19', '2026-12-20', '2026-12-22'].every(i => m[i] && !/formules/.test(m[i])) && /^Un repas frais, le dimanche/.test(m['2026-12-20']), 'les formules en pause : le déjeuner n\'en parle pas, ni le 16, ni le 19, ni le 20 (repas frais), ni le 22');
   const b13 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-13'), b20 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-20'), b27 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-27');
   /* 8 décembre au soir : le dimanche 27, il est au Luxembourg -- ni batch, ni laverie */
   ok([b13, b20].every(b => /\)\. Un livre papier pendant que ça tourne ; de retour/.test(b)) && !/Un livre papier pendant que ça tourne/.test(b27 || ''), 'la laverie : un livre papier le 13 et le 20 (l\'espagnol en pause) ; le 27, au Luxembourg, pas de laverie');
@@ -222,14 +250,16 @@ console.log('\n== 5) Les consignes des blocs suivent la dose du jour ==');
 
 console.log('\n== 6) Le pas-à-pas embarqué dit la même chose, jour par jour ==');
 {
-  /* 8 décembre : la montée repart le mercredi 9 -- le pas-à-pas va du mercredi 9 décembre au dimanche 24 janvier (47 jours) */
-  const { ctx, fr } = await ouvrir('2026-12-09T15:10:00+01:00', DONNEES);
+  /* 8 décembre : la montée repart le mercredi 9 -- le pas-à-pas va du mercredi 9 décembre au dimanche 24 janvier (47 jours)
+     9 décembre, 05:30 : malade -- le pas-à-pas va du jeudi 10 décembre au dimanche 24 janvier (46 jours) : le mercredi 9,
+     sans grille, n'y est plus ; plus de nuit blanche, aucun soir sans lecture */
+  const { ctx, fr } = await ouvrir('2026-12-10T15:10:00+01:00', DONNEES);
   const r = await fr.evaluate(() => {
     const D = JSON.parse(document.getElementById('journees-guide').textContent), J = [];
     D.semaines.forEach(s => s.jours.forEach(j => J.push(j)));
     const habits = JSON.parse(localStorage.getItem('batcave-habits') || '[]'), natif = habits.find(x => x.id === 'core-es-conversacion');
     const txt = r => (r.titre + ' ' + (r.d || '') + ' ' + (r.pas || []).join(' '));
-    const out = { jours: J.length, ecarts: [], anciens: 0, natifVus: 0, natifEcarts: [], commune: D.chaqueJour, par: {}, sansLecture: [] };
+    const out = { jours: J.length, premier: J[0].iso, dernier: J[J.length - 1].iso, ecarts: [], anciens: 0, natifVus: 0, natifEcarts: [], commune: D.chaqueJour, par: {}, sansLecture: [] };
     J.forEach(j => {
       const dose = id => window.__bcDoseCourte(id, j.iso), tout = j.rows.map(txt).join(' ');
       if(/Les 5 dernières minutes : les dix formules/.test(tout)) out.anciens++;
@@ -270,15 +300,18 @@ console.log('\n== 6) Le pas-à-pas embarqué dit la même chose, jour par jour =
     });
     return out;
   });
-  ok(r.jours >= 47 && r.ecarts.length === 0, r.jours + ' jours : les étirements, les pages, les formules et l\'eau froide à la dose de la Batcave' + (r.ecarts.length ? ' — ' + r.ecarts.slice(0, 4).join(' ; ') : ''));
-  ok(JSON.stringify(r.sansLecture) === JSON.stringify(['2026-12-09']), 'un seul soir sans lecture, le mercredi 9 (la nuit blanche) : pas de ligne « Écrans coupés », le coucher dit « Pas de lecture ce soir » (' + r.sansLecture.join(' ') + ')');
+  ok(r.premier === '2026-12-10' && r.dernier === '2027-01-24' && !r.par['2026-12-09'], 'le pas-à-pas part du jeudi 10 : ' + r.premier + ' → ' + r.dernier + ', sans le mercredi 9 (malade)');
+  ok(r.jours >= 46 && r.ecarts.length === 0, r.jours + ' jours : les étirements, les pages, les formules et l\'eau froide à la dose de la Batcave' + (r.ecarts.length ? ' — ' + r.ecarts.slice(0, 4).join(' ; ') : ''));
+  ok(r.sansLecture.length === 0, 'plus aucun soir sans lecture : chaque soir a sa ligne « Écrans coupés », le jeudi 10 compris (' + (r.sansLecture.join(' ') || 'aucun') + ')');
   ok(r.anciens === 0, 'plus de « Les 5 dernières minutes : les dix formules » : un seul déclencheur, le déjeuner');
   /* 8 décembre, 23:45 : l'espagnol en pause sur tout le pas-à-pas (du 9 décembre au 24 janvier) -- aucune ligne de natif */
   ok(r.natifVus === 0 && r.natifEcarts.length === 0, 'aucune conversation avec un natif dans le pas-à-pas : l\'espagnol est en pause (' + r.natifVus + ')');
-  const c9 = r.par['2026-12-09'].chaque, c15 = r.par['2026-12-15'].chaque, c21 = r.par['2026-12-21'].chaque;
-  ok(JSON.stringify(c9) === JSON.stringify(['Lumière du matin', 'Les cinq prières', 'Téléphone hors de la chambre', 'Sadaqah']), 'mercredi 9, « chaque jour » : les quatre cases du palier 1 (' + (c9 || []).join(' · ') + ')');
-  ok(c15 && c15.indexOf('Étirements, 2 min') > -1 && !c15.some(x => /espagnol|formules/i.test(x)) && c15.length === 6, 'mardi 15 : six cases, à leur dose, sans l\'espagnol (' + (c15 || []).join(' · ') + ')');
-  ok(c21 === null && r.commune.indexOf('Étirements') > -1 && !r.commune.some(x => /espagnol|formules/i.test(x)), 'lundi 21, la dose entière : la liste commune, sans l\'espagnol (' + r.commune.join(' · ') + ')');
+  /* 9 décembre, 05:30 : malade, tout part le jeudi 10 -- le premier jour du palier 1 est le jeudi 10, celui du palier 3 le
+     mercredi 16, la grille entière le samedi 19 */
+  const c10 = r.par['2026-12-10'].chaque, c16 = r.par['2026-12-16'].chaque, c19 = r.par['2026-12-19'].chaque, c21 = r.par['2026-12-21'].chaque;
+  ok(JSON.stringify(c10) === JSON.stringify(['Lumière du matin', 'Les cinq prières', 'Téléphone hors de la chambre', 'Sadaqah']), 'jeudi 10, « chaque jour » : les quatre cases du palier 1 (' + (c10 || []).join(' · ') + ')');
+  ok(c16 && c16.indexOf('Étirements, 2 min') > -1 && !c16.some(x => /espagnol|formules/i.test(x)) && c16.length === 6, 'mercredi 16 : six cases, à leur dose, sans l\'espagnol (' + (c16 || []).join(' · ') + ')');
+  ok(c19 === null && c21 === null && r.commune.indexOf('Étirements') > -1 && !r.commune.some(x => /espagnol|formules/i.test(x)), 'samedi 19 et lundi 21, la dose entière : la liste commune, sans l\'espagnol (' + r.commune.join(' · ') + ')');
   await ctx.close();
 }
 
@@ -288,12 +321,14 @@ console.log('\n== 7) Une case renommée garde son nom ; une case supprimée ne r
   /* 8 décembre, 23:45 : les cases d'espagnol en pause ne s'affichent plus -- la case renommée, ce sont les étirements ; la
      case supprimée, l'eau froide */
   etat['batcave-habits'] = etat['batcave-habits'].filter(h => h.id !== 'core-douche-froide').map(h => h.id === 'core-etirements' ? Object.assign({}, h, {label: 'Étirements du soir, 10 min'}) : h);
-  /* 8 décembre : la montée repart le mercredi 9 -- le lendemain du mardi 15 (mercredi 16, palier 3), et le jeudi 24 pour la dose entière */
-  const { ctx, page, fr } = await ouvrir('2026-12-16T05:25:00+01:00', etat);
-  const lib = await libelles(fr, 'core-etirements', ['2026-12-16', '2026-12-24']);
+  /* 8 décembre : la montée repart le mercredi 9 -- le lendemain du mardi 15 (mercredi 16, palier 3), et le jeudi 24 pour la dose entière
+     9 décembre, 05:30 : malade, tout part le jeudi 10 -- le lendemain du mercredi 16 (jeudi 17, palier 3), le vendredi 25
+     pour la dose entière, et l'eau froide sous la douche du dimanche 20, son premier jour d'eau froide */
+  const { ctx, page, fr } = await ouvrir('2026-12-17T05:25:00+01:00', etat);
+  const lib = await libelles(fr, 'core-etirements', ['2026-12-17', '2026-12-25']);
   ok(lib[0] === 'Étirements du soir, 10 min' && lib[1] === 'Étirements du soir, 10 min', 'la case qu\'il a renommée garde son nom, sans dose imposée (' + lib[0] + ')');
-  const dou = await C(fr, 'Douche + préparation', '2026-12-18'), f = await doses(fr, 'core-douche-froide', ['2026-12-18', '2026-12-24']);
-  ok(f[0] === '' && f[1] === '' && dou && !/eau froide/.test(dou), 'l\'eau froide supprimée : ni dose, ni phrase sous la douche du vendredi 18');
+  const dou = await C(fr, 'Douche + préparation', '2026-12-20'), f = await doses(fr, 'core-douche-froide', ['2026-12-20', '2026-12-25']);
+  ok(f[0] === '' && f[1] === '' && dou && !/eau froide/.test(dou), 'l\'eau froide supprimée : ni dose, ni phrase sous la douche du dimanche 20');
   await aller(fr, page, 'journee');
   const L = await cases(fr, '#mj-cases ul.mj-hab.mj-acc');
   ok(!L.some(x => x.id === 'core-douche-froide') && L.some(x => x.id === 'core-etirements' && x.nom.indexOf('Étirements du soir, 10 min') > -1 && /^À 21:00, dès que le téléphone est en charge/.test(x.acc)), '« Ma journée » : pas de case « eau froide », et les étirements sous son nom à lui, avec leur déclencheur');
