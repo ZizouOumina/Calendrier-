@@ -51,9 +51,11 @@ console.log('\n═══ 1. La minute de révision : entrée = sortie ═══'
   const t = await plan(fr);
   const m = ligneRev(t);
   ok(m && m.fait === '55 min', '55 min de révision → « ' + (m?m.fait:'?') + ' » affichées (55 min attendu)');
-  ok(m && m.cible === '5 h 16', 'cible du lundi : ' + (m?m.cible:'?') + ' (5 h 16 attendu)');
-  /* 316 − 55 = 261 min : la même phrase ne mélange plus heures décimales et heures-minutes */
-  ok(m && m.reste === '4 h 21', 'reste = cible − fait : ' + (m?m.reste:'?') + ' (4 h 21 attendu)');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le lundi 21, le bloc boutique de 15:00 (1 h 41) va au
+     rattrapage (« Approfondir », GRILLES_DATEES) : 316 + 101 = 417 min de révision, 6 h 57 */
+  ok(m && m.cible === '6 h 57', 'cible du lundi : ' + (m?m.cible:'?') + ' (6 h 57 attendu)');
+  /* 417 − 55 = 362 min : la même phrase ne mélange plus heures décimales et heures-minutes */
+  ok(m && m.reste === '6 h 02', 'reste = cible − fait : ' + (m?m.reste:'?') + ' (6 h 02 attendu)');
   await ctx.close();
 }
 
@@ -104,8 +106,9 @@ console.log('\n═══ 5. Le bloc « Cours » de la fac n\'est pas de la révi
   const {ctx, page, fr} = await ouvrir({});
   const t = await plan(fr);
   const cible = (ligneRev(t) || {}).cible || '';
-  /* 2 h de cours magistral en plus feraient 7 h 16 : la cible doit rester à 5 h 16 */
-  ok(cible === '5 h 16', 'cible = 5 h 16, les 17:30–19:30 de fac ne sont pas comptés (' + cible + ')');
+  /* 2 h de cours magistral en plus feraient 8 h 57 : la cible doit rester à 6 h 57 (9 décembre : le bloc boutique du lundi 21
+     au rattrapage, voir la section 1) */
+  ok(cible === '6 h 57', 'cible = 6 h 57, les 17:30–19:30 de fac ne sont pas comptés (' + cible + ')');
   await ctx.close();
 }
 
