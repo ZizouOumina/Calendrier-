@@ -1,5 +1,10 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 9 décembre, 19:05 — « je fais du bruxisme sévère, je me suis réveillé pendant la nuit tellement j'avais mal »
+> **Agenda seulement** (la Batcave n'est pas touchée) : le coucher du 9 (`r46f1ntqtcr02pvth6k502kdj8`) commence par la
+>   mâchoire (chaleur 10 min, massage, lèvres fermées et dents séparées) ; jeudi 10 à 11:20, en allant chez Mercadona,
+>   « 📞 Dentiste : prendre rendez-vous » (`prmnk4jb0qcrb5vv8rltkgcgq4`), avec la phrase en espagnol (férula de descarga).
+
 > ### Mercredi 9 décembre, 09:07 — « Je dois m'entraîner pour un examen de problème de génétique que j'ai à 15h30. Donc je peux dormir un peu ? »
 > **Réponse** : oui. 09:15 → 12:15 dormir, 12:15 debout (eau, lumière), 12:30 déjeuner, 13:00 → 14:40 entraînement,
 >   14:40 le sac, départ 15:00, examen 15:30 (VL08). Six événements dans l'agenda, rappels à 0 min. La Batcave n'est pas
