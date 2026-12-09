@@ -33,7 +33,10 @@
 >   test126 (le 9, seul jour de la saison sans grille). Campagne : 123 sur 123 (118 en cinq lots, 114 verts du premier
 >   coup, les quatre recalés verts ensuite ; test77 vert depuis le dossier servi ; test118, 129, 130, 131 verts à part,
 >   après le changement de la salle) ; les 19 `zz-*` sont des outils qui attendent leurs arguments, pas des tests.
->   Audits : RESULTATS_AUDITS
+>   Audits : contraste, audit, audit-cablage, verif-profonde, verif-pages, `_verif-reel-28` verts ; audit-suivi recalé
+>   (le lundi 21, le bloc boutique de 15:00 au rattrapage : la cible de révision passe de 5 h 16 à 6 h 57), puis vert.
+> **Publié** : la Batcave (version 229), Ta semaine, Ta semaine type, Le plan machine, Ta journée pas à pas, À quoi sert
+>   la Batcave.
 
 > ### Mercredi 9 décembre, 02:00 — « Et en terme de nettoyage etc j'ai rien à faire ajd. »
 > **Sa question** : le ménage du jour. **La réponse** : rien de gros — pas de ménage, de draps, de linge ni de balai (le
