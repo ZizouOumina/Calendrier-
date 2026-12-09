@@ -101,7 +101,7 @@ console.log('\n== 2) Sous 12 jours notés, le chiffre est donné mais annoncé c
   await ctx.close();
 }
 
-console.log('\n== 3) Au-dessus de 12 jours, la moyenne est ferme et le mot suit le niveau ==');
+console.log('\n== 3) À 12 jours et plus, la moyenne est ferme et le mot suit le niveau ==');
 {
   /* Seize notes jusqu'au 30 : quatorze jours de cours une fois retires le 9 et le 12 (12 octobre : jour 1 au 13). */
   /* 11 novembre : jour 1 au jeudi 12 -- dix-sept notes jusqu'au mercredi 2 decembre, treize jours de cours (du 16 au 2).
@@ -114,8 +114,10 @@ console.log('\n== 3) Au-dessus de 12 jours, la moyenne est ferme et le mot suit 
   await fr.evaluate(() => { const t = document.getElementById('portes-toggle'); if(t) t.click(); });
   await page.waitForTimeout(300);
   const c = await carte(fr);
-  ok(/3,00 \/ 3/.test(c.etat) && /13 jours de cours notés/.test(c.etat), 'treize 3 donnent 3,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
-  ok(!/indicatif/.test(c.etat), 'au-dessus de 12 jours, plus de réserve');
+  /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille, donc plus de cours : sa note
+     ne compte pas. Douze jours de cours notés (du 2 au 21, sans le 8 ni le 9) : pile le plancher, et le chiffre est ferme. */
+  ok(/3,00 \/ 3/.test(c.etat) && /12 jours de cours notés/.test(c.etat), 'douze 3 donnent 3,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
+  ok(!/indicatif/.test(c.etat), 'à 12 jours, le plancher, plus de réserve');
   ok(/tu suis le fil/.test(c.etat), 'et le mot juste pour 3,00 : « tu suis le fil »');
   await ctx.close();
 }
@@ -132,7 +134,8 @@ console.log('\n== 4) Une note basse est dite sans détour, et renvoie à la lang
   await fr.evaluate(() => { const t = document.getElementById('portes-toggle'); if(t) t.click(); });
   await page.waitForTimeout(300);
   const c = await carte(fr);
-  ok(/1,00 \/ 3/.test(c.etat) && /14 jours de cours notés/.test(c.etat), 'quatorze 1 donnent 1,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
+  /* 9 décembre, 05:30 : le mercredi 9, malade, n'a pas de cours -- treize jours de cours notés, du 2 au 22 (sans le 8 ni le 9) */
+  ok(/1,00 \/ 3/.test(c.etat) && /13 jours de cours notés/.test(c.etat), 'treize 1 donnent 1,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
   ok(/perds le fil souvent/.test(c.etat), 'le mot ne ménage pas : « tu perds le fil souvent »');
   ok(/c’est la langue, pas la matière|c'est la langue, pas la matière/.test(c.etat),
      'et il nomme la cause probable plutôt que de laisser croire à un problème de matière');

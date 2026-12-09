@@ -123,9 +123,12 @@ console.log('\n== 287) Un jour sans cours : la plage se libère, sans jamais dou
      && g.filter(x => / Lire$/.test(x)).length === 1 && g.includes('10:20 Lire') && !g.some(x => /JJB|Trajet club/.test(x)),
      'la plage devient un bloc de projet puis « Réexpliquer » — sans JJB jusqu\'au 3 janvier, « Lire » prend la matinée du club à 10:20');
   ok(g.includes('19:00 Dîner') && g.includes('21:35 Coucher'), 'le soir : dîner 19:00, coucher 21:35 (la même heure tous les jours au régime combat)');
-  const pp4 = g.filter(x => /Projets perso 4$/.test(x));
-  ok(pp4.length === 1 && pp4[0] === '15:00 Projets perso 4',
-     'le bloc que le lundi du semestre 1 portait déjà à 15:00 n\'est pas reposé une seconde fois (' + pp4.join(' / ') + ')');
+  /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- les lundis 14 et 21, le long bloc boutique de 15:00
+     (Projets perso 4) va au rattrapage (GRILLES_DATEES : « Approfondir ») : il n'est reposé nulle part ailleurs, et
+     « Approfondir » n'est qu'une fois dans la journée (la soirée du rattrapage prend un autre nom). */
+  const pp4 = g.filter(x => /Projets perso 4$/.test(x)), appr = g.filter(x => / Approfondir$/.test(x));
+  ok(pp4.length === 0 && appr.length === 1 && appr[0] === '15:00 Approfondir',
+     'le bloc que le lundi du semestre 1 portait déjà à 15:00 (le 14, au rattrapage : « Approfondir ») n\'est pas reposé une seconde fois (' + pp4.concat(appr).join(' / ') + ')');
   ok(i.coucher === '21:35' && Math.abs(i.sommeil - 7.9167) < 0.01, 'coucher 21:35 et 7 h 55 au lit visées — la même nuit que les autres (' + i.coucher + ', ' + i.sommeil + ')');
 
   /* le jeudi 1er avril 2027 : sans cours, hors phase Español -- les blocs de projet restent des projets */
