@@ -289,7 +289,7 @@ def construire(J, semaine, k):
             # 9 décembre : le matin du départ pour le Luxembourg, pas de riz (le soir, il dîne là-bas) -- ni à lancer, ni à ranger
             sans_riz = riz == 0
             r = ('repas', 'Le shake et une page de Coran' if (salle or sans_riz) else 'Lance le riz, puis le shake et une page de Coran', '', [
-                ('Le riz, lancé en rentrant de la salle : %d g rincés trois fois, l’eau au trait, une pincée de sel iodé — c’est le riz du soir (%s).' if salle else
+                ('Le riz, lancé ' + ('en rentrant de la salle' if 'Sport' in labs else 'avant la douche') + ' : %d g rincés trois fois, l’eau au trait, une pincée de sel iodé — c’est le riz du soir (%s).' if salle else
                  'Le riz : %d g rincés trois fois, l’eau au trait, une pincée de sel iodé. Cuve lancée : c’est le riz du soir (%s).') % (riz, midi),
                 'Le shake : %d ml de boisson d’avoine, %d g de skyr, %d g de flocons, une banane, %d g de fruits rouges, %d g de miel, %d g d’amandes. 40 s de mixeur.'
                 % (q['avoine'], q['skyr'], q['flocons'], q['fruitsrouges'], q['miel'], q['amandes']),
@@ -317,7 +317,9 @@ def construire(J, semaine, k):
             r = ('sport', 'La salle · le retest, puis ' + SEANCE.get(dow, 'la séance du jour'), (c if 'Retest' in c else 'Retest : après l’échauffement, tractions au maximum, 3 min de repos, dips au maximum, au poids du corps — les deux chiffres dans l’onglet Sport, dans la carte du haut. ' + sport_texte(SANS_REFERENCE(c), dow)), None)
         elif lab == 'Sport' and 'Repos : pas de séance' in c: r = ('sport', 'Repos : pas de salle aujourd’hui', c, None)   # le jeudi 10 (SEANCES_DATEES : Off)
         elif lab == 'Sport': r = ('sport', 'La salle · ' + SEANCE.get(dow, 'la séance du jour'), sport_texte(SANS_REFERENCE(c), dow), None)
-        elif lab == 'Retour de la salle': r = ('sport', 'Retour à pied', c, None)
+        # 9 décembre, 02:00 : le jeudi 10, le créneau de la salle est un bloc d'étude (GRILLES_DATEES) -- il ne rentre de
+        # nulle part : ce bloc, c'est le riz lancé avant la douche
+        elif lab == 'Retour de la salle': r = ('sport', 'Retour à pied', c, None) if 'Sport' in labs else ('repas', 'Lance le riz', c, None)
         # 8 décembre, 22:50 : le mercredi 9, le créneau du tatami devient sa première séance de salle (la consigne datée le dit)
         elif lab == 'Trajet club': r = ('sport', ('Départ pour la salle' if 'salle' in c else 'Sors de chez toi') if blanche else 'Départ pour le club', c, None)
         elif lab == '🥋 JJB': r = ('sport', ('La salle · ta première séance, le haut du corps' if 'la salle à la place' in c else 'Pas de JJB aujourd’hui') if blanche else 'JJB, jusqu’à ' + fin, c, None)
@@ -463,7 +465,10 @@ def construire(J, semaine, k):
         # 8 décembre, 23:45 : le mardi 8 n'a pas eu sa machine (le batch est passé au mercredi 9) -- rien à plier le jeudi 10
         plier = dow == 4 and iso not in ('2026-12-10', LUX[0], LUX[1])
         if plier: d = 'Plie et range le linge de mardi (10 min). '
-        if 'Sport' in ls and repos: d += 'Demain, pas de salle : tes chaussures et une veste près de la porte, pour les vingt minutes dehors de 06:40. '
+        # 9 décembre, 02:00 : le créneau de la salle du jeudi 10 devient un bloc d'étude (GRILLES_DATEES, « Lire ») -- le
+        # « Trajet salle » reste, vingt minutes dehors à 06:40 : la veille le dit toujours
+        marche = 'Trajet salle' in ls and 'Pas de salle ce matin' in cons.get('Trajet salle', '')
+        if ('Sport' in ls and repos) or marche: d += 'Demain, pas de salle : tes chaussures et une veste près de la porte, pour les vingt minutes dehors de 06:40. '
         if sacs: d += (sacs[0][0].upper() + sacs[0][1:] + (', ' + ', '.join(sacs[1:-1]) if len(sacs) > 2 else '') + (' et ' + sacs[-1] if len(sacs) > 1 else '')) + (' prêts' if len(sacs) > 1 else ' prêt') + ', vêtements posés.'
         else: d += 'Vêtements posés.'
         if dow == 6 and not (LUX[0] < iso < LUX[1]): d += ' Rien à sortir du congélateur : demain midi, un repas frais.'
@@ -601,6 +606,10 @@ def construire(J, semaine, k):
     elif 'Sport' in labs and iso in RETESTS: N.append('La salle à 07:00 : le retest d’abord — tractions et dips au maximum, notés dans l’onglet Sport —, puis la séance.')
     elif 'Sport' in labs and 'Repos : pas de séance' in consigne.get('Sport', ''): N.append('Pas de salle aujourd’hui : repos. À 06:40, vingt minutes de marche dehors.')
     elif 'Sport' in labs: N.append('La salle à 07:00' + (' : bandes et gants dans le sac.' if dow in (2, 6) else '.'))
+    # 9 décembre, 02:00 : le jeudi 10, le créneau de la salle est au rattrapage (GRILLES_DATEES) -- la note du repos reste, et dit
+    # où va l'heure de 07:00
+    elif 'Trajet salle' in labs and 'Pas de salle ce matin' in consigne.get('Trajet salle', ''):
+        N.append('Pas de salle aujourd’hui : repos. À 06:40, vingt minutes de marche dehors ; à 07:00, le rattrapage, l’heure d’étude que le batch a prise hier.')
     if jjb and iso == PREMIER_JJB: N.append('Premier JJB depuis la pause. Encore de la fièvre, mal au ventre ou à la gorge ? Pas de tatami aujourd’hui : repos, tu reprends au prochain cours. Sinon : au club, la licence (30 €) et le mois de janvier (70 €), par carte. Les douleurs à la poitrine pas encore montrées au médecin ? Dis-le au professeur, vas-y doucement, et arrête au moindre serrement.')
     if jjb: N.append('JJB à 10:30 : la collation à 10:05, le kimono en machine en rentrant' + (', étendu avant la mosquée.' if 'Trajet mosquée' in labs else '.'))
     if 'Trajet mosquée' in labs: N.append('13:15 : Jumu’ah à la mosquée.')
@@ -609,7 +618,9 @@ def construire(J, semaine, k):
     if 'sardines' in consigne.get('Collation entraînement', ''): N.append('Collation : les sardines à la place des œufs.')
     if a('Taie d’oreiller changée') and not a('Draps'): N.append('Serviettes et taie d’oreiller propres.')
     if a('Douche froide'): N.append('Douche du matin : finis par ' + (doses.get('core-douche-froide') or '30 à 60 s') + ' d’eau froide.')
-    if dow == 4:
+    # 9 décembre, 02:00 : la note du jeudi suit « Prépare demain » -- pas de linge à plier le jeudi 10 (pas de machine le
+    # mardi 8 : le batch est passé au mercredi 9), ni les jeudis du départ et du retour du Luxembourg
+    if dow == 4 and iso not in ('2026-12-10', LUX[0], LUX[1]):
         pl = next((r_ for r_ in rows if r_['titre'].startswith('Plie le linge')), None)
         N.append((pl['t'] if pl else '20:40') + ' : plie et range le linge.')
     if '🛒 Courses de la semaine' in labs:

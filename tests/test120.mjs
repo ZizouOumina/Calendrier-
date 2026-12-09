@@ -97,8 +97,9 @@ console.log('\n== 2) Mercredi 9 décembre à 08:25, le premier jour du palier 1 
   /* 4 décembre : le départ au samedi 5 -- le plancher du palier 1 un samedi : 2 h 10 d'école (5 h 25 × 0,4) et 44 min d'espagnol */
   /* 8 décembre : la montée repart le mercredi 9 -- le plancher du palier 1 un mercredi : 1 h 48 d'école et 20 min d'espagnol */
   /* 8 décembre, 23:45 : l'espagnol en pause jusqu'au S2 -- le plancher ne compte plus que l'école */
-  /* 9 décembre, le sprint (« ok on fais les 4 ») : plus de plancher -- toute l'étude compte dès le 9 (4 h 31 au minuteur ce jour-là) */
-  ok(r.titre === 'Ma journée' && /^Mercredi 9 décembre · Palier 1 sur 4 · toute ton étude compte : 4 h 31 au minuteur$/.test(r.sous), 'le titre et la date : ' + r.sous);
+  /* 9 décembre, le sprint (« ok on fais les 4 ») : plus de plancher -- toute l'étude compte dès le 9 (3 h 36 au minuteur ce jour-là :
+     l'heure de 13:00 est passée au batch, GRILLES_DATEES) */
+  ok(r.titre === 'Ma journée' && /^Mercredi 9 décembre · Palier 1 sur 4 · toute ton étude compte : 3 h 36 au minuteur$/.test(r.sous), 'le titre et la date : ' + r.sous);
   const now = await lignes(fr, '.now');
   /* 15 novembre : un bloc d'étude = une ligne, avec sa consigne (avant : « Révisions · 1 h 05 », sans rien dedans) */
   /* 19 novembre : jour 1 au vendredi 20, sans JJB -- 08:20 Étudier en avance jusqu'a 10:20, puis la question ouverte.
@@ -158,7 +159,8 @@ console.log('\n== 2) Mercredi 9 décembre à 08:25, le premier jour du palier 1 
      samedi-là) */
   const n10 = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-10'); return [...document.querySelectorAll('#mj-notes li')].map(li => li.textContent); });
   /* 8 décembre, 22:50 : la séance de référence a lieu le mercredi 9 -- le jeudi 10 est un repos, vingt minutes dehors à 06:40 */
-  ok(n10.some(n => /^Pas de salle aujourd’hui : repos\. À 06:40, vingt minutes de marche dehors\.$/.test(n)) && !n10.some(n => /Jour 1|séance de référence/.test(n)), 'jeudi 10 : repos, vingt minutes dehors à 06:40 (' + n10.length + ')');
+  /* 9 décembre, 02:00 : le créneau de la salle du jeudi 10 va au rattrapage (GRILLES_DATEES) : la note le dit */
+  ok(n10.some(n => /^Pas de salle aujourd’hui : repos\. À 06:40, vingt minutes de marche dehors ; à 07:00, le rattrapage, l’heure d’étude que le batch a prise hier\.$/.test(n)) && !n10.some(n => /Jour 1|séance de référence/.test(n)), 'jeudi 10 : repos, vingt minutes dehors à 06:40 (' + n10.length + ')');
   const n12 = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-12'); return [...document.querySelectorAll('#mj-notes li')].map(li => li.textContent); });
   ok(n12.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !n12.some(n => /JJB|Jumu|Jour 1/.test(n)), 'samedi 12 : les courses de 13:30 ; ni JJB ni Jumu’ah un samedi (' + n12.length + ')');
   await ctx.close();
@@ -220,7 +222,7 @@ console.log('\n== 4) Hier, demain : la journée d\'un autre jour, sans « mainte
     prec: document.getElementById('mj-prec').textContent, suiv: document.getElementById('mj-suiv').textContent,
     auj: document.getElementById('mj-auj').classList.contains('btn-primary') }));
   /* 8 décembre : la montée repart le mercredi 9 -- demain est le jeudi 10, au palier 1 : 1 h 42 d'école et 42 min d'espagnol */
-  ok(d.titre === 'Jeudi 10 décembre' && /^Demain · Palier 1 sur 4 · toute ton étude compte : 4 h 16 au minuteur$/.test(d.sous), 'demain : ' + d.titre + ' — ' + d.sous);   /* 9 décembre : le sprint, plus de plancher */   /* 8 décembre, 23:45 : plus d'espagnol */
+  ok(d.titre === 'Jeudi 10 décembre' && /^Demain · Palier 1 sur 4 · toute ton étude compte : 5 h 11 au minuteur$/.test(d.sous), 'demain : ' + d.titre + ' — ' + d.sous);   /* 9 décembre : le sprint, plus de plancher */   /* 8 décembre, 23:45 : plus d'espagnol */
   ok(!d.carte && d.now === 0, 'pas de « maintenant », rien de passé');
   ok(d.cases === 0 && d.puces > 5, 'les cases de ce jour-là, à cocher le jour même (' + d.puces + ')');
   ok(d.prec === '‹ Veille' && d.suiv === 'Lendemain ›' && d.auj, 'les boutons se disent par rapport au jour affiché, et « Aujourd\'hui » ramène');

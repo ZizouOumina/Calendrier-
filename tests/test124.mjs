@@ -13,7 +13,7 @@
    (la semaine du jour 1 n'a plus de cible) ; sans séance faite, la séance de référence glisse au jeudi 10 (facultative
    jusqu'au 11 déc., palier 1) ; le rattrapage va du mercredi 9 décembre au vendredi 1er janvier (24 jours) : la révision
    d'examen prend les blocs qu'il laisse dès l'après-midi du 1er, puis tout dès le samedi 2.
-   9 décembre, le sprint (« ok on fais les 4 ») : toute l'étude compte dès le mercredi 9 (4 h 31 ce jour-là) ; le rattrapage
+   9 décembre, le sprint (« ok on fais les 4 ») : toute l'étude compte dès le mercredi 9 (3 h 36 ce jour-là, l'heure de 13:00 passée au batch) ; le rattrapage
    finit le jeudi 24 dans la matinée (16 jours, avant l'avion du Luxembourg) : la révision d'examen prend le bloc de 10:00
    du 24, puis tout dès le vendredi 25, y compris au Luxembourg. */
 import { chromium } from 'playwright';
@@ -85,7 +85,7 @@ console.log('\n== 1) La veille du jour 1, rien n\'est compté ==');
   await s5.ctx.close();
   const s9 = await ouvrir('2026-12-09T20:10:00+01:00');
   const plan9 = await texte(s9.fr, 'dash-plan');
-  ok(/Clôturer la journée — 60 secondes/.test(plan9) && /Révision — 0 sur 4 h 31/.test(plan9) && /toute ton étude compte : 4 h 31 au minuteur \(le rattrapage finit le jeudi 24 au matin, avant l’avion\)/.test(plan9) && (await texte(s9.fr, 'dash-score-num')) === '8', 'le soir du mercredi 9, tout compte : la clôture, la révision (toute l\'étude, 4 h 31), et l\'anneau dit « 8 »');
+  ok(/Clôturer la journée — 60 secondes/.test(plan9) && /Révision — 0 sur 3 h 36/.test(plan9) && /toute ton étude compte : 3 h 36 au minuteur \(le rattrapage finit le jeudi 24 au matin, avant l’avion\)/.test(plan9) && (await texte(s9.fr, 'dash-score-num')) === '8', 'le soir du mercredi 9, tout compte : la clôture, la révision (toute l\'étude, 3 h 36 : l\'heure de 13:00 est passée au batch), et l\'anneau dit « 8 »');
   await s9.ctx.close();
   /* le mardi matin, veille du jour 1 : le plan n'annonce aucun bloc de travail de la grille type, ni la micro-sieste (pas de
      sieste ce jour-là), il garde les repères réels */
@@ -172,8 +172,12 @@ console.log('\n== 2) Les maximums : la séance de référence, puis les retests 
   const cons9 = await e.fr.evaluate(() => window.__bcConsigne('🥋 JJB', 3, '2026-12-09', '10:30'));
   ok(/^Palier 1 sur 4 : jusqu’au 11 déc\., la séance est facultative\. Encore malade, ou la poitrine qui tire : pas de séance, vingt minutes de marche dehors à la place\. Pas de tatami aujourd'hui/.test(cons9) && /la salle à la place, ta première séance/.test(cons9) && /Séance de référence : après l'échauffement, tes maximums/.test(cons9),
      'et la consigne du créneau de 10:30 : facultative au palier 1, la salle à la place du tatami, puis la séance de référence');
-  const cons10 = await e.fr.evaluate(() => window.__bcConsigne('Sport', 4, '2026-12-10', '07:00'));
-  ok(/^Repos : pas de séance aujourd'hui/.test(cons10) && !/Séance de référence/.test(cons10), 'le jeudi 10 : repos, plus de séance de référence');
+  /* 9 décembre, 02:00 : le créneau de la salle du jeudi 10 devient un bloc d'étude (GRILLES_DATEES, « Lire ») -- l'heure du 9 à
+     13:00, que le batch a prise : plus de bloc « Sport » ce jour-là, ni de séance de référence */
+  const g10 = await e.fr.evaluate(() => window.__bcGrille(window.__bcCle(4), '2026-12-10').map(b => b[0] + ' ' + b[1]));
+  const cons10 = await e.fr.evaluate(() => window.__bcConsigne('Lire', 4, '2026-12-10', '07:00'));
+  ok(g10.includes('07:00 Lire') && !g10.some(l => / Sport$/.test(l)) && /^📚 Actividad 5 d’Antropología \(fin\) · Epidemiología 1 — 07:00 → 07:05/.test(cons10) && !/Séance de référence/.test(cons10),
+     'le jeudi 10 : pas de salle, le créneau de 07:00 va au rattrapage (' + cons10.slice(0, 60) + '…)');
   await e.ctx.close();
 }
 
