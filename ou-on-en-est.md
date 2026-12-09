@@ -22,6 +22,10 @@
 >   première ouverture de la v229.
 > **Pages** : ta-semaine, semaine-type, plan-machine, prise-en-main (u14 : le mercredi 9 au repos ; u1 et u11 au jeudi 10 ;
 >   u4 avant jeudi 05:30 ; même clé v8), suivi (les analyses glissent d'un jour), LISEZMOI.
+> **Défaut trouvé en recalant les tests** (antérieur au jour malade) : la cible « Séances de sport tenues » de décembre
+>   comptait une séance prévue les 26, 28, 29 et 31, au Luxembourg, où la grille n'a pas de salle — fin décembre, l'objectif
+>   serait passé en retard. `typeSportGrille` dit maintenant « Off » du vendredi 25 au jeudi 31 (le jeudi 24 garde sa salle,
+>   la matinée est encore à Alicante) : la cible de décembre est de 6 séances, celle de janvier de 15.
 > **Tests** : RESULTATS_TESTS
 
 > ### Mercredi 9 décembre, 02:00 — « Et en terme de nettoyage etc j'ai rien à faire ajd. »

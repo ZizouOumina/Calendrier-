@@ -10143,6 +10143,11 @@
     iso = iso || todayISO;
     if(SEANCES_REPRISE[iso]) return SEANCES_REPRISE[iso];
     if(SEANCES_DATEES[iso]) return SEANCES_DATEES[iso];
+    /* 9 décembre, 06:20 : du vendredi 25 au jeudi 31 (le retour, le matin), la grille du Luxembourg n'a pas de salle
+       (grilleLuxembourg). La séance « prévue » ces jours-là n'existait plus que dans la cible du mois : décembre comptait
+       quatre séances de trop (les 26, 28, 29 et 31), et « Séances de sport » serait passé en retard fin décembre. Le
+       jeudi 24, la matinée est encore à Alicante : la salle y reste. */
+    if(iso > SEJOUR_LUX.depart && iso <= SEJOUR_LUX.retour) return 'Off';
     if(iso >= SANS_SALLE_DEBUT && iso < MUSCU_DEBUT) return 'Off';   /* la semaine de reprise seulement : avant le 9, les journaux gardent leur grille */
     return (regimeCombat(iso) ? TYPE_BY_DAY_COMBAT : TYPE_BY_DAY)[dowDe(iso)];
   }

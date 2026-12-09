@@ -69,17 +69,20 @@ console.log('\n== 3) Les soirs où la douche et les dents vont ensemble ==');
 console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour ==');
 {
   const r = await fr.evaluate(() => {
-    const faux = [], vus = {};
+    const faux = [], vus = {}, vides = [];
     for(let d = new Date('2026-11-28T12:00:00'); d <= new Date('2027-06-06T12:00:00'); d.setDate(d.getDate() + 1)){
       const iso = d.toISOString().slice(0, 10), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
+      /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille du tout, donc ni douche ni Skinoren */
+      if(!g.length){ vides.push(iso); continue; }
       const txt = g.filter(b => /ouche/.test(b[1])).map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
       const sk = (txt.match(/Skinoren/g) || []).length, nett = (txt.match(/nettoyant/g) || []).length;
       g.filter(b => /ouche/.test(b[1])).forEach(b => { vus[b[1]] = (vus[b[1]] || 0) + 1; });
       if(sk < 2 || nett < 2 || /là où tu as des boutons/.test(txt)) faux.push(iso + ' (' + sk + ' Skinoren, ' + nett + ' nettoyant)');
     }
-    return {faux, vus};
+    return {faux, vus, vides};
   });
-  ok(r.faux.length === 0, '191 jours : chacun porte le Skinoren et le nettoyant, matin et soir' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
+  ok(JSON.stringify(r.vides) === '["2026-12-09"]', 'un seul jour sans grille sur la saison : le mercredi 9 décembre, malade (' + JSON.stringify(r.vides) + ')');
+  ok(r.faux.length === 0, 'les 190 autres jours : chacun porte le Skinoren et le nettoyant, matin et soir' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
   console.log('     blocs de douche vus : ' + JSON.stringify(r.vus));
 }
 
