@@ -299,7 +299,9 @@ console.log('\n== 183) La liste de courses sort du MEME plan que les repas ==');
   const { ctx, fr } = await ouvrir('2026-09-22T10:00:00+02:00');
   const r = await fr.evaluate(() => {
     const A = window.__bcAliments, alias = {banane:'bananes', fruit:'fruits'};
-    /* Semaine de reference du 14 au 20 decembre, celle de BESOIN_SEMAINE (27 novembre : la viande a 100 g des la
+    /* 9 decembre : pas de JJB du 10 decembre au 3 janvier (le sprint, puis le Luxembourg) -- la semaine de reference
+       devient celle du lundi 4 janvier, la premiere pleine apres la pause (memes besoins que celle du 14 avant la pause).
+       Semaine de reference du 14 au 20 decembre, celle de BESOIN_SEMAINE (27 novembre : la viande a 100 g des la
        semaine du jour 1 -- la semaine du 16 novembre, a 70 g, n'est plus celle de la liste). Avant : du 16 au 22
        novembre (21 octobre : celle du 2, la premiere aux trois
        matins de JJB ; 8 novembre : celle du 9, la premiere sans cottage cheese ; 9 novembre : celle du 16,
@@ -309,7 +311,7 @@ console.log('\n== 183) La liste de courses sort du MEME plan que les repas ==');
     const noms = ['Petit-déjeuner','Déjeuner','Collation entraînement','Dîner'];
     const b = {};
     for(let j = 0; j < 7; j++){
-      const d = new Date(2026, 11, 14 + j), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const d = new Date(2027, 0, 4 + j), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       const duJour = [1, 3, 5].indexOf(d.getDay()) > -1 ? noms.concat(['Collation combat', 'Récup combat']) : noms;
       duJour.forEach(n => window.__bcCompoRepas(n, iso, true).forEach(x => {
         const a = A[x.c], k = alias[x.c] || x.c;
@@ -327,8 +329,9 @@ console.log('\n== 183) La liste de courses sort du MEME plan que les repas ==');
   const manquants = await fr.evaluate(() => {
     const noms = ['Petit-déjeuner','Déjeuner','Collation entraînement','Dîner','Collation combat','Récup combat'];
     const dans = {};
-    /* 1er décembre : la semaine lue est celle de la liste (14 au 20 décembre) -- celle du 16 novembre avait encore la viande hachée */
-    for(let j = 14; j <= 20; j++) noms.forEach(n => window.__bcCompoRepas(n, '2026-12-' + String(j).padStart(2, '0'), true).forEach(x => { if(!window.__bcAliments[x.c].condiment) dans[x.c] = true; }));
+    /* 1er décembre : la semaine lue est celle de la liste (14 au 20 décembre) -- celle du 16 novembre avait encore la viande hachée.
+       9 décembre : celle du 4 au 10 janvier, la première pleine après la pause du JJB */
+    for(let j = 4; j <= 10; j++) noms.forEach(n => window.__bcCompoRepas(n, '2027-01-' + String(j).padStart(2, '0'), true).forEach(x => { if(!window.__bcAliments[x.c].condiment) dans[x.c] = true; }));
     const alias = {banane:'bananes', fruit:'fruits'};
     return Object.keys(dans).filter(c => !((alias[c] || c) in window.__bcBesoinSemaine));
   });

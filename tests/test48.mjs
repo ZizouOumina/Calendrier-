@@ -104,8 +104,11 @@ console.log('\n== 112) Semis : un seul palier, le mois ==');
      au 13 : 6 816 min, x 0,89 = 101,1 h.
      8 decembre : la montee repart le mercredi 9 -- du 2 au 8 rien n'est du, puis 40, 60, 80 % du 9 au 17 (108, 102, 66 ;
      194, 209, 116 ; 265, 217, 205 : 1 483 min), et la grille entiere du vendredi 18 au jeudi 31 (4 278 min, le
-     rattrapage jusqu'au bout du mois) : 5 761 min, x 0,89 = 85,4 h. */
-  ok(m9 && Math.abs(m9.cible - 85.4) < 0.05, 'révision de décembre calculée depuis la grille, la montée par paliers du mercredi 9 et le rattrapage compris : 85,4 h (' + (m9 && m9.cible) + ')');
+     rattrapage jusqu'au bout du mois) : 5 761 min, x 0,89 = 85,4 h.
+     8 decembre au soir, le sprint du rattrapage : la montee ne touche plus l'etude -- du 2 au 8 rien n'est du, puis
+     chaque bloc d'etude compte en entier des le mercredi 9 (271, 256, 290, 369…), les soirees du 9 au 23 vont au
+     rattrapage (sauf le batch du mardi), le Luxembourg du 25 au 30 garde ses revisions : 7 546 min, x 0,89 = 111,9 h. */
+  ok(m9 && Math.abs(m9.cible - 111.9) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le mercredi 9 (soirées du rattrapage et Luxembourg compris) : 111,9 h (' + (m9 && m9.cible) + ')');
   ok(m9 && m9.auto === true, 'la cible est marquée automatique : elle suivra la grille');
   ok(!o.liste.some(x => /exo:|snus|eau_moy|depenses_var/.test(x.metrique)),
      'ni niveaux, ni snus, ni eau, ni dépenses : ils ne sont plus semés du tout');
@@ -135,8 +138,10 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
        heure d'Approfondir (55 sur 128) : 113 min, a 40 % -- 45 min sur 6 816, x 101,1 h = 0,7 h
        8 decembre : la montee repart le mercredi 9 -- le premier matin qui compte est celui du mercredi 9 : a 10:00, Anki
        matinal (50 min au minuteur), Anki 1 (50) et 100 des 105 minutes d'Etudier en avance (91 sur 96) : 191 min, a 40 % --
-       77 min sur 5 761, x 85,4 h = 1,1 h */
-    ok(r1 && /attendu 1,1 h/.test(r1.txt), 'au premier matin du palier 1 (mercredi 9, 10:00), la montée n\'attend que 1,1 h (40 % d\'Anki matinal, d\'Anki 1 et d\'Étudier en avance) — les jours d\'avant ne comptent pas (' + (r1 && (r1.txt.match(/attendu [^ ]+ h/) || [''])[0]) + ')');
+       77 min sur 5 761, x 85,4 h = 1,1 h
+       8 decembre au soir, le sprint : toute l'etude compte des le mercredi 9 -- les memes 191 min, en entier, sur 7 546,
+       x 111,9 h = 2,8 h */
+    ok(r1 && /attendu 2,8 h/.test(r1.txt), 'au premier matin du sprint (mercredi 9, 10:00), toute l\'étude compte : 2,8 h (Anki matinal, Anki 1 et Étudier en avance en entier) — les jours d\'avant ne comptent pas (' + (r1 && (r1.txt.match(/attendu [^ ]+ h/) || [''])[0]) + ')');
     /* Ce que ce bloc garde, c'est qu'AUCUN objectif n'est en RETARD au matin du jour 1 :
        c'est le bug d'origine, « Projets perso −29,9 h » des la premiere ouverture. La
        Revision y lit desormais « atteint » et non « dans les clous », et c'est exact, pas
@@ -173,8 +178,11 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
   /* 8 decembre : la montee repart le mercredi 9 -- lu le dimanche 13 a 10:00 : les planchers des 9, 10, 11 et 12 (108, 102,
      66, 194 min) et le matin du 13 (Projets perso matinal, Anki 1, Anki 2 et 40 des 60 minutes de Simulation dentaire :
      192 min, a 60 % -- 115 min) : 587 min sur 5 761, x 85,4 h = 8,7 h ; 10,2 % du mois ecoule, la Batcave juge : les 12 h
-     de la graine, « en avance ». */
-  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 8,7 h/.test(rev.txt) && /avance|atteint/.test(rev.led) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 8,7 h attendues le dimanche 13 à 10:00 (palier 2) → en avance : ' + (rev && rev.txt.slice(0, 80)));
+     de la graine, « en avance ».
+     8 decembre au soir, le sprint : les journees entieres du 9 au 12 (271, 256, 290, 369 min) et le matin du 13 (environ
+     190 min au prorata) : 1 376 min sur 7 546, x 111,9 h = 20,4 h. Les 12 h de la graine n'y suffisent plus : « en
+     retard », et c'est exact -- le rattrapage demande chaque bloc d'etude depuis le mercredi 9. */
+  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 20,4 h/.test(rev.txt) && /retard/.test(rev.led), 'Révision : réel 12,0 h pour 20,4 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le mercredi 9) → en retard : ' + (rev && rev.txt.slice(0, 80)));
   const som = await ligne(fr, 'Sommeil');
     /* 23 septembre : la cible de sommeil est du sommeil REEL (Bevel), le temps au lit × 0,88.
      L'objectif seme a 7,75 h -- une moyenne de temps au lit -- passe a la moyenne reelle
@@ -208,8 +216,9 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
   /* 7 novembre : le prevu du mois grandit (Anki matinal les 18 et 25), la part ecoulee baisse un peu : 16,3 h */
   /* 12 novembre : jour 1 au vendredi 13 -- 21,1 h. 13 novembre : jour 1 au samedi 14 -- 44 x 28,0 / 61,9 = 19,9 h. 15 novembre : jour 1 au lundi 16 -- 44 x 16,9 / 50,7 = 14,6 h. 18 novembre : jour 1 au jeudi 19 -- 44 x 5,1 / 38,9 = 5,7 h. 19 novembre : jour 1 au vendredi 20 -- 44 x 9,1 / 41 = 9,7 h. 24 novembre : jour 1 au mardi 24 -- 44 x 22,0 / 27 = 35,9 h. 26 novembre : avec le rattrapage -- 44 x 24,9 / 31,9 = 34,3 h. 26 novembre (au soir) : jour 1 au samedi 28 -- 44 x 7,7 / 14,7 = 23,0 h. 30 novembre : jour 1 au mercredi 2 decembre, lu le vendredi 4 a 10:00 -- 44 x 668 / 8 322 = 3,5 h */
   /* 1er decembre, le crescendo : 44 x 267 / 7 254 = 1,6 h. 4 decembre, lu le mercredi 9 : 44 x 669 / 6 816 = 4,3 h */
-  /* 8 decembre : la montee repart le mercredi 9 -- lu le dimanche 13 a 10:00 : 44 x 587 / 5 761 = 4,5 h */
-  ok(rev && /attendu 4,5 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 4,5 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
+  /* 8 decembre : la montee repart le mercredi 9 -- lu le dimanche 13 a 10:00 : 44 x 587 / 5 761 = 4,5 h
+     8 decembre au soir, le sprint : 44 x 1 376 / 7 546 = 8,0 h */
+  ok(rev && /attendu 8,0 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 8,0 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());

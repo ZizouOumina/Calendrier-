@@ -117,9 +117,11 @@ console.log('\n== 287) Un jour sans cours : la plage se libère, sans jamais dou
   ok(!g.some(x => /Cours|Trajet cours|Trajet retour/.test(x)), 'plus de cours, plus de trajets : ' + g.slice(13, 16).join(' | '));
   /* 6 octobre : plus de JJB avant le 26, « Lire » prend la place du club a 10:20 ; la plage du soir
      passe donc au suivant, « Réexpliquer ». Toujours un seul « Lire » dans la journee. */
-  ok(g.includes('16:50 Collation entraînement') && g.includes('17:00 Projets perso 5') && g.includes('18:00 Lire')
-     && g.filter(x => / Lire$/.test(x)).length === 1 && g.includes('10:30 🥋 JJB'),
-     'la plage devient un bloc de projet puis « Lire » — le JJB garde sa matinée à 10:30');
+  /* 8 décembre au soir, le sprint du rattrapage : pas de JJB du 10 décembre au 3 janvier -- comme le 6 octobre, « Lire »
+     prend la matinée du club à 10:20, et la plage libérée passe au suivant, « Réexpliquer ». */
+  ok(g.includes('16:50 Collation entraînement') && g.includes('17:00 Projets perso 5') && g.includes('18:00 Réexpliquer')
+     && g.filter(x => / Lire$/.test(x)).length === 1 && g.includes('10:20 Lire') && !g.some(x => /JJB|Trajet club/.test(x)),
+     'la plage devient un bloc de projet puis « Réexpliquer » — sans JJB jusqu\'au 3 janvier, « Lire » prend la matinée du club à 10:20');
   ok(g.includes('19:00 Dîner') && g.includes('21:35 Coucher'), 'le soir : dîner 19:00, coucher 21:35 (la même heure tous les jours au régime combat)');
   const pp4 = g.filter(x => /Projets perso 4$/.test(x));
   ok(pp4.length === 1 && pp4[0] === '15:00 Projets perso 4',

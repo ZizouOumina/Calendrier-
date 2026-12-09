@@ -7,22 +7,12 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Anatomía 6.2 (fin) · Epidemiología 14 — Rattrapage, jour 20 sur 24 : 3 temas finis aujourd’hui, 3 h 48 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:15 : la fin d’Anatomía 6.2. 06:15 → 06:40 : Epidemiología 14 · Transmisión intestinal (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
    },
    {
     "h": "06:40",
-    "l": "Trajet salle",
-    "c": "Départ 06:40, quinze à vingt minutes. Un grand verre d'eau avant de partir ; à jeun, c'est prévu : le shake t'attend au retour. Dans le sac : tenue, serviette, gourde pleine, cadenas, la séance ouverte dans l'onglet Sport."
-   },
-   {
-    "h": "07:00",
-    "l": "Sport",
-    "c": "Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre —, une série de chaque, 3 min de repos entre deux, notés dans l'onglet Sport (la carte du haut). Puis la séance du jour à la moitié des tours. La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
-   },
-   {
-    "h": "07:55",
-    "l": "Retour de la salle",
-    "c": "Vingt minutes à pied : le jour se lève pendant ton retour, c'est ta lumière du matin (coche-la). En rentrant, lance le riz au rice cooker avant la douche ; le shake juste après."
+    "l": "Approfondir",
+    "c": "Annales — Anatomía I, le jeudi 7 janvier (J-10). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "08:15",
@@ -32,37 +22,27 @@
    {
     "h": "08:30",
     "l": "Petit-déjeuner + Coran (1 page)",
-    "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, ce sont les pâtes de ta boîte), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
+    "c": "Le petit-déjeuner de la maison : des œufs ou un yaourt, du pain complet ou des flocons, un fruit. Puis une page de Coran."
    },
    {
     "h": "09:00",
     "l": "Étudier en avance",
-    "c": "📚 Epidemiología 14 (fin) — 09:00 → 10:05 : la fin d’Epidemiología 14."
-   },
-   {
-    "h": "10:05",
-    "l": "Collation combat",
-    "c": "Une banane, et 2 galettes de riz avec 15 g de Nutella : du glucide qui passe vite et rien de lourd, 25 minutes avant le tatami. Le shake de récup t'attend au retour. Remplis la gourde. Aujourd'hui, l'eau monte à 3,5 à 4 L."
+    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-10) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "10:20",
-    "l": "Trajet club",
-    "c": "Dix minutes à pied. Dans le sac : kimono ou short, protège-dents, gourde pleine, serviette. Ongles des mains et des pieds courts."
+    "l": "Lire",
+    "c": "Anatomía I, le jeudi 7 janvier (J-10) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
-    "h": "10:30",
-    "l": "🥋 JJB",
-    "c": "1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
-   },
-   {
-    "h": "12:00",
-    "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de ce matin et celle de samedi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "h": "11:20",
+    "l": "Projets perso 3",
+    "c": "Un bloc de projet de plus, sans minuteur : le livrable de la semaine d'abord (celui que tu cocheras dimanche), sinon la prochaine ligne non cochée du dossier e-commerce."
    },
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "En famille. Dans l’assiette : une protéine (viande, poisson ou œufs) de la taille de ta main, des légumes, un féculent à ta faim. De l’eau. La créatine, 5 g, avec le repas."
    },
    {
     "h": "12:40",
@@ -72,7 +52,7 @@
    {
     "h": "13:00",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 6.3 — 13:00 → 14:00 : Anatomía 6.3 · Tejido óseo y cartilaginoso (la suite au bloc suivant)."
+    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
    },
    {
     "h": "14:00",
@@ -86,8 +66,8 @@
    },
    {
     "h": "16:50",
-    "l": "Collation entraînement",
-    "c": "50 g d'amandes, 3 œufs durs, 7 dattes. Tant qu'il reste du fromage de ta mère : une portion en plus (2 Vache qui rit, 30 g de Caprice des Dieux ou 30 g de Philadelphia)."
+    "l": "Collation",
+    "c": "Un fruit et une poignée de noix, ou un yaourt."
    },
    {
     "h": "17:00",
@@ -96,18 +76,18 @@
    },
    {
     "h": "18:00",
-    "l": "Lire",
-    "c": "📚 Anatomía 6.3 (fin) · Epidemiología 15 — 18:00 → 18:30 : la fin d’Anatomía 6.3. 18:30 → 19:00 : Epidemiología 15 · VIH (la suite demain matin)."
+    "l": "Réexpliquer",
+    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
    },
    {
     "h": "19:00",
     "l": "Dîner",
-    "c": "D'abord, trente secondes : le poulet cru du mardi passe du congélateur au frigo, dans une assiette creuse, en bas. Il décongèle en 24 h pour la session de demain soir. La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "En famille. Dans l’assiette : une protéine (viande, poisson ou œufs) de la taille de ta main, des légumes, un féculent à ta faim. De l’eau. La créatine, 5 g, avec le repas."
    },
    {
     "h": "19:30",
-    "l": "Temps libre",
-    "c": "Libre."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "20:45",
@@ -331,11 +311,6 @@
     "icon": "🤲"
    },
    {
-    "id": "core-famille",
-    "label": "Nouvelles à la famille",
-    "icon": "📞"
-   },
-   {
     "id": "hab1788303551564",
     "label": "Vaisselle",
     "icon": "🍽️"
@@ -373,121 +348,15 @@
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
-   "Petit-déjeuner": [
-    {
-     "c": "avoine",
-     "q": 400
-    },
-    {
-     "c": "skyr",
-     "q": 150
-    },
-    {
-     "c": "flocons",
-     "q": 80
-    },
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "miel",
-     "q": 20
-    },
-    {
-     "c": "amandes",
-     "q": 30
-    },
-    {
-     "c": "fruitsrouges",
-     "q": 100
-    }
-   ],
-   "Collation combat": [
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "galettes",
-     "q": 20
-    },
-    {
-     "c": "nutella",
-     "q": 15
-    }
-   ],
-   "Récup combat": [
-    {
-     "c": "avoine",
-     "q": 250
-    },
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "flocons",
-     "q": 20
-    }
-   ],
-   "Déjeuner": [
-    {
-     "c": "pates",
-     "q": 125
-    },
-    {
-     "c": "poulet",
-     "q": 100
-    },
-    {
-     "c": "legumes",
-     "q": 80
-    },
-    {
-     "c": "huile",
-     "q": 30
-    }
-   ],
-   "Collation entraînement": [
-    {
-     "c": "amandes",
-     "q": 50
-    },
-    {
-     "c": "oeufs",
-     "q": 100
-    },
-    {
-     "c": "oeufs",
-     "q": 50
-    },
-    {
-     "c": "dattes",
-     "q": 70
-    }
-   ],
-   "Dîner": [
-    {
-     "c": "riz",
-     "q": 125
-    },
-    {
-     "c": "poulet",
-     "q": 100
-    },
-    {
-     "c": "legumes",
-     "q": 80
-    },
-    {
-     "c": "huile",
-     "q": 25
-    }
-   ]
+   "Petit-déjeuner": [],
+   "Collation combat": [],
+   "Récup combat": [],
+   "Déjeuner": [],
+   "Collation entraînement": [],
+   "Dîner": []
   },
   "cible": {
-   "rev": 228,
+   "rev": 383,
    "proj": 0,
    "es": 0
   },
@@ -502,52 +371,42 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 15 (suite) — Rattrapage, jour 21 sur 24 : 4 temas finis aujourd’hui, 5 h 46 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : la suite d’Epidemiología 15 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
    },
    {
     "h": "06:40",
-    "l": "Trajet salle",
-    "c": "Départ 06:40, quinze à vingt minutes. Un grand verre d'eau avant de partir ; à jeun, c'est prévu : le shake t'attend au retour. Dans le sac : tenue, serviette, gourde pleine, cadenas, bandes et gants pour le sac, la séance ouverte dans l'onglet Sport."
-   },
-   {
-    "h": "07:00",
-    "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
-   },
-   {
-    "h": "07:55",
-    "l": "Retour de la salle",
-    "c": "Vingt minutes à pied : le jour se lève pendant ton retour, c'est ta lumière du matin (coche-la). En rentrant, lance le riz au rice cooker avant la douche ; le shake juste après."
-   },
-   {
-    "h": "08:15",
     "l": "Douche + préparation",
     "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux. Sèche en tamponnant, sans frotter. Le Skinoren en couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage. Les mains lavées après. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
-    "h": "08:30",
+    "h": "06:55",
     "l": "Petit-déjeuner + Coran (1 page)",
-    "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, ce sont les pâtes de ta boîte), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
+    "c": "Le petit-déjeuner de la maison : des œufs ou un yaourt, du pain complet ou des flocons, un fruit. Puis une page de Coran."
+   },
+   {
+    "h": "07:30",
+    "l": "🩺 Docteur Majerus · ENT Center Kordall",
+    "c": "Le rendez-vous de 08:00 dans ton agenda (ORL, ENT Center Kordall), posé par la famille : ta carte CNS et ta pièce d’identité. Pars pour y être à 07:55."
    },
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "📚 Epidemiología 15 (fin) · Anatomía 10.1 — 09:00 → 09:05 : la fin d’Epidemiología 15. 09:05 → 10:00 : Anatomía 10.1 · Sistema nervioso I (la suite au bloc suivant)."
+    "c": "Suite des échéances de dentaire. Les 5 dernières minutes : échéances du paquet Business (glossaire dropshipping)."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 10.1 (fin) · Epidemiología 16 — 10:00 → 10:35 : la fin d’Anatomía 10.1. 10:35 → 11:20 : Epidemiología 16 · Hepatitis (la suite au bloc suivant)."
+    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-9) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "11:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Epidemiología 16 (fin) — 11:20 → 12:05 : la fin d’Epidemiología 16. 12:05 → 12:20 : marge, tes cartes du jour dans Anki."
+    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
    },
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du dimanche), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "En famille. Dans l’assiette : une protéine (viande, poisson ou œufs) de la taille de ta main, des légumes, un féculent à ta faim. De l’eau. La créatine, 5 g, avec le repas."
    },
    {
     "h": "12:40",
@@ -557,7 +416,7 @@
    {
     "h": "13:00",
     "l": "Lire",
-    "c": "📚 Anatomía 10.2 — 13:00 → 14:00 : Anatomía 10.2 · Sistema nervioso II (la suite au bloc suivant)."
+    "c": "Anatomía I, le jeudi 7 janvier (J-9) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "14:00",
@@ -566,8 +425,8 @@
    },
    {
     "h": "14:50",
-    "l": "Collation entraînement",
-    "c": "50 g d'amandes, une boîte de sardines ou de maquereau, 7 dattes. Tant qu'il reste du fromage de ta mère : une portion en plus (2 Vache qui rit, 30 g de Caprice des Dieux ou 30 g de Philadelphia)."
+    "l": "Collation",
+    "c": "Un fruit et une poignée de noix, ou un yaourt."
    },
    {
     "h": "15:00",
@@ -582,22 +441,22 @@
    {
     "h": "17:00",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 10.2 (fin) · Anatomía 11 — 17:00 → 17:30 : la fin d’Anatomía 10.2. 17:30 → 18:00 : Anatomía 11 · Tejido nervioso (la suite demain matin)."
+    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
    },
    {
     "h": "18:00",
-    "l": "Temps libre",
-    "c": "La deuxième session de batch cooking, une heure : les pâtes des midis, le poulet du midi et du soir et les légumes de mercredi à samedi, puis huit boîtes, toutes au frigo (le détail dans l'onglet Meal prep). Le reste est libre."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "19:00",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "En famille. Dans l’assiette : une protéine (viande, poisson ou œufs) de la taille de ta main, des légumes, un féculent à ta faim. De l’eau. La créatine, 5 g, avec le repas."
    },
    {
     "h": "19:30",
-    "l": "Temps libre",
-    "c": "Libre : le batch est fait, les boîtes sont au frigo."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "20:45",
@@ -805,11 +664,6 @@
     "icon": "🤲"
    },
    {
-    "id": "core-famille",
-    "label": "Nouvelles à la famille",
-    "icon": "📞"
-   },
-   {
     "id": "hab1788303551564",
     "label": "Vaisselle",
     "icon": "🍽️"
@@ -837,118 +691,12 @@
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
-   "Petit-déjeuner": [
-    {
-     "c": "avoine",
-     "q": 400
-    },
-    {
-     "c": "skyr",
-     "q": 150
-    },
-    {
-     "c": "flocons",
-     "q": 80
-    },
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "miel",
-     "q": 20
-    },
-    {
-     "c": "amandes",
-     "q": 30
-    },
-    {
-     "c": "fruitsrouges",
-     "q": 100
-    }
-   ],
-   "Collation combat": [
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "galettes",
-     "q": 20
-    },
-    {
-     "c": "nutella",
-     "q": 15
-    }
-   ],
-   "Récup combat": [
-    {
-     "c": "avoine",
-     "q": 250
-    },
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "flocons",
-     "q": 20
-    }
-   ],
-   "Déjeuner": [
-    {
-     "c": "pates",
-     "q": 125
-    },
-    {
-     "c": "poulet",
-     "q": 100
-    },
-    {
-     "c": "legumes",
-     "q": 80
-    },
-    {
-     "c": "huile",
-     "q": 30
-    }
-   ],
-   "Collation entraînement": [
-    {
-     "c": "amandes",
-     "q": 50
-    },
-    {
-     "c": "sardines",
-     "q": 85
-    },
-    {
-     "c": "oeufs",
-     "q": 0
-    },
-    {
-     "c": "dattes",
-     "q": 70
-    }
-   ],
-   "Dîner": [
-    {
-     "c": "riz",
-     "q": 125
-    },
-    {
-     "c": "poulet",
-     "q": 100
-    },
-    {
-     "c": "legumes",
-     "q": 80
-    },
-    {
-     "c": "huile",
-     "q": 25
-    }
-   ]
+   "Petit-déjeuner": [],
+   "Collation combat": [],
+   "Récup combat": [],
+   "Déjeuner": [],
+   "Collation entraînement": [],
+   "Dîner": []
   },
   "cible": {
    "rev": 346,
@@ -966,7 +714,7 @@
    {
     "h": "05:30",
     "l": "Anki matinal",
-    "c": "📚 Anatomía 11 (suite) — Rattrapage, jour 22 sur 24 : 4 temas finis aujourd’hui, 6 h 01 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : la suite d’Anatomía 11 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "Jour off de sport : une heure de cartes de dentaire, deux Pomodoros 25 + 5. Toutes les échéances, puis les cartes des matières faibles. Le 2 janvier, ce créneau passe aux projets comme les autres — la file se vide alors dans Anki 1 et Anki 2."
    },
    {
     "h": "06:30",
@@ -976,42 +724,32 @@
    {
     "h": "06:45",
     "l": "Petit-déjeuner + Coran (1 page)",
-    "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, ce sont les pâtes de ta boîte), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
+    "c": "Le petit-déjeuner de la maison : des œufs ou un yaourt, du pain complet ou des flocons, un fruit. Puis une page de Coran."
    },
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Anatomía 11 (fin) · Anatomía 12.1 — 07:20 → 07:35 : la fin d’Anatomía 11. 07:35 → 08:20 : Anatomía 12.1 · Potencial de acción (la suite au bloc suivant)."
+    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 12.1 (fin) · Anatomía 12.2 — 08:20 → 09:05 : la fin d’Anatomía 12.1. 09:05 → 10:05 : Anatomía 12.2 · Transmisión sináptica (la suite au bloc suivant)."
-   },
-   {
-    "h": "10:05",
-    "l": "Collation combat",
-    "c": "Une banane, et 2 galettes de riz avec 15 g de Nutella : du glucide qui passe vite et rien de lourd, 25 minutes avant le tatami. Le shake de récup t'attend au retour. Remplis la gourde. Aujourd'hui, l'eau monte à 3,5 à 4 L."
+    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-8) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "10:20",
-    "l": "Trajet club",
-    "c": "Dix minutes à pied. Dans le sac : kimono ou short, protège-dents, gourde pleine, serviette. Ongles des mains et des pieds courts."
+    "l": "Question ouverte ou autre",
+    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
    },
    {
-    "h": "10:30",
-    "l": "🥋 JJB",
-    "c": "1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
-   },
-   {
-    "h": "12:00",
-    "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de mardi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "h": "11:20",
+    "l": "Projets perso 3",
+    "c": "Un bloc de projet de plus, sans minuteur : le livrable de la semaine d'abord (celui que tu cocheras dimanche), sinon la prochaine ligne non cochée du dossier e-commerce."
    },
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "En famille. Dans l’assiette : une protéine (viande, poisson ou œufs) de la taille de ta main, des légumes, un féculent à ta faim. De l’eau. La créatine, 5 g, avec le repas."
    },
    {
     "h": "12:40",
@@ -1021,7 +759,7 @@
    {
     "h": "13:00",
     "l": "Approfondir",
-    "c": "📚 Anatomía 12.2 (fin) · Anatomía 13.1 — 13:00 → 13:30 : la fin d’Anatomía 12.2. 13:30 → 14:00 : Anatomía 13.1 · Sistema somatosensorial (la suite au bloc suivant)."
+    "c": "Annales — Anatomía I, le jeudi 7 janvier (J-8). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "14:00",
@@ -1030,8 +768,8 @@
    },
    {
     "h": "14:50",
-    "l": "Collation entraînement",
-    "c": "50 g d'amandes, 3 œufs durs, 7 dattes. Tant qu'il reste du fromage de ta mère : une portion en plus (2 Vache qui rit, 30 g de Caprice des Dieux ou 30 g de Philadelphia)."
+    "l": "Collation",
+    "c": "Un fruit et une poignée de noix, ou un yaourt."
    },
    {
     "h": "15:00",
@@ -1046,22 +784,22 @@
    {
     "h": "17:00",
     "l": "Lire",
-    "c": "📚 Anatomía 13.1 (fin) — 17:00 → 18:00 : la fin d’Anatomía 13.1."
+    "c": "Anatomía I, le jeudi 7 janvier (J-8) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 13.2 — 18:00 → 19:00 : Anatomía 13.2 · Sistema nervioso autónomo (la suite demain matin)."
+    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
    },
    {
     "h": "19:00",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "En famille. Dans l’assiette : une protéine (viande, poisson ou œufs) de la taille de ta main, des légumes, un féculent à ta faim. De l’eau. La créatine, 5 g, avec le repas."
    },
    {
     "h": "19:30",
-    "l": "Temps libre",
-    "c": "Libre."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "20:45",
@@ -1293,11 +1031,6 @@
     "icon": "🤲"
    },
    {
-    "id": "core-famille",
-    "label": "Nouvelles à la famille",
-    "icon": "📞"
-   },
-   {
     "id": "hab1788303551564",
     "label": "Vaisselle",
     "icon": "🍽️"
@@ -1340,121 +1073,15 @@
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
-   "Petit-déjeuner": [
-    {
-     "c": "avoine",
-     "q": 400
-    },
-    {
-     "c": "skyr",
-     "q": 150
-    },
-    {
-     "c": "flocons",
-     "q": 80
-    },
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "miel",
-     "q": 20
-    },
-    {
-     "c": "amandes",
-     "q": 30
-    },
-    {
-     "c": "fruitsrouges",
-     "q": 100
-    }
-   ],
-   "Collation combat": [
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "galettes",
-     "q": 20
-    },
-    {
-     "c": "nutella",
-     "q": 15
-    }
-   ],
-   "Récup combat": [
-    {
-     "c": "avoine",
-     "q": 250
-    },
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "flocons",
-     "q": 20
-    }
-   ],
-   "Déjeuner": [
-    {
-     "c": "pates",
-     "q": 125
-    },
-    {
-     "c": "poulet",
-     "q": 100
-    },
-    {
-     "c": "legumes",
-     "q": 80
-    },
-    {
-     "c": "huile",
-     "q": 30
-    }
-   ],
-   "Collation entraînement": [
-    {
-     "c": "amandes",
-     "q": 50
-    },
-    {
-     "c": "oeufs",
-     "q": 100
-    },
-    {
-     "c": "oeufs",
-     "q": 50
-    },
-    {
-     "c": "dattes",
-     "q": 70
-    }
-   ],
-   "Dîner": [
-    {
-     "c": "riz",
-     "q": 125
-    },
-    {
-     "c": "poulet",
-     "q": 100
-    },
-    {
-     "c": "legumes",
-     "q": 80
-    },
-    {
-     "c": "huile",
-     "q": 25
-    }
-   ]
+   "Petit-déjeuner": [],
+   "Collation combat": [],
+   "Récup combat": [],
+   "Déjeuner": [],
+   "Collation entraînement": [],
+   "Dîner": []
   },
   "cible": {
-   "rev": 361,
+   "rev": 430,
    "proj": 0,
    "es": 0
   },
@@ -1468,53 +1095,28 @@
   "blocs": [
    {
     "h": "05:30",
-    "l": "Anki 1",
-    "c": "📚 Anatomía 13.2 (fin) · Epidemiología 17 — Rattrapage, jour 23 sur 24 : 5 temas finis aujourd’hui, 5 h 46 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:15 : la fin d’Anatomía 13.2. 06:15 → 06:40 : Epidemiología 17 · Transmisión aérea, tuberculosis y gripe (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
-   },
-   {
-    "h": "06:40",
-    "l": "Trajet salle",
-    "c": "Départ 06:40, quinze à vingt minutes. Un grand verre d'eau avant de partir ; à jeun, c'est prévu : le shake t'attend au retour. Dans le sac : tenue, serviette, gourde pleine, cadenas, la séance ouverte dans l'onglet Sport."
-   },
-   {
-    "h": "07:00",
-    "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
-   },
-   {
-    "h": "07:55",
-    "l": "Retour de la salle",
-    "c": "Vingt minutes à pied : le jour se lève pendant ton retour, c'est ta lumière du matin (coche-la). En rentrant, lance le riz au rice cooker avant la douche ; le shake juste après."
-   },
-   {
-    "h": "08:15",
     "l": "Douche + préparation",
     "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux. Sèche en tamponnant, sans frotter. Le Skinoren en couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage. Les mains lavées après. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
-    "h": "08:30",
-    "l": "Petit-déjeuner + Coran (1 page)",
-    "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, ce sont les pâtes de ta boîte), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
-   },
-   {
-    "h": "09:00",
-    "l": "Anki 2",
-    "c": "📚 Epidemiología 17 (suite) — 09:00 → 10:00 : la suite d’Epidemiología 17 (la fin au bloc suivant)."
+    "h": "05:45",
+    "l": "✈️ Retour à Alicante",
+    "c": "Ton vol décide de l’heure : déplace ce créneau dans l’agenda s’il le faut. Dans l’avion : Anki sur le téléphone. À la maison : l’étude reprend à 10:00, les courses à 13:00 (le 1er janvier, tout est fermé)."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Epidemiología 17 (fin) · Antropología 10 · Biología 14 — 10:00 → 10:05 : la fin d’Epidemiología 17. 10:05 → 10:45 : Antropología 10 · El siglo XX, version courte. 10:45 → 11:20 : Biología 14 · Técnicas de análisis en genética humana (la suite au bloc suivant)."
+    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-7) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "11:20",
     "l": "Projets perso 3",
-    "c": "📚 Biología 14 (fin) — 11:20 → 12:15 : la fin de Biología 14. 12:15 → 12:20 : marge, tes cartes du jour dans Anki."
+    "c": "Un bloc de projet de plus, sans minuteur : le livrable de la semaine d'abord (celui que tu cocheras dimanche), sinon la prochaine ligne non cochée du dossier e-commerce."
    },
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "Pas de boîte aujourd’hui : tu rentres. Un repas simple sur le chemin — un sandwich au poulet ou au thon, un fruit. Le batch de cet après-midi fait ton dîner."
    },
    {
     "h": "12:40",
@@ -1523,23 +1125,18 @@
    },
    {
     "h": "13:00",
-    "l": "Projets perso 1",
-    "c": "Un devoir ou une présentation à rendre passe en premier (l'échéance la plus proche, onglet Calendrier). Sinon la boutique : la prochaine ligne non cochée du dossier e-commerce. Bloc des décisions (produit, fournisseur, pub). Sans minuteur : tu travailles jusqu'au bloc suivant."
+    "l": "🛒 Courses du retour",
+    "c": "Chez Mercadona, avant qu’il ferme : le 31, il ferme plus tôt ; le 1er janvier, tout est fermé. Pour le dîner de ce soir et les 1er et 2 janvier : 500 g de blanc de poulet, 400 g de légumes verts surgelés, 250 g de pâtes, 375 g de riz, et pour deux matins : la boisson d’avoine, le skyr, deux bananes, les fruits rouges (les flocons, le miel et les amandes s’il n’en reste plus). Une boîte d’œufs. Samedi 2, les courses de la semaine reprennent."
    },
    {
-    "h": "14:00",
-    "l": "Projets perso 2",
-    "c": "Un livrable en cours d'abord (l'échéance la plus proche). Sinon la ligne suivante de type « construire » du dossier e-commerce : feuille, page, brief, fiche, compte. Quelque chose qui existe à la fin du bloc."
+    "h": "14:15",
+    "l": "Rangement des courses",
+    "c": "Le poulet au frigo, en bas : il se cuit tout de suite, au batch de 14:30. Le reste à sa place."
    },
    {
-    "h": "14:50",
-    "l": "Collation entraînement",
-    "c": "50 g d'amandes, une boîte de sardines ou de maquereau, 7 dattes. Tant qu'il reste du fromage de ta mère : une portion en plus (2 Vache qui rit, 30 g de Caprice des Dieux ou 30 g de Philadelphia)."
-   },
-   {
-    "h": "15:00",
-    "l": "Projets perso 4",
-    "c": "Pas de cours aujourd'hui : l'après-midi devient deux blocs de projet, celui-ci d'abord. Même règle que les autres : un livrable à rendre d'abord, sinon la prochaine ligne non cochée du dossier e-commerce."
+    "h": "14:30",
+    "l": "🍲 Batch du retour",
+    "c": "Une heure et demie, le batch du retour : 500 g de blanc de poulet à la poêle, feu vif (4 min par face, puis 3 min à couvert), 400 g de légumes surgelés, 250 g de pâtes pour les deux midis, et le riz de ce soir (125 g crus) au rice cooker. Cinq portions : ton dîner de ce soir, puis quatre boîtes au frigo, le jour écrit dessus (le 1er et le 2, midi et soir) ; le riz du soir se cuit chaque matin. Le dimanche 3, la session normale reprend."
    },
    {
     "h": "16:00",
@@ -1549,17 +1146,17 @@
    {
     "h": "17:00",
     "l": "Lire",
-    "c": "📚 Epidemiología 19 — 17:00 → 18:00 : Epidemiología 19 · Cáncer (la suite au bloc suivant)."
+    "c": "Anatomía I, le jeudi 7 janvier (J-7) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "📚 Epidemiología 19 (fin) · Epidemiología 20 — 18:00 → 18:30 : la fin d’Epidemiología 19. 18:30 → 19:00 : Epidemiología 20 · Diabetes y obesidad (la suite demain matin)."
+    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
    },
    {
     "h": "19:00",
     "l": "Dîner",
-    "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
+    "c": "Il sort du batch de cet après-midi, tout chaud : 100 g de poulet, 80 g de légumes, et le riz (125 g crus). La créatine, 5 g, avec le repas."
    },
    {
     "h": "19:30",
@@ -1804,100 +1401,11 @@
    "core-douche-froide": "30 à 60 s"
   },
   "repas": {
-   "Petit-déjeuner": [
-    {
-     "c": "avoine",
-     "q": 400
-    },
-    {
-     "c": "skyr",
-     "q": 150
-    },
-    {
-     "c": "flocons",
-     "q": 80
-    },
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "miel",
-     "q": 20
-    },
-    {
-     "c": "amandes",
-     "q": 30
-    },
-    {
-     "c": "fruitsrouges",
-     "q": 100
-    }
-   ],
-   "Collation combat": [
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "galettes",
-     "q": 20
-    },
-    {
-     "c": "nutella",
-     "q": 15
-    }
-   ],
-   "Récup combat": [
-    {
-     "c": "avoine",
-     "q": 250
-    },
-    {
-     "c": "banane",
-     "q": 120
-    },
-    {
-     "c": "flocons",
-     "q": 20
-    }
-   ],
-   "Déjeuner": [
-    {
-     "c": "pates",
-     "q": 125
-    },
-    {
-     "c": "poulet",
-     "q": 100
-    },
-    {
-     "c": "legumes",
-     "q": 80
-    },
-    {
-     "c": "huile",
-     "q": 30
-    }
-   ],
-   "Collation entraînement": [
-    {
-     "c": "amandes",
-     "q": 50
-    },
-    {
-     "c": "sardines",
-     "q": 85
-    },
-    {
-     "c": "oeufs",
-     "q": 0
-    },
-    {
-     "c": "dattes",
-     "q": 70
-    }
-   ],
+   "Petit-déjeuner": [],
+   "Collation combat": [],
+   "Récup combat": [],
+   "Déjeuner": [],
+   "Collation entraînement": [],
    "Dîner": [
     {
      "c": "riz",
@@ -1918,7 +1426,7 @@
    ]
   },
   "cible": {
-   "rev": 346,
+   "rev": 183,
    "proj": 0,
    "es": 0
   },
@@ -1948,37 +1456,27 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 20 (suite) — Rattrapage, jour 24 sur 24 : 2 temas finis aujourd’hui, 4 h 16 au minuteur. 07:20 → 07:35 : Anki, les cartes des jours d’avant. 07:35 → 08:20 : la suite d’Epidemiología 20 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Epidemiología 20 (fin) · Epidemiología 21 — 08:20 → 08:35 : la fin d’Epidemiología 20. 08:35 → 10:05 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas."
-   },
-   {
-    "h": "10:05",
-    "l": "Collation combat",
-    "c": "Une banane, et 2 galettes de riz avec 15 g de Nutella : du glucide qui passe vite et rien de lourd, 25 minutes avant le tatami. Le shake de récup t'attend au retour. Remplis la gourde. Aujourd'hui, l'eau monte à 3,5 à 4 L."
+    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-6) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "10:20",
-    "l": "Trajet club",
-    "c": "Dix minutes à pied. Dans le sac : kimono ou short, protège-dents, gourde pleine, serviette. Ongles des mains et des pieds courts."
+    "l": "Question ouverte ou autre",
+    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
    },
    {
-    "h": "10:30",
-    "l": "🥋 JJB",
-    "c": "1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
-   },
-   {
-    "h": "12:00",
-    "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de jeudi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "h": "11:20",
+    "l": "Projets perso 3",
+    "c": "Un bloc de projet de plus, sans minuteur : le livrable de la semaine d'abord (celui que tu cocheras dimanche), sinon la prochaine ligne non cochée du dossier e-commerce."
    },
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du jeudi 31), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
    },
    {
     "h": "13:15",
@@ -2408,7 +1906,7 @@
    ]
   },
   "cible": {
-   "rev": 256,
+   "rev": 325,
    "proj": 0,
    "es": 0
   },
@@ -2463,7 +1961,7 @@
    {
     "h": "12:20",
     "l": "Déjeuner",
-    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du mardi), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
+    "c": "La boîte du jour : les pâtes (125 g crus, cuites au batch du jeudi 31), poulet 100 g, 80 g de brocoli, réchauffée à la poêle avec 2 à 3 cuillères d'eau, couvercle, 4 à 5 min, brûlante jusqu'au cœur. Pas de sauce : pâtes nature, les 20 ml d'huile d'olive crue mélangés à chaud, sel iodé et tes épices (cumin, ras el hanout, paprika ; une pointe de harissa si tu veux)."
    },
    {
     "h": "13:10",
@@ -2478,7 +1976,7 @@
    {
     "h": "15:30",
     "l": "Rangement des courses",
-    "c": "La viande de la session du mardi va au congélateur tout de suite, crue : 800 g de poulet (mercredi à samedi, midi et soir), coupé en morceaux, à plat dans deux sacs congélation, la date dessus. Le reste de la viande au frigo, en bas : c'est celle de demain. Les surgelés au congélateur, puis le frais, puis le sec, puis les produits de salle de bain et de ménage à leur place. Les tickets dans Budget : la nourriture dans Nourriture, le reste dans Soin et santé ou Maison et ménage."
+    "c": "D'abord le frigo, une fois par mois, avant de ranger : tout sorti, les périmés jetés, les clayettes et les bacs lavés à l'eau chaude savonneuse et séchés, les parois et le joint de la porte essuyés au vinaigre blanc. Ensuite seulement, les courses. La viande de la session du mardi va au congélateur tout de suite, crue : 800 g de poulet (mercredi à samedi, midi et soir), coupé en morceaux, à plat dans deux sacs congélation, la date dessus. Le reste de la viande au frigo, en bas : c'est celle de demain. Les surgelés au congélateur, puis le frais, puis le sec, puis les produits de salle de bain et de ménage à leur place. Les tickets dans Budget : la nourriture dans Nourriture, le reste dans Soin et santé ou Maison et ménage."
    },
    {
     "h": "16:00",
@@ -2768,6 +2266,11 @@
     "id": "core-lumiere",
     "label": "Lumière du matin — 15 min dehors, dès qu’il fait jour",
     "icon": "☀️"
+   },
+   {
+    "id": "core-frigo",
+    "label": "Frigo vidé et nettoyé",
+    "icon": "🧊"
    }
   ],
   "palier": null,
@@ -2966,7 +2469,7 @@
    {
     "h": "16:30",
     "l": "🧽 Ménage — sols, salle de bain, poussière",
-    "c": "À ton retour de la laverie (vers 16:30) : le lit refait avec la parure propre, puis aspirateur-serpillière dans tout l'appart, la salle de bain (la bonde de la douche débarrassée de ses cheveux), la poussière. Le linge propre plié et rangé. Puis l'entretien des deux machines, dix minutes. L'aspirateur-serpillière : le réservoir d'eau sale vidé et rincé, son cycle d'auto-nettoyage sur la base s'il en a un, la brosse-rouleau et le filtre sortis et mis à sécher à l'air, jamais rangés humides. Le robot : le bac vidé, ses brosses démêlées (les cheveux coupés aux ciseaux), le filtre tapoté contre la poubelle, sans le mouiller. Ce dimanche, la machine à laver : le petit filtre en bas à l'avant vidé (une serpillière et un plat dessous, il reste de l'eau), le joint du hublot essuyé jusqu'au fond des plis, le bac à lessive sorti et rincé, et la porte laissée entrouverte. Les brosses de douche en silicone : lavées au liquide vaisselle, puis dix minutes dans un bol d'eau chaude de la bouilloire, et suspendues pour sécher. Après chaque douche, rince-les et suspends-les. L'éponge de la cuisine changée. À la fin, sors la poubelle."
+    "c": "À ton retour de la laverie (vers 16:30) : le lit refait avec la parure propre, puis aspirateur-serpillière dans tout l'appart, la salle de bain (la bonde de la douche débarrassée de ses cheveux), la poussière. Le linge propre plié et rangé. Puis l'entretien des deux machines, dix minutes. L'aspirateur-serpillière : le réservoir d'eau sale vidé et rincé, son cycle d'auto-nettoyage sur la base s'il en a un, la brosse-rouleau et le filtre sortis et mis à sécher à l'air, jamais rangés humides. Le robot : le bac vidé, ses brosses démêlées (les cheveux coupés aux ciseaux), le filtre tapoté contre la poubelle, sans le mouiller. Ce dimanche, l'entretien du mois. Le robot : ses capteurs de vide (dessous) et ses contacts de charge essuyés au chiffon sec, la roue avant démontée et débarrassée des cheveux, la brosse latérale dévissée et nettoyée. L'aspirateur-serpillière : la brosse-rouleau lavée à l'eau tiède, le joint et le conduit du réservoir sale rincés. Le lave-vaisselle : son filtre sorti du fond, rincé sous l'eau chaude, remis en place. Le filtre du robot est neuf aujourd'hui : l'ancien à la poubelle, le neuf glissé dans le bac, dans le sens de la flèche. Ce dimanche, la machine à laver : le petit filtre en bas à l'avant vidé (une serpillière et un plat dessous, il reste de l'eau), le joint du hublot essuyé jusqu'au fond des plis, le bac à lessive sorti et rincé, et la porte laissée entrouverte. Les brosses de douche en silicone : lavées au liquide vaisselle, puis dix minutes dans un bol d'eau chaude de la bouilloire, et suspendues pour sécher. Après chaque douche, rince-les et suspends-les. L'éponge de la cuisine changée. À la fin, sors la poubelle."
    },
    {
     "h": "17:30",
@@ -3427,9 +2930,19 @@
     "icon": "🧹"
    },
    {
+    "id": "core-entretien-mois",
+    "label": "Entretien du mois des machines",
+    "icon": "🔧"
+   },
+   {
     "id": "core-machine-filtre",
     "label": "Machine à laver : filtre et joint",
     "icon": "🌀"
+   },
+   {
+    "id": "core-robot-filtre",
+    "label": "Robot : filtre neuf",
+    "icon": "🤖"
    },
    {
     "id": "core-oreiller",

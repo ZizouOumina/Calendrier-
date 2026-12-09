@@ -33,7 +33,7 @@
    "10:05",
    "Étudier en avance",
    96,
-   "08:35"
+   "10:05"
   ],
   [
    "10:05",
@@ -82,12 +82,12 @@
    "14:00",
    "Approfondir",
    55,
-   "13:00"
+   "14:00"
   ],
   [
    "14:00",
    "14:50",
-   "Español · gramática",
+   "Projets perso 1",
    50,
    ""
   ],
@@ -131,7 +131,7 @@
    "20:45",
    "Clore le cours du jour",
    20,
-   "20:25"
+   "20:45"
   ],
   [
    "20:45",
@@ -217,14 +217,14 @@
    "11:20",
    "Étudier en avance",
    73,
-   "10:00"
+   "11:20"
   ],
   [
    "11:20",
    "12:20",
    "Projets perso 3",
    55,
-   "11:20"
+   "12:20"
   ],
   [
    "12:20",
@@ -243,14 +243,14 @@
   [
    "13:00",
    "14:00",
-   "Español · gramática",
+   "Projets perso 1",
    55,
    ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir",
+   "Projets perso 2",
    50,
    ""
   ],
@@ -294,7 +294,7 @@
    "20:45",
    "Préparer · ANTROPOLOGÍA DENTAL E HISTORIA DE LA ODONTOLOGÍA · Actividad 5",
    20,
-   "20:25"
+   "20:45"
   ],
   [
    "20:45",
@@ -329,9 +329,9 @@
   [
    "05:30",
    "06:30",
-   "Español · escribir largo",
+   "Projets perso matinal",
    55,
-   ""
+   "06:30"
   ],
   [
    "06:30",
@@ -356,38 +356,24 @@
   ],
   [
    "08:20",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   96,
-   "08:40"
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
-   ""
+   110,
+   "10:20"
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
-   ""
+   "11:20",
+   "Question ouverte ou autre",
+   55,
+   "11:20"
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
-   ""
+   "Projets perso 3",
+   55,
+   "12:20"
   ],
   [
    "12:20",
@@ -457,7 +443,7 @@
    "20:45",
    "Clore le cours du jour",
    20,
-   "20:25"
+   "20:45"
   ],
   [
    "20:45",
@@ -541,7 +527,7 @@
   [
    "11:20",
    "12:20",
-   "Español · gramática",
+   "Projets perso 1",
    55,
    ""
   ],
@@ -578,12 +564,12 @@
    "17:00",
    "Cartes d'erreurs de la semaine",
    55,
-   "16:15"
+   "17:00"
   ],
   [
    "17:00",
    "18:00",
-   "Español · tutor",
+   "Projets perso 2",
    55,
    ""
   ],
@@ -592,7 +578,7 @@
    "19:30",
    "Projets perso 3",
    83,
-   "18:00"
+   "19:30"
   ],
   [
    "19:30",
@@ -604,9 +590,9 @@
   [
    "20:00",
    "20:45",
-   "Temps libre",
+   "Réexpliquer",
    45,
-   ""
+   "20:45"
   ],
   [
    "20:45",
@@ -685,12 +671,12 @@
    "11:20",
    "Réexpliquer",
    55,
-   "10:20"
+   "11:20"
   ],
   [
    "11:20",
    "12:20",
-   "Español · simulación",
+   "Projets perso 1",
    55,
    ""
   ],
@@ -711,7 +697,7 @@
   [
    "13:30",
    "14:30",
-   "Español · balance de la semana",
+   "Projets perso 2",
    55,
    ""
   ],
@@ -734,7 +720,7 @@
    "19:00",
    "Projets perso 3",
    83,
-   "17:30"
+   "19:00"
   ],
   [
    "19:00",
@@ -753,9 +739,9 @@
   [
    "19:40",
    "20:45",
-   "Temps libre",
+   "Lire",
    60,
-   ""
+   "20:45"
   ],
   [
    "20:45",
@@ -831,38 +817,24 @@
   ],
   [
    "09:00",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   60,
-   "10:05"
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
-   ""
+   73,
+   "10:20"
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
-   ""
+   "11:20",
+   "Lire",
+   55,
+   "11:20"
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
-   ""
+   "Projets perso 3",
+   55,
+   "12:20"
   ],
   [
    "12:20",
@@ -883,19 +855,19 @@
    "14:00",
    "Question ouverte ou autre",
    55,
-   "13:00"
+   "14:00"
   ],
   [
    "14:00",
    "15:00",
-   "Español · gramática",
+   "Projets perso 1",
    55,
    ""
   ],
   [
    "15:00",
    "16:50",
-   "Español · hablar",
+   "Projets perso 4",
    101,
    ""
   ],
@@ -939,7 +911,7 @@
    "20:45",
    "Préparer · Biología Celular y Genética Humana · Evaluación Problemas Genética",
    20,
-   "20:25"
+   "20:45"
   ],
   [
    "20:45",
@@ -1053,12 +1025,12 @@
    "14:00",
    "Lire",
    55,
-   "13:35"
+   "14:00"
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir",
+   "Projets perso 2",
    50,
    ""
   ],
@@ -1102,7 +1074,7 @@
    "19:10",
    "Préparer · Biología Celular y Genética Humana · Simulacro de prueba + Anatomia 1 · Q4: Sistema Muscular",
    40,
-   "18:30"
+   "19:10"
   ],
   [
    "19:10",
@@ -1171,38 +1143,24 @@
   ],
   [
    "08:20",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   96,
-   "10:05"
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
-   ""
+   110,
+   "10:20"
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
-   ""
+   "11:20",
+   "Question ouverte ou autre",
+   55,
+   "11:20"
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
-   ""
+   "Projets perso 3",
+   55,
+   "12:20"
   ],
   [
    "12:20",
@@ -1223,12 +1181,12 @@
    "14:00",
    "Approfondir",
    55,
-   "13:25"
+   "14:00"
   ],
   [
    "14:00",
    "14:50",
-   "Español · gramática",
+   "Projets perso 1",
    50,
    ""
   ],
@@ -1272,7 +1230,7 @@
    "20:45",
    "Clore le cours du jour",
    20,
-   "20:25"
+   "20:45"
   ],
   [
    "20:45",
@@ -1365,7 +1323,7 @@
    "12:20",
    "Projets perso 3",
    55,
-   "11:50"
+   "12:20"
   ],
   [
    "12:20",
@@ -1384,14 +1342,14 @@
   [
    "13:00",
    "14:00",
-   "Español · gramática",
+   "Projets perso 1",
    55,
    ""
   ],
   [
    "14:00",
    "14:50",
-   "Español · escribir",
+   "Projets perso 2",
    50,
    ""
   ],
@@ -1435,7 +1393,7 @@
    "20:45",
    "Clore le cours du jour",
    20,
-   "20:25"
+   "20:45"
   ],
   [
    "20:45",
@@ -1470,7 +1428,7 @@
   [
    "05:30",
    "06:30",
-   "Español · escribir largo",
+   "Projets perso matinal",
    55,
    ""
   ],
@@ -1497,37 +1455,23 @@
   ],
   [
    "08:20",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   96,
-   ""
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
+   110,
    ""
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
+   "11:20",
+   "Question ouverte ou autre",
+   55,
    ""
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
+   "Projets perso 3",
+   55,
    ""
   ],
   [
@@ -1682,7 +1626,7 @@
   [
    "11:20",
    "12:20",
-   "Español · gramática",
+   "Projets perso 1",
    55,
    ""
   ],
@@ -1724,7 +1668,7 @@
   [
    "17:00",
    "18:00",
-   "Español · tutor",
+   "Projets perso 2",
    55,
    ""
   ],
@@ -1745,7 +1689,7 @@
   [
    "20:00",
    "20:45",
-   "Temps libre",
+   "Réexpliquer",
    45,
    ""
   ],
@@ -1831,7 +1775,7 @@
   [
    "11:20",
    "12:20",
-   "Español · simulación",
+   "Projets perso 1",
    55,
    ""
   ],
@@ -1852,7 +1796,7 @@
   [
    "13:30",
    "14:30",
-   "Español · balance de la semana",
+   "Projets perso 2",
    55,
    ""
   ],
@@ -1894,7 +1838,7 @@
   [
    "19:40",
    "20:45",
-   "Temps libre",
+   "Lire",
    60,
    ""
   ],
@@ -1972,37 +1916,23 @@
   ],
   [
    "09:00",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   60,
-   ""
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
+   73,
    ""
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
+   "11:20",
+   "Lire",
+   55,
    ""
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
+   "Projets perso 3",
+   55,
    ""
   ],
   [
@@ -2029,14 +1959,14 @@
   [
    "14:00",
    "15:00",
-   "Español · gramática",
+   "Projets perso 1",
    55,
    ""
   ],
   [
    "15:00",
    "16:50",
-   "Español · hablar",
+   "Projets perso 4",
    101,
    ""
   ],
@@ -2199,7 +2129,7 @@
   [
    "14:00",
    "14:50",
-   "Español · escribir",
+   "Projets perso 2",
    50,
    ""
   ],
@@ -2312,37 +2242,23 @@
   ],
   [
    "08:20",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   96,
-   ""
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
+   110,
    ""
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
+   "11:20",
+   "Question ouverte ou autre",
+   55,
    ""
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
+   "Projets perso 3",
+   55,
    ""
   ],
   [
@@ -2369,7 +2285,7 @@
   [
    "14:00",
    "14:50",
-   "Español · gramática",
+   "Projets perso 1",
    50,
    ""
   ],
@@ -2383,14 +2299,14 @@
   [
    "15:00",
    "16:00",
-   "Español · hablar",
+   "Projets perso 4",
    55,
    ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor",
+   "Projets perso 5",
    55,
    ""
   ],
@@ -2418,7 +2334,7 @@
   [
    "19:30",
    "20:45",
-   "Temps libre",
+   "Simulation dentaire",
    69,
    ""
   ],
@@ -2531,51 +2447,16 @@
   ],
   [
    "13:00",
-   "14:00",
-   "Español · gramática",
-   55,
+   "13:30",
+   "🧳 Valise et appartement",
+   30,
    ""
   ],
   [
-   "14:00",
-   "14:50",
-   "Español · escribir",
-   50,
-   ""
-  ],
-  [
-   "14:50",
-   "15:00",
-   "Collation entraînement",
-   10,
-   ""
-  ],
-  [
-   "15:00",
-   "16:00",
-   "Español · hablar",
-   55,
-   ""
-  ],
-  [
-   "16:00",
-   "17:00",
-   "Español · tutor",
-   55,
-   ""
-  ],
-  [
-   "17:00",
-   "18:00",
-   "Lire",
-   55,
-   ""
-  ],
-  [
-   "18:00",
+   "13:30",
    "19:00",
-   "Réexpliquer",
-   55,
+   "✈️ Voyage vers le Luxembourg",
+   303,
    ""
   ],
   [
@@ -2588,7 +2469,7 @@
   [
    "19:30",
    "20:45",
-   "Temps libre",
+   "En famille",
    69,
    ""
   ],
@@ -2625,7 +2506,7 @@
   [
    "05:30",
    "06:30",
-   "Español · escribir largo",
+   "Projets perso matinal",
    55,
    ""
   ],
@@ -2652,57 +2533,43 @@
   ],
   [
    "08:20",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   96,
-   ""
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
+   110,
    ""
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
-   ""
-  ],
-  [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
-   "12:20",
-   "Retour du club",
-   20,
-   ""
-  ],
-  [
-   "12:20",
-   "13:15",
-   "Déjeuner",
+   "11:20",
+   "Question ouverte ou autre",
    55,
    ""
   ],
   [
-   "13:15",
-   "13:30",
+   "11:20",
+   "12:15",
+   "Projets perso 3",
+   55,
+   ""
+  ],
+  [
+   "12:15",
+   "12:30",
    "Trajet mosquée",
    15,
    ""
   ],
   [
+   "12:30",
+   "13:30",
+   "Jumu'ah (khutba + prière ~14h)",
+   55,
+   ""
+  ],
+  [
    "13:30",
    "14:30",
-   "Jumu'ah (khutba + prière ~14h)",
+   "Déjeuner",
    55,
    ""
   ],
@@ -2716,21 +2583,21 @@
   [
    "14:50",
    "15:00",
-   "Collation entraînement",
+   "Collation",
    10,
    ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar",
+   "Projets perso 4",
    55,
    ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor",
+   "Projets perso 5",
    55,
    ""
   ],
@@ -2758,7 +2625,7 @@
   [
    "19:30",
    "20:45",
-   "Temps libre",
+   "En famille",
    69,
    ""
   ],
@@ -2801,23 +2668,9 @@
   ],
   [
    "06:40",
-   "07:00",
-   "Trajet salle",
-   20,
-   ""
-  ],
-  [
-   "07:00",
-   "07:55",
-   "Sport",
-   55,
-   ""
-  ],
-  [
-   "07:55",
    "08:15",
-   "Retour de la salle",
-   20,
+   "Lire",
+   87,
    ""
   ],
   [
@@ -2844,7 +2697,7 @@
   [
    "11:20",
    "12:20",
-   "Español · gramática",
+   "Projets perso 1",
    55,
    ""
   ],
@@ -2864,16 +2717,9 @@
   ],
   [
    "13:30",
-   "15:30",
-   "🛒 Courses de la semaine",
-   110,
-   ""
-  ],
-  [
-   "15:30",
    "16:00",
-   "Rangement des courses",
-   30,
+   "En famille",
+   138,
    ""
   ],
   [
@@ -2886,7 +2732,7 @@
   [
    "17:00",
    "18:00",
-   "Español · tutor",
+   "Projets perso 2",
    55,
    ""
   ],
@@ -2907,7 +2753,7 @@
   [
    "20:00",
    "20:45",
-   "Temps libre",
+   "En famille",
    45,
    ""
   ],
@@ -2993,7 +2839,7 @@
   [
    "11:20",
    "12:20",
-   "Español · simulación",
+   "Projets perso 1",
    55,
    ""
   ],
@@ -3014,22 +2860,15 @@
   [
    "13:30",
    "14:30",
-   "Español · balance de la semana",
+   "Projets perso 2",
    55,
    ""
   ],
   [
    "14:30",
-   "16:30",
-   "🍲 Batch cooking de la semaine",
-   110,
-   ""
-  ],
-  [
-   "16:30",
    "17:30",
-   "🧽 Ménage — sols, salle de bain, poussière",
-   55,
+   "En famille",
+   165,
    ""
   ],
   [
@@ -3056,7 +2895,7 @@
   [
    "19:40",
    "20:45",
-   "Temps libre",
+   "En famille",
    60,
    ""
   ],
@@ -3099,23 +2938,9 @@
   ],
   [
    "06:40",
-   "07:00",
-   "Trajet salle",
-   20,
-   ""
-  ],
-  [
-   "07:00",
-   "07:55",
-   "Sport",
-   55,
-   ""
-  ],
-  [
-   "07:55",
    "08:15",
-   "Retour de la salle",
-   20,
+   "Approfondir",
+   87,
    ""
   ],
   [
@@ -3134,37 +2959,23 @@
   ],
   [
    "09:00",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   60,
-   ""
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
+   73,
    ""
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
+   "11:20",
+   "Lire",
+   55,
    ""
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
+   "Projets perso 3",
+   55,
    ""
   ],
   [
@@ -3191,35 +3002,35 @@
   [
    "14:00",
    "15:00",
-   "Español · gramática",
+   "Projets perso 1",
    55,
    ""
   ],
   [
    "15:00",
    "16:50",
-   "Español · hablar",
+   "Projets perso 4",
    101,
    ""
   ],
   [
    "16:50",
    "17:00",
-   "Collation entraînement",
+   "Collation",
    10,
    ""
   ],
   [
    "17:00",
    "18:00",
-   "Español · tutor",
+   "Projets perso 5",
    55,
    ""
   ],
   [
    "18:00",
    "19:00",
-   "Lire",
+   "Réexpliquer",
    55,
    ""
   ],
@@ -3233,7 +3044,7 @@
   [
    "19:30",
    "20:45",
-   "Temps libre",
+   "En famille",
    69,
    ""
   ],
@@ -3276,37 +3087,23 @@
   ],
   [
    "06:40",
-   "07:00",
-   "Trajet salle",
-   20,
-   ""
-  ],
-  [
-   "07:00",
-   "07:55",
-   "Sport",
-   55,
-   ""
-  ],
-  [
-   "07:55",
-   "08:15",
-   "Retour de la salle",
-   20,
-   ""
-  ],
-  [
-   "08:15",
-   "08:30",
+   "06:55",
    "Douche + préparation",
    15,
    ""
   ],
   [
-   "08:30",
-   "09:00",
+   "06:55",
+   "07:30",
    "Petit-déjeuner + Coran (1 page)",
-   30,
+   35,
+   ""
+  ],
+  [
+   "07:30",
+   "09:00",
+   "🩺 Docteur Majerus · ENT Center Kordall",
+   83,
    ""
   ],
   [
@@ -3354,28 +3151,28 @@
   [
    "14:00",
    "14:50",
-   "Español · escribir",
+   "Projets perso 2",
    50,
    ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement",
+   "Collation",
    10,
    ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar",
+   "Projets perso 4",
    55,
    ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor",
+   "Projets perso 5",
    55,
    ""
   ],
@@ -3389,7 +3186,7 @@
   [
    "18:00",
    "19:00",
-   "Temps libre",
+   "En famille",
    55,
    ""
   ],
@@ -3403,7 +3200,7 @@
   [
    "19:30",
    "20:45",
-   "Temps libre",
+   "En famille",
    69,
    ""
   ],
@@ -3467,37 +3264,23 @@
   ],
   [
    "08:20",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   96,
-   ""
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
+   110,
    ""
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
+   "11:20",
+   "Question ouverte ou autre",
+   55,
    ""
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
+   "Projets perso 3",
+   55,
    ""
   ],
   [
@@ -3524,28 +3307,28 @@
   [
    "14:00",
    "14:50",
-   "Español · gramática",
+   "Projets perso 1",
    50,
    ""
   ],
   [
    "14:50",
    "15:00",
-   "Collation entraînement",
+   "Collation",
    10,
    ""
   ],
   [
    "15:00",
    "16:00",
-   "Español · hablar",
+   "Projets perso 4",
    55,
    ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor",
+   "Projets perso 5",
    55,
    ""
   ],
@@ -3573,7 +3356,7 @@
   [
    "19:30",
    "20:45",
-   "Temps libre",
+   "En famille",
    69,
    ""
   ],
@@ -3609,51 +3392,9 @@
  "2026-12-31": [
   [
    "05:30",
-   "06:40",
-   "Anki 1",
-   58,
-   ""
-  ],
-  [
-   "06:40",
-   "07:00",
-   "Trajet salle",
-   20,
-   ""
-  ],
-  [
-   "07:00",
-   "07:55",
-   "Sport",
-   55,
-   ""
-  ],
-  [
-   "07:55",
-   "08:15",
-   "Retour de la salle",
-   20,
-   ""
-  ],
-  [
-   "08:15",
-   "08:30",
-   "Douche + préparation",
-   15,
-   ""
-  ],
-  [
-   "08:30",
-   "09:00",
-   "Petit-déjeuner + Coran (1 page)",
-   30,
-   ""
-  ],
-  [
-   "09:00",
    "10:00",
-   "Anki 2",
-   50,
+   "✈️ Retour à Alicante",
+   248,
    ""
   ],
   [
@@ -3686,36 +3427,29 @@
   ],
   [
    "13:00",
-   "14:00",
-   "Español · gramática",
-   55,
+   "14:15",
+   "🛒 Courses du retour",
+   69,
    ""
   ],
   [
-   "14:00",
-   "14:50",
-   "Español · escribir",
-   50,
+   "14:15",
+   "14:30",
+   "Rangement des courses",
+   15,
    ""
   ],
   [
-   "14:50",
-   "15:00",
-   "Collation entraînement",
-   10,
-   ""
-  ],
-  [
-   "15:00",
+   "14:30",
    "16:00",
-   "Español · hablar",
-   55,
+   "🍲 Batch du retour",
+   83,
    ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor",
+   "Projets perso 5",
    55,
    ""
   ],
@@ -3780,7 +3514,7 @@
   [
    "05:30",
    "06:30",
-   "Español · escribir largo",
+   "Projets perso matinal",
    55,
    ""
   ],
@@ -3807,37 +3541,23 @@
   ],
   [
    "08:20",
-   "10:05",
+   "10:20",
    "Étudier en avance",
-   96,
-   ""
-  ],
-  [
-   "10:05",
-   "10:20",
-   "Collation combat",
-   15,
+   110,
    ""
   ],
   [
    "10:20",
-   "10:30",
-   "Trajet club",
-   10,
+   "11:20",
+   "Question ouverte ou autre",
+   55,
    ""
   ],
   [
-   "10:30",
-   "12:00",
-   "🥋 JJB",
-   83,
-   ""
-  ],
-  [
-   "12:00",
+   "11:20",
    "12:20",
-   "Retour du club",
-   20,
+   "Projets perso 3",
+   55,
    ""
   ],
   [
@@ -3878,14 +3598,14 @@
   [
    "15:00",
    "16:00",
-   "Español · hablar",
+   "Projets perso 4",
    55,
    ""
   ],
   [
    "16:00",
    "17:00",
-   "Español · tutor",
+   "Projets perso 5",
    55,
    ""
   ],

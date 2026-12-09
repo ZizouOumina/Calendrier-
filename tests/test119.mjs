@@ -219,15 +219,17 @@ console.log('\n== 8) L\'entretien des machines (v14) : le robot, l\'aspirateur-s
     const men = iso => window.__bcConsigne('🧽 Ménage — sols, salle de bain, poussière', 0, iso, '16:30');
     const ran = iso => window.__bcConsigne('Rangement des courses', 6, iso, '15:30');
     return { ids, semaine: jours('core-entretien-semaine', dims).length, mois: jours('core-entretien-mois', dims), machine: jours('core-machine-filtre', dims),
-             detartrage: jours('core-detartrage', dims), frigo: jours('core-frigo', ['2026-11-21','2026-11-28','2026-12-05','2026-12-26']),
+             detartrage: jours('core-detartrage', dims), frigo: jours('core-frigo', ['2026-11-21','2026-11-28','2026-12-05','2026-12-26','2027-01-02']),
              m22: men('2026-11-22'), m29: men('2026-11-29'), m06: men('2026-12-06'), m13: men('2026-12-13'), r28: ran('2026-11-28'), r21: ran('2026-11-21') };
   });
   ok(['core-lit','core-entretien-semaine','core-entretien-mois','core-machine-filtre','core-detartrage','core-frigo'].every(i => r.ids.includes(i)) && r.ids.length === 6,
      'cinq cases ajoutées à une Batcave existante, sans toucher au reste (' + r.ids.join(', ') + ')');
-  ok(r.semaine === 8, 'l\'entretien du robot et de l\'aspirateur, chaque dimanche (' + r.semaine + '/8)');
-  ok(r.mois.join() === '2026-11-29,2026-12-27' && r.machine.join() === '2026-12-06,2027-01-03' && r.detartrage.join() === '2026-12-13,2027-01-10',
+  /* 9 décembre : du 24 au 31, il est au Luxembourg -- le dimanche 27 n'a pas de ménage ; la tâche du mois et le frigo du
+     samedi 26 reviennent la semaine du retour (le 3 janvier, le 2), sans sauter un cycle */
+  ok(r.semaine === 7, 'l\'entretien du robot et de l\'aspirateur, chaque dimanche, sauf le 27 décembre au Luxembourg (' + r.semaine + '/8)');
+  ok(r.mois.join() === '2026-11-29,2027-01-03' && r.machine.join() === '2026-12-06,2027-01-03' && r.detartrage.join() === '2026-12-13,2027-01-10',
      'les tâches du mois, chacune son dimanche : ' + r.mois.join(' ') + ' · ' + r.machine.join(' ') + ' · ' + r.detartrage.join(' '));
-  ok(r.frigo.join() === '2026-11-28,2026-12-26', 'le frigo, le samedi des courses toutes les quatre semaines : ' + r.frigo.join(' '));
+  ok(r.frigo.join() === '2026-11-28,2027-01-02', 'le frigo, le samedi des courses toutes les quatre semaines (celui du 26 décembre, au Luxembourg, revient le 2 janvier) : ' + r.frigo.join(' '));
   ok(/brosses démêlées/.test(r.m22) && /réservoir d'eau sale vidé et rincé/.test(r.m22) && !/entretien du mois/.test(r.m22) && /bonde de la douche/.test(r.m22) && /éponge/.test(r.m22),
      'le ménage de chaque dimanche : le robot, l\'aspirateur-serpillière, la bonde, l\'éponge');
   ok(/entretien du mois/.test(r.m29) && /contacts de charge/.test(r.m29) && /lave-vaisselle/.test(r.m29), 'le 29 novembre : l\'entretien du mois (capteurs, contacts, roue, lave-vaisselle)');
@@ -259,26 +261,27 @@ console.log('\n== 9) Les tâches rares à date (v15), dans « Ma journée » -- 
     return { ids, filtre: quand('core-robot-filtre'), laterale: quand('core-robot-brosse-laterale'), brosses: quand('core-robot-brosses'), aspi: quand('core-aspi-pieces'),
              oreiller: quand('core-oreiller'), couette: quand('core-couette'), matelas: quand('core-matelas'),
              n22: notifs('2026-11-22'), n27: notifs('2026-12-27'), n29: notifs('2026-11-29'), n23: notifs('2026-11-23'), n15: notifs('2026-11-15'),
-             b06: batch('2026-12-06'), b03: batch('2027-01-03'), b17: batch('2027-01-17'), b13: batch('2026-12-13'), m27: men('2026-12-27'),
+             b06: batch('2026-12-06'), b03: batch('2027-01-03'), b17: batch('2027-01-17'), b13: batch('2026-12-13'), m27: men('2027-01-03'),
              m13: men('2026-12-13'), m10: men('2027-01-10'), m07: men('2027-02-07'), m02: men('2027-05-02'), m20: men('2026-12-20') };
   });
   ok(['core-robot-filtre','core-robot-brosse-laterale','core-robot-brosses','core-aspi-pieces','core-oreiller','core-couette','core-matelas'].every(i => r.ids.includes(i)) && r.ids.length === 12,
      'sept cases ajoutées, sans toucher au reste (' + r.ids.length + ')');
-  ok(r.filtre.join() === '2026-12-27,2027-02-21,2027-04-18' && r.laterale.join() === '2027-01-24,2027-05-16' && r.brosses.join() === '2027-05-16' && r.aspi.join() === '2027-02-21',
+  /* 9 décembre : le filtre du 27 décembre (au Luxembourg) se change le dimanche du retour, le 3 janvier */
+  ok(r.filtre.join() === '2027-01-03,2027-02-21,2027-04-18' && r.laterale.join() === '2027-01-24,2027-05-16' && r.brosses.join() === '2027-05-16' && r.aspi.join() === '2027-02-21',
      'les pièces du robot et de l\'aspirateur, aux dimanches de l\'entretien du mois : ' + [r.filtre, r.laterale, r.brosses, r.aspi].map(x => x.join(' ')).join(' · '));
   ok(r.oreiller.join() === '2027-01-03,2027-04-25' && r.couette.join() === '2027-01-17' && r.matelas.join() === '2026-12-06,2027-03-07,2027-06-06',
      'l\'oreiller, la couette, le matelas : ' + [r.oreiller, r.couette, r.matelas].map(x => x.join(' ')).join(' · '));
   ok(/matelas tourné/.test(r.b06) && /oreiller aussi/.test(r.b03) && /couette dans un second sac/.test(r.b17) && !/matelas|oreiller|couette/.test(r.b13),
      'la laverie du dimanche les emporte leur jour, et pas les autres');
-  ok(/filtre du robot est neuf/.test(r.m27) && /entretien du mois/.test(r.m27), 'le 27 décembre, le ménage : l\'entretien du mois et le filtre du robot neuf');
+  ok(/filtre du robot est neuf/.test(r.m27) && /entretien du mois/.test(r.m27), 'le 3 janvier (le 27 décembre, il est au Luxembourg), le ménage : l\'entretien du mois et le filtre du robot neuf');
   ok(r.n22.length === 0 && r.n27.length === 0 && r.n29.length === 0 && r.n23.length === 0 && r.n15.length === 0,
      'aucune notification de tâche dans l\'agenda, ni le 22 novembre, ni le 27 décembre : tout est dans « Ma journée » (' + [].concat(r.n22, r.n27, r.n29).join(' | ') + ')');
-  ok(/commande aujourd'hui un filtre pour le robot \(le modèle est écrit sous l'appareil\) : le changement est dans deux semaines, au ménage du 27 décembre/.test(r.m13),
-     'le 13 décembre, le ménage dit de commander le filtre du robot pour le 27 : ' + (r.m13.match(/Si tu n'as pas de rechange[^.]*\./) || [''])[0]);
+  ok(/commande aujourd'hui un filtre pour le robot \(le modèle est écrit sous l'appareil\) : le changement est dans deux semaines, au ménage du 3 janvier/.test(r.m20) && !/commande aujourd'hui un filtre/.test(r.m13),
+     'le 20 décembre, le ménage dit de commander le filtre du robot pour le 3 janvier (le 13 ne dit plus rien) : ' + (r.m20.match(/Si tu n'as pas de rechange[^.]*\./) || [''])[0]);
   ok(/commande aujourd'hui une brosse latérale pour le robot/.test(r.m10) && /au ménage du 24 janvier/.test(r.m10), 'le 10 janvier, la brosse latérale pour le 24');
   ok(/commande aujourd'hui un filtre pour le robot et une brosse-rouleau et un filtre pour l'aspirateur-serpillière/.test(r.m07) && /au ménage du 21 février/.test(r.m07), 'le 7 février, le filtre du robot et les pièces de l\'aspirateur, pour le 21');
   ok(/commande aujourd'hui une brosse latérale pour le robot et les deux brosses principales du robot/.test(r.m02) && /au ménage du 16 mai/.test(r.m02), 'le 2 mai, la brosse latérale et les brosses principales, pour le 16');
-  ok(!/commande aujourd'hui/.test(r.m27) && !/commande aujourd'hui/.test(r.m20), 'les autres dimanches, rien à commander');
+  ok(!/commande aujourd'hui/.test(r.m27) && !/commande aujourd'hui/.test(r.m13), 'les autres dimanches (le 13 décembre, le 3 janvier), rien à commander');
   await ctx.close();
 }
 

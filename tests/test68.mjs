@@ -109,7 +109,9 @@ console.log('\n== 265) Un jour de TP et les partiels ne créent aucun retard =='
 console.log('\n== 266) Vacances et « aujourd\'hui ne compte pas » ==');
 {
   const { ctx, page, fr } = await ouvrir('2026-12-24T10:00:00+01:00', {'batcave-vacances': [{id:'v1', debut:'2026-12-20', fin:'2026-12-31', label:'Noël'}]});
-  const g = await fr.evaluate(() => window.__bcGrille('weekday', '2026-12-24').map(b => b[0] + ' ' + b[1]));
+  /* 8 décembre au soir : le jeudi 24 est le jour du départ au Luxembourg, il a sa propre grille -- la plage de cours
+     libérée par les vacances se lit la veille, le mercredi 23. */
+  const g = await fr.evaluate(() => window.__bcGrille('weekday', '2026-12-23').map(b => b[0] + ' ' + b[1]));
   /* Depuis le 19 septembre, des vacances sont une JOURNÉE SANS COURS, exactement : la plage
      de cours se libère, le reste de la journée de travail tient. Deux façons différentes de ne
      pas avoir cours pour un seul geste, ça n'avait pas lieu d'être. Une vraie coupure se

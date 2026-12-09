@@ -92,7 +92,11 @@ console.log('\n== 402) Le plan de secours en texte ==');
   const t = await fr.evaluate(() => window.__bcPlanTexte('2026-12-14'));
   ok(/^LA BATCAVE — plan de la semaine du 14 déc\. au 20 déc\./.test(t), 'en-tête : ' + t.split('\n')[0]);
   /* 30 octobre : la salle ouvre a 07:00 -- Anki 1 au reveil, le trajet, la seance a 07:00. */
-  ok(/LUNDI 14 déc\. — combat\n  05:30  Anki 1\n  06:40  Trajet salle\n  07:00  Sport\n/.test(t) && /  10:30  🥋 JJB\n/.test(t), 'lundi : la grille combat, ligne par ligne');
+  /* 8 décembre au soir, le sprint : pas de JJB du 10 décembre au 3 janvier -- le lundi 14 n'est plus un jour de combat ;
+     la grille combat se relit le lundi 4 janvier, le premier tatami. */
+  ok(/LUNDI 14 déc\.\n  05:30  Anki 1\n  06:40  Trajet salle\n  07:00  Sport\n/.test(t) && !/🥋 JJB/.test(t.split('MARDI')[0]), 'lundi 14 : la grille du sprint, ligne par ligne, sans JJB');
+  const t4 = await fr.evaluate(() => window.__bcPlanTexte('2027-01-04'));
+  ok(/LUNDI 04 janv\. — sans cours — combat\n  05:30  Anki 1\n  06:40  Trajet salle\n  07:00  Sport\n/.test(t4) && /  10:30  🥋 JJB\n/.test(t4), 'lundi 4 janvier : la grille combat, ligne par ligne');
   ok(/MARDI 15 déc\.\n[\s\S]*  18:00  Dîner[\s\S]*  21:35  Coucher/.test(t) && !/Piscine/.test(t) && !/MARDI 15 déc\. — combat/.test(t) && !/Muay Thai/.test(t), 'mardi : plus de Muay Thai ni de piscine (30 octobre), dîner 18:00, coucher 21:35 comme les autres jours');
   ok(/DIMANCHE 20 déc\.\n/.test(t) && !/DIMANCHE 20 déc\. — combat/.test(t), 'dimanche : pas de combat');
   const t0 = await fr.evaluate(() => window.__bcPlanTexte('2026-09-28'));

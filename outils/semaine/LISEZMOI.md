@@ -20,12 +20,15 @@ python3 outils/semaine/build_guide.py
   mercredi 9 suit la nuit blanche (`NUIT_BLANCHE`) : pas de sieste, pas de tatami, et la ligne « Au lit à 21:00 » à la
   place de la lecture, du brossage et du coucher. La première séance de salle est le mercredi 9 à 10:30, dans le créneau
   du JJB (`PREMIERE_SALLE`, la séance de référence ; `SEANCES_DATEES` dans la Batcave), suivie des courses et du batch de
-  12:20 ; le jeudi 10 est un repos (vingt minutes de marche à 06:40). Le premier JJB depuis la pause est le vendredi 11
-  (`PREMIER_JJB` : la licence et décembre au club). Le programme depuis le 8 décembre au soir : le haut du corps lundi,
+  12:20 ; le jeudi 10 est un repos (vingt minutes de marche à 06:40). Le premier JJB depuis la pause était le vendredi 11 ;
+  depuis le sprint du 9 décembre (00:35, « ok on fais les 4 »), c'est le lundi 4 janvier (`PREMIER_JJB` : la licence et
+  janvier au club ; `COMBAT_PAUSE_3` dans la Batcave). Le programme depuis le 8 décembre au soir : le haut du corps lundi,
   jeudi et samedi, les jambes aux machines le mardi (`SEANCE`).
   Les photos du point de départ restent ancrées au dimanche 6 (`PREMIERES_PHOTOS`) ; le dimanche 13 les rappelle si
   elles n'ont pas été prises (`RATTRAPAGE_PHOTOS`). Le rattrapage (`outils/rattrapage`) remplit les blocs d'étude du 9
-  décembre au vendredi 1er janvier (24 jours ; le 9 : Anatomía 7 puis 8). Le premier retest suit la première séance : il passe du lundi 28
+  au jeudi 24 décembre au matin (16 jours : le sprint du 9 décembre, toute l'étude compte, 1 h 15 par tema, la soirée
+  libre jusqu'au 23 ; le 9 : Anatomía 7, 8 et 1.1, Epidemiología 1). Du jeudi 24 au jeudi 31, le séjour au Luxembourg
+  (`SEJOUR_LUX` dans la Batcave) : ni salle, ni courses, ni batch, ni ménage. Le premier retest suit la première séance : il passe du lundi 28
   décembre au lundi 4 janvier (`RETESTS`). L'espagnol s'arrête le mardi 8 décembre au soir (`ES_FIN`, « je ferai ça au
   S2 ») : ses blocs vont à la boutique dès le 9, ses trois cases et l'épreuve du dimanche sont en pause jusqu'au 24
   janvier (`ES_PAUSE` dans la Batcave), et `CHAQUE_JOUR` ne les liste plus ;

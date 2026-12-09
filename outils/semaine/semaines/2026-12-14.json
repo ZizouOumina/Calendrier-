@@ -7,7 +7,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Biología 1 (fin) · Problemas de genética — Palier 2 sur 4 — ton plancher du jour : 1 h 56 au minuteur, jusqu’à 10:05 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 6 sur 24 : 1 tema fini aujourd’hui. Demain, 15:30 : l’évaluation des problèmes de génétique. Un dernier entraînement. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:15 : la fin de Biología 1. 06:15 → 06:40 : Problemas de genética · un dernier entraînement : trois problèmes, réponses courtes et justifiées, comme demain (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Epidemiología 5 (fin) · Problemas de genética — Rattrapage, jour 6 sur 16 : 4 temas finis aujourd’hui, 5 h 16 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. Demain, 15:30 : l’évaluation des problèmes de génétique. Un dernier entraînement. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 05:55 : la fin d’Epidemiología 5. 05:55 → 06:40 : Problemas de genética · un dernier entraînement : trois problèmes, réponses courtes et justifiées, comme demain (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:40",
@@ -37,27 +37,17 @@
    {
     "h": "09:00",
     "l": "Étudier en avance",
-    "c": "📚 Problemas de genética (fin) · Antropología 1 — 09:00 → 09:35 : la fin de Problemas de genética. 09:35 → 10:05 : Antropología 1 · Introducción a la Antropología, version courte (la suite demain matin, ou tout de suite en bonus)."
-   },
-   {
-    "h": "10:05",
-    "l": "Collation combat",
-    "c": "Une banane, et 2 galettes de riz avec 15 g de Nutella : du glucide qui passe vite et rien de lourd, 25 minutes avant le tatami. Le shake de récup t'attend au retour. Remplis la gourde. Aujourd'hui, l'eau monte à 3,5 à 4 L."
+    "c": "📚 Problemas de genética (fin) · Biología 5 — 09:00 → 09:15 : la fin de Problemas de genética. 09:15 → 10:20 : Biología 5 · Sistema de endomembranas (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
-    "l": "Trajet club",
-    "c": "Dix minutes à pied. Dans le sac : kimono ou short, protège-dents, gourde pleine, serviette. Ongles des mains et des pieds courts."
+    "l": "Lire",
+    "c": "📚 Biología 5 (fin) · Antropología 5 — 10:20 → 10:30 : la fin de Biología 5. 10:30 → 11:05 : Antropología 5 · La Antigüedad, version courte. 11:05 → 11:20 : marge, tes cartes du jour dans Anki."
    },
    {
-    "h": "10:30",
-    "l": "🥋 JJB",
-    "c": "1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
-   },
-   {
-    "h": "12:00",
-    "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de ce matin et celle de samedi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "h": "11:20",
+    "l": "Projets perso 3",
+    "c": "📚 Anatomía 2.3 — 11:20 → 12:20 : Anatomía 2.3 · Tipos de sangre (la suite au bloc suivant)."
    },
    {
     "h": "12:20",
@@ -72,7 +62,7 @@
    {
     "h": "13:00",
     "l": "Question ouverte ou autre",
-    "c": "📚 Bonus · Antropología 1 (fin) · Anatomía 1.2 — Bonus (palier 2 sur 4), au-delà du plancher du jour — si tu le fais, il compte : 13:00 → 13:10 : la fin d’Antropología 1. 13:10 → 14:00 : Anatomía 1.2 · Homeostasis II (à continuer)."
+    "c": "📚 Anatomía 2.3 (fin) · Epidemiología 6 — 13:00 → 13:15 : la fin d’Anatomía 2.3. 13:15 → 14:00 : Epidemiología 6 · Medidas de asociación y contraste de hipótesis (la suite demain matin)."
    },
    {
     "h": "14:00",
@@ -112,7 +102,7 @@
    {
     "h": "20:25",
     "l": "Préparer · Biología Celular y Genética Humana · Evaluación Problemas Genética",
-    "c": "Bonus (palier 2 sur 4) : ton plancher d’étude du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Veille de « Biología Celular y Genética Humana · Evaluación Problemas Genética » : documents et matériel prêts, protocole ou programme relu, trois questions écrites, tenue et trajet préparés. Coucher à l'heure."
+    "c": "Veille de « Biología Celular y Genética Humana · Evaluación Problemas Genética » : documents et matériel prêts, protocole ou programme relu, trois questions écrites, tenue et trajet préparés. Coucher à l'heure."
    },
    {
     "h": "20:45",
@@ -500,7 +490,7 @@
    ]
   },
   "cible": {
-   "rev": 116,
+   "rev": 316,
    "proj": 0,
    "es": 0
   },
@@ -515,7 +505,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Antropología 1 (fin) · Cuestionario 4 d’Anatomía — Palier 3 sur 4 — ton plancher du jour : 4 h 25 au minuteur, jusqu’à 13:35 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 7 sur 24 : 3 temas finis aujourd’hui. Demain : le simulacro de Biología à 15:30 et le cuestionario 4 d’Anatomía à 17:30. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 05:55 : la fin d’Antropología 1. 05:55 → 06:40 : Cuestionario 4 d’Anatomía · celui de demain : T7 à T9 de tête sur une feuille, puis vérifiés dans le cours (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Epidemiología 6 (fin) · Cuestionario 4 d’Anatomía — Rattrapage, jour 7 sur 16 : 4 temas finis aujourd’hui, 5 h 31 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. Demain : le simulacro de Biología à 15:30 et le cuestionario 4 d’Anatomía à 17:30. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:15 : la fin d’Epidemiología 6. 06:15 → 06:40 : Cuestionario 4 d’Anatomía · celui de demain : T7 à T9 de tête sur une feuille, puis vérifiés dans le cours (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:40",
@@ -545,17 +535,17 @@
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "📚 Cuestionario 4 d’Anatomía (fin) · Anatomía 1.2 — 09:00 → 09:15 : la fin de Cuestionario 4 d’Anatomía. 09:15 → 10:00 : Anatomía 1.2 · Homeostasis II (la suite au bloc suivant)."
+    "c": "📚 Cuestionario 4 d’Anatomía (fin) · Biología 6 — 09:00 → 09:35 : la fin de Cuestionario 4 d’Anatomía. 09:35 → 10:00 : Biología 6 · Mitocondria (la suite au bloc suivant)."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 1.2 (fin) · Epidemiología 2 — 10:00 → 10:45 : la fin d’Anatomía 1.2. 10:45 → 11:20 : Epidemiología 2 · Demografía estática (la suite au bloc suivant)."
+    "c": "📚 Biología 6 (fin) · Antropología 6 — 10:00 → 10:50 : la fin de Biología 6. 10:50 → 11:20 : Antropología 6 · La Edad Media, version courte (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Epidemiología 2 (fin) — 11:20 → 12:15 : la fin d’Epidemiología 2. 12:15 → 12:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Antropología 6 (fin) · Anatomía 3.1 (introducción) — 11:20 → 11:25 : la fin d’Antropología 6. 11:25 → 12:20 : Anatomía 3.1 (introducción) · Introducción a la histología (la suite au bloc suivant)."
    },
    {
     "h": "12:20",
@@ -570,7 +560,7 @@
    {
     "h": "13:00",
     "l": "Lire",
-    "c": "📚 Biología 2 — 13:00 → 13:35 : Biología 2 · Membrana plasmática (la suite demain matin, ou tout de suite en bonus). Bonus, au-delà du plancher : 13:35 → 14:00 : la suite de Biología 2."
+    "c": "📚 Anatomía 3.1 (introducción) (fin) · Epidemiología 7 — 13:00 → 13:20 : la fin d’Anatomía 3.1 (introducción). 13:20 → 14:00 : Epidemiología 7 · Epidemiología descriptiva (la suite demain matin)."
    },
    {
     "h": "14:00",
@@ -605,7 +595,7 @@
    {
     "h": "18:30",
     "l": "Préparer · Biología Celular y Genética Humana · Simulacro de prueba + Anatomia 1 · Q4: Sistema Muscular",
-    "c": "Bonus (palier 3 sur 4) : ton plancher d’étude du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Veille de « Biología Celular y Genética Humana · Simulacro de prueba + Anatomia 1 · Q4: Sistema Muscular » : documents et matériel prêts, protocole ou programme relu, trois questions écrites, tenue et trajet préparés. Coucher à l'heure."
+    "c": "Veille de « Biología Celular y Genética Humana · Simulacro de prueba + Anatomia 1 · Q4: Sistema Muscular » : documents et matériel prêts, protocole ou programme relu, trois questions écrites, tenue et trajet préparés. Coucher à l'heure."
    },
    {
     "h": "19:10",
@@ -969,7 +959,7 @@
    ]
   },
   "cible": {
-   "rev": 265,
+   "rev": 331,
    "proj": 0,
    "es": 0
   },
@@ -984,7 +974,7 @@
    {
     "h": "05:30",
     "l": "Anki matinal",
-    "c": "📚 Biología 2 (suite) — Palier 3 sur 4 — ton plancher du jour : 3 h 37 au minuteur, jusqu’à 13:25 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 8 sur 24 : 3 temas finis aujourd’hui. Le cuestionario 4 d’Anatomía est à 17:30 : un dernier passage ce matin. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : la suite de Biología 2 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Epidemiología 7 (fin) — Rattrapage, jour 8 sur 16 : 5 temas finis aujourd’hui, 6 h 35 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. Le cuestionario 4 d’Anatomía est à 17:30 : un dernier passage ce matin. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:20 : la fin d’Epidemiología 7. 06:20 → 06:30 : marge, tes cartes du jour dans Anki. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:30",
@@ -999,32 +989,22 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Biología 2 (fin) · Cuestionario 4 d’Anatomía — 07:20 → 07:30 : la fin de Biología 2. 07:30 → 08:15 : Cuestionario 4 d’Anatomía · celui de cet après-midi : dernier passage, tes cartes de T7 à T9. 08:15 → 08:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Cuestionario 4 d’Anatomía — 07:20 → 08:05 : Cuestionario 4 d’Anatomía · celui de cet après-midi : dernier passage, tes cartes de T7 à T9. 08:05 → 08:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Antropología 2 · Anatomía 2.1 I — 08:20 → 09:00 : Antropología 2 · Los modelos asistenciales, version courte. 09:00 → 10:05 : Anatomía 2.1 I · Fisiología de la sangre I (la suite au bloc suivant)."
-   },
-   {
-    "h": "10:05",
-    "l": "Collation combat",
-    "c": "Une banane, et 2 galettes de riz avec 15 g de Nutella : du glucide qui passe vite et rien de lourd, 25 minutes avant le tatami. Le shake de récup t'attend au retour. Remplis la gourde. Aujourd'hui, l'eau monte à 3,5 à 4 L."
+    "c": "📚 Biología 7 · Antropología 7 — 08:20 → 09:35 : Biología 7 · El núcleo interfásico. 09:35 → 10:10 : Antropología 7 · El Renacimiento, version courte. 10:10 → 10:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "10:20",
-    "l": "Trajet club",
-    "c": "Dix minutes à pied. Dans le sac : kimono ou short, protège-dents, gourde pleine, serviette. Ongles des mains et des pieds courts."
+    "l": "Question ouverte ou autre",
+    "c": "📚 Anatomía 3.1 (epitelial) — 10:20 → 11:20 : Anatomía 3.1 (epitelial) · Tejido epitelial (la suite au bloc suivant)."
    },
    {
-    "h": "10:30",
-    "l": "🥋 JJB",
-    "c": "1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
-   },
-   {
-    "h": "12:00",
-    "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de mardi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "h": "11:20",
+    "l": "Projets perso 3",
+    "c": "📚 Anatomía 3.1 (epitelial) (fin) · Epidemiología 8 — 11:20 → 11:35 : la fin d’Anatomía 3.1 (epitelial). 11:35 → 12:20 : Epidemiología 8 · Estudios de casos y controles (la suite au bloc suivant)."
    },
    {
     "h": "12:20",
@@ -1039,7 +1019,7 @@
    {
     "h": "13:00",
     "l": "Approfondir",
-    "c": "📚 Anatomía 2.1 I (fin) — 13:00 → 13:25 : la fin d’Anatomía 2.1 I. Bonus, au-delà du plancher : 13:25 → 14:00 : Epidemiología 3 · Demografía dinámica (à continuer)."
+    "c": "📚 Epidemiología 8 (fin) · Biología 8 — 13:00 → 13:30 : la fin d’Epidemiología 8. 13:30 → 14:00 : Biología 8 · Mitosis (la suite demain matin)."
    },
    {
     "h": "14:00",
@@ -1074,7 +1054,7 @@
    {
     "h": "20:25",
     "l": "Clore le cours du jour",
-    "c": "Bonus (palier 3 sur 4) : ton plancher d’étude du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
+    "c": "Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
    },
    {
     "h": "20:45",
@@ -1474,7 +1454,7 @@
    ]
   },
   "cible": {
-   "rev": 217,
+   "rev": 395,
    "proj": 0,
    "es": 0
   },
@@ -1489,7 +1469,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Actividad 3 d’Antropología — Palier 3 sur 4 — ton plancher du jour : 3 h 25 au minuteur, jusqu’à 11:50 ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour 9 sur 24 : 1 tema fini aujourd’hui. L’actividad 3 d’Antropología (10 %) se rend avant demain. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : Actividad 3 d’Antropología · les casos éticos (10 %), à rendre avant demain sur Canvas. Déjà rendue : prends le tema suivant (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Biología 8 (fin) — Rattrapage, jour 9 sur 16 : 3 temas finis aujourd’hui, 4 h 16 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. L’actividad 3 d’Antropología (10 %) se rend avant demain. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : la fin de Biología 8. 06:30 → 06:40 : marge, tes cartes du jour dans Anki. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:40",
@@ -1519,17 +1499,17 @@
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "📚 Actividad 3 d’Antropología (fin) · Epidemiología 3 — 09:00 → 09:05 : la fin d’Actividad 3 d’Antropología. 09:05 → 10:00 : Epidemiología 3 · Demografía dinámica (la suite au bloc suivant)."
+    "c": "📚 Actividad 3 d’Antropología — 09:00 → 10:00 : Actividad 3 d’Antropología · les casos éticos (10 %), à rendre avant demain sur Canvas. Déjà rendue : prends le tema suivant."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Epidemiología 3 (fin) · Biología 3 — 10:00 → 10:35 : la fin d’Epidemiología 3. 10:35 → 11:20 : Biología 3 · Citoesqueleto (la suite au bloc suivant)."
+    "c": "📚 Antropología 8 · Anatomía 3.2 — 10:00 → 10:35 : Antropología 8 · El siglo XVIII, version courte. 10:35 → 11:20 : Anatomía 3.2 · Tejido conjuntivo (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Projets perso 3",
-    "c": "📚 Biología 3 (suite) — 11:20 → 11:50 : la suite de Biología 3 (la fin demain matin, ou tout de suite en bonus). Bonus, au-delà du plancher : 11:50 → 12:05 : la fin de Biología 3. 12:05 → 12:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 3.2 (fin) · Epidemiología 9 — 11:20 → 11:50 : la fin d’Anatomía 3.2. 11:50 → 12:20 : Epidemiología 9 · Estudios de morbilidad y mortalidad (la suite demain matin)."
    },
    {
     "h": "12:20",
@@ -1579,7 +1559,7 @@
    {
     "h": "20:25",
     "l": "Clore le cours du jour",
-    "c": "Bonus (palier 3 sur 4) : ton plancher d’étude du jour est déjà fait plus tôt. Si tu fais ce bloc, il compte. Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
+    "c": "Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
    },
    {
     "h": "20:45",
@@ -1938,7 +1918,7 @@
    ]
   },
   "cible": {
-   "rev": 205,
+   "rev": 256,
    "proj": 0,
    "es": 0
   },
@@ -1968,32 +1948,22 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Biología 3 (fin) · Antropología 3 — Rattrapage, jour 10 sur 24 : 3 temas finis aujourd’hui, 2 h 46 au minuteur. 07:20 → 07:35 : Anki, les cartes des jours d’avant. 07:35 → 07:50 : la fin de Biología 3. 07:50 → 08:20 : Antropología 3 · La ética profesional, version courte (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Epidemiología 9 (fin) — Rattrapage, jour 10 sur 16 : 4 temas finis aujourd’hui, 4 h 50 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. 07:20 → 07:35 : Anki, les cartes des jours d’avant. 07:35 → 08:20 : la fin d’Epidemiología 9. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Antropología 3 (fin) · Anatomía 2.1 II — 08:20 → 08:30 : la fin d’Antropología 3. 08:30 → 10:00 : Anatomía 2.1 II · Fisiología de la sangre II. 10:00 → 10:05 : marge, tes cartes du jour dans Anki."
-   },
-   {
-    "h": "10:05",
-    "l": "Collation combat",
-    "c": "Une banane, et 2 galettes de riz avec 15 g de Nutella : du glucide qui passe vite et rien de lourd, 25 minutes avant le tatami. Le shake de récup t'attend au retour. Remplis la gourde. Aujourd'hui, l'eau monte à 3,5 à 4 L."
+    "c": "📚 Biología 9 · Antropología 9 — 08:20 → 09:35 : Biología 9 · Meiosis. 09:35 → 10:10 : Antropología 9 · El siglo XIX, version courte. 10:10 → 10:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "10:20",
-    "l": "Trajet club",
-    "c": "Dix minutes à pied. Dans le sac : kimono ou short, protège-dents, gourde pleine, serviette. Ongles des mains et des pieds courts."
+    "l": "Question ouverte ou autre",
+    "c": "📚 Anatomía 4 I — 10:20 → 11:20 : Anatomía 4 I · Piel I (la suite au bloc suivant)."
    },
    {
-    "h": "10:30",
-    "l": "🥋 JJB",
-    "c": "1 h 30 de JJB. Protège-dents. Tape tôt sur une clé ou un étranglement : un débutant qui attend se blesse. Bois entre les rounds — aujourd'hui, 3,5 à 4 L d'eau sur la journée. Pose des questions en espagnol : c'est aussi de l'immersion."
-   },
-   {
-    "h": "12:00",
-    "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de jeudi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "h": "11:20",
+    "l": "Projets perso 3",
+    "c": "📚 Anatomía 4 I (fin) · Epidemiología 10 — 11:20 → 11:35 : la fin d’Anatomía 4 I. 11:35 → 12:20 : Epidemiología 10 · Estudios de cohortes (la suite demain matin)."
    },
    {
     "h": "12:20",
@@ -2423,7 +2393,7 @@
    ]
   },
   "cible": {
-   "rev": 166,
+   "rev": 290,
    "proj": 0,
    "es": 0
   },
@@ -2438,7 +2408,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 4 — Rattrapage, jour 11 sur 24 : 4 temas finis aujourd’hui, 5 h 24 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : Epidemiología 4 · Sistemas de información sanitaria (la suite au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Epidemiología 10 (fin) · Biología 10 — Rattrapage, jour 11 sur 16 : 5 temas finis aujourd’hui, 6 h 09 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:15 : la fin d’Epidemiología 10. 06:15 → 06:40 : Biología 10 · Aspectos generales de la genética humana (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:40",
@@ -2468,7 +2438,7 @@
    {
     "h": "09:00",
     "l": "Approfondir",
-    "c": "📚 Epidemiología 4 (fin) · Biología 4 — 09:00 → 09:35 : la fin d’Epidemiología 4. 09:35 → 11:05 : Biología 4 · Síntesis y degradación de proteínas. 11:05 → 11:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Biología 10 (fin) · Anatomía 4 II — 09:00 → 09:50 : la fin de Biología 10. 09:50 → 11:05 : Anatomía 4 II · Piel II. 11:05 → 11:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "11:20",
@@ -2493,12 +2463,12 @@
    {
     "h": "15:30",
     "l": "Rangement des courses",
-    "c": "La viande de la session du mardi va au congélateur tout de suite, crue : 800 g de poulet (mercredi à samedi, midi et soir), coupé en morceaux, à plat dans deux sacs congélation, la date dessus. Le reste de la viande au frigo, en bas : c'est celle de demain. Les surgelés au congélateur, puis le frais, puis le sec, puis les produits de salle de bain et de ménage à leur place. Les tickets dans Budget : la nourriture dans Nourriture, le reste dans Soin et santé ou Maison et ménage."
+    "c": "La viande de la session du mardi va au congélateur tout de suite, crue : 300 g de poulet (mercredi à samedi, midi et soir), coupé en morceaux, à plat dans deux sacs congélation, la date dessus. Le reste de la viande au frigo, en bas : c'est celle de demain. Les surgelés au congélateur, puis le frais, puis le sec, puis les produits de salle de bain et de ménage à leur place. Les tickets dans Budget : la nourriture dans Nourriture, le reste dans Soin et santé ou Maison et ménage."
    },
    {
     "h": "16:00",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Antropología 4 · Anatomía 2.2 — 16:00 → 16:40 : Antropología 4 · Paleodontología y paleopatologías, version courte. 16:40 → 17:00 : Anatomía 2.2 · Coagulación (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 11 — 16:00 → 17:00 : Epidemiología 11 · Ensayos clínicos (la suite au bloc suivant)."
    },
    {
     "h": "17:00",
@@ -2508,7 +2478,7 @@
    {
     "h": "18:00",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 2.2 (fin) · Epidemiología 5 — 18:00 → 19:10 : la fin d’Anatomía 2.2. 19:10 → 19:30 : Epidemiología 5 · Introducción a la estadística (la suite demain matin)."
+    "c": "📚 Epidemiología 11 (fin) · Biología 11 — 18:00 → 18:15 : la fin d’Epidemiología 11. 18:15 → 19:30 : Biología 11 · Herencia mendeliana."
    },
    {
     "h": "19:30",
@@ -2517,8 +2487,8 @@
    },
    {
     "h": "20:00",
-    "l": "Temps libre",
-    "c": "Libre."
+    "l": "Réexpliquer",
+    "c": "📚 Anatomía 5 — 20:00 → 20:45 : Anatomía 5 · Introducción a la anatomía (la suite demain matin)."
    },
    {
     "h": "20:45",
@@ -2901,7 +2871,7 @@
    ]
   },
   "cible": {
-   "rev": 324,
+   "rev": 369,
    "proj": 0,
    "es": 0
   },
@@ -2916,7 +2886,7 @@
    {
     "h": "05:30",
     "l": "Projets perso matinal",
-    "c": "📚 Epidemiología 5 (suite) — Rattrapage, jour 12 sur 24 : 4 temas finis aujourd’hui, 5 h 48 au minuteur. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : la suite d’Epidemiología 5 (la fin au bloc suivant). Protocole, 1 h 30 par tema : survol 10 min · partie par partie 45 min, IA fermée · « tema » dans le Projet Dentaire 20 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi, puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Anatomía 5 (fin) — Rattrapage, jour 12 sur 16 : 5 temas finis aujourd’hui, 6 h 48 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:15 : la fin d’Anatomía 5. 06:15 → 06:30 : marge, tes cartes du jour dans Anki. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:30",
@@ -2931,22 +2901,22 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 5 (fin) · Biología 5 — 07:20 → 07:45 : la fin d’Epidemiología 5. 07:45 → 08:20 : Biología 5 · Sistema de endomembranas (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 12 — 07:20 → 08:20 : Epidemiología 12 · Inmunización activa y pasiva (la suite au bloc suivant)."
    },
    {
     "h": "08:20",
     "l": "Anki 2",
-    "c": "📚 Biología 5 (fin) — 08:20 → 09:15 : la fin de Biología 5. 09:15 → 09:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Epidemiología 12 (fin) · Biología 12 — 08:20 → 08:35 : la fin d’Epidemiología 12. 08:35 → 09:20 : Biología 12 · Transmisión de caracteres mendelianos (la suite au bloc suivant)."
    },
    {
     "h": "09:20",
     "l": "Simulation dentaire",
-    "c": "📚 Antropología 5 · Anatomía 2.3 — 09:20 → 10:00 : Antropología 5 · La Antigüedad, version courte. 10:00 → 10:20 : Anatomía 2.3 · Tipos de sangre (la suite au bloc suivant)."
+    "c": "📚 Biología 12 (fin) · Anatomía 6.1 — 09:20 → 09:50 : la fin de Biología 12. 09:50 → 10:20 : Anatomía 6.1 · Sistema esquelético I (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 2.3 (suite) — 10:20 → 11:20 : la suite d’Anatomía 2.3 (la fin au bloc suivant)."
+    "c": "📚 Anatomía 6.1 (fin) — 10:20 → 11:05 : la fin d’Anatomía 6.1. 11:05 → 11:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "11:20",
@@ -2971,17 +2941,17 @@
    {
     "h": "14:30",
     "l": "🍲 Batch cooking de la semaine",
-    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Un livre papier pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
+    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 9 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Un livre papier pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
    },
    {
     "h": "16:30",
     "l": "🧽 Ménage — sols, salle de bain, poussière",
-    "c": "À ton retour de la laverie (vers 16:30) : le lit refait avec la parure propre, puis aspirateur-serpillière dans tout l'appart, la salle de bain (la bonde de la douche débarrassée de ses cheveux), la poussière. Le linge propre plié et rangé. Puis l'entretien des deux machines, dix minutes. L'aspirateur-serpillière : le réservoir d'eau sale vidé et rincé, son cycle d'auto-nettoyage sur la base s'il en a un, la brosse-rouleau et le filtre sortis et mis à sécher à l'air, jamais rangés humides. Le robot : le bac vidé, ses brosses démêlées (les cheveux coupés aux ciseaux), le filtre tapoté contre la poubelle, sans le mouiller. Les brosses de douche en silicone : lavées au liquide vaisselle, puis dix minutes dans un bol d'eau chaude de la bouilloire, et suspendues pour sécher. Après chaque douche, rince-les et suspends-les. L'éponge de la cuisine changée. À la fin, sors la poubelle."
+    "c": "À ton retour de la laverie (vers 16:30) : le lit refait avec la parure propre, puis aspirateur-serpillière dans tout l'appart, la salle de bain (la bonde de la douche débarrassée de ses cheveux), la poussière. Le linge propre plié et rangé. Puis l'entretien des deux machines, dix minutes. L'aspirateur-serpillière : le réservoir d'eau sale vidé et rincé, son cycle d'auto-nettoyage sur la base s'il en a un, la brosse-rouleau et le filtre sortis et mis à sécher à l'air, jamais rangés humides. Le robot : le bac vidé, ses brosses démêlées (les cheveux coupés aux ciseaux), le filtre tapoté contre la poubelle, sans le mouiller. Si tu n'as pas de rechange d'avance, commande aujourd'hui un filtre pour le robot (le modèle est écrit sous l'appareil) : le changement est dans deux semaines, au ménage du 3 janvier. Les brosses de douche en silicone : lavées au liquide vaisselle, puis dix minutes dans un bol d'eau chaude de la bouilloire, et suspendues pour sécher. Après chaque douche, rince-les et suspends-les. L'éponge de la cuisine changée. À la fin, sors la poubelle."
    },
    {
     "h": "17:30",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 2.3 (fin) · Epidemiología 6 — 17:30 → 17:40 : la fin d’Anatomía 2.3. 17:40 → 19:00 : Epidemiología 6 · Medidas de asociación y contraste de hipótesis (la suite demain matin)."
+    "c": "📚 Epidemiología 13 — 17:30 → 18:45 : Epidemiología 13 · Enfermedades transmisibles. 18:45 → 19:00 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "19:00",
@@ -2995,8 +2965,8 @@
    },
    {
     "h": "19:40",
-    "l": "Temps libre",
-    "c": "Dix minutes pour la revue de la semaine : elle est dans la clôture de ce soir (tes chiffres, le livrable, trois questions). Cinq pour tes mails et tes factures, le reste est libre."
+    "l": "Lire",
+    "c": "📚 Biología 13 — 19:40 → 20:45 : Biología 13 · Polimorfismos genéticos (la suite demain matin)."
    },
    {
     "h": "20:45",
@@ -3558,7 +3528,7 @@
    ]
   },
   "cible": {
-   "rev": 348,
+   "rev": 408,
    "proj": 0,
    "es": 0
   },

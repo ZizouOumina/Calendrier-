@@ -187,7 +187,8 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
   const r = await fr.evaluate(() => ({
     recup: window.__bcCompoRepas('Récup combat', '2026-12-14', true).map(x => x.c + ' ' + x.q).join(', '),
     kcal: window.__bcMacrosRepas({name:'Récup combat'}, '2026-12-14'),
-    lun: window.__bcMacrosJour('2026-12-14').kcal, mar: window.__bcMacrosJour('2026-12-15').kcal,
+    /* 8 décembre au soir : pas de JJB du 10 décembre au 3 janvier -- le lundi de combat se lit le 4 janvier, le mardi le 5 */
+    lun: window.__bcMacrosJour('2027-01-04').kcal, mar: window.__bcMacrosJour('2027-01-05').kcal,
     avoine: window.__bcBesoinSemaine.avoine,
     habits: JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))('batcave-habits') || '[]'),
     snus: JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))('batcave-addictions') || '{}').snus
@@ -217,8 +218,9 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
 {
   /* Une Batcave d'avant : la pesee portait un cycle de deux semaines, le snus un depart ancien.
      18 novembre : le mardi soir du programme est le 24 (le club du mercredi 25).
-     19 novembre : pas de JJB avant le 2 decembre -- le mardi soir lu est le 15 decembre (le club du mercredi 16). */
-  const { ctx, page, fr } = await ouvrir('2026-12-15T20:50:00+01:00', {
+     19 novembre : pas de JJB avant le 2 decembre -- le mardi soir lu est le 15 decembre (le club du mercredi 16).
+     8 decembre au soir : pas de JJB du 10 decembre au 3 janvier -- le mardi soir lu est le 5 janvier (le club du mercredi 6). */
+  const { ctx, page, fr } = await ouvrir('2027-01-05T20:50:00+01:00', {
     'batcave-habits': [{id:'core-pesee-dim', label:'Pesée, à jeun', icon:'⚖️', jours:[0], cycleSemaines:2, ancre:'2026-10-04'}],
     'batcave-addictions': {snus:{start:'2026-09-01', record:4, log:[]}}
   });

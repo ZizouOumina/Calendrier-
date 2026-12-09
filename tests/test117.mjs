@@ -265,7 +265,12 @@ console.log('— le plan d\'argent : leur moyenne, des le samedi 14');
   ok(/CLK$/.test(a.ordre), 'le fil finit par les courses, la laverie, puis le balayage (' + a.ordre + ')');
   const dec = await fr.evaluate(() => { const a = window.__bcMoisArgent('2026-11-25'); return {cagnotte: a.cagnotte, env: a.lignes.find(l => /L’enveloppe/.test(l.action)) || null, ordre: a.lignes.map(l => l.cagnotte ? 'K' : l.courses ? 'C' : l.laverie ? 'L' : '.').join(''), bal: a.lignes[a.lignes.length - 1].montant, somme: a.lignes.slice(1).reduce((t, l) => t + l.montant, 0), fin: a.lignes[a.lignes.length - 1].solde}; });
   ok(dec.cagnotte === 100 && dec.env && dec.env.montant === 300 && /CK$/.test(dec.ordre) && !/L/.test(dec.ordre), 'du 25 novembre : 100 € a la cagnotte, une seule ligne « L\'enveloppe » de 300 € (courses, soin, menage, laverie), puis le balayage (' + dec.ordre + ')');
-  ok(pres(dec.bal, 61.51, 0.02) && pres(dec.somme, 700) && Math.abs(dec.fin) < 0.001, 'le 24 : 61,51 € balayes, plus ce qui reste de l\'enveloppe ; le compte finit a zero (' + dec.bal.toFixed(2) + ')');
+  /* 9 décembre, le sprint (« économiser 100 € ») : pas de JJB avant le lundi 4 janvier, l'abonnement de décembre (70 €,
+     le 5) ne se paie pas -- 61,51 + 70 = 131,51 € balayés le 24 */
+  ok(pres(dec.bal, 131.51, 0.02) && pres(dec.somme, 700) && Math.abs(dec.fin) < 0.001, 'le 24 : 131,51 € balayes (le club de décembre ne se paie pas), plus ce qui reste de l\'enveloppe ; le compte finit a zero (' + dec.bal.toFixed(2) + ')');
+  const club = await fr.evaluate(() => { const a = window.__bcMoisArgent('2026-11-25'), b = window.__bcMoisArgent('2026-12-25'); return {dec: a.lignes.find(l => /club/i.test(l.action)) || null, jan: b.lignes.find(l => /club/i.test(l.action)) || null}; });
+  ok(club.dec && club.dec.montant === 0 && /rien ce mois-ci/.test(club.dec.action) && /4 janvier/.test(club.dec.detail) && club.jan && club.jan.montant === 70 && /Paie le club/.test(club.jan.action),
+     'le fil le dit : « le club : rien ce mois-ci » jusqu\'au 24 décembre, puis 70 € le 5 janvier (' + (club.dec && club.dec.action) + ' · ' + (club.jan && club.jan.action + ' ' + club.jan.montant) + ')');
   ok(pres(a.somme, 700) && Math.abs(a.fin) < 0.001, 'le fil fait toujours 700 €, et le compte finit a zero');
   const sept = await fr.evaluate(() => { const a = window.__bcMoisArgent('2026-09-25'); return {soins: a.periode.soins, ligne: !!a.lignes.find(l => l.soins)}; });
   ok(sept.soins === 0 && !sept.ligne, 'avant le 14 novembre, rien n\'est compte (la liste n\'existait pas)');

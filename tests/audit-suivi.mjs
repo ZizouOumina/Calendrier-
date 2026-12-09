@@ -10,7 +10,7 @@ const note = m => { avert++; console.log('  ⚠     '+m); };
 
 /* 18 novembre : le jour 1 passe au jeudi 19. Les calculs d'un lundi se lisent au premier lundi du programme, le 23 ;
    le jour 1 lui-même (section 10) au jeudi 19. Avant : le lundi 16 (15 novembre), le lundi 14 septembre. */
-const JOUR = '2026-12-21';   /* lundi de JJB, dans le mois d'espagnol (19 novembre : pas de JJB avant le 2 decembre, et la semaine du 7 a un ferie). 8 decembre : la montee repart le mercredi 9 -- le lundi 14 est au palier 2 (1 h 56) ; le premier lundi a la grille entiere est le 21 */
+const JOUR = '2026-12-21';   /* lundi de JJB, dans le mois d'espagnol (19 novembre : pas de JJB avant le 2 decembre, et la semaine du 7 a un ferie). 8 decembre : la montee repart le mercredi 9 -- le lundi 14 est au palier 2 (1 h 56) ; le premier lundi a la grille entiere est le 21. 9 decembre, le sprint du rattrapage : toute l'etude compte, sans JJB jusqu'au 4 janvier -- la cible du lundi 21 est 5 h 16 */
 const JOUR1 = '2026-12-02';  /* mercredi, jour 1 du programme, de nouveau verrouille (30 novembre, « décale. » ; avant, le samedi 28 (« une derniere fois »), le mardi 24, le vendredi 20, le jeudi 19) */
 async function ouvrir(seed, quand){
   const ctx = await b.newContext({viewport:{width:1440,height:1200}, timezoneId:'Europe/Madrid', locale:'fr-FR'});
@@ -51,9 +51,9 @@ console.log('\n═══ 1. La minute de révision : entrée = sortie ═══'
   const t = await plan(fr);
   const m = ligneRev(t);
   ok(m && m.fait === '55 min', '55 min de révision → « ' + (m?m.fait:'?') + ' » affichées (55 min attendu)');
-  ok(m && m.cible === '3 h 13', 'cible du lundi : ' + (m?m.cible:'?') + ' (3 h 13 attendu)');
-  /* 193 − 55 = 138 min : la même phrase ne mélange plus heures décimales et heures-minutes */
-  ok(m && m.reste === '2 h 18', 'reste = cible − fait : ' + (m?m.reste:'?') + ' (2 h 18 attendu)');
+  ok(m && m.cible === '5 h 16', 'cible du lundi : ' + (m?m.cible:'?') + ' (5 h 16 attendu)');
+  /* 316 − 55 = 261 min : la même phrase ne mélange plus heures décimales et heures-minutes */
+  ok(m && m.reste === '4 h 21', 'reste = cible − fait : ' + (m?m.reste:'?') + ' (4 h 21 attendu)');
   await ctx.close();
 }
 
@@ -104,8 +104,8 @@ console.log('\n═══ 5. Le bloc « Cours » de la fac n\'est pas de la révi
   const {ctx, page, fr} = await ouvrir({});
   const t = await plan(fr);
   const cible = (ligneRev(t) || {}).cible || '';
-  /* 2 h de cours magistral en plus feraient 5 h 13 : la cible doit rester à 3 h 13 */
-  ok(cible === '3 h 13', 'cible = 3 h 13, les 17:30–19:30 de fac ne sont pas comptés (' + cible + ')');
+  /* 2 h de cours magistral en plus feraient 7 h 16 : la cible doit rester à 5 h 16 */
+  ok(cible === '5 h 16', 'cible = 5 h 16, les 17:30–19:30 de fac ne sont pas comptés (' + cible + ')');
   await ctx.close();
 }
 

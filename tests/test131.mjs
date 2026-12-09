@@ -215,7 +215,8 @@ console.log('\n== 5) Les consignes des blocs suivent la dose du jour ==');
   ok(m['2026-12-14'] && !/formules/.test(m['2026-12-14']), 'lundi 14 : le déjeuner ne parle pas encore des formules');
   ok(['2026-12-15', '2026-12-18', '2026-12-20', '2026-12-21'].every(i => m[i] && !/formules/.test(m[i])), 'les formules en pause : le déjeuner n\'en parle pas, ni le 15, ni le 18, ni le 20 (repas frais), ni le 21');
   const b13 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-13'), b20 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-20'), b27 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-27');
-  ok([b13, b20, b27].every(b => /\)\. Un livre papier pendant que ça tourne ; de retour/.test(b)), 'la laverie : un livre papier le 13, le 20 et le 27 (l\'espagnol en pause)');
+  /* 8 décembre au soir : le dimanche 27, il est au Luxembourg -- ni batch, ni laverie */
+  ok([b13, b20].every(b => /\)\. Un livre papier pendant que ça tourne ; de retour/.test(b)) && !/Un livre papier pendant que ça tourne/.test(b27 || ''), 'la laverie : un livre papier le 13 et le 20 (l\'espagnol en pause) ; le 27, au Luxembourg, pas de laverie');
   await ctx.close();
 }
 

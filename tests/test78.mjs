@@ -165,8 +165,10 @@ console.log('\n== 5) Les durées s\'écrivent en heures et minutes, jamais en di
      4 décembre : la montée repart le samedi 5, trois jours par palier -- le lundi 7 est le dernier jour du palier 1
      (40 %) : 3 h 13 x 0,4 = 1 h 17 au minuteur ; 55 min faites, il reste 22 min
      8 décembre : la montée repart le mercredi 9 -- le lundi 14 est le dernier jour du palier 2 (60 %) :
-     3 h 13 x 0,6 = 1 h 56 au minuteur ; 55 min faites, il reste 1 h 01 */
-  ok(/Révision — 55 min sur 1 h 56 — il reste 1 h 01/.test(ligne), 'plan : ' + ligne.trim());
+     3 h 13 x 0,6 = 1 h 56 au minuteur ; 55 min faites, il reste 1 h 01
+     8 décembre au soir, le sprint du rattrapage : toute l'étude compte dès le 9, la matinée du club (pas de JJB jusqu'au
+     3 janvier) et la soirée vont au travail -- 5 h 16 au minuteur ; 55 min faites, il reste 4 h 21 */
+  ok(/Révision — 55 min sur 5 h 16 — il reste 4 h 21/.test(ligne), 'plan : ' + ligne.trim());
   ok(!/\d,\dh|\d,\d h/.test(t + c + l), 'plus une seule durée en dixièmes d\'heure sur le tableau de bord');
   ok(/55 min/.test(c), 'cellule : ' + (c.match(/Révision[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();

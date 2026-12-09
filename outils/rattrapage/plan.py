@@ -43,6 +43,13 @@ plus vite possible ? ») : rien n'a été noté du 5 au 8 (sa sauvegarde du lund
 mercredi 2 ; la montée repart le mercredi 9 (CRESCENDO_DEBUT), trois jours par palier (la grille entière le vendredi 18),
 et le plan avec elle : DEBUT au mercredi 9. Anatomía 7 et 8 passent en tête le 9 (le cuestionario 4, T7 à T9, est le 16) ;
 Epidemiología 17 et Antropología 10, donnés avant le 5, sont dans la file au départ.
+
+9 décembre, 00:35 (« je rentre au luxembourg le 24 décembre et je veux avoir fini avant », puis « ok on fait les 4
+alors ») : le plan doit finir le mercredi 23. Quatre changements, tous dans la grille réelle que lit ce script : l'étude
+en entier dès le 9 (la Batcave ne coupe plus les blocs d'étude au palier : ETUDE_PLEINE_DES, plus de bonus), pas de JJB
+jusqu'au 3 janvier (ses matins de club deviennent des blocs d'étude : COMBAT_PAUSE_3), le temps libre du soir au
+rattrapage jusqu'au 23 (soireeRattrapage), et 1 h 15 par tema au lieu de 1 h 30 (35 min en Antropología). Avant : le
+vendredi 1er janvier au plancher, le mercredi 30 décembre avec tous les blocs d'école.
 """
 import copy, json, os, sys
 
@@ -76,10 +83,11 @@ EP = {'1': 'Concepto de salud y determinantes', '2': 'Demografía estática', '3
       '21': 'Enfermedades cardiovasculares y neurodegenerativas'}
 AT = {'1': 'Introducción a la Antropología', '2': 'Los modelos asistenciales', '3': 'La ética profesional', '4': 'Paleodontología y paleopatologías',
       '5': 'La Antigüedad', '6': 'La Edad Media', '7': 'El Renacimiento', '8': 'El siglo XVIII', '9': 'El siglo XIX', '10': 'El siglo XX'}
-def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').replace(' b', ' (epitelial)'), 'det': AN[k], 'min': 90, 'tema': True}
-def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': 90, 'tema': True}
-def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': 90, 'tema': True}
-def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', version courte', 'min': 40, 'tema': True}
+MIN_TEMA, MIN_COURT = 75, 35   # 9 décembre, 00:35 : 1 h 15 par tema (une lecture active, l'approfondissement en janvier) ; avant, 90 et 40
+def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').replace(' b', ' (epitelial)'), 'det': AN[k], 'min': MIN_TEMA, 'tema': True}
+def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': MIN_TEMA, 'tema': True}
+def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': MIN_TEMA, 'tema': True}
+def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', version courte', 'min': MIN_COURT, 'tema': True}
 def x(nom, det, m, jour=False): return {'nom': nom, 'det': det, 'min': m, 'tema': False, 'jour': jour}   # jour=True : pour une échéance du jour même, ne se reporte pas
 ANKI = lambda: x('Anki', 'les cartes des jours d’avant', 15)
 
@@ -117,6 +125,13 @@ E = [ep(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '1
 B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13']]
 T = [at(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9']]   # 7 à 9 : le cuestionario du vendredi 4 est passé, ils restent pour l'examen
 
+# 9 décembre, 00:35 : du 9 décembre au 24 janvier, les blocs d'espagnol vont à la boutique (ES_PAUSE dans la Batcave). Le
+# vendredi, « Español · escribir largo » (05:30) y devient « Projets perso matinal » -- le même nom que le bloc de projet
+# du dimanche matin, que le rattrapage prend depuis le 26 novembre. Celui du vendredi reste à la boutique.
+def hors_plan(iso, lab):
+    import datetime
+    return lab == 'Projets perso matinal' and datetime.date.fromisoformat(iso).weekday() == 4 and '2026-12-09' <= iso <= '2027-01-24'
+
 def allouer(blocs, a_faire, file, iso, segs):
     """Remplit les blocs (début, fin, libellé) avec a_faire puis la file ; a_faire et file sont consommés."""
     i, t0 = 0, 0
@@ -151,7 +166,7 @@ def construire():
     plan, finis, reste, paliers = {}, {}, None, {}
     for k, iso in enumerate(jours):
         file += ARRIVEES.get(iso, [])
-        lignes = [(mn(r[0]), mn(r[1]), r[2], (r[4] if len(r) > 4 else '')) for r in G[iso] if r[1]]
+        lignes = [(mn(r[0]), mn(r[1]), r[2], (r[4] if len(r) > 4 else '')) for r in G[iso] if r[1] and not hors_plan(iso, r[2])]
         en_palier = any(fp for _, _, _, fp in lignes)                           # un jour du crescendo : la Batcave a donné un plancher
         if en_palier and any(lab in PRIS and not fp for _, _, lab, fp in lignes):
             raise SystemExit('grilles.json : un bloc du plan sans plancher le %s (PRIS diffère entre grilles.mjs et plan.py ?)' % iso)
@@ -186,11 +201,21 @@ def numero_palier(iso):
     import datetime
     return (datetime.date.fromisoformat(iso) - datetime.date.fromisoformat(DEBUT)).days // PAS + 1
 
+JOURS_FR = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
+MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+def date_fr(iso):
+    import datetime
+    d = datetime.date.fromisoformat(iso)
+    return JOURS_FR[d.weekday()] + ' ' + ('1er' if d.day == 1 else str(d.day)) + ' ' + MOIS_FR[d.month - 1]
+
 def entrees(plan, finis, paliers):
     jours, out = sorted(plan), []
     for k, iso in enumerate(jours, 1):
         blocs, labs, lignes = plan[iso], list(plan[iso]), []
         pal = paliers.get(iso)
+        # 9 décembre, 00:35 : l'étude en entier dès le 9 -- un jour de palier sans bonus d'étude se dit comme un jour
+        # ordinaire (« la suite de la grille est du bonus » n'y a plus de sens)
+        if pal and not any(s.get('bonus') for lab in labs for s in blocs[lab]): pal = None
         plancher = [s for lab in labs for s in blocs[lab] if not s.get('bonus')]
         dernier = plancher[-1] if (pal and plancher) else None                 # le dernier morceau du plancher : sa suite est demain, ou en bonus
         def phrase(s, bi_):
@@ -226,7 +251,8 @@ def entrees(plan, finis, paliers):
                     phrases.append('Palier %d sur %d — ton plancher du jour : {MINUTEUR} au minuteur%s ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour %d sur %d : %s aujourd’hui.'
                                    % (numero_palier(iso), N_PALIERS, (', jusqu’à ' + hm(pal['fin'])) if pal.get('fin') else '', k, len(jours), faits))
                 else:
-                    phrases.append('Rattrapage, jour %d sur %d : %s aujourd’hui, {MINUTEUR} au minuteur.' % (k, len(jours), faits))
+                    phrases.append('Rattrapage, jour %d sur %d : %s aujourd’hui, {MINUTEUR} au minuteur.' % (k, len(jours), faits)
+                                   + (' Tous tes blocs d’étude comptent : le rattrapage finit le %s, avant le Luxembourg.' % date_fr(jours[-1]) if iso >= '2026-12-09' else ''))
                 if NOTE.get(iso): phrases.append(NOTE[iso])
             phrases += [phrase(s, bi_) for s in du_plancher]
             if en_bonus:

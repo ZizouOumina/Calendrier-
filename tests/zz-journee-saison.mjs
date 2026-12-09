@@ -50,12 +50,18 @@ function tombe(h, iso){
   /* 8 décembre, 23:45, « on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 » : ses trois cases ne tombent pas
      du 9 décembre au 24 janvier (le S2 commence le 25) -- la règle, réécrite ici à part */
   if (['core-es-conversacion', 'core-es-formulas', 'core-es-lectura'].includes(h.id) && iso >= '2026-12-09' && iso <= '2027-01-24') return false;
+  /* 9 décembre, 00:35, « je rentre au Luxembourg le 24 », « je reviens le 31 au matin » : du 25 au 30, il est chez sa famille --
+     les cases de l'appartement et « Nouvelles à la famille » ne tombent pas (la règle, réécrite ici à part) */
+  if (['core-menage', 'core-draps', 'core-entretien-semaine', 'core-entretien-mois', 'core-frigo', 'core-robot-filtre', 'core-famille'].includes(h.id) && iso > '2026-12-24' && iso < '2026-12-31') return false;
   const n = h.cycleSemaines > 1 ? h.cycleSemaines : (h.quinzaine ? 2 : 0);
   if (n < 2) return true;
   const a = h.ancre || (h.quinzaine ? '2026-10-04' : '2026-11-28');   /* PROGRAMME_DEBUT, le jour 1 (26 novembre : le samedi 28, verrouille) */
-  if (iso < a) return false;
-  const jrs = Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
-  return Math.floor(jrs / 7) % n === 0;
+  const cyc = d => { if (d < a) return false; const j = Math.round((Date.parse(d + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5); return Math.floor(j / 7) % n === 0; };
+  if (cyc(iso)) return true;
+  /* 9 décembre : une tâche rare tombée pendant le séjour au Luxembourg (le frigo du samedi 26, l'entretien du mois et le
+     filtre du robot du dimanche 27) revient au même jour de la semaine qui suit -- la règle, réécrite ici à part */
+  const avant = new Date(Date.parse(iso + 'T12:00:00Z') - 7 * 864e5).toISOString().slice(0, 10);
+  return ['core-menage', 'core-draps', 'core-entretien-semaine', 'core-entretien-mois', 'core-frigo', 'core-robot-filtre', 'core-famille'].includes(h.id) && avant > '2026-12-24' && avant < '2026-12-31' && cyc(avant);
 }
 const libelle = (h, dow) => (h.icon ? h.icon + ' ' : '') + h.label + (h.id === 'core-dhuhr' && dow === 5 ? ' · Jumu’ah' : '');
 /* 17 novembre, « et la 5 » : le jour où sa case mère tombe, l'entretien se range dans le ménage du dimanche et le linge rare

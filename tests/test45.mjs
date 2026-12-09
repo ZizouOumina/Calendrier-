@@ -42,7 +42,9 @@ console.log('\n== 108) Deux blocs de révision échus sans session : signalés, 
   const { ctx, page, fr } = await ouvrir(MERCREDI_MIDI);
   const t = await texte(fr, '#dash-plan');
   /* Regime combat (28 septembre) : le mercredi n'a plus qu'Anki 1 puis Étudier en avance 08:20 → 10:05 avant le JJB. */
-  ok(/Bloc manqué — 3 h 16 de révision non faites \(Anki matinal 05:30, Anki 1 07:20, Étudier en avance 08:20\)/.test(t), 'texte : « 3 h 16 de révision non faites » (le mercredi du mois d\'espagnol a son Anki matinal) — ' + ((t.match(/Bloc manqué[^\n]*/) || [''])[0]));
+  /* 8 decembre au soir, le sprint du rattrapage : toute l'etude compte (plus de palier), et sans JJB jusqu'au 3 janvier,
+     le mercredi garde « Question ouverte ou autre » de 10:20 a 11:20 -- quatre blocs echus a midi, 4 h 25 au minuteur. */
+  ok(/Bloc manqué — 4 h 25 de révision non faites \(Anki matinal 05:30, Anki 1 07:20, Étudier en avance 08:20, Question ouverte ou autre 10:20\)/.test(t), 'texte : « 4 h 25 de révision non faites » (le mercredi du sprint : Anki matinal, et la question ouverte à la place du JJB) — ' + ((t.match(/Bloc manqué[^\n]*/) || [''])[0]));
   ok(!/créneau libre/.test(t), 'mercredi : aucun créneau libre ≥ 45 min ne reste → pas de suggestion');
   ok(await fr.evaluate(() => !document.querySelector('[data-plan-manque-lancer]')), 'pas de bouton « Maintenant » sans créneau');
   ok(await fr.evaluate(() => !!document.querySelector('[data-plan-manque-demain]')), 'bouton « Demain » présent');
@@ -111,13 +113,15 @@ console.log('\n== 110) Pas de fausse alerte ==');
   const s = [bloc('2026-12-16','cours',90,'07:20')];   /* 1 h 30 sur Anki 1 + 2 : couverts ; le deficit restant tombe sur Étudier en avance */
   const { ctx, fr } = await ouvrir(MERCREDI_MIDI, {'batcave-sessions': s});
   const t = await texte(fr, '#dash-plan');
-  ok(/de révision non faites \(Anki matinal 05:30, Étudier en avance 08:20\)/.test(t) && !/Anki 1/.test(t), 'Anki 1 couvert ; il n\'est plus nommé (restent Anki matinal et Étudier en avance) — ' + ((t.match(/Bloc manqué[^\n]*/) || [''])[0]));
+  ok(/de révision non faites \(Anki matinal 05:30, Étudier en avance 08:20, Question ouverte ou autre 10:20\)/.test(t) && !/Anki 1/.test(t), 'Anki 1 couvert ; il n\'est plus nommé (restent Anki matinal, Étudier en avance et la question ouverte) — ' + ((t.match(/Bloc manqué[^\n]*/) || [''])[0]));
   await ctx.close();
 }
 
 console.log('\n== 111) Dimanche : créneau libre proposé, bouton « Maintenant » ==');
 {
-  const { ctx, fr } = await ouvrir('2026-12-13T12:00:00+01:00');
+  /* 8 decembre au soir, le sprint : du 9 au 23, la soiree est elle-meme du rattrapage (le dimanche 13, « Lire » a 19:40),
+     il n'y a plus de creneau libre a proposer. Le dimanche 3 janvier, revenu du Luxembourg, retrouve son temps libre. */
+  const { ctx, fr } = await ouvrir('2027-01-03T12:00:00+01:00');
   const t = await texte(fr, '#dash-plan');
   /* Regime combat : plus de course le dimanche, et 17:30-19:00 est un bloc de projets
      (pas un creneau de rattrapage). Le creneau propose est donc le temps libre du soir,

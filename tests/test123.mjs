@@ -44,7 +44,11 @@ console.log('\n== 1) L\'agenda ne sonne qu\'aux départs, à la clôture et au c
   ok(semaine.every(j => j.sonnent.length >= 2 && j.sonnent.length <= 5), 'de 2 à 5 moments par jour (au lieu de ' + Math.min(...semaine.map(j => j.n)) + ' à ' + Math.max(...semaine.map(j => j.n)) + ')');
   ok(semaine.every(j => j.sonnent.includes('Coucher 30') && j.sonnent.includes('Clôture du jour 0')), 'chaque jour : la clôture à son heure et le coucher 30 min avant');
   const lundi = semaine[0].sonnent, vendredi = semaine[4].sonnent;
-  ok(lundi.includes('Trajet salle 5') && lundi.includes('Trajet club 5') && lundi.includes('Trajet cours 5'), 'lundi : la salle, le club, les cours (' + lundi.join(', ') + ')');
+  /* 8 décembre au soir, le sprint : pas de JJB du 10 décembre au 3 janvier -- le lundi 14 a la salle et les cours, pas le
+     club ; le club sonne de nouveau le lundi 4 janvier, le premier tatami (un jour sans cours des vacances). */
+  ok(lundi.includes('Trajet salle 5') && lundi.includes('Trajet cours 5') && !lundi.includes('Trajet club 5'), 'lundi 14 : la salle et les cours, pas de club pendant le sprint (' + lundi.join(', ') + ')');
+  const l4 = await fr.evaluate(() => window.__bcRappels('2027-01-04').filter(x => x.rappel !== null).map(x => x.titre.replace('🦇 ', '') + ' ' + x.rappel));
+  ok(l4.includes('Trajet salle 5') && l4.includes('Trajet club 5'), 'lundi 4 janvier : la salle et le club, le premier tatami (' + l4.join(', ') + ')');
   ok(vendredi.includes('Trajet mosquée 5'), 'vendredi : la mosquée pour la Jumu’ah (' + vendredi.join(', ') + ')');
   const tous = await fr.evaluate(() => window.__bcRappels('2026-12-15'));
   ok(tous.every(b => b.rappelBase === b.rappel), 'la grille type et la grille du jour s\'accordent : le rappel peut aller sur la série');
