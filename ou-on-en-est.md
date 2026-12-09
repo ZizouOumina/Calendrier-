@@ -9,6 +9,8 @@
 >   trois blocs (Mendel ; ABO, Rh et STR ; arbres AR, AD, XR, mitochondrial et risques), les six pièges, un lexique
 >   français → espagnol. Lien dans l'événement de 13:00 (`9abq92s85gej1cs1sad2g9eve8`). L'épreuve, d'après le plan de
 >   trabajo : en groupe (4 au plus), en classe, questions courtes sur des cas, 15 % de la note.
+> **Levé à 14:04** (« je viens de me lever je fais comment ») : version courte. L'événement de 13:00 passe à
+>   14:15 → 14:40 (la copie modèle, puis les problèmes 11, 13 et 14), le sac à 14:40, départ 15:00.
 
 > ### Mercredi 9 décembre, 05:30 — « on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué au lit »
 > **Sa demande** : malade, au lit, pas de révision possible : tout commence jeudi. **Ce qui change** : le mercredi 9 est un
