@@ -26,7 +26,14 @@
 >   comptait une séance prévue les 26, 28, 29 et 31, au Luxembourg, où la grille n'a pas de salle — fin décembre, l'objectif
 >   serait passé en retard. `typeSportGrille` dit maintenant « Off » du vendredi 25 au jeudi 31 (le jeudi 24 garde sa salle,
 >   la matinée est encore à Alicante) : la cible de décembre est de 6 séances, celle de janvier de 15.
-> **Tests** : RESULTATS_TESTS
+> **Tests** : recalés sur le jour malade et le départ du jeudi 10 — test48, test64, test74, test75, test78, test81, test84,
+>   test85, test118 (le marqueur 8, le 9 sans bloc, et « 2 decies » : un jour malade retire ses 🦇 à venir), test120, test124,
+>   test129, test130, test131, zz-journee-saison ; puis, trouvés par la campagne : test41 (le palier 1 annoncé au jeudi 10),
+>   test83 (le 9 n'a plus de cours : 12 et 13 jours notés), test87 (le lundi 14, le bloc de 15:00 est « Approfondir »),
+>   test126 (le 9, seul jour de la saison sans grille). Campagne : 123 sur 123 (118 en cinq lots, 114 verts du premier
+>   coup, les quatre recalés verts ensuite ; test77 vert depuis le dossier servi ; test118, 129, 130, 131 verts à part,
+>   après le changement de la salle) ; les 19 `zz-*` sont des outils qui attendent leurs arguments, pas des tests.
+>   Audits : RESULTATS_AUDITS
 
 > ### Mercredi 9 décembre, 02:00 — « Et en terme de nettoyage etc j'ai rien à faire ajd. »
 > **Sa question** : le ménage du jour. **La réponse** : rien de gros — pas de ménage, de draps, de linge ni de balai (le
