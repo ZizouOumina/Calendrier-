@@ -1,5 +1,55 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 9 décembre, 00:35 — « je rentre au luxembourg le 24 decembre et je veux avoir fini avant » · « ok on fais les 4 »
+> **Ses mots, dans l'ordre** : « je fais comment pout rattraper le retard rapidement, je rentre au luxembourg le 24
+>   decembre et je veux avoir fini avant » ; puis, après les quatre leviers : « ok on fais les 4 alors cest mieux. je
+>   reviens le 31 decembre au matin. »
+> **Le calcul** : le plan du 8 (le plancher des paliers, 1 h 30 par tema) finissait le vendredi 1er janvier, le mercredi
+>   30 avec tous les blocs d'école. Pour finir avant l'avion, quatre leviers, pris tous les quatre : (1) toute l'étude
+>   compte dès le 9 (`ETUDE_PLEINE_DES`, `etudePleine`) : plus de plancher, les paliers ne règlent plus que les
+>   habitudes ; (2) pas de JJB du 10 décembre au 3 janvier (`COMBAT_PAUSE_3`) : 100 € gardés, le premier tatami le lundi
+>   4 janvier, avec la licence et janvier ; (3) 1 h 15 par tema, 35 min en Antropología et Documentación (`MIN_TEMA`,
+>   `MIN_COURT` ; survol 5 · partie par partie 40 · « tema » 15 · vérification 5 · cartes 10) ; (4) le « Temps libre »
+>   du soir au rattrapage jusqu'au 23 (`soireeRattrapage`), sauf celui du mardi qui porte le batch. La boutique garde
+>   ses blocs.
+> **Le rattrapage** (`outils/rattrapage/plan.py`, `RATTRAPAGE_TEMAS`) : 16 jours, 70 temas, fini le **jeudi 24 vers
+>   09:55** (« Anki 2 » porte la fin d'Epidemiología 21). Jalons : 3 le 9, 21 le dimanche 13, 51 le dimanche 20, 68 le
+>   mercredi 23 (9 h 14 au minuteur ce jour-là, le plus lourd), 70 le 24. La révision d'examen prend le bloc de 10:00 du
+>   24, puis tout, au Luxembourg aussi (Anatomía I, J-13 le 25).
+> **Le Luxembourg** (`SEJOUR_LUX`, du jeudi 24 au jeudi 31, `grilleLuxembourg`) : le 24, la matinée d'Alicante, à 13:00
+>   la valise et l'appartement, puis le voyage (l'heure de son vol décidera : à lui demander) ; du 25 au 30, ni salle, ni
+>   courses, ni batch, ni ménage (`LUX_CASES_EN_PAUSE`), les repas en famille, la prière du vendredi à l'heure de là-bas,
+>   le Docteur Majerus le mardi 29 à 08:00 ; le 31, la douche et le Skinoren avant de partir (05:30), l'étude à 10:00,
+>   les courses à 13:00, un petit batch à 14:30 (`BATCH_RETOUR`). Les tâches rares tombées pendant le séjour (le frigo
+>   du samedi 26, l'entretien du mois et le filtre du robot du dimanche 27) reviennent le samedi 2 et le dimanche 3
+>   (`habitVautLe`).
+> **L'argent** : `CLUB_MOIS_SANS` — l'abonnement de décembre ne s'écrit pas, la ligne déjà écrite sort une fois (drapeau
+>   `club-decembre-retire`, connu de la cohérence), « Ton mois » dit « Le club : rien ce mois-ci » ; la licence au 4
+>   janvier (`A_REGLER`). La semaine de référence de la liste de courses passe au 4 janvier (`BESOIN_SEMAINE`) : celle du
+>   14, sans combat, mettait les galettes et le Nutella à NaN.
+> **Agenda** : le mercredi 9 reposé à la main sur la Batcave (les blocs d'étude au nouveau découpage — Anatomía 7, 8,
+>   1.1, Epidemiología 1 —, « Le premier JJB est le lundi 4 janvier ») ; `GCAL_RECONSTRUCTION_TACHES` passe à 7 : à sa
+>   prochaine ouverture, la Batcave repose le jour par jour jusqu'au 24 janvier (le JJB des 11, 14, 16… sort).
+> **Le document du coach** : le sprint jusqu'au 24, le Luxembourg, le JJB au 4 janvier, « jamais zéro » à la place du
+>   plancher.
+> **Pages** : Ta semaine et Ta semaine type régénérées, Le plan machine (81 temas ≈ 87 h, les jalons, le club, le
+>   Luxembourg), Ta journée pas à pas, À quoi sert la Batcave.
+> **Tests** : recalés sur le sprint et le séjour : test45, test48, test50, test52 (415 événements : la douche du 31),
+>   test53, test55, test56, test59, test68, test78, test84, test87, test108, test109, test114, test115, test117, test118
+>   (la reconstruction 7), test119, test120 (« Ma journée » : 4 h 31, le premier JJB le 4 janvier), test123, test124
+>   (la révision d'examen du 24 au 4 janvier), test125, test129, test130 (réécrit : le séjour), test131 ; audit-suivi ;
+>   la saison simulée (les cases du Luxembourg ne tombent pas ; le frigo, l'entretien du mois et le filtre reviennent la
+>   semaine d'après).
+> **Vérifié** : la campagne, 123 sur 123 (cinq rouges au premier passage, repassés verts : le drapeau
+>   `club-decembre-retire` que la cohérence ne connaissait pas — un vrai défaut, corrigé dans la Batcave —, et le 31 qui
+>   compte un bloc de plus) ; contraste, audit, audit-cablage, verif-profonde, verif-pages : verts ; audit-suivi : vert
+>   (la cible du lundi 21 passe à 5 h 16 : toute l'étude, sans JJB) ; `_verif-reel-28` : aucun problème avec ses données
+>   réelles ; la Batcave ouverte avec sa sauvegarde du 7, le mercredi 9 à 05:25 : « toute ton étude compte : 4 h 31 »,
+>   aucune alerte, aucune bannière ; la saison simulée avec sa sauvegarde du 7, verte des deux côtés : A, du 9 décembre
+>   au 6 juin (180 jours, 3 226 cases) ; B, chaque jour ouvert comme aujourd'hui du 9 décembre au 24 janvier (47 jours).
+> **Publié** : la Batcave (version 227), Ta semaine, Ta semaine type, Le plan machine, Ta journée pas à pas, À quoi sert
+>   la Batcave.
+
 > ### Mardi 8 décembre, 23:45 — « on décale tout tout tout a demain » · « on abandonne l'appretissage de l'espagnol »
 > **Ses mots, dans l'ordre** : « on décale tout tout tout a demain, je dois faire quoi avant demain, je veux tout soit
 >   parfait pour avoir aucune excuse. donc nettoyage etc tu me dis. et demain premiere seance de sport et je vais
