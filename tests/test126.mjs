@@ -6,7 +6,9 @@
    3. Les soirs où la douche et les dents vont ensemble (examens de janvier…) : le bloc a enfin sa consigne.
    4. Toute la saison, du 28 novembre au 6 juin : chaque jour porte deux Skinoren et deux nettoyages.
    5. Le nettoyant dure deux fois moins : 5 semaines estimées, « matin et soir ».
-   6. « Ta journée, pas à pas » dit la même chose. */
+   6. « Ta journée, pas à pas » dit la même chose.
+   10 décembre : le Skinoren en pause depuis que son visage a gonflé le 9 (skinorenEnPause, test132) -- la routine
+   ci-dessus vaut jusqu'au mardi 8 ; dès le jeudi 10, chaque douche garde le nettoyant et dit « Pas de Skinoren ». */
 import { chromium } from 'playwright';
 import fs from 'fs';
 const URL = 'http://127.0.0.1:8199/host.html';
@@ -62,7 +64,8 @@ console.log('\n== 3) Les soirs où la douche et les dents vont ensemble ==');
     return {bloc: b || null, consigne: b ? window.__bcConsigne(b[1], d.getDay(), iso, b[0]) : null};
   });
   ok(r.bloc && r.bloc[0] === '21:25', 'le lundi 11 janvier (Epidemiología le matin), la grille garde « Douche + brossage de dents » à 21:25');
-  ok(r.consigne && /le visage au nettoyant, à la main/.test(r.consigne) && /puis le Skinoren, comme le matin/.test(r.consigne), 'et le bloc porte sa consigne : le nettoyant, puis le Skinoren (' + (r.consigne || 'aucune').slice(0, 90) + '…)');
+  /* 10 décembre : le Skinoren en pause -- le nettoyant, les dents, puis « Pas de Skinoren » */
+  ok(r.consigne && /le visage au nettoyant, à la main/.test(r.consigne) && /Les dents, deux minutes, et le fil dentaire\. Pas de Skinoren : il est en pause/.test(r.consigne) && !/puis le Skinoren, comme le matin/.test(r.consigne), 'et le bloc porte sa consigne : le nettoyant, puis « Pas de Skinoren » (la pause du 10 décembre) (' + (r.consigne || 'aucune').slice(-120) + ')');
   ok(r.consigne && /La clôture du jour dans la Batcave/.test(r.consigne) && /Les dents, deux minutes, et le fil dentaire/.test(r.consigne), 'avec la clôture et les dents');
 }
 
@@ -75,14 +78,16 @@ console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour
       /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille du tout, donc ni douche ni Skinoren */
       if(!g.length){ vides.push(iso); continue; }
       const txt = g.filter(b => /ouche/.test(b[1])).map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
-      const sk = (txt.match(/Skinoren/g) || []).length, nett = (txt.match(/nettoyant/g) || []).length;
+      const sk = (txt.match(/Skinoren/g) || []).length, nett = (txt.match(/nettoyant/g) || []).length, pause = (txt.match(/Pas de Skinoren/g) || []).length;
       g.filter(b => /ouche/.test(b[1])).forEach(b => { vus[b[1]] = (vus[b[1]] || 0) + 1; });
-      if(sk < 2 || nett < 2 || /là où tu as des boutons/.test(txt)) faux.push(iso + ' (' + sk + ' Skinoren, ' + nett + ' nettoyant)');
+      /* 10 décembre : avant la pause, deux Skinoren ; dès le jeudi 10, deux « Pas de Skinoren » et plus aucune crème */
+      if(iso < '2026-12-10'){ if(sk < 2 || pause || nett < 2 || /là où tu as des boutons/.test(txt)) faux.push(iso + ' (' + sk + ' Skinoren, ' + nett + ' nettoyant)'); }
+      else if(pause < 2 || nett < 2 || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(txt)) faux.push(iso + ' (' + pause + ' « Pas de Skinoren », ' + nett + ' nettoyant)');
     }
     return {faux, vus, vides};
   });
   ok(JSON.stringify(r.vides) === '["2026-12-09"]', 'un seul jour sans grille sur la saison : le mercredi 9 décembre, malade (' + JSON.stringify(r.vides) + ')');
-  ok(r.faux.length === 0, 'les 190 autres jours : chacun porte le Skinoren et le nettoyant, matin et soir' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
+  ok(r.faux.length === 0, 'les 190 autres jours : le nettoyant matin et soir ; le Skinoren matin et soir jusqu\'au 8 décembre, « Pas de Skinoren » matin et soir dès le 10 (la pause)' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
   console.log('     blocs de douche vus : ' + JSON.stringify(r.vus));
 }
 
@@ -100,8 +105,9 @@ await ctx.close();
 console.log('\n== 6) « Ta journée, pas à pas » dit la même chose ==');
 {
   const h = fs.readFileSync(new globalThis.URL('../prise-en-main.html', import.meta.url), 'utf8');
-  ok(/sur toutes les zones où tu fais des boutons, pas seulement sur les boutons : environ 2,5 cm de crème pour tout le visage\. Les mains lavées après\./.test(h), 'le matin : toutes les zones, 2,5 cm, les mains');
-  ok(/Douche tiède, dix minutes : le visage au nettoyant, à la main/.test(h) && /une seule fois par jour, le soir, jusqu'à ce que ça passe/.test(h), 'le soir : le nettoyant, la règle d\'irritation');
+  /* 10 décembre : le Skinoren en pause -- la page le dit, matin et soir */
+  ok(/le visage lavé avec ton nettoyant, à la main/.test(h) && /<b>Pas de Skinoren<\/b> : il est en pause depuis que ton visage a gonflé, le 9 décembre, jusqu'à ce qu'un médecin dise oui\./.test(h) && !/2,5 cm de crème/.test(h), 'le matin : le nettoyant, puis « Pas de Skinoren » (la pause)');
+  ok(/Douche tiède, dix minutes : le visage au nettoyant, à la main/.test(h) && /Pas de Skinoren, comme le matin : il est en pause jusqu'à l'avis d'un médecin\./.test(h) && !/une seule fois par jour, le soir/.test(h), 'le soir : le nettoyant, et « Pas de Skinoren »');
   ok(!/là où tu as des boutons/.test(h), 'plus de « là où tu as des boutons »');
 }
 
