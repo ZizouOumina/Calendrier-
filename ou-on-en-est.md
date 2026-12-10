@@ -1,5 +1,15 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 10 décembre, 14:22 — « Je peux prendre ou un rdv pour une prise de sang »
+> **Réponse** : Eurofins Análisis Clínicos, Av. Alfonso X El Sabio, 34 (près de la Plaza de los Luceros ; extractions
+>   du lundi au vendredi, 8:00-13:00 ; fermé du 24 au 29 décembre ; sa carte d'identité). L'« Estudio de la anemia »
+>   (hemograma, fer, ferritine), 49 € en ligne sur eurofins-megalab.com : un bon par mail, la « cita previa » sur le
+>   site, à jeun le matin (de l'eau oui, le petit-déjeuner après), les résultats en ligne en quelques jours, montrés au
+>   médecin. Gratuit mais plus long : le médecin du centro de salud la prescrit, elle se fait là-bas. Dua Clinic (Playa
+>   de San Juan) écartée : fermée du 11 au 25 décembre. Proposé : demain vendredi à 08:00 (sa matinée : Anki et
+>   l'étude chez lui de 07:20 à 12:20, le petit-déjeuner à 06:45 ce jour-là passe après).
+> **En attente** : le jour et l'heure de la prise de sang (dans l'agenda, hors Batcave : sans 🦇).
+
 > ### Jeudi 10 décembre, 13:59 — « Je veux des solutions ! »
 > **Réponse** : un médecin à Alicante cette semaine, sans attendre le Luxembourg. Le plus rapide : un dermatologue privé
 >   sur Doctoralia (« dermatólogo Alicante », 90 à 120 € la première visite, relevé sur Doctoralia et Top Doctors).
