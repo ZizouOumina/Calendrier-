@@ -224,10 +224,12 @@ console.log('\n== 334) Le rythme reste le bon après le 6 décembre ==');
 {
   /* Le bilan peau des douze semaines tombe un dimanche de photos : la consigne « photos du jour, comparees a ta
      premiere serie » a ses deux series. 15 novembre : le 14 fevrier (BILAN_PEAU_ISO), plus le 7. 24 novembre : le 21 fevrier.
-     30 novembre : le 28 février. */
+     30 novembre : le 28 février.
+     10 décembre : le Skinoren en pause depuis que son visage a gonflé (skinorenEnPause) -- les douze semaines ne vont
+     pas au bout, le 28 février garde ses photos et les envoie au médecin qui suit sa peau (test132). */
   const { ctx, fr } = await ouvrir('2027-02-28T08:00:00+01:00');
   const v = await fr.evaluate(() => ({ plan: document.getElementById('dash-plan').innerText, cases: (window.__bcJournee.rendre(), [...document.querySelectorAll('#mj-cases li label, #mj-routine li label')].map(x => x.textContent)) }));
-  ok(/Bilan peau des 12 semaines/.test(v.plan) && v.cases.some(t => /Photos/.test(t)), 'dimanche 28 février : le bilan peau, et les photos sont une case du jour');
+  ok(/Photos peau du jour[^]*montre-les au médecin qui suit ta peau/.test(v.plan) && !/Bilan peau des 12 semaines/.test(v.plan) && v.cases.some(t => /Photos/.test(t)), 'dimanche 28 février : les photos peau pour le médecin (Skinoren en pause), et les photos sont une case du jour');
   await ctx.close();
 }
 

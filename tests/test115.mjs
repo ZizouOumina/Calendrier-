@@ -274,16 +274,18 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
   /* 9 novembre : le traitement n'avait pas commencé ; il part du mardi 10, le bilan passe au dimanche 7 février 2027.
      15 novembre : le jour 1 au lundi 16, la premiere serie de photos le dimanche 22 -- le bilan au dimanche 14 fevrier.
      23 novembre : le jour 1 au mardi 24, la premiere serie de photos le dimanche 29 -- le bilan au dimanche 21 fevrier.
-     30 novembre : le jour 1 au mercredi 2 décembre, la première série de photos le dimanche 6 -- le bilan au dimanche 28 février. */
+     30 novembre : le jour 1 au mercredi 2 décembre, la première série de photos le dimanche 6 -- le bilan au dimanche 28 février.
+     10 décembre : le Skinoren en pause depuis que son visage a gonflé (skinorenEnPause) -- le 28 février garde ses
+     photos et les envoie au médecin qui suit sa peau (test132). */
   const { ctx, fr } = await ouvrir('2027-02-28T09:00:00+01:00');
   const plan = await fr.evaluate(() => document.getElementById('dash-plan').innerText);
-  ok(/Bilan peau des 12 semaines/.test(plan), 'dimanche 28 février : le plan du jour demande le bilan peau');
+  ok(/Photos peau du jour[^]*montre-les au médecin qui suit ta peau/.test(plan) && !/Bilan peau des 12 semaines/.test(plan), 'dimanche 28 février : le plan du jour demande les photos peau pour le médecin (Skinoren en pause)');
   await ctx.close();
 }
 for(const ancien of ['2027-02-14', '2027-02-21']){
   const { ctx, fr } = await ouvrir(ancien + 'T09:00:00+01:00');
   const plan = await fr.evaluate(() => document.getElementById('dash-plan').innerText);
-  ok(!/Bilan peau/.test(plan), 'et pas un autre dimanche, ni l\'ancien ' + (ancien === '2027-02-14' ? '14' : '21') + ' février');
+  ok(!/Bilan peau|Photos peau du jour/.test(plan), 'et pas un autre dimanche, ni l\'ancien ' + (ancien === '2027-02-14' ? '14' : '21') + ' février');
   await ctx.close();
 }
 
