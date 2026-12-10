@@ -1,5 +1,18 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 10 décembre, 20:14 — « donc combien? si je compte l'assurance » puis « j'ai 2 ans de permis au luxembourg »
+> **Calcul** (A 220 4MATIC, 39.282 €), par mois : le loyer affiché 314,16 € HTVA + 17 % de TVA ≈ 370 € ; l'assurance
+>   casco complète (omnium) + valeur à neuf ≈ 150 € (120 à 180 ; repère assurancesauto.lu, mai 2026 : casco complète
+>   jeune conducteur ≈ 102-112 €/mois pour une familiale de 25.000 €, ici une voiture de 39.000 € et 204 ch) ; l'essence
+>   ≈ 105 € (10.000 km/an, 7,5 l/100 km, ≈ 1,70 €/l) ; la vignette 126 €/an ≈ 10 € (162 × 0,6 × 1,3, formule ADA,
+>   trigger.lu) ; l'entretien et les pneus ≈ 40 €. **Total ≈ 675 €/mois, ≈ 8.100 €/an.**
+> **À savoir** : les 314 € supposent sûrement un acompte et une grosse dernière mensualité (non affichés) ; sans apport,
+>   un crédit sur 5 ans ≈ 730 €/mois, total ≈ 1.035 €/mois. Payée cash : ≈ 305 €/mois de frais, plus la perte de valeur
+>   (≈ 6.000 à 8.000 € la première année). Le bonus-malus luxembourgeois : départ au degré 11 (100 %), −1 degré par
+>   année sans accident, le degré 9 = 90 % ; le bonus suit le titulaire du contrat (sur le contrat des parents, il
+>   repart au degré 11). Avec 2 ans de permis, le supplément jeune conducteur reste compté. Le vrai prix : le
+>   simulateur Foyer en ligne et un devis Lalux ou AXA.
+
 > ### Jeudi 10 décembre, 15:41 — « https://www.mercedes-benz.lu/fr/passengercars/buy/new-car/product.html/MBE5FVAD7 est ce que cest une bonne offr? »
 > **La page** (lue en HTML) : A 220 4MATIC « 140 Years Edition », millésime 2027, en stock ; essence, 190 + 14 ch
 >   (204 ch système), 4 roues motrices, 8G-DCT, 7,2 l/100 km, 162 g/km ; AMG Line Premium, pack Night, jantes AMG 19"
