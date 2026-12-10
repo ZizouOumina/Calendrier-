@@ -1,5 +1,62 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 10 décembre, 13:59 — « Je veux des solutions ! »
+> **Réponse** : un médecin à Alicante cette semaine, sans attendre le Luxembourg. Le plus rapide : un dermatologue privé
+>   sur Doctoralia (« dermatólogo Alicante », 90 à 120 € la première visite, relevé sur Doctoralia et Top Doctors).
+>   Gratuit : le centro de salud, avec le côté « carte européenne » de sa carte CNS (la CNS : soins nécessaires pendant un
+>   séjour temporaire d'études, aux conditions des résidents). Encore gonflé : dès aujourd'hui. La phrase : « Tengo acné.
+>   Llevo un mes con Skinoren y no funciona, y el 9 de diciembre se me hinchó la cara después de ponérmelo. Además estoy
+>   muy pálido. » ; des gels plus forts ou des comprimés, et une prise de sang. Le gluant : le nettoyant matin et soir
+>   (plus gonflé), du papier matifiant en cours, aucune crème anti-boutons achetée seul (la peau vient de réagir). Le
+>   teint : vingt minutes dehors chaque jour, la prise de sang.
+> **Agenda** : le rappel de 19:35 (`74qkinq5n0gie2jgjsf98srb4g`) devient « 📞 Médecin pour la peau à Alicante : prendre
+>   rendez-vous » (Doctoralia, le centro de salud, la phrase ; le Luxembourg du 28 au 30 en dernier recours).
+> **En attente** : le jour et l'heure du rendez-vous (dans l'agenda, hors Batcave : sans 🦇).
+
+> ### Jeudi 10 décembre, 13:38 — « J'en ai marre d'être gluant. J'ai des boutons qui sortent. J'ai plein de boutons malgré le traitement et j'ai un teint super blanc »
+> **Réponse** : le gluant — depuis mercredi soir, le visage à l'eau seule (ma consigne, le temps du gonflement) : le
+>   nettoyant revient matin et soir dès que le visage n'est plus gonflé, rien de gras par-dessus, un mouchoir en papier
+>   tamponné en cours ; encore gonflé, l'eau seule et la pharmacie. Les boutons — plus de Skinoren tant qu'un médecin n'a
+>   pas dit oui ; les traitements sur ordonnance (gels, comprimés) chez un médecin, au Luxembourg le lundi 28, le mardi 29
+>   après l'ORL ou le mercredi 30 (carte CNS ; Doctena, ou sa famille), un dermatologue s'il trouve une place, sinon son
+>   généraliste ; la phrase à dire ; ne pas percer. Le teint — malade plusieurs jours, une nuit blanche, décembre :
+>   normal ; essoufflé, des vertiges ou le cœur qui bat vite : le dire au médecin (une prise de sang).
+> **La Batcave (v230)** : `skinorenEnPause` (`SKINOREN_PAUSE_DES` = jeudi 10, `SKINOREN_REPRISE` = null tant que le
+>   médecin n'a pas dit oui). Les trois douches (« Douche + préparation », « 🚿 Douche du soir », « Douche + brossage de
+>   dents », devenue une fonction) gardent le nettoyant et disent `SKINOREN_PAUSE_TXT` : « Pas de Skinoren : il est en
+>   pause depuis que ton visage a gonflé, le 9 décembre, jusqu'à ce qu'un médecin dise oui. Rien d'autre sur le
+>   visage. » ; le soir perd l'attente de cinq minutes, la règle d'irritation et « (Skinoren) ». Les courses :
+>   `articleDu` ne rend jamais le tube dû pendant la pause (le samedi 12 l'attendait) ; sa ligne garde sa place (les
+>   coches sont indexées par position) et dit « en pause depuis le 9 décembre (ton visage a gonflé) : rien à acheter
+>   avant l'avis du médecin ». Le budget garde son estimation (un autre traitement coûtera aussi). Le 28 février, le
+>   bilan des douze semaines devient « Photos peau du jour […] : montre-les au médecin qui suit ta peau. ».
+>   `GCAL_RECONSTRUCTION_TACHES` 9 : à la prochaine ouverture, le jour par jour jusqu'au 24 janvier repart (les douches).
+> **Pages** : le guide ré-extrait (les sept semaines, 92 consignes de douche ; seule autre différence, écartée : le
+>   samedi 2 janvier, l'extraction y voyait une « séance de référence », faute de maximums dans la sauvegarde du 7 — la
+>   consigne d'avant est gardée), ta-semaine, semaine-type, prise-en-main (le matin, le soir, le 28 février).
+> **Agenda** : « 📞 Médecin pour la peau : prendre rendez-vous (Luxembourg) » ce soir à 19:35
+>   (`74qkinq5n0gie2jgjsf98srb4g`, la phrase à dire, Doctena ou la famille) ; la douche de ce soir (20:45) et celles du
+>   vendredi 11 au dimanche 13 déjà au texte de la v230, mot pour mot (les soirs `47kddu7mrd0ndbogo28gjh6kns` du 10 au
+>   13 ; les matins `1qu6mm1do0fgt83sdoi9k96knk_20261211T053000Z`, `thi1lh09d4gbsubhvefajbntd8_20261212T071500Z`,
+>   `1qu6mm1do0fgt83sdoi9k96knk_20261213T053000Z`) — vérifié après la publication : jusqu'au dimanche, tout ce qui
+>   nomme le Skinoren dit « Pas de Skinoren ». Dès le lundi 14, les instances gardent l'ancien texte (« couche fine » le
+>   14 et le 15, vérifié) jusqu'à la première ouverture de la v230, qui les reconstruit : il lui est demandé de l'ouvrir
+>   une fois aujourd'hui.
+> **Tests** : test126 recalé (la saison : deux Skinoren jusqu'au 8, deux « Pas de Skinoren » dès le 10 ; le soir des
+>   examens de janvier ; la page) ; test132 (la pause : 92 douches du 10 décembre au 24 janvier, Luxembourg compris ;
+>   les courses du samedi 12 ; le 28 février ; « Ma journée » ; la page). La campagne complète (124 tests : les vingt
+>   premiers en série, le reste en trois lots parallèles) : 121 verts du premier coup ; trois attendaient l'ancien
+>   texte, recalés et verts — test101 et test115 (le 28 février : les photos pour le médecin, et aucun autre dimanche),
+>   test118 (la reconstruction 9 ; nouveau scénario 2 undecies : ouverte le 10 à 14:00, elle relit les 46 jours jusqu'au
+>   24 janvier, et ses 90 douches disent « Pas de Skinoren »). Saisons A et B (du 2 décembre au 6 juin, sauvegarde du 7,
+>   187 jours) : tout vert. Audits : les sept au vert (contraste AA sur les deux thèmes, les quatre gabarits, le
+>   câblage, la vérification profonde, le suivi, les pages, les données réelles du 2 décembre).
+> **À savoir** : la piscine garde « jamais chaude (Skinoren) » — une raison, pas un geste ; aucune séance de piscine
+>   d'ici au 24 janvier (aucun « (Skinoren) » dans les pages).
+> **Pour reprendre le Skinoren** (si le médecin dit oui) : `SKINOREN_REPRISE` = le jour de la reprise,
+>   `GCAL_RECONSTRUCTION_TACHES` + 1 (test118 suit), test132, test101 et test115 recalés, le guide ré-extrait,
+>   prise-en-main remise.
+
 > ### Mercredi 9 décembre, 19:13 — « J'ai le visage tout gonflé depuis que j'ai mis du skinoren c'est normal? »
 > **Réponse** : non. Le Skinoren pique, rougit, fait peler ; un visage qui gonfle peut être une allergie. Plus de
 >   Skinoren jusqu'à l'avis du pharmacien ou d'un médecin, eau froide (pas de chaleur), paracétamol plutôt qu'ibuprofène,
