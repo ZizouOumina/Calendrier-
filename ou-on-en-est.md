@@ -1,5 +1,16 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 10 décembre, 15:41 — « https://www.mercedes-benz.lu/fr/passengercars/buy/new-car/product.html/MBE5FVAD7 est ce que cest une bonne offr? »
+> **La page** (lue en HTML) : A 220 4MATIC « 140 Years Edition », millésime 2027, en stock ; essence, 190 + 14 ch
+>   (204 ch système), 4 roues motrices, 8G-DCT, 7,2 l/100 km, 162 g/km ; AMG Line Premium, pack Night, jantes AMG 19"
+>   (225/40 R19), packs hiver, visibilité, confort des sièges, stationnement (caméra de recul). Prix conseillé 39.282 €,
+>   prix barré 47.783 € (« action commerciale spéciale » sur une sélection du stock, « 3 promotions ») : −8.501 €, −18 % ;
+>   prix indicatif (note 4). Loyer financier 314,16 € HTVA (≈ 368 € TTC), conditions non affichées.
+> **Réponse** : bonne remise pour du neuf. À comparer : la même à 39.048 € sur le même site ; une A 200 AMG Line à
+>   31.219 € (6,2 l/100 km) ; une A 220 de 2025 d'occasion dès ≈ 29.000 € (AutoScout24 Luxembourg). À demander : les
+>   trois promotions, des pneus hiver (le 19" coûte cher), l'entretien ; l'Autofestival de fin janvier. S'il paie
+>   lui-même : l'assurance (jeune conducteur, 204 ch) et l'essence s'ajoutent.
+
 > ### Jeudi 10 décembre, 14:22 — « Je peux prendre ou un rdv pour une prise de sang »
 > **Réponse** : Eurofins Análisis Clínicos, Av. Alfonso X El Sabio, 34 (près de la Plaza de los Luceros ; extractions
 >   du lundi au vendredi, 8:00-13:00 ; fermé du 24 au 29 décembre ; sa carte d'identité). L'« Estudio de la anemia »
