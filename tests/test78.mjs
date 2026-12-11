@@ -236,11 +236,13 @@ console.log('\n== 7) Rattrapage unique après une absence ==');
      8 décembre : la montée repart le mercredi 9 -- du 2 au 8 rien n'était dû, ce ne sont pas des journées manquées ;
      retour le vendredi 11, les 9 et 10 sans clôture. */
   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9, sans grille, ne doit rien : ce n'est pas une
-     journée manquée. Retour le samedi 12, les 10 et 11 sans clôture. */
-  const {ctx, page, fr} = await ouvrir({'batcave-last-open':'2026-09-16'}, '2026-12-12T10:00:00+01:00');
+     journée manquée. Retour le samedi 12, les 10 et 11 sans clôture.
+     11 décembre : encore malade, « si je commence demain » -- la montée repart le samedi 12 : du 2 au 11, rien n'était dû.
+     Retour le lundi 14, les 12 et 13 sans clôture. */
+  const {ctx, page, fr} = await ouvrir({'batcave-last-open':'2026-09-16'}, '2026-12-14T10:00:00+01:00');
   const t = await plan(fr);
   const l = t.split('\n').filter(x=>/Absence —/.test(x))[0] || '';
-  ok(/2 journées sans clôture \(10 déc\., 11 déc\.\)/.test(l), 'un seul item pour toute l\'absence : ' + l.trim().slice(0, 90));
+  ok(/2 journées sans clôture \(12 déc\., 13 déc\.\)/.test(l), 'un seul item pour toute l\'absence : ' + l.trim().slice(0, 90));
   ok((t.match(/Absence —/g)||[]).length === 1, 'un seul, pas un par jour manqué');
   ok(/Rien n'a été rempli à ta place/.test(l), 'aucune donnée inventée à la place des jours manqués');
   await fr.evaluate(()=>document.querySelector('[data-plan-rattrapage]').click());

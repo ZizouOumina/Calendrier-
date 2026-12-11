@@ -108,14 +108,17 @@ console.log('\n== 3) À 12 jours et plus, la moyenne est ferme et le mot suit le
      18 novembre : jour 1 au jeudi 19 -- dix-sept notes jusqu'au lundi 7 decembre, treize jours de cours (du 19 au 7). */
   /* 30 novembre : jour 1 au mercredi 2 decembre -- treize jours de cours notes, du mercredi 2 au lundi 21 decembre (le 8, ferie) :
      dix-sept notes jusqu'au 21, dont le 8 et les deux d'avant le programme (le lundi 30 et le mardi 1er), plus le vendredi 27 */
-  const fin = '2026-12-21';   /* 26 novembre : jour 1 au samedi 28 -- treize jours de cours notes, du lundi 30 novembre au jeudi 17 decembre (le 8, ferie). */   /* 24 novembre : jour 1 au mardi 24 -- treize jours de cours notes, du mardi 24 au vendredi 11 decembre (le 8, ferie). */   /* 31 octobre : jour 1 au 1er novembre -- quinze jours de cours notes, du lundi 2 au vendredi 20. 15 octobre : seize notes jusqu'au 4 novembre, quatorze a partir du 16. 21 octobre : dix-sept notes jusqu'au vendredi 6, treize jours de cours a partir du 21 */
-  const { ctx, page, fr } = await ouvrir({'batcave-cours-suivi': notes(fin, 17, 3)}, '2026-12-21T21:00:00+01:00');
+  /* 11 decembre : encore malade, « si je commence demain » -- le vendredi 11 n'a plus de grille non plus. Lue le lundi 21, la
+     fenetre (1er → 21 decembre) n'a plus que onze jours de cours : la lecture passe au mardi 22, le dernier jour de cours. */
+  const fin = '2026-12-22';   /* 26 novembre : jour 1 au samedi 28 -- treize jours de cours notes, du lundi 30 novembre au jeudi 17 decembre (le 8, ferie). */   /* 24 novembre : jour 1 au mardi 24 -- treize jours de cours notes, du mardi 24 au vendredi 11 decembre (le 8, ferie). */   /* 31 octobre : jour 1 au 1er novembre -- quinze jours de cours notes, du lundi 2 au vendredi 20. 15 octobre : seize notes jusqu'au 4 novembre, quatorze a partir du 16. 21 octobre : dix-sept notes jusqu'au vendredi 6, treize jours de cours a partir du 21 */
+  const { ctx, page, fr } = await ouvrir({'batcave-cours-suivi': notes(fin, 17, 3)}, '2026-12-22T21:00:00+01:00');
   await etudes(fr, page);
   await fr.evaluate(() => { const t = document.getElementById('portes-toggle'); if(t) t.click(); });
   await page.waitForTimeout(300);
   const c = await carte(fr);
   /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille, donc plus de cours : sa note
-     ne compte pas. Douze jours de cours notés (du 2 au 21, sans le 8 ni le 9) : pile le plancher, et le chiffre est ferme. */
+     ne compte pas. Douze jours de cours notés (du 2 au 21, sans le 8 ni le 9) : pile le plancher, et le chiffre est ferme.
+     11 décembre : ni le vendredi 11 -- douze jours de cours notés du 2 au 22 (sans le 8, le 9 ni le 11). */
   ok(/3,00 \/ 3/.test(c.etat) && /12 jours de cours notés/.test(c.etat), 'douze 3 donnent 3,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
   ok(!/indicatif/.test(c.etat), 'à 12 jours, le plancher, plus de réserve');
   ok(/tu suis le fil/.test(c.etat), 'et le mot juste pour 3,00 : « tu suis le fil »');
@@ -134,8 +137,9 @@ console.log('\n== 4) Une note basse est dite sans détour, et renvoie à la lang
   await fr.evaluate(() => { const t = document.getElementById('portes-toggle'); if(t) t.click(); });
   await page.waitForTimeout(300);
   const c = await carte(fr);
-  /* 9 décembre, 05:30 : le mercredi 9, malade, n'a pas de cours -- treize jours de cours notés, du 2 au 22 (sans le 8 ni le 9) */
-  ok(/1,00 \/ 3/.test(c.etat) && /13 jours de cours notés/.test(c.etat), 'treize 1 donnent 1,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
+  /* 9 décembre, 05:30 : le mercredi 9, malade, n'a pas de cours -- treize jours de cours notés, du 2 au 22 (sans le 8 ni le 9).
+     11 décembre : le vendredi 11 non plus -- douze (sans le 8, le 9 ni le 11) */
+  ok(/1,00 \/ 3/.test(c.etat) && /12 jours de cours notés/.test(c.etat), 'douze 1 donnent 1,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
   ok(/perds le fil souvent/.test(c.etat), 'le mot ne ménage pas : « tu perds le fil souvent »');
   ok(/c’est la langue, pas la matière|c'est la langue, pas la matière/.test(c.etat),
      'et il nomme la cause probable plutôt que de laisser croire à un problème de matière');

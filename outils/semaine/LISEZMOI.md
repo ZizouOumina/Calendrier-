@@ -12,8 +12,18 @@ python3 outils/semaine/build_guide.py
 - Les mêmes jours sont écrits dans `batcave.html` (bloc `#journees-guide`) : c'est l'onglet « Ma journée » de la
   Batcave. Chaque jour y porte la grille d'où il a été écrit (`sig`) ; la Batcave prévient si la sienne a changé depuis.
   Après toute ré-extraction, relancer `build_guide.py` puis republier la Batcave.
-- Depuis le 9 décembre au matin (« on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué
-  au lit »), le guide commence le **jeudi 10 décembre** (`JOUR_1`) : c'est la montée par paliers qui repart (palier 1
+- Depuis le 11 décembre (« Tu penses j'ai le temps avant les examens de finir les cours. Si je commence demain. Parce
+  que là je suis malade »), le guide commence le **samedi 12 décembre** (`JOUR_1`, `PREMIERE_SALLE`,
+  `ETUDE_PLEINE_DES`) : encore malade, il n'a vécu ni le jeudi 10 ni le vendredi 11. Le vendredi 11 est un jour de
+  repos sans grille (`GRILLES_DATEES` : `malade`). La montée par paliers repart le samedi 12 : palier 1 jusqu'au lundi
+  14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, la grille entière le lundi 21. Le
+  rattrapage (`outils/rattrapage`, `DEBUT` au 12) remplit les blocs d'étude du samedi 12 au **samedi 26 décembre au
+  matin**, au Luxembourg (15 jours : 60 temas sur 70 le mercredi 23 au soir) ; le samedi 12 commence par sa part de
+  l'actividad 5 d'Antropología, puis Anatomía 7 à 9.2 (le Q4 du mercredi 16). La fin du rattrapage, dans la note du
+  palier, se lit dans la Batcave (`fin_rattrapage`, la dernière date de `RATTRAPAGE_TEMAS`), plus en dur. Le batch du
+  jeudi 10 (`BATCH_MERCREDI`) n'a pas bougé : samedi, ses dernières boîtes, s'il a été fait.
+- Avant, depuis le 9 décembre au matin (« on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué
+  au lit »), le guide commençait le **jeudi 10 décembre** (`JOUR_1`) : c'est la montée par paliers qui repart (palier 1
   du 10 au 12, palier 2 du 13 au 15, palier 3 du 16 au 18, la grille entière le samedi 19). Le mercredi 9 est un jour de
   repos, sans grille (`GRILLES_DATEES` dans la Batcave : `malade`). Le jour 1 de la Batcave ne bouge pas : il reste le
   mercredi 2 décembre (son verrou). `SEMAINES` part de la semaine du 7 décembre, dont il ne reste que jeudi → dimanche ;

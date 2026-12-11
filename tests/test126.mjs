@@ -75,7 +75,8 @@ console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour
     const faux = [], vus = {}, vides = [];
     for(let d = new Date('2026-11-28T12:00:00'); d <= new Date('2027-06-06T12:00:00'); d.setDate(d.getDate() + 1)){
       const iso = d.toISOString().slice(0, 10), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
-      /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille du tout, donc ni douche ni Skinoren */
+      /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille du tout, donc ni douche ni Skinoren.
+         11 décembre : encore malade (« si je commence demain ») -- le vendredi 11 non plus */
       if(!g.length){ vides.push(iso); continue; }
       const txt = g.filter(b => /ouche/.test(b[1])).map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
       const sk = (txt.match(/Skinoren/g) || []).length, nett = (txt.match(/nettoyant/g) || []).length, pause = (txt.match(/Pas de Skinoren/g) || []).length;
@@ -86,8 +87,8 @@ console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour
     }
     return {faux, vus, vides};
   });
-  ok(JSON.stringify(r.vides) === '["2026-12-09"]', 'un seul jour sans grille sur la saison : le mercredi 9 décembre, malade (' + JSON.stringify(r.vides) + ')');
-  ok(r.faux.length === 0, 'les 190 autres jours : le nettoyant matin et soir ; le Skinoren matin et soir jusqu\'au 8 décembre, « Pas de Skinoren » matin et soir dès le 10 (la pause)' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
+  ok(JSON.stringify(r.vides) === '["2026-12-09","2026-12-11"]', 'deux jours sans grille sur la saison : le mercredi 9 et le vendredi 11 décembre, malade (' + JSON.stringify(r.vides) + ')');
+  ok(r.faux.length === 0, 'les 189 autres jours : le nettoyant matin et soir ; le Skinoren matin et soir jusqu\'au 8 décembre, « Pas de Skinoren » matin et soir dès le 10 (la pause)' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
   console.log('     blocs de douche vus : ' + JSON.stringify(r.vus));
 }
 

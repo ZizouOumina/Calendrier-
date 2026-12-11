@@ -56,6 +56,13 @@ peux pas encore commencer a reviser ») : le mercredi 9 n'a plus de grille (un j
 (DEBUT). Ce qu'il demandait passe au 10 : ta part du jeu historique d'Antropología d'abord (actividad 5, avant le 15),
 puis Anatomía 7 et 8 (le cuestionario 4 est le 16) ; Epidemiología 17 et Antropología 10 entrent dans la file le 10. Le
 jeudi 10, la salle reprend à 07:00 et les courses et le batch prennent le bloc de 11:20 : son heure d'étude passe à 13:00.
+
+11 décembre, 10:06 (« Tu penses j'ai le temps avant les examens de finir les cours. Si je commence demain. Parce que là je
+suis malade. Wallah je stresse sa mère ») : rien n'a été coché le jeudi 10 (sa sauvegarde du 10 à 15:38), et le vendredi 11
+est un jour malade (sans grille). Le plan repart du samedi 12 (DEBUT) : ce que le jeudi demandait passe au samedi, en
+tête (l'actividad 5 d'Antropología, à rendre avant le 15 ; Anatomía 7 et 8, avec 9.1 et 9.2 : le cuestionario 4 est le 16) ;
+les temas qui arrivaient le 10 et le 11 entrent dans la file le 12. Deux jours de moins : la fin passe du jeudi 24 au
+samedi 26, au Luxembourg (60 temas le mercredi 23 au soir, 63 le 24 au matin) ; le premier examen est le jeudi 7 janvier.
 """
 import copy, json, os, sys
 
@@ -63,8 +70,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
 G = json.load(open(os.path.join(ICI, 'grilles.json'), encoding='utf-8'))
 
-DEBUT = '2026-12-10'          # le jeudi 10 décembre : la montée repart (le jour 1 reste le mercredi 2 ; avant : le 9, le 5, le 2, le 28 novembre)
-FILE_DES = '2026-12-10'       # la file dès le premier jour du plan
+DEBUT = '2026-12-12'          # le samedi 12 décembre : la montée repart (le jour 1 reste le mercredi 2 ; avant : le 10, le 9, le 5, le 2, le 28 novembre)
+FILE_DES = '2026-12-12'       # la file dès le premier jour du plan
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
         "Cartes d'erreurs de la semaine", 'Simulation dentaire', 'Réexpliquer', 'Projets perso 3', 'Projets perso matinal'}
 mn = lambda h: int(h[:2]) * 60 + int(h[3:])
@@ -99,9 +106,8 @@ ANKI = lambda: x('Anki', 'les cartes des jours d’avant', 15)
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
 FORCE = {
- '2026-12-10': [x('Actividad 5 d’Antropología', 'le jeu historique, en groupe (15 %, à rendre avant le 15) : ta part, et un message au groupe. Déjà faite : prends le tema suivant', 60),
-                an('7'), an('8')],   # 9 décembre, 05:30 : Anatomía 7 et 8, prévues le 9 (malade), passent au 10
- '2026-12-12': [an('9.1'), an('9.2')],
+ '2026-12-12': [x('Actividad 5 d’Antropología', 'le jeu historique, en groupe (15 %, à rendre avant le 15) : ta part, et un message au groupe. Déjà faite : prends le tema suivant', 60),
+                an('7'), an('8'), an('9.1'), an('9.2')],   # 11 décembre : ce que le jeudi 10 demandait (rien fait, puis malade le 11) passe au samedi 12, en tête
  '2026-12-13': [x('Problemas de genética', 'ceux du séminaire du 1er, refaits sans regarder la correction : l’évaluation est mardi (15 %)', 60)],
  '2026-12-14': [x('Problemas de genética', 'un dernier entraînement : trois problèmes, réponses courtes et justifiées, comme demain', 60)],
  '2026-12-15': [x('Cuestionario 4 d’Anatomía', 'celui de demain : T7 à T9 de tête sur une feuille, puis vérifiés dans le cours', 60)],
@@ -110,8 +116,7 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-10': 'Le palier 1 commence ce matin. D’abord ta part du jeu historique d’Antropología (actividad 5, 15 %, à rendre avant le 15), puis Anatomía 7 et 8 : le cuestionario 4 (T7 à T9) est mercredi prochain, le 16.',
- '2026-12-12': 'Anatomía 9.1 et 9.2, données mercredi et jeudi : le cuestionario 4 (T7 à T9) est mercredi.',
+ '2026-12-12': 'Le palier 1 commence ce matin. D’abord ta part du jeu historique d’Antropología (actividad 5, 15 %, à rendre avant le 15), puis Anatomía 7, 8, 9.1 et 9.2 : le cuestionario 4 (T7 à T9) est mercredi, le 16.',
  '2026-12-13': 'L’évaluation des problèmes de génétique (15 %) est mardi : une heure d’entraînement.',
  '2026-12-14': 'Demain, 15:30 : l’évaluation des problèmes de génétique. Un dernier entraînement.',
  '2026-12-15': 'Demain : le simulacro de Biología à 15:30 et le cuestionario 4 d’Anatomía à 17:30.',
@@ -120,8 +125,8 @@ NOTE = {
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours (Anatomía 7 à 9 sont dans FORCE)
 ARRIVEES = {
- '2026-12-10': [ep('17'), at('10'), bi('14')],              # Epidemiología 17 et Antropología 10, donnés avant le 5 : dans la file au départ
- '2026-12-11': [ep('19')], '2026-12-12': [ep('20')], '2026-12-18': [ep('21')],
+ '2026-12-12': [ep('17'), at('10'), bi('14'), ep('19'), ep('20')],   # 11 décembre : ceux du 10 et du 11 entrent avec ceux du 12, au départ
+ '2026-12-18': [ep('21')],
 }
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise
 A = [an(k) for k in ['1.1', '1.2', '2.1 I', '2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3',
@@ -257,7 +262,7 @@ def entrees(plan, finis, paliers):
                                    % (numero_palier(iso), N_PALIERS, (', jusqu’à ' + hm(pal['fin'])) if pal.get('fin') else '', k, len(jours), faits))
                 else:
                     phrases.append('Rattrapage, jour %d sur %d : %s aujourd’hui, {MINUTEUR} au minuteur.' % (k, len(jours), faits)
-                                   + (' Tous tes blocs d’étude comptent : le rattrapage finit le %s, avant le Luxembourg.' % date_fr(jours[-1]) if iso >= '2026-12-10' else ''))
+                                   + (' Tous tes blocs d’étude comptent : le rattrapage finit le %s, %s.' % (date_fr(jours[-1]), 'au Luxembourg' if jours[-1] > '2026-12-24' else 'avant le Luxembourg') if iso >= '2026-12-10' else ''))
                 if NOTE.get(iso): phrases.append(NOTE[iso])
             phrases += [phrase(s, bi_) for s in du_plancher]
             if en_bonus:

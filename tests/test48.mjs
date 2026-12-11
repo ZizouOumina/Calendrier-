@@ -31,8 +31,10 @@ const MI_SEPT = '2026-12-09T10:00:00+01:00';   /* 8 decembre : la montee repart 
 /* 9 decembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 n'a plus de grille (GRILLES_DATEES : malade) : le
    premier matin qui compte est celui du jeudi 10 ; MI_SEPT reste le 9 (le mois et ses objectifs se lisent pareil), et le 9 a
    10:00, rien n'est attendu */
-const PREMIER_MATIN = '2026-12-10T10:00:00+01:00';
-const SEMAINE2 = '2026-12-13T10:00:00+01:00';   /* 9 decembre, 05:30 : malade -- le palier 1 va du jeudi 10 au samedi 12 (salle facultative) : la premiere seance qui compte est celle du lundi 14 (pas de salle le dimanche), comptee a 21:00 ce jour-la ; le dimanche 13 a 10:00, aucune n'est encore attendue (le retard se lit le mardi 15) */   /* 8 decembre : la montee repart le mercredi 9 -- la salle est facultative jusqu'a la fin du palier 1 (vendredi 11) ; la premiere seance qui compte est celle du samedi 12 a 07:00 : le dimanche 13 a 10:00, elle etait prevue la veille et n'est pas faite, 10,2 % de la revision du mois ecoulee */   /* 4 decembre : la salle est facultative jusqu'a la fin du palier 1 (lundi 7) -- la premiere seance qui compte est celle du mardi 8 a 07:00 ; le mercredi 9 a 10:00, elle etait prevue la veille et n'est pas faite, 9,6 % de la revision du mois ecoulee */   /* 30 novembre : jour 1 au mercredi 2, la salle le jeudi 3 a 07:00 (la seance de reference) -- le vendredi 4 a 10:00, une seance prevue la veille et pas faite, 8 % de la revision du mois ecoulee (le mercredi 2 est off en salle : le jeudi 3 a 10:00, la seance du jour ne compte pas avant 21:00, rien ne serait encore « prevu ») */   /* 26 novembre : jour 1 au samedi 28, la salle ce samedi a 07:00 (la seance de reference) -- le dimanche 29 a 10:00, une seance prevue la veille et pas faite, 52 % de la periode (28-30 novembre) ecoulee */   /* 24 novembre : jour 1 au mardi 24, la salle le mardi 24, le jeudi 26 et le samedi 28 a 07:00 -- le dimanche 29 a 10:00, trois seances prevues et pas faites */   /* 19 novembre : jour 1 au vendredi 20, la salle le samedi 21 a 07:00 -- le dimanche 22 a 10:00, une seance prevue la veille et pas faite */   /* 11 novembre : neuf jours de programme depuis le jeudi 12, la muscu depuis le lundi 16 (trois seances passees) */   /* 31 octobre : le mercredi 11, dix jours de programme (la muscu depuis le lundi 2) */ //   /* une periode entamee : le mercredi 28, sept jours de programme (jour 1 au jeudi 22 depuis le 21 octobre ; la muscu depuis le lundi 26, deux seances passees) */
+/* 11 decembre : encore malade, « si je commence demain » -- le jeudi 10 (rien de fait) passe avant le palier 1, le vendredi 11
+   est sans grille : le premier matin qui compte est celui du samedi 12 */
+const PREMIER_MATIN = '2026-12-12T10:00:00+01:00';
+const SEMAINE2 = '2026-12-13T10:00:00+01:00';   /* 11 decembre : encore malade -- le palier 1 va du samedi 12 au lundi 14 (salle facultative) : la premiere seance qui compte est celle du mardi 15, comptee a 21:00 ce jour-la ; le dimanche 13 a 10:00, aucune n'est attendue (le retard se lit le mercredi 16) */   /* 9 decembre, 05:30 : malade -- le palier 1 va du jeudi 10 au samedi 12 (salle facultative) : la premiere seance qui compte est celle du lundi 14 (pas de salle le dimanche), comptee a 21:00 ce jour-la ; le dimanche 13 a 10:00, aucune n'est encore attendue (le retard se lit le mardi 15) */   /* 8 decembre : la montee repart le mercredi 9 -- la salle est facultative jusqu'a la fin du palier 1 (vendredi 11) ; la premiere seance qui compte est celle du samedi 12 a 07:00 : le dimanche 13 a 10:00, elle etait prevue la veille et n'est pas faite, 10,2 % de la revision du mois ecoulee */   /* 4 decembre : la salle est facultative jusqu'a la fin du palier 1 (lundi 7) -- la premiere seance qui compte est celle du mardi 8 a 07:00 ; le mercredi 9 a 10:00, elle etait prevue la veille et n'est pas faite, 9,6 % de la revision du mois ecoulee */   /* 30 novembre : jour 1 au mercredi 2, la salle le jeudi 3 a 07:00 (la seance de reference) -- le vendredi 4 a 10:00, une seance prevue la veille et pas faite, 8 % de la revision du mois ecoulee (le mercredi 2 est off en salle : le jeudi 3 a 10:00, la seance du jour ne compte pas avant 21:00, rien ne serait encore « prevu ») */   /* 26 novembre : jour 1 au samedi 28, la salle ce samedi a 07:00 (la seance de reference) -- le dimanche 29 a 10:00, une seance prevue la veille et pas faite, 52 % de la periode (28-30 novembre) ecoulee */   /* 24 novembre : jour 1 au mardi 24, la salle le mardi 24, le jeudi 26 et le samedi 28 a 07:00 -- le dimanche 29 a 10:00, trois seances prevues et pas faites */   /* 19 novembre : jour 1 au vendredi 20, la salle le samedi 21 a 07:00 -- le dimanche 22 a 10:00, une seance prevue la veille et pas faite */   /* 11 novembre : neuf jours de programme depuis le jeudi 12, la muscu depuis le lundi 16 (trois seances passees) */   /* 31 octobre : le mercredi 11, dix jours de programme (la muscu depuis le lundi 2) */ //   /* une periode entamee : le mercredi 28, sept jours de programme (jour 1 au jeudi 22 depuis le 21 octobre ; la muscu depuis le lundi 26, deux seances passees) */
 /* 30 novembre : le mois lu est decembre -- le reel doit y tomber, AVANT les heures de lecture : 4 h par matin (05:30-09:30)
    du mardi 1er (la veille, hors programme) au jeudi 3, soit 12 h ; les nuits des 1er, 2 et 3. Avant : 40 h du 1er au 10
    novembre, quand novembre portait le jour 1. */
@@ -115,8 +117,12 @@ console.log('\n== 112) Semis : un seul palier, le mois ==');
      9 decembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 n'a plus de grille (ses 216 min sortent) ; le
      jeudi 10 retrouve la salle a 07:00 et met les courses et le batch a 11:20, son heure d'etude passant a 13:00 (311 -> 256
      min) ; les lundis 14 et 21, le bloc boutique de 15:00 va au rattrapage (« Approfondir », 101 min chacun) : 7 546 - 216
-     - 55 + 101 + 101 = 7 477 min (du 10 au 31 : 256, 290, 369, 408, 417, 331…), x 0,89 = 110,9 h. */
-  ok(m9 && Math.abs(m9.cible - 110.9) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le jeudi 10 (soirées du rattrapage et Luxembourg compris, le mercredi 9 malade sans rien) : 110,9 h (' + (m9 && m9.cible) + ')');
+     - 55 + 101 + 101 = 7 477 min (du 10 au 31 : 256, 290, 369, 408, 417, 331…), x 0,89 = 110,9 h.
+     11 decembre : encore malade, « si je commence demain » -- le jeudi 10 (rien de fait) passe avant le palier 1 et le
+     vendredi 11 n'a plus de grille : leurs 256 et 290 min sortent ; le rattrapage, fini le samedi 26, prend aussi l'heure
+     de « Projets perso 3 » les 24 et 25 (55 min chacun) : 7 477 - 546 + 110 = 7 041 min (du 12 au 31 : 369, 408, 417,
+     331…), x 0,89 = 104,4 h. */
+  ok(m9 && Math.abs(m9.cible - 104.4) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (soirées du rattrapage et Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 104,4 h (' + (m9 && m9.cible) + ')');
   ok(m9 && m9.auto === true, 'la cible est marquée automatique : elle suivra la grille');
   ok(!o.liste.some(x => /exo:|snus|eau_moy|depenses_var/.test(x.metrique)),
      'ni niveaux, ni snus, ni eau, ni dépenses : ils ne sont plus semés du tout');
@@ -157,8 +163,11 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
        x 111,9 h = 2,8 h
        9 decembre, 05:30 : malade, « on commence tout jeudi » -- le premier matin qui compte est celui du jeudi 10 : a 10:00,
        Anki 1 (05:30-06:40, 58 min au minuteur) et Anki 2 (09:00-10:00, 50) ; la salle de 07:00 n'est pas de l'etude, et
-       Etudier en avance commence a 10:00 : 108 min sur 7 477, x 110,9 h = 1,6 h */
-    ok(r1 && /attendu 1,6 h/.test(r1.txt), 'au premier matin du sprint (jeudi 10, 10:00), toute l\'étude compte : 1,6 h (Anki 1 et Anki 2 en entier, la salle de 07:00 n\'en est pas) — les jours d\'avant ne comptent pas (' + (r1 && (r1.txt.match(/attendu [^ ]+ h/) || [''])[0]) + ')');
+       Etudier en avance commence a 10:00 : 108 min sur 7 477, x 110,9 h = 1,6 h
+       11 decembre : encore malade -- le premier matin qui compte est celui du samedi 12 : a 10:00, Anki 1 (05:30-06:40, 58
+       min au minuteur) et la premiere heure d'Approfondir (09:00-11:20, 55 des 128 min au minuteur) ; la salle de 07:00
+       n'est pas de l'etude : 113 min sur 7 041, x 104,4 h = 1,7 h */
+    ok(r1 && /attendu 1,7 h/.test(r1.txt), 'au premier matin du sprint (samedi 12, 10:00), toute l\'étude compte : 1,7 h (Anki 1 et la première heure d\'Approfondir, la salle de 07:00 n\'en est pas) — les jours d\'avant ne comptent pas (' + (r1 && (r1.txt.match(/attendu [^ ]+ h/) || [''])[0]) + ')');
     /* Ce que ce bloc garde, c'est qu'AUCUN objectif n'est en RETARD au matin du jour 1 :
        c'est le bug d'origine, « Projets perso −29,9 h » des la premiere ouverture. La
        Revision y lit desormais « atteint » et non « dans les clous », et c'est exact, pas
@@ -202,8 +211,11 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
      9 decembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 ne doit rien : les journees entieres du 10 au 12
      (256, 290, 369 min) et le matin du 13 (Projets perso matinal 55, Anki 1 50, Anki 2 50 et 40 des 60 minutes de
      Simulation dentaire, 37 : 192 min) : 1 107 min sur 7 477, x 110,9 h = 16,4 h. Les 12 h de la graine n'y suffisent
-     toujours pas : « en retard ». */
-  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 16,4 h/.test(rev.txt) && /retard/.test(rev.led), 'Révision : réel 12,0 h pour 16,4 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le jeudi 10) → en retard : ' + (rev && rev.txt.slice(0, 80)));
+     toujours pas : « en retard ».
+     11 decembre : encore malade, « si je commence demain » -- le jeudi 10 et le vendredi 11 ne doivent rien : la journee
+     entiere du samedi 12 (369 min) et le matin du 13 (192 min) : 561 min sur 7 041, x 104,4 h = 8,3 h. Les 12 h de la
+     graine (faites du 8 au 10) la depassent : « en avance ». */
+  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 8,3 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 8,3 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12) → en avance : ' + (rev && rev.txt.slice(0, 80)));
   const som = await ligne(fr, 'Sommeil');
     /* 23 septembre : la cible de sommeil est du sommeil REEL (Bevel), le temps au lit × 0,88.
      L'objectif seme a 7,75 h -- une moyenne de temps au lit -- passe a la moyenne reelle
@@ -227,13 +239,22 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
      lundi est passee, 0,9 attendue, zero faite. */
   ok(sport && /réel 0,0 séances/.test(sport.txt) && /attendu 0,0 séances/.test(sport.txt) && !/retard/.test(sport.led), 'Séances de sport : facultatives jusqu\'au samedi 12 (palier 1), pas de salle le dimanche : le dimanche 13 au matin, rien n\'est encore attendu, pas de retard (' + (sport && sport.txt.slice(0, 70)) + ')');
   const resume = await fr.evaluate(() => document.getElementById('obj-resume').innerText);
-  ok(/en retard/.test(resume) && /% de la période/.test(resume), 'résumé : ' + resume);
+  /* 11 decembre : la revision est en avance (12 h pour 8,3 attendues) -- plus rien n'est en retard le dimanche 13 */
+  ok(/4\/4 dans les clous ou mieux/.test(resume) && /\b0 en retard/.test(resume) && /% de la période/.test(resume), 'résumé : ' + resume);
   await ctx.close();
+  /* 11 decembre : encore malade -- la salle est facultative jusqu'au lundi 14 (palier 1) : la premiere seance qui compte est
+     celle du mardi 15 a 07:00, due a 21:00 ce jour-la. Le mardi 15 a 10:00, aucune n'est encore attendue ; le vrai retard
+     se lit le mercredi 16 a 10:00 : celle du mardi est passee, zero faite. */
   const m15 = await ouvrir('2026-12-15T10:00:00+01:00', Object.assign({ 'batcave-sessions': sessions }, journaux));
   await aller(m15.fr, m15.page, 'objectifs');
   const sport15 = await ligne(m15.fr, 'Séances');
-  ok(sport15 && /réel 0,0 séances/.test(sport15.txt) && /attendu 0,9 séances/.test(sport15.txt) && /retard/.test(sport15.led), 'Séances de sport : la séance du lundi 14 est passée, zéro faite le mardi 15 au matin → en retard (' + (sport15 && sport15.txt.slice(0, 70)) + ')');
+  ok(sport15 && /réel 0,0 séances/.test(sport15.txt) && /attendu 0,0 séances/.test(sport15.txt) && !/retard/.test(sport15.led), 'Séances de sport : le mardi 15 à 10:00, la séance du jour compte à 21:00 : rien d\'attendu, pas de retard (' + (sport15 && sport15.txt.slice(0, 70)) + ')');
   await m15.ctx.close();
+  const m16 = await ouvrir('2026-12-16T10:00:00+01:00', Object.assign({ 'batcave-sessions': sessions }, journaux));
+  await aller(m16.fr, m16.page, 'objectifs');
+  const sport16 = await ligne(m16.fr, 'Séances');
+  ok(sport16 && /réel 0,0 séances/.test(sport16.txt) && /attendu 0,8 séances/.test(sport16.txt) && /retard/.test(sport16.led), 'Séances de sport : la séance du mardi 15 est passée, zéro faite le mercredi 16 au matin → en retard (' + (sport16 && sport16.txt.slice(0, 70)) + ')');
+  await m16.ctx.close();
 }
 
 console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
@@ -249,8 +270,9 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
   /* 1er decembre, le crescendo : 44 x 267 / 7 254 = 1,6 h. 4 decembre, lu le mercredi 9 : 44 x 669 / 6 816 = 4,3 h */
   /* 8 decembre : la montee repart le mercredi 9 -- lu le dimanche 13 a 10:00 : 44 x 587 / 5 761 = 4,5 h
      8 decembre au soir, le sprint : 44 x 1 376 / 7 546 = 8,0 h
-     9 decembre, 05:30 : malade, le depart au jeudi 10 -- 44 x 1 107 / 7 477 = 6,5 h */
-  ok(rev && /attendu 6,5 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 6,5 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
+     9 decembre, 05:30 : malade, le depart au jeudi 10 -- 44 x 1 107 / 7 477 = 6,5 h
+     11 decembre : encore malade, le depart au samedi 12 -- 44 x 561 / 7 041 = 3,5 h */
+  ok(rev && /attendu 3,5 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 3,5 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());

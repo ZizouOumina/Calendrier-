@@ -90,12 +90,14 @@ console.log('\n== 2) Le jeudi tient dans 07:00 → 07:55 ==');
 
 console.log('\n== 3) Le dimanche : l\'entretien avec le ménage, le linge rare avec les draps ==');
 {
-  const { ctx, page, fr } = await ouvrir('2026-12-13T07:00:00+01:00');
+  /* 11 decembre : le depart passe au samedi 12 -- le dimanche 13 est au palier 1, le menage et les draps y attendent
+     (« Plus tard »). Le meme dimanche d'entretien (rideau, detartrage, entretien de la semaine) revient le dimanche 10 janvier. */
+  const { ctx, page, fr } = await ouvrir('2027-01-10T07:00:00+01:00');
   await aller(fr, page, 'journee');
   const r = await fr.evaluate(() => ({
     routine: [...document.querySelectorAll('#mj-routine li')].map(li => li.textContent),
     ids: [...document.querySelectorAll('#mj-routine input[data-mj-hab]')].map(x => x.dataset.mjHab),
-    brut: window.__bcHabitsDuJour(0, '2026-12-13').map(h => h.id),
+    brut: window.__bcHabitsDuJour(0, '2027-01-10').map(h => h.id),
     compte: (document.getElementById('mj-routine-compte') || {}).textContent || ''
   }));
   const menage = r.routine.find(t => /Ménage du dimanche/.test(t)) || '';

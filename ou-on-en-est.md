@@ -1,5 +1,45 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 11 décembre, 10:06 — « Tu penses j'ai le temps avant les examens de finir les cours. Si je commence demain. Parce que là je suis malade. Wallah je stresse sa mère » puis « Comment je rattrape surtout. Toujours avec Anki ? Je vais faire des journées de fou je peux pas rater. 6 h 23h »
+> **Sa demande** : encore malade, il commence samedi 12 ; a-t-il le temps de finir les cours avant les examens ?
+>   **Réponse** : oui. Les 70 temas en 15 jours, du samedi 12 au samedi 26 au matin, au Luxembourg : 60 le mercredi 23 au
+>   soir, les 70 le samedi 26 vers 07:00 (Epidemiología 21). Les examens : Anatomía I le jeudi 7 janvier, Epidemiología
+>   le 11, Biología celular le 13, Documentación le 18, Antropología le 20.
+> **Ce qui change** : le vendredi 11 est un jour de repos sans grille (`GRILLES_DATEES` : `malade`), comme le 9. La
+>   montée par paliers repart le samedi 12 (`CRESCENDO_DEBUT`) : palier 1 jusqu'au lundi 14, palier 2 du 15 au 17,
+>   palier 3 du 18 au 20, tout le lundi 21. L'étude compte en entier dès le 12 (`ETUDE_PLEINE_DES`), les soirées vont au
+>   rattrapage du 12 au 23 (`SOIREES_RATTRAPAGE`, sauf le mardi) ; les lundis 14 et 21, le long bloc boutique de 15:00
+>   aussi. La date de fin s'écrit à un seul endroit (`finRattrapageTexte()` dans la Batcave, `fin_rattrapage_texte()`
+>   dans `build_guide.py`). Le jour 1 reste le mercredi 2.
+> **Samedi 12** : 05:20 réveil ; 05:30 sa part de l'actividad 5 d'Antropología (à rendre avant le 15) ; 07:00 la salle,
+>   la séance de référence (facultative jusqu'au 14 : vingt minutes de marche si la poitrine tire) ; 09:00 Anatomía 7
+>   et 8 ; 13:30 le coiffeur, puis les courses ; 16:00, 18:00 et 20:00 Anatomía 8, 9.1 et 9.2 (le cuestionario 4, T7 à
+>   T9, est le mercredi 16) ; 21:35 au lit. Ce jour-là : 4 temas, 6 h 09 au minuteur.
+> **« Comment je rattrape ? »** : 1 h 15 par tema — survol 5 min ; partie par partie 40 min, IA fermée ; « tema » dans
+>   le Projet Dentaire 15 min ; retour au cours 5 min ; 8 à 10 cartes Anki écrites par lui, puis « vérifie mes cartes ».
+>   Anki sert à retenir : les cartes ferment chaque tema, plus 15 min d'Anki chaque matin ; pas de paquets tout faits.
+>   **Contre 6 h → 23 h** : ses heures actuelles finissent déjà le plan, le sommeil fixe la mémoire, il est encore
+>   malade, et le vrai risque est de craquer au troisième jour. **Proposé** : donner « Projets perso 1 » et « Projets
+>   perso 2 » au rattrapage jusqu'au 23, pour finir les 70 le mercredi 23 au soir, avant le Luxembourg. Pas encore de
+>   réponse : la fin reste au samedi 26.
+> **L'agenda** : le vendredi 11, vérifié vide (restent les blocs déjà passés, les rappels protégés, les cours et
+>   « 🛌 Au lit (malade : repos) » à 21:00). Le samedi 12, six blocs remis au nouveau plan à la main (Anki 1, Sport,
+>   Approfondir, Cartes d'erreurs, Projets perso 3, Réexpliquer) ; le dimanche 13, les sept blocs d'étude (Projets perso
+>   matinal, Anki 1 et 2, Simulation dentaire, Réexpliquer, Projets perso 3, Lire) ; chaque fois le texte exact que la
+>   Batcave pose (`__bcRappels`). La reconstruction (`GCAL_RECONSTRUCTION_TACHES` 10) refait tout, du jour au 24 janvier, à la
+>   première ouverture de la v231.
+> **Pages** : le plan (`grilles.json`, `plan.py`) régénéré depuis le 12 ; le guide « Ma journée » (44 jours, du samedi 12
+>   au 24 janvier) ; Ta semaine, Ta semaine type, Le plan machine, Ta journée pas à pas, À quoi sert la Batcave,
+>   LISEZMOI.
+> **Tests** : campagne de 124 tests en cinq lots, 108 verts du premier coup ; les 16 autres recalés sur le départ du
+>   samedi 12, puis verts : test41, 48, 74, 75, 78, 83, 85, 118 (« 2 duodecies » : le 11 malade retire ses 🦇 à venir,
+>   le samedi 12 reçoit le nouveau plan), 120, 122, 123, 124, 126, 129, 131 ; test52, un aléa de minuterie sous la charge,
+>   vert seul et en lot. test130 recalé avant la campagne ; zz-journee-saison (le 11 sans ligne, comme le 9). Audits :
+>   contraste, audit, audit-cablage, verif-profonde, audit-suivi, verif-pages, `_verif-reel-28` verts.
+>   Saisons A et B (187 jours chacune, du 2 décembre au 6 juin) vertes.
+> **Publié** : la Batcave (version 231), Ta semaine, Ta semaine type, Le plan machine, Ta journée pas à pas, À quoi sert
+>   la Batcave.
+
 > ### Jeudi 10 décembre, 20:14 — « donc combien? si je compte l'assurance » puis « j'ai 2 ans de permis au luxembourg »
 > **Calcul** (A 220 4MATIC, 39.282 €), par mois : le loyer affiché 314,16 € HTVA + 17 % de TVA ≈ 370 € ; l'assurance
 >   casco complète (omnium) + valeur à neuf ≈ 150 € (120 à 180 ; repère assurancesauto.lu, mai 2026 : casco complète

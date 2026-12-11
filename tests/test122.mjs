@@ -80,10 +80,15 @@ console.log('\n== 2) « Ma journée » : tout se coche, et le reste ==');
     cases: [...document.querySelectorAll('#mj-cases input[data-mj-hab]')].map(x => x.dataset.mjHab),
     routine: [...document.querySelectorAll('#mj-routine input[data-mj-hab]')].map(x => x.dataset.mjHab),
     titres: [...document.querySelectorAll('#mj-cases h3, #mj-routine h3')].map(x => x.textContent),
-    dus: window.__bcHabitsDuJour(4, '2026-12-17').map(h => h.id) }));
+    /* 11 décembre : la montée repart le samedi 12 -- le jeudi 17 est au palier 2 : les cases d'un palier plus haut attendent
+       dans « Plus tard ». Les cases du jour sont celles qui sont ouvertes ; avec celles qui attendent, tout ce qui tombe ce jeudi. */
+    dus: window.__bcCasesDuJour(4, '2026-12-17').map(h => h.id),
+    attente: window.__bcCasesAttente(4, '2026-12-17').map(h => h.id),
+    tout: window.__bcHabitsDuJour(4, '2026-12-17').map(h => h.id) }));
   ok(r.titres.join(' | ') === 'Tes habitudes du jour | La routine du jour', 'deux listes : ' + r.titres.join(' | '));
   ok(r.cases.includes('core-fajr') && r.cases.includes('core-lumiere') && r.routine.includes('core-lit') && r.routine.includes('core-creatine'), 'les habitudes et la routine ont leurs cases');
-  ok([...r.cases, ...r.routine].sort().join() === [...r.dus].sort().join(), 'exactement ce qui tombe ce jeudi (' + r.dus.length + ')');
+  ok([...r.cases, ...r.routine].sort().join() === [...r.dus].sort().join(), 'exactement ce qui est ouvert ce jeudi (' + r.dus.length + ')');
+  ok([...r.dus, ...r.attente].sort().join() === [...r.tout].sort().join() && r.attente.length > 0, 'et avec celles qui attendent leur palier, tout ce qui tombe ce jeudi (' + r.dus.length + ' + ' + r.attente.length + ' = ' + r.tout.length + ')');
   /* tout cocher, une à une */
   for(const id of [...r.cases, ...r.routine]) await fr.evaluate(i => document.querySelector('input[data-mj-hab="' + i + '"]').click(), id);
   await page.waitForTimeout(200);
