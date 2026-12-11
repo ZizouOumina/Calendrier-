@@ -1,5 +1,14 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 11 décembre, fin d'après-midi — « tu es sur a 100% »
+> **Relu moi-même, mot pour mot, les trois plans de trabajo** (Drive) : Biología (page 2, pas 3 comme dit avant),
+>   Epidemiología et Anatomía I disent bien 50 %. Le plan d'Anatomía précise que ce 50 % vient du *Reglamento de
+>   evaluación* de l'université, pour tous les cursus présentiels, et que sans lui le prof « facultará … a calificar la
+>   asignatura como suspensa en la convocatoria ordinaria » : Antropología et Documentación y sont donc soumises aussi,
+>   même si leurs documents ne l'écrivent pas (corrigé dans la Batcave, version 233 ; test93 étendu, vert). Limites dites :
+>   ce sont les versions de septembre du Drive ; le Campus Virtual peut avoir changé, et le plan d'Anatomía renvoie au
+>   cronograma du Campus Virtual pour les séances à présence obligatoire.
+
 > ### Vendredi 11 décembre, après-midi — « je t'avais envoyé les guia d'apprentisage, cest quoi les taux de presence par matière » puis « mes camarades me disent 50% »
 > **Relu dans son Drive** : les cinq guías docentes du S1 ne fixent aucune présence ; les plans de trabajo, si. Anatomía I :
 >   50 % des cours théoriques, sur place (Teams ne compte pas ; trois retards de plus de 15 min = une absence), sinon la

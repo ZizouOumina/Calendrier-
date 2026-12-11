@@ -96,6 +96,11 @@ console.log('\n== 323) Les trois avertissements qui décident d\'une année ==')
   ok(/au moins 50 % des séances en Anatomía I/.test(g2) && /en Biología et en Epidemiología/.test(g2) && /l'examen d'ordinaria n'est pas corrigé/.test(g2), 'la présence : 50 % des séances (Anatomía I, Biología, Epidemiología), sinon l\'examen d\'ordinaria n\'est pas corrigé');
   ok(/les 3 en Anatomía, justifié ou non ; 5 sur 6 en Biología/.test(g2) && /Être malade n'est pas un justificatif/.test(g2) && /sous 15 jours/.test(g2), 'les TP (3 sur 3, 5 sur 6) et ce qui justifie une absence');
   ok(!/70 % de présence à justifier/.test(g2) && !/90 % pour les séances/.test(g2), 'l\'ancienne règle « 70 % / 90 % » n\'est plus écrite');
+  /* 11 decembre, « tu es sur a 100% » : le plan d'Anatomía dit que ce 50 % vient du Reglamento de evaluacion, pour tous les
+     cursus presentiels (« facultara al profesorado a calificar la asignatura como suspensa en la convocatoria ordinaria ») :
+     Antropología et Documentación y sont donc soumises aussi, meme si leurs documents ne l'ecrivent pas. */
+  ok(/Antropología et Documentación ne l'écrivent pas/.test(g2) && /règlement d'évaluation de l'université, qui vaut pour tous les cours présentiels/.test(g2) && /le prof a le droit de te mettre échoué en ordinaria/.test(g2), 'Antropología et Documentación : le 50 % du règlement vaut aussi pour elles');
+  ok(!/Antropología ne fixe pas de minimum/.test(g2), 'l\'ancienne phrase « Antropología ne fixe pas de minimum » n\'est plus écrite');
   ok(/Campus Virtual/.test(g), 'le renvoi au Campus Virtual est écrit');
   await ctx.close();
 }
