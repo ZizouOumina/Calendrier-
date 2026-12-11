@@ -1,5 +1,17 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 11 décembre, après-midi — « je t'avais envoyé les guia d'apprentisage, cest quoi les taux de presence par matière » puis « mes camarades me disent 50% »
+> **Relu dans son Drive** : les cinq guías docentes du S1 ne fixent aucune présence ; les plans de trabajo, si. Anatomía I :
+>   50 % des cours théoriques, sur place (Teams ne compte pas ; trois retards de plus de 15 min = une absence), sinon la
+>   matière est suspendue en ordinaria ; les 3 TP obligatoires, justifié ou non (deux TP justifiés au plus se rattrapent
+>   pendant les examens d'ordinaria) ; les cuestionarios en classe : absent = 0, et leur moyenne doit atteindre 5 à part.
+>   Biología : 50 % des séances, sinon l'examen d'ordinaria n'est pas corrigé ; TP 5 sur 6. Epidemiología : 50 % des
+>   séances, même conséquence. Antropología : aucun minimum. Documentación : pas de plan dans le Drive (Campus Virtual).
+>   La Normativa General n'a aucun article sur la présence : l'ancienne phrase de la Batcave (« 70 % … et 90 % pour les
+>   séances obligatoires ») était fausse ; ses camarades avaient raison. Corrigée (version 232), test93 recalé.
+> **Justifier une absence** : à cuo.departamento@universidadeuropea.es, sous 15 jours, en espagnol ou en anglais. Être
+>   malade n'en est pas une, les rendez-vous médicaux sont refusés : seules les urgences de l'hôpital ou une opération.
+
 > ### Vendredi 11 décembre, 10:06 — « Tu penses j'ai le temps avant les examens de finir les cours. Si je commence demain. Parce que là je suis malade. Wallah je stresse sa mère » puis « Comment je rattrape surtout. Toujours avec Anki ? Je vais faire des journées de fou je peux pas rater. 6 h 23h »
 > **Sa demande** : encore malade, il commence samedi 12 ; a-t-il le temps de finir les cours avant les examens ?
 >   **Réponse** : oui. Les 70 temas en 15 jours, du samedi 12 au samedi 26 au matin, au Luxembourg : 60 le mercredi 23 au

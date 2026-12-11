@@ -89,7 +89,14 @@ console.log('\n== 323) Les trois avertissements qui décident d\'une année ==')
   ok(/ISBN 9780521755900/.test(t), 'le livre obligatoire d\'Idioma est nommé');
   ok(/7 janvier/.test(t) && /2ᵉ semaine de décembre/.test(t), 'les dates connues d\'Idioma sont là');
   const g = await fr.evaluate(() => document.getElementById('matieres-eval-panel').innerText);
-  ok(/90 %/.test(g) && /Campus Virtual/.test(g), 'le règlement de l\'université et le renvoi au Campus Virtual sont écrits');
+  /* 11 decembre, « mes camarades me disent 50% » : les plans de trabajo relus (la Normativa General n'a aucun article
+     sur la presence). L'ancienne phrase « 70 % ... et 90 % pour les seances obligatoires » etait fausse : 50 % des
+     seances en Anatomía I (theorie, sur place), Biología et Epidemiología ; les TP a part ; etre malade ne justifie rien. */
+  const g2 = g.replace(/\u2019/g, "'");
+  ok(/au moins 50 % des séances en Anatomía I/.test(g2) && /en Biología et en Epidemiología/.test(g2) && /l'examen d'ordinaria n'est pas corrigé/.test(g2), 'la présence : 50 % des séances (Anatomía I, Biología, Epidemiología), sinon l\'examen d\'ordinaria n\'est pas corrigé');
+  ok(/les 3 en Anatomía, justifié ou non ; 5 sur 6 en Biología/.test(g2) && /Être malade n'est pas un justificatif/.test(g2) && /sous 15 jours/.test(g2), 'les TP (3 sur 3, 5 sur 6) et ce qui justifie une absence');
+  ok(!/70 % de présence à justifier/.test(g2) && !/90 % pour les séances/.test(g2), 'l\'ancienne règle « 70 % / 90 % » n\'est plus écrite');
+  ok(/Campus Virtual/.test(g), 'le renvoi au Campus Virtual est écrit');
   await ctx.close();
 }
 
