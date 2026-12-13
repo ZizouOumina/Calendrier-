@@ -28,7 +28,9 @@
 >   relevé à 14 repart une fois, et les événements créés portent le tram, le papier et Anki du midi), test57 (le mardi
 >   22 : 9 h 15), test78 (le lundi 14 : 10 h 37), test84 (la semaine du 14 : 64,98 h ; celle du 11 janvier : 57,97 h),
 >   test48 (décembre : 157,1 h de cible, 1 134 minutes de plus), test120, test124, test129, test130 (B : « jour 1 sur
->   12 », fini le jeudi 24, avant le Luxembourg), test131 (le bloc papier des journées de 10 h, sans livre). Les dix recalés passent ; la campagne complète sur la version 243 tourne.
+>   12 », fini le jeudi 24, avant le Luxembourg), test131 (le bloc papier des journées de 10 h, sans livre). Sur la version 243 : 124 verts sur 124 ;
+>   audits verts, sauf audit-suivi, recalé (le lundi 21 : 10 h 37 de cible, 9 h 42 de reste après 55 min) ; saisons A et B :
+>   en cours.
 > **Sa question du Luxembourg** (répondue avec le résumé) : oui. Avec B, il arrive sans cours pas vu : Anki chaque matin,
 >   puis examens blancs, annales, un tema redit de tête, les cartes d'erreurs ; Anatomía d'abord (le jeudi 7 janvier), un
 >   bloc d'Epidemiología (des exercices) et un de Biología (réexpliquer) par jour. Sauf Documentación : hors des 70 (pas
