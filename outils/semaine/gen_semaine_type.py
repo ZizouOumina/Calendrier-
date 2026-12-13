@@ -133,7 +133,7 @@ html{scroll-behavior:smooth}
 <div class="wrap">
   <header>
     <h1>Ta semaine type</h1>
-    <p class="intro">La semaine du lundi 14 au dimanche 20 décembre, telle que la Batcave et l’onglet « Ma journée » te la donnent : chaque tâche à son heure, dans l’ordre. Tes rendus de décembre sont déjà faits (l’actividad 5, la génétique, le simulacro, le cuestionario 4 et l’actividad 3) : jusqu’au samedi 26, chaque bloc d’étude porte le rattrapage, tema par tema : 1 h 30 et 20 à 30 cartes Anki par tema, des journées de 10 h (7 h 50 du mardi au jeudi, 6 h le vendredi). Touche une ligne pour voir ses étapes. Pas de salle jusqu’au 20 janvier (ses matins vont à l’étude), pas de JJB cette semaine ; l’espagnol est en pause jusqu’au S2 (25 janvier). S’il manque quelque chose, dis-le-moi.</p>
+    <p class="intro">La semaine du lundi 14 au dimanche 20 décembre, telle que la Batcave et l’onglet « Ma journée » te la donnent : chaque tâche à son heure, dans l’ordre. Tes rendus de décembre sont déjà faits (l’actividad 5, la génétique, le simulacro, le cuestionario 4 et l’actividad 3) : jusqu’au jeudi 24 au matin, chaque bloc d’étude porte le rattrapage, tema par tema : 1 h 15 et 20 cartes Anki par tema, des journées de 10 h (Anki dans le tram et 30 min sur papier à 21:00 les jours de cours : 9 h 40 le mercredi et le jeudi, 8 h 15 le vendredi). Touche une ligne pour voir ses étapes. Pas de salle jusqu’au 20 janvier (ses matins vont à l’étude), pas de JJB cette semaine ; l’espagnol est en pause jusqu’au S2 (25 janvier). S’il manque quelque chose, dis-le-moi.</p>
   </header>
   <nav class="jours" aria-label="Les jours">''' + nav + '''<button type="button" id="tout" aria-pressed="false">Tout déplier</button></nav>
 ''' + '\n'.join(jours) + '''

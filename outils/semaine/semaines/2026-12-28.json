@@ -97,7 +97,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
+    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
     "h": "21:30",
@@ -356,7 +356,7 @@
    "Dîner": []
   },
   "cible": {
-   "rev": 589,
+   "rev": 619,
    "proj": 0,
    "es": 0
   },
@@ -444,7 +444,7 @@
     "c": "Réexpliquer — Biología celular, le mercredi 13 janvier (J-15) : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
-    "h": "18:00",
+    "h": "18:10",
     "l": "En famille",
     "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
@@ -466,7 +466,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
+    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
     "h": "21:30",
@@ -699,7 +699,7 @@
    "Dîner": []
   },
   "cible": {
-   "rev": 506,
+   "rev": 545,
    "proj": 0,
    "es": 0
   },
@@ -809,7 +809,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
+    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
     "h": "21:30",
@@ -1081,7 +1081,7 @@
    "Dîner": []
   },
   "cible": {
-   "rev": 585,
+   "rev": 615,
    "proj": 0,
    "es": 0
   },
@@ -1101,7 +1101,7 @@
    {
     "h": "05:45",
     "l": "✈️ Retour à Alicante",
-    "c": "Ton vol décide de l’heure : déplace ce créneau dans l’agenda s’il le faut. Dans l’avion : Anki sur le téléphone. À la maison : l’étude reprend à 10:00, les courses à 13:00 (le 1er janvier, tout est fermé)."
+    "c": "Ton vol décide de l’heure : déplace ce créneau dans l’agenda s’il le faut. Dans l’attente et dans l’avion : Anki, 1 h 30 au minuteur (Révision). À la maison : l’étude reprend à 10:00, les courses à 13:00 (le 1er janvier, tout est fermé)."
    },
    {
     "h": "10:00",
@@ -1140,8 +1140,8 @@
    },
    {
     "h": "16:00",
-    "l": "Projets perso 5",
-    "c": "Un jour sans cours, l'après-midi : même règle, un livrable d'abord, sinon la boutique."
+    "l": "Question ouverte ou autre",
+    "c": "Exercices — Epidemiología, le lundi 11 janvier (J-11) : des calculs d’examen (tableau 2×2, RR, OR, taux, démographie), 25 min sans support, puis la correction ; ou une question ouverte. Chaque erreur devient une carte."
    },
    {
     "h": "17:00",
@@ -1171,7 +1171,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
+    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
     "h": "21:30",
@@ -1426,7 +1426,7 @@
    ]
   },
   "cible": {
-   "rev": 238,
+   "rev": 323,
    "proj": 0,
    "es": 0
   },
@@ -1536,7 +1536,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
+    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
     "h": "21:30",
@@ -1906,7 +1906,7 @@
    ]
   },
   "cible": {
-   "rev": 540,
+   "rev": 570,
    "proj": 0,
    "es": 0
   },
@@ -2001,7 +2001,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
+    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
     "h": "21:30",
@@ -2384,7 +2384,7 @@
    ]
   },
   "cible": {
-   "rev": 554,
+   "rev": 584,
    "proj": 0,
    "es": 0
   },
@@ -2489,7 +2489,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
+    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
     "h": "21:30",
@@ -3066,7 +3066,7 @@
    ]
   },
   "cible": {
-   "rev": 518,
+   "rev": 548,
    "proj": 0,
    "es": 0
   },

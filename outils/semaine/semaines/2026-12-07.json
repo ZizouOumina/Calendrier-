@@ -2773,22 +2773,22 @@
    {
     "h": "08:00",
     "l": "Approfondir",
-    "c": "📚 Anatomía 7 — Rattrapage, jour 1 sur 14 : 5 temas finis aujourd’hui, 8 h 11 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. Le rattrapage repart ce matin, avec Anatomía 7. 08:00 → 09:20 : Anatomía 7 · Sistema muscular (la suite au bloc suivant). Protocole, 1 h 30 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 20 à 30 cartes écrites par toi (25 min : une par chose que le prof pourrait demander, pas une par diapo ; textes à trous pour les listes et les tableaux, 3 trous = 3 cartes), puis « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 45 min, 10 à 15 cartes, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Anatomía 7 — Rattrapage, jour 1 sur 12 : 6 temas finis aujourd’hui, 8 h 41 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. Le rattrapage repart ce matin, avec Anatomía 7. 08:00 → 09:15 : Anatomía 7 · Sistema muscular. 09:15 → 09:20 : marge, tes cartes du jour dans Anki. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 35 min, IA fermée · « tema » dans le Projet Dentaire 10 min · vérification dans le cours 5 min · 20 cartes écrites par toi (20 min : une par chose que le prof pourrait demander, pas une par diapo ; textes à trous pour les listes et les tableaux, 3 trous = 3 cartes), puis « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, 10 cartes, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "09:20",
     "l": "Simulation dentaire",
-    "c": "📚 Anatomía 7 (fin) · Anatomía 8 — 09:20 → 09:30 : la fin d’Anatomía 7. 09:30 → 10:20 : Anatomía 8 · Tejido muscular (la suite au bloc suivant)."
+    "c": "📚 Anatomía 8 — 09:20 → 10:20 : Anatomía 8 · Tejido muscular (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 8 (fin) · Anatomía 9.1 — 10:20 → 11:00 : la fin d’Anatomía 8. 11:00 → 11:20 : Anatomía 9.1 · Fisiología del músculo esquelético (la suite au bloc suivant)."
+    "c": "📚 Anatomía 8 (fin) · Anatomía 9.1 — 10:20 → 10:35 : la fin d’Anatomía 8. 10:35 → 11:20 : Anatomía 9.1 · Fisiología del músculo esquelético (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 9.1 (suite) — 11:20 → 12:20 : la suite d’Anatomía 9.1 (la fin au bloc suivant)."
+    "c": "📚 Anatomía 9.1 (fin) · Anatomía 9.2 — 11:20 → 11:50 : la fin d’Anatomía 9.1. 11:50 → 12:20 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso (la suite au bloc suivant)."
    },
    {
     "h": "12:20",
@@ -2803,7 +2803,7 @@
    {
     "h": "13:30",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 9.1 (fin) · Anatomía 9.2 — 13:30 → 13:40 : la fin d’Anatomía 9.1. 13:40 → 14:30 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso (la suite au bloc suivant)."
+    "c": "📚 Anatomía 9.2 (fin) — 13:30 → 14:15 : la fin d’Anatomía 9.2. 14:15 → 14:30 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "14:30",
@@ -2813,12 +2813,12 @@
    {
     "h": "16:30",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Anatomía 9.2 (fin) · Anatomía 1.1 — 16:30 → 17:10 : la fin d’Anatomía 9.2. 17:10 → 17:30 : Anatomía 1.1 · Homeostasis I (la suite au bloc suivant)."
+    "c": "📚 Anatomía 1.1 — 16:30 → 17:30 : Anatomía 1.1 · Homeostasis I (la suite au bloc suivant)."
    },
    {
     "h": "17:30",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 1.1 (fin) · Epidemiología 1 — 17:30 → 18:40 : la fin d’Anatomía 1.1. 18:40 → 19:00 : Epidemiología 1 · Concepto de salud y determinantes (la suite au bloc suivant)."
+    "c": "📚 Anatomía 1.1 (fin) · Epidemiología 1 — 17:30 → 17:45 : la fin d’Anatomía 1.1. 17:45 → 19:00 : Epidemiología 1 · Concepto de salud y determinantes."
    },
    {
     "h": "19:00",
@@ -2833,7 +2833,7 @@
    {
     "h": "19:40",
     "l": "Lire",
-    "c": "📚 Epidemiología 1 (suite) — 19:40 → 20:45 : la suite d’Epidemiología 1 (la fin au bloc suivant)."
+    "c": "📚 Biología 1 — 19:40 → 20:45 : Biología 1 · Introducción a la Biología Celular (la suite demain matin)."
    },
    {
     "h": "20:45",
@@ -2843,7 +2843,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Un livre papier, sans objectif de pages."
+    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
     "h": "21:30",
@@ -3387,7 +3387,7 @@
    ]
   },
   "cible": {
-   "rev": 491,
+   "rev": 521,
    "proj": 0,
    "es": 0
   },

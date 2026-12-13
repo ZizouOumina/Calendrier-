@@ -19,7 +19,13 @@ python3 outils/semaine/build_guide.py
   mardi au jeudi et 6 h le vendredi, les jours de cours). 1 h 30 par tema et 20 à 30 cartes (45 min et 10 à 15 cartes
   en Antropología) : 7 temas le dimanche 13, 13 le lundi 14, 44 le dimanche 20, 59 le mercredi 23, 62 le jeudi 24, les
   70 le samedi 26 vers 11:30 (à 06:40, réveillé à 07:30 après une nuit blanche : 5 le dimanche 13, 12 le lundi 14, 42
-  le dimanche 20, 57 le mercredi 23, 60 le jeudi 24, les 70 le samedi 26 vers 17:30 ; `REVEILS_DATES`). La séance de référence passe au jeudi 21 janvier (`PREMIERE_SALLE`, `premierJourSport`
+  le dimanche 20, 57 le mercredi 23, 60 le jeudi 24, les 70 le samedi 26 vers 17:30 ; `REVEILS_DATES`). À 07:20 (« B et
+  je veux 10 h de révision chaque jour frère c'est pas compliqué ») : 1 h 15 et 20 cartes par tema (40 min et 10 cartes
+  en Antropología) -- 6 temas le dimanche 13, 15 le lundi 14, 50 le dimanche 20, 69 le mercredi 23 au soir, le dernier
+  (Epidemiología 21) le jeudi 24 à 08:50 ; et pendant les journées de 10 h, Anki dans le tram des jours de cours et les
+  30 min sur papier de 21:00 comptent comme de l'étude (`etudeHorsBureau`), Anki du midi le vendredi 18, 10 h au
+  Luxembourg (le 27 et le 29, le bloc d'avant le temps en famille déborde), le retour du 31 à l'étude : 10 h le mardi,
+  9 h 40 le mercredi et le jeudi, 8 h 15 le vendredi. La séance de référence passe au jeudi 21 janvier (`PREMIERE_SALLE`, `premierJourSport`
   cherche au-delà de sept jours), les retests aux lundis 15 février, 22 mars et 26 avril, hors du guide (`RETESTS`
   vide). En révision, chaque bloc a sa matière : l'examen le plus proche, et « Question ouverte ou autre » et
   « Réexpliquer » pour les suivants (`REVISION_SECONDES`) ; Documentación, sans première lecture, la fait les 13 et
@@ -33,7 +39,8 @@ python3 outils/semaine/build_guide.py
   samedi 12 (son Notion : les 26 temas d'Anatomía « PAS FAIT »). Le rattrapage (`outils/rattrapage`, `DEBUT` au 13)
   remplit les blocs d'étude du dimanche 13 au **samedi 26 décembre**, au Luxembourg (14 jours : 59 temas sur 70 le
   mercredi 23 au soir, 62 le jeudi 24, les 70 le samedi 26 vers 08:00 -- 11:30 depuis 04:43, 1 h 30 par tema ; 17:30
-  depuis 06:40, le dimanche 13 commencé à 08:00) ; le dimanche 13 commence par Anatomía 7 (à 08:00 depuis 06:40 :
+  depuis 06:40, le dimanche 13 commencé à 08:00 ; depuis 07:20, « B » : 1 h 15 par tema, la fin le **jeudi 24 à 08:50**,
+  avant l'avion) ; le dimanche 13 commence par Anatomía 7 (à 08:00 depuis 06:40 :
   « je vais dormir et commencer à réviser à 8h »), puis 8, 9.1, 9.2 et 1.1. À 04:21 (« les 4 la je les ai deja fait ») : l'actividad 5, la génétique, le simulacro, le Q4
   et l'actividad 3 sont faits -- la Batcave les marque faits (migration `echeances-faites-1213`), plus de « Préparer · … ».
   La montée ne bouge pas (`JOUR_1` reste au samedi 12) ; sans séance notée samedi, la séance de référence glisse au

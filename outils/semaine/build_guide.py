@@ -93,7 +93,8 @@ def fin_rattrapage_texte():
 def date_longue(iso, dow): return JOURS[dow].lower() + ' ' + ('1er' if int(iso[8:]) == 1 else str(int(iso[8:]))) + ' ' + nom_mois(iso)
 
 ETUDE = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
-         'Simulation dentaire', 'Réexpliquer', "Cartes d'erreurs de la semaine"}
+         'Simulation dentaire', 'Réexpliquer', "Cartes d'erreurs de la semaine",
+         'Anki du midi'}   # 13 décembre : le vendredi de cours, les 25 min après le déjeuner (etudeIntensive dans la Batcave)
 PROJ = {'Projets perso 1', 'Projets perso 2', 'Projets perso 3', 'Projets perso 4', 'Projets perso 5', 'Projets perso 6', 'Projets perso matinal'}
 ESP = {'Español · gramática': 'Espagnol · gramática', 'Español · hablar': 'Espagnol · hablar', 'Español · escribir': 'Espagnol · escribir',
        'Español · escribir largo': 'Espagnol · escribir largo', 'Español · tutor': 'Espagnol · tutor',
@@ -243,6 +244,21 @@ def construire(J, semaine, k):
                 titre = titre.strip()
             rows.append({'t': h, 'fin': fin, 'k': 'etude', 'titre': titre, 'd': d})
             continue
+        # 13 décembre, 07:45 (« je veux 10 h de révision chaque jour ») : pendant les journées de 10 h, le tram des jours de
+        # cours (Anki) et le bloc papier de 21:00 sont de l'étude (etudeHorsBureau dans la Batcave) : leur ligne le dit, et ils
+        # comptent dans les révisions de la journée
+        if lab in ('Trajet cours', 'Trajet retour') and 'Dans le tram : Anki' in c:
+            creneaux.append((mn(h), mn(fin)))
+            rows.append({'t': h, 'fin': fin, 'k': 'etude', 'titre': ('Départ pour le cours' if lab == 'Trajet cours' else 'Retour') + ' · Anki dans le tram', 'd': c}); continue
+        if lab == '📖 Écran off — lecture papier' and c.startswith('Trente minutes sur papier'):
+            creneaux.append((mn(h), mn(fin)))
+            et = doses.get('core-etirements')
+            rows.append({'t': h, 'fin': fin, 'k': 'etude', 'titre': 'Sur papier · ta journée de mémoire', 'd': '', 'pas': [
+                'La clôture du jour dans la Batcave (2 min), puis le minuteur lancé (Révision).',
+                'Téléphone en charge hors de la chambre, réveil posé loin du lit. Fenêtre ouverte 10 min, puis fermée.']
+                + ([et + ' d’étirements.'] if et else [])
+                + ['Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema, ce que le prof pourrait demander.',
+                   'Ce qui ne revient pas : entoure-le. Demain matin, tu le vérifies dans le cours et tu en fais une carte.']}); continue
         if lab == 'Clore le cours du jour':
             clore += mn(fin) - mn(h)
             rows.append({'t': h, 'fin': fin, 'k': 'etude', 'titre': 'Clore le cours du jour', 'd': c}); continue
@@ -732,7 +748,8 @@ def construire(J, semaine, k):
     # 9 décembre, 00:35 : le Luxembourg -- les notes de l'appartement (courses, batch, ménage, laverie, pesée) n'y ont pas cours
     if LUX[0] < iso < LUX[1]:
         N = [n for n in N if n.startswith('Palier')]
-        N.insert(0, 'Au Luxembourg, chez ta famille : pas de salle, pas de courses, pas de batch, pas de ménage. L’étude des examens de janvier et la boutique gardent leurs heures ; le reste du temps, la famille. Les prières à l’heure du Luxembourg.')
+        # 13 décembre, 07:45 : 10 h d'étude par jour au Luxembourg aussi (grilleLuxembourg) -- la boutique y est passée à l'étude
+        N.insert(0, 'Au Luxembourg, chez ta famille : pas de salle, pas de courses, pas de batch, pas de ménage. 10 h d’étude par jour pour les examens de janvier (Anki, les questions des années passées, les temas de tête), le papier de 21:00 compris ; les repas et les soirées en famille. Les prières à l’heure du Luxembourg.')
         if iso == '2026-12-25': N.append('La prière du vendredi est plus tôt qu’à Alicante (Dhuhr vers 12:40) : vérifie l’heure à la mosquée.')
         if iso == '2026-12-28': N.append('Les douleurs à la poitrine pas encore vues ? Cette semaine, un rendez-vous chez ton médecin traitant au Luxembourg, avec ta carte CNS.')
         if iso == '2026-12-29': N.append('08:00 : le Docteur Majerus, à l’ENT Center Kordall (il est dans ton agenda) — ta carte CNS.')
@@ -830,7 +847,11 @@ def tete(S, jours, lundi=None):
         # 13 décembre, 06:40 (« je vais dormir un peu là j'ai bu un café. Je vais dormir et commencer à réviser à 8h ») : après
         # la nuit blanche, le dimanche commence à 07:30 (REVEILS_DATES dans la Batcave) -- 5 temas le dimanche 13, 57 le
         # mercredi 23, les 70 le samedi 26 vers 17:30.
-        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Le rattrapage repart ce dimanche 13, avec des journées d’étude de 10 h (de 05:30 jusqu’aux cours ; 7 h 50 du mardi au jeudi, 6 h le vendredi) : 1 h 30 par tema et 20 à 30 cartes Anki (45 minutes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). 57 temas sur 70 le mercredi 23 au soir, et les 70 finis le samedi 26 vers 17:30, au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. Dimanche, après une nuit blanche : réveil 07:30, le petit-déjeuner, puis Anatomía 7 dès 08:00, puis 8, 9.1, 9.2 et 1.1 : 5 temas finis le soir ; 14:30, le batch ; au lit à 21:35. L’espagnol est en pause jusqu’au S2 (25 janvier).')
+        # 13 décembre, 07:20 puis 07:45 (« B et je veux 10 h de révision chaque jour frère c'est pas compliqué ») : 1 h 15 et
+        # 20 cartes par tema -- 6 temas le dimanche 13, 69 le mercredi 23 au soir, le dernier le jeudi 24 à 08:50 ; Anki dans
+        # le tram et 30 min sur papier à 21:00 les jours de cours (10 h le mardi, 9 h 40 le mercredi et le jeudi, 8 h 15 le
+        # vendredi).
+        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Le rattrapage repart ce dimanche 13, avec des journées d’étude de 10 h : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 10 h le mardi, 9 h 40 le mercredi et le jeudi, 8 h 15 le vendredi. 1 h 15 par tema et 20 cartes Anki (40 minutes et 10 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). 69 temas sur 70 le mercredi 23 au soir, et le dernier (Epidemiología 21) le jeudi 24 à 08:50, avant l’avion. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. Dimanche, après une nuit blanche : réveil 07:30, le petit-déjeuner, puis Anatomía 7 dès 08:00, puis 8, 9.1, 9.2, 1.1 et Epidemiología 1 : 6 temas finis le soir ; 14:30, le batch ; au lit à 21:35. L’espagnol est en pause jusqu’au S2 (25 janvier).')
     ev = []   # les evenements de la semaine, dans l'ordre des jours
     for j in S:
         ls = [b['l'] for b in j['blocs']]
