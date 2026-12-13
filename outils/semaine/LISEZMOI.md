@@ -32,6 +32,12 @@ python3 outils/semaine/build_guide.py
   vide). En révision, chaque bloc a sa matière : l'examen le plus proche, et « Question ouverte ou autre » et
   « Réexpliquer » pour les suivants (`REVISION_SECONDES`) ; Documentación, sans première lecture, la fait les 13 et
   14 janvier (`DOC_PREMIERE_LECTURE`).
+- Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
+  avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
+  de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,
+  jeudi 14 et lundi 18 -- les autres soirs sont le batch du mardi, le JJB ou la veille d'un examen, et décembre n'a
+  pas de soir libre avant le Luxembourg. Ni les 10 h ni le coucher (21:35) ne bougent ; une séance courte de tout le
+  corps, finie une heure avant le coucher. Hors du programme : la séance de référence reste au jeudi 21 janvier.
 - Depuis le 11 décembre (« Tu penses j'ai le temps avant les examens de finir les cours. Si je commence demain. Parce
   que là je suis malade »), le guide commence le **samedi 12 décembre** (`JOUR_1`, `ETUDE_PLEINE_DES`) : encore
   malade, il n'a vécu ni le jeudi 10 ni le vendredi 11. Le vendredi 11 est un jour de repos sans grille

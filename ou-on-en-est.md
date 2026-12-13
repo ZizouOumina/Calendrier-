@@ -1,5 +1,44 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 13 décembre, 23:55 — « Pas d'approfondir je m'en fou là je veux juste réussir mes examens », puis « Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir avant de dormir »
+> **Ce que je lui ai répondu** : « Approfondir » n'est que le nom d'un créneau ; chaque bloc d'étude porte des temas
+>   d'examen (le mardi 15 à 07:20 : la fin d'Antropología 1, Anatomía 1.2, Epidemiología 2), et les 10 h y sont (le lundi
+>   14 : 10 h 37, 7 temas ; le mardi 15 : 10 h ; les après-midis de cours, un peu moins : 9 h 40 le mercredi 16 et le
+>   jeudi 17, 8 h 15 le vendredi 18 avec la mosquée ; moins aussi les jours d'examen et de voyage). Une erreur dans ma
+>   première réponse, corrigée aussitôt : le mardi soir, 19:10, n'est pas libre, c'est la seconde session de batch.
+> **La salle du soir** (la Batcave, `SALLE_SOIR`, appliquée dans `finDeGrille` après `grilleLuxembourg`) : décembre n'a
+>   aucun soir libre (retour à 20:00 les jours de cours, le batch le mardi, les soirs du week-end à l'étude, puis le
+>   Luxembourg). En janvier, cinq : le mardi 5, le jeudi 7 (après l'examen d'Anatomía), le lundi 11 (après
+>   Epidemiología), le jeudi 14, le lundi 18 (après Documentación) — « 💪 Salle du soir », 19:30 → 20:45, trajets
+>   compris, à la place du temps libre ; les soirs d'examen gardent un temps libre de 20:45 à 21:25. Les autres soirs
+>   vont à l'étude (les 10 h) ou au batch du mardi (12 et 19) ; les mercredis 13 et 20 ont déjà le JJB (et le 21, la
+>   séance de référence) ; le jeudi 31 (le retour) et le vendredi 1er (férié) restent de côté. Ni les 10 h, ni la douche, ni le
+>   coucher (21:35) ne bougent. La consigne : départ 19:30, ni café ni pré-workout ; 40 minutes de tout le corps (5 min
+>   de vélo, presse à cuisses, tractions ou tirage vertical, développé couché aux haltères, 3 × 8 à 12 à deux reps de
+>   l'échec, 2 min de repos) ; le 5, la première : les charges se cherchent ; finie à 20:30, une heure avant le coucher
+>   (Stutz 2019) ; et, tant que le médecin n'a pas vu sa poitrine : la poitrine qui tire, pas de séance ; une douleur
+>   qui serre, le 112 (les mots de la carte « Ta poitrine » de l'onglet Sport). Hors du programme : `typeSportGrille`
+>   reste « Off » jusqu'au 20, la séance de référence reste au jeudi 21 janvier (`premierJourSport`), les retests et
+>   les objectifs ne bougent pas.
+> **Guide et pages** : `build_guide.py` (le libellé « La salle du soir, jusqu'à 20:45 » ; les en-têtes des semaines, du
+>   21 décembre au 18 janvier), les semaines du 4, du 11 et du 18 janvier réextraites (seuls ces cinq soirs changent),
+>   Ta semaine, Ta semaine type (`gen_semaine_type.py`), Le plan machine (trois phrases), À quoi sert la Batcave (une),
+>   LISEZMOI. Et « Ta journée, pas à pas » (`prise-en-main.html`), restée au plan d'avant le dimanche 13 : son alerte
+>   dit maintenant le lundi 14 (Anatomía 7 dès 05:30, 7 temas), 1 h 15 et 20 cartes par tema, les 70 le vendredi 25
+>   vers 11:45, l'examen blanc le 25 à 15:00, le réglage d'Anki le mardi 15, la salle du soir ; la note des jours et
+>   la séance de référence aussi (sans nouvelle clé). `GCAL_RECONSTRUCTION_TACHES` à 17 : à sa prochaine ouverture,
+>   l'agenda est repris jour par jour jusqu'au 24 janvier, et les cinq soirs y entrent.
+> **Tests** : test118 à 17 ; « 2 septdecies » : un relevé à 16 repart une fois à l'ouverture du lundi 14 à 12:20 ; avec
+>   ses examens (« batcave-examens » et leurs heures : sans eux, la Batcave croit les cours de janvier, et ces soirs
+>   restent ceux du retour de la fac), « 🦇 💪 Salle du soir » est posé les cinq soirs à 19:30, jusqu'à 20:45, la
+>   première le 5 ; aucune séance du programme avant le 21. Campagne : 124 sur 124 ; les sept audits verts ; saisons A et B vertes (187 jours, du 2 décembre au 6 juin).
+> **Vu en passant, proposé, pas fait** : le mercredi 13 janvier, la grille garde le JJB de 10:30 à 12:00 (il finit pile
+>   quand la préparation commence : `grilleEvenement` le garde, mais son « Retour du club » — douche, shake — tombe dans
+>   la fenêtre et part), puis l'examen de Biología à 13:30 : du tatami à l'examen, sans douche. Et les jours d'examen
+>   de l'après-midi (le 7 et le 13), le déjeuner perdu est replacé après le retour, à 16:00 (le 7, rien entre le
+>   petit-déjeuner de 06:45 et 16:00). Proposé : pas de JJB le matin d'un examen de l'après-midi, et le déjeuner à
+>   12:00, avant (la préparation à 12:30). Sa réponse d'abord.
+>
 > ### Dimanche 13 décembre, 15:45 → 22:30 — « regarde j'ai pas reussi a me lever je viens juste de me reveiller […] je ne sais pas commment je vais sortir de ce bordel », « la je vais ranger mon appart je vais tout faire, on commence tout demain », puis « Dcp c'est quoi le plan ? Tu as besoin de quoi comme documents etc. Je te les envoie demain à la première heure »
 > **Le dimanche 13 réel** (la Batcave, version 244, « Dimanche 13 levé à 15:45, le plan repart lundi ») :
 >   `REVEILS_DATES['2026-12-13']` remplace toute la grille du jour : 15:45 petit-déjeuner et Coran, 16:15 → 18:00 le ménage

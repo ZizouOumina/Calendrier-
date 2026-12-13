@@ -395,6 +395,8 @@ def construire(J, semaine, k):
             r = ('maison', 'Batch cooking, la première session', '', ph[:coupe] + ['À 15:30, la laverie.'])
         elif lab.startswith('🧽 Ménage'): r = ('maison', 'Ménage', c, None)
         elif lab == '🧘 Mobilité des hanches': r = ('soin', 'Mobilité des hanches', c, None)
+        # 13 décembre, 23:50 : la salle du soir de janvier (SALLE_SOIR dans la Batcave), 19:30 → 20:45, trajets compris
+        elif lab == '💪 Salle du soir': r = ('sport', 'La salle du soir, jusqu’à ' + fin, c, None)
         elif lab == '🧳 Valise et appartement': r = ('maison', 'La valise et l’appartement', '', phrases(c))
         elif lab == '✈️ Voyage vers le Luxembourg': r = ('rdv', 'Le voyage vers le Luxembourg', c, None)
         elif lab == '✈️ Retour à Alicante': r = ('rdv', 'Le retour à Alicante', c, None)
@@ -810,11 +812,13 @@ def tete(S, jours, lundi=None):
     # 13 décembre : aucune séance notée le samedi 12 -- la séance de référence glisse au lundi 14 (PREMIERE_SALLE)
     # 13 décembre, 05:15 (« minimum 10h par jour ») : la salle en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE dans la
     # Batcave) -- ses matins vont à l'étude ; la séance de référence passe au jeudi 21 janvier (PREMIERE_SALLE)
-    if club is None: L = ['La salle est en pause du dimanche 13 au mercredi 20 janvier, le dernier examen : ses matins vont à l’étude ; ta séance de référence, le jeudi 21 janvier à 07:00. Pas de JJB jusqu’au Luxembourg : il reprend le lundi 4 janvier à 10:30 (lundi, mercredi et vendredi ; la licence et janvier au club).']
-    elif lundi == '2026-12-21': L = ['Pas de salle (en pause jusqu’au mercredi 20 janvier : les matins vont à l’étude) ni de JJB (il reprend le lundi 4 janvier). Jeudi 24, l’après-midi, le départ pour le Luxembourg.']
-    elif lundi == '2026-12-28': L = ['Au Luxembourg jusqu’au jeudi 31 au matin. La salle reste en pause jusqu’au mercredi 20 janvier ; le JJB reprend le lundi 4 janvier à 10:30.']
-    elif lundi < '2027-01-18': L = ['Pas de salle jusqu’au mercredi 20 janvier, le dernier examen : les matins vont à l’étude ; ' + club + '.']
-    elif lundi == '2027-01-18': L = ['La salle reprend le jeudi 21 janvier à 07:00 : la séance de référence (tes maximums d’abord), puis samedi ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
+    # 13 décembre, 23:50 (« à la limite on garde la salle mais le soir avant de dormir ») : en janvier, la salle revient le
+    # soir, cinq fois, de 19:30 à 20:45 (SALLE_SOIR dans la Batcave) -- le mardi 5, le jeudi 7, le lundi 11, le jeudi 14, le lundi 18
+    if club is None: L = ['Les matins de salle vont à l’étude du dimanche 13 au mercredi 20 janvier, le dernier examen ; en janvier, la salle revient le soir, cinq fois, de 19:30 à 20:45 ; ta séance de référence, le jeudi 21 janvier à 07:00. Pas de JJB jusqu’au Luxembourg : il reprend le lundi 4 janvier à 10:30 (lundi, mercredi et vendredi ; la licence et janvier au club).']
+    elif lundi == '2026-12-21': L = ['Pas de salle (le soir, elle revient en janvier, cinq fois) ni de JJB (il reprend le lundi 4 janvier). Jeudi 24, l’après-midi, le départ pour le Luxembourg.']
+    elif lundi == '2026-12-28': L = ['Au Luxembourg jusqu’au jeudi 31 au matin. La salle revient le soir dès le mardi 5 janvier (19:30 → 20:45) ; le JJB reprend le lundi 4 janvier à 10:30.']
+    elif lundi < '2027-01-18': L = ['Les matins vont à l’étude jusqu’au mercredi 20 janvier, le dernier examen. La salle, le soir : ' + ('mardi 5 et jeudi 7' if lundi == '2027-01-04' else 'lundi 11 et jeudi 14') + ', de 19:30 à 20:45 — une séance courte de tout le corps, finie une heure avant le coucher ; ' + club + '.']
+    elif lundi == '2027-01-18': L = ['La salle, le soir, lundi 18 (19:30 → 20:45) ; puis elle reprend le jeudi 21 janvier à 07:00 : la séance de référence (tes maximums d’abord), puis samedi ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
     else: L = ['La salle lundi, mardi, jeudi et samedi à 07:00 (le haut du corps lundi, jeudi et samedi, les jambes aux machines le mardi) ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
     mardi = next((j for j in S if j['dow'] == 2), None)
     hb = next((b['h'] for b in mardi['blocs'] if b['l'] == 'Temps libre' and 'deuxième session de batch' in b['c']), '19:10') if mardi else '19:10'
