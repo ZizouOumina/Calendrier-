@@ -244,12 +244,14 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
      Anatomía 7 et 8 dans « Approfondir » (09:00), Anatomía 9.1 à 16:10 (« Cartes d'erreurs de la semaine ») : 1 h 15 chacun */
   /* 13 décembre, 03:46 : rien de fait le samedi 12 -- le premier jour du rattrapage est le dimanche 13 : « Projets perso
      matinal » (05:30) porte ta part d'Actividad 5, « Anki 1 » (07:20) une heure de génétique, puis Anatomía 7 dans « Anki 2 »
-     (08:20) et le premier quart d'heure de « Simulation dentaire » (09:20), Anatomía 8 de 09:35 : 1 h 15 chacun */
+     (08:20) et le premier quart d'heure de « Simulation dentaire » (09:20), Anatomía 8 de 09:35 : 1 h 15 chacun.
+     13 décembre, 04:21 : les quatre rendus sont faits -- Anatomía 7 dès 05:30 (fini à 07:35 dans « Anki 1 »), Anatomía 8
+     fini à 08:50 dans « Anki 2 », Anatomía 9.1 fini à 10:05 dans « Simulation dentaire », puis la marge */
   const matin = await C(fr, 'Projets perso matinal', '2026-12-13', '05:30'), appro = await C(fr, 'Anki 2', '2026-12-13', '08:20'), cartes12 = await C(fr, 'Simulation dentaire', '2026-12-13', '09:20');
   /* 9 décembre, le sprint : 1 h 15 par tema -- Anatomía 7 finit à 07:35, Anatomía 8 à 08:50, puis Anatomía 1.1 ;
      « Approfondir » (13:00) n'est plus du bonus : Epidemiología 1 */
-  ok(/^📚 Actividad 5 d’Antropología — Rattrapage, jour 1 sur 14 : 4 temas finis aujourd’hui, 6 h 48 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg\. Le rattrapage repart ce matin\./.test(matin) && !/plancher|Bonus/.test(matin), 'le premier bloc du dimanche 13 : « jour 1 sur 14 », toute l\'étude compte (' + matin.slice(0, 120) + '…)');
-  ok(/08:20 → 09:20 : Anatomía 7 · Sistema muscular \(la suite au bloc suivant\)\./.test(appro) && /09:20 → 09:35 : la fin d’Anatomía 7\. 09:35 → 10:20 : Anatomía 8 · Tejido muscular \(la suite au bloc suivant\)\./.test(cartes12) && !/Bonus/.test(appro + cartes12), '1 h 15 par tema, sans bonus (' + appro.slice(0, 80) + '…)');
+  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 14 : 5 temas finis aujourd’hui, 6 h 48 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg\. Le rattrapage repart ce matin, avec Anatomía 7\./.test(matin) && !/Actividad 5|génétique|plancher|Bonus/.test(matin), 'le premier bloc du dimanche 13 : « jour 1 sur 14 », Anatomía 7, toute l\'étude compte (' + matin.slice(0, 120) + '…)');
+  ok(/08:20 → 08:50 : la fin d’Anatomía 8\. 08:50 → 09:20 : Anatomía 9\.1 · Fisiología del músculo esquelético \(la suite au bloc suivant\)\./.test(appro) && /09:20 → 10:05 : la fin d’Anatomía 9\.1\. 10:05 → 10:20 : marge, tes cartes du jour dans Anki\./.test(cartes12) && !/Bonus/.test(appro + cartes12), '1 h 15 par tema, sans bonus (' + appro.slice(0, 80) + '…)');
   /* 9 décembre, 02:00 : le batch de 12:20 déborde (le déjeuner vers 13:15, les dents, la vaisselle) -- « Approfondir » sort de la
      grille du 9 : la micro-sieste sans sieste dure jusqu'à 14:00 et le dit ; Epidemiología 1 passe au jeudi 10, 07:05, dans le
      créneau de la salle devenu « Lire » */

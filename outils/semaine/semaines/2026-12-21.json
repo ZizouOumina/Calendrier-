@@ -7,7 +7,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 9 (fin) · Biología 9 — Rattrapage, jour 9 sur 14 : 6 temas finis aujourd’hui, 6 h 57 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 05:55 : la fin d’Epidemiología 9. 05:55 → 06:40 : Biología 9 · Meiosis (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Epidemiología 10 (fin) · Biología 10 — Rattrapage, jour 9 sur 14 : 6 temas finis aujourd’hui, 6 h 57 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 05:55 : la fin d’Epidemiología 10. 05:55 → 06:40 : Biología 10 · Aspectos generales de la genética humana (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:40",
@@ -37,17 +37,17 @@
    {
     "h": "09:00",
     "l": "Étudier en avance",
-    "c": "📚 Biología 9 (fin) · Antropología 9 — 09:00 → 09:30 : la fin de Biología 9. 09:30 → 10:05 : Antropología 9 · El siglo XIX, version courte. 10:05 → 10:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Biología 10 (fin) · Anatomía 4 II — 09:00 → 09:30 : la fin de Biología 10. 09:30 → 10:20 : Anatomía 4 II · Piel II (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
     "l": "Lire",
-    "c": "📚 Anatomía 4 I — 10:20 → 11:20 : Anatomía 4 I · Piel I (la suite au bloc suivant)."
+    "c": "📚 Anatomía 4 II (fin) · Epidemiología 11 — 10:20 → 10:45 : la fin d’Anatomía 4 II. 10:45 → 11:20 : Epidemiología 11 · Ensayos clínicos (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 4 I (fin) · Epidemiología 10 — 11:20 → 11:35 : la fin d’Anatomía 4 I. 11:35 → 12:20 : Epidemiología 10 · Estudios de cohortes (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 11 (fin) · Biología 11 — 11:20 → 12:00 : la fin d’Epidemiología 11. 12:00 → 12:20 : Biología 11 · Herencia mendeliana (la suite au bloc suivant)."
    },
    {
     "h": "12:20",
@@ -62,7 +62,7 @@
    {
     "h": "13:00",
     "l": "Question ouverte ou autre",
-    "c": "📚 Epidemiología 10 (fin) · Biología 10 — 13:00 → 13:30 : la fin d’Epidemiología 10. 13:30 → 14:00 : Biología 10 · Aspectos generales de la genética humana (la suite au bloc suivant)."
+    "c": "📚 Biología 11 (fin) — 13:00 → 13:55 : la fin de Biología 11. 13:55 → 14:00 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "14:00",
@@ -72,7 +72,7 @@
    {
     "h": "15:00",
     "l": "Approfondir",
-    "c": "📚 Biología 10 (fin) · Anatomía 4 II — 15:00 → 15:45 : la fin de Biología 10. 15:45 → 16:50 : Anatomía 4 II · Piel II (la suite demain matin)."
+    "c": "📚 Anatomía 5 · Epidemiología 12 — 15:00 → 16:15 : Anatomía 5 · Introducción a la anatomía. 16:15 → 16:50 : Epidemiología 12 · Inmunización activa y pasiva (la suite demain matin)."
    },
    {
     "h": "16:50",
@@ -497,7 +497,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Anatomía 4 II (fin) · Epidemiología 11 — Rattrapage, jour 10 sur 14 : 5 temas finis aujourd’hui, 5 h 31 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 05:55 : la fin d’Anatomía 4 II. 05:55 → 06:40 : Epidemiología 11 · Ensayos clínicos (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Epidemiología 12 (fin) — Rattrapage, jour 10 sur 14 : 4 temas finis aujourd’hui, 5 h 31 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:25 : la fin d’Epidemiología 12. 06:25 → 06:40 : marge, tes cartes du jour dans Anki. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:40",
@@ -527,17 +527,17 @@
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "📚 Epidemiología 11 (fin) · Biología 11 — 09:00 → 09:30 : la fin d’Epidemiología 11. 09:30 → 10:00 : Biología 11 · Herencia mendeliana (la suite au bloc suivant)."
+    "c": "📚 Biología 12 — 09:00 → 10:00 : Biología 12 · Transmisión de caracteres mendelianos (la suite au bloc suivant)."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Biología 11 (fin) · Anatomía 5 — 10:00 → 10:45 : la fin de Biología 11. 10:45 → 11:20 : Anatomía 5 · Introducción a la anatomía (la suite au bloc suivant)."
+    "c": "📚 Biología 12 (fin) · Anatomía 6.1 — 10:00 → 10:15 : la fin de Biología 12. 10:15 → 11:20 : Anatomía 6.1 · Sistema esquelético I (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 5 (fin) · Epidemiología 12 — 11:20 → 12:00 : la fin d’Anatomía 5. 12:00 → 12:20 : Epidemiología 12 · Inmunización activa y pasiva (la suite au bloc suivant)."
+    "c": "📚 Anatomía 6.1 (fin) · Epidemiología 13 — 11:20 → 11:30 : la fin d’Anatomía 6.1. 11:30 → 12:20 : Epidemiología 13 · Enfermedades transmisibles (la suite au bloc suivant)."
    },
    {
     "h": "12:20",
@@ -552,7 +552,7 @@
    {
     "h": "13:00",
     "l": "Lire",
-    "c": "📚 Epidemiología 12 (fin) — 13:00 → 13:55 : la fin d’Epidemiología 12. 13:55 → 14:00 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Epidemiología 13 (fin) · Biología 13 — 13:00 → 13:25 : la fin d’Epidemiología 13. 13:25 → 14:00 : Biología 13 · Polimorfismos genéticos (la suite demain matin)."
    },
    {
     "h": "14:00",
@@ -961,7 +961,7 @@
    {
     "h": "05:30",
     "l": "Anki matinal",
-    "c": "📚 Biología 12 — Rattrapage, jour 11 sur 14 : 7 temas finis aujourd’hui, 9 h 14 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : Biología 12 · Transmisión de caracteres mendelianos (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Biología 13 (fin) — Rattrapage, jour 11 sur 14 : 8 temas finis aujourd’hui, 9 h 14 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:25 : la fin de Biología 13. 06:25 → 06:30 : marge, tes cartes du jour dans Anki. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:30",
@@ -976,22 +976,22 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Biología 12 (fin) · Anatomía 6.1 — 07:20 → 07:50 : la fin de Biología 12. 07:50 → 08:20 : Anatomía 6.1 · Sistema esquelético I (la suite au bloc suivant)."
+    "c": "📚 Anatomía 6.2 — 07:20 → 08:20 : Anatomía 6.2 · Sistema esquelético II (la suite au bloc suivant)."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 6.1 (fin) · Epidemiología 13 — 08:20 → 09:05 : la fin d’Anatomía 6.1. 09:05 → 10:20 : Epidemiología 13 · Enfermedades transmisibles."
+    "c": "📚 Anatomía 6.2 (fin) · Epidemiología 14 · Anatomía 6.3 — 08:20 → 08:35 : la fin d’Anatomía 6.2. 08:35 → 09:50 : Epidemiología 14 · Transmisión intestinal. 09:50 → 10:20 : Anatomía 6.3 · Tejido óseo y cartilaginoso (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Biología 13 — 10:20 → 11:20 : Biología 13 · Polimorfismos genéticos (la suite au bloc suivant)."
+    "c": "📚 Anatomía 6.3 (fin) — 10:20 → 11:05 : la fin d’Anatomía 6.3. 11:05 → 11:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "11:20",
     "l": "Projets perso 3",
-    "c": "📚 Biología 13 (fin) · Anatomía 6.2 — 11:20 → 11:35 : la fin de Biología 13. 11:35 → 12:20 : Anatomía 6.2 · Sistema esquelético II (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 15 — 11:20 → 12:20 : Epidemiología 15 · VIH (la suite au bloc suivant)."
    },
    {
     "h": "12:20",
@@ -1006,7 +1006,7 @@
    {
     "h": "13:00",
     "l": "Approfondir",
-    "c": "📚 Anatomía 6.2 (fin) · Epidemiología 14 — 13:00 → 13:30 : la fin d’Anatomía 6.2. 13:30 → 14:00 : Epidemiología 14 · Transmisión intestinal (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 15 (fin) · Anatomía 10.1 — 13:00 → 13:15 : la fin d’Epidemiología 15. 13:15 → 14:00 : Anatomía 10.1 · Sistema nervioso I (la suite au bloc suivant)."
    },
    {
     "h": "14:00",
@@ -1031,12 +1031,12 @@
    {
     "h": "17:00",
     "l": "Lire",
-    "c": "📚 Epidemiología 14 (fin) — 17:00 → 17:45 : la fin d’Epidemiología 14. 17:45 → 18:00 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 10.1 (fin) · Epidemiología 16 — 17:00 → 17:30 : la fin d’Anatomía 10.1. 17:30 → 18:00 : Epidemiología 16 · Hepatitis (la suite au bloc suivant)."
    },
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 6.3 — 18:00 → 19:00 : Anatomía 6.3 · Tejido óseo y cartilaginoso (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 16 (fin) — 18:00 → 18:45 : la fin d’Epidemiología 16. 18:45 → 19:00 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "19:00",
@@ -1046,7 +1046,7 @@
    {
     "h": "19:30",
     "l": "Simulation dentaire",
-    "c": "📚 Anatomía 6.3 (fin) · Epidemiología 15 — 19:30 → 19:45 : la fin d’Anatomía 6.3. 19:45 → 20:45 : Epidemiología 15 · VIH (la suite demain matin)."
+    "c": "📚 Anatomía 10.2 — 19:30 → 20:45 : Anatomía 10.2 · Sistema nervioso II."
    },
    {
     "h": "20:45",
@@ -1454,7 +1454,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 15 (fin) · Anatomía 10.1 — Rattrapage, jour 12 sur 14 : 4 temas finis aujourd’hui, 3 h 56 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:00 : la fin d’Epidemiología 15. 06:00 → 06:40 : Anatomía 10.1 · Sistema nervioso I (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Anatomía 11 — Rattrapage, jour 12 sur 14 : 3 temas finis aujourd’hui, 3 h 56 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : Anatomía 11 · Tejido nervioso (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:40",
@@ -1484,17 +1484,17 @@
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "📚 Anatomía 10.1 (fin) · Epidemiología 16 — 09:00 → 09:35 : la fin d’Anatomía 10.1. 09:35 → 10:00 : Epidemiología 16 · Hepatitis (la suite au bloc suivant)."
+    "c": "📚 Anatomía 11 (fin) · Anatomía 12.1 — 09:00 → 09:20 : la fin d’Anatomía 11. 09:20 → 10:00 : Anatomía 12.1 · Potencial de acción (la suite au bloc suivant)."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Epidemiología 16 (fin) · Anatomía 10.2 — 10:00 → 10:50 : la fin d’Epidemiología 16. 10:50 → 11:20 : Anatomía 10.2 · Sistema nervioso II (la suite au bloc suivant)."
+    "c": "📚 Anatomía 12.1 (fin) · Anatomía 12.2 — 10:00 → 10:35 : la fin d’Anatomía 12.1. 10:35 → 11:20 : Anatomía 12.2 · Transmisión sináptica (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 10.2 (fin) — 11:20 → 12:05 : la fin d’Anatomía 10.2. 12:05 → 12:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 12.2 (fin) · Anatomía 13.1 — 11:20 → 11:50 : la fin d’Anatomía 12.2. 11:50 → 12:20 : Anatomía 13.1 · Sistema somatosensorial (la suite demain matin)."
    },
    {
     "h": "12:20",
@@ -1848,22 +1848,22 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Anatomía 11 — Rattrapage, jour 13 sur 14 : 5 temas finis aujourd’hui, 6 h 20 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 07:20 → 07:35 : Anki, les cartes des jours d’avant. 07:35 → 08:20 : Anatomía 11 · Tejido nervioso (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Anatomía 13.1 (fin) — Rattrapage, jour 13 sur 14 : 6 temas finis aujourd’hui, 6 h 20 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 07:20 → 07:35 : Anki, les cartes des jours d’avant. 07:35 → 08:20 : la fin d’Anatomía 13.1. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 11 (fin) · Anatomía 12.1 — 08:20 → 08:50 : la fin d’Anatomía 11. 08:50 → 10:05 : Anatomía 12.1 · Potencial de acción. 10:05 → 10:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 13.2 · Epidemiología 17 — 08:20 → 09:35 : Anatomía 13.2 · Sistema nervioso autónomo. 09:35 → 10:20 : Epidemiología 17 · Transmisión aérea, tuberculosis y gripe (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 12.2 — 10:20 → 11:20 : Anatomía 12.2 · Transmisión sináptica (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 17 (fin) · Antropología 10 — 10:20 → 10:50 : la fin d’Epidemiología 17. 10:50 → 11:20 : Antropología 10 · El siglo XX, version courte (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 12.2 (fin) · Anatomía 13.1 — 11:20 → 11:35 : la fin d’Anatomía 12.2. 11:35 → 12:15 : Anatomía 13.1 · Sistema somatosensorial (la suite au bloc suivant)."
+    "c": "📚 Antropología 10 (fin) · Biología 14 — 11:20 → 11:25 : la fin d’Antropología 10. 11:25 → 12:15 : Biología 14 · Técnicas de análisis en genética humana (la suite au bloc suivant)."
    },
    {
     "h": "12:15",
@@ -1903,12 +1903,12 @@
    {
     "h": "17:00",
     "l": "Lire",
-    "c": "📚 Anatomía 13.1 (fin) · Anatomía 13.2 — 17:00 → 17:35 : la fin d’Anatomía 13.1. 17:35 → 18:00 : Anatomía 13.2 · Sistema nervioso autónomo (la suite au bloc suivant)."
+    "c": "📚 Biología 14 (fin) · Epidemiología 19 — 17:00 → 17:25 : la fin de Biología 14. 17:25 → 18:00 : Epidemiología 19 · Cáncer (la suite au bloc suivant)."
    },
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 13.2 (fin) — 18:00 → 18:50 : la fin d’Anatomía 13.2. 18:50 → 19:00 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Epidemiología 19 (fin) · Epidemiología 20 — 18:00 → 18:40 : la fin d’Epidemiología 19. 18:40 → 19:00 : Epidemiología 20 · Diabetes y obesidad (la suite demain matin)."
    },
    {
     "h": "19:00",
@@ -2202,12 +2202,12 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Epidemiología 17 — Rattrapage, jour 14 sur 14 : 6 temas finis aujourd’hui, 6 h 51 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : Epidemiología 17 · Transmisión aérea, tuberculosis y gripe (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Epidemiología 20 (fin) — Rattrapage, jour 14 sur 14 : 2 temas finis aujourd’hui, 5 h 28 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:40 : la fin d’Epidemiología 20. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:40",
     "l": "Lire",
-    "c": "📚 Epidemiología 17 (fin) · Antropología 10 · Biología 14 — 06:40 → 07:00 : la fin d’Epidemiología 17. 07:00 → 07:35 : Antropología 10 · El siglo XX, version courte. 07:35 → 08:15 : Biología 14 · Técnicas de análisis en genética humana (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 21 — 06:40 → 07:55 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas."
    },
    {
     "h": "08:15",
@@ -2222,7 +2222,7 @@
    {
     "h": "09:00",
     "l": "Approfondir",
-    "c": "📚 Biología 14 (fin) · Epidemiología 19 · Epidemiología 20 — 09:00 → 09:35 : la fin de Biología 14. 09:35 → 10:50 : Epidemiología 19 · Cáncer. 10:50 → 11:20 : Epidemiología 20 · Diabetes y obesidad (la suite au bloc suivant)."
+    "c": "Annales — Anatomía I, le jeudi 7 janvier (J-12). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "11:20",
@@ -2247,7 +2247,7 @@
    {
     "h": "16:00",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Epidemiología 20 (fin) — 16:00 → 16:45 : la fin d’Epidemiología 20. 16:45 → 17:00 : marge, tes cartes du jour dans Anki."
+    "c": "Les cartes ratées de la semaine, les erreurs des questions ouvertes et des exercices de calcul → une carte de correction par cause, étiquette « erreur » + semaine."
    },
    {
     "h": "17:00",
@@ -2257,7 +2257,7 @@
    {
     "h": "18:00",
     "l": "Projets perso 3",
-    "c": "📚 Epidemiología 21 — 18:00 → 19:15 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas."
+    "c": "Samedi 18:00-19:30, une heure et demie d'un trait, sans minuteur : le livrable de la semaine d'abord (celui que tu cocheras dimanche), sinon la prochaine ligne non cochée du dossier e-commerce."
    },
    {
     "h": "19:30",
@@ -2539,7 +2539,7 @@
    "Dîner": []
   },
   "cible": {
-   "rev": 411,
+   "rev": 328,
    "proj": 0,
    "es": 0
   },

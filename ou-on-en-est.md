@@ -13,7 +13,7 @@
 >   pour l'essentiel (le gras, les tableaux, ce que le prof a répété), le cours suivant quand le temps est fini ; Anki fait
 >   retenir, le par cœur vient avec la révision. Noter le temps de chaque cours dimanche et lundi : plus de 1 h 45 en
 >   moyenne, Projets perso 1 et 2 au rattrapage jusqu'au 23 (proposé, pas encore de réponse). Se rendormir jusqu'à 05:20.
-> **04:20, « dcp cest quoi le plan, comment je vais faire pour attaquer un cours? »** : le protocole du tema, celui que
+> **04:15, « dcp cest quoi le plan, comment je vais faire pour attaquer un cours? »** : le protocole du tema, celui que
 >   la Batcave affiche (`RATTRAPAGE_PROTOCOLE`), étape par étape, 1 h 15 : survol 5 min ; partie par partie 40 min, sans
 >   Claude (lire une partie, fermer, écrire de tête ce qui est compris ; un « ? » et passer ; les 40 min partagées entre
 >   les parties) ; « tema » dans le projet Dentaire 15 min ; vérification dans le cours 5 min ; 8 à 10 cartes écrites par
@@ -46,6 +46,39 @@
 >   85, 122, 123, 126. La campagne complète : 124 sur 124, en cinq lots. Les sept audits (contraste, gabarits,
 >   câblage, vérification profonde, suivi, pages, données réelles) : rien à signaler. Les saisons, du 2 décembre au 6
 >   juin : A (187 jours à la suite) et B (187 jours ouverts comme aujourd'hui), vertes.
+> **04:21, « l'actividad 5, à rendre avant le 15 ; la génétique, mardi à 15:30 ; le simulacro de Biología et le
+>   cuestionario 4, mercredi ; l'actividad 3, jeudi. les 4 la je les ai deja fait »** : tous faits, ils sortent du plan.
+>   `plan.py` : `FORCE` du 13 réduit à Anatomía 7 à 9.2, la note « Le rattrapage repart ce matin, avec Anatomía 7. ». La
+>   Batcave les marque faits (migration `echeances-faites-1213` : l'actividad 5, l'évaluation de génétique, le simulacro,
+>   le Q4), donc plus de « Préparer · … » la veille ; `grilles.json` réextraite (les soirées du 10, du 14 et du 15
+>   rendues à « Clore le cours du jour ») ; `GCAL_RECONSTRUCTION_TACHES` 12. Chaque tema avance : 5 le dimanche 13, 12 le
+>   lundi 14, 41 le dimanche 20, 59 le mercredi 23, 62 le jeudi 24, les 70 le samedi 26 vers 08:00 (Epidemiología 21).
+>   L'agenda : les sept blocs d'étude du dimanche 13 remis au nouveau plan (05:30 Anatomía 7, « jour 1 sur 14 : 5
+>   temas » ; 07:20, 08:20, 09:20, 10:20, 17:30, 19:40), avec le texte exact de la Batcave.
+> **04:30, « et genre ca va marcher avec si peu de temps, en mode anki ca marche si rapidement? il me faut un plan sans
+>   faute. il ne faut surtout pas que je rate » et « vraiment fais tes recherches parce que je sais pas quoi faire »**,
+>   puis, pendant que je cherchais : « je vais macheter a manger la, j'ai dormi a 22h et je me suis reveillé a 2h du matin
+>   tellement je suis décalé, je ne sais pas quoi faire je suis perdu et je panique, j'ai investi tellement dans les
+>   etudes et j'ai fait nimporte quoi tout le semestre, tu penses que cest possible encore? »
+> **Recherches** : se tester bat relire dès une semaine (61 % retenu contre 40 %, Roediger et Karpicke, 2006) ; pour un
+>   examen à quelques semaines, l'écart idéal entre deux révisions est d'environ 20 % du délai (Cepeda et al., 2008),
+>   soit 3 à 5 jours, ce que font les intervalles d'Anki (1, 3, 8 jours) ; se tester et espacer sont les deux méthodes
+>   les mieux notées, relire et surligner en bas (Dunlosky et al., 2013) ; chez les étudiants en médecine, Anki va avec de
+>   meilleures notes, surtout en usage régulier (deux revues de 2026, surtout des études d'observation).
+> **Calcul** (simulation SM-2 : 9 cartes par tema, 10 s par révision, 30 s par nouvelle carte, 10 % d'oublis) : au
+>   preset actuel, 30 nouvelles par jour, les dernières cartes n'entrent dans Anki que le 3 janvier ; à 50, le 27
+>   décembre, pour 40 à 55 min d'Anki par jour du 16 au 26, alors que le plan n'en donne que 15. Le défaut, dit tel quel.
+> **Réponse** (vers 04:35) : possible, pas garanti. Les jours de révision après le 26 : Anatomía 12, Epidemiología 15,
+>   Biología 18, Antropología 25 ; Documentación pas encore au plan (la liste de ses temas à m'envoyer). La recherche ;
+>   Anki fait retenir, le « tema » fait comprendre, la révision du 27 entraîne à l'examen. Le preset Dentaire à 50
+>   nouvelles par jour jusqu'au 27. Pas de nuit blanche ; si besoin, 20 min de sieste avec un réveil ; coucher à l'heure
+>   habituelle. Maintenant : manger, Anatomía 7 à 05:30, un seul cours. Question posée : son bloc boutique (Projets
+>   perso) à Anki, chaque jour du lundi 14 au samedi 26 ? Pas encore de réponse.
+> **Publié** vers 04:35, après test129 et test130 recalés et verts : la Batcave (v236), pour qu'une ouverture à 05:30
+>   montre le nouveau plan.
+> **Pages** : le guide « Ma journée » refait (semaines du 7, du 14 et du 21 ; l'en-tête du dimanche : Anatomía 7 dès
+>   05:30) ; Ta semaine type (l'intro redite : rendus faits, la salle, pas de JJB, l'espagnol en pause, les blocs
+>   boutique) ; Le plan machine (jalons, échéances faites) ; Ta journée pas à pas (l'alerte du dimanche 13) ; LISEZMOI.
 
 > ### Vendredi 11 décembre, fin d'après-midi — « tu es sur a 100% »
 > **Relu moi-même, mot pour mot, les trois plans de trabajo** (Drive) : Biología (page 2, pas 3 comme dit avant),

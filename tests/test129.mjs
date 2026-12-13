@@ -133,13 +133,15 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
      (Anatomía 7, 8, 9.1 et 9.2) ; la fin le samedi 26, au Luxembourg */
   /* 13 décembre, 03:46 : rien de fait le samedi 12 -- le rattrapage repart du dimanche 13 : jour 1 sur 14, au premier
      bloc du dimanche (« Projets perso matinal », 05:30), sa part d'Actividad 5, puis une heure de génétique ; toute
-     l'étude du jour compte, 6 h 48 au minuteur, 4 temas finis (Anatomía 7, 8, 9.1 et 9.2) ; la fin reste le samedi 26 */
+     l'étude du jour compte, 6 h 48 au minuteur, 4 temas finis (Anatomía 7, 8, 9.1 et 9.2) ; la fin reste le samedi 26.
+     13 décembre, 04:21 (« les 4 la je les ai deja fait ») : l'actividad 5, la génétique, le simulacro, le cuestionario 4 et
+     l'actividad 3 sont faits -- le premier bloc ouvre sur Anatomía 7 ; 5 temas finis le soir (Anatomía 7 à 9.2 et 1.1) */
   const anki10 = await C(fr, 'Projets perso matinal', '2026-12-13', '05:30');
   /* 9 décembre, le sprint : toute l'étude compte dès le 9, 1 h 15 par tema -- 16 jours, le dernier le jeudi 24 au matin
      9 décembre, 02:00 : le bloc de 13:00 sort de la grille du 9 (le batch déborde), son heure passe au jeudi 10 à 07:00 --
      3 h 36 au minuteur le 9 (au lieu de 4 h 31), toujours 3 temas finis */
-  ok(/^📚 Actividad 5 d’Antropología — Rattrapage, jour 1 sur 14 : 4 temas finis aujourd’hui, 6 h 48 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg\. Le rattrapage repart ce matin\./.test(anki10) && /puis une heure de problèmes de génétique/.test(anki10) && /puis Anatomía 7, 8, 9\.1 et 9\.2/.test(anki10) && !/plancher|Bonus/.test(anki10),
-     'le rattrapage repart le dimanche 13, jour 1 sur 14 : ta part d\'Actividad 5, une heure de génétique, puis Anatomía 7, 8, 9.1 et 9.2, et toute l\'étude du jour compte (6 h 48)');
+  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 14 : 5 temas finis aujourd’hui, 6 h 48 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg\. Le rattrapage repart ce matin, avec Anatomía 7\./.test(anki10) && /05:30 → 06:30 : Anatomía 7 · Sistema muscular/.test(anki10) && !/Actividad 5|génétique/.test(anki10) && !/plancher|Bonus/.test(anki10),
+     'le rattrapage repart le dimanche 13, jour 1 sur 14 : Anatomía 7 dès 05:30 (les quatre rendus sont faits), 5 temas finis le soir, et toute l\'étude du jour compte (6 h 48)');
   await ctx.close();
 }
 

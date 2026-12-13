@@ -19,9 +19,10 @@ python3 outils/semaine/build_guide.py
   mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, la grille entière le lundi 21.
 - Depuis le 13 décembre, 03:46 (« Frérot j'ai 72 cours a rattraper, cest quoi le plan la??? ») : rien de fait le
   samedi 12 (son Notion : les 26 temas d'Anatomía « PAS FAIT »). Le rattrapage (`outils/rattrapage`, `DEBUT` au 13)
-  remplit les blocs d'étude du dimanche 13 au **samedi 26 décembre**, au Luxembourg (14 jours : 55 temas sur 70 le
-  mercredi 23 au soir, 59 le jeudi 24, les 70 le samedi 26 vers 19:15) ; le dimanche 13 commence par sa part de
-  l'actividad 5 d'Antropología, une heure de problèmes de génétique, puis Anatomía 7 à 9.2 (le Q4 du mercredi 16).
+  remplit les blocs d'étude du dimanche 13 au **samedi 26 décembre**, au Luxembourg (14 jours : 59 temas sur 70 le
+  mercredi 23 au soir, 62 le jeudi 24, les 70 le samedi 26 vers 08:00) ; le dimanche 13 commence par Anatomía 7 à 05:30,
+  puis 8, 9.1, 9.2 et 1.1. À 04:21 (« les 4 la je les ai deja fait ») : l'actividad 5, la génétique, le simulacro, le Q4
+  et l'actividad 3 sont faits -- la Batcave les marque faits (migration `echeances-faites-1213`), plus de « Préparer · … ».
   La montée ne bouge pas (`JOUR_1` reste au samedi 12) ; sans séance notée samedi, la séance de référence glisse au
   lundi 14 (`PREMIERE_SALLE`), comme dans la Batcave (`premierJourSport`). La semaine du 7 montre le samedi 12 sans
   tema : la phrase du rattrapage dit d'où il part (« à partir du dimanche 13 »). La fin du rattrapage, dans la note du

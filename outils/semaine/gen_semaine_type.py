@@ -133,7 +133,7 @@ html{scroll-behavior:smooth}
 <div class="wrap">
   <header>
     <h1>Ta semaine type</h1>
-    <p class="intro">La semaine du lundi 14 au dimanche 20 décembre, une semaine pleine et ordinaire, telle que la Batcave et l’onglet « Ma journée » te la donnent : chaque tâche à son heure, dans l’ordre, avec tes vraies échéances (l’évaluation des problèmes de génétique mardi, le simulacro de Biología et le cuestionario 4 d’Anatomía mercredi, chacun préparé la veille au soir). Touche une ligne pour voir ses étapes. Le JJB lundi, mercredi et vendredi à 10:30, à la place du bloc de 10:20 ; l’espagnol jusqu’au vendredi 1er janvier. Jusqu’au vendredi 1er janvier, chaque bloc d’étude porte en plus le rattrapage, tema par tema. À partir du samedi 2 janvier, les blocs « Projets perso » passent à l’e-commerce. S’il manque quelque chose, dis-le-moi.</p>
+    <p class="intro">La semaine du lundi 14 au dimanche 20 décembre, telle que la Batcave et l’onglet « Ma journée » te la donnent : chaque tâche à son heure, dans l’ordre. Tes rendus de décembre sont déjà faits (l’actividad 5, la génétique, le simulacro, le cuestionario 4 et l’actividad 3) : jusqu’au samedi 26, chaque bloc d’étude porte le rattrapage, tema par tema. Touche une ligne pour voir ses étapes. La salle lundi, mardi, jeudi et samedi ; pas de JJB cette semaine ; l’espagnol est en pause jusqu’au S2 (25 janvier), ses blocs sont devenus les blocs boutique (« Projets perso »). S’il manque quelque chose, dis-le-moi.</p>
   </header>
   <nav class="jours" aria-label="Les jours">''' + nav + '''<button type="button" id="tout" aria-pressed="false">Tout déplier</button></nav>
 ''' + '\n'.join(jours) + '''
