@@ -6,7 +6,8 @@
 >   14 : 10 h 37, 7 temas ; le mardi 15 : 10 h ; les après-midis de cours, un peu moins : 9 h 40 le mercredi 16 et le
 >   jeudi 17, 8 h 15 le vendredi 18 avec la mosquée ; moins aussi les jours d'examen et de voyage). Une erreur dans ma
 >   première réponse, corrigée aussitôt : le mardi soir, 19:10, n'est pas libre, c'est la seconde session de batch.
-> **La salle du soir** (la Batcave, `SALLE_SOIR`, appliquée dans `finDeGrille` après `grilleLuxembourg`) : décembre n'a
+> **La salle du soir** (la Batcave, version 245, « Salle du soir en janvier » ; `SALLE_SOIR`, appliquée dans `finDeGrille`
+>   après `grilleLuxembourg`) : décembre n'a
 >   aucun soir libre (retour à 20:00 les jours de cours, le batch le mardi, les soirs du week-end à l'étude, puis le
 >   Luxembourg). En janvier, cinq : le mardi 5, le jeudi 7 (après l'examen d'Anatomía), le lundi 11 (après
 >   Epidemiología), le jeudi 14, le lundi 18 (après Documentación) — « 💪 Salle du soir », 19:30 → 20:45, trajets
