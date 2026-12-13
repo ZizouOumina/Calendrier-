@@ -93,6 +93,12 @@ nuit blanche) : le dimanche 13 s'ouvre à 07:30 dans la Batcave (REVEILS_DATES) 
 (« Approfondir », 80 min) ; le bloc de 05:30, Anki 1 et Anki 2 sortent. grilles.json est réextraite (le lundi 28 y prend
 aussi sa réparation de 05:55). Le plan perd 1 h 40 ce jour-là : 5 temas le dimanche 13 (Anatomía 7, 8, 9.1, 9.2 et 1.1),
 12 le lundi 14, 57 le mercredi 23, 60 le jeudi 24, les 70 le samedi 26 vers 17:30 (Epidemiología 21, au Luxembourg).
+
+13 décembre, 07:20 (« Comment si je fais 7 temas par jour je finirai le 26. C'est pas le 23/24 que je finis ? », puis, entre
+A -- 1 h 30 et le samedi 26 -- et B : « B et je veux 10 h de révision chaque jour ») : 1 h 15 par tema et 20 cartes, 40 min
+et 10 cartes en version courte (MIN_TEMA, MIN_COURT, CARTES_TEMA, CARTES_COURT). Le plan : 6 temas le dimanche 13
+(Anatomía 7, 8, 9.1, 9.2, 1.1 et Epidemiología 1), 15 le lundi 14, 50 le dimanche 20, 69 le mercredi 23 au soir, le
+dernier (Epidemiología 21) le jeudi 24 à 08:50, avant le Luxembourg -- qui ne garde que la révision.
 """
 import copy, json, os, sys
 
@@ -126,9 +132,10 @@ EP = {'1': 'Concepto de salud y determinantes', '2': 'Demografía estática', '3
       '21': 'Enfermedades cardiovasculares y neurodegenerativas'}
 AT = {'1': 'Introducción a la Antropología', '2': 'Los modelos asistenciales', '3': 'La ética profesional', '4': 'Paleodontología y paleopatologías',
       '5': 'La Antigüedad', '6': 'La Edad Media', '7': 'El Renacimiento', '8': 'El siglo XVIII', '9': 'El siglo XIX', '10': 'El siglo XX'}
-MIN_TEMA, MIN_COURT = 90, 45   # 13 décembre, 04:43 (« 10 cafrtes anki par cours ne suffit vraiment pas, cest des cours de 100 diapositives ») :
-                               # 1 h 30 par tema, 20 à 30 cartes ; 45 min et 10 à 15 cartes en version courte (avant : 75 et 35 ; avant le 9 décembre, 90 et 40)
-CARTES_TEMA, CARTES_COURT = 25, 12   # les cartes écrites par tema, au milieu de la fourchette donnée -- elles font le temps d'Anki des jours suivants
+MIN_TEMA, MIN_COURT = 75, 40   # 13 décembre, 07:20 (« B ») : 1 h 15 par tema et 20 cartes, 40 min et 10 cartes en version courte --
+                               # fini le jeudi 24 au matin, avant le Luxembourg (de 04:43 à 07:20 : 90 et 45, 20 à 30 cartes ; du 9 au
+                               # 13 décembre : 75 et 35 ; avant le 9 décembre, 90 et 40)
+CARTES_TEMA, CARTES_COURT = 20, 10   # les cartes écrites par tema -- elles font le temps d'Anki des jours suivants (25 et 12 de 04:43 à 07:20)
 def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').replace(' b', ' (epitelial)'), 'det': AN[k], 'min': MIN_TEMA, 'tema': True}
 def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': MIN_TEMA, 'tema': True}
 def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': MIN_TEMA, 'tema': True}
