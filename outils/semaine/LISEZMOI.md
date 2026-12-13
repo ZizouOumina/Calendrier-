@@ -13,13 +13,18 @@ python3 outils/semaine/build_guide.py
   Batcave. Chaque jour y porte la grille d'où il a été écrit (`sig`) ; la Batcave prévient si la sienne a changé depuis.
   Après toute ré-extraction, relancer `build_guide.py` puis republier la Batcave.
 - Depuis le 11 décembre (« Tu penses j'ai le temps avant les examens de finir les cours. Si je commence demain. Parce
-  que là je suis malade »), le guide commence le **samedi 12 décembre** (`JOUR_1`, `PREMIERE_SALLE`,
-  `ETUDE_PLEINE_DES`) : encore malade, il n'a vécu ni le jeudi 10 ni le vendredi 11. Le vendredi 11 est un jour de
-  repos sans grille (`GRILLES_DATEES` : `malade`). La montée par paliers repart le samedi 12 : palier 1 jusqu'au lundi
-  14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, la grille entière le lundi 21. Le
-  rattrapage (`outils/rattrapage`, `DEBUT` au 12) remplit les blocs d'étude du samedi 12 au **samedi 26 décembre au
-  matin**, au Luxembourg (15 jours : 60 temas sur 70 le mercredi 23 au soir) ; le samedi 12 commence par sa part de
-  l'actividad 5 d'Antropología, puis Anatomía 7 à 9.2 (le Q4 du mercredi 16). La fin du rattrapage, dans la note du
+  que là je suis malade »), le guide commence le **samedi 12 décembre** (`JOUR_1`, `ETUDE_PLEINE_DES`) : encore
+  malade, il n'a vécu ni le jeudi 10 ni le vendredi 11. Le vendredi 11 est un jour de repos sans grille
+  (`GRILLES_DATEES` : `malade`). La montée par paliers repart le samedi 12 : palier 1 jusqu'au lundi 14, palier 2 du
+  mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, la grille entière le lundi 21.
+- Depuis le 13 décembre, 03:46 (« Frérot j'ai 72 cours a rattraper, cest quoi le plan la??? ») : rien de fait le
+  samedi 12 (son Notion : les 26 temas d'Anatomía « PAS FAIT »). Le rattrapage (`outils/rattrapage`, `DEBUT` au 13)
+  remplit les blocs d'étude du dimanche 13 au **samedi 26 décembre**, au Luxembourg (14 jours : 55 temas sur 70 le
+  mercredi 23 au soir, 59 le jeudi 24, les 70 le samedi 26 vers 19:15) ; le dimanche 13 commence par sa part de
+  l'actividad 5 d'Antropología, une heure de problèmes de génétique, puis Anatomía 7 à 9.2 (le Q4 du mercredi 16).
+  La montée ne bouge pas (`JOUR_1` reste au samedi 12) ; sans séance notée samedi, la séance de référence glisse au
+  lundi 14 (`PREMIERE_SALLE`), comme dans la Batcave (`premierJourSport`). La semaine du 7 montre le samedi 12 sans
+  tema : la phrase du rattrapage dit d'où il part (« à partir du dimanche 13 »). La fin du rattrapage, dans la note du
   palier, se lit dans la Batcave (`fin_rattrapage`, la dernière date de `RATTRAPAGE_TEMAS`), plus en dur. Le batch du
   jeudi 10 (`BATCH_MERCREDI`) n'a pas bougé : samedi, ses dernières boîtes, s'il a été fait.
 - Avant, depuis le 9 décembre au matin (« on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué

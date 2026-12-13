@@ -1,5 +1,32 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 13 décembre, 03:46 — « Frérot j'ai 72 cours a rattraper, cest quoi le plan la??? J'ai peur, et mes potes me disent que 1h30 par cours c'est impossible a faire, que les cours sont bcp trop volumineux »
+> **Constaté** : rien de fait le samedi 12 — son Notion : les 26 temas d'Anatomía « PAS FAIT » ; aucune sauvegarde de la
+>   Batcave dans le Drive depuis le vendredi 22:05.
+> **Réponse** : le plan compte 70 temas (Anatomía 26, Epidemiología 20, Biología 14, Antropología 10 ; Documentación
+>   attend son programme). Il repart ce dimanche 13, 4 à 7 par jour dans l'ordre des examens : 55 le mercredi 23 au soir,
+>   59 le jeudi 24, les 70 le samedi 26 vers 19:15, au Luxembourg ; ensuite Anki, les annales, et chaque matière avant
+>   son examen. « 1 h 30, impossible » : les 1 h 15 du plan sont un premier passage, pour comprendre et écrire ses
+>   cartes, pas la maîtrise ; Anki fait retenir ; c'est une moyenne. S'il mesure plus de 1 h 45 par tema en moyenne :
+>   Projets perso 1 et 2 au rattrapage jusqu'au 23 (proposé, pas encore de réponse). Il est 03:46 : se rendormir jusqu'à
+>   05:20.
+> **Ce qui change** : `plan.py` (`DEBUT` et `FILE_DES` au 13) : 14 jours. Le dimanche 13 : 05:30 sa part de l'actividad
+>   5 d'Antropología (à rendre avant le 15), 07:20 une heure de problèmes de génétique (l'évaluation est mardi), puis
+>   Anatomía 7, 8, 9.1 et 9.2 (le cuestionario 4 est mercredi) : 4 temas, 6 h 48 au minuteur. La fin ne bouge pas (le
+>   samedi 26), mais le samedi 26 devient une journée entière de rattrapage (six temas) : la révision d'examen commence le
+>   dimanche 27. La montée par paliers ne bouge pas (partie du samedi 12). Sans séance notée samedi, la séance de
+>   référence glisse au lundi 14 (`premierJourSport` dans la Batcave ; `PREMIERE_SALLE` dans le guide).
+>   `GCAL_RECONSTRUCTION_TACHES` 11 : l'agenda est reposé une fois, du jour au 24 janvier, à la première ouverture.
+> **L'agenda** : le dimanche 13, six blocs remis au nouveau plan à la main (Projets perso matinal, Anki 2, Simulation
+>   dentaire, Réexpliquer, Projets perso 3, Lire ; Anki 1 était déjà juste), avec le texte exact que la Batcave pose ; la
+>   Batcave publiée avant (v234), pour qu'une ouverture ne remette pas l'ancien plan.
+> **Pages** : le guide « Ma journée » refait (semaines du 7, du 14 et du 21) ; la phrase du rattrapage dit « à partir du
+>   dimanche 13 » quand il commence dans la semaine, au lieu de « jusqu'au dimanche 13 … ensuite, quelle matière
+>   réviser ». Ta semaine, Ta semaine type, Le plan machine, Ta journée pas à pas, À quoi sert la Batcave, LISEZMOI.
+> **Tests** : recalés test48, test118 (la reconstruction 11 ; nouveau scénario 2 terdecies : ouverte le 13 à 04:00, elle
+>   relit les 43 jours jusqu'au 24 janvier), test120, test124, test129, test130 ; verts, avec test131, 41, 74, 75, 78, 83,
+>   85, 122, 123, 126. La campagne complète tourne.
+
 > ### Vendredi 11 décembre, fin d'après-midi — « tu es sur a 100% »
 > **Relu moi-même, mot pour mot, les trois plans de trabajo** (Drive) : Biología (page 2, pas 3 comme dit avant),
 >   Epidemiología et Anatomía I disent bien 50 %. Le plan d'Anatomía précise que ce 50 % vient du *Reglamento de

@@ -214,8 +214,11 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
      toujours pas : « en retard ».
      11 decembre : encore malade, « si je commence demain » -- le jeudi 10 et le vendredi 11 ne doivent rien : la journee
      entiere du samedi 12 (369 min) et le matin du 13 (192 min) : 561 min sur 7 041, x 104,4 h = 8,3 h. Les 12 h de la
-     graine (faites du 8 au 10) la depassent : « en avance ». */
-  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 8,3 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 8,3 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12) → en avance : ' + (rev && rev.txt.slice(0, 80)));
+     graine (faites du 8 au 10) la depassent : « en avance ».
+     13 decembre, 03:46 : rien de fait le samedi 12, le rattrapage repart du dimanche 13 -- le samedi 12 ne doit plus que
+     sa grille sans tema ni soiree du rattrapage (286 min au lieu de 369) ; le matin du 13 porte l'Actividad 5, la genetique
+     et Anatomia 7 : 7,1 h attendues. Les 12 h de la graine la depassent : « en avance ». */
+  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 7,1 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 7,1 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12, le rattrapage depuis le 13) → en avance : ' + (rev && rev.txt.slice(0, 80)));
   const som = await ligne(fr, 'Sommeil');
     /* 23 septembre : la cible de sommeil est du sommeil REEL (Bevel), le temps au lit × 0,88.
      L'objectif seme a 7,75 h -- une moyenne de temps au lit -- passe a la moyenne reelle
@@ -271,8 +274,9 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
   /* 8 decembre : la montee repart le mercredi 9 -- lu le dimanche 13 a 10:00 : 44 x 587 / 5 761 = 4,5 h
      8 decembre au soir, le sprint : 44 x 1 376 / 7 546 = 8,0 h
      9 decembre, 05:30 : malade, le depart au jeudi 10 -- 44 x 1 107 / 7 477 = 6,5 h
-     11 decembre : encore malade, le depart au samedi 12 -- 44 x 561 / 7 041 = 3,5 h */
-  ok(rev && /attendu 3,5 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 3,5 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
+     11 decembre : encore malade, le depart au samedi 12 -- 44 x 561 / 7 041 = 3,5 h
+     13 decembre : le rattrapage repart du dimanche 13 (le samedi 12 sans tema) -- 3,0 h */
+  ok(rev && /attendu 3,0 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 3,0 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());

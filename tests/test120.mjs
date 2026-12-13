@@ -114,7 +114,9 @@ console.log('\n== 2) Samedi 12 décembre à 10:25, le premier jour du palier 1 :
      (50), l'Étudier en avance (73), le bloc de 13:00 (55, l'heure d'étude que le batch de 11:20 a prise) et la préparation de
      l'Actividad 5 à 20:25 (20) : 256 min */
   /* 11 décembre : le samedi 12, 6 h 09 au minuteur (369 min) : l'Actividad 5 à 05:30, puis Anatomía 7, 8, 9.1 et 9.2 */
-  ok(r.titre === 'Ma journée' && /^Samedi 12 décembre · Palier 1 sur 4 · toute ton étude compte : 6 h 09 au minuteur$/.test(r.sous), 'le titre et la date : ' + r.sous);
+  /* 13 décembre, 03:46 : rien de fait le samedi 12 -- le rattrapage repart du dimanche 13 : le samedi 12 reste le premier jour
+     du palier 1, toute l'étude y compte, sans tema : 4 h 46 au minuteur (286 min) */
+  ok(r.titre === 'Ma journée' && /^Samedi 12 décembre · Palier 1 sur 4 · toute ton étude compte : 4 h 46 au minuteur$/.test(r.sous), 'le titre et la date : ' + r.sous);
   const now = await lignes(fr, '.now');
   /* 15 novembre : un bloc d'étude = une ligne, avec sa consigne (avant : « Révisions · 1 h 05 », sans rien dedans) */
   /* 19 novembre : jour 1 au vendredi 20, sans JJB -- 08:20 Étudier en avance jusqu'a 10:20, puis la question ouverte.
@@ -136,9 +138,11 @@ console.log('\n== 2) Samedi 12 décembre à 10:25, le premier jour du palier 1 :
      d'Anatomía 7 (jusqu'à 10:15), puis Anatomía 8 ; ensuite, à 11:20, les courses et le batch */
   /* 11 décembre : le samedi 12, l'Approfondir de 09:00 à 11:20 porte Anatomía 7 (jusqu'à 10:15), puis Anatomía 8 ; ensuite,
      à 11:20, le bloc de projet (la réserve de la boutique). L'Actividad 5 a ouvert la journée, à 05:30 */
-  ok(now.join(' | ') === '09:00 Anatomía 7 · Anatomía 8', 'la ligne en cours : ' + now.join(' | '));
-  ok(/Maintenant · 09:00 → 11:20/.test(r.carte) && /ensuite 11:20 · Projet · réserve/.test(r.carte) && /09:00 → 10:15 : Anatomía 7 · Sistema muscular\. 10:15 → 11:20 : Anatomía 8 · Tejido muscular/.test(r.carte) && !/Bonus|plancher/.test(r.carte), 'la carte « Maintenant » dit le bloc, ses deux temas et le suivant ; ni bonus ni plancher');
-  ok(r.actividad === 'Actividad 5 d’Antropología', 'la journée s\'ouvre à 05:30 sur l\'Actividad 5 (' + r.actividad + ')');
+  /* 13 décembre : le samedi 12, sans tema -- l'Approfondir de 09:00 à 11:20 garde sa consigne ordinaire (le sujet que tu
+     choisis) ; l'Actividad 5 ouvre le dimanche 13, à 05:30 */
+  ok(now.join(' | ') === '09:00 Approfondir', 'la ligne en cours : ' + now.join(' | '));
+  ok(/Maintenant · 09:00 → 11:20/.test(r.carte) && /ensuite 11:20 · Projet · réserve/.test(r.carte) && /Le sujet, c'est toi qui le choisis/.test(r.carte) && !/Anatomía 7|Bonus|plancher/.test(r.carte), 'la carte « Maintenant » dit le bloc et le suivant, sans tema ; ni bonus ni plancher (' + r.carte.replace(/\s+/g, ' ').slice(0, 120) + '…)');
+  ok(r.actividad !== 'Actividad 5 d’Antropología' && !/Actividad/.test(r.actividad), 'la journée du samedi 12 ne s\'ouvre plus sur l\'Actividad 5 : elle passe au dimanche 13 (' + r.actividad + ')');
   ok(r.pomo, 'un bloc de révision : le bouton du Pomodoro est dans la carte');
   /* 26 novembre : le jour 1 est un samedi sans batch -- pas de boite (le premier batch est le dimanche), les courses a 13:30.
      30 novembre : le jour 1 est un mercredi, le premier JJB depuis la pause -- la licence et decembre au club, sauf s'il
@@ -161,8 +165,8 @@ console.log('\n== 2) Samedi 12 décembre à 10:25, le premier jour du palier 1 :
   /* 11 décembre : encore malade, « si je commence demain » -- le départ est un samedi : réveil 05:20, la copie vierge d'abord ;
      07:00, la salle, la séance de référence ; le médecin se prend en ligne (le centro de salud ne répond pas le week-end) ;
      l'espagnol en pause, ses blocs à la boutique ; 13:30, le coiffeur et les courses. Ni JJB, ni Jumu’ah un samedi, ni « Jour 1 » */
-  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au lundi 14 décembre : tous tes blocs d’étude comptent, le rattrapage finit le samedi 26 décembre, au Luxembourg\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && r.notes.some(n => /^La salle à 07:00 : la séance de référence\. Tes maximums d’abord \(tractions, dips, pompes, suspension\), notés dans l’onglet Sport ; puis la séance du jour, à la moitié des tours\.$/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
-     'les rappels du jour : le palier 1 commence (réveil 05:20, la copie vierge), la séance de référence à 07:00, le médecin en ligne (un samedi), l\'espagnol en pause, le coiffeur et les courses à 13:30 ; ni JJB, ni Jumu’ah un samedi, ni « Jour 1 » (' + r.notes.length + ')');
+  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au lundi 14 décembre : tous tes blocs d’étude comptent, le rattrapage finit le samedi 26 décembre, au Luxembourg\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && !r.notes.some(n => /séance de référence/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
+     'les rappels du jour : le palier 1 commence (réveil 05:20, la copie vierge), le médecin en ligne (un samedi), l\'espagnol en pause, le coiffeur et les courses à 13:30 ; la séance de référence est passée au lundi 14 (13 décembre : aucune séance notée) ; ni JJB, ni Jumu’ah un samedi, ni « Jour 1 » (' + r.notes.length + ')');
   ok(r.prieres.length === 5 && /^Fajr 06:35/.test(r.prieres[0]), 'les cinq prières : ' + r.prieres.join(', '));   /* 8 décembre : le 9 décembre, Fajr à 06:32 (06:29 le 5, 06:27 le 2) */   /* 9 décembre : le jeudi 10, Fajr à 06:33 */   /* 11 décembre : le samedi 12, Fajr à 06:35 */
   ok(!r.alerte, 'la grille du jour est celle du pas à pas : aucune alerte');
   ok(/\bpast\b/.test(r.reveil) && /\breplie\b/.test(r.reveil) && !r.pasVisibles, 'le réveil est passé, ses étapes repliées');
@@ -266,7 +270,7 @@ console.log('\n== 4) Hier, demain : la journée d\'un autre jour, sans « mainte
   /* 8 décembre : la montée repart le mercredi 9 -- demain est le jeudi 10, au palier 1 : 1 h 42 d'école et 42 min d'espagnol */
   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- demain, le jeudi 10, ouvre le palier 1 : 4 h 16 au minuteur (lu en 2) */
   /* 11 décembre : demain, le samedi 12, ouvre le palier 1 : 6 h 09 au minuteur (lu en 2) */
-  ok(d.titre === 'Samedi 12 décembre' && /^Demain · Palier 1 sur 4 · toute ton étude compte : 6 h 09 au minuteur$/.test(d.sous), 'demain : ' + d.titre + ' — ' + d.sous);   /* 9 décembre : le sprint, plus de plancher */   /* 8 décembre, 23:45 : plus d'espagnol */
+  ok(d.titre === 'Samedi 12 décembre' && /^Demain · Palier 1 sur 4 · toute ton étude compte : 4 h 46 au minuteur$/.test(d.sous), 'demain : ' + d.titre + ' — ' + d.sous);   /* 9 décembre : le sprint, plus de plancher */   /* 8 décembre, 23:45 : plus d'espagnol */
   ok(!d.carte && d.now === 0, 'pas de « maintenant », rien de passé');
   ok(d.cases === 0 && d.puces > 5, 'les cases de ce jour-là, à cocher le jour même (' + d.puces + ')');
   ok(d.prec === '‹ Veille' && d.suiv === 'Lendemain ›' && d.auj, 'les boutons se disent par rapport au jour affiché, et « Aujourd\'hui » ramène');
