@@ -164,8 +164,9 @@ console.log('\n== 2) Samedi 12 décembre à 10:25, le premier jour du palier 1 :
      Ni JJB (en pause jusqu'au 4 janvier), ni Jumu’ah un jeudi, ni nuit blanche, ni « Jour 1 » */
   /* 11 décembre : encore malade, « si je commence demain » -- le départ est un samedi : réveil 05:20, la copie vierge d'abord ;
      07:00, la salle, la séance de référence ; le médecin se prend en ligne (le centro de salud ne répond pas le week-end) ;
-     l'espagnol en pause, ses blocs à la boutique ; 13:30, le coiffeur et les courses. Ni JJB, ni Jumu’ah un samedi, ni « Jour 1 » */
-  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au lundi 14 décembre : tous tes blocs d’étude comptent, le rattrapage finit le samedi 26 décembre, au Luxembourg\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && !r.notes.some(n => /séance de référence/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
+     l'espagnol en pause, ses blocs à la boutique ; 13:30, le coiffeur et les courses. Ni JJB, ni Jumu’ah un samedi, ni « Jour 1 »
+     13 décembre, 07:20 : B, 1 h 15 par tema -- le rattrapage finit le jeudi 24 au matin, avant l'avion */
+  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au lundi 14 décembre : tous tes blocs d’étude comptent, le rattrapage finit le jeudi 24 décembre au matin, avant l’avion\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && !r.notes.some(n => /séance de référence/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
      'les rappels du jour : le palier 1 commence (réveil 05:20, la copie vierge), le médecin en ligne (un samedi), l\'espagnol en pause, le coiffeur et les courses à 13:30 ; la séance de référence est passée au lundi 14 (13 décembre : aucune séance notée) ; ni JJB, ni Jumu’ah un samedi, ni « Jour 1 » (' + r.notes.length + ')');
   ok(r.prieres.length === 5 && /^Fajr 06:35/.test(r.prieres[0]), 'les cinq prières : ' + r.prieres.join(', '));   /* 8 décembre : le 9 décembre, Fajr à 06:32 (06:29 le 5, 06:27 le 2) */   /* 9 décembre : le jeudi 10, Fajr à 06:33 */   /* 11 décembre : le samedi 12, Fajr à 06:35 */
   ok(!r.alerte, 'la grille du jour est celle du pas à pas : aucune alerte');
@@ -433,7 +434,10 @@ console.log('\n== 6) Le guide embarqué : du samedi 12 décembre au dimanche 24 
   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- 46 jours, 234 lignes (5,1 par jour : depuis le sprint, la
      soirée du rattrapage et les blocs de projet qu'il prend sont des lignes d'étude, de 5 à 9 par jour du 10 au 23 ; les
      lundis 14 et 21, l'Approfondir de 15:00) ; plancher à 220.
-     11 décembre : encore malade -- 44 jours, 226 lignes (le rattrapage du 12 au 26) ; le plancher reste à 220. */
+     11 décembre : encore malade -- 44 jours, 226 lignes (le rattrapage du 12 au 26) ; le plancher reste à 220.
+     13 décembre, 07:45 (« je veux 10 h de révision chaque jour ») : le tram (Anki), le papier de 21:00 et l'Anki du midi du
+     vendredi 18 sont des lignes d'étude, chacune avec sa consigne -- 389 lignes. L'Anki du midi n'en avait pas : sa
+     consigne était rangée dans la table de la période d'espagnol (corrigé le jour même). */
   ok(b3.etudes > 220 && b3.etudeVide === 0 && b3.fusion === 0, 'chaque bloc d\'étude a sa ligne et sa consigne (' + b3.etudes + ' lignes, ' + b3.etudeVide + ' vides, ' + b3.fusion + ' fondues)');
   await ctx.close();
 }

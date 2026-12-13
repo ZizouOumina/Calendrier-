@@ -180,8 +180,10 @@ console.log('\n== 5) Les durées s\'écrivent en heures et minutes, jamais en di
      long bloc boutique du lundi 14 (Projets perso 4, 15:00 → 16:50) devient « Approfondir » (GRILLES_DATEES) : 1 h 41 de
      plus au minuteur, 6 h 57 ; 55 min faites, il reste 6 h 02
      13 décembre, 05:15 (« minimum 10h par jour ») : la salle en pause, son créneau (07:20) et le reste de la boutique vont à
-     l'étude jusqu'à 10 h de blocs (ETUDE_INTENSIVE) -- 9 h 07 au minuteur ; 55 min faites, il reste 8 h 12 */
-  ok(/Révision — 55 min sur 9 h 07 — il reste 8 h 12/.test(ligne), 'plan : ' + ligne.trim());
+     l'étude jusqu'à 10 h de blocs (ETUDE_INTENSIVE) -- 9 h 07 au minuteur ; 55 min faites, il reste 8 h 12
+     13 décembre, 07:45 (« je veux 10 h de révision chaque jour ») : Anki dans le tram (17:00, 19:30) et la relecture papier
+     de 21:00 comptent -- 10 h 37 au minuteur ; 55 min faites, il reste 9 h 42 */
+  ok(/Révision — 55 min sur 10 h 37 — il reste 9 h 42/.test(ligne), 'plan : ' + ligne.trim());
   ok(!/\d,\dh|\d,\d h/.test(t + c + l), 'plus une seule durée en dixièmes d\'heure sur le tableau de bord');
   ok(/55 min/.test(c), 'cellule : ' + (c.match(/Révision[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();

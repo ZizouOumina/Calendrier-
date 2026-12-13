@@ -1,5 +1,42 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 13 décembre, 07:12 — « B et je veux 10 h de révision chaque jour frère c'est pas compliqué », puis « Comme ça au Luxembourg je devrai juste faire des qcm et des cartes Anki non? » (07:13)
+> **B** (07:20 ; la Batcave, version 241, « B : 1 h 15 par tema, fini le jeudi 24 » ; commit 6843b0b) : `plan.py` à 1 h 15
+>   et 20 cartes par tema (40 min et 10 cartes en version courte) ; 6 temas le dimanche 13 (Anatomía 7, 8, 9.1, 9.2, 1.1,
+>   Epidemiología 1), 69 le mercredi 23 au soir, Epidemiología 21 le jeudi 24 à 08:50, avant l'avion. Le protocole du
+>   rattrapage, le guide, les pages et LISEZMOI en B ; l'agenda du 13 réécrit à la main (les 6 temas, bloc par bloc).
+> **Les 10 h** (07:45 ; version 242, « 10 h : Anki dans le tram, papier à 21:00 » ; commit 86c1dc3) : pendant les
+>   journées de 10 h (jusqu'au 20 janvier), trois blocs comptent comme de l'étude (`etudeHorsBureau`) : le tram des jours
+>   de cours, aller et retour (Anki, les cartes dues ; pas au Luxembourg, ni le retour d'un examen), et le bloc papier de
+>   21:00 (une feuille blanche : de mémoire, ce qu'il a étudié dans la journée ; `consigneHorsBureau`). Le vendredi de
+>   cours (le 18), « Anki du midi » de 12:50 à 13:15 (le déjeuner passe à 30 min). Au Luxembourg, le bloc d'étude qui
+>   précède le temps en famille de l'après-midi déborde jusqu'à 10 h (une heure le dimanche 27, dix minutes le mardi 29) ;
+>   les soirées restent en famille. Le retour du jeudi 31 passe ses blocs de projets à l'étude (le réveillon reste
+>   libre). Dans l'avion, le 24 et le 31 : Anki, 1 h 30 au minuteur. Le plan du rattrapage ne bouge pas (`etudeIntensive`
+>   ne compte pas ces blocs). En heures de blocs : le dimanche 13, 9 h 25 (l'étude à 08:00) ; les lundis 11 h 40 ; les
+>   mardis 10 h ; le mercredi 16 et le jeudi 17, 9 h 40 ; le vendredi 18, 8 h 15 ; le samedi 19, 10 h 45 ; le dimanche 20,
+>   11 h 05 ; le mercredi 23, 10 h 45 ; le jeudi 24, 6 h 30 et 1 h 30 dans l'avion ; au Luxembourg, de 10 h à 11 h 25 ; le
+>   jeudi 31, 5 h 50 et 1 h 30 dans l'avion. Au minuteur, de 40 minutes à une heure de moins (les pauses). L'agenda : le
+>   bloc de 21:00 du 13 et la journée du 14 réécrits à la main ; `GCAL_RECONSTRUCTION_TACHES` 15 : le reste (jusqu'au
+>   24 janvier) se refait à sa prochaine ouverture.
+> **Un défaut trouvé par les tests, corrigé** (version 243, « Anki du midi : sa consigne ») : la consigne d'« Anki du
+>   midi » était rangée dans la table de la période d'espagnol (`CONSIGNES_PERIODE_ES`), que les journées de 10 h ne lisent pas :
+>   le vendredi 18, le bloc n'avait aucun texte, et sa ligne du guide était vide (test120 l'a vu). Déplacée dans
+>   `CONSIGNES` ; le guide (seule la semaine du 14 change), Ta semaine et Ta semaine type régénérés. Dans l'agenda,
+>   l'événement du 18 n'existe pas encore : la reconstruction le créera avec son texte.
+> **Tests** : sur la version 242, 115 verts sur 124 ; recalés : test118 (la reconstruction 15 ; « 2 quindecies » : un
+>   relevé à 14 repart une fois, et les événements créés portent le tram, le papier et Anki du midi), test57 (le mardi
+>   22 : 9 h 15), test78 (le lundi 14 : 10 h 37), test84 (la semaine du 14 : 64,98 h ; celle du 11 janvier : 57,97 h),
+>   test48 (décembre : 157,1 h de cible, 1 134 minutes de plus), test120, test124, test129, test130 (B : « jour 1 sur
+>   12 », fini le jeudi 24, avant le Luxembourg), test131 (le bloc papier des journées de 10 h, sans livre). Les dix recalés passent ; la campagne complète sur la version 243 tourne.
+> **Sa question du Luxembourg** (répondue avec le résumé) : oui. Avec B, il arrive sans cours pas vu : Anki chaque matin,
+>   puis examens blancs, annales, un tema redit de tête, les cartes d'erreurs ; Anatomía d'abord (le jeudi 7 janvier), un
+>   bloc d'Epidemiología (des exercices) et un de Biología (réexpliquer) par jour. Sauf Documentación : hors des 70 (pas
+>   de temario), sa première lecture est en janvier ; demandé : la capture de son cronograma sur Canvas.
+> **Publié** : la Batcave (versions 241, 242 et 243), Ta semaine, Ta semaine type, Le plan machine (les jalons, avec 242).
+> **En attente** : s'il veut sécher des cours pour passer les mercredis, jeudis et vendredis à 10 h ; le cronograma de
+>   Documentación.
+
 > ### Dimanche 13 décembre, 06:40 — « Ok dcp je vais dormir un peu là j'ai bu un café. Je vais dormir et commencer à réviser à 8h. Donc c'est quoi le programme j'aurai tout rattrapé quand ? »
 > **Réponse** (vers 06:50, avant qu'il dorme) : réveil 07:30, le petit-déjeuner, l'étude à 08:00 ; aujourd'hui Anatomía 7,
 >   8, 9.1, 9.2 et 1.1 (5 temas au lieu de 7) ; le reste du jour ne bouge pas (déjeuner 12:20, sieste, batch 14:30,

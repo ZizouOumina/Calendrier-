@@ -258,10 +258,13 @@ console.log('\n== 5) Les consignes des blocs suivent la dose du jour ==');
      nuit blanche : le livre papier, comme chaque soir */
   /* 11 décembre : le vendredi 11, malade, pas de grille non plus ; le samedi 12, le départ, le livre papier comme chaque soir */
   ok(e['2026-12-09'] === null && e['2026-12-11'] === null && !/pas de lecture/.test(e['2026-12-12']), 'mercredi 9 et vendredi 11, malade : pas de grille, pas de consigne ; samedi 12 : pas de « pas de lecture »');
-  ok(['2026-12-12', '2026-12-16', '2026-12-17'].every(i => /noir complet\. Un livre papier, sans objectif de pages\.$/.test(e[i]) && !/étirements/.test(e[i])), 'avant le palier 3 (samedi 12, mercredi 16, jeudi 17), l\'écran coupé ne demande qu\'un livre papier');
+  /* 13 décembre, 07:45 (« je veux 10 h de révision chaque jour ») : du dimanche 13 au mercredi 20 janvier, le bloc de 21:00
+     est trente minutes d'étude sur papier (etudeHorsBureau) -- plus de livre ; les étirements y gardent leur dose (dès le
+     vendredi 18). Le samedi 12, avant les journées de 10 h, le livre papier reste. */
+  ok(/noir complet\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-12']) && !/étirements/.test(e['2026-12-12']) && ['2026-12-16', '2026-12-17'].every(i => /^Trente minutes sur papier, qui comptent dans ton étude du jour\./.test(e[i]) && !/étirements|livre/.test(e[i])), 'samedi 12 : un livre papier ; mercredi 16 et jeudi 17 (avant le palier 3) : trente minutes d\'étude sur papier, sans étirements');
   /* 8 décembre, 23:45 : les pages en espagnol en pause -- le livre papier, sans objectif de pages */
-  ok(/noir complet\. Tes 2 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-18']), 'vendredi 18 : « Tes 2 min d\'étirements. Un livre papier, sans objectif de pages. »');
-  ok(/Tes 5 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-21']) && /Tes 5 min d'étirements\. Un livre papier, sans objectif de pages\.$/.test(e['2026-12-22']), 'lundi 21 et mardi 22 : 5 min d\'étirements, un livre papier');
+  ok(/^Trente minutes sur papier/.test(e['2026-12-18']) && /Tes 2 min d’étirements\. Une feuille blanche/.test(e['2026-12-18']) && !/livre/.test(e['2026-12-18']), 'vendredi 18 : trente minutes sur papier, « Tes 2 min d’étirements »');
+  ok(['2026-12-21', '2026-12-22'].every(i => /^Trente minutes sur papier/.test(e[i]) && /Tes 5 min d’étirements\. Une feuille blanche/.test(e[i])), 'lundi 21 et mardi 22 : 5 min d’étirements, puis la feuille blanche');
   const m = {};
   for(const i of ['2026-12-17', '2026-12-18', '2026-12-20', '2026-12-21', '2026-12-22']) m[i] = await C(fr, 'Déjeuner', i);
   ok(m['2026-12-17'] && !/formules/.test(m['2026-12-17']), 'jeudi 17 : le déjeuner ne parle pas encore des formules');
@@ -289,13 +292,21 @@ console.log('\n== 6) Le pas-à-pas embarqué dit la même chose, jour par jour =
     J.forEach(j => {
       const dose = id => window.__bcDoseCourte(id, j.iso), tout = j.rows.map(txt).join(' ');
       if(/Les 5 dernières minutes : les dix formules/.test(tout)) out.anciens++;
-      const ec = j.rows.filter(r => r.titre === 'Écrans coupés')[0], pas = ec ? (ec.pas || []) : [];
+      const ec = j.rows.filter(r => r.titre === 'Écrans coupés' || r.titre === 'Sur papier · ta journée de mémoire')[0], pas = ec ? (ec.pas || []) : [];
+      const papierEtude = !!ec && ec.titre === 'Sur papier · ta journée de mémoire';
       const et = dose('core-etirements'), pg = dose('core-es-lectura'), fo = dose('core-es-formulas'), na = dose('core-es-conversacion'), fd = dose('core-douche-froide');
       /* 8 décembre : la montée repart le mercredi 9 -- le soir où la consigne datée de la Batcave dit « pas de lecture » (la
          nuit blanche du départ), le pas-à-pas n'a pas de ligne « Écrans coupés » : sa ligne du coucher le dit, et rien
          dans la journée ne demande de livre ni de pages. Tous les autres soirs, la ligne et sa lecture sont exigées. */
       const dj = new Date(j.iso + 'T12:00:00').getDay(), be = window.__bcGrille(window.__bcCle(dj), j.iso).filter(b => b[1] === '📖 Écran off — lecture papier')[0];
       const sansLecture = !!be && /pas de lecture/.test(window.__bcConsigne(be[1], dj, j.iso, be[0]) || '');
+      /* 13 décembre, 07:45 (« je veux 10 h de révision chaque jour ») : du dimanche 13 au mercredi 20 janvier, le bloc de
+         21:00 est trente minutes d'étude sur papier (etudeHorsBureau) : sa ligne « Sur papier · ta journée de mémoire »
+         garde les étirements à la dose du jour, sans livre. Un soir sans ce bloc (un examen), et hors de ces journées, la
+         ligne « Écrans coupés » et sa lecture. La grille qui compte est celle d'où le guide a été écrit (j.sig, avec les
+         examens) : la grille de ce test, sans eux, garde le bloc de 21:00 les jours d'examen. */
+      const papierAttendu = String(j.sig || '').split('|').some(x => / 📖 Écran off — lecture papier$/.test(x)) && j.iso >= '2026-12-13' && j.iso <= '2027-01-20';
+      if(papierAttendu !== papierEtude) out.ecarts.push(j.iso + (papierAttendu ? ' : pas de ligne « Sur papier »' : ' : une ligne « Sur papier » hors des journées de 10 h'));
       if(sansLecture){
         out.sansLecture.push(j.iso);
         const lit = j.rows.filter(r => /^Au lit à \d\d:\d\d$/.test(r.titre))[0];
@@ -304,7 +315,8 @@ console.log('\n== 6) Le pas-à-pas embarqué dit la même chose, jour par jour =
         if(/livre papier|pages en espagnol/.test(tout)) out.ecarts.push(j.iso + ' : une lecture demandée un soir sans lecture');
       } else if(!ec) out.ecarts.push(j.iso + ' : pas de ligne « Écrans coupés »');
       if(et ? pas.indexOf(et + ' d’étirements.') < 0 : pas.some(p => /étirements/.test(p))) out.ecarts.push(j.iso + ' étirements : ' + pas.join(' | '));
-      if(!sansLecture && pas.indexOf(pg ? 'Tes ' + pg + ' en espagnol, sur papier.' : 'Un livre papier, sans objectif de pages.') < 0) out.ecarts.push(j.iso + ' pages : ' + pas.join(' | '));
+      if(!sansLecture && !papierEtude && pas.indexOf(pg ? 'Tes ' + pg + ' en espagnol, sur papier.' : 'Un livre papier, sans objectif de pages.') < 0) out.ecarts.push(j.iso + ' pages : ' + pas.join(' | '));
+      if(papierEtude && /livre papier|pages en espagnol/.test(txt(ec))) out.ecarts.push(j.iso + ' : un livre demandé pendant l’étude sur papier');
       const dej = j.rows.filter(r => /^Déjeuner/.test(r.titre))[0], pd = dej ? (dej.pas || []) : [];
       if(fo ? !pd.some(p => new RegExp('^Pendant que ça (chauffe|cuit) : tes ' + fo + ' du jour \\(Anki, paquet Español\\)\\.$').test(p)) : /formules/.test(tout)) out.ecarts.push(j.iso + ' formules : ' + pd.join(' | '));
       const froide = j.notes.filter(n => /eau froide/.test(n))[0] || '';

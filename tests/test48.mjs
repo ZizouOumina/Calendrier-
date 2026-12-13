@@ -129,8 +129,12 @@ console.log('\n== 112) Semis : un seul palier, le mois ==');
      d'erreurs de la semaine ») au lieu d'allonger Anki 1 jusqu'a 08:15 -- la cible du jour passe de 582 a 589 min : 141,5 h.
      13 decembre, 06:40 (« je vais dormir un peu […] commencer a reviser a 8h », apres une nuit blanche) : le dimanche 13
      commence a 07:30 (REVEILS_DATES) -- le bloc de 05:30, Anki 1 et Anki 2 sortent, Approfondir passe a 08:00 : ses 573 min
-     tombent a 491 (73, 55, 55, 55, 55, 55, 83, 60). Du samedi 12 au jeudi 31 : 9 454 min, x 0,89 = 140,2 h. */
-  ok(m9 && Math.abs(m9.cible - 140.2) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le 13, le 13 commencé à 08:00, Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 140,2 h (' + (m9 && m9.cible) + ')');
+     tombent a 491 (73, 55, 55, 55, 55, 55, 83, 60). Du samedi 12 au jeudi 31 : 9 454 min, x 0,89 = 140,2 h.
+     13 decembre, 07:45 (« je veux 10 h de revision chaque jour ») : les jours de cours, Anki dans le tram (aller et retour)
+     et la relecture papier de 21:00 comptent dans l'etude (90 min au minuteur), les autres jours le papier (30), le vendredi
+     18 l'Anki du midi (25) ; au Luxembourg, le 27 et le 31 gagnent une heure d'etude (55), le 29 dix minutes (9) : 1 134 min
+     de plus (521, 637, 555, 530, 535, 455… du 13 au 18), 10 588 min, x 0,89 = 157,1 h. */
+  ok(m9 && Math.abs(m9.cible - 157.1) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le 13, le tram et le papier compris, le 13 commencé à 08:00, Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 157,1 h (' + (m9 && m9.cible) + ')');
   ok(m9 && m9.auto === true, 'la cible est marquée automatique : elle suivra la grille');
   ok(!o.liste.some(x => /exo:|snus|eau_moy|depenses_var/.test(x.metrique)),
      'ni niveaux, ni snus, ni eau, ni dépenses : ils ne sont plus semés du tout');
@@ -229,7 +233,9 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
      13 decembre, 06:40 : le dimanche commence a 08:00 (nuit blanche) -- a 10:00, le samedi 12 (286 min), Approfondir de
      08:00 a 09:20 (73) et 40 des 60 minutes de Simulation dentaire (37) : 396 min sur 9 454, x 140,2 h = 5,9 h. Les 12 h
      de la graine la depassent, mais 4,2 % seulement du mois est ecoule : sous 5 %, la Batcave ne juge pas encore (« dans
-     les clous », trop tot pour dire « en avance ») -- aucun retard. */
+     les clous », trop tot pour dire « en avance ») -- aucun retard.
+     13 decembre, 07:45 : le tram et le papier comptent -- le matin du 13 ne bouge pas : 396 min sur 10 588, x 157,1 h =
+     5,9 h ; 3,7 % du mois ecoule, toujours trop tot pour juger. */
   ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 5,9 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 5,9 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12, le rattrapage depuis le 13, commencé à 08:00) → dans les clous, 4,2 % du mois, trop tôt pour juger : ' + (rev && rev.txt.slice(0, 80)));
   const som = await ligne(fr, 'Sommeil');
     /* 23 septembre : la cible de sommeil est du sommeil REEL (Bevel), le temps au lit × 0,88.
@@ -298,8 +304,9 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
      11 decembre : encore malade, le depart au samedi 12 -- 44 x 561 / 7 041 = 3,5 h
      13 decembre : le rattrapage repart du dimanche 13 (le samedi 12 sans tema) -- 3,0 h
      13 decembre, 04:43 : les journees de 10 h -- le mois prevoit plus, la part ecoulee baisse : 2,2 h
-     13 decembre, 06:40 : le dimanche commence a 08:00 -- 44 x 396 / 9 454 = 1,8 h ; 4,2 % du mois : « dans les clous » */
-  ok(rev && /attendu 1,8 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,8 h, 12 h réelles → dans les clous, sans retard (' + (rev && rev.txt.slice(0, 70)) + ')');
+     13 decembre, 06:40 : le dimanche commence a 08:00 -- 44 x 396 / 9 454 = 1,8 h ; 4,2 % du mois : « dans les clous »
+     13 decembre, 07:45 : le tram et le papier comptent -- 44 x 396 / 10 588 = 1,6 h ; 3,7 % du mois : « dans les clous » */
+  ok(rev && /attendu 1,6 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,6 h, 12 h réelles → dans les clous, sans retard (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());

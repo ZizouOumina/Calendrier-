@@ -114,8 +114,9 @@ console.log('\n== 1) La veille du jour 1, rien n\'est compté ==');
   const s12 = await ouvrir('2026-12-12T20:10:00+01:00');
   const plan12 = await texte(s12.fr, 'dash-plan');
   /* 13 décembre, 03:46 : rien de fait le samedi 12 -- le rattrapage repart du dimanche 13 ; le samedi 12, toute l'étude
-     compte encore, sans tema : 4 h 46 au minuteur */
-  ok(/Clôturer la journée — 60 secondes/.test(plan12) && /Révision — 0 sur 4 h 46/.test(plan12) && /toute ton étude compte : 4 h 46 au minuteur \(le rattrapage finit le samedi 26, au Luxembourg\)/.test(plan12) && (await texte(s12.fr, 'dash-score-num')) === '11', 'le soir du samedi 12, tout compte : la clôture, la révision (toute l\'étude, 4 h 46), et l\'anneau dit « 11 »');
+     compte encore, sans tema : 4 h 46 au minuteur
+     13 décembre, 07:20 : B, 1 h 15 par tema -- le rattrapage finit le jeudi 24 au matin, avant l'avion */
+  ok(/Clôturer la journée — 60 secondes/.test(plan12) && /Révision — 0 sur 4 h 46/.test(plan12) && /toute ton étude compte : 4 h 46 au minuteur \(le rattrapage finit le jeudi 24 au matin, avant l’avion\)/.test(plan12) && (await texte(s12.fr, 'dash-score-num')) === '11', 'le soir du samedi 12, tout compte : la clôture, la révision (toute l\'étude, 4 h 46), et l\'anneau dit « 11 »');
   await s12.ctx.close();
   /* le mardi matin, veille du jour 1 : le plan n'annonce aucun bloc de travail de la grille type, ni la micro-sieste (pas de
      sieste ce jour-là), il garde les repères réels */
@@ -239,15 +240,19 @@ console.log('\n== 3) Des vacances de Noël au dernier examen, les blocs d\'étud
      révision d'examen commence le dimanche 27 ; les annales, le samedi 2 janvier (lues plus bas) */
   /* 13 décembre, 04:43 (« minimum 10h par jour ») : 1 h 30 par tema, les journées de 10 h -- le rattrapage finit le samedi
      26 à 11:25, au Luxembourg (jour 14 sur 14 : Epidemiología 20 et 21) ; la révision d'examen prend la suite du samedi */
-  ok(/^📚 /.test(await C('2026-12-21', 'Étudier en avance', '09:00')) && /^📚 Anatomía 6\.3 · Epidemiología 15/.test(await C('2026-12-23', 'Étudier en avance', '08:20')), 'lundi 21 et mercredi 23 décembre : encore le rattrapage');
+  /* 13 décembre, 07:20 : B, 1 h 15 par tema et 20 cartes -- le rattrapage finit le jeudi 24 à 08:50, avant l'avion (jour 12
+     sur 12) : « Anki 1 » de 05:30 y porte l'Anki du rattrapage, « Approfondir » de 07:20 sa fin et celle d'Epidemiología 21,
+     le dernier tema. La révision d'examen prend la suite dès « Anki 2 » (09:00, J-14), puis tout au Luxembourg ; le samedi
+     26, « Approfondir » fait des annales (J-12). */
+  ok(/^📚 /.test(await C('2026-12-21', 'Étudier en avance', '09:00')) && /^📚 Anatomía 13\.1 \(fin\) · Anatomía 13\.2/.test(await C('2026-12-23', 'Étudier en avance', '08:20')), 'lundi 21 et mercredi 23 décembre : encore le rattrapage');
   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le rattrapage part du jeudi 10 (15 jours) ; les lundis 14 et 21,
      le bloc boutique de 15:00 va au rattrapage (« Approfondir ») : le dernier tema, Epidemiología 21, commence dans « Anki 2 »
      à 09:40 et finit dans « Étudier en avance » à 10:55, avant l'avion ; la révision d'examen commence le vendredi 25 (J-13) */
-  ok(/^📚 Biología 12 \(fin\) · Anatomía 6\.1 — 15:00 → 16:00/.test(await C('2026-12-21', 'Approfondir', '15:00')), 'lundi 21, 15:00 : le bloc de la boutique porte le rattrapage (« Approfondir »)');
-  ok(/^📚 Anki — Rattrapage, jour 14 sur 14 : 2 temas finis aujourd’hui/.test(await C('2026-12-26', 'Anki 1', '05:30')), 'samedi 26, le dernier jour du rattrapage : « Anki 1 » de 05:30, jour 14 sur 14, deux temas');
-  ok(/^📚 Epidemiología 21 \(fin\) — 11:20 → 11:25 : la fin d’Epidemiología 21\./.test(await C('2026-12-26', 'Anki 2', '11:20')) && /^Anatomía I, le jeudi 7 janvier \(J-12\) : relis/.test(await C('2026-12-26', 'Lire', '17:00')), 'samedi 26, 11:25 : la fin d\'Epidemiología 21, le dernier tema, au Luxembourg ; à 17:00, la révision d\'Anatomía I (J-12)');
-  ok(/^📚 Anatomía 12\.1 \(fin\) · Anatomía 12\.2/.test(await C('2026-12-24', 'Étudier en avance', '10:00')) && /^📚 Anatomía 13\.1 \(fin\) · Anatomía 13\.2/.test(await C('2026-12-25', 'Étudier en avance', '08:20')) && /^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-10\) d’abord\./.test(await C('2026-12-28', 'Étudier en avance', '09:00')), 'jeudi 24 et vendredi 25 : encore le rattrapage ; lundi 28, au Luxembourg : la révision d\'examen d\'Anatomía I');
-  ok(/^📚 Epidemiología 20 \(fin\) · Epidemiología 21/.test(await C('2026-12-26', 'Approfondir', '09:00')), 'samedi 26 : « Approfondir » porte encore le rattrapage (la fin d\'Epidemiología 20, Epidemiología 21)');
+  ok(/^📚 Epidemiología 15 \(fin\) · Anatomía 10\.1 · Epidemiología 16 — 15:00 → 15:15/.test(await C('2026-12-21', 'Approfondir', '15:00')), 'lundi 21, 15:00 : le bloc de la boutique porte le rattrapage (« Approfondir »)');
+  ok(/^📚 Anki — Rattrapage, jour 12 sur 12 : 1 tema fini aujourd’hui/.test(await C('2026-12-24', 'Anki 1', '05:30')), 'jeudi 24, le dernier jour du rattrapage : « Anki 1 » de 05:30, jour 12 sur 12, un tema');
+  ok(/^📚 Epidemiología 21 \(fin\) — 07:20 → 08:05 : la fin d’Anki, là où tu t’es arrêté\. 08:05 → 08:50 : la fin d’Epidemiología 21\./.test(await C('2026-12-24', 'Approfondir', '07:20')) && /File vide avant la fin : Anatomía I, le jeudi 7 janvier \(J-14\)/.test(await C('2026-12-24', 'Anki 2', '09:00')) && /^Anatomía I, le jeudi 7 janvier \(J-12\) : relis/.test(await C('2026-12-26', 'Lire', '17:00')), 'jeudi 24, 08:50 : la fin d\'Epidemiología 21, le dernier tema, avant l\'avion ; à 09:00, la révision d\'Anatomía I (J-14) ; le samedi 26 à 17:00, sa relecture (J-12)');
+  ok(/^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-14\) d’abord\./.test(await C('2026-12-24', 'Étudier en avance', '10:00')) && /^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-13\) d’abord\./.test(await C('2026-12-25', 'Étudier en avance', '08:20')) && /^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-10\) d’abord\./.test(await C('2026-12-28', 'Étudier en avance', '09:00')), 'jeudi 24 à 10:00, vendredi 25 et lundi 28, au Luxembourg : la révision d\'examen d\'Anatomía I');
+  ok(/^Annales — Anatomía I, le jeudi 7 janvier \(J-12\)\./.test(await C('2026-12-26', 'Approfondir', '09:00')) && !/Rattrapage/.test(await C('2026-12-26', 'Anki 1', '05:30')), 'samedi 26 : plus de rattrapage, « Approfondir » fait des annales d\'Anatomía I (J-12)');
   ok(/^Anatomía I, le jeudi 7 janvier \(J-9\) : relis/.test(await C('2026-12-29', 'Lire', '13:00')) && /^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-8\) d’abord\./.test(await C('2026-12-30', 'Étudier en avance', '08:20')), 'mardi 29 et mercredi 30 : « Lire » relit le tema le moins sûr, « Étudier en avance » révise');
   ok(/^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-6\) d’abord\./.test(await C('2027-01-01', 'Étudier en avance', '08:20')), 'vendredi 1er janvier : la révision d\'examen (J-6)');
   ok(/^Révision d’examen — Anatomía I, le jeudi 7 janvier \(J-3\) d’abord\./.test(await C('2027-01-04', 'Étudier en avance', '09:00')), 'lundi 4 janvier, le rattrapage fini : « Révision d\'examen — Anatomía I, le jeudi 7 janvier (J-3) »');
@@ -315,10 +320,11 @@ console.log('\n== 5) Record, clôture du dimanche, jour 1 sans boîte, coucher d
   ok(!/exception/.test(await texte(d.fr, 'repas-desc')), 'et le dimanche 6, l\'onglet Repas n\'annonce aucune exception');
   await d.ctx.close();
   /* 8 décembre : la montée repart le mercredi 9 -- le rattrapage commence le mercredi 9 : le dimanche 6 n'en fait plus partie,
-     l'onglet Études se lit le dimanche 13 ; 9 décembre, le sprint : il finit le jeudi 24 ; 11 décembre : le samedi 26 */
+     l'onglet Études se lit le dimanche 13 ; 9 décembre, le sprint : il finit le jeudi 24 ; 11 décembre : le samedi 26 ;
+     13 décembre, 07:20, B : de nouveau le jeudi 24 */
   const r13 = await ouvrir('2026-12-13T20:10:00+01:00');
   await aller(r13.fr, r13.page, 'etudes');
-  ok(/Jusqu’au samedi 26 décembre, les créneaux « Approfondir » portent le rattrapage/.test(await r13.fr.evaluate(() => document.querySelector('.page.active').innerText)), 'Études : pendant le rattrapage, les créneaux « Approfondir » sont pris, et la Batcave le dit');
+  ok(/Jusqu’au jeudi 24 décembre, les créneaux « Approfondir » portent le rattrapage/.test(await r13.fr.evaluate(() => document.querySelector('.page.active').innerText)), 'Études : pendant le rattrapage, les créneaux « Approfondir » sont pris, et la Batcave le dit');
   await r13.ctx.close();
 }
 
