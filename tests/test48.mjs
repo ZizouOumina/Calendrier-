@@ -228,8 +228,9 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
      et Anatomia 7 : 7,1 h attendues. Les 12 h de la graine la depassent : « en avance ».
      13 decembre, 06:40 : le dimanche commence a 08:00 (nuit blanche) -- a 10:00, le samedi 12 (286 min), Approfondir de
      08:00 a 09:20 (73) et 40 des 60 minutes de Simulation dentaire (37) : 396 min sur 9 454, x 140,2 h = 5,9 h. Les 12 h
-     de la graine la depassent : « en avance ». */
-  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 5,9 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 5,9 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12, le rattrapage depuis le 13, commencé à 08:00) → en avance : ' + (rev && rev.txt.slice(0, 80)));
+     de la graine la depassent, mais 4,2 % seulement du mois est ecoule : sous 5 %, la Batcave ne juge pas encore (« dans
+     les clous », trop tot pour dire « en avance ») -- aucun retard. */
+  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 5,9 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 5,9 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12, le rattrapage depuis le 13, commencé à 08:00) → dans les clous, 4,2 % du mois, trop tôt pour juger : ' + (rev && rev.txt.slice(0, 80)));
   const som = await ligne(fr, 'Sommeil');
     /* 23 septembre : la cible de sommeil est du sommeil REEL (Bevel), le temps au lit × 0,88.
      L'objectif seme a 7,75 h -- une moyenne de temps au lit -- passe a la moyenne reelle
@@ -297,8 +298,8 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
      11 decembre : encore malade, le depart au samedi 12 -- 44 x 561 / 7 041 = 3,5 h
      13 decembre : le rattrapage repart du dimanche 13 (le samedi 12 sans tema) -- 3,0 h
      13 decembre, 04:43 : les journees de 10 h -- le mois prevoit plus, la part ecoulee baisse : 2,2 h
-     13 decembre, 06:40 : le dimanche commence a 08:00 -- 44 x 396 / 9 454 = 1,8 h */
-  ok(rev && /attendu 1,8 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,8 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
+     13 decembre, 06:40 : le dimanche commence a 08:00 -- 44 x 396 / 9 454 = 1,8 h ; 4,2 % du mois : « dans les clous » */
+  ok(rev && /attendu 1,8 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,8 h, 12 h réelles → dans les clous, sans retard (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());
