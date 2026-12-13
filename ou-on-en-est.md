@@ -21,13 +21,21 @@
 >   07:20 → 09:00), la douche et le petit-déjeuner à 06:30 et 06:45, Projets perso 2 devient « Réexpliquer », la veille du
 >   simulacro (fait) devient « Clore le cours du jour », les consignes du jour 2 sur 12, le tram et le papier. Le reste,
 >   jusqu'au 24 janvier, se refait à sa prochaine ouverture (16).
-> **Tests** : sur la version 244, 117 verts sur 124 ; recalés : test48 (décembre : 149,7 h de cible, 10 092 min ; le 13 à
+> **Tests** : sur la version 244, 116 verts sur 124 ; recalés : test48 (décembre : 149,7 h de cible, 10 092 min ; le 13 à
 >   10:00, 4,2 h attendues ; sur 44 h, 1,2 h), test57 (les sessions du samedi 12 au lundi 21 : 39 % puis 11 %, la
 >   proposition revient), test119 (le ménage du 13, sans le rideau, en pause jusqu'au 23), test120 (la note du palier :
 >   la fin le vendredi 25, au Luxembourg ; le dimanche 13, sans déjeuner, sort de la règle des trois brossages : celui du
 >   soir à 22:25), test124, test129 et test130 (jour 1 sur 12 le lundi 14, 10 h 37, 7 temas ; jour 8 le lundi 21 ;
->   jour 11 le jeudi 24 ; jour 12 le vendredi 25 ; plus rien le samedi 26 ; Antropología 7 le samedi 19). Ensuite :
->   124 sur 124 ; les sept audits verts ; saison A verte (187 jours, du 2 décembre au 6 juin) ; la B en cours.
+>   jour 11 le jeudi 24 ; jour 12 le vendredi 25 ; plus rien le samedi 26 ; Antropología 7 le samedi 19), et test118 (la
+>   reconstruction 16 ; « 2 sexdecies » : un relevé à 15 repart une fois à l'ouverture du lundi 14 à 05:30, 42 jours,
+>   Anatomía 7 à 05:30, Approfondir le mardi 15 à 07:20 ; le scénario 1 pose 1 147 événements, le plancher passe à
+>   1 144 ; dans les scénarios du 11 et du 13, le dimanche 13 réel n'a plus de tema et sa lecture papier est à 22:00).
+>   Ensuite : 124 sur 124 ; les sept audits verts ; saisons A et B vertes (187 jours, du 2 décembre au 6 juin).
+> **Le plan machine** (après coup) : le tableau du rattrapage était resté à 1 h 30 par tema (≈ 106 h) quand l'intro
+>   disait 1 h 15 (89 h) ; Documentación compte 8 temas (sa guía, comme la Batcave), plus 11 (les cours de Lille de sa
+>   base Notion) : 78 temas, ≈ 87 h (Anatomía 32 h 30, Epidemiología 25 h, Biología 17 h 30, Documentación 5 h 20,
+>   Antropología 6 h 40). La ligne « Études » de l'étape en cours disait encore « le dimanche 13, commencé à 08:00 » :
+>   elle dit le lundi 14 (Anatomía 7 dès 05:30, 7 temas, 10 h 37). Le relevé daté du 26 novembre garde ses 81.
 > **Sa réponse** (22:28) : dormir, deux alarmes à 05:20 ; le plan (12 jours de 10 h, 1 h 15 et 20 cartes par tema ; les
 >   70 le vendredi 25 vers midi au Luxembourg ; ensuite la révision d'examen, Anatomía d'abord) ; les documents : les
 >   guías, cronogramas et planes de trabajo sont déjà dans son Drive ; il manque les diapos de cette année (un PDF par
