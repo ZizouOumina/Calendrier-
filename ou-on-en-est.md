@@ -1,15 +1,18 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
-> ### Dimanche 13 décembre, 03:46 — « Frérot j'ai 72 cours a rattraper, cest quoi le plan la??? J'ai peur, et mes potes me disent que 1h30 par cours c'est impossible a faire, que les cours sont bcp trop volumineux »
+> ### Dimanche 13 décembre, 03:46 — « Frérot j'ai 72 cours a rattraper, cest quoi le plan la??? J'ai peur, et mes potes me disent que 1h30 par cours c'est impossible a faire, que les cours sont bcp trop volumineux », puis 04:08, « J'ai rien fait du tout »
 > **Constaté** : rien de fait le samedi 12 — son Notion : les 26 temas d'Anatomía « PAS FAIT » ; aucune sauvegarde de la
 >   Batcave dans le Drive depuis le vendredi 22:05.
-> **Réponse** : le plan compte 70 temas (Anatomía 26, Epidemiología 20, Biología 14, Antropología 10 ; Documentación
->   attend son programme). Il repart ce dimanche 13, 4 à 7 par jour dans l'ordre des examens : 55 le mercredi 23 au soir,
->   59 le jeudi 24, les 70 le samedi 26 vers 19:15, au Luxembourg ; ensuite Anki, les annales, et chaque matière avant
->   son examen. « 1 h 30, impossible » : les 1 h 15 du plan sont un premier passage, pour comprendre et écrire ses
->   cartes, pas la maîtrise ; Anki fait retenir ; c'est une moyenne. S'il mesure plus de 1 h 45 par tema en moyenne :
->   Projets perso 1 et 2 au rattrapage jusqu'au 23 (proposé, pas encore de réponse). Il est 03:46 : se rendormir jusqu'à
->   05:20.
+> **Réponse**, envoyée à 04:10 seulement (jusque-là, je ne lui avais écrit que l'avancement du travail ; dit, avec mes
+>   excuses) : rien fait du tout, c'est prévu -- le plan part de zéro, ses 70 temas (Anatomía 26, Epidemiología 20, Biología
+>   14, Antropología 10 ; Documentación attend son programme ; le T18 d'Epidemiología, « estilos de vida », n'est pas au
+>   cronograma) ; s'il en compte 72, qu'il dise lesquels manquent. Il repart ce dimanche 13, 4 à 7 par jour dans l'ordre
+>   des examens : 4 ce soir, 37 le dimanche 20, 55 le mercredi 23 au soir, les 70 le samedi 26 ; du 27 aux examens, la
+>   révision, Anatomía d'abord (le 7 janvier). « 1 h 30, impossible » : vrai pour le par cœur, qui n'est pas le but de ce
+>   passage ; 1 h 15 (35 min en Antropología) pour comprendre et faire ses cartes -- les titres d'abord (5 min), des cartes
+>   pour l'essentiel (le gras, les tableaux, ce que le prof a répété), le cours suivant quand le temps est fini ; Anki fait
+>   retenir, le par cœur vient avec la révision. Noter le temps de chaque cours dimanche et lundi : plus de 1 h 45 en
+>   moyenne, Projets perso 1 et 2 au rattrapage jusqu'au 23 (proposé, pas encore de réponse). Se rendormir jusqu'à 05:20.
 > **Ce qui change** : `plan.py` (`DEBUT` et `FILE_DES` au 13) : 14 jours. Le dimanche 13 : 05:30 sa part de l'actividad
 >   5 d'Antropología (à rendre avant le 15), 07:20 une heure de problèmes de génétique (l'évaluation est mardi), puis
 >   Anatomía 7, 8, 9.1 et 9.2 (le cuestionario 4 est mercredi) : 4 temas, 6 h 48 au minuteur. La fin ne bouge pas (le
@@ -20,6 +23,8 @@
 > **L'agenda** : le dimanche 13, six blocs remis au nouveau plan à la main (Projets perso matinal, Anki 2, Simulation
 >   dentaire, Réexpliquer, Projets perso 3, Lire ; Anki 1 était déjà juste), avec le texte exact que la Batcave pose ; la
 >   Batcave publiée avant (v234), pour qu'une ouverture ne remette pas l'ancien plan.
+> **Publié** à 04:12, après test118 vert : la Batcave (v235), Ta semaine (v35), Ta semaine type (v27), Le plan machine
+>   (v15), Ta journée pas à pas (v156), À quoi sert la Batcave (v21).
 > **Pages** : le guide « Ma journée » refait (semaines du 7, du 14 et du 21) ; la phrase du rattrapage dit « à partir du
 >   dimanche 13 » quand il commence dans la semaine, au lieu de « jusqu'au dimanche 13 … ensuite, quelle matière
 >   réviser ». Ta semaine, Ta semaine type, Le plan machine, Ta journée pas à pas, À quoi sert la Batcave, LISEZMOI.
