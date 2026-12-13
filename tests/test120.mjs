@@ -336,17 +336,21 @@ console.log('\n== 5) La grille a changé depuis l\'écriture : l\'onglet le dit 
      echeances, prepare les deux du mercredi 2 (les laminas 3 et le Q3 d'Anatomia) ; lu la veille du jour 1 au soir
      30 novembre : le mardi 1er n'est plus dans le pas a pas (jour 1 au mercredi 2) -- le mardi 15, ecrit avec ses echeances,
      prepare les deux du mercredi 16 (le simulacro de Biología et le Q4 d'Anatomía) ; lu la veille du jour 1 au soir */
+  /* 13 décembre, 04:21 (« les 4 la je les ai deja fait ») : l'évaluation de génétique du 15, le simulacro et le Q4 du 16 sont
+     faits (echeances-faites-1213) -- le pas à pas n'a plus de « Préparer » en décembre. Ce qu'il garde de ses données, ce
+     sont ses examens : sans eux, la Batcave laisse « Temps libre » à 19:30 le mercredi 6 janvier ; le pas à pas, écrit
+     avec, y prépare l'examen d'Anatomía I du lendemain. */
   const { ctx, fr } = await ouvrir('2026-12-01T21:00:00+01:00');
   await ouvrirOnglet(fr);
-  await fr.evaluate(() => window.__bcJournee.aller('2026-12-15'));
+  await fr.evaluate(() => window.__bcJournee.aller('2027-01-06'));
   await fr.waitForTimeout(150);
   const a = await fr.evaluate(() => ({ alerte: (document.querySelector('.mj-alerte:not(.calme)') || {}).textContent || '' }));
   ok(/La grille de ce jour a changé dans la Batcave/.test(a.alerte), 'l\'alerte : « La grille de ce jour a changé… »');
   let l = await lignes(fr);
-  ok(l.includes('18:30 Clore le cours du jour') && !l.some(x => /Préparer/.test(x)), 'la grille vivante : 18:30 Clore le cours du jour');
+  ok(l.includes('19:30 Temps libre') && !l.some(x => /Préparer/.test(x)), 'la grille vivante : 19:30 Temps libre, rien à préparer');
   await fr.evaluate(() => document.querySelector('[data-mj-origine]').click());
   l = await lignes(fr);
-  ok(l.includes('18:30 Préparer · Biología Celular y Genética Humana · Simulacro de prueba + Anatomia 1 · Q4: Sistema Muscular') && await fr.evaluate(() => /Tu regardes le pas à pas tel qu’il a été écrit/.test(document.querySelector('.mj-alerte').textContent)),
+  ok(l.includes('19:30 Préparer l’examen d’Anatomía I') && await fr.evaluate(() => /Tu regardes le pas à pas tel qu’il a été écrit/.test(document.querySelector('.mj-alerte').textContent)),
      'le pas à pas écrit reste consultable, et le dit');
   await ctx.close();
 }
@@ -356,25 +360,26 @@ console.log('\n== 5) La grille a changé depuis l\'écriture : l\'onglet le dit 
      ordinaire), le mardi 1er (la veille des deux echeances du mercredi 2), le lundi 30 novembre (la veille des problemes de
      genetique) et le jeudi 17 decembre (le linge, rien a preparer).
      30 novembre : le jour 1 au mercredi 2 -- le mardi 1er et le lundi 30 sortent du pas a pas ; leurs pareils sont le mardi 15
-     (la veille des deux echeances du mercredi 16) et le lundi 14 (la veille de l'evaluation des problemes de genetique). */
-  const { ctx, fr } = await ouvrir('2026-12-01T21:00:00+01:00', {'batcave-echeances': ECHEANCES});
+     (la veille des deux echeances du mercredi 16) et le lundi 14 (la veille de l'evaluation des problemes de genetique).
+     13 décembre, 04:21 : ces échéances sont faites -- le lundi 14 et le mardi 15 sont des soirs ordinaires ; la veille d'une
+     préparation se lit le mercredi 6 janvier (l'examen d'Anatomía I du jeudi 7), avec ses examens. */
+  const EXAMENS = {'batcave-examens': {'Anatomía I': '2027-01-07', 'Epidemiología': '2027-01-11', 'Biología celular': '2027-01-13', 'Documentación': '2027-01-18', 'Antropología': '2027-01-20'},
+                   'batcave-examens-heures': {'Anatomía I': {debut:'13:30', fin:'15:30'}, 'Epidemiología': {debut:'08:30', fin:'10:30'}, 'Antropología': {debut:'08:30', fin:'10:30'}}};
+  const { ctx, fr } = await ouvrir('2026-12-01T21:00:00+01:00', Object.assign({'batcave-echeances': ECHEANCES}, EXAMENS));
   await ouvrirOnglet(fr);
   /* 11 décembre : le vendredi 11, malade, sort du pas à pas -- le soir ordinaire lu est le vendredi 18 */
-  const r = await fr.evaluate(() => ['2026-12-18','2026-12-15','2026-12-14','2026-12-17'].map(iso => { window.__bcJournee.aller(iso); return { iso, alerte: !!document.querySelector('.mj-alerte'),
+  const r = await fr.evaluate(() => ['2026-12-18','2026-12-15','2026-12-14','2026-12-17','2027-01-06'].map(iso => { window.__bcJournee.aller(iso); return { iso, alerte: !!document.querySelector('.mj-alerte'),
     prep: [...document.querySelectorAll('#mj-fil > li')].map(li => li.dataset.t + ' ' + li.querySelector('.mj-quoi > b').textContent).filter(x => /Préparer|Prépare demain|prépare demain/.test(x)),
     note: [...document.querySelectorAll('#mj-notes li')].map(li => li.textContent).filter(n => /^Ce soir à/.test(n))[0] || '' }; }));
   /* 4 décembre : le vendredi 4 n'est plus dans le pas à pas (il part du samedi 5) -- le soir ordinaire lu est le vendredi 11 */
-  ok(r.every(x => !x.alerte), 'avec ses échéances, aucune alerte : ni le 14, le 15, le 17 ou le 18 décembre');
+  ok(r.every(x => !x.alerte), 'avec ses échéances et ses examens, aucune alerte : ni le 14, le 15, le 17 ou le 18 décembre, ni le 6 janvier (' + r.filter(x => x.alerte).map(x => x.iso).join(', ') + ')');
   /* 19 novembre : le vendredi 20 n'a pas de veille d'echeance -- « Prepare demain » a 20:40, comme un soir ordinaire.
      18 novembre : un soir de preparation finit a 20:45, a l'heure de la douche -- « Prepare demain » passe apres elle, a 21:00.
-     23 novembre : le mardi, la preparation prend 18:30, avant le batch de 19:10 -- « Prepare demain » garde 20:40
-     26 novembre : les deux echeances d'un meme lendemain (le mercredi 2) tombent un mardi -- elles se preparent ensemble a
-     18:30 ; le lundi 30, la preparation de 20:25 finit a l'heure de la douche et « Prepare demain » passe a 21:00 */
+     23 novembre : le mardi, la preparation prend 18:30, avant le batch de 19:10 -- « Prepare demain » garde 20:40 */
   ok(r[0].prep.join(' | ') === '20:40 Prépare demain', 'vendredi 18 décembre : ' + r[0].prep.join(' | '));
-  ok(r[1].prep.join(' | ') === '18:30 Préparer · Biología Celular y Genética Humana · Simulacro de prueba + Anatomia 1 · Q4: Sistema Muscular | 20:40 Prépare demain', 'mardi 15 décembre, les deux du mercredi 16 ensemble : ' + r[1].prep.join(' | '));
-  ok(r[1].note === 'Ce soir à 18:30 : prépare « Simulacro de prueba » (Biología Celular y Genética Humana) et « Q4: Sistema Muscular » (Anatomia 1) pour demain, à la place de la clôture du cours.', 'et le rappel du jour le dit');
-  ok(/^20:25 Préparer · Biología Celular y Genética Humana · Evaluación Problemas Genética$/.test(r[2].prep[0]) && r[2].prep[1] === '21:00 Prépare demain' && r[3].prep.join(' | ') === '20:40 Plie le linge, puis prépare demain',
-     'lundi 14 : la préparation de 20:25, puis « Prépare demain » à 21:00 ; jeudi 17 : le linge, rien à préparer (' + [r[2].prep[0], r[3].prep[0]].join(' / ') + ')');
+  ok(r[1].prep.join(' | ') === '20:40 Prépare demain' && r[2].prep.join(' | ') === '20:40 Prépare demain' && !r[1].note && !r[2].note, 'lundi 14 et mardi 15 décembre, les échéances faites : des soirs ordinaires (' + r[2].prep.join(' | ') + ' / ' + r[1].prep.join(' | ') + ')');
+  ok(r[3].prep.join(' | ') === '20:40 Plie le linge, puis prépare demain', 'jeudi 17 : le linge, rien à préparer (' + r[3].prep.join(' | ') + ')');
+  ok(r[4].prep.join(' | ') === '19:30 Préparer l’examen d’Anatomía I | 21:00 Prépare demain', 'mercredi 6 janvier, la veille d\'Anatomía I : la préparation de 19:30, puis « Prépare demain » à 21:00 (' + r[4].prep.join(' | ') + ')');
   await ctx.close();
 }
 

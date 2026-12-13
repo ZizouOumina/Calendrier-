@@ -7,32 +7,22 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, le jeudi 7 janvier (J-3), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
-    "h": "06:40",
-    "l": "Trajet salle",
-    "c": "Départ 06:40, quinze à vingt minutes. Un grand verre d'eau avant de partir ; à jeun, c'est prévu : le shake t'attend au retour. Dans le sac : tenue, serviette, gourde pleine, cadenas, la séance ouverte dans l'onglet Sport."
-   },
-   {
-    "h": "07:00",
-    "l": "Sport",
-    "c": "Séance de référence : après l'échauffement, tes maximums — tractions, dips, pompes, suspension à la barre —, une série de chaque, 3 min de repos entre deux, notés dans l'onglet Sport (la carte du haut). Puis la séance du jour à la moitié des tours. La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
-   },
-   {
-    "h": "07:55",
-    "l": "Retour de la salle",
-    "c": "Vingt minutes à pied : le jour se lève pendant ton retour, c'est ta lumière du matin (coche-la). En rentrant, lance le riz au rice cooker avant la douche ; le shake juste après."
-   },
-   {
-    "h": "08:15",
+    "h": "06:30",
     "l": "Douche + préparation",
     "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux. Sèche en tamponnant, sans frotter : serviette de visage propre. Pas de Skinoren : il est en pause depuis que ton visage a gonflé, le 9 décembre, jusqu'à ce qu'un médecin dise oui. Rien d'autre sur le visage. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
-    "h": "08:30",
+    "h": "06:45",
     "l": "Petit-déjeuner + Coran (1 page)",
     "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, ce sont les pâtes de ta boîte), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
+   },
+   {
+    "h": "07:20",
+    "l": "Anki 2",
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, le jeudi 7 janvier (J-3), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "09:00",
@@ -57,7 +47,7 @@
    {
     "h": "12:00",
     "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de ce matin et celle de samedi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
    },
    {
     "h": "12:20",
@@ -72,17 +62,17 @@
    {
     "h": "13:00",
     "l": "Question ouverte ou autre",
-    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
+    "c": "Exercices — Epidemiología, le lundi 11 janvier (J-7) : des calculs d’examen (tableau 2×2, RR, OR, taux, démographie), 25 min sans support, puis la correction ; ou une question ouverte. Chaque erreur devient une carte."
    },
    {
     "h": "14:00",
-    "l": "Projets perso 1",
-    "c": "Dossier dropshipping : la prochaine ligne non cochée. Dès que des pubs tournent, c'est le rituel du lundi (chiffres, décisions pub, opérations, argent, journal)."
+    "l": "Approfondir",
+    "c": "Annales — Anatomía I, le jeudi 7 janvier (J-3). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "15:00",
-    "l": "Projets perso 4",
-    "c": "Pas de cours aujourd'hui : l'après-midi devient deux blocs de projet, celui-ci d'abord. Même règle que les autres : un livrable à rendre d'abord, sinon la prochaine ligne non cochée du dossier e-commerce."
+    "l": "Réexpliquer",
+    "c": "Réexpliquer — Biología celular, le mercredi 13 janvier (J-9) : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "16:50",
@@ -91,8 +81,8 @@
    },
    {
     "h": "17:00",
-    "l": "Projets perso 5",
-    "c": "Un jour sans cours, l'après-midi : même règle, un livrable d'abord, sinon la boutique."
+    "l": "Simulation dentaire",
+    "c": "Examen blanc — Anatomía I, le jeudi 7 janvier (J-3) : les trois quarts du bloc aux conditions de l’épreuve (sans support, en espagnol), puis la correction ; une carte par erreur."
    },
    {
     "h": "18:00",
@@ -106,8 +96,8 @@
    },
    {
     "h": "19:30",
-    "l": "Temps libre",
-    "c": "Libre."
+    "l": "Cartes d'erreurs de la semaine",
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Anatomía I, le jeudi 7 janvier (J-3), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "20:45",
@@ -487,7 +477,7 @@
    ]
   },
   "cible": {
-   "rev": 228,
+   "rev": 583,
    "proj": 0,
    "es": 0
   },
@@ -502,37 +492,27 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, le jeudi 7 janvier (J-2), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
-    "h": "06:40",
-    "l": "Trajet salle",
-    "c": "Départ 06:40, quinze à vingt minutes. Un grand verre d'eau avant de partir ; à jeun, c'est prévu : le shake t'attend au retour. Dans le sac : tenue, serviette, gourde pleine, cadenas, bandes et gants pour le sac, la séance ouverte dans l'onglet Sport."
-   },
-   {
-    "h": "07:00",
-    "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
-   },
-   {
-    "h": "07:55",
-    "l": "Retour de la salle",
-    "c": "Vingt minutes à pied : le jour se lève pendant ton retour, c'est ta lumière du matin (coche-la). En rentrant, lance le riz au rice cooker avant la douche ; le shake juste après."
-   },
-   {
-    "h": "08:15",
+    "h": "06:30",
     "l": "Douche + préparation",
     "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux. Sèche en tamponnant, sans frotter. Pas de Skinoren : il est en pause depuis que ton visage a gonflé, le 9 décembre, jusqu'à ce qu'un médecin dise oui. Rien d'autre sur le visage. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
-    "h": "08:30",
+    "h": "06:45",
     "l": "Petit-déjeuner + Coran (1 page)",
     "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, ce sont les pâtes de ta boîte), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
    },
    {
+    "h": "07:20",
+    "l": "Approfondir",
+    "c": "Annales — Anatomía I, le jeudi 7 janvier (J-2). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
+   },
+   {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "Suite des échéances de dentaire. Les 5 dernières minutes : échéances du paquet Business (glossaire dropshipping)."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, le jeudi 7 janvier (J-2), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "10:00",
@@ -542,7 +522,7 @@
    {
     "h": "11:20",
     "l": "Question ouverte ou autre",
-    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
+    "c": "Exercices — Epidemiología, le lundi 11 janvier (J-6) : des calculs d’examen (tableau 2×2, RR, OR, taux, démographie), 25 min sans support, puis la correction ; ou une question ouverte. Chaque erreur devient une carte."
    },
    {
     "h": "12:20",
@@ -561,8 +541,8 @@
    },
    {
     "h": "14:00",
-    "l": "Projets perso 2",
-    "c": "Un livrable en cours d'abord (l'échéance la plus proche). Sinon la ligne suivante de type « construire » du dossier e-commerce : feuille, page, brief, fiche, compte. Quelque chose qui existe à la fin du bloc."
+    "l": "Simulation dentaire",
+    "c": "Examen blanc — Anatomía I, le jeudi 7 janvier (J-2) : les trois quarts du bloc aux conditions de l’épreuve (sans support, en espagnol), puis la correction ; une carte par erreur."
    },
    {
     "h": "14:50",
@@ -571,8 +551,8 @@
    },
    {
     "h": "15:00",
-    "l": "Projets perso 4",
-    "c": "Pas de cours aujourd'hui : l'après-midi devient deux blocs de projet, celui-ci d'abord. Même règle que les autres : un livrable à rendre d'abord, sinon la prochaine ligne non cochée du dossier e-commerce."
+    "l": "Cartes d'erreurs de la semaine",
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Anatomía I, le jeudi 7 janvier (J-2), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "16:00",
@@ -582,7 +562,7 @@
    {
     "h": "17:00",
     "l": "Réexpliquer",
-    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
+    "c": "Réexpliquer — Biología celular, le mercredi 13 janvier (J-8) : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "18:00",
@@ -951,7 +931,7 @@
    ]
   },
   "cible": {
-   "rev": 346,
+   "rev": 535,
    "proj": 0,
    "es": 0
   },
@@ -965,8 +945,8 @@
   "blocs": [
    {
     "h": "05:30",
-    "l": "Projets perso matinal",
-    "c": "Examen d’Anatomía I demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Anki 2",
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, demain, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "06:30",
@@ -981,7 +961,7 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, demain, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "08:20",
@@ -1006,7 +986,7 @@
    {
     "h": "12:00",
     "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de mardi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
    },
    {
     "h": "12:20",
@@ -1025,8 +1005,8 @@
    },
    {
     "h": "14:00",
-    "l": "Projets perso 1",
-    "c": "Examen d’Anatomía I demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Question ouverte ou autre",
+    "c": "Question d’examen — Anatomía I, demain : une question ouverte ou 10 QCM des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire. Chaque erreur devient une carte."
    },
    {
     "h": "14:50",
@@ -1035,13 +1015,13 @@
    },
    {
     "h": "15:00",
-    "l": "Projets perso 4",
-    "c": "Examen d’Anatomía I demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Simulation dentaire",
+    "c": "Examen blanc — Anatomía I, demain : les trois quarts du bloc aux conditions de l’épreuve (sans support, en espagnol), puis la correction ; une carte par erreur."
    },
    {
     "h": "16:00",
-    "l": "Projets perso 5",
-    "c": "Examen d’Anatomía I demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Cartes d'erreurs de la semaine",
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Anatomía I, demain, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "17:00",
@@ -1051,7 +1031,7 @@
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
+    "c": "Réexpliquer — Anatomía I, demain : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "19:00",
@@ -1454,7 +1434,7 @@
    ]
   },
   "cible": {
-   "rev": 380,
+   "rev": 590,
    "proj": 0,
    "es": 0
   },
@@ -1469,37 +1449,27 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, aujourd’hui, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
-    "h": "06:40",
-    "l": "Trajet salle",
-    "c": "Départ 06:40, quinze à vingt minutes. Un grand verre d'eau avant de partir ; à jeun, c'est prévu : le shake t'attend au retour. Dans le sac : tenue, serviette, gourde pleine, cadenas, la séance ouverte dans l'onglet Sport."
-   },
-   {
-    "h": "07:00",
-    "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
-   },
-   {
-    "h": "07:55",
-    "l": "Retour de la salle",
-    "c": "Vingt minutes à pied : le jour se lève pendant ton retour, c'est ta lumière du matin (coche-la). En rentrant, lance le riz au rice cooker avant la douche ; le shake juste après."
-   },
-   {
-    "h": "08:15",
+    "h": "06:30",
     "l": "Douche + préparation",
     "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux. Sèche en tamponnant, sans frotter. Pas de Skinoren : il est en pause depuis que ton visage a gonflé, le 9 décembre, jusqu'à ce qu'un médecin dise oui. Rien d'autre sur le visage. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
-    "h": "08:30",
+    "h": "06:45",
     "l": "Petit-déjeuner + Coran (1 page)",
     "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, ce sont les pâtes de ta boîte), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
    },
    {
+    "h": "07:20",
+    "l": "Approfondir",
+    "c": "Annales — Anatomía I, aujourd’hui. Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
+   },
+   {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "Suite des échéances de dentaire. Les 5 dernières minutes : échéances du paquet Business (glossaire dropshipping)."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, aujourd’hui, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "10:00",
@@ -1508,8 +1478,8 @@
    },
    {
     "h": "11:20",
-    "l": "Projets perso 3",
-    "c": "Examen d’Anatomía I aujourd’hui : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Question ouverte ou autre",
+    "c": "Question d’examen — Anatomía I, aujourd’hui : une question ouverte ou 10 QCM des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire. Chaque erreur devient une carte."
    },
    {
     "h": "12:00",
@@ -1544,7 +1514,7 @@
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
+    "c": "Réexpliquer — Biología celular, le mercredi 13 janvier (J-6) : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "19:00",
@@ -1898,7 +1868,7 @@
    ]
   },
   "cible": {
-   "rev": 346,
+   "rev": 470,
    "proj": 0,
    "es": 0
   },
@@ -1912,8 +1882,8 @@
   "blocs": [
    {
     "h": "05:30",
-    "l": "Projets perso matinal",
-    "c": "05:30 : exécution pure d'une tâche déjà décidée la veille — montage, import, rédaction, fiches, code. Jamais une décision : à cette heure-là on exécute, on n'arbitre pas. Ce que tu feras s'écrit la veille au soir, à la clôture. Pas de minuteur : tu travailles jusqu'à la douche de 06:30."
+    "l": "Anki 2",
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Epidemiología, le lundi 11 janvier (J-3), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "06:30",
@@ -1928,7 +1898,7 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Epidemiología, le lundi 11 janvier (J-3), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "08:20",
@@ -1953,7 +1923,7 @@
    {
     "h": "12:00",
     "l": "Retour du club",
-    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers, avec la tenue de salle de jeudi — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
+    "c": "Le shake de récup en rentrant : 250 ml de boisson d'avoine, une banane, 20 g de flocons, au mixeur. Puis la douche dès que possible. Le kimono et le rashguard en machine le jour même, 30 °C, à l'envers — jamais d'adoucissant sur le sport. Bois 500 ml d'eau en rentrant."
    },
    {
     "h": "12:20",
@@ -1982,13 +1952,13 @@
    },
    {
     "h": "15:00",
-    "l": "Projets perso 4",
-    "c": "Pas de cours aujourd'hui : l'après-midi devient deux blocs de projet, celui-ci d'abord. Même règle que les autres : un livrable à rendre d'abord, sinon la prochaine ligne non cochée du dossier e-commerce."
+    "l": "Approfondir",
+    "c": "Annales — Epidemiología, le lundi 11 janvier (J-3). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "16:00",
-    "l": "Projets perso 5",
-    "c": "Un jour sans cours, l'après-midi : même règle, un livrable d'abord, sinon la boutique."
+    "l": "Question ouverte ou autre",
+    "c": "Exercices — Epidemiología, le lundi 11 janvier (J-3) : des calculs d’examen (tableau 2×2, RR, OR, taux, démographie), 25 min sans support, puis la correction ; ou une question ouverte. Chaque erreur devient une carte."
    },
    {
     "h": "17:00",
@@ -1998,7 +1968,7 @@
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
+    "c": "Réexpliquer — Biología celular, le mercredi 13 janvier (J-5) : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "19:00",
@@ -2007,8 +1977,8 @@
    },
    {
     "h": "19:30",
-    "l": "Temps libre",
-    "c": "Libre."
+    "l": "Simulation dentaire",
+    "c": "Examen blanc — Epidemiología, le lundi 11 janvier (J-3) : les trois quarts du bloc aux conditions de l’épreuve (sans support, en espagnol), puis la correction ; une carte par erreur."
    },
    {
     "h": "20:45",
@@ -2388,7 +2358,7 @@
    ]
   },
   "cible": {
-   "rev": 256,
+   "rev": 485,
    "proj": 0,
    "es": 0
   },
@@ -2403,32 +2373,22 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Epidemiología, le lundi 11 janvier (J-2), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
-    "h": "06:40",
-    "l": "Trajet salle",
-    "c": "Départ 06:40, quinze à vingt minutes. Un grand verre d'eau avant de partir ; à jeun, c'est prévu : le shake t'attend au retour. Dans le sac : tenue, serviette, gourde pleine, cadenas, bandes et gants pour le sac, la séance ouverte dans l'onglet Sport."
-   },
-   {
-    "h": "07:00",
-    "l": "Sport",
-    "c": "La salle à 07:00, dès l'ouverture. Échauffement : 5 minutes de vélo ou de rameur (mardi et samedi : 2 rounds de 2 min de shadow boxing), puis deux séries d'approche du premier exercice (la moitié de la charge, puis les trois quarts). La séance du jour est dans l'onglet Sport, charges déjà calculées. Lundi, haut du corps en volume, à 2 ou 3 reps de l'échec : JJB à 10:30. Mardi, les jambes aux machines (presse, leg curl assis, leg extension), puis le sac en rounds techniques. Jeudi, haut lourd : c'est là que la force se construit. Samedi, bras et épaules, puis le sac en intervalles. Mardi et samedi, bandes et gants dans le sac. Le développé couché dans le rack, barres de sécurité réglées juste sous le bas du mouvement : à l'ouverture, la salle est presque vide. Retour à 07:55, douche en rentrant."
-   },
-   {
-    "h": "07:55",
-    "l": "Retour de la salle",
-    "c": "Vingt minutes à pied : le jour se lève pendant ton retour, c'est ta lumière du matin (coche-la). En rentrant, lance le riz au rice cooker avant la douche ; le shake juste après."
-   },
-   {
-    "h": "08:15",
+    "h": "06:30",
     "l": "Douche + préparation",
     "c": "Fenêtres grandes ouvertes, 10 min. Le visage lavé avec ton nettoyant, à la main ; le shampoing ; le corps au gel doux. Sèche en tamponnant, sans frotter. Pas de Skinoren : il est en pause depuis que ton visage a gonflé, le 9 décembre, jusqu'à ce qu'un médecin dise oui. Rien d'autre sur le visage. Déodorant. La barbe brossée. Habillé avec les vêtements posés hier soir, cheveux coiffés. Fenêtres fermées."
    },
    {
-    "h": "08:30",
+    "h": "06:45",
     "l": "Petit-déjeuner + Coran (1 page)",
     "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, ce sont les pâtes de ta boîte), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
+   },
+   {
+    "h": "07:20",
+    "l": "Anki 2",
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Epidemiología, le lundi 11 janvier (J-2), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "09:00",
@@ -2437,8 +2397,8 @@
    },
    {
     "h": "11:20",
-    "l": "Projets perso 1",
-    "c": "Réserve : ce qui a débordé de la semaine dans le dossier ; s'il n'y a rien, la semaine suivante commence."
+    "l": "Lire",
+    "c": "Epidemiología, le lundi 11 janvier (J-2) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "12:20",
@@ -2463,17 +2423,17 @@
    {
     "h": "16:00",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "Les cartes ratées de la semaine, les erreurs des questions ouvertes et des exercices de calcul → une carte de correction par cause, étiquette « erreur » + semaine."
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Epidemiología, le lundi 11 janvier (J-2), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "17:00",
-    "l": "Projets perso 2",
-    "c": "Fiscalité F1 (apprendre) : la ligne « Apprendre » de la semaine, section 18 du dossier, à partir de la source officielle."
+    "l": "Réexpliquer",
+    "c": "Réexpliquer — Biología celular, le mercredi 13 janvier (J-4) : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "18:00",
-    "l": "Projets perso 3",
-    "c": "Samedi 18:00-19:30, une heure et demie d'un trait, sans minuteur : le livrable de la semaine d'abord (celui que tu cocheras dimanche), sinon la prochaine ligne non cochée du dossier e-commerce."
+    "l": "Question ouverte ou autre",
+    "c": "Exercices — Epidemiología, le lundi 11 janvier (J-2) : des calculs d’examen (tableau 2×2, RR, OR, taux, démographie), 25 min sans support, puis la correction ; ou une question ouverte. Chaque erreur devient une carte."
    },
    {
     "h": "19:30",
@@ -2482,8 +2442,8 @@
    },
    {
     "h": "20:00",
-    "l": "Temps libre",
-    "c": "Libre."
+    "l": "Simulation dentaire",
+    "c": "Examen blanc — Epidemiología, le lundi 11 janvier (J-2) : les trois quarts du bloc aux conditions de l’épreuve (sans support, en espagnol), puis la correction ; une carte par erreur."
    },
    {
     "h": "20:45",
@@ -2866,7 +2826,7 @@
    ]
   },
   "cible": {
-   "rev": 241,
+   "rev": 554,
    "proj": 0,
    "es": 0
   },
@@ -2880,8 +2840,8 @@
   "blocs": [
    {
     "h": "05:30",
-    "l": "Projets perso matinal",
-    "c": "Examen d’Epidemiología demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Lire",
+    "c": "Epidemiología, demain : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "06:30",
@@ -2896,27 +2856,27 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Epidemiología, demain, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "08:20",
     "l": "Anki 2",
-    "c": "Suite des échéances de dentaire. Les 5 dernières minutes : échéances du paquet Business (glossaire dropshipping)."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Epidemiología, demain, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "09:20",
     "l": "Simulation dentaire",
-    "c": "Examen blanc — Epidemiología, demain : les conditions de l’épreuve, 90 min sans support, en espagnol. Puis la correction, et une carte par erreur."
+    "c": "Examen blanc — Epidemiología, demain : les trois quarts du bloc aux conditions de l’épreuve (sans support, en espagnol), puis la correction ; une carte par erreur."
    },
    {
     "h": "10:20",
     "l": "Réexpliquer",
-    "c": "Aucun rappel dû aujourd'hui : soit rien n'est encore enregistré, soit tout est à jour. Reprends le sujet que tu as le moins bien redit, ou avance sur les cartes de mécanisme. Chacun : quatre minutes au téléphone, sans notes, la chaîne complète — quoi, pourquoi, comment, quand ce n'est pas vrai, et au fauteuil. Compare à ton premier enregistrement, puis note-toi 0-3 dans Études → Approfondissements. Sous 2, le sujet reprend le prochain créneau « Approfondir »."
+    "c": "Réexpliquer — Epidemiología, demain : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "11:20",
-    "l": "Projets perso 1",
-    "c": "Examen d’Epidemiología demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Approfondir",
+    "c": "Annales — Epidemiología, demain. Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "12:20",
@@ -2930,8 +2890,8 @@
    },
    {
     "h": "13:30",
-    "l": "Projets perso 2",
-    "c": "Examen d’Epidemiología demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Question ouverte ou autre",
+    "c": "Exercices — Epidemiología, demain : des calculs d’examen (tableau 2×2, RR, OR, taux, démographie), 25 min sans support, puis la correction ; ou une question ouverte. Chaque erreur devient une carte."
    },
    {
     "h": "14:30",
@@ -2945,8 +2905,8 @@
    },
    {
     "h": "17:30",
-    "l": "Projets perso 3",
-    "c": "Examen d’Epidemiología demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Étudier en avance",
+    "c": "Révision d’examen — Epidemiología, demain d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "19:00",
@@ -3528,7 +3488,7 @@
    ]
   },
   "cible": {
-   "rev": 270,
+   "rev": 518,
    "proj": 0,
    "es": 0
   },

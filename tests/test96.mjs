@@ -359,8 +359,11 @@ console.log('\n== 304) Le compteur de la semaine ==');
     note: document.getElementById('appro-note').textContent,
     bil: window.__bcBilanAppro(['2027-01-04','2027-01-05','2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'], 12*60)
   }));
-  ok(v.bil.creneaux === 3 && v.bil.saisis === 1, 'trois créneaux écoulés, un sujet écrit (' + v.bil.creneaux + '/' + v.bil.saisis + ')');
-  ok(/1\/3 créneaux cette semaine/.test(v.note), 'et le panneau l\'affiche : ' + v.note);
+  /* 13 décembre, 04:43 : les journées de 10 h jusqu'au 20 janvier (etudeIntensive) -- des blocs de projets et le créneau de
+     la salle deviennent de l'étude, dont des « Approfondir » : le lundi 4 à 14:00, le mardi 5 à 07:20 (deux séances), le
+     mercredi 6 à 13:00, le jeudi 7 à 11:20, le samedi 9 à 09:00 et 10:00. Samedi 12:00 : sept créneaux écoulés. */
+  ok(v.bil.creneaux === 7 && v.bil.saisis === 1, 'sept créneaux écoulés (les journées de 10 h), un sujet écrit (' + v.bil.creneaux + '/' + v.bil.saisis + ')');
+  ok(/1\/7 créneaux cette semaine/.test(v.note), 'et le panneau l\'affiche : ' + v.note);
 
   /* Même samedi à 10:30 : depuis la salle à 07:00 (30 octobre), Approfondir va de 09:00 à 11:20 --
      la séance de 09:00 s'est terminée à 10:00, celle de 10:00 court jusqu'à 11:00 : elle est EN
@@ -502,8 +505,9 @@ console.log('\n== 308) Les notes 0-3 entrent dans la revue du dimanche ==');
   const c = await fr.evaluate(() => window.__bcConstats());
   const ligne = c.find(x => /🔬/.test(x)) || '';
   ok(ligne, 'la revue du dimanche porte une ligne Approfondir : ' + ligne);
-  ok(/2 sujets écrits sur 3 créneaux/.test(ligne), 'elle compte les créneaux tenus');
-  ok(/1 sans trace/.test(ligne), 'et nomme celui qui n\'a rien laissé');
+  /* 13 décembre, 04:43 : les journées de 10 h -- huit créneaux dans la semaine du 4 janvier (le dimanche 10 à 11:20 aussi). */
+  ok(/2 sujets écrits sur 8 créneaux/.test(ligne), 'elle compte les créneaux tenus');
+  ok(/6 sans trace/.test(ligne), 'et nomme ceux qui n\'ont rien laissé');
   ok(/moyenne 1,0\/3|moyenne 1.0\/3/.test(ligne), 'la moyenne des notes de la semaine y est : ' + ligne);
   ok(/À repasser : Anatomía I T1/.test(ligne), 'et ce qui doit repasser est nommé');
   await ctx.close();

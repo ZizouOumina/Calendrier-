@@ -2767,8 +2767,8 @@
   "blocs": [
    {
     "h": "05:30",
-    "l": "Projets perso matinal",
-    "c": "📚 Anatomía 7 — Rattrapage, jour 1 sur 14 : 5 temas finis aujourd’hui, 6 h 48 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. Le rattrapage repart ce matin, avec Anatomía 7. 05:30 → 06:30 : Anatomía 7 · Sistema muscular (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 8 à 10 cartes écrites par toi (10 min), puis « vérifie mes cartes ». Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 35 min, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "l": "Approfondir",
+    "c": "📚 Anatomía 7 — Rattrapage, jour 1 sur 14 : 7 temas finis aujourd’hui, 9 h 33 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg. Le rattrapage repart ce matin, avec Anatomía 7. 05:30 → 06:30 : Anatomía 7 · Sistema muscular (la suite au bloc suivant). Protocole, 1 h 30 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 40 min, IA fermée · « tema » dans le Projet Dentaire 15 min · vérification dans le cours 5 min · 20 à 30 cartes écrites par toi (25 min : une par chose que le prof pourrait demander, pas une par diapo ; textes à trous pour les listes et les tableaux, 3 trous = 3 cartes), puis « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 45 min, 10 à 15 cartes, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "06:30",
@@ -2783,27 +2783,27 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Anatomía 7 (fin) · Anatomía 8 — 07:20 → 07:35 : la fin d’Anatomía 7. 07:35 → 08:20 : Anatomía 8 · Tejido muscular (la suite au bloc suivant)."
+    "c": "📚 Anatomía 7 (fin) · Anatomía 8 — 07:20 → 07:50 : la fin d’Anatomía 7. 07:50 → 08:20 : Anatomía 8 · Tejido muscular (la suite au bloc suivant)."
    },
    {
     "h": "08:20",
     "l": "Anki 2",
-    "c": "📚 Anatomía 8 (fin) · Anatomía 9.1 — 08:20 → 08:50 : la fin d’Anatomía 8. 08:50 → 09:20 : Anatomía 9.1 · Fisiología del músculo esquelético (la suite au bloc suivant)."
+    "c": "📚 Anatomía 8 (fin) — 08:20 → 09:20 : la fin d’Anatomía 8."
    },
    {
     "h": "09:20",
     "l": "Simulation dentaire",
-    "c": "📚 Anatomía 9.1 (fin) — 09:20 → 10:05 : la fin d’Anatomía 9.1. 10:05 → 10:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 9.1 — 09:20 → 10:20 : Anatomía 9.1 · Fisiología del músculo esquelético (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 9.2 — 10:20 → 11:20 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso (la suite au bloc suivant)."
+    "c": "📚 Anatomía 9.1 (fin) · Anatomía 9.2 — 10:20 → 10:50 : la fin d’Anatomía 9.1. 10:50 → 11:20 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
-    "l": "Projets perso 1",
-    "c": "Réserve : service client et chiffres du week-end quand la boutique tourne ; sinon, débordement du dossier."
+    "l": "Question ouverte ou autre",
+    "c": "📚 Anatomía 9.2 (fin) — 11:20 → 12:20 : la fin d’Anatomía 9.2."
    },
    {
     "h": "12:20",
@@ -2817,23 +2817,23 @@
    },
    {
     "h": "13:30",
-    "l": "Projets perso 2",
-    "c": "Fiscalité F3 (réviser) : relecture des fiches, 10 cartes fiscalité, tableau de maîtrise du dossier (les cinq piliers), page « ce que je sais maintenant »."
+    "l": "Étudier en avance",
+    "c": "📚 Anatomía 1.1 — 13:30 → 14:30 : Anatomía 1.1 · Homeostasis I (la suite au bloc suivant)."
    },
    {
     "h": "14:30",
     "l": "🍲 Batch cooking de la semaine",
-    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Un livre papier pendant que ça tourne ; de retour vers 16:30, le lit se refait au début du ménage. Le ticket dans Budget, Maison et ménage."
+    "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Un livre papier pendant que ça tourne ; de retour vers 16:30, le lit refait avec la parure propre et le linge rangé, cinq minutes, puis l'étude reprend (pas de ménage d'ici le Luxembourg). Le ticket dans Budget, Maison et ménage."
    },
    {
     "h": "16:30",
-    "l": "🧽 Ménage — sols, salle de bain, poussière",
-    "c": "D'abord le rideau de douche à la machine, seul ou avec deux serviettes, 40 °C : il tourne pendant le ménage, et se raccroche humide à la fin, où il sèche déplié. Et le détartrage, qui travaille pendant le ménage : la bouilloire et la cuve du rice cooker remplies moitié eau, moitié vinaigre blanc (ou deux cuillères à soupe d'acide citrique dans l'eau chaude), une heure ; puis vidées, rincées deux fois, et une bouilloire d'eau claire jetée. À ton retour de la laverie (vers 16:30) : le lit refait avec la parure propre, puis aspirateur-serpillière dans tout l'appart, la salle de bain (la bonde de la douche débarrassée de ses cheveux), la poussière. Le linge propre plié et rangé. Puis l'entretien des deux machines, dix minutes. L'aspirateur-serpillière : le réservoir d'eau sale vidé et rincé, son cycle d'auto-nettoyage sur la base s'il en a un, la brosse-rouleau et le filtre sortis et mis à sécher à l'air, jamais rangés humides. Le robot : le bac vidé, ses brosses démêlées (les cheveux coupés aux ciseaux), le filtre tapoté contre la poubelle, sans le mouiller. Les brosses de douche en silicone : lavées au liquide vaisselle, puis dix minutes dans un bol d'eau chaude de la bouilloire, et suspendues pour sécher. Après chaque douche, rince-les et suspends-les. L'éponge de la cuisine changée. À la fin, sors la poubelle."
+    "l": "Cartes d'erreurs de la semaine",
+    "c": "📚 Anatomía 1.1 (fin) · Epidemiología 1 — 16:30 → 17:00 : la fin d’Anatomía 1.1. 17:00 → 17:30 : Epidemiología 1 · Concepto de salud y determinantes (la suite au bloc suivant)."
    },
    {
     "h": "17:30",
     "l": "Projets perso 3",
-    "c": "📚 Anatomía 9.2 (fin) · Anatomía 1.1 — 17:30 → 17:45 : la fin d’Anatomía 9.2. 17:45 → 19:00 : Anatomía 1.1 · Homeostasis I."
+    "c": "📚 Epidemiología 1 (fin) · Biología 1 — 17:30 → 18:30 : la fin d’Epidemiología 1. 18:30 → 19:00 : Biología 1 · Introducción a la Biología Celular (la suite au bloc suivant)."
    },
    {
     "h": "19:00",
@@ -2848,7 +2848,7 @@
    {
     "h": "19:40",
     "l": "Lire",
-    "c": "📚 Epidemiología 1 — 19:40 → 20:45 : Epidemiología 1 · Concepto de salud y determinantes (la suite demain matin)."
+    "c": "📚 Biología 1 (fin) — 19:40 → 20:40 : la fin de Biología 1. 20:40 → 20:45 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "20:45",
@@ -3254,11 +3254,6 @@
     "icon": "🧺"
    },
    {
-    "id": "core-menage",
-    "label": "Ménage du dimanche",
-    "icon": "🧽"
-   },
-   {
     "id": "core-creatine",
     "label": "Créatine — 5 g",
     "icon": "🥄"
@@ -3272,26 +3267,6 @@
     "id": "core-lumiere",
     "label": "Lumière du matin — 15 min dehors, dès qu’il fait jour",
     "icon": "☀️"
-   },
-   {
-    "id": "core-rideau-douche",
-    "label": "Rideau de douche à la machine, 40 °C",
-    "icon": "🧺"
-   },
-   {
-    "id": "core-entretien-semaine",
-    "label": "Robot et aspirateur nettoyés",
-    "icon": "🧹"
-   },
-   {
-    "id": "core-detartrage",
-    "label": "Bouilloire et rice cooker détartrés",
-    "icon": "☕"
-   },
-   {
-    "id": "core-brosses-silicone",
-    "label": "Brosses de douche lavées et désinfectées",
-    "icon": "🫧"
    }
   ],
   "palier": {
@@ -3308,11 +3283,6 @@
    "hab1788303551564",
    "core-draps",
    "core-serviette-corps",
-   "core-menage",
-   "core-rideau-douche",
-   "core-detartrage",
-   "core-entretien-semaine",
-   "core-brosses-silicone",
    "core-creatine",
    "core-douche-froide"
   ],
@@ -3432,7 +3402,7 @@
    ]
   },
   "cible": {
-   "rev": 408,
+   "rev": 573,
    "proj": 0,
    "es": 0
   },

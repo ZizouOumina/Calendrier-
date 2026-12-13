@@ -121,7 +121,10 @@ console.log('\n== 111) Dimanche : créneau libre proposé, bouton « Maintenant 
 {
   /* 8 decembre au soir, le sprint : du 9 au 23, la soiree est elle-meme du rattrapage (le dimanche 13, « Lire » a 19:40),
      il n'y a plus de creneau libre a proposer. Le dimanche 3 janvier, revenu du Luxembourg, retrouve son temps libre. */
-  const { ctx, fr } = await ouvrir('2027-01-03T12:00:00+01:00');
+  /* 13 décembre, 05:15 (« minimum 10h par jour ») : du 13 décembre au 20 janvier, la soirée libre va elle aussi à l'étude
+     (ETUDE_INTENSIVE) -- le dimanche 3 janvier n'a plus de créneau libre. Le dimanche 24 janvier, après le dernier examen et
+     encore au régime combat, retrouve le sien. */
+  const { ctx, fr } = await ouvrir('2027-01-24T12:00:00+01:00');
   const t = await texte(fr, '#dash-plan');
   /* Regime combat : plus de course le dimanche, et 17:30-19:00 est un bloc de projets
      (pas un creneau de rattrapage). Le creneau propose est donc le temps libre du soir,

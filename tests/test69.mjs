@@ -55,19 +55,23 @@ console.log('\n== 276) Partiels : le sport et le sommeil ne bougent pas ==');
   const sport = await fr.evaluate(() => ({
     lun: window.__bcTypeSport('2027-01-18'), mar: window.__bcTypeSport('2027-01-19'),
     jeu: window.__bcTypeSport('2027-01-21'), sam: window.__bcTypeSport('2027-01-16'),
-    horsMar: window.__bcTypeSport('2026-12-08'), horsSam: window.__bcTypeSport('2026-12-12')
+    horsMar: window.__bcTypeSport('2026-12-08'), horsSam: window.__bcTypeSport('2026-12-12'), sam23: window.__bcTypeSport('2027-01-23')
   }));
-  ok(sport.lun === 'Haut volume' && sport.jeu === 'Haut lourd', 'lundi et jeudi gardent leur séance (volume le lundi, lourd le jeudi depuis le régime combat) (' + sport.lun + ' · ' + sport.jeu + ')');
+  /* 13 décembre, 05:15 (« minimum 10h par jour ») : du 13 décembre au 20 janvier, la salle est en pause (ETUDE_INTENSIVE) --
+     partiels ou pas, le lundi 18, le mardi 19 et le samedi 16 sont off. Après elle, encore en partiels (jusqu'au samedi 23),
+     le jeudi 21 et le samedi 23 retrouvent leur séance : les partiels, eux, ne la touchent pas. */
+  ok(sport.lun === 'Off' && sport.mar === 'Off' && sport.sam === 'Off', 'jusqu\'au 20 janvier, la salle est en pause, partiels compris (' + [sport.lun, sport.mar, sport.sam].join(' · ') + ')');
+  ok(sport.jeu === 'Haut lourd', 'le jeudi 21, après la pause, garde sa séance en partiels (lourd le jeudi depuis le régime combat) (' + sport.jeu + ')');
   /* 8 décembre, 22:50 : les jambes aux machines le mardi, le haut du corps le samedi (« 3 fois le haut du corps par semaine ») */
-  ok(sport.mar === sport.horsMar && sport.mar === 'Jambes · machines', 'le mardi reste Jambes · machines pendant les partiels (' + sport.mar + ')');
-  ok(sport.sam === sport.horsSam && sport.sam === 'Haut · bras-épaules', 'le samedi garde sa séance -- le haut du corps, bras et épaules (' + sport.sam + ')');
+  ok(sport.horsMar === 'Jambes · machines', 'le mardi est Jambes · machines (' + sport.horsMar + ')');
+  ok(sport.sam23 === sport.horsSam && sport.sam23 === 'Haut · bras-épaules', 'le samedi 23, en partiels, garde sa séance -- le haut du corps, bras et épaules (' + sport.sam23 + ')');
   const som = await fr.evaluate(() => ({ cible: window.__bcSommeilCible('2027-01-15'), coucher: window.__bcCoucher(window.__bcCle(4), '2027-01-14'), lever: window.__bcLever(window.__bcCle(5), '2027-01-15') }));
   const [hc, mc] = som.coucher.split(':').map(Number), [hl, ml] = som.lever.split(':').map(Number);
   const attendu = (24 * 60 - (hc * 60 + mc) + hl * 60 + ml) / 60;
   ok(som.coucher === '21:35', 'la veille, jour sans cours, on se couche à 21:35 — la même heure tous les jours au régime combat (' + som.coucher + ')');
   ok(Math.abs(som.cible - attendu) < 0.01, 'la cible de sommeil est celle de la grille, sans bonus (' + som.cible.toFixed(2) + ' h = ' + som.coucher + ' → ' + som.lever + ')');
-  const prevu = await fr.evaluate(() => window.__bcPrevu('2027-01-19'));
-  ok(prevu.sport === 1, 'un mardi de partiels compte toujours sa séance prévue (' + prevu.sport + ')');
+  const prevu = await fr.evaluate(() => window.__bcPrevu('2027-01-21'));
+  ok(prevu.sport === 1, 'un jeudi de partiels, après la pause, compte toujours sa séance prévue (' + prevu.sport + ')');
   await ctx.close();
 }
 

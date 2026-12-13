@@ -105,7 +105,9 @@ console.log('\n== 252) Mode partiels : J-7 avant le premier examen, jusqu\'au de
   ok(g.includes('05:30 Anki 1') && g.includes('09:00 Anki 2') && g.includes('10:00 Étudier en avance') && g.includes('11:20 Question ouverte ou autre'),
      'la matinée ne change pas : Anki 1, Anki 2, Étudier en avance, Question ouverte ou autre');
   ok(!g.some(x => /Cours$|Trajet cours|Clore le cours/.test(x)), 'mardi en partiels : ni cours, ni trajet, ni « Clore le cours du jour »');
-  ok(g.includes('07:00 Sport'), 'le sport du mardi reste à sa place (07:00, à la salle) : les séances ne bougent pas');
+  /* 13 décembre, 05:15 : la salle est en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le mardi 15, son créneau
+     va à l'étude (07:20, un bloc que la journée n'a pas encore) ; les partiels, eux, ne la touchaient pas. */
+  ok(!g.some(x => /Sport|Trajet salle/.test(x)) && g.includes('07:20 Simulation dentaire'), 'le mardi 15 : pas de salle (en pause jusqu\'au 20 janvier), son créneau va à l\'étude, 07:20 Simulation dentaire (' + g.filter(x => /^0[67]/.test(x)).join(' · ') + ')');
   /* Regime combat : depuis le 1er octobre, plus de Muay Thai -- un mardi sans cours finit comme les autres jours, diner 19:00, coucher 21:35. */
   /* 12 octobre : jusqu'au 12 novembre, la phase Español renomme les blocs de projet de l'apres-midi libere. */
   /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le 15 décembre, la période « boutique » --
@@ -162,11 +164,13 @@ console.log('\n== 253) Jour d\'examen et veille ==');
   const j = await grille(fr, 'weekday', '2026-12-17');
   ok(j.includes('15:00 Examen · Bioquímica') && j.includes('13:30 Préparer · Examen · Bioquímica') && j.includes('14:30 Trajet · Examen · Bioquímica') && !j.some(x => /Cours$/.test(x)), 'jeudi 17 décembre : préparation 13:30, trajet 14:30, examen 15:00 → 17:00, le cours de 15:30 sacrifié');
   /* 30 novembre : Bioquímica au jeudi 17 -- le lendemain du dernier examen est le vendredi 18 (le mois repris court jusqu'au 1er janvier) */
-  const jour1 = await fr.evaluate(() => ({ p: window.__bcPeriode('2026-12-18'), g: window.__bcGrille('friday', '2026-12-18').map(b => b[1]) }));
+  const jour1 = await fr.evaluate(() => ({ p: window.__bcPeriode('2026-12-18'), g: window.__bcGrille('friday', '2026-12-18').map(b => b[1]), h: window.__bcGrille('friday', '2026-12-18').map(b => b[0] + ' ' + b[1]) }));
   /* 7 novembre : apres les partiels, c'est le mois d'espagnol repris qui reprend (jusqu'au 8 decembre) */
   /* 26 novembre : le mois repris court jusqu'au dimanche 27 decembre -- le vendredi 11, lendemain du dernier examen, les cours reviennent. */
   /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- après les partiels, c'est la période « boutique » (le matinal du vendredi aux projets) */
-  ok(jour1.p && jour1.p.id === 'boutique-1' && jour1.g.includes('Projets perso matinal') && !jour1.g.some(x => /Español/.test(x)) && jour1.g.includes('Cours'), 'le vendredi 18 : fin des partiels, la période boutique (vendredi 05:30 : le matinal aux projets) et les cours reviennent');
+  /* 13 décembre, 05:15 : jusqu'au 20 janvier, le matinal du vendredi va à l'étude (ETUDE_INTENSIVE) */
+  const m530 = jour1.h.find(x => x.startsWith('05:30 ')) || '';
+  ok(jour1.p && jour1.p.id === 'boutique-1' && !jour1.g.includes('Projets perso matinal') && /^05:30 (Anki 2|Lire|Approfondir|Réexpliquer|Question ouverte ou autre|Simulation dentaire|Étudier en avance|Cartes d'erreurs de la semaine)$/.test(m530) && !jour1.g.some(x => /Español/.test(x)) && jour1.g.includes('Cours'), 'le vendredi 18 : fin des partiels, la période boutique (le matinal de 05:30 à l\'étude jusqu\'au 20 janvier : ' + m530 + ') et les cours reviennent');
   await ctx.close();
 }
 

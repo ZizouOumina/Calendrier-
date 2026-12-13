@@ -11,7 +11,8 @@ sauvegarde), jamais l'espagnol, ni la clôture du cours, ni la préparation d'un
   2. le reste suit la file, dans l'ordre des examens (Anatomía, Epidemiología, Biología, un tema court d'Antropología
      sur quatre) ;
   3. un tema donné en cours après le départ entre dans la file le lendemain (ARRIVEES).
-1 h 30 par tema, 40 min en Antropología ; 15 min d'Anki chaque matin dès le deuxième jour.
+1 h 30 par tema, 40 min en Antropología ; 15 min d'Anki chaque matin dès le deuxième jour (13 décembre, 04:43 : 1 h 30 et
+45 min, Anki au poids des cartes écrites -- voir plus bas).
 
     python3 outils/rattrapage/plan.py            # écrit les entrées entre les deux repères de batcave.html
     python3 outils/rattrapage/plan.py --voir     # montre le plan sans rien écrire
@@ -76,6 +77,16 @@ cuestionario 4, mercredi ; l'actividad 3, jeudi. les 4 la je les ai deja fait »
 sortent de FORCE (l'actividad 3 n'était que là), la Batcave les marque faits (migration echeances-faites-1213, donc plus de
 « Préparer · … » la veille) et grilles.json est réextraite. Le dimanche 13 ouvre sur Anatomía 7 à 05:30, puis 8, 9.1, 9.2
 et 1.1 ; chaque tema avance : 5 le dimanche soir, 59 le mercredi 23, les 70 le samedi 26 au matin (Epidemiología 21).
+
+13 décembre, 04:43 (« tout les jours je veux reviser de 5h30 a l'heure des cours. minimum 10h par jour », « 10 cafrtes
+anki par cours ne suffit vraiment pas, cest des cours de 100 diapositives ») : 1 h 30 par tema et 20 à 30 cartes
+(MIN_TEMA, CARTES_TEMA ; 45 min et 10 à 15 cartes en version courte). La Batcave donne à l'étude le créneau de la salle
+(en pause jusqu'au 20 janvier), les blocs de projets, le ménage du dimanche et la soirée libre, jusqu'à 600 minutes par
+jour (etudeIntensive) ; grilles.json est réextraite jusqu'au 20 janvier. Anki n'est plus un quart d'heure fixe : son
+temps vient des cartes écrites les jours d'avant (charge_anki : 25 s par nouvelle carte, 10 s par révision, retours à
+1, 4, 12 et 32 jours). Le lundi 14, Anki dit aussi de régler le paquet (ANKI_REGLAGES : 200 nouvelles cartes par jour,
+9999 révisions). Le plan : 7 temas le dimanche 13, 13 le lundi 14, 44 le dimanche 20, 59 le mercredi 23, 62 le jeudi 24,
+les 70 le samedi 26 vers 11:30.
 """
 import copy, json, os, sys
 
@@ -109,13 +120,32 @@ EP = {'1': 'Concepto de salud y determinantes', '2': 'Demografía estática', '3
       '21': 'Enfermedades cardiovasculares y neurodegenerativas'}
 AT = {'1': 'Introducción a la Antropología', '2': 'Los modelos asistenciales', '3': 'La ética profesional', '4': 'Paleodontología y paleopatologías',
       '5': 'La Antigüedad', '6': 'La Edad Media', '7': 'El Renacimiento', '8': 'El siglo XVIII', '9': 'El siglo XIX', '10': 'El siglo XX'}
-MIN_TEMA, MIN_COURT = 75, 35   # 9 décembre, 00:35 : 1 h 15 par tema (une lecture active, l'approfondissement en janvier) ; avant, 90 et 40
+MIN_TEMA, MIN_COURT = 90, 45   # 13 décembre, 04:43 (« 10 cafrtes anki par cours ne suffit vraiment pas, cest des cours de 100 diapositives ») :
+                               # 1 h 30 par tema, 20 à 30 cartes ; 45 min et 10 à 15 cartes en version courte (avant : 75 et 35 ; avant le 9 décembre, 90 et 40)
+CARTES_TEMA, CARTES_COURT = 25, 12   # les cartes écrites par tema, au milieu de la fourchette donnée -- elles font le temps d'Anki des jours suivants
 def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').replace(' b', ' (epitelial)'), 'det': AN[k], 'min': MIN_TEMA, 'tema': True}
 def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': MIN_TEMA, 'tema': True}
 def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': MIN_TEMA, 'tema': True}
 def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', version courte', 'min': MIN_COURT, 'tema': True}
 def x(nom, det, m, jour=False): return {'nom': nom, 'det': det, 'min': m, 'tema': False, 'jour': jour}   # jour=True : pour une échéance du jour même, ne se reporte pas
-ANKI = lambda: x('Anki', 'les cartes des jours d’avant', 15)
+# 13 décembre, 04:43 : le temps d'Anki se calcule chaque matin à partir des cartes écrites les jours d'avant (au lieu de 15 min) :
+# une carte écrite un jour entre dans Anki le lendemain (« Nouvelles cartes/jour » à 150), puis revient environ 1, 4, 12 et
+# 32 jours plus tard (les intervalles d'Anki réglé par défaut quand on répond « Bien ») ; 15 % de révisions en plus pour les
+# oublis. 25 s par nouvelle carte (ses trois passages du premier jour), 10 s par révision. Arrondi aux 5 minutes.
+RETOURS = (1, 4, 12, 32)
+def charge_anki(nouvelles):
+    """nouvelles : les cartes entrées dans Anki chaque jour, jusqu'à aujourd'hui compris -> (minutes, nouvelles, révisions)"""
+    k = len(nouvelles) - 1
+    rev = round(1.15 * sum(nouvelles[k - r] for r in RETOURS if k - r >= 0))
+    sec = nouvelles[k] * 25 + rev * 10
+    return (max(15, -(-sec // 300) * 5) if sec else 0), nouvelles[k], rev
+ANKI_REGLAGES = '2026-12-14'   # le premier matin d'Anki : les limites du paquet, une fois pour toutes
+def ANKI(minutes=15, nouv=0, rev=0, iso=None):
+    parts = (['%d nouvelles cartes' % nouv] if nouv else []) + (['%d révisions' % rev] if rev else [])
+    det = 'environ ' + ' et '.join(parts) if parts else 'les cartes des jours d’avant'
+    if iso == ANKI_REGLAGES:
+        det += ' (avant de commencer, une fois pour toutes : dans les options du paquet, « Nouvelles cartes/jour » à 200 et « Révisions maximales/jour » à 9999, pour qu’Anki ne te cache aucune carte)'
+    return x('Anki', det, minutes)
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
 FORCE = {
@@ -176,6 +206,7 @@ def construire():
         if not (a or e or b) and t: file.append(t.pop(0))
     jours = [d for d in sorted(G) if d >= DEBUT]
     plan, finis, reste, paliers = {}, {}, None, {}
+    entrees, cartes_veille = [], 0                                              # les cartes qui entrent dans Anki chaque matin
     for k, iso in enumerate(jours):
         file += ARRIVEES.get(iso, [])
         lignes = [(mn(r[0]), mn(r[1]), r[2], (r[4] if len(r) > 4 else '')) for r in G[iso] if r[1] and not hors_plan(iso, r[2])]
@@ -184,7 +215,9 @@ def construire():
             raise SystemExit('grilles.json : un bloc du plan sans plancher le %s (PRIS diffère entre grilles.mjs et plan.py ?)' % iso)
         blocs = [(d, (mn(fp) if en_palier else f), lab) for d, f, lab, fp in lignes if lab in PRIS and (not en_palier or mn(fp) > d)]
         bonus = [(mn(fp), f, lab) for d, f, lab, fp in lignes if lab in PRIS and en_palier and mn(fp) < f]
-        a_faire = ([ANKI()] if k > 0 else []) + list(FORCE.get(iso, []))
+        entrees.append(cartes_veille)
+        a_faire = ([ANKI(*charge_anki(entrees), iso=iso)] if k > 0 else []) + list(FORCE.get(iso, []))
+        if k > 0 and a_faire[0]['min'] < 15: a_faire[0]['min'] = 15
         if reste: a_faire.insert(1 if a_faire and a_faire[0]['nom'] == 'Anki' else 0, reste); reste = None
         if not (a_faire[1:] if k > 0 else a_faire) and not file: break          # plus rien à rattraper : la grille ordinaire revient
         segs = {lab: [] for _, _, lab, _ in lignes if lab in PRIS}               # dans l'ordre de la grille
@@ -204,6 +237,7 @@ def construire():
             for y in reversed(a_faire[1:]): file.insert(0, y)
         plan[iso] = {lab: L for lab, L in segs.items() if L}
         finis[iso] = [s['nom'] for L in segs.values() for s in L if s.get('tema') and not s['suite'] and not s.get('bonus')]
+        cartes_veille = sum(CARTES_COURT if n.startswith(('Antropología', 'Documentación')) else CARTES_TEMA for n in finis[iso])
     return plan, finis, [y['nom'] for y in file] + ([reste['nom']] if reste else []), paliers
 
 def de(n): return ("d’" if n[0] in 'AEIOUÁÉÍÓÚaeiou' else 'de ') + n
@@ -233,7 +267,11 @@ def entrees(plan, finis, paliers):
         def phrase(s, bi_):
             plage = hm(s['de']) + ' → ' + hm(s['a'])
             if s['nom'] == 'Marge': return plage + ' : marge, ' + s['det'] + '.'
-            if s['nom'] == 'Anki': return plage + ' : Anki, ' + s['det'] + '.'
+            # 13 décembre, 05:45 : Anki coupé en deux blocs (1 h 50 le lundi 21) disait deux fois « environ 137 nouvelles cartes et
+            # 300 révisions » -- comme s'il fallait les faire deux fois. Le second morceau dit « la fin d'Anki », là où il s'est arrêté.
+            if s['nom'] == 'Anki':
+                if s['fin_de']: return plage + ' : la ' + ('suite' if s['suite'] else 'fin') + ' d’Anki, là où tu t’es arrêté' + (' (la fin au bloc suivant)' if s['suite'] else '') + '.'
+                return plage + ' : Anki, ' + s['det'] + '.' + ((' À ' + hm(s['a']) + ', arrête-toi où tu en es : la fin au bloc suivant.') if s['suite'] else '')
             if s.get('bonus'):
                 if s['fin_de']: return plage + ' : ' + ('la suite ' if s['suite'] else 'la fin ') + de(s['nom']) + '.'
                 return plage + ' : ' + s['nom'] + ' · ' + s['det'] + (' (à continuer)' if s['suite'] else '') + '.'

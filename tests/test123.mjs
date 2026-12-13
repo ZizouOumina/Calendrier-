@@ -46,9 +46,13 @@ console.log('\n== 1) L\'agenda ne sonne qu\'aux départs, à la clôture et au c
   const lundi = semaine[0].sonnent, vendredi = semaine[4].sonnent;
   /* 8 décembre au soir, le sprint : pas de JJB du 10 décembre au 3 janvier -- le lundi 14 a la salle et les cours, pas le
      club ; le club sonne de nouveau le lundi 4 janvier, le premier tatami (un jour sans cours des vacances). */
-  ok(lundi.includes('Trajet salle 5') && lundi.includes('Trajet cours 5') && !lundi.includes('Trajet club 5'), 'lundi 14 : la salle et les cours, pas de club pendant le sprint (' + lundi.join(', ') + ')');
+  /* 13 décembre, 05:15 : la salle est en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le lundi 14 ne sonne plus
+     que les cours ; le lundi 4 janvier, le club seul. */
+  ok(!lundi.includes('Trajet salle 5') && lundi.includes('Trajet cours 5') && !lundi.includes('Trajet club 5'), 'lundi 14 : les cours, ni salle (en pause) ni club pendant le sprint (' + lundi.join(', ') + ')');
   const l4 = await fr.evaluate(() => window.__bcRappels('2027-01-04').filter(x => x.rappel !== null).map(x => x.titre.replace('🦇 ', '') + ' ' + x.rappel));
-  ok(l4.includes('Trajet salle 5') && l4.includes('Trajet club 5'), 'lundi 4 janvier : la salle et le club, le premier tatami (' + l4.join(', ') + ')');
+  ok(!l4.includes('Trajet salle 5') && l4.includes('Trajet club 5'), 'lundi 4 janvier : le club, le premier tatami, sans la salle (' + l4.join(', ') + ')');
+  const l21 = await fr.evaluate(() => window.__bcRappels('2027-01-21').filter(x => x.rappel !== null).map(x => x.titre.replace('🦇 ', '') + ' ' + x.rappel));
+  ok(l21.includes('Trajet salle 5'), 'jeudi 21 janvier : la salle sonne de nouveau, la séance de référence (' + l21.join(', ') + ')');
   ok(vendredi.includes('Trajet mosquée 5'), 'vendredi : la mosquée pour la Jumu’ah (' + vendredi.join(', ') + ')');
   const tous = await fr.evaluate(() => window.__bcRappels('2026-12-15'));
   ok(tous.every(b => b.rappelBase === b.rappel), 'la grille type et la grille du jour s\'accordent : le rappel peut aller sur la série');

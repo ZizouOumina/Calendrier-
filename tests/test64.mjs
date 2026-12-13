@@ -227,17 +227,23 @@ console.log('\n== 233) Fin du mois repris (mardi 8 décembre) puis la suite : le
              p8: (window.__bcPeriode('2026-12-01') || {}).id, p16: (window.__bcPeriode('2026-12-02') || {}).id,
              pFinEs: (window.__bcPeriode('2026-12-08') || {}).id, pBoutique: (window.__bcPeriode('2026-12-09') || {}).id, w1400: at('wednesday','2026-12-16','14:00'),   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 n'a plus de grille (GRILLES_DATEES : malade) : le bloc de 14:00 du mercredi se lit le 16 */
              a1120: at('tuesday','2027-01-05','11:20'), a1300: at('tuesday','2027-01-05','13:00'), a1400: at('tuesday','2027-01-05','14:00'),
-             f0530: at('friday','2027-01-08','05:30'), releve: document.querySelector('#bc-grille .v').textContent,
-             ds1800: at('saturday','2027-01-02','18:00') };
+             /* 13 décembre, 05:15 : du 13 décembre au 20 janvier, les blocs de projets vont à l'étude (ETUDE_INTENSIVE) --
+                les projets se relisent après : le mardi 26 janvier (hors combat), le vendredi 22, le samedi 23. */
+             b1300: at('tuesday','2027-01-26','13:00'), b1400: at('tuesday','2027-01-26','14:00'),
+             f0530: at('friday','2027-01-22','05:30'), releve: document.querySelector('#bc-grille .v').textContent,
+             ds1800: at('saturday','2027-01-23','18:00') };
   });
   /* Regime combat : le mardi, 13:00 est « Lire » et les projets sont a 14:00. */
-  ok(g.p === undefined && g.a1120 === 'Question ouverte ou autre' && g.a1300 === 'Lire' && g.a1400 === 'Projets perso 2' && g.f0530 === 'Projets perso matinal', 'dès le 2 janvier : plus de phase, les blocs reviennent aux projets ('+[g.p,g.a1300,g.a1400].join(' / ')+')');
+  /* 13 décembre, 05:15 : le mardi 5 janvier, le bloc de projets de 14:00 est de l'étude (ETUDE_INTENSIVE) ; les projets
+     reviennent après le 20 janvier. */
+  ok(g.p === undefined && g.a1120 === 'Question ouverte ou autre' && g.a1300 === 'Lire' && g.a1400 === 'Simulation dentaire', 'dès le 2 janvier : plus de phase ; le mardi 5, 13:00 reste « Lire » (combat), 14:00 est de l\'étude ('+[g.p,g.a1300,g.a1400].join(' / ')+')');
+  ok(g.b1300 === 'Projets perso 1' && g.b1400 === 'Projets perso 2' && g.f0530 === 'Projets perso matinal', 'après le 20 janvier, les blocs reviennent aux projets ('+[g.b1300,g.b1400,g.f0530].join(' / ')+')');
   /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le mois repris finit le mardi 8 ;
      du mercredi 9 au vendredi 1er janvier, la période « boutique » -- ses blocs sont des blocs de projets */
-  ok(g.pFinEs === 'es-1-reprise' && g.p16 === 'es-1-reprise' && g.pBoutique === 'boutique-1' && g.p25 === 'boutique-1' && g.w1400 === 'Projets perso 1', 'le mardi 8 décembre est le dernier jour du mois repris, le mercredi 2 décembre (jour 1) en fait partie ; dès le 9, la boutique, le bloc de 14:00 du mercredi aux projets (lu le 16) (' + [g.pFinEs, g.p16, g.pBoutique, g.p25, g.w1400].join(' / ') + ')');
+  ok(g.pFinEs === 'es-1-reprise' && g.p16 === 'es-1-reprise' && g.pBoutique === 'boutique-1' && g.p25 === 'boutique-1' && g.w1400 === 'Lire', 'le mardi 8 décembre est le dernier jour du mois repris, le mercredi 2 décembre (jour 1) en fait partie ; dès le 9, la boutique ; le bloc de 14:00 du mercredi 16, de l\'étude depuis le 13 (' + [g.pFinEs, g.p16, g.pBoutique, g.p25, g.w1400].join(' / ') + ')');
   ok(g.p8 === undefined, 'le mardi 1er décembre, veille du jour 1, est hors phase (' + g.p8 + ')');
   ok(!/phase/.test(g.releve), 'relevé GRILLE : ' + g.releve);
-  ok(g.ds1800 === 'Projets perso 3', 'le samedi 18:00 reste un bloc de projets depuis le régime combat (' + g.ds1800 + ')');
+  ok(g.ds1800 === 'Projets perso 3', 'le samedi 18:00 reste un bloc de projets depuis le régime combat, après la pause d\'étude (' + g.ds1800 + ')');
   await ctx.close();
 }
 

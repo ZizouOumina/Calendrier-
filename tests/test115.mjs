@@ -208,11 +208,21 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
   const sac = await fr.evaluate(() => document.getElementById('cl-sac').textContent);
   ok(!/maillot/.test(sac) && /cours/.test(sac) && !/kimono/.test(sac), 'lundi soir, la clôture dit le sac du mardi : les cours, plus de maillot (' + sac + ')');
   /* 11 novembre : la salle de 07:00 entre dans le sac (lundi, mardi, jeudi, samedi) */
-  ok(/tenue de salle, serviette, cadenas/.test(sac), 'et la salle de 07:00 : tenue, serviette, cadenas');
+  /* 13 décembre, 05:15 : la salle en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le mardi 15, pas de tenue */
+  ok(!/tenue de salle|cadenas/.test(sac), 'et pas de salle le mardi 15 (en pause jusqu\'au 20 janvier) : ni tenue ni cadenas');
   await fr.evaluate(() => { document.querySelector('.nav-btn[data-page="addictions"]').click(); });
   await page.waitForTimeout(200);
   const plan = await fr.evaluate(() => document.getElementById('snus-plan').innerText);
   ok(/3 à 5 minutes/.test(plan) && /112/.test(plan), 'le plan anti-envie est sous les compteurs');
+  await ctx.close();
+}
+{
+  /* 13 décembre, 05:15 : la salle reprend le jeudi 21 janvier -- le mercredi 20 au soir, la clôture met la tenue dans le sac */
+  const { ctx, page, fr } = await ouvrir('2027-01-20T20:50:00+01:00');
+  await fr.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', {key:'c', bubbles:true})); });
+  await page.waitForTimeout(300);
+  const sac = await fr.evaluate(() => document.getElementById('cl-sac').textContent);
+  ok(/tenue de salle, serviette, cadenas/.test(sac), 'mercredi 20 janvier au soir : la salle de 07:00 le jeudi 21 — tenue, serviette, cadenas (' + sac + ')');
   await ctx.close();
 }
 {
@@ -367,17 +377,18 @@ console.log('\n== 8) Le 11 novembre au soir : la tenue de salle avec le kimono, 
   const { ctx, fr } = await ouvrir('2026-12-01T20:00:00+01:00');
   const c = await fr.evaluate(() => ({
     ven20: window.__bcConsigne('Retour du club', 3, '2026-12-02', '12:00'),
-    lun23: window.__bcConsigne('Retour du club', 1, '2026-12-14', '12:00'),
-    mer25: window.__bcConsigne('Retour du club', 3, '2026-12-16', '12:00'),
-    ven27: window.__bcConsigne('Retour du club', 5, '2026-12-18', '12:00'),
+    /* 13 décembre, 05:15 : la salle en pause du 13 décembre au 20 janvier -- les retours du club se lisent avant elle */
+    lun23: window.__bcConsigne('Retour du club', 1, '2026-12-07', '12:00'),
+    mer25: window.__bcConsigne('Retour du club', 3, '2026-12-09', '12:00'),
+    ven27: window.__bcConsigne('Retour du club', 5, '2026-12-04', '12:00'),
     sal19: window.__bcConsigne('Trajet salle', 4, '2026-12-03', '06:40'),
     sal21: window.__bcConsigne('Trajet salle', 6, '2026-12-05', '06:40'),
     sal23: window.__bcConsigne('Trajet salle', 1, '2026-12-07', '06:40'),
-    sal24: window.__bcConsigne('Trajet salle', 2, '2026-12-15', '06:40')
+    sal24: window.__bcConsigne('Trajet salle', 2, '2026-12-08', '06:40')
   }));
   ok(/à l'envers — jamais d'adoucissant/.test(c.ven20) && !/tenue de salle/.test(c.ven20), 'mercredi 2 décembre, le premier club : le kimono seul — aucune tenue de salle d\'avant (' + c.ven20.slice(0, 120) + '…)');
   ok(/avec la tenue de salle de mardi —/.test(c.mer25) && /avec la tenue de salle de jeudi —/.test(c.ven27), 'mercredi : celle de mardi ; vendredi : celle de jeudi');
-  ok(/avec la tenue de salle de ce matin et celle de samedi —/.test(c.lun23), 'lundi 14 décembre : celle de ce matin et celle de samedi');
+  ok(/avec la tenue de salle de ce matin et celle de samedi —/.test(c.lun23), 'lundi 7 décembre : celle de ce matin et celle de samedi');
   ok(/jamais d'adoucissant sur le sport/.test(c.ven20), 'et jamais d\'adoucissant sur le sport');
   ok(!/bandes/.test(c.sal19) && !/bandes/.test(c.sal23) && /cadenas, bandes et gants pour le sac/.test(c.sal24) && /bandes et gants pour le sac/.test(c.sal21), 'départ pour la salle : les bandes et les gants le mardi et le samedi (le sac de frappe), pas le jeudi ni le lundi');
   await ctx.close();

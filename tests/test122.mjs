@@ -176,7 +176,9 @@ console.log('\n== 4) Plus de suivi des cases ==');
 
 console.log('\n== 5) Le jeudi : la flexion du cou ferme la séance ==');
 {
-  const { ctx, page, fr } = await ouvrir(JEUDI);
+  /* 13 décembre, 05:15 : la salle en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le jeudi 17 est off ; la séance
+     se lit le jeudi 21 janvier, le premier jeudi de salle après la pause (régime combat jusqu'au 24 : le haut lourd). */
+  const { ctx, page, fr } = await ouvrir('2027-01-21T07:30:00+01:00');
   await aller(fr, page, 'sport');
   const r = await fr.evaluate(() => {
     const hl = window.__bcSessionsSport().filter(x => x.type === 'Haut lourd')[0];

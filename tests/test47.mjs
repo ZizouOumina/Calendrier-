@@ -27,7 +27,7 @@ const local = (fr,k) => fr.evaluate(x => JSON.parse((window.__bcLire || ((k) => 
    puisse observer a demi-charge. Le 21 septembre, lui, est passe AVANT le programme depuis
    la nuit du 20 au 21 : il n'a plus ni semaine ni facteur de tours. */
 /* Regime combat (28 septembre) : la seance LOURDE est le JEUDI, le lundi porte le volume. */
-const LUNDI = '2026-12-17T06:30:00+01:00';   /* 30 novembre : jour 1 au mercredi 2 décembre -- le premier Haut lourd est toujours le jeudi 3 (la seance de reference) ; note au journal, il sort de la montee en charge le jeudi 17 (le demi-volume va jusqu'au mercredi 16). */   /* 26 novembre : jour 1 au samedi 28, premiere seance ce jour-la (Bas · charniere) -- le premier Haut lourd est le jeudi 3 decembre ; note au journal, il sort de la montee en charge quatorze jours plus tard, le jeudi 17 (le demi-volume va jusqu'au 11). */   /* 19 novembre : jour 1 au vendredi 20, la salle reprend le samedi 21 -- le premier Haut lourd est le jeudi 26 ; note au journal, il fait la premiere seance, et le jeudi 10 decembre, quatorze jours plus tard, sort de la montee en charge. */   /* 31 octobre : jour 1 au dimanche 1er, muscu le lundi 2 -- tours × ½ jusqu'au 15, le jeudi 19 est le premier Haut lourd complet. */   /* jeudi 29 octobre : Haut lourd, semaine 3 (jour 1 au mardi 13 depuis le 12 octobre) : tours complets. 19 octobre : jour 1 au mardi 20, la semaine 3 commence le 2 novembre -- jeudi 5. 21 octobre : la muscu commence le lundi 26, ses deux semaines a demi-charge vont jusqu'au 8 novembre -- jeudi 12 */
+const LUNDI = '2027-01-21T06:30:00+01:00';   /* 13 décembre, 05:15 : la salle en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le jeudi 17 est off ; le premier Haut lourd après la pause est le jeudi 21 janvier (régime combat jusqu'au 24) : sans séance notée, c'est la première (demi-volume) ; avec celle du jeudi 3 décembre au journal, il est hors montée en charge. */   /* 30 novembre : jour 1 au mercredi 2 décembre -- le premier Haut lourd est toujours le jeudi 3 (la seance de reference) ; note au journal, il sort de la montee en charge le jeudi 17 (le demi-volume va jusqu'au mercredi 16). */   /* 26 novembre : jour 1 au samedi 28, premiere seance ce jour-la (Bas · charniere) -- le premier Haut lourd est le jeudi 3 decembre ; note au journal, il sort de la montee en charge quatorze jours plus tard, le jeudi 17 (le demi-volume va jusqu'au 11). */   /* 19 novembre : jour 1 au vendredi 20, la salle reprend le samedi 21 -- le premier Haut lourd est le jeudi 26 ; note au journal, il fait la premiere seance, et le jeudi 10 decembre, quatorze jours plus tard, sort de la montee en charge. */   /* 31 octobre : jour 1 au dimanche 1er, muscu le lundi 2 -- tours × ½ jusqu'au 15, le jeudi 19 est le premier Haut lourd complet. */   /* jeudi 29 octobre : Haut lourd, semaine 3 (jour 1 au mardi 13 depuis le 12 octobre) : tours complets. 19 octobre : jour 1 au mardi 20, la semaine 3 commence le 2 novembre -- jeudi 5. 21 octobre : la muscu commence le lundi 26, ses deux semaines a demi-charge vont jusqu'au 8 novembre -- jeudi 12 */
 const SAMEDI = '2027-01-30T06:30:00+01:00';   /* le premier samedi de muscu apres le regime combat (S2) : hors montee en charge, 3 series */
 /* 28 septembre au soir : jour 1 au mardi 29, semaine de reprise en combat seul, la muscu
    commence le lundi 5 octobre -- semaine 2 du programme, encore a demi-charge. */
@@ -67,12 +67,12 @@ console.log('\n== 108) Saisir des séries enregistre le journal et coche l\'exer
   await page.waitForTimeout(250);
   const log = await local(fr, 'batcave-sport-log');
   ok(Array.isArray(log) && log.length === 1 && log[0].exo === 'Tractions' && JSON.stringify(log[0].series) === '[8,7,6,6]', 'journal : Tractions 8/7/6/6 (' + JSON.stringify(log && log[0] && log[0].series) + ')');
-  const st = await local(fr, 'batcave-sport-2026-12-17');
+  const st = await local(fr, 'batcave-sport-2027-01-21');
   ok(st && st['Haut lourd-1'] === true, 'l\'exercice est coché automatiquement');
   ok(await fr.evaluate(() => document.querySelector('.sport-card.today li:not(.puissance)').classList.contains('checked')), 'la ligne apparaît cochée');
   await effacerSaisie(fr);
   await page.waitForTimeout(200);
-  ok((await local(fr, 'batcave-sport-log')).length === 0 && (await local(fr, 'batcave-sport-2026-12-17'))['Haut lourd-1'] === false, 'effacer → journal vide et case décochée');
+  ok((await local(fr, 'batcave-sport-log')).length === 0 && (await local(fr, 'batcave-sport-2027-01-21'))['Haut lourd-1'] === false, 'effacer → journal vide et case décochée');
   await ctx.close();
 }
 

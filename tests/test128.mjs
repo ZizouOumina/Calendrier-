@@ -110,12 +110,18 @@ console.log('\n== 5) Les dips partagent leur progression, comme les tractions ==
   ok(c.charge === 0 && c.series.join('/') === '13/13/13' && !c.monter, 'lundi 21 décembre : après 12/12/12 au poids du corps le jeudi 17, la cible des dips est 13/13/13 (' + c.series.join('/') + ' @ ' + c.charge + ' kg)');
 }
 
-console.log('\n== 6) La carte du lundi et l\'aide de l\'onglet Sport ==');
+console.log('\n== 6) La carte du haut volume et l\'aide de l\'onglet Sport ==');
 {
+  /* 13 décembre, 05:15 : la salle est en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le lundi 21 décembre n'a
+     plus de carte. Le haut volume se lit le jeudi 28 janvier (après le combat, le haut volume passe au jeudi). */
+  const o = await ouvrir('2027-01-28T07:00:00+01:00', GRAINE);
+  await o.fr.evaluate(() => document.querySelector('.nav-btn[data-page="sport"]').click());
+  await o.page.waitForTimeout(400);
+  const carte = await o.fr.evaluate(() => (document.querySelector('.sport-card.today') || {}).innerText || '');
+  ok(/5 · Dips, seul repos 90 s/.test(carte.replace(/\s+/g, ' ')) && /Développé militaire haltères debout/.test(carte), 'la carte du haut volume (jeudi 28 janvier) : « 5 · Dips, seul, repos 90 s » et le développé debout');
+  await o.ctx.close();
   await fr.evaluate(() => document.querySelector('.nav-btn[data-page="sport"]').click());
   await page.waitForTimeout(400);
-  const carte = await fr.evaluate(() => (document.querySelector('.sport-card.today') || {}).innerText || '');
-  ok(/5 · Dips, seul repos 90 s/.test(carte.replace(/\s+/g, ' ')) && /Développé militaire haltères debout/.test(carte), 'la carte du lundi : « 5 · Dips, seul, repos 90 s » et le développé debout');
   const aide = await fr.evaluate(() => document.body.innerHTML);
   ok(/Les jambes aux machines \(mardi\)/.test(aide) && /Leg curl <i>assis<\/i>/.test(aide) && /garde une ou deux reps en réserve/.test(aide), 'l\'aide : les jambes aux machines (la presse, le leg curl assis), la prudence tant que le médecin n\'a pas vu la poitrine');
   ok(/Développé militaire debout et dips \(lundi\)/.test(aide) && !/soulevé de terre roumain\)/.test(aide), 'l\'aide : le développé debout et les dips du lundi ; plus de « soulevé de terre roumain » dans les repos');

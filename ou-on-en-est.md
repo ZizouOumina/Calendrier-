@@ -1,5 +1,76 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 13 décembre, 04:43 — « je vais faire des journées de fou. tout les jours je veux reviser de 5h30 a l'heure des cours. minimum 10h par jour. aujourdh'ui je veux faire 10h de revision aussi. je ne prends pas de risque. et surtout je pense que seulement 10 cafrtes anki par cours ne suffit vraiment pas, cest des cours de 100 diapositives », puis « et la je dors pas dcp » (04:44), « donc mtn tu as le temps par jour de travail, normalement tu as tout ce qu'il faut pour me faire un plan détaillé. il faut que tout soit parfait. parce que pas de risque, tu penses que cest encore faisable ? » (04:49) et « quand je reviens ca doit etre parfait » (04:54)
+> **Les journées de 10 h** (Batcave : `ETUDE_INTENSIVE`, du dimanche 13 au mercredi 20 janvier, `etudeIntensive`) : la
+>   salle en pause, sa matinée devient celle des jours sans salle (05:30 l'étude, 06:30 la douche, 06:45 le
+>   petit-déjeuner, 07:20 l'étude jusqu'au bloc de 09:00) ; Projets perso 3 et le matinal restent à l'étude ; puis, tant
+>   que la journée n'a pas 10 h d'étude, les blocs de la boutique (Projets perso 1, 2, 4, 5), le ménage du dimanche
+>   jusqu'au 23 (`MENAGE_INTENSIF`) et le temps libre du soir (jamais le soir du batch du mardi, un soir d'examen, au
+>   Luxembourg ni le jour du retour). Le sommeil (21:35 → 05:20), les repas, la sieste, le batch, les courses et la
+>   prière ne bougent pas ; le JJB reprend le lundi 4 janvier. Au minuteur : 9 h 33 le dimanche 13, 9 h 07 le lundi 14,
+>   7 h 45 le mardi 15, 7 h 20 le mercredi 16, 7 h 25 le jeudi 17, 5 h 40 le vendredi 18, 9 h 14 le samedi 19, 9 h 33 le
+>   dimanche 20 ; du 21 au 30, de 7 h 40 à 9 h 50 (5 h 20 le jeudi 24, le vol ; 3 h 58 le jeudi 31, le retour). La séance
+>   de référence passe au jeudi 21 janvier à 07:00 (`premierJourSport` regarde 70 jours devant ; les retests les 15
+>   février, 22 mars et 26 avril). Les cases du ménage se mettent en pause du 13 au 23 (`menageEnPause`) ; les draps
+>   restent.
+> **Le rattrapage** (`plan.py`) : 1 h 30 par tema et 20 à 30 cartes (Antropología et Documentación : 45 min, 10 à 15
+>   cartes) ; Anki prend chaque matin le temps des cartes déjà écrites (`charge_anki` : 25 s par nouvelle carte, 10 s par
+>   révision ; de 1 h 10 à 2 h 10 selon le jour). 7 temas le dimanche 13, 59 le mercredi 23 au soir, les 70 le samedi 26
+>   vers 11:25 (Epidemiología 20 et 21, au Luxembourg). `grilles.json` réextraite ; `GCAL_RECONSTRUCTION_TACHES` 13.
+> **Réponse** (05:04) : « Oui, c'est encore faisable » -- pas garanti, à trois conditions (suivre les blocs comme ils sont
+>   écrits, Anki tous les matins, dormir de 21:35 à 05:20). Ses journées (environ 10 h le lundi, le samedi et le
+>   dimanche ; 8 h du mardi au jeudi ; 6 h 20 le vendredi ; 10 h dès le 23) ; un cours en 1 h 30, en cinq étapes, 20 à 30
+>   cartes (une par chose que le prof peut demander, des textes à trous pour les listes et les tableaux) ; Anki : 200
+>   nouvelles cartes et 9999 révisions par jour dans les options du paquet, une fois ; les 70 cours jour par jour ; la
+>   révision du 26 décembre au 19 janvier ; un jour qui déraille ne se rattrape jamais sur le sommeil, il me le dit ; le
+>   programme de Documentación à m'envoyer (une capture du cronograma de Canvas).
+> **05:05, la révision de janvier, une matière par bloc** (`REVISION_SECONDES`) : « l'examen le plus proche d'abord »
+>   laissait un jour et demi à Biología celular et à Antropología. Les blocs de révision prennent l'examen le plus proche ;
+>   tant qu'il est à plus d'un jour, « Question ouverte ou autre » va aux exercices (le calcul d'Epidemiología, puis
+>   Documentación) et « Réexpliquer » aux mécanismes (Biología celular, puis Antropología). Documentación : la première
+>   lecture, version courte, jusqu'au 14 janvier (`DOC_PREMIERE_LECTURE`). `GCAL_RECONSTRUCTION_TACHES` 14 (05:10).
+>   Publié : la Batcave v237 (les journées de 10 h) et v238 (la révision).
+> **05:06, « Et surtout comment être savoir si un fait est examinable ou pas. Ya des infos partout sur le diapo. Est ce
+>   que je t'envoie les cours et tu me fais des flashcards ? »** -- **Réponse** (05:10) : non, il écrit ses cartes (une
+>   étude de 2023 : dans 5 expériences sur 6, on retient mieux les cartes qu'on écrit soi-même ; 25 min par cours dans
+>   le plan). Le test, diapo par diapo : « la prof pourrait-elle en faire une question de QCM ? ». Ce qui tombe : les
+>   titres, le gras, ce qui revient ; les définitions ; les listes et les classifications ; les mécanismes ; les
+>   différences entre deux choses ; les schémas légendés ; les valeurs normales (dites dans la guía d'Anatomía) ; les
+>   formules d'Epidemiología ; ce que la prof a dit important. Presque jamais : l'histoire, les noms et les dates, les
+>   exemples, les photos sans légende, les diapos de plan et de bibliographie. Ses cuestionarios corrigés (10 min par
+>   matière, sur Canvas) ; le filet : « vérifie mes cartes, puis liste les points [examen] du cours qui n'ont pas de
+>   carte » dans le Projet Dentaire, avec le PDF (ses instructions, `projets-claude/projet-dentaire/instructions.md`, le
+>   font d'elles-mêmes) ; deux questions à la prof aux séances « Dudas » d'Anatomía (le format de l'examen ; les temas 14
+>   et 15, dans la guía mais pas au cronograma). Les seules cartes que je ferais : un cours en retard, son PDF dans le
+>   Drive.
+> **Ensuite, pour « parfait »** : la salle en pause partout (05:15 : la séance de référence au 21 janvier, le guide
+>   sans séance ni retest en décembre) ; les cases du ménage en pause (05:25) ; Anki coupé en deux blocs disait deux fois
+>   « environ 137 nouvelles cartes et 300 révisions » (le lundi 21) : le second morceau dit « la fin d'Anki, là où tu
+>   t'es arrêté » (05:45, `plan.py`, treize jours) ; le lundi 28, au Luxembourg, rien entre 05:30 et 08:15 (« Anki 1 »
+>   de 2 h 45 : etudeIntensive avait déjà pris tous les noms d'étude du Luxembourg, le créneau de la salle n'en trouvait
+>   plus) -- il prend « Cartes d'erreurs de la semaine », 06:40 → 08:15, puis Anatomía de tête (05:55,
+>   `grilleLuxembourg`) : 10 h 55 d'étude ce jour-là, 9 h 49 au minuteur. Les heures de mes notes dans le code remises à
+>   l'heure réelle.
+> **Pages** : le guide « Ma journée » refait (les sept semaines, du 7 décembre au 18 janvier ; 44 jours, du 12 décembre au
+>   24 janvier), Ta semaine, Ta semaine type, Le plan machine, Ta journée pas à pas, À quoi sert la Batcave, LISEZMOI.
+> **Tests recalés** (la salle en pause, les journées de 10 h) : test45, 47, 48 (décembre : 141,5 h), 52 (407 événements
+>   dans l'agenda au lieu de 415), 57, 64, 66, 68, 69, 70, 76, 78, 84, 87, 96, 100, 109, 115, 118 (la reconstruction 14 ;
+>   nouveau scénario 2 quaterdecies), 119, 120, 122, 123, 124, 128, 129, 130. Campagne complète, 124 tests : 122 verts du
+>   premier coup ; test48 (décembre : 141,5 h, le lundi 28 réparé compte) et test119 (le rideau et le détartrage tombent
+>   le 10 janvier, plus le 13 décembre) recalés, verts. Audits : le contraste AA sur les deux thèmes, les 4 gabarits, le
+>   câblage, la vérification profonde, les pages et ses données réelles du 28 : rien à signaler ; audit-suivi recalé
+>   (la cible du lundi 21 : 9 h 07 ; les 14 décembre et 4 janvier, la boutique n'a plus de bloc, l'étude les a pris).
+>   Saisons A et B, du 2 décembre au 6 juin, avec ses données : relancées avec la règle corrigée -- la saison B attendait encore la case du
+>   ménage les 13 et 20 décembre ; sa règle, réécrite à part, connaît maintenant la pause.
+> **L'agenda** : le dimanche 13 portait déjà le plan des 10 h (vers 05:00). Le lundi 14 avait encore l'ancien (la salle à
+>   06:40, 1 h 15 par tema, la préparation de Genética) : refait à la main avec les textes de la Batcave v239 -- la salle
+>   et ses deux trajets supprimés, Anki 1 de 05:30 à 06:30, la douche 06:30, le petit-déjeuner 06:45, Anki 2 créé (07:20
+>   → 09:00), Réexpliquer à 11:20 et Simulation dentaire à 14:00 à la place des blocs de la boutique, Clore le cours du
+>   jour à 20:25. Du 15 décembre au 24 janvier, la Batcave refait tout à sa prochaine ouverture
+>   (`GCAL_RECONSTRUCTION_TACHES` 14).
+> **Publié** : la Batcave (version 239, « Salle en pause, ménage en pause, lundi 28 réparé »), Ta semaine, Ta semaine
+>   type, Le plan machine, Ta journée pas à pas, À quoi sert la Batcave.
+
 > ### Dimanche 13 décembre, 03:46 — « Frérot j'ai 72 cours a rattraper, cest quoi le plan la??? J'ai peur, et mes potes me disent que 1h30 par cours c'est impossible a faire, que les cours sont bcp trop volumineux », puis 04:08, « J'ai rien fait du tout »
 > **Constaté** : rien de fait le samedi 12 — son Notion : les 26 temas d'Anatomía « PAS FAIT » ; aucune sauvegarde de la
 >   Batcave dans le Drive depuis le vendredi 22:05.

@@ -180,8 +180,11 @@ console.log('\n== 289) Le mode partiels passe devant, même un jour sans cours =
   ok(v.p === 'partiels' && v.sans === true, 'le 4 janvier : sans cours ET en mode partiels');
   ok(v.g.includes('05:30 Anki 1') && v.g.includes('09:00 Étudier en avance') && v.g.includes('13:00 Question ouverte ou autre'),
      'les vacances ne gagnent pas : la matinée de travail est là, avec le JJB du lundi (' + v.g.filter(x => /07:20|09:20|11:20/.test(x)).join(' · ') + ')');
-  ok(v.g.includes('07:00 Sport') && v.g.includes('17:00 Projets perso 5') && v.g.includes('21:35 Coucher'),
-     'c\'est la journée sans cours d\'un lundi : salle à 07:00, projets l\'après-midi, coucher 21:35');
+  /* 13 décembre, 05:15 (« minimum 10h par jour ») : jusqu'au 20 janvier, la salle est en pause et l'étude prend les blocs de
+     projets et la soirée jusqu'à 10 h (ETUDE_INTENSIVE) -- 07:20 Anki 2 à la place de la salle, 17:00 « Simulation dentaire »
+     à la place de Projets perso 5 */
+  ok(!v.g.some(x => /Sport|Trajet salle/.test(x)) && v.g.includes('07:20 Anki 2') && v.g.includes('17:00 Simulation dentaire') && v.g.includes('21:35 Coucher'),
+     'c\'est la journée sans cours d\'un lundi, à l\'étude intensive : pas de salle (07:20 Anki 2), l\'après-midi à l\'étude, coucher 21:35 (' + v.g.filter(x => /^0[79]:|^1[5-9]:/.test(x)).join(' · ') + ')');
   ok(!v.g.some(x => /ciblée|Fiches de synthèse|Español/.test(x)), 'ni bloc « ciblé », ni bloc Español (le mois d\'espagnol a fini le vendredi 1er janvier)');
   ok(v.c.proj === 0 && v.c.rev > 0, 'la cible du jour suit cette grille : révision ' + v.c.rev + ' min, projets sans cible (' + v.c.proj + ')');
   await ctx.close();

@@ -87,7 +87,9 @@ console.log('\n== 265) Un jour de TP et les partiels ne créent aucun retard =='
   const avec = await b.fr.evaluate(() => window.__bcCibleGrille('revision_h', '2026-12-14', '2026-12-20'));
   ok(avec < sans, 'la semaine du TP demande moins de révision : ' + avec + ' h au lieu de ' + sans + ' h');
   const prevuTP = await b.fr.evaluate(() => window.__bcPrevu('2026-12-17'));
-  ok(prevuTP.rev < 265 && prevuTP.rev < prevuSans.rev, 'le jour du TP, la grille prévoit moins de révision (' + prevuTP.rev + ' min, contre ' + prevuSans.rev + ' le même jeudi sans TP)');
+  /* 13 décembre, 05:15 : du 13 décembre au 20 janvier, l'étude intensive rend à l'étude la salle, les projets et la soirée
+     (jusqu'à 10 h) -- le jeudi 17 prévoit 445 min sans TP, 327 avec : toujours moins, mais plus sous 265 */
+  ok(prevuTP.rev < 360 && prevuTP.rev < prevuSans.rev, 'le jour du TP, la grille prévoit moins de révision (' + prevuTP.rev + ' min, contre ' + prevuSans.rev + ' le même jeudi sans TP)');
   await b.ctx.close();
   /* Partiels : depuis le 23 septembre, un jour de partiels est un jour SANS COURS. La cible
      ne tombe donc plus a zero cote projets ; elle suit la grille liberee -- la plage du

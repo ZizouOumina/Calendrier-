@@ -791,9 +791,13 @@ def tete(S, jours, lundi=None):
     # 9 décembre, 05:30 : malade -- la première séance revient au jeudi 10 à 07:00
     # 11 décembre : malade le vendredi 11 -- la première séance passe au samedi 12 à 07:00 (premierJourSport)
     # 13 décembre : aucune séance notée le samedi 12 -- la séance de référence glisse au lundi 14 (PREMIERE_SALLE)
-    if club is None: L = ['La salle : ta première séance lundi 14 à 07:00, le haut du corps (la séance de référence ; facultative si tu es encore malade : vingt minutes de marche à la place). Pas de JJB jusqu’au Luxembourg : il reprend le lundi 4 janvier à 10:30 (lundi, mercredi et vendredi ; la licence et janvier au club). La séance du jour est dans l’onglet Sport de la Batcave.']
-    elif lundi == '2026-12-21': L = ['La salle lundi, mardi et jeudi à 07:00 (le haut du corps lundi et jeudi, les jambes aux machines le mardi) ; pas de JJB, il reprend le lundi 4 janvier. Jeudi 24, l’après-midi, le départ pour le Luxembourg. La séance du jour est dans l’onglet Sport de la Batcave.']
-    elif lundi == '2026-12-28': L = ['Au Luxembourg jusqu’au jeudi 31 au matin : pas de salle, pas de JJB. La salle reprend samedi 2 janvier à 07:00 ; le JJB le lundi 4 janvier à 10:30.']
+    # 13 décembre, 05:15 (« minimum 10h par jour ») : la salle en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE dans la
+    # Batcave) -- ses matins vont à l'étude ; la séance de référence passe au jeudi 21 janvier (PREMIERE_SALLE)
+    if club is None: L = ['La salle est en pause du dimanche 13 au mercredi 20 janvier, le dernier examen : ses matins vont à l’étude ; ta séance de référence, le jeudi 21 janvier à 07:00. Pas de JJB jusqu’au Luxembourg : il reprend le lundi 4 janvier à 10:30 (lundi, mercredi et vendredi ; la licence et janvier au club).']
+    elif lundi == '2026-12-21': L = ['Pas de salle (en pause jusqu’au mercredi 20 janvier : les matins vont à l’étude) ni de JJB (il reprend le lundi 4 janvier). Jeudi 24, l’après-midi, le départ pour le Luxembourg.']
+    elif lundi == '2026-12-28': L = ['Au Luxembourg jusqu’au jeudi 31 au matin. La salle reste en pause jusqu’au mercredi 20 janvier ; le JJB reprend le lundi 4 janvier à 10:30.']
+    elif lundi < '2027-01-18': L = ['Pas de salle jusqu’au mercredi 20 janvier, le dernier examen : les matins vont à l’étude ; ' + club + '.']
+    elif lundi == '2027-01-18': L = ['La salle reprend le jeudi 21 janvier à 07:00 : la séance de référence (tes maximums d’abord), puis samedi ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
     else: L = ['La salle lundi, mardi, jeudi et samedi à 07:00 (le haut du corps lundi, jeudi et samedi, les jambes aux machines le mardi) ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
     mardi = next((j for j in S if j['dow'] == 2), None)
     hb = next((b['h'] for b in mardi['blocs'] if b['l'] == 'Temps libre' and 'deuxième session de batch' in b['c']), '19:10') if mardi else '19:10'
@@ -820,7 +824,10 @@ def tete(S, jours, lundi=None):
         # samedi 26 ; la montée par paliers reste partie du samedi 12 (JOUR_1 ne bouge pas).
         # 13 décembre, 04:21 (« les 4 la je les ai deja fait ») : plus aucun rendu dimanche -- Anatomía 7 dès 05:30, puis 8,
         # 9.1, 9.2 et 1.1 ; 59 temas le mercredi 23, les 70 le samedi 26 au matin.
-        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Le rattrapage repart ce dimanche 13 (rien n’est coché samedi), et sa fin ne bouge pas : 1 h 15 par tema, la soirée libre au rattrapage jusqu’au mercredi 23 (sauf le mardi), 59 temas sur 70 le mercredi 23 au soir, et les 70 finis le samedi 26 au matin, au Luxembourg, dans tes blocs d’étude (les lundis 14 et 21, le long bloc boutique de 15:00 va au rattrapage). Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. Dimanche : réveil 05:20 ; Anatomía 7 dès 05:30, puis 8, 9.1, 9.2 et 1.1 : 5 temas finis le soir (tes quatre rendus sont déjà faits) ; 14:30, le batch. L’espagnol est en pause jusqu’au S2 (25 janvier) : tu as choisi de lancer la boutique.')
+        # 13 décembre, 04:43 (« tout les jours je veux reviser de 5h30 a l'heure des cours. minimum 10h par jour ») : des
+        # journées de 10 h, 1 h 30 par tema et 20 à 30 cartes ; 7 temas le dimanche 13, 59 le mercredi 23, les 70 le samedi 26
+        # vers 11:30.
+        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Le rattrapage repart ce dimanche 13, avec des journées d’étude de 10 h (de 05:30 jusqu’aux cours ; 7 h 50 du mardi au jeudi, 6 h le vendredi) : 1 h 30 par tema et 20 à 30 cartes Anki (45 minutes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). 59 temas sur 70 le mercredi 23 au soir, et les 70 finis le samedi 26 vers 11:30, au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. Dimanche : réveil 05:20 ; Anatomía 7 dès 05:30, puis 8, 9.1, 9.2, 1.1, Epidemiología 1 et Biología 1 : 7 temas finis le soir ; 14:30, le batch. L’espagnol est en pause jusqu’au S2 (25 janvier).')
     ev = []   # les evenements de la semaine, dans l'ordre des jours
     for j in S:
         ls = [b['l'] for b in j['blocs']]
@@ -859,7 +866,7 @@ def tete(S, jours, lundi=None):
     communs = list(COMMUNS)
     n_ratt = sum(1 for j in S if any(b['c'].startswith('📚') for b in j['blocs']))
     # 26 novembre : des vacances de Noël au dernier examen, les blocs d'étude disent quelle matière réviser (revisionExamen dans la Batcave)
-    n_exam = sum(1 for j in S if any(b['c'].startswith(('Révision d’examen', 'Annales — ', 'Examen blanc — ')) for b in j['blocs']))
+    n_exam = sum(1 for j in S if any(b['c'].startswith(('Révision d’examen', 'Annales — ', 'Examen blanc — ', 'Première lecture — ', 'Exercices — ', 'Question d’examen — ')) for b in j['blocs']))
     if n_ratt:
         # 30 novembre : la fin du rattrapage se lit dans les jours (elle était écrite « lundi 21 décembre » ; le plan finit le 25)
         dern = max((j for j in S if any(b['c'].startswith('📚') for b in j['blocs'])), key=lambda j: j['iso'])
@@ -868,9 +875,9 @@ def tete(S, jours, lundi=None):
         prem = min((j for j in S if any(b['c'].startswith('📚') for b in j['blocs'])), key=lambda j: j['iso'])
         communs[0] = ('Le rattrapage : chaque bloc d’étude dit quel tema faire, et de quelle heure à quelle heure' + (' ; l’espagnol garde ses blocs.' if espagnol else '.') if n_ratt == len(S)
                       else 'Le rattrapage à partir du ' + date_longue(prem['iso'], prem['dow']) + ' : chaque bloc d’étude dit quel tema faire, et de quelle heure à quelle heure.' if dern['iso'] == S[-1]['iso']
-                      else 'Le rattrapage jusqu’au ' + date_longue(dern['iso'], dern['dow']) + ' : chaque bloc d’étude dit quel tema faire ; ensuite, les blocs d’étude disent quelle matière réviser — l’examen le plus proche d’abord.')
+                      else 'Le rattrapage jusqu’au ' + date_longue(dern['iso'], dern['dow']) + ' : chaque bloc d’étude dit quel tema faire ; ensuite, les blocs d’étude disent quelle matière réviser — l’examen le plus proche, et un ou deux blocs par jour pour les suivants.')
     elif n_exam:
-        communs[0] = 'Les révisions : chaque bloc d’étude dit quelle matière réviser — l’examen le plus proche d’abord' + ('.' if n_exam == len(S) else ' ; après le dernier examen, tu choisis.')
+        communs[0] = 'Les révisions : chaque bloc d’étude dit quelle matière réviser — l’examen le plus proche, et un ou deux blocs par jour pour les suivants' + ('.' if n_exam == len(S) else ' ; après le dernier examen, tu choisis.')
     return {'cle': lundi, 'titre': titre, 'sous': sous, 'tete': L + communs, 'jours': jours}
 
 # ---------- les deux premieres semaines, telles qu'elles existent ----------
@@ -912,11 +919,11 @@ def vers_batcave(data, sig):
 
 JOUR_1 = '2026-12-12'            # le DÉPART : debutCrescendo() dans la Batcave, le samedi 12 décembre (11 décembre, 10:06 : rien coché le jeudi 10, malade le vendredi 11 -- une journée de repos sans grille ; avant, le jeudi 10 : 9 décembre, 05:30 : « on commence tout jeudi, en fait je suis encore trop trop trop malade, je suis cloué au lit » -- le mercredi 9, une journée de repos sans grille ; 8 décembre, 21:05 : « on commence tout demain » -- la montée repart, le jour 1 du programme, PROGRAMME_DEBUT, reste le mercredi 2 ; avant : le mercredi 9, le samedi 5 (4 décembre), le mercredi 2 (30 novembre, de nouveau VERROUILLÉ), le samedi 28, le mardi 24, le vendredi 20, le jeudi 19, le lundi 16 novembre)
 NUIT_BLANCHE = None             # 9 décembre, 05:30 : le départ passe au jeudi 10, après une nuit de sommeil (malade, au lit) -- plus de nuit blanche ; avant, le mercredi 9 : le départ suit une nuit sans sommeil (son recalage, « je veux le faire plus rapidement ») : ce jour-là, pas de sieste, pas de tatami, au lit à 21:00 (CONSIGNES_DATEES dans la Batcave)
-PREMIERE_SALLE = '2026-12-14'    # premierJourSport dans la Batcave : le lundi 14 à 07:00, la séance de référence (13 décembre, 03:46 : aucune séance notée le samedi 12, rien de coché -- la Batcave la fait glisser au lundi 14, le guide la suit ; avant, le samedi 12 à 07:00 : 11 décembre : malade le 11, rien le 10 ; avant, le jeudi 10 à 07:00 : 9 décembre, 05:30 : malade, la séance du mercredi 9 n'a pas lieu ; SEANCES_DATEES vide ; avant : le mercredi 9 dans le créneau du JJB, le jeudi 10) (aucune séance faite avant : elle glisse à la première séance ; avant : le samedi 5, le jeudi 3)
+PREMIERE_SALLE = '2027-01-21'    # 13 décembre, 05:15 : la salle en pause jusqu'au 20 janvier (ETUDE_INTENSIVE) -- la première séance après la pause, le jeudi 21 janvier, porte la référence (premierJourSport cherche maintenant au-delà de sept jours) ; avant : premierJourSport dans la Batcave : le lundi 14 à 07:00, la séance de référence (13 décembre, 03:46 : aucune séance notée le samedi 12, rien de coché -- la Batcave la fait glisser au lundi 14, le guide la suit ; avant, le samedi 12 à 07:00 : 11 décembre : malade le 11, rien le 10 ; avant, le jeudi 10 à 07:00 : 9 décembre, 05:30 : malade, la séance du mercredi 9 n'a pas lieu ; SEANCES_DATEES vide ; avant : le mercredi 9 dans le créneau du JJB, le jeudi 10) (aucune séance faite avant : elle glisse à la première séance ; avant : le samedi 5, le jeudi 3)
 LUX = ('2026-12-24', '2026-12-31')  # 9 décembre, 00:35 : le Luxembourg, du départ (le jeudi 24, l'après-midi) au retour (le jeudi 31, le matin) -- SEJOUR_LUX dans la Batcave
 ETUDE_PLEINE_DES = '2026-12-12'  # 9 décembre, 00:35 : l'étude en entier (la Batcave : ETUDE_PLEINE_DES) -- 05:30 : malade, dès le jeudi 10 ; 11 décembre : malade, dès le samedi 12
 PREMIER_JJB = '2027-01-04'       # le premier tatami depuis la pause : le lundi 4 janvier (le 9 décembre à 00:35, il coupe le JJB jusqu'au Luxembourg pour garder 100 € : COMBAT_PAUSE_3 dans la Batcave) ; la licence et le mois se paient au club ce jour-là
-RETESTS = ('2027-01-04',)        # datesRetest() dans la Batcave, dans les dates du guide : le lundi de la semaine 5 de muscu (8 décembre : la semaine 1 est celle du jeudi 10, la première séance -- le retest passe du lundi 28 décembre au lundi 4 janvier ; les suivants, 8 février et 15 mars, sont hors du guide)
+RETESTS = ()                     # 13 décembre, 05:15 : la première séance au jeudi 21 janvier -- les retests aux lundis 15 février, 22 mars et 26 avril, tous hors du guide ; avant : datesRetest() dans la Batcave, dans les dates du guide : le lundi de la semaine 5 de muscu (8 décembre : la semaine 1 est celle du jeudi 10, la première séance -- le retest passe du lundi 28 décembre au lundi 4 janvier ; les suivants, 8 février et 15 mars, sont hors du guide)
 RATTRAPAGE_PHOTOS = '2026-12-13' # le premier dimanche de la montée repartie le jeudi 10 : les photos du point de départ, si celles du 6 n'ont pas été prises
 PREMIERES_PHOTOS = '2026-12-06'  # ANCRE_DIMANCHE : le premier dimanche du programme (30 novembre : le 6 decembre, ancre-dimanche-v7)
 # 17 novembre, le tri (sa décision) : la marche (les pas ne se notent plus) et la revue du jour (la clôture la fait) sortent

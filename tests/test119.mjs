@@ -168,11 +168,15 @@ console.log('\n== 6) Le rideau de douche à la machine, un dimanche sur quatre d
     const vaut = iso => window.__bcHabitsDuJour(new Date(iso + 'T00:00:00').getDay(), iso).some(h => h.id === 'core-rideau-douche');
     const menage = iso => (window.__bcRappels(iso).filter(b => /Ménage/.test(b.titre))[0] || {}).description || '';
     return { j: ['2026-11-15','2026-11-22','2026-12-06','2026-12-13','2027-01-10','2027-02-07'].map(vaut),
-             m13: menage('2026-12-13'), m6: menage('2026-12-06'),
+             m13: menage('2026-12-13'), m10: menage('2027-01-10'), m6: menage('2026-12-06'),
              stock: JSON.parse(localStorage.getItem('batcave-habits') || '[]').filter(h => h.id === 'core-rideau-douche').length };
   });
-  ok(JSON.stringify(r.j) === JSON.stringify([false, false, false, true, true, true]), 'dû les 13 décembre, 10 janvier, 7 février — pas avant (' + r.j.join(', ') + ')');
-  ok(/^D'abord le rideau de douche à la machine/.test(r.m13) && !/rideau/.test(r.m6), 'ces dimanches-là, le ménage commence par le rideau ; les autres, rien ne change');
+  /* 13 décembre, 05:25 : du 13 au 23 décembre, les cases du ménage sont en pause (menageEnPause, les journées de 10 h) --
+     le rideau du dimanche 13 saute ; le suivant est le 10 janvier, puis le 7 février */
+  ok(JSON.stringify(r.j) === JSON.stringify([false, false, false, false, true, true]), 'dû les 10 janvier et 7 février — pas avant, ni le 13 décembre (le ménage en pause) (' + r.j.join(', ') + ')');
+  /* 13 décembre, 05:15 : du 13 au 23 décembre, le ménage du dimanche va à l'étude (MENAGE_INTENSIF) -- le 13, pas de bloc
+     « Ménage » ; le dimanche 10 janvier, le ménage revient et commence par le rideau */
+  ok(r.m13 === '' && /^D'abord le rideau de douche à la machine/.test(r.m10) && !/rideau/.test(r.m6), 'ces dimanches-là, le ménage commence par le rideau (le 10 janvier ; le 13 décembre, le ménage est à l\'étude) ; les autres, rien ne change (' + r.m10.slice(0, 50) + ')');
   ok(r.stock === 1, 'une seule fois dans le stockage (' + r.stock + ')');
   await ctx.close();
 }
@@ -196,7 +200,8 @@ console.log('\n== 7) Le premier libellé du rideau, trop long au téléphone, es
     const { ctx, fr } = await ouvrir('2026-11-14T21:00:00+01:00', local);
     const r = await fr.evaluate(() => ({
       stock: JSON.parse(localStorage.getItem('batcave-habits') || '[]').filter(h => h.id === 'core-rideau-douche').map(h => h.label)[0],
-      ecran: window.__bcHabitsDuJour(0, '2026-12-13').filter(h => h.id === 'core-rideau-douche').map(h => h.label)[0] }));
+      /* 13 décembre, 05:25 : le dimanche 13, le ménage est en pause (menageEnPause) -- le libellé se lit le 10 janvier */
+      ecran: window.__bcHabitsDuJour(0, '2027-01-10').filter(h => h.id === 'core-rideau-douche').map(h => h.label)[0] }));
     await ctx.close(); return r;
   };
   const a = await lu(avec(LONG));
@@ -220,21 +225,23 @@ console.log('\n== 8) L\'entretien des machines (v14) : le robot, l\'aspirateur-s
     const ran = iso => window.__bcConsigne('Rangement des courses', 6, iso, '15:30');
     return { ids, semaine: jours('core-entretien-semaine', dims).length, mois: jours('core-entretien-mois', dims), machine: jours('core-machine-filtre', dims),
              detartrage: jours('core-detartrage', dims), frigo: jours('core-frigo', ['2026-11-21','2026-11-28','2026-12-05','2026-12-26','2027-01-02']),
-             m22: men('2026-11-22'), m29: men('2026-11-29'), m06: men('2026-12-06'), m13: men('2026-12-13'), r28: ran('2026-11-28'), r21: ran('2026-11-21') };
+             m22: men('2026-11-22'), m29: men('2026-11-29'), m06: men('2026-12-06'), m10: men('2027-01-10'), r28: ran('2026-11-28'), r21: ran('2026-11-21') };
   });
   ok(['core-lit','core-entretien-semaine','core-entretien-mois','core-machine-filtre','core-detartrage','core-frigo'].every(i => r.ids.includes(i)) && r.ids.length === 6,
      'cinq cases ajoutées à une Batcave existante, sans toucher au reste (' + r.ids.join(', ') + ')');
   /* 9 décembre : du 24 au 31, il est au Luxembourg -- le dimanche 27 n'a pas de ménage ; la tâche du mois et le frigo du
      samedi 26 reviennent la semaine du retour (le 3 janvier, le 2), sans sauter un cycle */
-  ok(r.semaine === 7, 'l\'entretien du robot et de l\'aspirateur, chaque dimanche, sauf le 27 décembre au Luxembourg (' + r.semaine + '/8)');
-  ok(r.mois.join() === '2026-11-29,2027-01-03' && r.machine.join() === '2026-12-06,2027-01-03' && r.detartrage.join() === '2026-12-13,2027-01-10',
+  /* 13 décembre, 05:25 : du 13 au 23 décembre, le ménage du dimanche va à l'étude et ses cases sont en pause
+     (menageEnPause) -- l'entretien du robot saute les 13 et 20 ; le détartrage du 13 saute aussi, le suivant est le 10 janvier */
+  ok(r.semaine === 5, 'l\'entretien du robot et de l\'aspirateur, chaque dimanche, sauf les 13 et 20 décembre (le ménage en pause) et le 27 au Luxembourg (' + r.semaine + '/8)');
+  ok(r.mois.join() === '2026-11-29,2027-01-03' && r.machine.join() === '2026-12-06,2027-01-03' && r.detartrage.join() === '2027-01-10',
      'les tâches du mois, chacune son dimanche : ' + r.mois.join(' ') + ' · ' + r.machine.join(' ') + ' · ' + r.detartrage.join(' '));
   ok(r.frigo.join() === '2026-11-28,2027-01-02', 'le frigo, le samedi des courses toutes les quatre semaines (celui du 26 décembre, au Luxembourg, revient le 2 janvier) : ' + r.frigo.join(' '));
   ok(/brosses démêlées/.test(r.m22) && /réservoir d'eau sale vidé et rincé/.test(r.m22) && !/entretien du mois/.test(r.m22) && /bonde de la douche/.test(r.m22) && /éponge/.test(r.m22),
      'le ménage de chaque dimanche : le robot, l\'aspirateur-serpillière, la bonde, l\'éponge');
   ok(/entretien du mois/.test(r.m29) && /contacts de charge/.test(r.m29) && /lave-vaisselle/.test(r.m29), 'le 29 novembre : l\'entretien du mois (capteurs, contacts, roue, lave-vaisselle)');
-  ok(/machine à laver : le petit filtre/.test(r.m06) && !/machine à laver/.test(r.m13) && /détartrage/.test(r.m13) && !/détartrage/.test(r.m06),
-     'le 6 décembre la machine à laver, le 13 le détartrage (le dimanche du rideau)');
+  ok(/machine à laver : le petit filtre/.test(r.m06) && !/machine à laver/.test(r.m10) && /détartrage/.test(r.m10) && !/détartrage/.test(r.m06),
+     'le 6 décembre la machine à laver, le 10 janvier le détartrage (le dimanche du rideau)');
   ok(/^D'abord le frigo/.test(r.r28) && !/^D'abord le frigo/.test(r.r21), 'le samedi du frigo, le rangement commence par lui ; les autres samedis, non');
   await ctx.close();
 }

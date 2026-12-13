@@ -53,6 +53,10 @@ function tombe(h, iso){
   /* 9 décembre, 00:35, « je rentre au Luxembourg le 24 », « je reviens le 31 au matin » : du 25 au 30, il est chez sa famille --
      les cases de l'appartement et « Nouvelles à la famille » ne tombent pas (la règle, réécrite ici à part) */
   if (['core-menage', 'core-draps', 'core-entretien-semaine', 'core-entretien-mois', 'core-frigo', 'core-robot-filtre', 'core-famille'].includes(h.id) && iso > '2026-12-24' && iso < '2026-12-31') return false;
+  /* 13 décembre, 05:25 : du 13 au 23 décembre, le ménage du dimanche va à l'étude (les journées de 10 h) -- sa case ne tombe
+     pas, ni celles qui se font pendant lui (REGROUPES, plus bas : le rideau, le détartrage, le robot…) ; les draps restent.
+     Celles d'un cycle reviennent à leur date suivante, sans report (la règle, réécrite ici à part) */
+  if ((h.id === 'core-menage' || REGROUPES['core-menage'].includes(h.id)) && iso >= '2026-12-13' && iso <= '2026-12-23') return false;
   const n = h.cycleSemaines > 1 ? h.cycleSemaines : (h.quinzaine ? 2 : 0);
   if (n < 2) return true;
   const a = h.ancre || (h.quinzaine ? '2026-10-04' : '2026-11-28');   /* PROGRAMME_DEBUT, le jour 1 (26 novembre : le samedi 28, verrouille) */

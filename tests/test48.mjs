@@ -121,8 +121,13 @@ console.log('\n== 112) Semis : un seul palier, le mois ==');
      11 decembre : encore malade, « si je commence demain » -- le jeudi 10 (rien de fait) passe avant le palier 1 et le
      vendredi 11 n'a plus de grille : leurs 256 et 290 min sortent ; le rattrapage, fini le samedi 26, prend aussi l'heure
      de « Projets perso 3 » les 24 et 25 (55 min chacun) : 7 477 - 546 + 110 = 7 041 min (du 12 au 31 : 369, 408, 417,
-     331…), x 0,89 = 104,4 h. */
-  ok(m9 && Math.abs(m9.cible - 104.4) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (soirées du rattrapage et Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 104,4 h (' + (m9 && m9.cible) + ')');
+     331…), x 0,89 = 104,4 h.
+     13 decembre, 04:43 (« minimum 10h par jour ») : les journees de 10 h jusqu'au 20 janvier (etudeIntensive) -- du dimanche
+     13 au jeudi 31, le creneau de la salle, les blocs de projets, le menage du dimanche et la soiree libre vont a l'etude
+     jusqu'a 600 min par jour (hors Luxembourg, hors batch du mardi) : environ 9 525 min, x 0,89 = 141,3 h.
+     13 decembre, 05:55 : au Luxembourg, le lundi 28, le creneau de la salle redevient un bloc d'etude (06:40, « Cartes
+     d'erreurs de la semaine ») au lieu d'allonger Anki 1 jusqu'a 08:15 -- la cible du jour passe de 582 a 589 min : 141,5 h. */
+  ok(m9 && Math.abs(m9.cible - 141.5) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le 13, Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 141,5 h (' + (m9 && m9.cible) + ')');
   ok(m9 && m9.auto === true, 'la cible est marquée automatique : elle suivra la grille');
   ok(!o.liste.some(x => /exo:|snus|eau_moy|depenses_var/.test(x.metrique)),
      'ni niveaux, ni snus, ni eau, ni dépenses : ils ne sont plus semés du tout');
@@ -251,13 +256,22 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
   const m15 = await ouvrir('2026-12-15T10:00:00+01:00', Object.assign({ 'batcave-sessions': sessions }, journaux));
   await aller(m15.fr, m15.page, 'objectifs');
   const sport15 = await ligne(m15.fr, 'Séances');
-  ok(sport15 && /réel 0,0 séances/.test(sport15.txt) && /attendu 0,0 séances/.test(sport15.txt) && !/retard/.test(sport15.led), 'Séances de sport : le mardi 15 à 10:00, la séance du jour compte à 21:00 : rien d\'attendu, pas de retard (' + (sport15 && sport15.txt.slice(0, 70)) + ')');
+  ok(sport15 && /réel 0,0 séances/.test(sport15.txt) && /attendu 0,0 séances/.test(sport15.txt) && !/retard/.test(sport15.led), 'Séances de sport : le mardi 15 à 10:00 (la salle en pause depuis le 13) : rien d\'attendu, pas de retard (' + (sport15 && sport15.txt.slice(0, 70)) + ')');
   await m15.ctx.close();
   const m16 = await ouvrir('2026-12-16T10:00:00+01:00', Object.assign({ 'batcave-sessions': sessions }, journaux));
   await aller(m16.fr, m16.page, 'objectifs');
   const sport16 = await ligne(m16.fr, 'Séances');
-  ok(sport16 && /réel 0,0 séances/.test(sport16.txt) && /attendu 0,8 séances/.test(sport16.txt) && /retard/.test(sport16.led), 'Séances de sport : la séance du mardi 15 est passée, zéro faite le mercredi 16 au matin → en retard (' + (sport16 && sport16.txt.slice(0, 70)) + ')');
+  /* 13 decembre, 05:40 : la salle est en pause du 13 decembre au 20 janvier (ETUDE_INTENSIVE) -- le mardi 15 n'a plus de
+     seance : le mercredi 16, rien d'attendu, pas de retard. Le vrai retard se lit le vendredi 22 janvier a 10:00 : la seance
+     de reference du jeudi 21 est passee, zero faite. */
+  ok(sport16 && /réel 0,0 séances/.test(sport16.txt) && /attendu 0,0 séances/.test(sport16.txt) && !/retard/.test(sport16.led), 'Séances de sport : la salle en pause, le mercredi 16 au matin rien n\'est attendu, pas de retard (' + (sport16 && sport16.txt.slice(0, 70)) + ')');
   await m16.ctx.close();
+  const m22 = await ouvrir('2027-01-22T10:00:00+01:00', Object.assign({ 'batcave-sessions': sessions }, journaux));
+  await aller(m22.fr, m22.page, 'objectifs');
+  const sport22 = await ligne(m22.fr, 'Séances');
+  console.log('      ' + (sport22 && sport22.txt) + ' · ' + (sport22 && sport22.led));
+  ok(sport22 && /réel 0,0 séances/.test(sport22.txt) && /attendu 0,[1-9] séances/.test(sport22.txt) && /retard/.test(sport22.led), 'Séances de sport : la séance du jeudi 21 janvier est passée, zéro faite le vendredi 22 au matin → en retard (' + (sport22 && sport22.txt.slice(0, 70)) + ')');
+  await m22.ctx.close();
 }
 
 console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
@@ -275,8 +289,9 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
      8 decembre au soir, le sprint : 44 x 1 376 / 7 546 = 8,0 h
      9 decembre, 05:30 : malade, le depart au jeudi 10 -- 44 x 1 107 / 7 477 = 6,5 h
      11 decembre : encore malade, le depart au samedi 12 -- 44 x 561 / 7 041 = 3,5 h
-     13 decembre : le rattrapage repart du dimanche 13 (le samedi 12 sans tema) -- 3,0 h */
-  ok(rev && /attendu 3,0 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 3,0 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
+     13 decembre : le rattrapage repart du dimanche 13 (le samedi 12 sans tema) -- 3,0 h
+     13 decembre, 04:43 : les journees de 10 h -- le mois prevoit plus, la part ecoulee baisse : 2,2 h */
+  ok(rev && /attendu 2,2 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 2,2 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());

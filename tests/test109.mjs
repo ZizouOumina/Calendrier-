@@ -94,9 +94,12 @@ console.log('\n== 402) Le plan de secours en texte ==');
   /* 30 octobre : la salle ouvre a 07:00 -- Anki 1 au reveil, le trajet, la seance a 07:00. */
   /* 8 décembre au soir, le sprint : pas de JJB du 10 décembre au 3 janvier -- le lundi 14 n'est plus un jour de combat ;
      la grille combat se relit le lundi 4 janvier, le premier tatami. */
-  ok(/LUNDI 14 déc\.\n  05:30  Anki 1\n  06:40  Trajet salle\n  07:00  Sport\n/.test(t) && !/🥋 JJB/.test(t.split('MARDI')[0]), 'lundi 14 : la grille du sprint, ligne par ligne, sans JJB');
+  /* 13 décembre, 05:15 : la salle est en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le créneau de la salle
+     devient de l'étude à 07:20 ; ni sport ni JJB le lundi 14. */
+  ok(/LUNDI 14 déc\.\n  05:30  Anki 1\n  06:30  Douche \+ préparation\n  06:45  Petit-déjeuner \+ Coran \(1 page\)\n  07:20  Anki 2\n/.test(t) && !/🥋 JJB|Trajet salle|  Sport\n/.test(t.split('MARDI')[0]), 'lundi 14 : la grille du sprint, ligne par ligne, sans salle ni JJB');
   const t4 = await fr.evaluate(() => window.__bcPlanTexte('2027-01-04'));
-  ok(/LUNDI 04 janv\. — sans cours — combat\n  05:30  Anki 1\n  06:40  Trajet salle\n  07:00  Sport\n/.test(t4) && /  10:30  🥋 JJB\n/.test(t4), 'lundi 4 janvier : la grille combat, ligne par ligne');
+  /* 13 décembre, 05:15 : le lundi 4 janvier garde le tatami à 10:30, mais plus la salle (en pause jusqu'au 20 janvier). */
+  ok(/LUNDI 04 janv\. — sans cours — combat\n  05:30  Anki 1\n  06:30  Douche \+ préparation\n  06:45  Petit-déjeuner \+ Coran \(1 page\)\n  07:20  Anki 2\n/.test(t4) && /  10:20  Trajet club\n  10:30  🥋 JJB\n/.test(t4) && !/Trajet salle/.test(t4.split('MARDI')[0]), 'lundi 4 janvier : la grille combat, ligne par ligne (le tatami, sans la salle)');
   ok(/MARDI 15 déc\.\n[\s\S]*  18:00  Dîner[\s\S]*  21:35  Coucher/.test(t) && !/Piscine/.test(t) && !/MARDI 15 déc\. — combat/.test(t) && !/Muay Thai/.test(t), 'mardi : plus de Muay Thai ni de piscine (30 octobre), dîner 18:00, coucher 21:35 comme les autres jours');
   ok(/DIMANCHE 20 déc\.\n/.test(t) && !/DIMANCHE 20 déc\. — combat/.test(t), 'dimanche : pas de combat');
   const t0 = await fr.evaluate(() => window.__bcPlanTexte('2026-09-28'));

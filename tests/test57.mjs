@@ -94,7 +94,9 @@ console.log('\n== 210) Deux semaines à ~50 % : la proposition apparaît dans le
      21 octobre : la piscine du mardi (17:30) -- « Clore le cours » passe a 19:30 et dure vingt
      minutes, au lieu des quarante de 18:30 a 19:10 : 5 h 40.
      30 octobre : la salle a 07:00 et plus de piscine -- 5 h 31 (comme le mardi du bloc 212). */
-  ok(/\/ 5 h 31/.test(temps), 'avant : cible du jour 5 h 31 de révision (' + temps.slice(0, 40) + ')');
+  /* 13 décembre, 05:15 (« minimum 10h par jour ») : jusqu'au 20 janvier, la salle en pause donne son créneau à l'étude (07:20,
+     1 h 40) et les blocs de la boutique aussi, jusqu'à 10 h ; le mardi soir reste au batch -- 7 h 45 le mardi 22. */
+  ok(/\/ 7 h 45/.test(temps), 'avant : cible du jour 7 h 45 de révision, à l\'étude intensive (' + temps.slice(0, 40) + ')');
   const objAvant = await fr.evaluate(() => { document.querySelector('.nav-btn[data-page="objectifs"]').click(); const r = [...document.querySelectorAll('#obj-liste .obj-row')].find(x => /^Révision/.test(x.innerText)); return r ? r.innerText.replace(/\s+/g,' ') : ''; });
   const attenduAvant = Number((objAvant.match(/attendu ([\d,]+)/) || ['', '0'])[1].replace(',', '.'));
   await fr.evaluate(() => document.querySelector('.nav-btn[data-page="dashboard"]').click());
@@ -104,7 +106,7 @@ console.log('\n== 210) Deux semaines à ~50 % : la proposition apparaît dans le
   /* 8 decembre : la montee repart le mercredi 9 -- acceptee le mardi 22, la reduction court quatorze jours, jusqu'au lundi 4 janvier */
   ok(ch && ch.facteur === 0.8 && ch.depuis === '2026-12-22' && ch.jusqua === '2027-01-04', 'charge réduite de 20 % pendant deux semaines, du 22 déc. au 4 janv. (' + JSON.stringify(ch) + ')');
   const temps2 = await texte(fr, '#dash-temps');
-  ok(/\/ 4 h 2[45]/.test(temps2), 'après : cible du jour réduite de 20 % (≈ 4 h 25 au lieu de 5 h 31) (' + temps2.slice(0, 50) + ')');
+  ok(/\/ 6 h 1[12]/.test(temps2), 'après : cible du jour réduite de 20 % (≈ 6 h 12 au lieu de 7 h 45) (' + temps2.slice(0, 50) + ')');
   const sem = await texte(fr, '#dash-semaine');
   ok(/Charge réduite de 20 % jusqu'au 04 janv\./.test(sem), 'la note de la semaine le dit : ' + sem.slice(0, 60));
   const objApres = await fr.evaluate(() => { document.querySelector('.nav-btn[data-page="objectifs"]').click(); const r = [...document.querySelectorAll('#obj-liste .obj-row')].find(x => /^Révision/.test(x.innerText)); return r ? r.innerText.replace(/\s+/g,' ') : ''; });
@@ -123,7 +125,7 @@ console.log('\n== 211) Refuser : plus proposé cette semaine ; sans aucune sessi
   /* 8 decembre : la montee repart le mercredi 9 -- refusee le mardi 22, la proposition est ecartee pour la semaine du lundi 21 */
   ok(ch && ch.refus === '2026-12-21', 'le refus est noté pour la semaine du 21 déc. (' + JSON.stringify(ch) + ')');
   ok(!/réduire la cible du jour/.test(await texte(fr, '#dash-plan')), 'et la proposition disparaît');
-  ok(/\/ 5 h 31/.test(await texte(fr, '#dash-temps')), 'la cible reste à 5 h 31');
+  ok(/\/ 7 h 45/.test(await texte(fr, '#dash-temps')), 'la cible reste à 7 h 45');
   await ctx.close();
   const o = await ouvrir(MARDI29);
   ok(!/réduire la cible du jour/.test(await texte(o.fr, '#dash-plan')), 'sans aucune session les deux semaines précédentes : pas de proposition (non-usage ≠ infidélité)');
@@ -138,7 +140,7 @@ console.log('\n== 212) La réduction se termine toute seule ==');
   const { ctx, fr } = await ouvrir('2026-12-22T10:00:00+01:00', {'batcave-charge': {facteur:0.8, depuis:'2026-12-08', jusqua:'2026-12-21', motif:'test'}});
   /* 30 octobre : la salle a 07:00 -- le mardi 10 novembre perd la demi-heure du trajet (5 h 40 -> 5 h 11). */
   /* 30 octobre : plus de piscine -- « Clore le cours » du mardi reprend ses quarante minutes (5 h 11 -> 5 h 31). */
-  ok(/\/ 5 h 31/.test(await texte(fr, '#dash-temps')), 'le 22 décembre, la veille passée : cible de nouveau pleine, 5 h 31 (salle à 07:00, plus de piscine)');
+  ok(/\/ 7 h 45/.test(await texte(fr, '#dash-temps')), 'le 22 décembre, la veille passée : cible de nouveau pleine, 7 h 45 (la salle en pause, son créneau à l\'étude)');
   ok(!/Charge réduite/.test(await texte(fr, '#dash-semaine')), 'plus de mention de charge réduite');
   await ctx.close();
 }

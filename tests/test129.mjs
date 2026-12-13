@@ -136,12 +136,14 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
      l'étude du jour compte, 6 h 48 au minuteur, 4 temas finis (Anatomía 7, 8, 9.1 et 9.2) ; la fin reste le samedi 26.
      13 décembre, 04:21 (« les 4 la je les ai deja fait ») : l'actividad 5, la génétique, le simulacro, le cuestionario 4 et
      l'actividad 3 sont faits -- le premier bloc ouvre sur Anatomía 7 ; 5 temas finis le soir (Anatomía 7 à 9.2 et 1.1) */
-  const anki10 = await C(fr, 'Projets perso matinal', '2026-12-13', '05:30');
+  /* 13 décembre, 04:43 (« minimum 10h par jour ») : le bloc de 05:30 s'appelle « Approfondir » (etudeIntensive), 1 h 30 par
+     tema, 7 temas finis le soir (Anatomía 7 à 9.2, 1.1, Epidemiología 1, Biología 1), 9 h 33 au minuteur */
+  const anki10 = await C(fr, 'Approfondir', '2026-12-13', '05:30');
   /* 9 décembre, le sprint : toute l'étude compte dès le 9, 1 h 15 par tema -- 16 jours, le dernier le jeudi 24 au matin
      9 décembre, 02:00 : le bloc de 13:00 sort de la grille du 9 (le batch déborde), son heure passe au jeudi 10 à 07:00 --
      3 h 36 au minuteur le 9 (au lieu de 4 h 31), toujours 3 temas finis */
-  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 14 : 5 temas finis aujourd’hui, 6 h 48 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg\. Le rattrapage repart ce matin, avec Anatomía 7\./.test(anki10) && /05:30 → 06:30 : Anatomía 7 · Sistema muscular/.test(anki10) && !/Actividad 5|génétique/.test(anki10) && !/plancher|Bonus/.test(anki10),
-     'le rattrapage repart le dimanche 13, jour 1 sur 14 : Anatomía 7 dès 05:30 (les quatre rendus sont faits), 5 temas finis le soir, et toute l\'étude du jour compte (6 h 48)');
+  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 14 : 7 temas finis aujourd’hui, 9 h 33 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le samedi 26 décembre, au Luxembourg\. Le rattrapage repart ce matin, avec Anatomía 7\./.test(anki10) && /05:30 → 06:30 : Anatomía 7 · Sistema muscular/.test(anki10) && !/Actividad 5|génétique/.test(anki10) && !/plancher|Bonus/.test(anki10),
+     'le rattrapage repart le dimanche 13, jour 1 sur 14 : Anatomía 7 dès 05:30 (les quatre rendus sont faits), 7 temas finis le soir, et toute l\'étude du jour compte (9 h 33)');
   await ctx.close();
 }
 
@@ -167,11 +169,13 @@ console.log('\n== 4) La séance de référence, le demi-volume, les retests ==')
   /* 9 décembre, 05:30 : malade -- le jeudi 10 redevient un jour de salle : le départ à 06:40, la séance de référence à
      07:00 ; le créneau « Lire » de 07:00 (l'heure du batch du mercredi 9) n'existe plus */
   const g10 = await G(fr, '2026-12-12'), t10 = await C(fr, 'Trajet salle', '2026-12-12', '06:40'), s10 = await C(fr, 'Sport', '2026-12-12', '07:00');
-  const s12 = await C(fr, 'Sport', '2026-12-14', '07:00'), s14 = await C(fr, 'Sport', '2026-12-15', '07:00');
+  /* 13 décembre, 05:15 : la salle est en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le lundi 14 et le mardi
+     15 n'ont plus de séance */
+  const g14 = await G(fr, '2026-12-14'), g15 = await G(fr, '2026-12-15');
   ok(g10.includes('Trajet salle') && g10.includes('Sport') && /^Départ 06:40/.test(t10) && /^Palier 1 sur 4 : jusqu’au 14 déc\., la séance est facultative/.test(s10) && /Séance de référence : après l'échauffement, tes maximums/.test(s10),
      'samedi 12 : la salle à 07:00, la séance de référence, facultative au palier 1');
-  ok(!/Séance de référence/.test(s12) && /^Palier 1 sur 4 : jusqu’au 14 déc\., la séance est facultative/.test(s12) && /^La salle à 07:00/.test(s14),
-     'lundi 14 (palier 1) : facultative, sans référence ; mardi 15 (palier 2) : la séance ordinaire');
+  ok(![...g14, ...g15].some(l => l === 'Sport' || l === 'Trajet salle'),
+     'lundi 14 et mardi 15 : pas de salle (en pause jusqu\'au 20 janvier)');
   const f = await fr.evaluate(() => [window.__bcFacteurTours('2026-12-12'), window.__bcFacteurTours('2026-12-25'), window.__bcFacteurTours('2026-12-26')]);
   ok(f.join(' ') === '0.5 0.5 1', 'la moitié des tours du samedi 12 au vendredi 25, le programme entier dès le samedi 26 (' + f.join(' ') + ')');
   /* 8 décembre : la montée repart le mercredi 9 -- la semaine du jeudi 10 (celle du lundi 7) est la première : la semaine
@@ -192,7 +196,9 @@ console.log('\n== 5) Le mois d\'espagnol, l\'e-commerce, l\'épreuve ==');
   /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 (repris au S2) -- ses blocs vont à la boutique dès le mercredi 9 */
   ok(await es('2026-12-02') > 0 && await es('2026-12-08') > 0 && await es('2026-12-09') === 0 && await es('2027-01-01') === 0, 'des blocs Español du mercredi 2 au mardi 8 décembre, plus aucun dès le mercredi 9');
   /* 9 décembre, 05:30 : malade -- le mercredi 9 n'a plus de grille : la boutique part du jeudi 10 */
-  ok((await G(fr, '2026-12-09')).length === 0 && await pr('2026-12-10') > 0 && await es('2027-01-02') === 0 && await pr('2027-01-02') > 0, 'dès le jeudi 10, les projets (la boutique) -- le mercredi 9, malade, n\'a pas de grille ; le samedi 2 janvier aussi');
+  /* 13 décembre, 04:43 : du 13 décembre au 20 janvier, les blocs de projets vont à l'étude (etudeIntensive) -- le samedi 2
+     janvier n'en a plus ; ils reviennent le samedi 23 */
+  ok((await G(fr, '2026-12-09')).length === 0 && await pr('2026-12-10') > 0 && await es('2027-01-02') === 0 && await pr('2027-01-02') === 0 && await pr('2027-01-23') > 0, 'dès le jeudi 10, les projets (la boutique) -- le mercredi 9, malade, n\'a pas de grille ; le samedi 2 janvier, de l\'étude ; le samedi 23, les projets reviennent');
   const p = await fr.evaluate(() => window.__bcEpreuve().map(x => x.date));
   /* 8 décembre : la montée repart le mercredi 9 -- le dimanche 6 n'a pas eu lieu : l'épreuve part du départ de la montée
      (epreuveDimanches), le diagnostic le dimanche 13, puis les 20 et 27

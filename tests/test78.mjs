@@ -35,7 +35,9 @@ console.log('\n== 1) Le réacteur et la cellule disent la même chose : projets 
 /* 24 novembre : le mois va jusqu'au mercredi 23 decembre -- le lundi sans phase est le 28 */
 /* 30 novembre : jour 1 au mercredi 2 decembre, le mois va jusqu'au vendredi 1er janvier -- le premier lundi sans phase est
    le 4 janvier (les vacances : les blocs de projets de la journee sans cours) */
-for(const [d, desc] of [['2027-01-04','regime combat, projets perso au programme'],
+/* 13 décembre, 05:15 : du 13 décembre au 20 janvier, l'étude prend les blocs de projets (ETUDE_INTENSIVE) -- le jour du
+   régime combat avec ses projets est le jeudi 21 janvier, après le dernier examen */
+for(const [d, desc] of [['2027-01-21','regime combat, projets perso au programme'],
                         ['2027-02-15','semestre 2']]){
   const {ctx, fr} = await ouvrir({'batcave-sessions':[es(d,60)]}, d+'T21:00:00+02:00');
   const l = await legend(fr), t = await temps(fr);
@@ -97,10 +99,10 @@ console.log('\n== 3) Sans bloc de projets dans la journée, la cellule dit pourq
   await ctx.close();
 }
 {
-  const {ctx, fr} = await ouvrir({}, '2027-01-04T09:00:00+01:00');   /* 30 novembre : le mois repris finit le vendredi 1er janvier, le premier lundi apres lui est le 4 ; 24 novembre : le mois repris finit le mercredi 23 decembre ; 18 novembre : le mois repris finit le vendredi 18 decembre ; la phase Español finit le 15 novembre (depuis le 15 octobre) ; le mois repris, le 8 decembre (7 novembre) */
+  const {ctx, fr} = await ouvrir({}, '2027-01-21T09:00:00+01:00');   /* 13 décembre, 05:15 : jusqu'au 20 janvier, les projets vont à l'étude -- le jeudi 21 ; avant : 30 novembre : le mois repris finit le vendredi 1er janvier, le premier lundi apres lui est le 4 ; 24 novembre : le mois repris finit le mercredi 23 decembre ; 18 novembre : le mois repris finit le vendredi 18 decembre ; la phase Español finit le 15 novembre (depuis le 15 octobre) ; le mois repris, le 8 decembre (7 novembre) */
   const t = await temps(fr);
   ok(!/Español à leur place/.test(t) && /Projets perso \| 0 \| \d+ h( \d+)? au planning, sans minuteur/.test(t),
-     'le lundi 4 janvier, la mention disparaît et la grille redonne des blocs de projets, toujours sans minuteur : ' + (t.match(/Projets perso[^|]*\|[^|]*\|[^|]*/)||[''])[0].trim());
+     'le jeudi 21 janvier, la mention disparaît et la grille redonne des blocs de projets, toujours sans minuteur : ' + (t.match(/Projets perso[^|]*\|[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();
 }
 
@@ -176,8 +178,10 @@ console.log('\n== 5) Les durées s\'écrivent en heures et minutes, jamais en di
      3 janvier) et la soirée vont au travail -- 5 h 16 au minuteur ; 55 min faites, il reste 4 h 21
      9 décembre, 05:30 : malade, « on commence tout jeudi » -- pour finir le rattrapage le jeudi 24 malgré le jour perdu, le
      long bloc boutique du lundi 14 (Projets perso 4, 15:00 → 16:50) devient « Approfondir » (GRILLES_DATEES) : 1 h 41 de
-     plus au minuteur, 6 h 57 ; 55 min faites, il reste 6 h 02 */
-  ok(/Révision — 55 min sur 6 h 57 — il reste 6 h 02/.test(ligne), 'plan : ' + ligne.trim());
+     plus au minuteur, 6 h 57 ; 55 min faites, il reste 6 h 02
+     13 décembre, 05:15 (« minimum 10h par jour ») : la salle en pause, son créneau (07:20) et le reste de la boutique vont à
+     l'étude jusqu'à 10 h de blocs (ETUDE_INTENSIVE) -- 9 h 07 au minuteur ; 55 min faites, il reste 8 h 12 */
+  ok(/Révision — 55 min sur 9 h 07 — il reste 8 h 12/.test(ligne), 'plan : ' + ligne.trim());
   ok(!/\d,\dh|\d,\d h/.test(t + c + l), 'plus une seule durée en dixièmes d\'heure sur le tableau de bord');
   ok(/55 min/.test(c), 'cellule : ' + (c.match(/Révision[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();

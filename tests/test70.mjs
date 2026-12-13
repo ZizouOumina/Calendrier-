@@ -29,7 +29,10 @@ const local = (fr,k) => fr.evaluate(x => JSON.parse((window.__bcLire || ((k) => 
 /* 8 décembre : la montée repart le mercredi 9 -- du 2 au 8 rien n'est dû, et la salle reste facultative au palier 1 (du 9
    au 11) : le mercredi 9, aucune séance n'est encore « prévue », et l'attendu de l'objectif sport y vaut légitimement 0.
    Le mercredi de lecture passe au 16, un jour off du palier 3, après les séances prévues des 12, 14 et 15. */
-const MERCREDI = '2026-12-16T09:00:00+01:00';   /* 31 octobre : jour 1 au 1er novembre, tours complets des le 16 */   /* semaine 3 (jour 1 au mardi 13) : tours complets, jour off. 19 octobre : jour 1 au mardi 20, la semaine 3 commence le 2 novembre. 21 octobre : la muscu commence le 26, tours complets des le 9 novembre -- mercredi 11 */
+/* 13 décembre, 05:15 : la salle en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le mois de décembre ne prévoit
+   plus de séance avant le 16, ni le jeudi 17. Le mercredi de lecture passe au 27 janvier (off, après les séances prévues des
+   21, 23, 25 et 26), le jeudi lourd au 21 janvier, le premier après la pause. */
+const MERCREDI = '2027-01-27T09:00:00+01:00';   /* 31 octobre : jour 1 au 1er novembre, tours complets des le 16 */   /* semaine 3 (jour 1 au mardi 13) : tours complets, jour off. 19 octobre : jour 1 au mardi 20, la semaine 3 commence le 2 novembre. 21 octobre : la muscu commence le 26, tours complets des le 9 novembre -- mercredi 11 */
 /* 7 novembre : la montee en charge part de la premiere seance FAITE -- un squat le lundi 2 en
    fait la premiere ; le jeudi 19 tombe 17 jours plus tard, aux tours complets. */
 /* 18 novembre : jour 1 au jeudi 19 -- la premiere seance est ce jour-la (un Haut lourd) ; le jeudi 3 decembre, quatorze jours
@@ -39,7 +42,7 @@ const MERCREDI = '2026-12-16T09:00:00+01:00';   /* 31 octobre : jour 1 au 1er no
    « la premiere », a la moitie des tours : 5/5). Le premier Haut lourd du programme est le jeudi 3 decembre ; le jeudi 17, quatorze jours
    plus tard, est en tours complets : le jeudi de lecture passe au 17. */
 const PREMIERE = {'batcave-sport-log': [{id:'p0', date:'2026-12-03', type:'Haut lourd', exo:'Pompes claquées', series:[5,5,5], charge:0, unite:'reps'}]};
-const LUNDI    = '2026-12-17T09:00:00+01:00';   /* jeudi : la seance lourde depuis le regime combat (21 octobre : le 12, tours complets) */
+const LUNDI    = '2027-01-21T09:00:00+01:00';   /* jeudi : la seance lourde depuis le regime combat (21 octobre : le 12, tours complets) */
 
 console.log('\n== 270) Un jour off, le bandeau propose de choisir une séance ==');
 {
@@ -58,7 +61,7 @@ console.log('\n== 271) Choisir une séance la rend cochable et la compte comme t
   const { ctx, fr, page } = await ouvrir(MERCREDI);
   await fr.evaluate(() => document.querySelector('[data-seance="Haut lourd"]').click());
   await page.waitForTimeout(250);
-  ok(await local(fr, 'batcave-sport-jour-2026-12-16') === 'Haut lourd', 'le choix est écrit dans batcave-sport-jour-<date>');
+  ok(await local(fr, 'batcave-sport-jour-2027-01-27') === 'Haut lourd', 'le choix est écrit dans batcave-sport-jour-<date>');
   ok(await fr.evaluate(() => (document.querySelector('.sport-card.today .stitle') || {}).textContent) === 'Haut lourd', 'la carte Haut lourd devient la séance du jour');
   ok(/choisie à la main/.test(await fr.evaluate(() => document.getElementById('seance-choix').innerText)), 'le bandeau signale que le choix est manuel');
   const strip = await fr.evaluate(() => document.getElementById('week-strip').innerText);
@@ -100,11 +103,11 @@ console.log('\n== 273) Saisie au pas : séries, répétitions, lest ==');
   await saisirSeries(fr, [9, 8, 7, 7], 2.5);
   await page.waitForTimeout(250);
   /* le journal porte aussi la premiere seance du 3 decembre (PREMIERE) : on lit l'entree du jour */
-  const log = (await local(fr, 'batcave-sport-log')).filter(l => l.date === '2026-12-17');
+  const log = (await local(fr, 'batcave-sport-log')).filter(l => l.date === '2027-01-21');
   ok(log.length === 1 && JSON.stringify(log[0].series) === '[9,8,7,7]' && log[0].charge === 2.5,
      'journal : 9/8/7/7 @2,5 kg (' + JSON.stringify(log[0] && [log[0].series, log[0].charge]) + ')');
   ok(await fr.evaluate(() => document.querySelector('.sport-card.today li:not(.puissance) .saisie [data-valider]').textContent.trim()) === '✓ enregistré', 'le bouton passe à « enregistré »');
-  ok((await local(fr, 'batcave-sport-2026-12-17'))['Haut lourd-1'] === true, 'l\'exercice est coché tout seul');
+  ok((await local(fr, 'batcave-sport-2027-01-21'))['Haut lourd-1'] === true, 'l\'exercice est coché tout seul');
   await ctx.close();
 }
 
@@ -133,7 +136,7 @@ console.log('\n== 275) « Effacer » retire la séance du jour ==');
   await effacerSaisie(fr);
   await page.waitForTimeout(200);
   ok((await local(fr, 'batcave-sport-log')).length === 0, 'effacer vide le journal du jour');
-  ok((await local(fr, 'batcave-sport-2026-12-17'))['Haut lourd-1'] === false, 'et décoche l\'exercice');
+  ok((await local(fr, 'batcave-sport-2027-01-21'))['Haut lourd-1'] === false, 'et décoche l\'exercice');
   /* 7 novembre : rien d'autre au journal -- la seance du jour redevient la premiere, a la moitie des tours */
   ok(await valeursSaisie(fr) === '5/5', 'le bloc repart de la cible (' + await valeursSaisie(fr) + ')');
   await ctx.close();
@@ -146,7 +149,7 @@ console.log('\n== 276) Revenir au plan ==');
   await page.waitForTimeout(200);
   await fr.evaluate(() => document.querySelector('.sc-annule').click());
   await page.waitForTimeout(200);
-  ok(await local(fr, 'batcave-sport-jour-2026-12-16') === null, 'la surcharge est supprimée');
+  ok(await local(fr, 'batcave-sport-jour-2027-01-27') === null, 'la surcharge est supprimée');
   ok(/Repos/.test(await fr.evaluate(() => document.getElementById('seance-choix').innerText)), 'la journée redevient un repos');
   await ctx.close();
 }

@@ -140,7 +140,10 @@ console.log('\n== 84.6) Cibles hebdo : constantes en revision, croissantes en pr
      21 octobre : la piscine du mardi -- le Clore du mardi passe a vingt minutes lui aussi : 27 h 33. */
   /* 30 octobre : la salle a 07:00 -- le trajet prend une demi-heure d'etude aux quatre matins de muscu : 25 h 43. */
   /* 30 octobre : plus de piscine -- « Clore le cours » du mardi reprend ses quarante minutes : 26 h 03. */
-  ok(pr(e3.rev) === 26.05 && pr(t.rev) === 33.17, 'revision = 26 h 03 de travail reel par semaine au regime combat (salle à 07:00, plus de piscine), 33 h 12 avant (' + pr(e3.rev) + ' / ' + pr(t.rev) + ')');
+  /* 13 décembre, 05:15 (« minimum 10h par jour ») : du 13 décembre au 20 janvier, l'étude intensive (ETUDE_INTENSIVE) -- la
+     salle en pause, son créneau, les projets et la soirée vont à l'étude jusqu'à 10 h ; la semaine du 11 janvier (les examens
+     du lundi 11 et du mercredi 13) porte 49 h 03 (26 h 03 avant) */
+  ok(pr(e3.rev) === 49.05 && pr(t.rev) === 33.17, 'revision = 49 h 03 la semaine du 11 janvier, à l\'étude intensive (26 h 03 avant elle), 33 h 12 sur la grille type de septembre (' + pr(e3.rev) + ' / ' + pr(t.rev) + ')');
   /* seule exception : en phase Español le mercredi 05:30 reste « Anki matinal », donc la
      phase 1 porte 50 min de revision de plus. Le 5 novembre, ce bloc passe aux projets ; la premiere semaine entiere d'apres est celle du 9 novembre. */
   ok(pr(e1.rev) === 34, 'phase 1 avant le 28 : 34 h, le mercredi matin est encore de l\'Anki (' + pr(e1.rev) + ')');
@@ -165,7 +168,9 @@ console.log('\n== 84.6) Cibles hebdo : constantes en revision, croissantes en pr
   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- pour finir le rattrapage le jeudi 24 malgré le jour perdu, le
      long bloc boutique du lundi 14 (Projets perso 4, 15:00 → 16:50) devient « Approfondir » (GRILLES_DATEES) : le lundi
      passe à 316 + 101 = 417 min ; 417 + 331 + 395 + 256 + 290 + 369 + 408 = 2 466 min, 41 h 06 */
-  ok(pr(rep.es) === 0 && pr(rep.rev) === 41.1, 'la semaine du 14 decembre, dans la période boutique et le sprint : plus d\'espagnol, et 41 h 06 de revision (le mercredi 05:30 reste de l\'Anki, les blocs de projets du rattrapage, les matins sans JJB, les soirées du rattrapage et l\'Approfondir du lundi 14) (' + pr(rep.es) + ' / ' + pr(rep.rev) + ')');
+  /* 13 décembre, 05:15 : l'étude intensive -- la salle en pause (07:20), les blocs de la boutique, le ménage du dimanche et la
+     soirée vont à l'étude jusqu'à 10 h (sauf le mardi soir, le batch) : 56 h 04 */
+  ok(pr(rep.es) === 0 && pr(rep.rev) === 56.07, 'la semaine du 14 decembre, dans la période boutique et l\'étude intensive : plus d\'espagnol, et 56 h 04 de revision (le mercredi 05:30 reste de l\'Anki, les blocs de projets du rattrapage, les matins sans JJB, les soirées du rattrapage et l\'Approfondir du lundi 14) (' + pr(rep.es) + ' / ' + pr(rep.rev) + ')');
   ok(pr(t.proj) === 0, 'grille type : plus aucun projet prevu, sans minuteur depuis le 25 septembre (' + pr(t.proj) + ')');
 }
 
