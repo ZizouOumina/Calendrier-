@@ -13,6 +13,14 @@
 >   pour l'essentiel (le gras, les tableaux, ce que le prof a répété), le cours suivant quand le temps est fini ; Anki fait
 >   retenir, le par cœur vient avec la révision. Noter le temps de chaque cours dimanche et lundi : plus de 1 h 45 en
 >   moyenne, Projets perso 1 et 2 au rattrapage jusqu'au 23 (proposé, pas encore de réponse). Se rendormir jusqu'à 05:20.
+> **04:20, « dcp cest quoi le plan, comment je vais faire pour attaquer un cours? »** : le protocole du tema, celui que
+>   la Batcave affiche (`RATTRAPAGE_PROTOCOLE`), étape par étape, 1 h 15 : survol 5 min ; partie par partie 40 min, sans
+>   Claude (lire une partie, fermer, écrire de tête ce qui est compris ; un « ? » et passer ; les 40 min partagées entre
+>   les parties) ; « tema » dans le projet Dentaire 15 min ; vérification dans le cours 5 min ; 8 à 10 cartes écrites par
+>   lui, puis « vérifie mes cartes » (10 min) ; le tema à « fait » dans Notion, le compteur. Antropología : 35 min, sans
+>   « tema ». Un cours énorme : les 40 min ne bougent pas -- vite sur les listes et les détails, les mécanismes et ce que le
+>   prof a souligné d'abord, le reste en janvier. Ce matin, 08:20 : Anatomía 7 jusqu'à 09:35, puis Anatomía 8. Dormir
+>   jusqu'à 05:20.
 > **Ce qui change** : `plan.py` (`DEBUT` et `FILE_DES` au 13) : 14 jours. Le dimanche 13 : 05:30 sa part de l'actividad
 >   5 d'Antropología (à rendre avant le 15), 07:20 une heure de problèmes de génétique (l'évaluation est mardi), puis
 >   Anatomía 7, 8, 9.1 et 9.2 (le cuestionario 4 est mercredi) : 4 temas, 6 h 48 au minuteur. La fin ne bouge pas (le
@@ -30,7 +38,9 @@
 >   réviser ». Ta semaine, Ta semaine type, Le plan machine, Ta journée pas à pas, À quoi sert la Batcave, LISEZMOI.
 > **Tests** : recalés test48, test118 (la reconstruction 11 ; nouveau scénario 2 terdecies : ouverte le 13 à 04:00, elle
 >   relit les 43 jours jusqu'au 24 janvier), test120, test124, test129, test130 ; verts, avec test131, 41, 74, 75, 78, 83,
->   85, 122, 123, 126. La campagne complète tourne.
+>   85, 122, 123, 126. La campagne complète : 124 sur 124, en cinq lots. Les sept audits (contraste, gabarits,
+>   câblage, vérification profonde, suivi, pages, données réelles) : rien à signaler. Les saisons, du 2 décembre au 6
+>   juin : A (187 jours à la suite) et B (187 jours ouverts comme aujourd'hui), vertes.
 
 > ### Vendredi 11 décembre, fin d'après-midi — « tu es sur a 100% »
 > **Relu moi-même, mot pour mot, les trois plans de trabajo** (Drive) : Biología (page 2, pas 3 comme dit avant),
