@@ -21,6 +21,11 @@
 >   « tema ». Un cours énorme : les 40 min ne bougent pas -- vite sur les listes et les détails, les mécanismes et ce que le
 >   prof a souligné d'abord, le reste en janvier. Ce matin, 08:20 : Anatomía 7 jusqu'à 09:35, puis Anatomía 8. Dormir
 >   jusqu'à 05:20.
+> **Puis « donnes moi le plan on fait comment »** : tout en un message -- les trois étapes (les 70 cours du 13 au 26 ;
+>   les révisions du 27 aux examens, le plus proche d'abord ; les examens, 7, 11, 13, 18 et 20 janvier), les cours jour par
+>   jour (sortie de `plan.py --voir`), les échéances de la semaine déjà dans les blocs, le programme de Documentación à
+>   m'envoyer, la méthode en cinq étapes, « fait » dans Notion, 15 min d'Anki chaque matin, du retard : il le dit, je
+>   refais le plan ; et sa journée.
 > **Ce qui change** : `plan.py` (`DEBUT` et `FILE_DES` au 13) : 14 jours. Le dimanche 13 : 05:30 sa part de l'actividad
 >   5 d'Antropología (à rendre avant le 15), 07:20 une heure de problèmes de génétique (l'évaluation est mardi), puis
 >   Anatomía 7, 8, 9.1 et 9.2 (le cuestionario 4 est mercredi) : 4 temas, 6 h 48 au minuteur. La fin ne bouge pas (le
