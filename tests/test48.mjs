@@ -126,8 +126,11 @@ console.log('\n== 112) Semis : un seul palier, le mois ==');
      13 au jeudi 31, le creneau de la salle, les blocs de projets, le menage du dimanche et la soiree libre vont a l'etude
      jusqu'a 600 min par jour (hors Luxembourg, hors batch du mardi) : environ 9 525 min, x 0,89 = 141,3 h.
      13 decembre, 05:55 : au Luxembourg, le lundi 28, le creneau de la salle redevient un bloc d'etude (06:40, « Cartes
-     d'erreurs de la semaine ») au lieu d'allonger Anki 1 jusqu'a 08:15 -- la cible du jour passe de 582 a 589 min : 141,5 h. */
-  ok(m9 && Math.abs(m9.cible - 141.5) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le 13, Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 141,5 h (' + (m9 && m9.cible) + ')');
+     d'erreurs de la semaine ») au lieu d'allonger Anki 1 jusqu'a 08:15 -- la cible du jour passe de 582 a 589 min : 141,5 h.
+     13 decembre, 06:40 (« je vais dormir un peu […] commencer a reviser a 8h », apres une nuit blanche) : le dimanche 13
+     commence a 07:30 (REVEILS_DATES) -- le bloc de 05:30, Anki 1 et Anki 2 sortent, Approfondir passe a 08:00 : ses 573 min
+     tombent a 491 (73, 55, 55, 55, 55, 55, 83, 60). Du samedi 12 au jeudi 31 : 9 454 min, x 0,89 = 140,2 h. */
+  ok(m9 && Math.abs(m9.cible - 140.2) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le 13, le 13 commencé à 08:00, Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 140,2 h (' + (m9 && m9.cible) + ')');
   ok(m9 && m9.auto === true, 'la cible est marquée automatique : elle suivra la grille');
   ok(!o.liste.some(x => /exo:|snus|eau_moy|depenses_var/.test(x.metrique)),
      'ni niveaux, ni snus, ni eau, ni dépenses : ils ne sont plus semés du tout');
@@ -222,8 +225,11 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
      graine (faites du 8 au 10) la depassent : « en avance ».
      13 decembre, 03:46 : rien de fait le samedi 12, le rattrapage repart du dimanche 13 -- le samedi 12 ne doit plus que
      sa grille sans tema ni soiree du rattrapage (286 min au lieu de 369) ; le matin du 13 porte l'Actividad 5, la genetique
-     et Anatomia 7 : 7,1 h attendues. Les 12 h de la graine la depassent : « en avance ». */
-  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 7,1 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 7,1 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12, le rattrapage depuis le 13) → en avance : ' + (rev && rev.txt.slice(0, 80)));
+     et Anatomia 7 : 7,1 h attendues. Les 12 h de la graine la depassent : « en avance ».
+     13 decembre, 06:40 : le dimanche commence a 08:00 (nuit blanche) -- a 10:00, le samedi 12 (286 min), Approfondir de
+     08:00 a 09:20 (73) et 40 des 60 minutes de Simulation dentaire (37) : 396 min sur 9 454, x 140,2 h = 5,9 h. Les 12 h
+     de la graine la depassent : « en avance ». */
+  ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 5,9 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 5,9 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12, le rattrapage depuis le 13, commencé à 08:00) → en avance : ' + (rev && rev.txt.slice(0, 80)));
   const som = await ligne(fr, 'Sommeil');
     /* 23 septembre : la cible de sommeil est du sommeil REEL (Bevel), le temps au lit × 0,88.
      L'objectif seme a 7,75 h -- une moyenne de temps au lit -- passe a la moyenne reelle
@@ -290,8 +296,9 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
      9 decembre, 05:30 : malade, le depart au jeudi 10 -- 44 x 1 107 / 7 477 = 6,5 h
      11 decembre : encore malade, le depart au samedi 12 -- 44 x 561 / 7 041 = 3,5 h
      13 decembre : le rattrapage repart du dimanche 13 (le samedi 12 sans tema) -- 3,0 h
-     13 decembre, 04:43 : les journees de 10 h -- le mois prevoit plus, la part ecoulee baisse : 2,2 h */
-  ok(rev && /attendu 2,2 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 2,2 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
+     13 decembre, 04:43 : les journees de 10 h -- le mois prevoit plus, la part ecoulee baisse : 2,2 h
+     13 decembre, 06:40 : le dimanche commence a 08:00 -- 44 x 396 / 9 454 = 1,8 h */
+  ok(rev && /attendu 1,8 h/.test(rev.txt) && /avance/.test(rev.led) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,8 h, 12 h réelles → en avance (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());

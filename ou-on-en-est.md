@@ -1,5 +1,39 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 13 décembre, 06:40 — « Ok dcp je vais dormir un peu là j'ai bu un café. Je vais dormir et commencer à réviser à 8h. Donc c'est quoi le programme j'aurai tout rattrapé quand ? »
+> **Réponse** (vers 06:50, avant qu'il dorme) : réveil 07:30, le petit-déjeuner, l'étude à 08:00 ; aujourd'hui Anatomía 7,
+>   8, 9.1, 9.2 et 1.1 (5 temas au lieu de 7) ; le reste du jour ne bouge pas (déjeuner 12:20, sieste, batch 14:30,
+>   coucher 21:35) ; tout rattrapé le samedi 26 vers 17:30, au Luxembourg (au lieu de 11:25) ; le premier examen,
+>   Anatomía, le jeudi 7 janvier. Calculé avant de répondre : `plan.py --voir` sur une copie de `grilles.json` où le
+>   dimanche commence à 08:00.
+> **La Batcave** (`REVEILS_DATES`, `reveilDate`, appliqué en dernier dans `finDeGrille`, après etudeIntensive qui refait
+>   les matinées) : le dimanche 13, 07:30 le petit-déjeuner, 08:00 « Approfondir » jusqu'à 09:20 ; le bloc de 05:30, la
+>   douche du matin, Anki 1 et Anki 2 sortent (la douche du soir reste) ; `heureLever` lit la même table (07:30). Au
+>   minuteur : 8 h 11 au lieu de 9 h 33. `grilles.json` réextraite (le lundi 28 y prend aussi sa réparation de 05:55,
+>   sans effet sur le plan, qui finit le 26), `plan.py` relancé : 5 temas le 13, 12 le 14, 42 le 20, 57 le 23, 60 le 24,
+>   les 70 le samedi 26 vers 17:30 (Biología 14, Epidemiología 19, 20 et 21). Le lundi 14, Anki : environ 125 nouvelles
+>   cartes au lieu de 175. Les semaines du 7, du 14 et du 21 réextraites (seuls le 13 et les textes du rattrapage
+>   jusqu'au 26 changent), le guide, Ta semaine, Ta semaine type, Le plan machine (les jalons), LISEZMOI.
+> **L'agenda** (à la main, avant son réveil) : le 13, « Approfondir » passe de 05:30 à 08:00 (Anatomía 7), le
+>   petit-déjeuner de 06:45 à 07:30 ; la douche du matin, Anki 1 et Anki 2 supprimés ; les temas de Simulation dentaire,
+>   Réexpliquer, Question ouverte, Étudier en avance, Cartes d'erreurs, Projets perso 3 et Lire réécrits. Le 14 : les
+>   huit blocs d'étude réécrits (Anki 1 : 125 cartes, puis la fin d'Epidemiología 1 ; Biología 1, Antropología 1,
+>   Anatomía 1.2, Epidemiología 2, Biología 2, Antropología 2, Anatomía 2.1 I). Le reste se refait à sa prochaine
+>   ouverture (`GCAL_RECONSTRUCTION_TACHES` 14, pas encore passée : il n'a pas rouvert la Batcave depuis 04:12).
+> **Publié** : la Batcave (version 240, « Dimanche 13 : réveil 07:30, étude à 08:00 »), Ta semaine, Ta semaine type, Le
+>   plan machine.
+> **Tests** : campagne complète sur la version 240 : 118 verts du premier coup, 6 à recaler (test48, 118, 124, 126, 129,
+>   130 : ils attendaient le dimanche à 05:30). test48 recalé : décembre 140,2 h (9 454 min), 5,9 h attendues le 13 à
+>   10:00, 1,8 h sur une cible de 44 h. Un effet de bord trouvé par sa vérification du sommeil, corrigé : `heureLever` lu
+>   jusqu'à 07:30 faisait de la nuit du 12 au 13 une nuit de 9 h 55 au lit (la dette et la cible du jour montaient de
+>   deux heures) ; `objectifSommeilPour` lit désormais la grille (`heureLever(cle, iso, true)` : 21:35 → 05:30).
+> **Sa question suivante** (« Comment si je fais 7 temas par jour je finirai le 26. C'est pas le 23/24 que je finis ? ») :
+>   7 temas, c'est seulement le lundi 14 ; la moyenne est de 5 (1 h 30 par tema, Anki 1 h ou plus le matin, 3 à 5 temas
+>   les jours de cours) ; le 23 était le plan du 9 décembre (1 h 15, départ le 9), et 4 jours sont partis depuis. Choix
+>   proposé, calculé (`plan.py --voir` avec MIN_TEMA 75, MIN_COURT 40, 20 et 10 cartes) : A, 1 h 30 et le samedi 26 vers
+>   17:30 ; B, 1 h 15 et 20 cartes, 6 temas le 13, 69 le mercredi 23 au soir, le dernier (Epidemiología 21) le jeudi 24 à
+>   08:50. Conseillé : B (rien de pas vu en arrivant au Luxembourg, le 25 et le 26 en réserve). En attente de sa réponse.
+
 > ### Dimanche 13 décembre, 04:43 — « je vais faire des journées de fou. tout les jours je veux reviser de 5h30 a l'heure des cours. minimum 10h par jour. aujourdh'ui je veux faire 10h de revision aussi. je ne prends pas de risque. et surtout je pense que seulement 10 cafrtes anki par cours ne suffit vraiment pas, cest des cours de 100 diapositives », puis « et la je dors pas dcp » (04:44), « donc mtn tu as le temps par jour de travail, normalement tu as tout ce qu'il faut pour me faire un plan détaillé. il faut que tout soit parfait. parce que pas de risque, tu penses que cest encore faisable ? » (04:49) et « quand je reviens ca doit etre parfait » (04:54)
 > **Les journées de 10 h** (Batcave : `ETUDE_INTENSIVE`, du dimanche 13 au mercredi 20 janvier, `etudeIntensive`) : la
 >   salle en pause, sa matinée devient celle des jours sans salle (05:30 l'étude, 06:30 la douche, 06:45 le

@@ -19987,10 +19987,14 @@
   /* L'heure de LEVER se lit dans le planning, comme celle du coucher. Elle était écrite
      en dur à 05:00 : la barre de progression de la journée et l'objectif de sommeil
      auraient dérivé silencieusement à la première modification du réveil. */
-  function heureLever(cle, iso){
+  function heureLever(cle, iso, nuit){
     var r = recalageDu(iso); if(r) return r.lever;   /* le plan sommeil (RECALAGE_SOMMEIL) */
-    var rv = (typeof REVEILS_DATES !== 'undefined' && REVEILS_DATES) ? REVEILS_DATES[iso || todayISO] : null;
-    if(rv) return rv.matin[0][0];   /* 13 décembre, 06:40 : levé à 07:30 (reveilDate) */
+    /* 13 décembre, 06:40 : levé à 07:30 (reveilDate) -- la journée commence là (la barre du jour, « Demain »). Mais la
+       nuit d'avant (nuit, pour objectifSommeilPour) garde sa cible de la grille, 21:35 → 05:30 : il ne l'a pas dormie
+       (nuit blanche, puis une sieste jusqu'à 07:30), et la lire jusqu'à 07:30 en faisait une nuit de 9 h 55 au lit --
+       la dette de sommeil et la cible du jour montaient de deux heures qu'il n'avait jamais à dormir. */
+    var rv = (!nuit && typeof REVEILS_DATES !== 'undefined' && REVEILS_DATES) ? REVEILS_DATES[iso || todayISO] : null;
+    if(rv) return rv.matin[0][0];
     var plan = grilleBase(cle || scheduleKeyForToday(), iso);
     return plan.length ? plan[0][0] : '05:00';
   }
@@ -20002,7 +20006,7 @@
     var d = new Date(iso + 'T00:00:00');
     var hier = (d.getDay() + 6) % 7;
     var couche = timeToMinutes(heureCoucher(cleJournee(hier), isoDecale(iso, -1)));
-    var base = (24*60 - couche + timeToMinutes(heureLever(cleJournee(d.getDay()), iso))) / 60;
+    var base = (24*60 - couche + timeToMinutes(heureLever(cleJournee(d.getDay()), iso, true))) / 60;
     return base;
   }
   function objectifSommeil(){ return objectifSommeilPour(todayISO); }
