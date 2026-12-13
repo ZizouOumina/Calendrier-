@@ -2766,92 +2766,47 @@
   "cle": "weekend",
   "blocs": [
    {
-    "h": "07:30",
+    "h": "15:45",
     "l": "Petit-déjeuner + Coran (1 page)",
     "c": "Avant le shake : le riz du jour au rice cooker — 125 g crus (pour le soir : à midi, les pâtes se cuisent sur le moment), rincés trois fois, l'eau jusqu'au trait, une pincée de sel iodé (« sal yodada » : quand ton paquet est fini, prends celui-là ; c'est lui qui complète l'iode). Il cuit pendant que tu bois le shake. Il part dans une boîte, au frigo dès qu'il est tiède."
    },
    {
-    "h": "08:00",
-    "l": "Approfondir",
-    "c": "📚 Anatomía 7 — Rattrapage, jour 1 sur 12 : 6 temas finis aujourd’hui, 8 h 41 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg. Le rattrapage repart ce matin, avec Anatomía 7. 08:00 → 09:15 : Anatomía 7 · Sistema muscular. 09:15 → 09:20 : marge, tes cartes du jour dans Anki. Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 35 min, IA fermée · « tema » dans le Projet Dentaire 10 min · vérification dans le cours 5 min · 20 cartes écrites par toi (20 min : une par chose que le prof pourrait demander, pas une par diapo ; textes à trous pour les listes et les tableaux, 3 trous = 3 cartes), puis « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, 10 cartes, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "h": "16:15",
+    "l": "🧽 Ménage — sols, salle de bain, poussière",
+    "c": "À ton retour de la laverie (vers 16:30) : le lit refait avec la parure propre, puis aspirateur-serpillière dans tout l'appart, la salle de bain (la bonde de la douche débarrassée de ses cheveux), la poussière. Le linge propre plié et rangé. L'éponge de la cuisine changée. À la fin, sors la poubelle."
    },
    {
-    "h": "09:20",
-    "l": "Simulation dentaire",
-    "c": "📚 Anatomía 8 — 09:20 → 10:20 : Anatomía 8 · Tejido muscular (la suite au bloc suivant)."
-   },
-   {
-    "h": "10:20",
-    "l": "Réexpliquer",
-    "c": "📚 Anatomía 8 (fin) · Anatomía 9.1 — 10:20 → 10:35 : la fin d’Anatomía 8. 10:35 → 11:20 : Anatomía 9.1 · Fisiología del músculo esquelético (la suite au bloc suivant)."
-   },
-   {
-    "h": "11:20",
-    "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 9.1 (fin) · Anatomía 9.2 — 11:20 → 11:50 : la fin d’Anatomía 9.1. 11:50 → 12:20 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso (la suite au bloc suivant)."
-   },
-   {
-    "h": "12:20",
-    "l": "Déjeuner",
-    "c": "Un repas frais, le dimanche (les boîtes de jeudi s'arrêtent à samedi), vingt minutes : 125 g de pâtes dans une grande casserole d'eau bouillante salée, le temps du paquet ; pendant ce temps, 80 g de brocoli surgelé à la poêle, 7 min à couvert, puis 3 œufs au plat ou brouillés dans 10 ml d'huile. 10 ml d'huile d'olive crue sur les pâtes, sel iodé, épices."
-   },
-   {
-    "h": "13:10",
-    "l": "😴 Micro-sieste",
-    "c": "20 min, alarme mise. Pas plus, sinon tu dormiras mal ce soir."
-   },
-   {
-    "h": "13:30",
-    "l": "Étudier en avance",
-    "c": "📚 Anatomía 9.2 (fin) — 13:30 → 14:15 : la fin d’Anatomía 9.2. 14:15 → 14:30 : marge, tes cartes du jour dans Anki."
-   },
-   {
-    "h": "14:30",
+    "h": "18:00",
     "l": "🍲 Batch cooking de la semaine",
     "c": "La première des deux sessions de la semaine, une heure (le détail dans l'onglet Meal prep). Une grande casserole d'eau salée : 250 g de pâtes (lundi et mardi midi), une minute de moins que le paquet, égouttées, un filet d'huile. Pendant ce temps, le poulet (500 g) à la poêle, feu vif : 4 min par face, puis 3 min à couvert, en deux fournées pour qu'il grille au lieu de bouillir. Les légumes surgelés (400 g), sans les décongeler : le brocoli 7 min, les épinards 5 min à couvert. Les 15 œufs durs de la semaine : 10 min dans l'eau bouillante, puis eau froide ; en coquille, au frigo. Tout refroidit 20 min à découvert, puis 5 boîtes, toutes au frigo, le jour écrit dessus : ce soir, puis lundi et mardi, midi et soir. La viande de mardi reste au congélateur. La vaisselle, le plan de travail essuyé. Puis, vers 15:30, la laverie : défais le lit — draps, taies, serviettes et lavettes dans le sac — et pars à 15:35, à 5 min à pied (un lavage à 60 °C, sans adoucissant si tu as le choix, puis le séchage : 45 min en tout, 8,00 €). Un livre papier pendant que ça tourne ; de retour vers 16:30, le lit refait avec la parure propre et le linge rangé, cinq minutes, puis l'étude reprend (pas de ménage d'ici le Luxembourg). Le ticket dans Budget, Maison et ménage."
    },
    {
-    "h": "16:30",
-    "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Anatomía 1.1 — 16:30 → 17:30 : Anatomía 1.1 · Homeostasis I (la suite au bloc suivant)."
-   },
-   {
-    "h": "17:30",
-    "l": "Projets perso 3",
-    "c": "📚 Anatomía 1.1 (fin) · Epidemiología 1 — 17:30 → 17:45 : la fin d’Anatomía 1.1. 17:45 → 19:00 : Epidemiología 1 · Concepto de salud y determinantes."
-   },
-   {
-    "h": "19:00",
+    "h": "19:50",
     "l": "Dîner",
     "c": "La boîte de riz du matin (125 g crus) et la boîte du jour : poulet 100 g, 80 g d'épinards, réchauffées ensemble à la poêle. Pas de sauce : hors du feu, les 15 ml d'huile d'olive crue sur le riz, sel iodé et tes épices. La créatine, 5 g, avec le repas. Ensuite plus rien jusqu'au lendemain."
    },
    {
-    "h": "19:30",
-    "l": "🧘 Mobilité des hanches",
-    "c": "Dix minutes au sol, sur un tapis ou une serviette. 90/90 : 2 × 1 min par côté, buste droit puis penché sur la jambe avant. Pigeon : 2 × 1 min par côté. Papillon : 2 × 1 min, les coudes poussent doucement les genoux. Puis dix bascules du bassin, allongé. Respire lentement, jamais de douleur vive : c'est la souplesse de ta garde au JJB."
+    "h": "20:20",
+    "l": "Temps libre",
+    "c": "Dix minutes pour la revue de la semaine : elle est dans la clôture de ce soir (tes chiffres, le livrable, trois questions). Cinq pour tes mails et tes factures, le reste est libre."
    },
    {
-    "h": "19:40",
-    "l": "Lire",
-    "c": "📚 Biología 1 — 19:40 → 20:45 : Biología 1 · Introducción a la Biología Celular (la suite demain matin)."
-   },
-   {
-    "h": "20:45",
+    "h": "21:40",
     "l": "🚿 Douche du soir",
     "c": "Dix minutes, eau bien tiède — agréable, jamais brûlante. Une heure avant le coucher, le corps évacue ensuite sa chaleur et tu t'endors plus vite. Le visage au nettoyant, à la main ; eau seule sur les cheveux et le corps, gel doux aux aisselles, à l'aine et aux pieds. Sèche en tamponnant. Pas de Skinoren : il est en pause depuis que ton visage a gonflé, le 9 décembre, jusqu'à ce qu'un médecin dise oui. Rien d'autre sur le visage. Lumières basses : une lampe, plus le plafonnier."
    },
    {
-    "h": "21:00",
+    "h": "22:00",
     "l": "📖 Écran off — lecture papier",
     "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
    },
    {
-    "h": "21:30",
+    "h": "22:25",
     "l": "Brossage de dents",
     "c": "Les dents, puis au lit. Si tu ne dors pas au bout de vingt minutes, lève-toi, lis dix minutes sous une lumière faible, et reviens."
    },
    {
-    "h": "21:35",
+    "h": "22:30",
     "l": "Coucher",
     "c": "Clôture du jour faite ? Écran off, réveil posé loin du lit."
    }
@@ -3387,7 +3342,7 @@
    ]
   },
   "cible": {
-   "rev": 521,
+   "rev": 25,
    "proj": 0,
    "es": 0
   },

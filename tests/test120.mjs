@@ -165,8 +165,10 @@ console.log('\n== 2) Samedi 12 décembre à 10:25, le premier jour du palier 1 :
   /* 11 décembre : encore malade, « si je commence demain » -- le départ est un samedi : réveil 05:20, la copie vierge d'abord ;
      07:00, la salle, la séance de référence ; le médecin se prend en ligne (le centro de salud ne répond pas le week-end) ;
      l'espagnol en pause, ses blocs à la boutique ; 13:30, le coiffeur et les courses. Ni JJB, ni Jumu’ah un samedi, ni « Jour 1 »
-     13 décembre, 07:20 : B, 1 h 15 par tema -- le rattrapage finit le jeudi 24 au matin, avant l'avion */
-  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au lundi 14 décembre : tous tes blocs d’étude comptent, le rattrapage finit le jeudi 24 décembre au matin, avant l’avion\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && !r.notes.some(n => /séance de référence/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
+     13 décembre, 07:20 : B, 1 h 15 par tema -- le rattrapage finit le jeudi 24 au matin, avant l'avion
+     13 décembre, 22:30 (levé à 15:45, « on commence tout demain ») : le rattrapage repart le lundi 14 -- il finit le
+     vendredi 25, au Luxembourg */
+  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au lundi 14 décembre : tous tes blocs d’étude comptent, le rattrapage finit le vendredi 25 décembre, au Luxembourg\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && !r.notes.some(n => /séance de référence/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
      'les rappels du jour : le palier 1 commence (réveil 05:20, la copie vierge), le médecin en ligne (un samedi), l\'espagnol en pause, le coiffeur et les courses à 13:30 ; la séance de référence est passée au lundi 14 (13 décembre : aucune séance notée) ; ni JJB, ni Jumu’ah un samedi, ni « Jour 1 » (' + r.notes.length + ')');
   ok(r.prieres.length === 5 && /^Fajr 06:35/.test(r.prieres[0]), 'les cinq prières : ' + r.prieres.join(', '));   /* 8 décembre : le 9 décembre, Fajr à 06:32 (06:29 le 5, 06:27 le 2) */   /* 9 décembre : le jeudi 10, Fajr à 06:33 */   /* 11 décembre : le samedi 12, Fajr à 06:35 */
   ok(!r.alerte, 'la grille du jour est celle du pas à pas : aucune alerte');
@@ -414,17 +416,22 @@ console.log('\n== 6) Le guide embarqué : du samedi 12 décembre au dimanche 24 
          seulement, le troisième brossage se lit donc dans cette ligne */
       /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le 9 sort du guide (plus de nuit blanche) : chaque jour du
          pas à pas a ses trois lignes de brossage */
-      if(d.length === 3) out.trois++;
+      /* 13 décembre, 22:30 (levé à 15:45, « on commence tout demain ») : le dimanche 13 réel (REVEILS_DATES) commence par le
+         petit-déjeuner de 15:45 et n'a pas de déjeuner -- ni brossage de midi, ni règle commune ce jour-là : il garde le
+         brossage du soir, à 22:25, avant le coucher de 22:30 */
+      if(i === '2026-12-13'){ out.d13 = d.map(r => r.t).join(','); out.sansDej13 = !G.parIso[i].jour.sig.split('|').some(x => / Déjeuner$/.test(x)); out.jours--; }
+      else if(d.length === 3) out.trois++;
       /* a l'heure ou le dejeuner finit dans la grille (le bloc qui le suit) : 12:40, 13:10, 13:15 le vendredi, 17:00 un jour d'examen */
       const sig = G.parIso[i].jour.sig.split('|'), kd = sig.findIndex(x => / Déjeuner$/.test(x));
       /* 8 décembre, 23:45 : le mercredi 9, le déjeuner sort du batch vers 13:15 -- son brossage est à 13:30 */
       /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le 9 sort du guide ; le jeudi 10, le batch finit à 12:20 et
          le déjeuner à 12:40 : son brossage suit la règle commune */
       const apres = kd > -1 && sig[kd + 1] ? sig[kd + 1].slice(0, 5) : '';
-      if(apres && d.some(r => r.titre === 'Brossage de dents' && r.t === apres)) out.apresDej++;
+      if(i !== '2026-12-13' && apres && d.some(r => r.titre === 'Brossage de dents' && r.t === apres)) out.apresDej++;
       rows.filter(r => r.k === 'etude').forEach(r => { out.etudes++; if(!(r.d || (r.pas && r.pas.length))) out.etudeVide++; if(/^Révisions · /.test(r.titre)) out.fusion++; }); });
     return out; });
-  ok(b3.trois === b3.jours && b3.apresDej === b3.jours, 'trois brossages par jour, celui de midi à la fin du déjeuner (' + b3.trois + ' et ' + b3.apresDej + ' sur ' + b3.jours + ')');
+  ok(b3.trois === b3.jours && b3.apresDej === b3.jours && b3.jours === 43, 'trois brossages par jour, celui de midi à la fin du déjeuner (' + b3.trois + ' et ' + b3.apresDej + ' sur ' + b3.jours + ', hors le dimanche 13)');
+  ok(b3.sansDej13 === true && /(^|,)22:25$/.test(b3.d13 || ''), 'le dimanche 13 (levé à 15:45, sans déjeuner) : le brossage du soir à 22:25, avant le coucher (' + b3.d13 + ')');
   /* 18 novembre : 67 jours au lieu de 70 -- 290 lignes d'etude (plus de 300 sur 70 jours). 23 novembre : 62 jours, 276 lignes.
      26 novembre : 58 jours, 272 lignes -- le rattrapage fait des blocs de projet du 28 novembre au 21 decembre des lignes d'etude.
      30 novembre : 54 jours, 252 lignes (4,7 par jour, comme avant) -- le rattrapage du 2 au 25 decembre ; plancher a 240. */

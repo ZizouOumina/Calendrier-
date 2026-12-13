@@ -1,5 +1,52 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 13 décembre, 15:45 → 22:30 — « regarde j'ai pas reussi a me lever je viens juste de me reveiller […] je ne sais pas commment je vais sortir de ce bordel », « la je vais ranger mon appart je vais tout faire, on commence tout demain », puis « Dcp c'est quoi le plan ? Tu as besoin de quoi comme documents etc. Je te les envoie demain à la première heure »
+> **Le dimanche 13 réel** (la Batcave, version 244, « Dimanche 13 levé à 15:45, le plan repart lundi ») :
+>   `REVEILS_DATES['2026-12-13']` remplace toute la grille du jour : 15:45 petit-déjeuner et Coran, 16:15 → 18:00 le ménage
+>   (le libellé de `MENAGE_INTENSIF`), 18:00 → 19:50 le batch, 19:50 dîner, 20:20 temps libre, 21:40 douche, 22:00 papier
+>   (25 min), 22:25 dents, 22:30 coucher. Au minuteur : 25 min. Le réveil de 07:30 (06:40) ne vaut plus ; son commentaire
+>   reste au-dessus, pour l'histoire.
+> **Le plan** (`plan.py` : `DEBUT` et `FILE_DES` au 14 ; `FORCE` et `NOTE` du lundi 14, Anatomía 7, 8, 9.1 et 9.2 ; les
+>   `ARRIVEES` du 13 passent au 14 ; pas d'Anki le jour 1 ; `ANKI_REGLAGES` au 15) : 12 jours, du lundi 14 à 05:30
+>   (Anatomía 7) au vendredi 25 à 11:45 (Epidemiología 21), au Luxembourg : 7 temas le 14 (Anatomía 7, 8, 9.1, 9.2, 1.1,
+>   Epidemiología 1, Biología 1 ; 10 h 37 au minuteur), 44 le dimanche 20, 62 le mercredi 23 au soir, 66 le jeudi 24 (quatre
+>   avant l'avion), les 70 le vendredi 25. La révision d'examen commence le vendredi 25 à 15:00 (l'examen blanc
+>   d'Anatomía I, J-13). `grilles.json` réextraite (seul le 13 change). `GCAL_RECONSTRUCTION_TACHES` à 16.
+> **Guide et pages** : `build_guide.py` (l'en-tête de la semaine du 7 ; le batch du dimanche à 18:00), les semaines du 7, du
+>   14 et du 21, Ta semaine, Ta semaine type, Le plan machine (les jalons : 7, 44, 62, 66, 70), LISEZMOI. Limite connue :
+>   dans le guide, le dimanche 13 garde le réveil de 05:20 et le brossage de 05:25 du gabarit (`build_guide.py` les pose
+>   à heure fixe) — un jour passé, laissé tel quel.
+> **L'agenda** : le lundi 14, les 8 blocs d'étude réécrits à la main (le jour 1 sur 12) ; le mardi 15 aussi, il était
+>   resté à la version du 13 à 04:12 : la salle en pause (Trajet salle et Retour retirés, Sport devient « Approfondir »
+>   07:20 → 09:00), la douche et le petit-déjeuner à 06:30 et 06:45, Projets perso 2 devient « Réexpliquer », la veille du
+>   simulacro (fait) devient « Clore le cours du jour », les consignes du jour 2 sur 12, le tram et le papier. Le reste,
+>   jusqu'au 24 janvier, se refait à sa prochaine ouverture (16).
+> **Tests** : sur la version 244, 117 verts sur 124 ; recalés : test48 (décembre : 149,7 h de cible, 10 092 min ; le 13 à
+>   10:00, 4,2 h attendues ; sur 44 h, 1,2 h), test57 (les sessions du samedi 12 au lundi 21 : 39 % puis 11 %, la
+>   proposition revient), test119 (le ménage du 13, sans le rideau, en pause jusqu'au 23), test120 (la note du palier :
+>   la fin le vendredi 25, au Luxembourg ; le dimanche 13, sans déjeuner, sort de la règle des trois brossages : celui du
+>   soir à 22:25), test124, test129 et test130 (jour 1 sur 12 le lundi 14, 10 h 37, 7 temas ; jour 8 le lundi 21 ;
+>   jour 11 le jeudi 24 ; jour 12 le vendredi 25 ; plus rien le samedi 26 ; Antropología 7 le samedi 19). Ensuite :
+>   124 sur 124 ; les sept audits verts ; saison A verte (187 jours, du 2 décembre au 6 juin) ; la B en cours.
+> **Sa réponse** (22:28) : dormir, deux alarmes à 05:20 ; le plan (12 jours de 10 h, 1 h 15 et 20 cartes par tema ; les
+>   70 le vendredi 25 vers midi au Luxembourg ; ensuite la révision d'examen, Anatomía d'abord) ; les documents : les
+>   guías, cronogramas et planes de trabajo sont déjà dans son Drive ; il manque les diapos de cette année (un PDF par
+>   tema ; le Drive n'a que celles de 2025, numérotées autrement) et les annales ou cuestionarios corrigés, à mettre dans
+>   un dossier « Cours S1 » du Drive (un sous-dossier par matière), lundi à midi. Ensuite : la liste des points
+>   examinables dans la page Notion de chaque tema ; il écrit ses cartes et vérifie que chaque point en a une.
+> **Trouvé dans son Drive** : la guía de Documentación (9936001105.pdf) : 8 temas (fuentes de información ; bases de
+>   datos ; honestidad académica, plagio, Vancouver ; investigación en Odontología ; du problème à l'analyse ; tipos de
+>   publicaciones ; el artículo científico ; ética de la publicación) ; 50 % l'examen, 20 % les informes, 30 % le caso.
+>   Pas de plan de trabajo de Documentación. Les formats : Epidemiología, 40 QCM (4 choix, les fausses retirent des
+>   points) et 4 questions ouvertes courtes, moitié-moitié, 30 % minimum dans chaque partie, l'examen vaut 50 % ;
+>   Antropología, 25 à 30 QCM et 1 à 4 questions ouvertes, l'examen 50 %, 5 minimum dans chaque système. Au programme
+>   officiel mais hors du plan : Epidemiología 18 (Estilos de vida y salud), Anatomía 14 et 15 (mucosa oral, órganos de
+>   la cavidad oral).
+> **Publié** : la Batcave (version 244), Ta semaine, Ta semaine type, Le plan machine.
+> **En attente** : les diapos (« Cours S1 ») ; le plan de trabajo de Documentación ; Epidemiología 18 et Anatomía 14 et 15,
+>   s'ils existent ; s'il sèche des cours pour les mercredis, jeudis et vendredis à 10 h ; #48 (Documentación dans les
+>   consignes de janvier ; « 11 de Documentación » et « 81 temas » dans Le plan machine).
+
 > ### Dimanche 13 décembre, 07:12 — « B et je veux 10 h de révision chaque jour frère c'est pas compliqué », puis « Comme ça au Luxembourg je devrai juste faire des qcm et des cartes Anki non? » (07:13)
 > **B** (07:20 ; la Batcave, version 241, « B : 1 h 15 par tema, fini le jeudi 24 » ; commit 6843b0b) : `plan.py` à 1 h 15
 >   et 20 cartes par tema (40 min et 10 cartes en version courte) ; 6 temas le dimanche 13 (Anatomía 7, 8, 9.1, 9.2, 1.1,

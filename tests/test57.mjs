@@ -72,7 +72,12 @@ function sessionsMoitie(){
      gonflerait la fidelite d'une semaine qui ne les compte pas) : les sessions vont du mercredi 9 au lundi 21, la veille
      du mardi 22. L'heure d'etude par jour (les projets n'ont plus de minuteur : ils ne comptent pas) fait 34 % la
      premiere semaine (895 min prevues du 9 au 13, 300 faites), 19 % la seconde (2 174 min du 14 au 20, 420 faites). */
-  const jours = ['2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20','2026-12-21'];
+  /* 13 decembre, 22:30 (leve a 15:45, « on commence tout demain ») : le dimanche 13 n'a plus d'etude (le papier de 22:00
+     seul, 25 min) ; du mercredi 9 au vendredi 11, rien n'est du (malade, avant le palier 1) -- la premiere semaine ne
+     prevoit plus que 311 min (286 le samedi 12, 25 le dimanche 13) : les heures des 9, 10 et 11 la porteraient a 96 %.
+     Les sessions vont du samedi 12 au lundi 21 : 120 min sur 311, 39 % la premiere semaine ; la seconde, sur les journees
+     de 10 h, reste bien sous 70 %. */
+  const jours = ['2026-12-12','2026-12-13','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20','2026-12-21'];
   jours.forEach((iso, i) => {
     const t0 = new Date(iso + 'T07:20:00+01:00').getTime();
     /* 1er décembre, le crescendo : du 2 au 13, la cible est le plancher du palier (40, 60, 80 % de la grille) -- 2 h 30 par

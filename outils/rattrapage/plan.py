@@ -99,6 +99,13 @@ A -- 1 h 30 et le samedi 26 -- et B : « B et je veux 10 h de révision chaque j
 et 10 cartes en version courte (MIN_TEMA, MIN_COURT, CARTES_TEMA, CARTES_COURT). Le plan : 6 temas le dimanche 13
 (Anatomía 7, 8, 9.1, 9.2, 1.1 et Epidemiología 1), 15 le lundi 14, 50 le dimanche 20, 69 le mercredi 23 au soir, le
 dernier (Epidemiología 21) le jeudi 24 à 08:50, avant le Luxembourg -- qui ne garde que la révision.
+
+13 décembre, 15:45 (« j'ai pas reussi a me lever je viens juste de me reveiller […] jai pas touché un cours », puis « on
+commence tout demain ») : le dimanche 13 n'a plus d'étude (REVEILS_DATES dans la Batcave : ménage, batch, coucher à 22:30).
+Le plan repart du lundi 14 (DEBUT, FILE_DES) : Anatomía 7 à 9.2 en tête (FORCE), les temas arrivés le 10 et le 11 entrent
+le 14 (ARRIVEES). Pas d'Anki le premier jour (aucune carte écrite la veille) : Anatomía 7 ouvre le bloc de 05:30, et le
+réglage du paquet passe au mardi 15 (ANKI_REGLAGES). Le plan : 12 jours, le dernier (Epidemiología 21) le vendredi 25 vers
+midi, au Luxembourg.
 """
 import copy, json, os, sys
 
@@ -106,8 +113,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
 G = json.load(open(os.path.join(ICI, 'grilles.json'), encoding='utf-8'))
 
-DEBUT = '2026-12-13'          # le dimanche 13 décembre : rien fait le samedi 12, le plan repart (le jour 1 reste le mercredi 2 ; avant : le 12, le 10, le 9, le 5, le 2, le 28 novembre)
-FILE_DES = '2026-12-13'       # la file dès le premier jour du plan
+DEBUT = '2026-12-14'          # le lundi 14 décembre : levé à 15:45 le dimanche 13, rien fait, le plan repart (le jour 1 reste le mercredi 2 ; avant : le 13, le 12, le 10, le 9, le 5, le 2, le 28 novembre)
+FILE_DES = '2026-12-14'       # la file dès le premier jour du plan
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
         "Cartes d'erreurs de la semaine", 'Simulation dentaire', 'Réexpliquer', 'Projets perso 3', 'Projets perso matinal'}
 mn = lambda h: int(h[:2]) * 60 + int(h[3:])
@@ -152,7 +159,7 @@ def charge_anki(nouvelles):
     rev = round(1.15 * sum(nouvelles[k - r] for r in RETOURS if k - r >= 0))
     sec = nouvelles[k] * 25 + rev * 10
     return (max(15, -(-sec // 300) * 5) if sec else 0), nouvelles[k], rev
-ANKI_REGLAGES = '2026-12-14'   # le premier matin d'Anki : les limites du paquet, une fois pour toutes
+ANKI_REGLAGES = '2026-12-15'   # le premier matin d'Anki : les limites du paquet, une fois pour toutes (le mardi 15 : le lundi 14, premier jour du plan, n'a pas d'Anki)
 def ANKI(minutes=15, nouv=0, rev=0, iso=None):
     parts = (['%d nouvelles cartes' % nouv] if nouv else []) + (['%d révisions' % rev] if rev else [])
     det = 'environ ' + ' et '.join(parts) if parts else 'les cartes des jours d’avant'
@@ -162,15 +169,15 @@ def ANKI(minutes=15, nouv=0, rev=0, iso=None):
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
 FORCE = {
- '2026-12-13': [an('7'), an('8'), an('9.1'), an('9.2')],   # 13 décembre : ce que le samedi 12 demandait (rien fait) passe au dimanche 13, en tête. 04:21 : l'actividad 5, la génétique, le simulacro, le cuestionario 4 et l'actividad 3 sont faits (ses mots) -- plus de bloc pour eux ; Anatomía 7 à 9.2 restent en tête, comme annoncé
+ '2026-12-14': [an('7'), an('8'), an('9.1'), an('9.2')],   # 13 décembre, 15:45 : rien fait le dimanche 13 -- ils passent au lundi 14, en tête. Avant : ce que le samedi 12 demandait (rien fait) passait au dimanche 13, en tête. 04:21 : l'actividad 5, la génétique, le simulacro, le cuestionario 4 et l'actividad 3 sont faits (ses mots) -- plus de bloc pour eux ; Anatomía 7 à 9.2 restent en tête, comme annoncé
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-13': 'Le rattrapage repart ce matin, avec Anatomía 7.',
+ '2026-12-14': 'Le rattrapage repart ce matin, avec Anatomía 7.',
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours (Anatomía 7 à 9 sont dans FORCE)
 ARRIVEES = {
- '2026-12-13': [ep('17'), at('10'), bi('14'), ep('19'), ep('20')],   # ceux du 10 et du 11 entrent au départ (13 décembre : le plan repart du 13)
+ '2026-12-14': [ep('17'), at('10'), bi('14'), ep('19'), ep('20')],   # ceux du 10 et du 11 entrent au départ (13 décembre, 15:45 : le plan repart du lundi 14)
  '2026-12-18': [ep('21')],
 }
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise

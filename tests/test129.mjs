@@ -140,13 +140,18 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
      tema, 7 temas finis le soir (Anatomía 7 à 9.2, 1.1, Epidemiología 1, Biología 1), 9 h 33 au minuteur
      13 décembre, au matin : la nuit blanche, puis la sieste -- réveil 07:30, « Approfondir » à 08:00. 07:20, B (1 h 15 par
      tema, 20 cartes) : jour 1 sur 12, 6 temas finis le soir (Anatomía 7 à 9.2, 1.1, Epidemiología 1), la fin le jeudi 24
-     avant le Luxembourg ; 07:45, la relecture papier de 21:00 compte : 8 h 41 au minuteur */
-  const anki10 = await C(fr, 'Approfondir', '2026-12-13', '08:00');
+     avant le Luxembourg ; 07:45, la relecture papier de 21:00 compte : 8 h 41 au minuteur
+     13 décembre, 22:30 (levé à 15:45, « on commence tout demain ») : le dimanche 13 n'a plus d'étude (le ménage, le
+     batch) -- le rattrapage repart le lundi 14 : jour 1 sur 12, au premier bloc de la grille du lundi (« Anki 1 », 05:30),
+     Anatomía 7 ; 7 temas finis le soir (Anatomía 7 à 9.2, 1.1, Epidemiología 1 et Biología 1), 10 h 37 au minuteur ; la
+     fin le vendredi 25, au Luxembourg */
+  const anki10 = await C(fr, 'Anki 1', '2026-12-14', '05:30');
+  ok(!/Rattrapage, jour/.test((await G(fr, '2026-12-13')).map(l => l).join(' ')) && (await G(fr, '2026-12-13'))[0] === 'Petit-déjeuner + Coran (1 page)', 'le dimanche 13, levé à 15:45 : la journée commence au petit-déjeuner, sans bloc d\'étude du rattrapage');
   /* 9 décembre, le sprint : toute l'étude compte dès le 9, 1 h 15 par tema -- 16 jours, le dernier le jeudi 24 au matin
      9 décembre, 02:00 : le bloc de 13:00 sort de la grille du 9 (le batch déborde), son heure passe au jeudi 10 à 07:00 --
      3 h 36 au minuteur le 9 (au lieu de 4 h 31), toujours 3 temas finis */
-  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 12 : 6 temas finis aujourd’hui, 8 h 41 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le jeudi 24 décembre, avant le Luxembourg\. Le rattrapage repart ce matin, avec Anatomía 7\./.test(anki10) && /08:00 → 09:15 : Anatomía 7 · Sistema muscular/.test(anki10) && !/Actividad 5|génétique/.test(anki10) && !/plancher|Bonus/.test(anki10),
-     'le rattrapage repart le dimanche 13, jour 1 sur 12 : Anatomía 7 dès 08:00 (les quatre rendus sont faits), 6 temas finis le soir, et toute l\'étude du jour compte (8 h 41)');
+  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 12 : 7 temas finis aujourd’hui, 10 h 37 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le vendredi 25 décembre, au Luxembourg\. Le rattrapage repart ce matin, avec Anatomía 7\./.test(anki10) && /05:30 → 06:30 : Anatomía 7 · Sistema muscular/.test(anki10) && !/Actividad 5|génétique/.test(anki10) && !/plancher|Bonus/.test(anki10),
+     'le rattrapage repart le lundi 14, jour 1 sur 12 : Anatomía 7 dès 05:30 (les quatre rendus sont faits), 7 temas finis le soir, et toute l\'étude du jour compte (10 h 37)');
   await ctx.close();
 }
 
@@ -253,12 +258,12 @@ console.log('\n== 6) Les migrations ==');
   await ctx.close();
 }
 
-console.log('\n== 7) Le rattrapage, du dimanche 13 au jeudi 24 décembre ==');
+console.log('\n== 7) Le rattrapage, du lundi 14 au vendredi 25 décembre ==');
 {
   const { ctx, fr } = await ouvrir('2026-12-02T08:00:00+01:00');
   const r = await fr.evaluate(() => {
     const out = {};
-    ['2026-12-02', '2026-12-05', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-21', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27'].forEach(iso => {
+    ['2026-12-02', '2026-12-05', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-21', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27'].forEach(iso => {
       const d = new Date(iso + 'T12:00:00'), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
       out[iso] = g.map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
     });
@@ -275,9 +280,11 @@ console.log('\n== 7) Le rattrapage, du dimanche 13 au jeudi 24 décembre ==');
   /* 13 décembre, 03:46 : rien de fait le samedi 12 -- 14 jours, du dimanche 13 au samedi 26 (vers 19:15), au Luxembourg ;
      le samedi 12 ne porte plus rien
      13 décembre, 07:20 : B, 1 h 15 par tema -- 12 jours, du dimanche 13 au jeudi 24 (08:50), avant l'avion ; le vendredi 25
-     et le samedi 26, au Luxembourg, plus rien */
-  ok(!/Rattrapage, jour/.test(r['2026-12-02'] + r['2026-12-05'] + r['2026-12-08'] + r['2026-12-09'] + r['2026-12-10'] + r['2026-12-11'] + r['2026-12-12']) && /Rattrapage, jour 1 sur 12/.test(r['2026-12-13']) && /Rattrapage, jour 9 sur 12/.test(r['2026-12-21']) && /Rattrapage, jour 12 sur 12/.test(r['2026-12-24']) && !/Rattrapage, jour/.test(r['2026-12-25'] + r['2026-12-26'] + r['2026-12-27']),
-     'rien du 2 au 12 (le mercredi 9 et le vendredi 11, malade, sans grille ; le samedi 12, rien de fait), jour 1 sur 12 le dimanche 13, jour 9 le lundi 21, jour 12 sur 12 le jeudi 24, plus rien du vendredi 25 au dimanche 27');
+     et le samedi 26, au Luxembourg, plus rien
+     13 décembre, 22:30 (levé à 15:45, « on commence tout demain ») : 12 jours, du lundi 14 au vendredi 25 (11:45), au
+     Luxembourg ; le dimanche 13 (le ménage, le batch) ne porte plus rien, le samedi 26 et le dimanche 27 non plus */
+  ok(!/Rattrapage, jour/.test(r['2026-12-02'] + r['2026-12-05'] + r['2026-12-08'] + r['2026-12-09'] + r['2026-12-10'] + r['2026-12-11'] + r['2026-12-12'] + r['2026-12-13']) && /Rattrapage, jour 1 sur 12/.test(r['2026-12-14']) && /Rattrapage, jour 8 sur 12/.test(r['2026-12-21']) && /Rattrapage, jour 11 sur 12/.test(r['2026-12-24']) && /Rattrapage, jour 12 sur 12/.test(r['2026-12-25']) && !/Rattrapage, jour/.test(r['2026-12-26'] + r['2026-12-27']),
+     'rien du 2 au 13 (le mercredi 9 et le vendredi 11, malade, sans grille ; le samedi 12, rien de fait ; le dimanche 13, levé à 15:45), jour 1 sur 12 le lundi 14, jour 8 le lundi 21, jour 11 le jeudi 24, jour 12 sur 12 le vendredi 25, plus rien le samedi 26 ni le dimanche 27');
   await ctx.close();
 }
 

@@ -175,8 +175,10 @@ console.log('\n== 6) Le rideau de douche à la machine, un dimanche sur quatre d
      le rideau du dimanche 13 saute ; le suivant est le 10 janvier, puis le 7 février */
   ok(JSON.stringify(r.j) === JSON.stringify([false, false, false, false, true, true]), 'dû les 10 janvier et 7 février — pas avant, ni le 13 décembre (le ménage en pause) (' + r.j.join(', ') + ')');
   /* 13 décembre, 05:15 : du 13 au 23 décembre, le ménage du dimanche va à l'étude (MENAGE_INTENSIF) -- le 13, pas de bloc
-     « Ménage » ; le dimanche 10 janvier, le ménage revient et commence par le rideau */
-  ok(r.m13 === '' && /^D'abord le rideau de douche à la machine/.test(r.m10) && !/rideau/.test(r.m6), 'ces dimanches-là, le ménage commence par le rideau (le 10 janvier ; le 13 décembre, le ménage est à l\'étude) ; les autres, rien ne change (' + r.m10.slice(0, 50) + ')');
+     « Ménage » ; le dimanche 10 janvier, le ménage revient et commence par le rideau
+     13 décembre, 22:30 (levé à 15:45, « la je vais ranger mon appart ») : le dimanche 13 réel (REVEILS_DATES) a son bloc
+     de ménage, de 16:15 à 18:00 -- sans le rideau, dont la case reste en pause jusqu'au 23 (le suivant, le 10 janvier) */
+  ok(/^À ton retour de la laverie/.test(r.m13) && !/rideau/.test(r.m13) && /^D'abord le rideau de douche à la machine/.test(r.m10) && !/rideau/.test(r.m6), 'ces dimanches-là, le ménage commence par le rideau (le 10 janvier ; le 13 décembre, levé à 15:45, le ménage sans le rideau, en pause) ; les autres, rien ne change (' + r.m10.slice(0, 50) + ' · ' + r.m13.slice(0, 40) + ')');
   ok(r.stock === 1, 'une seule fois dans le stockage (' + r.stock + ')');
   await ctx.close();
 }
