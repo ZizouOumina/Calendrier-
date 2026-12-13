@@ -87,6 +87,12 @@ temps vient des cartes écrites les jours d'avant (charge_anki : 25 s par nouvel
 1, 4, 12 et 32 jours). Le lundi 14, Anki dit aussi de régler le paquet (ANKI_REGLAGES : 200 nouvelles cartes par jour,
 9999 révisions). Le plan : 7 temas le dimanche 13, 13 le lundi 14, 44 le dimanche 20, 59 le mercredi 23, 62 le jeudi 24,
 les 70 le samedi 26 vers 11:30.
+
+13 décembre, 06:40 (« je vais dormir un peu là j'ai bu un café. Je vais dormir et commencer à réviser à 8h », après une
+nuit blanche) : le dimanche 13 s'ouvre à 07:30 dans la Batcave (REVEILS_DATES) -- le petit-déjeuner, puis l'étude à 08:00
+(« Approfondir », 80 min) ; le bloc de 05:30, Anki 1 et Anki 2 sortent. grilles.json est réextraite (le lundi 28 y prend
+aussi sa réparation de 05:55). Le plan perd 1 h 40 ce jour-là : 5 temas le dimanche 13 (Anatomía 7, 8, 9.1, 9.2 et 1.1),
+12 le lundi 14, 57 le mercredi 23, 60 le jeudi 24, les 70 le samedi 26 vers 17:30 (Epidemiología 21, au Luxembourg).
 """
 import copy, json, os, sys
 

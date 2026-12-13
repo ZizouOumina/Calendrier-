@@ -18,7 +18,8 @@ python3 outils/semaine/build_guide.py
   matin, les blocs de projets, le ménage du dimanche et la soirée libre vont à l'étude jusqu'à 600 minutes (7 h 50 du
   mardi au jeudi et 6 h le vendredi, les jours de cours). 1 h 30 par tema et 20 à 30 cartes (45 min et 10 à 15 cartes
   en Antropología) : 7 temas le dimanche 13, 13 le lundi 14, 44 le dimanche 20, 59 le mercredi 23, 62 le jeudi 24, les
-  70 le samedi 26 vers 11:30. La séance de référence passe au jeudi 21 janvier (`PREMIERE_SALLE`, `premierJourSport`
+  70 le samedi 26 vers 11:30 (à 06:40, réveillé à 07:30 après une nuit blanche : 5 le dimanche 13, 12 le lundi 14, 42
+  le dimanche 20, 57 le mercredi 23, 60 le jeudi 24, les 70 le samedi 26 vers 17:30 ; `REVEILS_DATES`). La séance de référence passe au jeudi 21 janvier (`PREMIERE_SALLE`, `premierJourSport`
   cherche au-delà de sept jours), les retests aux lundis 15 février, 22 mars et 26 avril, hors du guide (`RETESTS`
   vide). En révision, chaque bloc a sa matière : l'examen le plus proche, et « Question ouverte ou autre » et
   « Réexpliquer » pour les suivants (`REVISION_SECONDES`) ; Documentación, sans première lecture, la fait les 13 et
@@ -31,8 +32,9 @@ python3 outils/semaine/build_guide.py
 - Depuis le 13 décembre, 03:46 (« Frérot j'ai 72 cours a rattraper, cest quoi le plan la??? ») : rien de fait le
   samedi 12 (son Notion : les 26 temas d'Anatomía « PAS FAIT »). Le rattrapage (`outils/rattrapage`, `DEBUT` au 13)
   remplit les blocs d'étude du dimanche 13 au **samedi 26 décembre**, au Luxembourg (14 jours : 59 temas sur 70 le
-  mercredi 23 au soir, 62 le jeudi 24, les 70 le samedi 26 vers 08:00 -- 11:30 depuis 04:43, 1 h 30 par tema) ; le dimanche 13 commence par Anatomía 7 à 05:30,
-  puis 8, 9.1, 9.2 et 1.1. À 04:21 (« les 4 la je les ai deja fait ») : l'actividad 5, la génétique, le simulacro, le Q4
+  mercredi 23 au soir, 62 le jeudi 24, les 70 le samedi 26 vers 08:00 -- 11:30 depuis 04:43, 1 h 30 par tema ; 17:30
+  depuis 06:40, le dimanche 13 commencé à 08:00) ; le dimanche 13 commence par Anatomía 7 (à 08:00 depuis 06:40 :
+  « je vais dormir et commencer à réviser à 8h »), puis 8, 9.1, 9.2 et 1.1. À 04:21 (« les 4 la je les ai deja fait ») : l'actividad 5, la génétique, le simulacro, le Q4
   et l'actividad 3 sont faits -- la Batcave les marque faits (migration `echeances-faites-1213`), plus de « Préparer · … ».
   La montée ne bouge pas (`JOUR_1` reste au samedi 12) ; sans séance notée samedi, la séance de référence glisse au
   lundi 14 (`PREMIERE_SALLE`), comme dans la Batcave (`premierJourSport`). La semaine du 7 montre le samedi 12 sans
