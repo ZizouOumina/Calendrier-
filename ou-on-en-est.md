@@ -58,10 +58,11 @@
 >   nouveau scénario 2 quaterdecies), 119, 120, 122, 123, 124, 128, 129, 130. Campagne complète, 124 tests : 122 verts du
 >   premier coup ; test48 (décembre : 141,5 h, le lundi 28 réparé compte) et test119 (le rideau et le détartrage tombent
 >   le 10 janvier, plus le 13 décembre) recalés, verts. Audits : le contraste AA sur les deux thèmes, les 4 gabarits, le
->   câblage, la vérification profonde, les pages et ses données réelles du 28 : rien à signaler ; audit-suivi recalé
->   (la cible du lundi 21 : 9 h 07 ; les 14 décembre et 4 janvier, la boutique n'a plus de bloc, l'étude les a pris).
->   Saisons A et B, du 2 décembre au 6 juin, avec ses données : relancées avec la règle corrigée -- la saison B attendait encore la case du
->   ménage les 13 et 20 décembre ; sa règle, réécrite à part, connaît maintenant la pause.
+>   câblage, la vérification profonde, les pages et ses données réelles du 28 : rien à signaler ; audit-suivi recalé,
+>   vert (la cible du lundi 21 : 9 h 07 ; les 14 décembre et 4 janvier, la boutique n'a plus de bloc, l'étude les a pris).
+>   Saisons A et B, du 2 décembre au 6 juin, avec ses données : toutes vertes (B : 187 jours ouverts comme
+>   aujourd'hui) -- la saison B attendait encore la case du ménage les 13 et 20 décembre ; sa règle, réécrite à part,
+>   connaît maintenant la pause.
 > **L'agenda** : le dimanche 13 portait déjà le plan des 10 h (vers 05:00). Le lundi 14 avait encore l'ancien (la salle à
 >   06:40, 1 h 15 par tema, la préparation de Genética) : refait à la main avec les textes de la Batcave v239 -- la salle
 >   et ses deux trajets supprimés, Anki 1 de 05:30 à 06:30, la douche 06:30, le petit-déjeuner 06:45, Anki 2 créé (07:20
