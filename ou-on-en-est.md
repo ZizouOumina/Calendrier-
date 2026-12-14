@@ -1,5 +1,13 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, vers 17:53 — « en fait la on est daccord que j'ai pas le temps d'apprendre tout lesdétails, je dois juste reussir les examens. apres au S2 je pourrai revenir et tout apprendre »
+> **Ce que je lui ai répondu** : d'accord, le but est de réussir. Mais ses deux examens blancs (6 et 5,7 ; sous 5 si les
+>   erreurs retirent un tiers de point) montrent que le général seul ne suffit pas. La liste Notion de chaque tema est son
+>   programme (le PDF seulement pour comprendre un point), les pièges font la différence, ses 20 cartes portent sur la
+>   liste ; un examen blanc par semaine ; savoir si les erreurs retirent des points (guía docente, anciens) et demander
+>   leurs annales ; la cavité orale et les nerfs crâniens, en entier (son métier) ; Anki à garder après les examens.
+>   Proposé : une étoile sur les 5 points les plus probables de chaque liste.
+
 > ### Lundi 14 décembre, 13:57 à 14:03 — « et biocell »
 > **L'examen blanc de Biología celular** (les 13 temas, de 13:57 à 14:03) : le même format, 30 QCM à cocher en 8
 >   séries, 2 ou 3 par tema, sur les notions centrales (la bomba Na⁺/K⁺, le colágeno et la dineína pris de son cours).
