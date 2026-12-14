@@ -41,12 +41,16 @@
 >   lancées vers 10:40, au même format.
 > **Guide et pages** : semaines du 14 et du 21 réextraites ; `build_guide.py` (l'en-tête de la semaine) ; Ta semaine, Ta
 >   semaine type, Le plan machine (81 temas, environ 95 h, les jalons), Ta journée pas à pas (l'alerte : Anatomía 1.1 dès
->   10:20, les 81 le dimanche 27, la révision dès 17:30), LISEZMOI, la docstring de `plan.py`.
+>   10:20, les 81 le dimanche 27, la révision dès 17:30), LISEZMOI, la docstring de `plan.py`. Publiés vers 10:47 : la
+>   Batcave (version 253 « Plan final vérifié »), Ta semaine (45), Ta semaine type (36), Le plan machine (24), Ta journée
+>   pas à pas (161).
 > **Tests** : recalés — test118 (le compteur à 20, la sieste et le Lire de 10:20 à Anatomía 1.1, jour 1 sur 14 ; une
 >   nouvelle scène, 2 vicies : un relevé à 19 repart une fois), test120 et test124 (la fin le dimanche 27 ; les consignes
 >   du 21 au 28), test129 et test130 (Anatomía 1.1, 14 jours, Antropología 7 le vendredi 18). Les heures de ses messages
 >   corrigées dans les commentaires (10:01 et 10:07, pas 10:04 et 10:08). Campagne complète sur la version finale : 124
->   sur 124 (test35 et test17, le minuteur, tombés sous la charge de cinq files, verts relancés seuls).
+>   sur 124 (test35 et test17, le minuteur, tombés sous la charge de cinq files, verts relancés seuls). Les 7 audits
+>   verts ; saisons A et B vertes (dans la B, le 21 janvier ne s'était pas ouvert : le serveur de test, arrivé au bout
+>   de son temps, s'est coupé quelques secondes ; relancé, du 17 au 25 janvier, vert).
 
 > ### Lundi 14 décembre, vers 09:05 — « je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop ko », puis, à 09:48, « tu as fait quoi? »
 > **Ce que je lui ai répondu** : dors, réveil à 10:15 ; au réveil, debout tout de suite, la lumière, de l'eau froide sur
