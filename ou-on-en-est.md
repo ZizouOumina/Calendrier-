@@ -1,5 +1,17 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, vers 17:57 — « mais la j'ai pas dormi de la nuit je tiens pas debout, et oui on a des points négatifs »
+> **Sa soirée, à la main dans l'agenda** (permission générale) : « Clore le cours du jour » (20:25), « Écran off — lecture
+>   papier » (21:00) et « Clôture du jour » (20:05) sont retirés pour ce soir ; pas d'Anki dans le tram ; la douche passe à
+>   20:25 (10 min), les dents à 20:35, le coucher à 20:40 au lieu de 21:35. Réveil inchangé, 05:25 : presque 9 h de sommeil,
+>   le mardi 15 ne bouge pas. Le cours de Documentación (17:30 → 19:30) et le dîner (20:00) restent. Il ne doit pas ouvrir
+>   la Batcave ce soir : chaque ouverture repousse les blocs d'aujourd'hui et de demain (joursAPousser), elle remettrait les
+>   anciens. Demain, le 14 n'est plus repoussé.
+> **Ce que je lui ai dit** : zéro étude ce soir (sans sommeil, le cerveau n'enregistre presque rien, et c'est la nuit qui
+>   fixe ce qu'il a vu aujourd'hui) ; pas de sieste maintenant, il risquerait de se réveiller à minuit. Points négatifs :
+>   à 4 choix et un tiers de point retiré par faute, répondre au hasard rapporte zéro en moyenne ; il répond seulement s'il
+>   peut éliminer au moins une option, sinon il laisse blanc. Le taux exact est à vérifier dans la guía docente.
+
 > ### Lundi 14 décembre, vers 17:53 — « en fait la on est daccord que j'ai pas le temps d'apprendre tout lesdétails, je dois juste reussir les examens. apres au S2 je pourrai revenir et tout apprendre »
 > **Ce que je lui ai répondu** : d'accord, le but est de réussir. Mais ses deux examens blancs (6 et 5,7 ; sous 5 si les
 >   erreurs retirent un tiers de point) montrent que le général seul ne suffit pas. La liste Notion de chaque tema est son
