@@ -1,5 +1,12 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, vers 18:05 — « mais je sais que je vais me reveiller dans la nuit »
+> **Ce que je lui ai répondu** : ce n'est pas grave, c'est même pour ça qu'il se couche à 20:40 (une heure de marge), et le
+>   sommeil profond vient surtout en début de nuit. Avant : uriner juste avant, peu d'eau après le dîner, chambre fraîche et
+>   noire, téléphone loin. S'il se réveille : ne pas regarder l'heure ni le téléphone ; rester allongé, respirer lentement
+>   (l'expiration plus longue) ; vraiment réveillé et agacé vers vingt minutes, se lever, lumière faible, un papier calme
+>   (pas les cours), revenir quand les yeux tombent. Pas de révision avant le réveil de 05:25. Agenda inchangé.
+
 > ### Lundi 14 décembre, vers 17:57 — « mais la j'ai pas dormi de la nuit je tiens pas debout, et oui on a des points négatifs »
 > **Sa soirée, à la main dans l'agenda** (permission générale) : « Clore le cours du jour » (20:25), « Écran off — lecture
 >   papier » (21:00) et « Clôture du jour » (20:05) sont retirés pour ce soir ; pas d'Anki dans le tram ; la douche passe à
