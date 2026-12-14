@@ -1,11 +1,16 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
-> ### Lundi 14 décembre, 08:20 — « je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 j'ai deconné, tu as besoin de quoi », puis « j'ai les cours d'anat et d'anthropo deja telechargé la »
+> ### Lundi 14 décembre, 08:20 — « je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 j'ai deconné, tu as besoin de quoi », puis « j'ai les cours d'anat et d'anthropo deja telechargé la », puis, à 08:55, « j'ai telechargé tout les cours matières confondu, je fais quoi avec »
 > **Ce que je lui ai répondu** : rien à m'envoyer ; je décale sa journée (Anatomía 7 à 08:30) et je refais le plan des
 >   12 jours et son agenda avant 08:30 ; trois heures de sommeil : s'il ne fait rien avant 08:30, au lit jusqu'à 08:00 ;
 >   coucher ce soir à 21:35. Puis, pour les cours téléchargés : les ouvrir maintenant (le PDF d'Anatomía 7, le Pomodoro
 >   « Anki 2 »), ne rien envoyer pendant l'étude ; au déjeuner, les déposer dans « Cours S1 », le dossier Drive que je
->   viens de créer (il n'existait pas), un PDF par tema, Epidemiología et Biología quand il les a.
+>   viens de créer (il n'existait pas), un PDF par tema, Epidemiología et Biología quand il les a. Puis, pour tous les
+>   cours d'un coup : rien avec le tas pendant l'étude — seulement le PDF que le bloc nomme (Anatomía 7 jusqu'à 09:45,
+>   puis Anatomía 8), lu, avec ses 20 cartes ; à la prochaine pause, deux minutes : tout le dossier d'un coup dans
+>   « Cours S1 », mélangé, sans trier ni renommer. De mon côté : quel PDF va avec quel tema (sans toucher à ses fichiers),
+>   pour chaque tema la liste des points à savoir pour l'examen (ceux du jour d'abord), et Documentación au plan si elle
+>   est dedans — la seule matière qui y manque. Il me dit « c'est fait ».
 > **Le lundi 14 réel** (la Batcave, version 246 « Lundi 14 à 08:30 », puis 247) : `REVEILS_DATES['2026-12-14']` — 08:00
 >   petit-déjeuner et Coran, 08:30 la fin d'« Anki 2 » (jusqu'à 09:00) ; le bloc de 05:30 (Anki 1), la douche du matin et
 >   le début d'Anki 2 sortent ; dès 09:00, rien ne bouge, coucher 21:35. Au minuteur : 529 min au lieu de 637 (Anki 1,
@@ -31,10 +36,15 @@
 >   jalons, cinq phrases), Ta journée pas à pas (l'alerte : 08:30, 6 temas, 43, 61, les 70 vers 16:50, l'examen blanc le
 >   27), LISEZMOI. Dans le journal plus bas, une inexactitude corrigée : le mercredi 20 janvier n'a pas de JJB (l'examen
 >   d'Antropología le matin).
-> **Tests** (la campagne complète tourne encore à ce commit) : recalés au plan de 08:30 — test48 (148,1 h ; 1,3 h),
->   test78 (8 h 49, il reste 7 h 54), test84 (63 h 11), test109 (le lundi 14 dès 08:00, le pied à 05:30), test118 (18 ;
->   « 2 sexdecies » au nouveau plan ; « 2 octodecies » : son Anki 2 de 07:20 repris et passé à 08:30), test124 (les
->   consignes du 21 au 27), test126 (le soir seul le lundi 14), test129 et test130 (529 min, Anatomía 7 à 08:30).
+> **Tests** : recalés au plan de 08:30 — test48 (148,1 h ; 1,3 h), test78 (8 h 49, il reste 7 h 54), test84 (63 h 11),
+>   test109 (le lundi 14 dès 08:00, le pied à 05:30), test118 (18 ; « 2 sexdecies » au nouveau plan ; « 2 octodecies » :
+>   son Anki 2 de 07:20 repris et passé à 08:30), test124 (les consignes du 21 au 27), test126 (le soir seul le lundi 14),
+>   test129 et test130 (529 min, Anatomía 7 à 08:30). Campagne complète sur la version finale : 123 verts sur 124 ;
+>   test118 recalé encore sur trois vérifications plus anciennes du lundi 14 (l'« Anki 2 » de 08:30 porte « jour 1 sur
+>   12 » et Anatomía 7 ; rien n'est posé ce matin-là avant 08:00, ni la salle ni Anki 1), puis vert seul (110
+>   vérifications). Les 7 audits verts ; les saisons A (187 jours, 4 654 lignes) et B, vertes.
+> **Publié** : la Batcave en version 247 « Lundi 14 à 08:30, vérifié », Ta semaine 42, Ta semaine type 34, Le plan
+>   machine 22, Ta journée pas à pas 159.
 >
 > ### Dimanche 13 décembre, 23:55 — « Pas d'approfondir je m'en fou là je veux juste réussir mes examens », puis « Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir avant de dormir »
 > **Ce que je lui ai répondu** : « Approfondir » n'est que le nom d'un créneau ; chaque bloc d'étude porte des temas
