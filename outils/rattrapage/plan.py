@@ -106,6 +106,11 @@ Le plan repart du lundi 14 (DEBUT, FILE_DES) : Anatomía 7 à 9.2 en tête (FORC
 le 14 (ARRIVEES). Pas d'Anki le premier jour (aucune carte écrite la veille) : Anatomía 7 ouvre le bloc de 05:30, et le
 réglage du paquet passe au mardi 15 (ANKI_REGLAGES). Le plan : 12 jours, le dernier (Epidemiología 21) le vendredi 25 vers
 midi, au Luxembourg.
+
+14 décembre, 08:20 (« je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 j'ai deconné ») : le
+lundi 14 commence à 08:30 (REVEILS_DATES dans la Batcave ; grilles.json réextraite) -- 2 h 10 de moins. 6 temas le lundi 14
+(Anatomía 7 à 9.2, 1.1 et Epidemiología 1 ; Biología 1 passe au mardi 15), 43 le dimanche 20, 61 le mercredi 23, 64 le
+jeudi 24, les 70 le vendredi 25 vers 16:50, au Luxembourg.
 """
 import copy, json, os, sys
 
@@ -173,7 +178,7 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-14': 'Le rattrapage repart ce matin, avec Anatomía 7.',
+ '2026-12-14': 'Le rattrapage repart ce matin à 08:30, avec Anatomía 7.',   # 14 décembre, 08:20 : couché à 02:00, il commence à 08:30
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours (Anatomía 7 à 9 sont dans FORCE)
 ARRIVEES = {

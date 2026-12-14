@@ -817,6 +817,9 @@ def tete(S, jours, lundi=None):
     if club is None: L = ['Les matins de salle vont à l’étude du dimanche 13 au mercredi 20 janvier, le dernier examen ; en janvier, la salle revient le soir, cinq fois, de 19:30 à 20:45 ; ta séance de référence, le jeudi 21 janvier à 07:00. Pas de JJB jusqu’au Luxembourg : il reprend le lundi 4 janvier à 10:30 (lundi, mercredi et vendredi ; la licence et janvier au club).']
     elif lundi == '2026-12-21': L = ['Pas de salle (le soir, elle revient en janvier, cinq fois) ni de JJB (il reprend le lundi 4 janvier). Jeudi 24, l’après-midi, le départ pour le Luxembourg.']
     elif lundi == '2026-12-28': L = ['Au Luxembourg jusqu’au jeudi 31 au matin. La salle revient le soir dès le mardi 5 janvier (19:30 → 20:45) ; le JJB reprend le lundi 4 janvier à 10:30.']
+    # 14 décembre, 08:40 : la semaine du 14 tombait dans la branche de janvier (« La salle, le soir : lundi 11 et jeudi 14 », des
+    # dates de janvier) -- décembre a sa ligne : pas de salle, elle revient le soir en janvier
+    elif lundi < '2027-01-04': L = ['Pas de salle : les matins vont à l’étude jusqu’au mercredi 20 janvier, le dernier examen ; en janvier, elle revient le soir, cinq fois, de 19:30 à 20:45 ; ' + club + '.']
     elif lundi < '2027-01-18': L = ['Les matins vont à l’étude jusqu’au mercredi 20 janvier, le dernier examen. La salle, le soir : ' + ('mardi 5 et jeudi 7' if lundi == '2027-01-04' else 'lundi 11 et jeudi 14') + ', de 19:30 à 20:45 — une séance courte de tout le corps, finie une heure avant le coucher ; ' + club + '.']
     elif lundi == '2027-01-18': L = ['La salle, le soir, lundi 18 (19:30 → 20:45) ; puis elle reprend le jeudi 21 janvier à 07:00 : la séance de référence (tes maximums d’abord), puis samedi ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
     else: L = ['La salle lundi, mardi, jeudi et samedi à 07:00 (le haut du corps lundi, jeudi et samedi, les jambes aux machines le mardi) ; ' + club + '. La séance du jour est dans l’onglet Sport de la Batcave.']
@@ -858,7 +861,10 @@ def tete(S, jours, lundi=None):
         # 13 décembre, 15:45 (« j'ai pas reussi a me lever […] on commence tout demain ») : levé à 15:45, le dimanche n'a pas
         # d'étude (ménage, batch à 18:00, coucher 22:30) ; le rattrapage repart le lundi 14 à 05:30 avec Anatomía 7 -- 12 jours,
         # les 70 le vendredi 25 à 11:45, au Luxembourg.
-        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Dimanche 13, levé à 15:45 : pas d’étude — le ménage jusqu’à 18:00, le batch de 18:00 à 19:50, au lit à 22:30. Le rattrapage repart le lundi 14 à 05:30 avec Anatomía 7, en journées d’étude de 10 h : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 10 h le mardi, 9 h 40 le mercredi et le jeudi, 8 h 15 le vendredi. 1 h 15 par tema et 20 cartes Anki (40 minutes et 10 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). 12 jours : 62 temas le mercredi 23 au soir, et les 70 le vendredi 25 à 11:45 (Epidemiología 21), au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. L’espagnol est en pause jusqu’au S2 (25 janvier).')
+        # 14 décembre, 08:20 (« je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 ») : le lundi 14
+        # commence à 08:30 (REVEILS_DATES dans la Batcave) -- 6 temas ce jour-là, 61 le mercredi 23, les 70 le vendredi 25
+        # vers 16:50, au Luxembourg.
+        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Dimanche 13, levé à 15:45 : pas d’étude — le ménage jusqu’à 18:00, le batch de 18:00 à 19:50, au lit à 22:30. Le rattrapage repart le lundi 14 avec Anatomía 7 — à 08:30 (couché à 02:00) —, puis en journées d’étude de 10 h : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 10 h le mardi, 9 h 40 le mercredi et le jeudi, 8 h 15 le vendredi. 1 h 15 par tema et 20 cartes Anki (40 minutes et 10 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). 12 jours : 61 temas le mercredi 23 au soir, et les 70 le vendredi 25 vers 16:50 (Epidemiología 21), au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. L’espagnol est en pause jusqu’au S2 (25 janvier).')
     ev = []   # les evenements de la semaine, dans l'ordre des jours
     for j in S:
         ls = [b['l'] for b in j['blocs']]
@@ -881,7 +887,7 @@ def tete(S, jours, lundi=None):
         if debut_ecom is j: ev.append(jl + ' : les blocs Projets perso reviennent, l’e-commerce commence (Dossier E-commerce).')
         if any('Photos' in h for h in hab): ev.append(jl + (' : les photos du point de départ, au réveil, et une brosse à dents neuve.' if j['iso'] == PREMIERES_PHOTOS else ' : les photos du point d’étape, au réveil.'))
     if vacances:
-        L.append('Vacances de Noël : pas de cours du mercredi 23 décembre au mercredi 6 janvier. Du jeudi 24 au jeudi 31 au matin, le Luxembourg : l’étude, la boutique et la famille. La salle reprend le samedi 2 janvier, le JJB le lundi 4.')
+        L.append('Vacances de Noël : pas de cours du mercredi 23 décembre au mercredi 6 janvier. Du jeudi 24 au jeudi 31 au matin, le Luxembourg : l’étude, la boutique et la famille. La salle revient le soir le mardi 5 janvier (19:30 → 20:45), le JJB le lundi 4.')
     if partiels:
         L.append('Partiels : la Batcave est en mode partiels (pas de cours) ; chaque examen a sa préparation la veille au soir et le matin, et la page le dit jour par jour. Les cours de la fac restent dans ton agenda.')
     if inter:

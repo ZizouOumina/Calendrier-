@@ -136,8 +136,10 @@ console.log('\n== 112) Semis : un seul palier, le mois ==');
      de plus (521, 637, 555, 530, 535, 455… du 13 au 18), 10 588 min, x 0,89 = 157,1 h.
      13 decembre, 22:30 (leve a 15:45, « on commence tout demain ») : le dimanche 13 n'a plus d'etude (REVEILS_DATES : le
      menage, le batch, au lit a 22:30) -- il ne garde que le papier de 22:00 (25 min au lieu de 521) : 10 092 min, x 0,89 =
-     149,7 h. */
-  ok(m9 && Math.abs(m9.cible - 149.7) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le lundi 14, le tram et le papier compris, le dimanche 13 sans étude, levé à 15:45, Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 149,7 h (' + (m9 && m9.cible) + ')');
+     149,7 h.
+     14 decembre, 08:20 (couche a 02:00, « je commence a reviser a 8h30 ») : le lundi 14 commence a 08:30 (REVEILS_DATES) --
+     Anki 1 (50 min) sort et Anki 2 tombe de 83 a 25 min : 637 -> 529 min ce jour-la, 9 984 min, x 0,89 = 148,1 h. */
+  ok(m9 && Math.abs(m9.cible - 148.1) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le lundi 14, celui-ci dès 08:30, le tram et le papier compris, le dimanche 13 sans étude, levé à 15:45, Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 149,7 h (' + (m9 && m9.cible) + ')');
   ok(m9 && m9.auto === true, 'la cible est marquée automatique : elle suivra la grille');
   ok(!o.liste.some(x => /exo:|snus|eau_moy|depenses_var/.test(x.metrique)),
      'ni niveaux, ni snus, ni eau, ni dépenses : ils ne sont plus semés du tout');
@@ -240,7 +242,8 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
      13 decembre, 07:45 : le tram et le papier comptent -- le matin du 13 ne bouge pas : 396 min sur 10 588, x 157,1 h =
      5,9 h ; 3,7 % du mois ecoule, toujours trop tot pour juger.
      13 decembre, 22:30 (leve a 15:45) : le dimanche 13 n'a plus d'etude -- a 10:00, seul le samedi 12 est du (286 min) :
-     286 min sur 10 092, x 149,7 h = 4,2 h ; 2,8 % du mois ecoule, trop tot pour juger. */
+     286 min sur 10 092, x 149,7 h = 4,2 h ; 2,8 % du mois ecoule, trop tot pour juger.
+     14 decembre, 08:20 (le lundi 14 des 08:30) : 286 min sur 9 984, x 148,1 h = 4,2 h -- inchange. */
   ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 4,2 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 4,2 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12 ; le dimanche 13, levé à 15:45, sans étude) → dans les clous, 2,8 % du mois, trop tôt pour juger : ' + (rev && rev.txt.slice(0, 80)));
   const som = await ligne(fr, 'Sommeil');
     /* 23 septembre : la cible de sommeil est du sommeil REEL (Bevel), le temps au lit × 0,88.
@@ -311,8 +314,9 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
      13 decembre, 04:43 : les journees de 10 h -- le mois prevoit plus, la part ecoulee baisse : 2,2 h
      13 decembre, 06:40 : le dimanche commence a 08:00 -- 44 x 396 / 9 454 = 1,8 h ; 4,2 % du mois : « dans les clous »
      13 decembre, 07:45 : le tram et le papier comptent -- 44 x 396 / 10 588 = 1,6 h ; 3,7 % du mois : « dans les clous »
-     13 decembre, 22:30 (leve a 15:45) : le dimanche 13 sans etude -- 44 x 286 / 10 092 = 1,2 h ; « dans les clous » */
-  ok(rev && /attendu 1,2 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,2 h, 12 h réelles → dans les clous, sans retard (' + (rev && rev.txt.slice(0, 70)) + ')');
+     13 decembre, 22:30 (leve a 15:45) : le dimanche 13 sans etude -- 44 x 286 / 10 092 = 1,2 h ; « dans les clous »
+     14 decembre, 08:20 (le lundi 14 des 08:30, 108 min de moins dans le mois) : 44 x 286 / 9 984 = 1,26 -> 1,3 h */
+  ok(rev && /attendu 1,3 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,3 h, 12 h réelles → dans les clous, sans retard (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());

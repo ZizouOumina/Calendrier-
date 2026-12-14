@@ -1,5 +1,41 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, 08:20 — « je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 j'ai deconné, tu as besoin de quoi », puis « j'ai les cours d'anat et d'anthropo deja telechargé la »
+> **Ce que je lui ai répondu** : rien à m'envoyer ; je décale sa journée (Anatomía 7 à 08:30) et je refais le plan des
+>   12 jours et son agenda avant 08:30 ; trois heures de sommeil : s'il ne fait rien avant 08:30, au lit jusqu'à 08:00 ;
+>   coucher ce soir à 21:35. Puis, pour les cours téléchargés : les ouvrir maintenant (le PDF d'Anatomía 7, le Pomodoro
+>   « Anki 2 »), ne rien envoyer pendant l'étude ; au déjeuner, les déposer dans « Cours S1 », le dossier Drive que je
+>   viens de créer (il n'existait pas), un PDF par tema, Epidemiología et Biología quand il les a.
+> **Le lundi 14 réel** (la Batcave, version 246 « Lundi 14 à 08:30 », puis 247) : `REVEILS_DATES['2026-12-14']` — 08:00
+>   petit-déjeuner et Coran, 08:30 la fin d'« Anki 2 » (jusqu'à 09:00) ; le bloc de 05:30 (Anki 1), la douche du matin et
+>   le début d'Anki 2 sortent ; dès 09:00, rien ne bouge, coucher 21:35. Au minuteur : 529 min au lieu de 637 (Anki 1,
+>   50 min, sort ; Anki 2 passe de 83 à 25).
+> **Le plan** (`plan.py` : la docstring, la `NOTE` du 14 ; `grilles.json` réextraite — le 14 et les cinq soirs de salle de
+>   janvier) : 6 temas le lundi 14 (Anatomía 7, 8, 9.1, 9.2, 1.1, Epidemiología 1 ; 8 h 49 au minuteur), Biología 1 passe
+>   au mardi 15 à 07:20 (avant Antropología 1) ; 12 le mardi 15, 43 le dimanche 20, 61 le mercredi 23 au soir, 64 le jeudi
+>   24 (trois avant l'avion), les 70 le **vendredi 25 vers 16:50** (Epidemiología 21, au Luxembourg). Le bloc de 15:00 du
+>   25 (l'examen blanc) va au rattrapage ; la révision d'examen commence le 25 à 17:00 (« Lire », Anatomía I, J-13) ; le
+>   premier examen blanc d'Anatomía passe au dimanche 27 à 09:20 (J-11). `GCAL_RECONSTRUCTION_TACHES` à 18.
+> **L'agenda** (à la main, fini à 08:28) : « Anki 2 » passe à 08:30 → 09:00 avec la consigne du jour 1 ; les consignes des
+>   six blocs d'étude suivants réécrites (09:00, 10:20, 11:20, 13:00, 14:00, 15:00) ; le petit-déjeuner à 08:00 ; Anki 1
+>   (05:30) et la douche du matin (06:30) retirés. À sa prochaine ouverture, la reconstruction 18 reprend chaque jour
+>   jusqu'au 24 janvier.
+> **Deux erreurs à moi, trouvées en passant et corrigées** (en ligne depuis la version 245 et Ta semaine 41) : l'en-tête de
+>   la semaine du 14 disait « La salle, le soir : lundi 11 et jeudi 14 » — des soirs de janvier ; la branche de janvier de
+>   `build_guide.py` prenait aussi décembre. Décembre a maintenant sa ligne (pas de salle ; le soir, en janvier). Et les
+>   vacances disaient encore « La salle reprend le samedi 2 janvier » : elle revient le soir le mardi 5. Une troisième, plus
+>   petite : le pied du plan de secours en texte (`planTexteSemaine`) prenait le lever du lundi pour toute la semaine — il
+>   aurait écrit « Lever 08:00 » ; il prend maintenant celui d'une journée ordinaire (le mardi 15, 05:30).
+> **Guide et pages** : semaines du 14 et du 21 réextraites ; `build_guide.py` (l'en-tête de la semaine du 7 : le lundi 14 à
+>   08:30, 61 le 23, les 70 vers 16:50 ; les deux en-têtes ci-dessus) ; Ta semaine, Ta semaine type, Le plan machine (les
+>   jalons, cinq phrases), Ta journée pas à pas (l'alerte : 08:30, 6 temas, 43, 61, les 70 vers 16:50, l'examen blanc le
+>   27), LISEZMOI. Dans le journal plus bas, une inexactitude corrigée : le mercredi 20 janvier n'a pas de JJB (l'examen
+>   d'Antropología le matin).
+> **Tests** (la campagne complète tourne encore à ce commit) : recalés au plan de 08:30 — test48 (148,1 h ; 1,3 h),
+>   test78 (8 h 49, il reste 7 h 54), test84 (63 h 11), test109 (le lundi 14 dès 08:00, le pied à 05:30), test118 (18 ;
+>   « 2 sexdecies » au nouveau plan ; « 2 octodecies » : son Anki 2 de 07:20 repris et passé à 08:30), test124 (les
+>   consignes du 21 au 27), test126 (le soir seul le lundi 14), test129 et test130 (529 min, Anatomía 7 à 08:30).
+>
 > ### Dimanche 13 décembre, 23:55 — « Pas d'approfondir je m'en fou là je veux juste réussir mes examens », puis « Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir avant de dormir »
 > **Ce que je lui ai répondu** : « Approfondir » n'est que le nom d'un créneau ; chaque bloc d'étude porte des temas
 >   d'examen (le mardi 15 à 07:20 : la fin d'Antropología 1, Anatomía 1.2, Epidemiología 2), et les 10 h y sont (le lundi
@@ -12,8 +48,8 @@
 >   Luxembourg). En janvier, cinq : le mardi 5, le jeudi 7 (après l'examen d'Anatomía), le lundi 11 (après
 >   Epidemiología), le jeudi 14, le lundi 18 (après Documentación) — « 💪 Salle du soir », 19:30 → 20:45, trajets
 >   compris, à la place du temps libre ; les soirs d'examen gardent un temps libre de 20:45 à 21:25. Les autres soirs
->   vont à l'étude (les 10 h) ou au batch du mardi (12 et 19) ; les mercredis 13 et 20 ont déjà le JJB (et le 21, la
->   séance de référence) ; le jeudi 31 (le retour) et le vendredi 1er (férié) restent de côté. Ni les 10 h, ni la douche, ni le
+>   vont à l'étude (les 10 h) ou au batch du mardi (12 et 19) ; le mercredi 13 a déjà le JJB, le mercredi 20 est la
+>   veille de la séance de référence (le 21 à 07:00) ; le jeudi 31 (le retour) et le vendredi 1er (férié) restent de côté. Ni les 10 h, ni la douche, ni le
 >   coucher (21:35) ne bougent. La consigne : départ 19:30, ni café ni pré-workout ; 40 minutes de tout le corps (5 min
 >   de vélo, presse à cuisses, tractions ou tirage vertical, développé couché aux haltères, 3 × 8 à 12 à deux reps de
 >   l'échec, 2 min de repos) ; le 5, la première : les charges se cherchent ; finie à 20:30, une heure avant le coucher

@@ -32,6 +32,13 @@ python3 outils/semaine/build_guide.py
   vide). En révision, chaque bloc a sa matière : l'examen le plus proche, et « Question ouverte ou autre » et
   « Réexpliquer » pour les suivants (`REVISION_SECONDES`) ; Documentación, sans première lecture, la fait les 13 et
   14 janvier (`DOC_PREMIERE_LECTURE`).
+- Depuis le 14 décembre, 08:20 (« je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 ») :
+  le lundi 14 commence à 08:00, l'étude à 08:30 (`REVEILS_DATES` dans la Batcave : la fin d'« Anki 2 », de 08:30 à
+  09:00) ; le bloc de 05:30 et la douche du matin sortent, le reste de la journée et le coucher (21:35) ne bougent
+  pas. Le rattrapage est régénéré (`outils/rattrapage/plan.py`, `grilles.json` réextraite) : 6 temas le lundi 14
+  (Biología 1 passe au mardi 15), 43 le dimanche 20, 61 le mercredi 23, 64 le jeudi 24, les 70 le **vendredi 25 vers
+  16:50**, au Luxembourg ; le premier examen blanc d'Anatomía passe au dimanche 27. Semaines du 14 et du 21
+  réextraites ; l'en-tête de la semaine du 14 ne cite plus les soirs de salle de janvier.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,
