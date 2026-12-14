@@ -1,5 +1,24 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, 10:59 à 12:15 — « ok merci, préviens moi quand bio et anat sont prêtes », puis, à 12:00, « Tu vois le tema 10.1 teste moi dessus. Questions dures et facile. Comme le jour de l'examen » (« En anat »), « je veux pouvoir choisir », « vite » et, à 12:15, « donnes moi ma note et les reponses rapidement »
+> **Le test** (Anatomía 10.1, sur son PDF) : 15 QCM en espagnol, faciles et durs, d'abord écrits, puis à cliquer en 4
+>   séries (« je veux pouvoir choisir ») : 7 sur 15 (4,7 sur 10), 6 fausses, 2 sans réponse ; les 2 questions courtes
+>   (le trajet du LCR, le trijumeau) pas faites, il a voulu sa note tout de suite. Juste : ce qui forme le tronc, l'ordre
+>   des méninges, la tente du cervelet, la substance grise et la blanche, le LCR (20 mL/h), l'hypothalamus, les nerfs
+>   mixtes. À revoir : les noyaux du tronc (III et IV au mésencéphale), la décussation des pyramides (le bulbe), les
+>   sorties du trijumeau (fisura orbitaria superior, foramen redondo, foramen oval), la sensibilité de la langue
+>   (trijumeau) et son goût (facial), la mimique (facial), l'oblique supérieur (IV), la parotide (IX), le vague (il baisse
+>   la fréquence cardiaque). Quand Anatomía 10.1 arrive dans le plan : le tronc et les nerfs crâniens d'abord.
+> **Notion** : les 7 listes du mardi 15 prêtes vers 12:15, chacune relue sur son PDF entier, figures comprises :
+>   Antropología 2 (15 points, 5 pièges) et 3 (13 points, 6 pièges, dont la Deontología de Bentham : 1889 dans le cours,
+>   1834 en vrai — à l'examen, la date du cours) ; Epidemiología 3 (22 points, 5 pièges, avec les formules du Tema 2) ;
+>   Biología 2 (21 points, 6 pièges, dont la diapo-question « ¿Cuál de las siguientes no es una proteína transmembrana? » :
+>   le colágeno) et 3 (20 points, 5 pièges) ; Anatomía 2.1 I (22 points, 5 pièges, diapos 1 à 47) et II (22 points,
+>   5 pièges, diapos 48 à 86 ; les pourcentages et les tailles des leucocytes, qui changent d'une diapo à l'autre, sont
+>   dans les pièges). Epidemiología 2 corrigée sur son PDF : la dependencia (< 15 et > 65 sur 15-65), Friz 30-50,
+>   Sundbärg plus de 50, un 6ᵉ piège sur les tranches d'âge, qui diffèrent entre le Tema 2 et le Tema 3. Les listes de
+>   Biología 2 et d'Anatomía 2.1 II sont plus longues que celle d'Anatomía 1.1 (le modèle) : laissées telles quelles.
+
 > ### Lundi 14 décembre, 09:56 à 10:07 — « et tu penses que anki me fera apprendre tout les cours si je loupe pas un jour, ca fait combien de cartes par cours si on estime », « j'ai combien de question par matière. tu as pas compté doccu tdc va, depche toi de me faire un plan final avant que je commence », puis « et les 7 premiers temas d'anat, j'ai pas ouvert un cours frere »
 > **Ce que je lui ai répondu (Anki, 09:56)** : Anki seul, non ; Anki chaque jour plus la lecture, oui pour l'essentiel — il
 >   garde environ 9 cartes sur 10, mais seulement ce qui est sur les cartes. 20 cartes par tema (10 en Antropología) :
