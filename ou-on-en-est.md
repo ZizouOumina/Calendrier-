@@ -42,7 +42,8 @@
 >   (l'en-tête de la semaine du 7 : 10:20, 60 le 23, les 70 vers 18:15) ; Ta semaine, Ta semaine type, Le plan machine (la
 >   date, les jalons, cinq phrases), Ta journée pas à pas (l'alerte), LISEZMOI, la docstring de `plan.py`. Publiés vers
 >   09:35 : la Batcave (version 250 « Lundi 14 : 7 h 11 au minuteur »), Ta journée pas à pas (160), Ta semaine (43), Le
->   plan machine (23), Ta semaine type (35).
+>   plan machine (23), Ta semaine type (35) ; à 09:43, la marge du vendredi 25 : la semaine du 21 réextraite, le guide, la
+>   Batcave (251 « Vendredi 25 : une marge jusqu'à 19:00 ») et Ta semaine (44).
 > **Tests** : EN COURS
 
 > ### Lundi 14 décembre, 08:20 — « je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 j'ai deconné, tu as besoin de quoi », puis « j'ai les cours d'anat et d'anthropo deja telechargé la », puis, à 08:55, « j'ai telechargé tout les cours matières confondu, je fais quoi avec »
