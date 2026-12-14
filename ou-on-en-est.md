@@ -1,5 +1,14 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, 13:43 à 13:53 — « normalement tu as tout les cours d'anat du semestre, j'ai rien révisé mais fait moi une simulation type examen quand meme, je me laisse 30min pour la faire et je veux voir le note que je vais avoir », puis « bcpplus vite j'ai déja mangé »
+> **L'examen blanc** (Anatomía, tout le semestre, de 13:43 à 13:53) : 30 QCM en espagnol à cocher, en 8 séries, un ou
+>   deux par cours (les 25 PDF), sur les notions centrales de chaque tema, sans relire ses PDF diapo par diapo (il voulait
+>   aller vite). 18 justes, 11 fausses, 1 sans réponse : 6 sur 10, 4,8 si chaque erreur retire un tiers de point. Sang,
+>   tissus, peau, os : 13 sur 15 ; muscle : 1 sur 4 ; système nerveux : 3 sur 7 ; cavité orale : 1 sur 4. Fausses : le
+>   rétrocontrôle positif (le parto), la diartrosis, l'agonista, la troponina, la période réfractaire du cœur, les
+>   oligodendrocitos, l'entrée de Na⁺, le sympathique (les bronches), l'épithélium plano estratificado de la muqueuse
+>   orale, les papilas filiformes et caliciformes ; sans réponse : le giro poscentral.
+
 > ### Lundi 14 décembre, 10:59 à 12:15 — « ok merci, préviens moi quand bio et anat sont prêtes », puis, à 12:00, « Tu vois le tema 10.1 teste moi dessus. Questions dures et facile. Comme le jour de l'examen » (« En anat »), « je veux pouvoir choisir », « vite » et, à 12:15, « donnes moi ma note et les reponses rapidement »
 > **Le test** (Anatomía 10.1, sur son PDF) : 15 QCM en espagnol, faciles et durs, d'abord écrits, puis à cliquer en 4
 >   séries (« je veux pouvoir choisir ») : 7 sur 15 (4,7 sur 10), 6 fausses, 2 sans réponse ; les 2 questions courtes
