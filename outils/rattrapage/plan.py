@@ -178,7 +178,7 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-14': 'Le rattrapage repart ce matin à 08:30, avec Anatomía 7.',   # 14 décembre, 08:20 : couché à 02:00, il commence à 08:30
+ '2026-12-14': 'Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 7.',   # 14 décembre, 08:20 : couché à 02:00, il commence à 08:30 ; vers 09:05 : il dort jusqu'à 10:15 (PASSES)
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours (Anatomía 7 à 9 sont dans FORCE)
 ARRIVEES = {
@@ -195,8 +195,12 @@ T = [at(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9']]   # 7 à 9 : 
 # 9 décembre, 00:35 : du 9 décembre au 24 janvier, les blocs d'espagnol vont à la boutique (ES_PAUSE dans la Batcave). Le
 # vendredi, « Español · escribir largo » (05:30) y devient « Projets perso matinal » -- le même nom que le bloc de projet
 # du dimanche matin, que le rattrapage prend depuis le 26 novembre. Celui du vendredi reste à la boutique.
+# 14 décembre, vers 09:05 : « je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop ko » -- de
+# 08:30 à 09:00, il téléchargeait ses cours (rien d'étudié) : le bloc passé ne compte pas, Anatomía 7 commence à 10:20.
+PASSES = {'2026-12-14': {'Anki 2'}}
 def hors_plan(iso, lab):
     import datetime
+    if lab in PASSES.get(iso, ()): return True
     return lab == 'Projets perso matinal' and datetime.date.fromisoformat(iso).weekday() == 4 and '2026-12-09' <= iso <= '2027-01-24'
 
 def allouer(blocs, a_faire, file, iso, segs):
