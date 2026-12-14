@@ -39,6 +39,13 @@ python3 outils/semaine/build_guide.py
   (Biología 1 passe au mardi 15), 43 le dimanche 20, 61 le mercredi 23, 64 le jeudi 24, les 70 le **vendredi 25 vers
   16:50**, au Luxembourg ; le premier examen blanc d'Anatomía passe au dimanche 27. Semaines du 14 et du 21
   réextraites ; l'en-tête de la semaine du 14 ne cite plus les soirs de salle de janvier.
+- Depuis le 14 décembre, vers 09:05 (« je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop
+  ko ») : le bloc de 09:00 du lundi 14 devient sa sieste, jusqu'à 10:15 (`REVEILS_DATES`, le titre de la micro-sieste,
+  avec une consigne datée qui ne vaut qu'à 09:00 : `{a:'09:00', t}` dans `CONSIGNES_DATEES`) ; l'« Anki 2 » de 08:30,
+  passé à télécharger ses cours, ne compte plus pour le plan (`PASSES` dans `outils/rattrapage/plan.py`). Le plan
+  commence à 10:20 avec Anatomía 7 : 4 temas le lundi 14, 42 le dimanche 20, 60 le mercredi 23, 63 le jeudi 24, les 70
+  le **vendredi 25 vers 18:15**. Semaines du 14 et du 21 réextraites. Dans l'agenda, un bloc prend l'événement de son
+  titre qui est à SON heure avant le premier libre (les deux siestes du lundi 14 portent le même titre).
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

@@ -111,6 +111,12 @@ midi, au Luxembourg.
 lundi 14 commence à 08:30 (REVEILS_DATES dans la Batcave ; grilles.json réextraite) -- 2 h 10 de moins. 6 temas le lundi 14
 (Anatomía 7 à 9.2, 1.1 et Epidemiología 1 ; Biología 1 passe au mardi 15), 43 le dimanche 20, 61 le mercredi 23, 64 le
 jeudi 24, les 70 le vendredi 25 vers 16:50, au Luxembourg.
+
+14 décembre, vers 09:05 (« je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop ko ») : le
+bloc de 09:00 du lundi 14 devient sa sieste (REVEILS_DATES dans la Batcave ; grilles.json réextraite) et l'« Anki 2 » de
+08:30, passé à télécharger ses cours, ne compte pas (PASSES) -- 1 h 38 de moins. Le plan commence à 10:20 : 4 temas le
+lundi 14 (Anatomía 7 à 9.2 ; Anatomía 1.1 commence le soir, Epidemiología 1 passe au mardi 15), 42 le dimanche 20, 60 le
+mercredi 23, 63 le jeudi 24, les 70 le vendredi 25 vers 18:15, au Luxembourg.
 """
 import copy, json, os, sys
 
