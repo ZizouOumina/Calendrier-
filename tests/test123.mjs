@@ -42,7 +42,9 @@ console.log('\n== 1) L\'agenda ne sonne qu\'aux départs, à la clôture et au c
   }));
   semaine.forEach(j => console.log('      ' + j.iso + ' : ' + j.sonnent.join(' · ') + ' (' + j.muets + ' blocs muets)'));
   ok(semaine.every(j => j.sonnent.length >= 2 && j.sonnent.length <= 5), 'de 2 à 5 moments par jour (au lieu de ' + Math.min(...semaine.map(j => j.n)) + ' à ' + Math.max(...semaine.map(j => j.n)) + ')');
-  ok(semaine.every(j => j.sonnent.includes('Coucher 30') && j.sonnent.includes('Clôture du jour 0')), 'chaque jour : la clôture à son heure et le coucher 30 min avant');
+  /* 14 décembre, vers 18:05 (nuit blanche, « je suis ko ») : le lundi 14 n'a plus de soirée, au lit à 20:40 -- pas de
+     rappel de clôture ce soir-là ; le coucher sonne toujours */
+  ok(semaine.every(j => j.sonnent.includes('Coucher 30') && (j.iso === '2026-12-14' ? !j.sonnent.some(x => /Clôture/.test(x)) : j.sonnent.includes('Clôture du jour 0'))), 'chaque jour : la clôture à son heure (sauf le lundi 14, nuit blanche, au lit à 20:40) et le coucher 30 min avant');
   const lundi = semaine[0].sonnent, vendredi = semaine[4].sonnent;
   /* 8 décembre au soir, le sprint : pas de JJB du 10 décembre au 3 janvier -- le lundi 14 a la salle et les cours, pas le
      club ; le club sonne de nouveau le lundi 4 janvier, le premier tatami (un jour sans cours des vacances). */

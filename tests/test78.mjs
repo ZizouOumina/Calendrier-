@@ -187,8 +187,11 @@ console.log('\n== 5) Les durées s\'écrivent en heures et minutes, jamais en di
      -- Anki 1 (50 min) sort, Anki 2 passe de 83 à 25 min : 8 h 49 au minuteur ; les 55 min du scénario (une séance de
      05:30, hors de la grille du jour) comptent toujours : il reste 7 h 54
      14 décembre, vers 09:05 (sa sieste de 09:00 à 10:15) : « Étudier en avance » (73 min) devient la sieste, l'« Anki 2 » de
-     08:30 (25 min, ses cours téléchargés) ne compte plus : 7 h 11 au minuteur, il reste 6 h 16 */
-  ok(/Révision — 55 min sur 7 h 11 — il reste 6 h 16/.test(ligne), 'plan : ' + ligne.trim());
+     08:30 (25 min, ses cours téléchargés) ne compte plus : 7 h 11 au minuteur, il reste 6 h 16
+     14 décembre, vers 18:05 (épuisé, rien de fait, au lit à 20:40) : la soirée sort (REVEILS_DATES, toute la journée) -- ni
+     le papier de 21:00 (30 min) ni la clôture du cours (20 min) : 6 h 21 au minuteur, il reste 5 h 26
+     14 décembre, vers 18:10 : pas d'Anki dans le tram du retour (30 min) : 5 h 51 au minuteur, il reste 4 h 56 */
+  ok(/Révision — 55 min sur 5 h 51 — il reste 4 h 56/.test(ligne), 'plan : ' + ligne.trim());
   ok(!/\d,\dh|\d,\d h/.test(t + c + l), 'plus une seule durée en dixièmes d\'heure sur le tableau de bord');
   ok(/55 min/.test(c), 'cellule : ' + (c.match(/Révision[^|]*\|[^|]*/)||[''])[0].trim());
   await ctx.close();

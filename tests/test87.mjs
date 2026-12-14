@@ -20,7 +20,9 @@ let errs = 0;
 const ok = (c,m) => { if(c) console.log('  ok  '+m); else { errs++; console.log('  FAIL '+m); } };
 const browser = await chromium.launch();
 
-const SANS19 = {'batcave-jours-sans-cours': {ajoutes:['2026-12-14'], retires:[]}};   /* 19 octobre : le 19 est avant le jour 1 (mardi 20) -- c'est le lundi 26. 21 octobre : le JJB commence le 28 -- le lundi 2 novembre */
+const SANS19 = {'batcave-jours-sans-cours': {ajoutes:['2026-12-21'], retires:[]}};   /* 19 octobre : le 19 est avant le jour 1 (mardi 20) -- c'est le lundi 26. 21 octobre : le JJB commence le 28 -- le lundi 2 novembre */
+/* 14 décembre, vers 18:05 : le lundi 14 est écrit en entier (REVEILS_DATES, des 24:00 : épuisé, au lit à 20:40) -- sa grille ne
+   suit plus les jours sans cours ; le lundi déclaré sans cours devient le 21, un lundi du rattrapage lui aussi */
 async function ouvrir(quand, seed){
   const ctx = await browser.newContext({viewport:{width:1440,height:900}, timezoneId:'Europe/Madrid', locale:'fr-FR'});
   await ctx.addInitScript(() => { window.claude = undefined; });
@@ -107,13 +109,13 @@ console.log('\n== 287) Un jour sans cours : la plage se libère, sans jamais dou
      Español : on declare le lundi 19 sans cours, la meme journee (lundi, phase 1, pas de JJB). */
   /* 19 octobre : le jour 1 passe au mardi 20 -- le lundi 19 est avant le programme. Le lundi
      declare sans cours devient le 26, premier jour de JJB : le club garde sa matinee. */
-  const { ctx, fr } = await ouvrir('2026-12-14T09:00:00+01:00', SANS19);
-  const i = await infos(fr, '2026-12-14'), g = await jour(fr, '2026-12-14');
+  const { ctx, fr } = await ouvrir('2026-12-21T09:00:00+01:00', SANS19);
+  const i = await infos(fr, '2026-12-21'), g = await jour(fr, '2026-12-21');
   /* 11 novembre : jour 1 au jeudi 12, la muscu et le JJB le lundi 16 -- le lundi declare sans cours devient le 16, dans le mois d'espagnol repris.
      18 novembre : jour 1 au jeudi 19 -- le lundi 16 est avant le programme ; le lundi declare sans cours devient le 23, premier lundi du mois repris.
      19 novembre : pas de JJB avant le 2 decembre -- le lundi declare sans cours devient le 14 decembre, un lundi de JJB encore dans le mois repris */
   /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- le lundi 14 est dans la période « boutique » (ses blocs sont des projets) */
-  ok(i.sans === true && i.per === 'boutique-1', 'le lundi 14 décembre (déclaré sans cours) est sans cours, et dans la période boutique (' + i.per + ')');
+  ok(i.sans === true && i.per === 'boutique-1', 'le lundi 21 décembre (déclaré sans cours) est sans cours, et dans la période boutique (' + i.per + ')');
   ok(!g.some(x => /Cours|Trajet cours|Trajet retour/.test(x)), 'plus de cours, plus de trajets : ' + g.slice(13, 16).join(' | '));
   /* 6 octobre : plus de JJB avant le 26, « Lire » prend la place du club a 10:20 ; la plage du soir
      passe donc au suivant, « Réexpliquer ». Toujours un seul « Lire » dans la journee. */
@@ -128,7 +130,7 @@ console.log('\n== 287) Un jour sans cours : la plage se libère, sans jamais dou
      « Approfondir » n'est qu'une fois dans la journée (la soirée du rattrapage prend un autre nom). */
   const pp4 = g.filter(x => /Projets perso 4$/.test(x)), appr = g.filter(x => / Approfondir$/.test(x));
   ok(pp4.length === 0 && appr.length === 1 && appr[0] === '15:00 Approfondir',
-     'le bloc que le lundi du semestre 1 portait déjà à 15:00 (le 14, au rattrapage : « Approfondir ») n\'est pas reposé une seconde fois (' + pp4.concat(appr).join(' / ') + ')');
+     'le bloc que le lundi du semestre 1 portait déjà à 15:00 (le 21, au rattrapage : « Approfondir ») n\'est pas reposé une seconde fois (' + pp4.concat(appr).join(' / ') + ')');
   ok(i.coucher === '21:35' && Math.abs(i.sommeil - 7.9167) < 0.01, 'coucher 21:35 et 7 h 55 au lit visées — la même nuit que les autres (' + i.coucher + ', ' + i.sommeil + ')');
 
   /* le jeudi 1er avril 2027 : sans cours, hors phase Español -- les blocs de projet restent des projets */
@@ -198,7 +200,7 @@ console.log('\n== 290) L\'en-tête « Emploi du temps » lit la plage dans la gr
   await ctx.close();
 }
 {
-  const { ctx, fr } = await ouvrir('2026-12-14T09:00:00+01:00', SANS19);
+  const { ctx, fr } = await ouvrir('2026-12-21T09:00:00+01:00', SANS19);
   const b = await fr.evaluate(() => ({ l: document.getElementById('cal-schedule-label').textContent,
                                        g: document.querySelector('#bc-grille .v').textContent }));
   ok(/lundi \(pas de cours\)/.test(b.l), 'un lundi sans cours : « ' + b.l + ' »');

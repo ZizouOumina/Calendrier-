@@ -57,6 +57,16 @@ python3 outils/semaine/build_guide.py
   14:45** (Documentación 8), au Luxembourg ; la révision d'examen commence ce jour-là à 17:30. Documentación n'a plus
   de première lecture en janvier (`DOC_PREMIERE_LECTURE` arrêtée au 1er décembre). L'agenda repart une fois
   (`GCAL_RECONSTRUCTION_TACHES` à 20). Semaines du 14 et du 21 réextraites.
+- Depuis le 14 décembre, vers 18:05 (« mais la j'ai pas dormi de la nuit je tiens pas debout », puis « ajd j'ai réussi a
+  rien faire je suis ko ») : rien du plan du lundi 14. Le soir du 14 n'a plus d'étude -- ni « Clore le cours du jour », ni
+  le papier de 21:00, ni Anki dans le tram du retour (`etudeHorsBureau`), ni rappel « Clôture du jour » ; ses consignes
+  du soir le disent (`CONSIGNES_DATEES`) -- et le coucher passe à 20:40 (`REVEILS_DATES` : la journée entière, `des` à
+  24:00) : 5 h 51 au minuteur ce jour-là, de 10:20 au trajet de l'aller. Le rattrapage
+  repart le **mardi 15 à 05:30** avec Anatomía 1.1 (`DEBUT`, `FILE_DES` ; pas d'Anki ce premier jour, son réglage passe
+  au mercredi 16, `ANKI_REGLAGES`) : 6 temas le mardi 15, 38 le dimanche 20, 56 le mercredi 23, les 81 le **lundi 28 vers
+  11:00** (Documentación 8), au Luxembourg ; la révision commence ce jour-là à 11:20, le premier examen blanc d'Anatomía
+  reste le lundi 28 à 15:00. L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 21) ; celui du mardi 15 a été mis à
+  la main. Semaines du 14 et du 21 réextraites.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

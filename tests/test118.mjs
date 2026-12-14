@@ -104,8 +104,10 @@ console.log('\n== 1) Avant le jour 1 : les 124 partent d\'un coup, puis tout l\'
      30 novembre : 54 jours -- 1200 (plus de 22 blocs par jour : 54 × 22 = 1 188)
      11 decembre : 52 jours poses (ni le mercredi 9 ni le vendredi 11, malade) -- 1150 (52 × 22 = 1 144)
      13 décembre, 22:30 : le dimanche 13 réel (levé à 15:45) n'a plus sa matinée -- 1 147 posés : le plancher passe à
-     1 144 (toujours plus de 22 blocs par jour) */
-  ok(crees.length > 1144 && crees.every(a => a.input.startTime >= '2026-12-02'), 'rien avant le 2 décembre, tout le reste posé (' + crees.length + ' événements)');
+     1 144 (toujours plus de 22 blocs par jour)
+     14 décembre, vers 18:05 (épuisé, au lit à 20:40) : le lundi 14 perd sa soirée (le papier de 21:00, la clôture du cours)
+     -- 1 143 posés : le plancher passe à 1 140 (presque 22 blocs par jour) */
+  ok(crees.length > 1140 && crees.every(a => a.input.startTime >= '2026-12-02'), 'rien avant le 2 décembre, tout le reste posé (' + crees.length + ' événements)');
   const jours = new Set(crees.map(a => a.input.startTime.slice(0, 10)));
   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9 n'a plus de grille (GRILLES_DATEES : malade) :
      il est relu (pour le nettoyer), rien n'y est posé ; les 53 autres jours ont leurs blocs.
@@ -154,8 +156,11 @@ console.log('\n== 2) Déjà fait : rien ne repart ==');
      18:15) -- la valeur passe à 19 ; un relevé à 18 repart une fois : 2 novodecies.
      14 décembre, 10:01 et 10:07 (« tu as pas compté doccu » ; « et les 7 premiers temas d'anat, j'ai pas ouvert un cours
      frere ») : Documentación, Anatomía 14 et 15, Epidemiología 18 entrent au plan, Anatomía reprend dans l'ordre (1.1 à
-     10:20) ; les 81 le dimanche 27 vers 14:45 -- la valeur passe à 20 ; un relevé à 19 repart une fois : 2 vicies */
-  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', programme:'2026-12-02', taches:20, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
+     10:20) ; les 81 le dimanche 27 vers 14:45 -- la valeur passe à 20 ; un relevé à 19 repart une fois : 2 vicies.
+     14 décembre, vers 18:05 (« ajd j'ai reussi a rien faire je suis ko ») : le lundi 14 sort du plan, sa soirée aussi (au
+     lit à 20:40) ; le rattrapage repart le mardi 15 à 05:30 avec Anatomía 1.1, les 81 le lundi 28 vers 11:00 -- la valeur
+     passe à 21 ; un relevé à 20 repart une fois : 2 unvicies */
+  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', programme:'2026-12-02', taches:21, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
   await page.waitForTimeout(800);
   const sup = await appels(fr, 'delete_event');
@@ -166,7 +171,7 @@ console.log('\n== 2) Déjà fait : rien ne repart ==');
 }
 {
   /* Un relevé d'avant le champ « programme », mais déjà fait depuis le jour 1 (30 novembre : le mercredi 2 ; 26 novembre : le samedi 28 ; 23 novembre : le mardi 24) : il compte aussi. */
-  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', taches:20, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
+  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', taches:21, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
   await page.waitForTimeout(800);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
@@ -180,12 +185,12 @@ console.log('\n== 2 quinquies) 4 décembre, « on va commencer tout samedi » : 
      bougé, mais la montée et le rattrapage repartent du samedi 5 : chaque consigne d'étude change jusqu'au 29. */
   const { ctx, fr, page } = await ouvrir('2026-12-04T10:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', quand:'2026-12-01T07:31:04.309Z', programme:'2026-12-02', taches:2, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 52, 'elle repart une fois : chaque jour du vendredi 4 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-04' && rec.au === '2027-01-24' && rec.jours === 52, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-04' && rec.au === '2027-01-24' && rec.jours === 52, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -198,12 +203,12 @@ console.log('\n== 2 sexies) 5 décembre, les accroches : une reconstruction fait
      ouverte le 4 (taches: 3) relit chaque jour une fois, du samedi 5 au 24 janvier (51 jours). */
   const { ctx, fr, page } = await ouvrir('2026-12-05T16:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-04', quand:'2026-12-04T09:00:00.000Z', programme:'2026-12-02', taches:3, jours:52, du:'2026-12-04', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 51, 'elle repart une fois : chaque jour du samedi 5 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-05' && rec.au === '2027-01-24' && rec.jours === 51, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-05' && rec.au === '2027-01-24' && rec.jours === 51, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -216,12 +221,12 @@ console.log('\n== 2 septies) 8 décembre, « on commence tout demain » : une re
      24 janvier (48 jours). */
   const { ctx, fr, page } = await ouvrir('2026-12-08T21:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-05', quand:'2026-12-05T15:00:00.000Z', programme:'2026-12-02', taches:4, jours:51, du:'2026-12-05', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 48, 'elle repart une fois : chaque jour du mardi 8 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-08' && rec.au === '2027-01-24' && rec.jours === 48, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-08' && rec.au === '2027-01-24' && rec.jours === 48, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -234,12 +239,12 @@ console.log('\n== 2 octies) 8 décembre, 23:45, « on abandonne l\'espagnol, je 
      du 9 décembre au 24 janvier (47 jours). */
   const { ctx, fr, page } = await ouvrir('2026-12-09T05:20:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-08', quand:'2026-12-08T20:30:00.000Z', programme:'2026-12-02', taches:5, jours:48, du:'2026-12-08', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 47, 'elle repart une fois : chaque jour du mercredi 9 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -252,12 +257,12 @@ console.log('\n== 2 nonies) 9 décembre, 00:35, le sprint et le Luxembourg : une
      mercredi 9, à 05:20, du 9 décembre au 24 janvier (47 jours). */
   const { ctx, fr, page } = await ouvrir('2026-12-09T05:20:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-08', quand:'2026-12-08T22:45:00.000Z', programme:'2026-12-02', taches:6, jours:48, du:'2026-12-08', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 47, 'elle repart une fois : chaque jour du mercredi 9 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -278,12 +283,12 @@ console.log('\n== 2 decies) 9 décembre, 05:30, malade : une reconstruction fait
     {id:'tapis_20261209', recurringEventId:'tapis', summary:'🦇 Enlever les tapis', start:{dateTime:'2026-12-09T14:52:00+01:00'}, end:{dateTime:'2026-12-09T14:55:00+01:00'}, status:'confirmed'},
     {id:'centro', summary:'📞 Appelle le centro de salud', start:{dateTime:'2026-12-09T12:00:00+01:00'}, end:{dateTime:'2026-12-09T12:10:00+01:00'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 47, 'elle repart une fois : chaque jour du mercredi 9 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   const ici = ['anki_20261209', 'trajet_club', 'pp1_20261209', 'tapis_20261209', 'centro'].filter(id => sup.includes(id));
   ok(sup.includes('trajet_club') && sup.includes('pp1_20261209'), 'le mercredi 9, malade : ses « 🦇 » à venir partent (' + ici.join(', ') + ')');
@@ -301,12 +306,12 @@ console.log('\n== 2 undecies) 10 décembre, 13:38, le Skinoren en pause : une re
      qu'elle pose disent « Pas de Skinoren ». */
   const { ctx, fr, page } = await ouvrir('2026-12-10T14:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-09', quand:'2026-12-09T05:30:00.000Z', programme:'2026-12-02', taches:8, jours:47, du:'2026-12-09', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 46, 'elle repart une fois : chaque jour du jeudi 10 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-10' && rec.au === '2027-01-24' && rec.jours === 46, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-10' && rec.au === '2027-01-24' && rec.jours === 46, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const douches = (await appels(fr, 'create_event')).filter(a => /Douche/.test(a.input.summary) && String(a.input.startTime) >= '2026-12-11');
   ok(douches.length >= 40 && douches.every(a => /Pas de Skinoren/.test(a.input.description) && !/couche fine|le Skinoren, comme le matin/.test(a.input.description)), 'les douches posées du 11 décembre au 24 janvier disent « Pas de Skinoren » (' + douches.length + ' douches)');
   await ctx.close();
@@ -328,12 +333,12 @@ console.log('\n== 2 duodecies) 11 décembre, 10:06, encore malade : une reconstr
     {id:'brossage_20261211', recurringEventId:'brossage', summary:'🦇 Brossage de dents après le déjeuner', start:{dateTime:'2026-12-11T13:15:00+01:00'}, end:{dateTime:'2026-12-11T13:20:00+01:00'}, status:'confirmed'},
     {id:'aulit', summary:'🛌 Au lit (malade : repos)', start:{dateTime:'2026-12-11T21:00:00+01:00'}, end:{dateTime:'2026-12-11T21:15:00+01:00'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 45, 'elle repart une fois : chaque jour du vendredi 11 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-11' && rec.au === '2027-01-24' && rec.jours === 45, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-11' && rec.au === '2027-01-24' && rec.jours === 45, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   const ici = ['avance_20261211', 'jumuah_20261211', 'coucher_20261211', 'brossage_20261211', 'aulit'].filter(id => sup.includes(id));
   ok(sup.includes('jumuah_20261211') && sup.includes('coucher_20261211'), 'le vendredi 11, malade : ses « 🦇 » à venir partent (' + ici.join(', ') + ')');
@@ -350,10 +355,13 @@ console.log('\n== 2 duodecies) 11 décembre, 10:06, encore malade : une reconstr
      14 décembre, vers 09:05 : sa sieste de 09:00 à 10:15 -- le plan commence à 10:20 : Anatomía 7 dans le « Lire » de
      10:20, « jour 1 sur 12 ».
      14 décembre, 10:07 : il part de zéro, Anatomía dans l'ordre ; Documentación au plan -- Anatomía 1.1 dans le « Lire »
-     de 10:20, « jour 1 sur 14 ». */
+     de 10:20, « jour 1 sur 14 ».
+     14 décembre, vers 18:05 (« ajd j'ai reussi a rien faire je suis ko », après une nuit blanche) : le lundi 14 sort du
+     plan -- son Lire de 10:20 n'a plus de tema ; « jour 1 sur 14 » le mardi 15, Anatomía 1.1 à 05:30. */
   const s12 = crees.filter(a => String(a.input.startTime).startsWith('2026-12-13'));
   const l14 = crees.find(a => String(a.input.startTime).startsWith('2026-12-14T10:20'));
-  ok(s12.some(a => /Ménage/.test(a.input.summary || '')) && !s12.some(a => /📚|Rattrapage, jour/.test(a.input.description || '')) && l14 && /Lire/.test(l14.input.summary || '') && /Rattrapage, jour 1 sur 14/.test(l14.input.description || '') && /10:20 → 11:20 : Anatomía 1\.1/.test(l14.input.description || '') && !crees.some(a => /^2026-12-14T0[0-7]:/.test(String(a.input.startTime))), 'le dimanche 13 réel, le ménage et pas de tema (' + s12.length + ' blocs posés ce jour-là) ; le lundi 14, 10:20 (Lire, après sa sieste) : Anatomía 1.1, « jour 1 sur 14 », rien avant 08:00');
+  const m15 = crees.find(a => String(a.input.startTime).startsWith('2026-12-15T05:30'));
+  ok(s12.some(a => /Ménage/.test(a.input.summary || '')) && !s12.some(a => /📚|Rattrapage, jour/.test(a.input.description || '')) && l14 && /Lire/.test(l14.input.summary || '') && !/📚|Rattrapage, jour/.test(l14.input.description || '') && m15 && /Rattrapage, jour 1 sur 14/.test(m15.input.description || '') && /05:30 → 06:30 : Anatomía 1\.1/.test(m15.input.description || '') && !crees.some(a => /^2026-12-14T0[0-7]:/.test(String(a.input.startTime))), 'le dimanche 13 réel, le ménage et pas de tema (' + s12.length + ' blocs posés ce jour-là) ; le lundi 14, 10:20 (Lire, après sa sieste) : pas de tema, rien avant 08:00 ; le mardi 15, 05:30 : Anatomía 1.1, « jour 1 sur 14 »');
   await ctx.close();
 }
 
@@ -368,12 +376,12 @@ console.log('\n== 2 terdecies) 13 décembre, 03:46, rien de fait le samedi 12 : 
      le jeudi 24 à 08:50 -- « jour 1 sur 12 ». */
   const { ctx, fr, page } = await ouvrir('2026-12-13T04:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-11', quand:'2026-12-11T09:00:00.000Z', programme:'2026-12-02', taches:10, jours:45, du:'2026-12-11', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 43, 'elle repart une fois : chaque jour du dimanche 13 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const crees = await appels(fr, 'create_event');
   ok(!crees.some(a => String(a.input.startTime).startsWith('2026-12-12')), 'rien n\'est posé le samedi 12, passé');
   const s13 = crees.filter(a => String(a.input.startTime).startsWith('2026-12-13'));
@@ -383,9 +391,12 @@ console.log('\n== 2 terdecies) 13 décembre, 03:46, rien de fait le samedi 12 : 
      14 décembre, 08:20 : couché à 02:00 -- le lundi 14 commence à 08:30 (REVEILS_DATES) : « jour 1 sur 12 » dans
      l'« Anki 2 » de 08:30, Anatomía 7.
      14 décembre, vers 09:05 : sa sieste de 09:00 à 10:15 -- « jour 1 sur 12 » dans le « Lire » de 10:20, Anatomía 7.
-     14 décembre, 10:07 : Anatomía dans l'ordre, Documentación au plan -- « jour 1 sur 14 », Anatomía 1.1. */
+     14 décembre, 10:07 : Anatomía dans l'ordre, Documentación au plan -- « jour 1 sur 14 », Anatomía 1.1.
+     14 décembre, vers 18:05 (nuit blanche, « je suis ko ») : le lundi 14 sort du plan -- « jour 1 sur 14 » le mardi 15,
+     Anatomía 1.1 à 05:30 ; le Lire de 10:20 du lundi n'a plus de tema. */
   const l14 = crees.find(a => String(a.input.startTime).startsWith('2026-12-14T10:20'));
-  ok(s13.some(a => /Ménage/.test(a.input.summary || '')) && !s13.some(a => /📚|Rattrapage, jour/.test(a.input.description || '')) && l14 && /Lire/.test(l14.input.summary || '') && /Rattrapage, jour 1 sur 14/.test(l14.input.description || '') && /10:20 → 11:20 : Anatomía 1\.1/.test(l14.input.description || ''), 'le dimanche 13 réel, le ménage et pas de tema (' + s13.length + ' blocs posés ce jour-là) ; le lundi 14, 10:20 (Lire) : « jour 1 sur 14 », Anatomía 1.1');
+  const m15 = crees.find(a => String(a.input.startTime).startsWith('2026-12-15T05:30'));
+  ok(s13.some(a => /Ménage/.test(a.input.summary || '')) && !s13.some(a => /📚|Rattrapage, jour/.test(a.input.description || '')) && l14 && /Lire/.test(l14.input.summary || '') && !/📚|Rattrapage, jour/.test(l14.input.description || '') && m15 && /Rattrapage, jour 1 sur 14/.test(m15.input.description || '') && /05:30 → 06:30 : Anatomía 1\.1/.test(m15.input.description || ''), 'le dimanche 13 réel, le ménage et pas de tema (' + s13.length + ' blocs posés ce jour-là) ; le lundi 14, 10:20 (Lire) : pas de tema ; le mardi 15, 05:30 : « jour 1 sur 14 », Anatomía 1.1');
   await ctx.close();
 }
 
@@ -402,12 +413,12 @@ console.log('\n== 2 quaterdecies) 13 décembre, 05:10 : une reconstruction faite
     {id:'trajetsalle_20261214', recurringEventId:'trajetsalle', summary:'🦇 Trajet salle', start:{dateTime:'2026-12-14T06:40:00+01:00'}, end:{dateTime:'2026-12-14T07:00:00+01:00'}, status:'confirmed'},
     {id:'sport_20261214', recurringEventId:'sport', summary:'🦇 Sport', start:{dateTime:'2026-12-14T07:00:00+01:00'}, end:{dateTime:'2026-12-14T07:55:00+01:00'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 43, 'elle repart une fois : chaque jour du dimanche 13 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(sup.includes('sport_20261214') && sup.includes('trajetsalle_20261214'), 'la salle en pause : le Sport et le trajet du lundi 14 partent');
   const crees = await appels(fr, 'create_event');
@@ -425,20 +436,22 @@ console.log('\n== 2 quindecies) 13 décembre, 08:30 : une reconstruction faite l
      19:30 disent « Dans le tram : Anki » ; le dimanche 13, le bloc de 21:00 dit « Trente minutes sur papier » ; le
      vendredi 18 reçoit l'Anki du midi à 12:50.
      13 décembre, 22:30 : le dimanche 13 réel (levé à 15:45) -- sa lecture papier passe à 22:00 ; celle de 21:00 se lit le
-     lundi 14, jour de cours. */
+     lundi 14, jour de cours.
+     14 décembre, vers 18:05 (nuit blanche, « je suis ko ») : le soir du lundi 14 n'a plus ni Anki au retour ni papier --
+     le tram et le papier se lisent le mardi 15 (aller 15:00, retour 17:30, papier 21:00). */
   const { ctx, fr, page } = await ouvrir('2026-12-13T08:30:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-13', quand:'2026-12-13T05:00:00.000Z', programme:'2026-12-02', taches:14, jours:43, du:'2026-12-13', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 43, 'elle repart une fois : chaque jour du dimanche 13 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const crees = await appels(fr, 'create_event');
   const a = h => crees.find(x => String(x.input.startTime).startsWith(h));
-  const aller = a('2026-12-14T17:00'), retour = a('2026-12-14T19:30'), papier = a('2026-12-13T22:00'), papier14 = a('2026-12-14T21:00'), midi = a('2026-12-18T12:50');
-  ok(aller && /Dans le tram : Anki/.test(aller.input.description || '') && retour && /Dans le tram : Anki/.test(retour.input.description || ''), 'le lundi 14, le trajet de 17:00 et celui de 19:30 : « Dans le tram : Anki » (' + [aller, retour].map(x => x ? x.input.summary : '-').join(' · ') + ')');
-  ok(papier && /Trente minutes sur papier, qui comptent dans ton étude du jour/.test(papier.input.description || '') && papier14 && /Trente minutes sur papier, qui comptent dans ton étude du jour/.test(papier14.input.description || ''), 'le dimanche 13 à 22:00 et le lundi 14 à 21:00 : « Trente minutes sur papier » (' + [papier, papier14].map(x => x ? x.input.summary : '-').join(' · ') + ')');
+  const aller = a('2026-12-15T15:00'), retour = a('2026-12-15T17:30'), papier = a('2026-12-13T22:00'), papier15 = a('2026-12-15T21:00'), midi = a('2026-12-18T12:50');
+  ok(aller && /Dans le tram : Anki/.test(aller.input.description || '') && retour && /Dans le tram : Anki/.test(retour.input.description || ''), 'le mardi 15, le trajet de 15:00 et celui de 17:30 : « Dans le tram : Anki » (' + [aller, retour].map(x => x ? x.input.summary : '-').join(' · ') + ')');
+  ok(papier && /Trente minutes sur papier, qui comptent dans ton étude du jour/.test(papier.input.description || '') && papier15 && /Trente minutes sur papier, qui comptent dans ton étude du jour/.test(papier15.input.description || ''), 'le dimanche 13 à 22:00 et le mardi 15 à 21:00 : « Trente minutes sur papier » (' + [papier, papier15].map(x => x ? x.input.summary : '-').join(' · ') + ')');
   ok(midi && /Anki du midi/.test(midi.input.summary || ''), 'le vendredi 18, 12:50 : l\'Anki du midi (' + (midi ? midi.input.summary : '-') + ')');
   await ctx.close();
 }
@@ -460,28 +473,33 @@ console.log('\n== 2 sexdecies) 14 décembre, 05:30 : une reconstruction faite le
      d'Anatomía 1.1 puis Epidemiología 1 ; le vendredi 25 (jour 12) finit les 7 derniers.
      14 décembre, 10:01 et 10:07 (Documentación au plan ; Anatomía dans l'ordre, dès 1.1) : 10:20 (Lire) porte Anatomía 1.1
      (jour 1 sur 14, 4 temas) ; le mardi 15, 07:20, la fin d'Epidemiología 2 puis Biología 2 ; le jeudi 24 (jour 11) finit
-     3 temas, le vendredi 25 (jour 12) 7, le samedi 26 (jour 13) 6, le dimanche 27 (jour 14) les 5 derniers. */
+     3 temas, le vendredi 25 (jour 12) 7, le samedi 26 (jour 13) 6, le dimanche 27 (jour 14) les 5 derniers.
+     14 décembre, vers 18:05 (nuit blanche, « ajd j'ai reussi a rien faire je suis ko ») : le lundi 14 sort du plan -- son
+     Lire de 10:20 n'a plus de tema ; le mardi 15, 05:30, Anatomía 1.1 (jour 1 sur 14, 6 temas), 07:20 la fin d'Anatomía 1.1
+     puis Epidemiología 1 ; le jeudi 24 est le jour 10 (3 temas), le vendredi 25 le jour 11 (7), le samedi 26 le jour 12 (6),
+     le dimanche 27 le jour 13 (6), le lundi 28 le jour 14 (les 3 derniers) ; le mardi 29 n'a plus de rattrapage. */
   const { ctx, fr, page } = await ouvrir('2026-12-14T05:30:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-13', quand:'2026-12-13T15:30:00.000Z', programme:'2026-12-02', taches:15, jours:43, du:'2026-12-13', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 42, 'elle repart une fois : chaque jour du lundi 14 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const crees = await appels(fr, 'create_event');
   /* 42 jours, plus de 22 blocs par jour : 42 × 22 = 924 */
   ok(crees.length > 924 && crees.every(a => a.input.startTime >= '2026-12-14T08:00'), 'rien avant le lundi 14 à 08:00, tout le reste posé (' + crees.length + ' événements)');
   const a = h => crees.find(x => String(x.input.startTime).startsWith(h));
   const d = x => x ? String(x.input.description || '') : '';
-  const l0830 = a('2026-12-14T08:30'), l0900 = a('2026-12-14T09:00'), l1020 = a('2026-12-14T10:20'), m0720 = a('2026-12-15T07:20');
+  const l0830 = a('2026-12-14T08:30'), l0900 = a('2026-12-14T09:00'), l1020 = a('2026-12-14T10:20'), m0530 = a('2026-12-15T05:30'), m0720 = a('2026-12-15T07:20');
   const j24 = a('2026-12-24T05:30'), v25 = a('2026-12-25T05:30'), s26 = a('2026-12-26T05:30');
   ok(l0830 && /Anki 2/.test(l0830.input.summary || '') && !/Rattrapage, jour|Anatomía 7/.test(d(l0830)), 'le lundi 14, 08:30 : Anki 2, sa consigne ordinaire -- le plan ne le compte pas (' + d(l0830).slice(0, 90) + ')');
   ok(l0900 && /😴 Micro-sieste/.test(l0900.input.summary || '') && /réveil à 10:15/.test(d(l0900)) && /À 10:20 : Anatomía 1\.1\./.test(d(l0900)), 'le lundi 14, 09:00 : sa sieste, réveil à 10:15 (' + d(l0900).slice(0, 90) + ')');
-  ok(l1020 && /Lire/.test(l1020.input.summary || '') && /jour 1 sur 14 : 4 temas finis aujourd’hui/.test(d(l1020)) && /le rattrapage finit le dimanche 27 décembre, au Luxembourg\. Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1\.1\./.test(d(l1020)) && /10:20 → 11:20 : Anatomía 1\.1 · Homeostasis I/.test(d(l1020)), 'le lundi 14, 10:20 : Lire, Anatomía 1.1, jour 1 sur 14, 4 temas (' + d(l1020).slice(0, 90) + ')');
-  ok(m0720 && /Approfondir/.test(m0720.input.summary || '') && /📚 Epidemiología 2 \(fin\) · Biología 2 — 07:20 → 08:10 : la fin d’Epidemiología 2\. 08:10 → 09:00 : Biología 2 · Membrana plasmática/.test(d(m0720)), 'le mardi 15, 07:20 : Approfondir, la fin d\'Epidemiología 2 puis Biología 2 (' + (m0720 ? m0720.input.summary : '-') + ')');
-  const d27 = a('2026-12-27T05:30'), l28 = crees.filter(x => String(x.input.startTime).startsWith('2026-12-28'));
-  ok(j24 && /jour 11 sur 14 : 3 temas/.test(d(j24)) && v25 && /Anki 2/.test(v25.input.summary || '') && /jour 12 sur 14 : 7 temas/.test(d(v25)) && s26 && /jour 13 sur 14 : 6 temas/.test(d(s26)) && d27 && /jour 14 sur 14 : 5 temas/.test(d(d27)) && l28.length && !l28.some(x => /Rattrapage, jour/.test(d(x))), 'le jeudi 24, jour 11 (3 temas) ; le vendredi 25, jour 12 (7) ; le samedi 26, jour 13 (6) ; le dimanche 27, jour 14 (5) ; le lundi 28, plus de rattrapage');
+  ok(l1020 && /Lire/.test(l1020.input.summary || '') && !/📚|Rattrapage, jour/.test(d(l1020)), 'le lundi 14, 10:20 : Lire, sans tema -- le lundi 14 sort du plan (' + d(l1020).slice(0, 90) + ')');
+  ok(m0530 && /jour 1 sur 14 : 6 temas finis aujourd’hui/.test(d(m0530)) && /le rattrapage finit le lundi 28 décembre, au Luxembourg\. Le rattrapage repart ce matin avec Anatomía 1\.1/.test(d(m0530)) && /05:30 → 06:30 : Anatomía 1\.1 · Homeostasis I/.test(d(m0530)), 'le mardi 15, 05:30 : Anatomía 1.1, jour 1 sur 14, 6 temas (' + d(m0530).slice(0, 90) + ')');
+  ok(m0720 && /Approfondir/.test(m0720.input.summary || '') && /📚 Anatomía 1\.1 \(fin\) · Epidemiología 1 — 07:20 → 07:35 : la fin d’Anatomía 1\.1\. 07:35 → 08:50 : Epidemiología 1 · Concepto de salud y determinantes/.test(d(m0720)), 'le mardi 15, 07:20 : Approfondir, la fin d\'Anatomía 1.1 puis Epidemiología 1 (' + (m0720 ? m0720.input.summary : '-') + ')');
+  const d27 = a('2026-12-27T05:30'), l28 = a('2026-12-28T05:30'), ma29 = crees.filter(x => String(x.input.startTime).startsWith('2026-12-29'));
+  ok(j24 && /jour 10 sur 14 : 3 temas/.test(d(j24)) && v25 && /Anki 2/.test(v25.input.summary || '') && /jour 11 sur 14 : 7 temas/.test(d(v25)) && s26 && /jour 12 sur 14 : 6 temas/.test(d(s26)) && d27 && /jour 13 sur 14 : 6 temas/.test(d(d27)) && l28 && /jour 14 sur 14 : 3 temas/.test(d(l28)) && ma29.length && !ma29.some(x => /Rattrapage, jour/.test(d(x))), 'le jeudi 24, jour 10 (3 temas) ; le vendredi 25, jour 11 (7) ; le samedi 26, jour 12 (6) ; le dimanche 27, jour 13 (6) ; le lundi 28, jour 14 (3) ; le mardi 29, plus de rattrapage');
   await ctx.close();
 }
 
@@ -499,12 +517,12 @@ console.log('\n== 2 septdecies) 14 décembre, 12:20 : une reconstruction faite l
                    'batcave-examens-heures': {'Anatomía I':{debut:'13:30', fin:'15:30'}, 'Epidemiología':{debut:'08:30', fin:'10:30'}, 'Biología celular':{debut:'13:30', fin:'15:30'}, 'Documentación':{debut:'08:30', fin:'10:30'}, 'Antropología':{debut:'08:30', fin:'10:30'}}};
   const { ctx, fr, page } = await ouvrir('2026-12-14T12:20:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, EXAMENS, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-14', quand:'2026-12-14T04:30:00.000Z', programme:'2026-12-02', taches:16, jours:42, du:'2026-12-14', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 42, 'elle repart une fois : chaque jour du lundi 14 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const crees = await appels(fr, 'create_event');
   const salle = crees.filter(a => /Salle du soir/.test(a.input.summary || ''));
   const jours = salle.map(a => String(a.input.startTime).slice(0, 16)).sort();
@@ -530,16 +548,18 @@ console.log('\n== 2 octodecies) 14 décembre, 08:20 : une reconstruction faite l
      consigne ordinaire, la sieste de 09:00 est posée (l'« Étudier en avance » à venir part), et le Lire de 10:20 porte
      Anatomía 7, jour 1 sur 12, 4 temas.
      14 décembre, 10:07 : Anatomía dans l'ordre, Documentación au plan -- la sieste dit « À 10:20 : Anatomía 1.1 », et le
-     Lire de 10:20 porte Anatomía 1.1, jour 1 sur 14, 4 temas. */
+     Lire de 10:20 porte Anatomía 1.1, jour 1 sur 14, 4 temas.
+     14 décembre, vers 18:05 (nuit blanche, « je suis ko ») : le lundi 14 sort du plan -- la sieste du matin garde son texte,
+     le Lire de 10:20 n'a plus de tema (sa consigne ordinaire) ; le rattrapage repart le mardi 15. */
   const { ctx, fr, page } = await ouvrir('2026-12-14T08:20:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-13', quand:'2026-12-13T22:40:00.000Z', programme:'2026-12-02', taches:17, jours:43, du:'2026-12-13', au:'2027-01-24'}}));
   await fr.evaluate(() => { window.__gcalEvents.push(
     {id:'anki2_14', summary:'🦇 Anki 2', description:'Lance le Pomodoro « Anki 2 ». 📚 Anatomía 7 (fin) · Anatomía 8 — 07:20 → 07:35 : la fin d’Anatomía 7. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T07:20:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T09:00:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'},
     {id:'etude_20261214', recurringEventId:'etude', summary:'🦇 Étudier en avance', description:'Lance le Pomodoro « Étudier en avance ». 📚 Anatomía 8 (fin) · Anatomía 9.1 — la consigne d’avant. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T09:00:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T10:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const maj = (await appels(fr, 'update_event')).filter(m => m.input.eventId === 'anki2_14');
   const ev = await fr.evaluate(() => window.__gcalEvents.find(e => e.id === 'anki2_14'));
   ok(maj.length >= 1 && ev && String(ev.start.dateTime).slice(0, 16) === '2026-12-14T08:30' && String(ev.end.dateTime).slice(0, 16) === '2026-12-14T09:00', 'son « Anki 2 » de 07:20 est repris et passe à 08:30 → 09:00 (' + (ev && ev.start.dateTime + ' → ' + ev.end.dateTime) + ')');
@@ -550,7 +570,7 @@ console.log('\n== 2 octodecies) 14 décembre, 08:20 : une reconstruction faite l
   const et = await fr.evaluate(() => window.__gcalEvents.find(e => e.id === 'etude_20261214'));
   ok(et && et.status === 'cancelled', 'l\'« Étudier en avance » de 09:00, à venir, part (' + (et && et.status) + ')');
   const lire = crees.find(a => /^🦇 Lire$/.test(a.input.summary || '') && String(a.input.startTime).startsWith('2026-12-14T10:20'));
-  ok(lire && /jour 1 sur 14 : 4 temas finis aujourd’hui/.test(lire.input.description || '') && /Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1\.1\./.test(lire.input.description || '') && /10:20 → 11:20 : Anatomía 1\.1 · Homeostasis I/.test(lire.input.description || ''), 'le Lire de 10:20 : Anatomía 1.1, jour 1 sur 14, 4 temas (' + String(lire && lire.input.description).slice(0, 100) + ')');
+  ok(lire && !/📚|Rattrapage, jour/.test(lire.input.description || '') && /Le chapitre que la réponse « estudia »/.test(lire.input.description || ''), 'le Lire de 10:20 : sa consigne ordinaire, sans tema -- le lundi 14 sort du plan (' + String(lire && lire.input.description).slice(0, 100) + ')');
   ok(!crees.some(a => String(a.input.startTime) < '2026-12-14T08:00'), 'rien de créé avant 08:00 : ni Anki 1 à 05:30, ni douche du matin');
   ok(!crees.some(a => /^🦇 Anki 2$/.test(a.input.summary || '') && String(a.input.startTime).startsWith('2026-12-14')), 'pas de second « Anki 2 » le lundi 14');
   await ctx.close();
@@ -565,17 +585,19 @@ console.log('\n== 2 novodecies) 14 décembre, vers 09:05, sa sieste : une recons
      réveil (10:16), sa Batcave relit chaque jour une fois, SANS relevé du lundi 14 : chaque sieste garde son événement, à
      son heure (avant, la sieste de 09:00 prenait le premier du même titre : la micro-sieste de 12:40, déplacée à 09:00),
      aucune n'est créée ni retirée, et le Lire de 10:20 prend le plan du jour (4 temas).
-     14 décembre, 10:07 : Anatomía dans l'ordre -- le Lire de 10:20 prend Anatomía 1.1 (jour 1 sur 14). */
+     14 décembre, 10:07 : Anatomía dans l'ordre -- le Lire de 10:20 prend Anatomía 1.1 (jour 1 sur 14).
+     14 décembre, vers 18:05 (nuit blanche, « je suis ko ») : le lundi 14 sort du plan -- le Lire de 10:20 garde son
+     événement et prend sa consigne ordinaire, sans tema. */
   const { ctx, fr, page } = await ouvrir('2026-12-14T10:16:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-14', quand:'2026-12-14T07:27:00.000Z', programme:'2026-12-02', taches:18, jours:42, du:'2026-12-14', au:'2027-01-24'}}));
   await fr.evaluate(() => { window.__gcalEvents.push(
     {id:'sieste_20261214', recurringEventId:'sieste', summary:'🦇 😴 Micro-sieste', description:'20 min, alarme mise. Pas plus, sinon tu dormiras mal ce soir. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T12:40:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T13:00:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'},
     {id:'etude_20261214', recurringEventId:'etude', summary:'🦇 😴 Micro-sieste', description:"Ta sieste, réveil à 10:15, le téléphone loin du lit. Au réveil : debout tout de suite, la lumière, de l'eau froide sur le visage, un grand verre d'eau. À 10:20 : Anatomía 7. Bloc du planning Batcave.", start:{dateTime:'2026-12-14T09:00:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T10:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'},
     {id:'lire_20261214', recurringEventId:'lire', summary:'🦇 Lire', description:'Lance le Pomodoro « Lire ». 📚 Anatomía 8 (fin) · Anatomía 9.1 — la consigne d’avant. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T10:20:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T11:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const lire = id => fr.evaluate(i => window.__gcalEvents.find(e => e.id === i), id);
   const s9 = await lire('etude_20261214'), s12 = await lire('sieste_20261214'), li = await lire('lire_20261214');
   ok(s9 && s9.status !== 'cancelled' && String(s9.start.dateTime).slice(0, 16) === '2026-12-14T09:00' && String(s9.end.dateTime).slice(0, 16) === '2026-12-14T10:20' && /réveil à 10:15/.test(s9.description || ''), 'sa sieste de 09:00 reste à 09:00 → 10:20, avec sa consigne (' + (s9 && s9.start.dateTime) + ')');
@@ -585,7 +607,7 @@ console.log('\n== 2 novodecies) 14 décembre, vers 09:05, sa sieste : une recons
   ok(!crees.some(a => String(a.input.startTime).startsWith('2026-12-14') && String(a.input.startTime) < '2026-12-14T10:16'), 'rien de créé dans la matinée passée (l\'Anki 2 de 08:30 compris)');
   const sup = (await appels(fr, 'delete_event')).filter(a => /_20261214$/.test(a.input.eventId));
   ok(!sup.length, 'rien de retiré parmi ses événements du lundi 14 (' + sup.map(a => a.input.eventId).join(', ') + ')');
-  ok(li && /jour 1 sur 14 : 4 temas finis aujourd’hui/.test(li.description || '') && /Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1\.1\./.test(li.description || '') && /10:20 → 11:20 : Anatomía 1\.1 · Homeostasis I/.test(li.description || ''), 'le Lire de 10:20 prend le plan du jour : Anatomía 1.1, jour 1 sur 14, 4 temas (' + String(li && li.description).slice(0, 100) + ')');
+  ok(li && li.status !== 'cancelled' && String(li.start.dateTime).slice(0, 16) === '2026-12-14T10:20' && !/📚|Rattrapage, jour|la consigne d’avant/.test(li.description || '') && /Le chapitre que la réponse « estudia »/.test(li.description || ''), 'le Lire de 10:20 garde son heure et prend la consigne du jour, sans tema (' + String(li && li.description).slice(0, 100) + ')');
   await ctx.close();
 }
 
@@ -599,23 +621,63 @@ console.log('\n== 2 vicies) 14 décembre, 10:07, Anatomía dans l\'ordre et Docu
      19) relit chaque jour une fois à son ouverture de 10:40, du lundi 14 au 24 janvier (42 jours) : le Réexpliquer de
      11:20 garde son heure et prend la consigne du jour (la fin d'Anatomía 1.1 puis Epidemiología 1) ; rien n'est créé
      dans la matinée passée ; le mardi 15, « Anki 1 » de 05:30 ouvre le jour 2 sur 14 ; le dimanche 27, Documentación 8 à
-     13:30, la dernière. */
+     13:30, la dernière.
+     14 décembre, vers 18:05 (nuit blanche, « je suis ko ») : le lundi 14 sort du plan -- le Réexpliquer de 11:20 garde son
+     heure et prend sa consigne ordinaire, sans tema ; le mardi 15, 05:30 ouvre le jour 1 sur 14 (Anatomía 1.1) ; le
+     dimanche 27, 13:30, Documentación 4 puis 5 ; le lundi 28, 10:20, la fin de Documentación 8, la dernière. */
   const { ctx, fr, page } = await ouvrir('2026-12-14T10:40:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-14', quand:'2026-12-14T08:10:00.000Z', programme:'2026-12-02', taches:19, jours:42, du:'2026-12-14', au:'2027-01-24'}}));
   await fr.evaluate(() => { window.__gcalEvents.push(
     {id:'reexp_20261214', recurringEventId:'reexp', summary:'🦇 Réexpliquer', description:'Lance le Pomodoro « Réexpliquer ». 📚 Anatomía 7 (fin) · Anatomía 8 — la consigne d’avant. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T11:20:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T12:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === 21 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const re = await fr.evaluate(() => window.__gcalEvents.find(e => e.id === 'reexp_20261214'));
-  ok(re && re.status !== 'cancelled' && String(re.start.dateTime).slice(0, 16) === '2026-12-14T11:20' && /📚 Anatomía 1\.1 \(fin\) · Epidemiología 1 — 11:20 → 11:35 : la fin d’Anatomía 1\.1\. 11:35 → 12:20 : Epidemiología 1 · Concepto de salud y determinantes/.test(re.description || '') && !/Anatomía 7/.test(re.description || ''), 'son Réexpliquer de 11:20 garde son heure et prend la consigne du jour : la fin d\'Anatomía 1.1, puis Epidemiología 1 (' + String(re && re.description).slice(0, 90) + ')');
+  ok(re && re.status !== 'cancelled' && String(re.start.dateTime).slice(0, 16) === '2026-12-14T11:20' && !/📚|Rattrapage, jour|Anatomía 7|la consigne d’avant/.test(re.description || ''), 'son Réexpliquer de 11:20 garde son heure et prend la consigne du jour, sans tema (' + String(re && re.description).slice(0, 90) + ')');
   const crees = await appels(fr, 'create_event');
   const d = x => x ? String(x.input.description || '') : '';
   ok(!crees.some(a => String(a.input.startTime).startsWith('2026-12-14') && String(a.input.startTime) < '2026-12-14T10:40'), 'rien de créé dans la matinée passée');
-  const m15 = crees.find(a => String(a.input.startTime).startsWith('2026-12-15T05:30')), d27 = crees.find(a => String(a.input.startTime).startsWith('2026-12-27T13:30'));
-  ok(m15 && /📚 Anatomía 1\.2 \(fin\) · Epidemiología 2 — Rattrapage, jour 2 sur 14 : 7 temas finis aujourd’hui/.test(d(m15)), 'le mardi 15, 05:30 : la fin d\'Anatomía 1.2 puis Epidemiología 2, jour 2 sur 14 (' + d(m15).slice(0, 90) + ')');
-  ok(d27 && /📚 Documentación 8 — 13:30 → 14:45 : Documentación 8 · Ética de la publicación y de la investigación\. 14:45 → 15:30 : marge/.test(d(d27)), 'le dimanche 27, 13:30 : Documentación 8, la dernière, puis une marge jusqu\'à 15:30 (' + d(d27).slice(0, 90) + ')');
+  const m15 = crees.find(a => String(a.input.startTime).startsWith('2026-12-15T05:30')), d27 = crees.find(a => String(a.input.startTime).startsWith('2026-12-27T13:30')), l28 = crees.find(a => String(a.input.startTime).startsWith('2026-12-28T10:20'));
+  ok(m15 && /📚 Anatomía 1\.1 — Rattrapage, jour 1 sur 14 : 6 temas finis aujourd’hui/.test(d(m15)), 'le mardi 15, 05:30 : Anatomía 1.1, jour 1 sur 14 (' + d(m15).slice(0, 90) + ')');
+  ok(d27 && /📚 Documentación 4 · Documentación 5 — 13:30 → 14:45 : Documentación 4 · El método científico: la pregunta de investigación/.test(d(d27)), 'le dimanche 27, 13:30 : Documentación 4 puis 5 (' + d(d27).slice(0, 90) + ')');
+  ok(l28 && /📚 Documentación 8 \(fin\) — 10:20 → 11:00 : la fin de Documentación 8\. 11:00 → 11:20 : marge/.test(d(l28)), 'le lundi 28, 10:20 : la fin de Documentación 8, la dernière, puis une marge jusqu\'à 11:20 (' + d(l28).slice(0, 90) + ')');
+  await ctx.close();
+}
+
+console.log('\n== 2 unvicies) 14 décembre, vers 18:05, épuisé : une reconstruction faite le 14 à 10:40 (taches: 20) repart une fois ; le rattrapage repart le mardi 15 ==');
+{
+  /* 14 décembre, vers 17:55 et 18:08, ses mots : « la j'ai pas ormi de la nuit je tiens pas debout », puis « ajd j'ai reussi
+     a rien faire je suis ko ». Le lundi 14 sort du plan, et sa soirée aussi (REVEILS_DATES, toute la journée : ni le papier
+     de 21:00 ni la clôture du cours ; la douche à 20:25, au lit à 20:40) ; le rattrapage repart le mardi 15 à 05:30 avec
+     Anatomía 1.1 (jour 1 sur 14) et finit le lundi 28 vers 11:00 (Documentación 8). Son agenda porte encore le papier de
+     21:00 de l'ancien soir. Une Batcave dont l'agenda a été reposé le 14 à 10:40 (taches: 20) relit chaque jour une fois à
+     son ouverture de 18:15, du lundi 14 au 24 janvier (42 jours) : le papier de 21:00 part, rien n'est posé après 21:00, le
+     coucher est à 20:40 ; le mardi 15, « Anki 1 » de 05:30 ouvre le jour 1 sur 14 avec Anatomía 1.1 ; le lundi 28, « Lire »
+     de 10:20 finit Documentación 8, la dernière. */
+  const { ctx, fr, page } = await ouvrir('2026-12-14T18:15:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-14', quand:'2026-12-14T09:40:00.000Z', programme:'2026-12-02', taches:20, jours:42, du:'2026-12-14', au:'2027-01-24'}}));
+  await fr.evaluate(() => { window.__gcalEvents.push(
+    {id:'papier_20261214', recurringEventId:'papier', summary:'🦇 📖 Écran off — lecture papier', description:'Trente minutes sur papier, qui comptent dans ton étude du jour. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T21:00:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T21:30:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
+  await page.clock.runFor(7000);
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await page.waitForTimeout(500);
+  const rec = await local(fr, 'batcave-gcal-reconstruction');
+  ok(rec && rec.taches === 21 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
+  ok(sup.includes('papier_20261214'), 'le papier de 21:00 de l\'ancien soir est retiré');
+  const crees = await appels(fr, 'create_event');
+  const d = x => x ? String(x.input.description || '') : '';
+  ok(!crees.some(a => String(a.input.startTime).startsWith('2026-12-14') && String(a.input.startTime) < '2026-12-14T18:15'), 'rien de créé dans la journée passée');
+  ok(!crees.some(a => String(a.input.startTime) >= '2026-12-14T21:00' && String(a.input.startTime) < '2026-12-15'), 'rien après 21:00 le lundi 14 : ni papier, ni clôture du cours');
+  const c14 = crees.find(a => String(a.input.startTime).startsWith('2026-12-14T20:40'));
+  ok(c14 && /Coucher/.test(String(c14.input.summary)) && /au lit à 20:40/.test(d(c14)) && /demain à 05:30, Anatomía 1\.1/.test(d(c14)), 'au lit à 20:40, et sa consigne le dit (' + (c14 && c14.input.summary) + ' : ' + d(c14).slice(0, 80) + ')');
+  const r14 = crees.find(a => String(a.input.startTime).startsWith('2026-12-14T19:30'));
+  ok(r14 && /Trajet retour/.test(String(r14.input.summary)) && /Ce soir, pas d'Anki/.test(d(r14)) && !/Dans le tram : Anki/.test(d(r14)), 'le retour de 19:30 : « Ce soir, pas d\'Anki » (' + d(r14).slice(0, 80) + ')');
+  const clotures = crees.filter(a => /^🦇 Clôture du jour$/.test(String(a.input.summary)));
+  ok(!clotures.some(a => String(a.input.startTime).startsWith('2026-12-14')) && clotures.some(a => String(a.input.startTime).startsWith('2026-12-15')), 'pas de rappel de clôture le lundi 14 ; celui du mardi 15 est posé (' + clotures.slice(0, 2).map(a => String(a.input.startTime).slice(0, 16)).join(', ') + ')');
+  const m15 = crees.find(a => String(a.input.startTime).startsWith('2026-12-15T05:30')), l28 = crees.find(a => String(a.input.startTime).startsWith('2026-12-28T10:20'));
+  ok(m15 && /📚 Anatomía 1\.1 — Rattrapage, jour 1 sur 14 : 6 temas finis aujourd’hui/.test(d(m15)) && /Le rattrapage repart ce matin avec Anatomía 1\.1/.test(d(m15)), 'le mardi 15, 05:30 : Anatomía 1.1, jour 1 sur 14 (' + d(m15).slice(0, 90) + ')');
+  ok(l28 && /📚 Documentación 8 \(fin\) — 10:20 → 11:00 : la fin de Documentación 8\. 11:00 → 11:20 : marge/.test(d(l28)), 'le lundi 28, 10:20 : la fin de Documentación 8, la dernière, puis une marge jusqu\'à 11:20 (' + d(l28).slice(0, 90) + ')');
   await ctx.close();
 }
 
@@ -633,7 +695,7 @@ console.log('\n== 2 ter) 16 novembre, plus de notifications de tâches : sa reco
     'batcave-gcal-2026-12-02': {'h1300': {id:'cl1', empreinte:'2026-12-02T13:00:00+01:00|2026-12-02T13:05:00+01:00|🦇 🔔 Coiffeur', cree:true}},
     'batcave-gcal-2026-12-03': {'h0521': {id:'cl2', empreinte:'x', cree:true}, 'h0524': {id:'cl3', empreinte:'x', cree:true}}
   };
-  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', programme:'2026-12-02', taches:20, jours:54, du:'2026-12-02', au:'2027-01-24'}}, releves));
+  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', programme:'2026-12-02', taches:21, jours:54, du:'2026-12-02', au:'2027-01-24'}}, releves));
   await fr.evaluate(() => { window.__gcalEvents.push(
     {id:'cl1', summary:'🦇 🔔 Coiffeur', start:{dateTime:'2026-12-02T13:00:00+01:00'}, end:{dateTime:'2026-12-02T13:05:00+01:00'}, status:'confirmed'},
     {id:'cl2', summary:'🦇 🔔 Pesée à jeun + Photos', start:{dateTime:'2026-12-03T05:21:00+01:00'}, end:{dateTime:'2026-12-03T05:26:00+01:00'}, status:'confirmed'},
@@ -679,7 +741,7 @@ console.log('\n== 2 quater) 17 novembre, « fais la 2 » : sa reconstruction (ta
     ev('dej10', null, '2026-12-10', d26, cinq)]);
   await fr.evaluate(([cle]) => { const r = {}; r[cle] = {id:'dej10', empreinte:'ancienne', cree:true}; localStorage.setItem('batcave-gcal-2026-12-10', JSON.stringify(r)); }, [d26.cle]);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 20; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 21; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 54, 'elle repart une fois : chaque jour d\'aujourd\'hui au 24 janvier est relu (' + lus.length + ')');
@@ -695,7 +757,7 @@ console.log('\n== 2 quater) 17 novembre, « fais la 2 » : sa reconstruction (ta
   ok(d.length === 1 && d[0].useDefaultReminders === false && !d[0].overrideReminders && !d[0].startTime && !('description' in d[0]) && !d[0].summary, 'le déjeuner du jeudi 10, un événement unique déjà juste : seul son rappel part, rien d\'autre (' + JSON.stringify(d) + ')');
   ok(!(await appels(fr, 'create_event')).some(a => /Anki matinal|Trajet cours|Coucher/.test(a.input.summary) && a.input.startTime.startsWith('2026-12-16')), 'aucun doublon le mercredi 16');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 20 && rec.programme === '2026-12-02' && rec.au === '2027-01-24', 'faite une fois pour toutes, avec les rappels : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au}));
+  ok(rec && rec.taches === 21 && rec.programme === '2026-12-02' && rec.au === '2027-01-24', 'faite une fois pour toutes, avec les rappels : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au}));
   await ctx.close();
 }
 

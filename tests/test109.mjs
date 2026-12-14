@@ -180,16 +180,20 @@ console.log('\n== 404) Le rappel de clôture part dans l\'agenda, et disparaît 
 {
   /* le lundi 28 est passé avant le jour 1 : on lit le lundi 5 et le mardi 6 */
   /* 30 novembre : jour 1 au mercredi 2 décembre -- le lundi 30 et le mardi 1er sont avant lui, le mardi 8 est férié : on lit
-     le lundi 14 et le mardi 15 décembre, un lundi et un mardi ordinaires */
+     le lundi 14 et le mardi 15 décembre, un lundi et un mardi ordinaires
+     14 décembre, vers 18:05 (nuit blanche, « je suis ko ») : le lundi 14 n'a plus de soirée (au lit à 20:40) ni de rappel de
+     clôture -- le lundi ordinaire est le lundi 21 */
   const { ctx, fr } = await ouvrir('2026-12-14T10:00:00+01:00');   /* 24 novembre : le lundi 30 et le mardi 1er decembre (jour 1 au mardi 24) ; 18 novembre : le lundi 23 et le mardi 24 (jour 1 au jeudi 19) ; 11 novembre : le lundi 16 et le mardi 17 (jour 1 au jeudi 12) ; 31 octobre : le lundi 2 et le mardi 3 (jour 1 au dimanche 1er) ; 12 octobre : un lundi et un mardi du programme (jour 1 au mardi 13) ; 19 octobre : le 26 et le 27 (jour 1 au mardi 20) */
   const r = await fr.evaluate(() => ({
-    lun: window.__bcRappels('2026-12-14').filter(b => b.cle === 'cloture')[0],
+    lun: window.__bcRappels('2026-12-21').filter(b => b.cle === 'cloture')[0],
+    lun14: window.__bcRappels('2026-12-14').filter(b => b.cle === 'cloture').length,
     mar: window.__bcRappels('2026-12-15').filter(b => b.cle === 'cloture')[0],
     avant: window.__bcRappels('2026-09-20').filter(b => b.cle === 'cloture').length,
     ete: window.__bcRappels('2027-07-05').filter(b => b.cle === 'cloture').length
   }));
   ok(r.lun && r.lun.debut === 20 * 60 + 5 && r.lun.fin === r.lun.debut + 5 && r.lun.libre === true && r.lun.rappel === 0 && r.lun.titre === '🦇 Clôture du jour', 'lundi : « Clôture du jour » à 20:05 (coucher 21:35 − 1 h 30), 5 min, n\'occupe pas l\'agenda');
   ok(r.mar && r.mar.debut === 20 * 60 + 5, 'mardi (coucher 21:35, plus de Muay Thai) : à 20:05');
+  ok(r.lun14 === 0, 'le lundi 14 (nuit blanche, au lit à 20:40) : pas de rappel de clôture');
   ok(r.avant === 0, 'avant le programme : pas de rappel');
   ok(r.ete === 1, 'l\'été aussi (journées sans cours, elles travaillent) : le rappel y est');
   await ctx.close();

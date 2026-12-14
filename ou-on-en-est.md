@@ -1,5 +1,30 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, vers 18:08 — « ok parce que ajd j'ai reussi a rien faire je suis ko »
+> **Ce que je lui ai répondu** : il n'a pas « rien fait » : 75 questions type examen aujourd'hui (ses examens blancs).
+>   Le plan se décale d'un jour pendant qu'il dort : les temas d'aujourd'hui passent à demain ; mardi 15 à 05:30, il
+>   commence par Anatomía 1.1, son agenda sera à jour ; lui, il va dormir.
+> **Le rattrapage, un jour plus tard** (`outils/rattrapage/plan.py` : `DEBUT` et `FILE_DES` au 15, `ANKI_REGLAGES` au 16,
+>   une note le 15) : les 81 temas en 14 jours, du mardi 15 (05:30, Anatomía 1.1 ; 6 temas le soir) au **lundi 28 vers
+>   11:00** (Documentación 8), au Luxembourg -- 38 finis le dimanche 20, 56 le mercredi 23, 59 le jeudi 24, 66 le
+>   vendredi 25, 72 le samedi 26, 78 le dimanche 27. La révision d'examen commence le lundi 28 à 11:20 (Anki 2, J-10),
+>   les annales à 14:00, le premier examen blanc d'Anatomía à 15:00 (J-10).
+> **La Batcave** (v254 vers 18:20, v255 et v256 vers 18:50) : le lundi 14 n'a plus de tema ; sa journée entière est dans
+>   `REVEILS_DATES` (la sieste de 09:00, l'étude de 10:20 au trajet de l'aller, le cours à 17:30, le dîner à 20:00, la
+>   douche à 20:25, les dents à 20:35, au lit à 20:40) ; le soir, ni papier, ni « Clore le cours du jour », ni Anki dans
+>   le tram du retour (`etudeHorsBureau`), ni rappel « Clôture du jour » ; ses consignes du soir le disent
+>   (`CONSIGNES_DATEES`). 5 h 51 au minuteur ce jour-là. `GCAL_RECONSTRUCTION_TACHES` à 21 : sa prochaine ouverture repose
+>   l'agenda du 14 au 24 janvier, une fois. « Ma journée » et « Ta semaine » : semaines du 14 et du 21 réextraites (le
+>   lundi 14 une seconde fois, pour son soir).
+> **L'agenda, à la main** : le retour de 19:30 dit « Ce soir, pas d'Anki », la douche 20:25 (dix minutes), les dents
+>   20:35, le coucher 20:40 (« Nuit blanche hier… demain à 05:30, Anatomía 1.1 ») ; plus de papier ni de clôture ce soir ;
+>   les 7 blocs d'étude du mardi 15 posés à la main, comme le plan. La Batcave et l'agenda disent la même chose : il peut
+>   l'ouvrir ce soir sans rien défaire (ce qui remplace la consigne de 17:57).
+> **Notion** : les 6 listes du mardi 15 (Anatomía 1.1 et 1.2, Epidemiología 1 et 2, Biología 1, Antropología 1), 20 points
+>   et des pièges chacune (15 points en Antropología).
+> **Tests** : recalés au plan du 15 et au soir du 14 (test48, 78, 84, 87, 109, 118 -- une scène de plus, « 2 unvicies » --,
+>   120, 123, 124, 129, 130).
+
 > ### Lundi 14 décembre, vers 18:05 — « mais je sais que je vais me reveiller dans la nuit »
 > **Ce que je lui ai répondu** : ce n'est pas grave, c'est même pour ça qu'il se couche à 20:40 (une heure de marge), et le
 >   sommeil profond vient surtout en début de nuit. Avant : uriner juste avant, peu d'eau après le dîner, chambre fraîche et
