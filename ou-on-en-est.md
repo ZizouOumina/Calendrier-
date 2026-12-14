@@ -1,5 +1,14 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, 13:57 à 14:03 — « et biocell »
+> **L'examen blanc de Biología celular** (les 13 temas, de 13:57 à 14:03) : le même format, 30 QCM à cocher en 8
+>   séries, 2 ou 3 par tema, sur les notions centrales (la bomba Na⁺/K⁺, le colágeno et la dineína pris de son cours).
+>   17 justes, 12 fausses, 1 sans réponse : 5,7 sur 10, 4,3 si chaque erreur retire un tiers de point. Cellule et
+>   organites (temas 1 à 7) : 9 sur 17 ; mitose et méiose : 3 sur 6 ; génétique (10 à 13) : 5 sur 7. Fausses : les
+>   ribosomes (présents chez les procaryotes), 70S, la bomba (3 Na⁺ sortent, 2 K⁺ entrent), AUG, le proteasoma, la
+>   membrane interne de la mitochondrie, le nucléolo, la métaphase, la profase I, l'anafase I, le récessif lié à l'X
+>   (les garçons), le polymorphisme (plus de 1 %) ; sans réponse : le colágeno.
+
 > ### Lundi 14 décembre, 13:43 à 13:53 — « normalement tu as tout les cours d'anat du semestre, j'ai rien révisé mais fait moi une simulation type examen quand meme, je me laisse 30min pour la faire et je veux voir le note que je vais avoir », puis « bcpplus vite j'ai déja mangé »
 > **L'examen blanc** (Anatomía, tout le semestre, de 13:43 à 13:53) : 30 QCM en espagnol à cocher, en 8 séries, un ou
 >   deux par cours (les 25 PDF), sur les notions centrales de chaque tema, sans relire ses PDF diapo par diapo (il voulait
