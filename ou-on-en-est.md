@@ -1,9 +1,14 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
-> ### Lundi 14 décembre, vers 09:05 — « je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop ko »
+> ### Lundi 14 décembre, vers 09:05 — « je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop ko », puis, à 09:48, « tu as fait quoi? »
 > **Ce que je lui ai répondu** : dors, réveil à 10:15 ; au réveil, debout tout de suite, la lumière, de l'eau froide sur
 >   le visage, un grand verre d'eau ; à 10:20, Anatomía 7. Pendant sa sieste, je décale son plan et son agenda ; ce soir,
 >   coucher toujours à 21:35.
+> **À 09:48** : le plan décalé (Anatomía 7 à 10:20 ; 4 temas, 7 h 11 au minuteur, la demi-heure de 08:30 hors du compte ;
+>   coucher à 21:35), l'agenda et la Batcave à jour (les 70 finis le vendredi 25 vers 18:15), les listes d'examen dans
+>   Notion (celles du 14 et du 15 prêtes ; à la fin d'un tema, chaque case dite sans regarder, et ce qui ne vient pas
+>   devient une de ses cartes), les vérifications vertes ; la question des 11 temas absents du plan (pas besoin de
+>   répondre tout de suite) ; puis : rendors-toi, réveil à 10:15.
 > **La Batcave** (version 248 « Sieste du lundi 14, étude à 10:20 », puis 249 « Chaque sieste garde son événement ») :
 >   `REVEILS_DATES['2026-12-14']` — le bloc de 09:00 (« Étudier en avance ») devient « 😴 Micro-sieste », jusqu'à 10:20,
 >   avec une consigne datée qui ne vaut qu'à 09:00 (`CONSIGNES_DATEES`, la nouvelle forme `{a:'09:00', t}`, lue par
@@ -35,8 +40,8 @@
 > **Le vendredi 25** : la fin du « Réexpliquer » (18:15 → 19:00) n'avait pas de consigne — le plan finissait au milieu du
 >   bloc. `allouer` (plan.py) y met maintenant une marge quand la file se vide au milieu d'un bloc : « 18:15 → 19:00 :
 >   marge, tes cartes du jour dans Anki, et ce qui a pris du retard ». Seul ce bloc change.
-> **À voir** : les temas des PDF absents du plan — Anatomía 14 et 15, Epidemiología 18, Documentación 1 à 8 (à lui
->   proposer). Simulés (plan.py chargé tel quel, les 11 ajoutés à la file, Documentación en version courte avec
+> **À voir** : les temas des PDF absents du plan — Anatomía 14 et 15, Epidemiología 18, Documentación 1 à 8 (proposés
+>   à 09:48 ; sa réponse attendue). Simulés (plan.py chargé tel quel, les 11 ajoutés à la file, Documentación en version courte avec
 >   Antropología) : environ 9 h de plus, les 81 temas finis le dimanche 27 vers 08:40 au lieu du vendredi 25 à 18:15.
 > **Guide et pages** : semaines du 14 et du 21 réextraites (celle du 14 une seconde fois, pour les 7 h 11) ; `build_guide.py`
 >   (l'en-tête de la semaine du 7 : 10:20, 60 le 23, les 70 vers 18:15) ; Ta semaine, Ta semaine type, Le plan machine (la
@@ -44,7 +49,11 @@
 >   09:35 : la Batcave (version 250 « Lundi 14 : 7 h 11 au minuteur »), Ta journée pas à pas (160), Ta semaine (43), Le
 >   plan machine (23), Ta semaine type (35) ; à 09:43, la marge du vendredi 25 : la semaine du 21 réextraite, le guide, la
 >   Batcave (251 « Vendredi 25 : une marge jusqu'à 19:00 ») et Ta semaine (44).
-> **Tests** : EN COURS
+> **Tests** : recalés à la sieste — test48 (146,6 h), test78 (55 min sur 7 h 11, il reste 6 h 16), test84 (61 h 33),
+>   test109 (le lundi 14 : 08:30 Anki 2, 09:00 la micro-sieste, 10:20 Lire), test124 (les consignes du 21 au 27, et la
+>   marge du vendredi 25), test129 et test130 (431 min, Anatomía 7 à 10:20 ; l'« Anki 2 » de 08:30 sans le plan).
+>   Campagne complète sur la version 250 : 124 verts sur 124 ; après la marge (version 251), les 10 tests qui lisent le
+>   vendredi 25, verts. Les 7 audits verts ; les saisons A (187 jours, 4 654 lignes) et B, vertes.
 
 > ### Lundi 14 décembre, 08:20 — « je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 j'ai deconné, tu as besoin de quoi », puis « j'ai les cours d'anat et d'anthropo deja telechargé la », puis, à 08:55, « j'ai telechargé tout les cours matières confondu, je fais quoi avec »
 > **Ce que je lui ai répondu** : rien à m'envoyer ; je décale sa journée (Anatomía 7 à 08:30) et je refais le plan des
