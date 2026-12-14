@@ -338,10 +338,12 @@ console.log('\n== 2 duodecies) 11 décembre, 10:06, encore malade : une reconstr
      13 décembre, 04:21 : l'actividad 5 est déjà faite -- le dimanche 13 commence par Anatomía 7, à 05:30.
      13 décembre, au matin : la nuit blanche, puis la sieste -- réveil 07:30, Anatomía 7 à 08:00.
      13 décembre, 22:30 : levé à 15:45, « on commence tout demain » -- le dimanche 13 réel (le ménage, le batch, la lecture
-     papier à 22:00), sans tema ; Anatomía 7 passe au lundi 14, à 05:30, « jour 1 sur 12 ». */
+     papier à 22:00), sans tema ; Anatomía 7 passe au lundi 14, à 05:30, « jour 1 sur 12 ».
+     14 décembre, 08:20 : couché à 02:00 -- le lundi 14 commence à 08:30 (REVEILS_DATES) : Anatomía 7 passe dans
+     l'« Anki 2 » de 08:30, « jour 1 sur 12 », et rien n'est posé ce jour-là avant 08:00. */
   const s12 = crees.filter(a => String(a.input.startTime).startsWith('2026-12-13'));
-  const l14 = crees.find(a => String(a.input.startTime).startsWith('2026-12-14T05:30'));
-  ok(s12.some(a => /Ménage/.test(a.input.summary || '')) && !s12.some(a => /📚|Rattrapage, jour/.test(a.input.description || '')) && l14 && /Rattrapage, jour 1 sur 12/.test(l14.input.description || '') && /05:30 → 06:30 : Anatomía 7/.test(l14.input.description || ''), 'le dimanche 13 réel, le ménage et pas de tema (' + s12.length + ' blocs posés ce jour-là) ; le lundi 14, 05:30 : Anatomía 7, « jour 1 sur 12 »');
+  const l14 = crees.find(a => String(a.input.startTime).startsWith('2026-12-14T08:30'));
+  ok(s12.some(a => /Ménage/.test(a.input.summary || '')) && !s12.some(a => /📚|Rattrapage, jour/.test(a.input.description || '')) && l14 && /Anki 2/.test(l14.input.summary || '') && /Rattrapage, jour 1 sur 12/.test(l14.input.description || '') && /08:30 → 09:00 : Anatomía 7/.test(l14.input.description || '') && !crees.some(a => /^2026-12-14T0[0-7]:/.test(String(a.input.startTime))), 'le dimanche 13 réel, le ménage et pas de tema (' + s12.length + ' blocs posés ce jour-là) ; le lundi 14, 08:30 (Anki 2) : Anatomía 7, « jour 1 sur 12 », rien avant 08:00');
   await ctx.close();
 }
 
@@ -367,9 +369,11 @@ console.log('\n== 2 terdecies) 13 décembre, 03:46, rien de fait le samedi 12 : 
   const s13 = crees.filter(a => String(a.input.startTime).startsWith('2026-12-13'));
   /* 13 décembre, 04:21 : l'actividad 5 est déjà faite -- le dimanche 13 commence par Anatomía 7, à 05:30.
      13 décembre, au matin : à 08:00 (réveil 07:30) ; 07:20, B : « jour 1 sur 12 ».
-     13 décembre, 22:30 : levé à 15:45 -- le dimanche 13 réel, sans tema ; « jour 1 sur 12 » le lundi 14, Anatomía 7 à 05:30. */
-  const l14 = crees.find(a => String(a.input.startTime).startsWith('2026-12-14T05:30'));
-  ok(s13.some(a => /Ménage/.test(a.input.summary || '')) && !s13.some(a => /📚|Rattrapage, jour/.test(a.input.description || '')) && l14 && /Rattrapage, jour 1 sur 12/.test(l14.input.description || '') && /05:30 → 06:30 : Anatomía 7/.test(l14.input.description || ''), 'le dimanche 13 réel, le ménage et pas de tema (' + s13.length + ' blocs posés ce jour-là) ; le lundi 14, 05:30 : « jour 1 sur 12 », Anatomía 7');
+     13 décembre, 22:30 : levé à 15:45 -- le dimanche 13 réel, sans tema ; « jour 1 sur 12 » le lundi 14, Anatomía 7 à 05:30.
+     14 décembre, 08:20 : couché à 02:00 -- le lundi 14 commence à 08:30 (REVEILS_DATES) : « jour 1 sur 12 » dans
+     l'« Anki 2 » de 08:30, Anatomía 7. */
+  const l14 = crees.find(a => String(a.input.startTime).startsWith('2026-12-14T08:30'));
+  ok(s13.some(a => /Ménage/.test(a.input.summary || '')) && !s13.some(a => /📚|Rattrapage, jour/.test(a.input.description || '')) && l14 && /Anki 2/.test(l14.input.summary || '') && /Rattrapage, jour 1 sur 12/.test(l14.input.description || '') && /08:30 → 09:00 : Anatomía 7/.test(l14.input.description || ''), 'le dimanche 13 réel, le ménage et pas de tema (' + s13.length + ' blocs posés ce jour-là) ; le lundi 14, 08:30 (Anki 2) : « jour 1 sur 12 », Anatomía 7');
   await ctx.close();
 }
 
@@ -378,7 +382,9 @@ console.log('\n== 2 quaterdecies) 13 décembre, 05:10 : une reconstruction faite
   /* 13 décembre, 04:43, « minimum 10h par jour » : les journées de 10 h jusqu'au 20 janvier, la salle en pause (son créneau
      devient de l'étude à 07:20) ; 05:25 : la révision donne une matière à chaque bloc. Une Batcave dont l'agenda a été reposé
      le 13 à 04:30 (taches: 13) relit chaque jour une fois à son ouverture du 13, à 06:00, du 13 décembre au 24 janvier
-     (43 jours). Le « 🦇 Sport » et le « 🦇 Trajet salle » du lundi 14, posés avant, partent ; le lundi 14 reçoit Anki 2 à 07:20. */
+     (43 jours). Le « 🦇 Sport » et le « 🦇 Trajet salle » du lundi 14, posés avant, partent ; le lundi 14 reçoit Anki 2 à 07:20.
+     14 décembre, 08:20 : couché à 02:00 -- le lundi 14 commence à 08:30 (REVEILS_DATES) : son Anki 2 y passe, et rien
+     n'est posé ce matin-là avant 08:00 (ni la salle, ni Anki 1). */
   const { ctx, fr, page } = await ouvrir('2026-12-13T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-13', quand:'2026-12-13T03:30:00.000Z', programme:'2026-12-02', taches:13, jours:43, du:'2026-12-13', au:'2027-01-24'}}));
   await fr.evaluate(() => { window.__gcalEvents.push(
     {id:'trajetsalle_20261214', recurringEventId:'trajetsalle', summary:'🦇 Trajet salle', start:{dateTime:'2026-12-14T06:40:00+01:00'}, end:{dateTime:'2026-12-14T07:00:00+01:00'}, status:'confirmed'},
@@ -394,7 +400,7 @@ console.log('\n== 2 quaterdecies) 13 décembre, 05:10 : une reconstruction faite
   ok(sup.includes('sport_20261214') && sup.includes('trajetsalle_20261214'), 'la salle en pause : le Sport et le trajet du lundi 14 partent');
   const crees = await appels(fr, 'create_event');
   ok(!crees.some(a => /Sport|Trajet salle/.test(a.input.summary || '') && String(a.input.startTime) < '2027-01-21'), 'rien de la salle n\'est posé avant le jeudi 21 janvier');
-  ok(crees.some(a => String(a.input.startTime).startsWith('2026-12-14T07:20') && /Anki 2/.test(a.input.summary || '')), 'le lundi 14, 07:20 : Anki 2, à la place de la salle');
+  ok(crees.some(a => String(a.input.startTime).startsWith('2026-12-14T08:30') && /Anki 2/.test(a.input.summary || '')) && !crees.some(a => /^2026-12-14T0[0-7]:/.test(String(a.input.startTime))), 'le lundi 14 : Anki 2 à 08:30 (couché à 02:00), rien avant 08:00 -- ni la salle, ni Anki 1');
   await ctx.close();
 }
 
