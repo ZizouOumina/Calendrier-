@@ -98,8 +98,9 @@ console.log('\n== 402) Le plan de secours en texte ==');
      devient de l'étude à 07:20 ; ni sport ni JJB le lundi 14. */
   /* 14 décembre, 08:20 (couché à 02:00, « je commence a reviser à 8h30 ») : le lundi 14 commence à 08:00 (REVEILS_DATES) --
      le petit-déjeuner, puis la fin d'Anki 2 à 08:30 ; le bloc de 05:30 et la douche du matin sortent. Le mardi 15 garde la
-     grille du sprint (Anki 1 à 05:30, l'étude à 07:20). */
-  ok(/LUNDI 14 déc\.\n  08:00  Petit-déjeuner \+ Coran \(1 page\)\n  08:30  Anki 2\n  09:00  Étudier en avance\n/.test(t) && /MARDI 15 déc\.\n  05:30  Anki 1\n  06:30  Douche \+ préparation\n  06:45  Petit-déjeuner \+ Coran \(1 page\)\n  07:20  Approfondir\n/.test(t) && !/🥋 JJB|Trajet salle|  Sport\n/.test(t.split('MERCREDI')[0]), 'lundi 14 dès 08:00 (couché à 02:00), mardi 15 la grille du sprint, ligne par ligne, sans salle ni JJB');
+     grille du sprint (Anki 1 à 05:30, l'étude à 07:20).
+     14 décembre, vers 09:05 (« je vais dormir pendant 1h ») : le bloc de 09:00 devient sa sieste, jusqu'à 10:20 (« Lire »). */
+  ok(/LUNDI 14 déc\.\n  08:00  Petit-déjeuner \+ Coran \(1 page\)\n  08:30  Anki 2\n  09:00  😴 Micro-sieste\n  10:20  Lire\n/.test(t) && /MARDI 15 déc\.\n  05:30  Anki 1\n  06:30  Douche \+ préparation\n  06:45  Petit-déjeuner \+ Coran \(1 page\)\n  07:20  Approfondir\n/.test(t) && !/🥋 JJB|Trajet salle|  Sport\n/.test(t.split('MERCREDI')[0]), 'lundi 14 dès 08:00 (couché à 02:00), sa sieste de 09:00 à 10:20, mardi 15 la grille du sprint, ligne par ligne, sans salle ni JJB');
   const t4 = await fr.evaluate(() => window.__bcPlanTexte('2027-01-04'));
   /* 13 décembre, 05:15 : le lundi 4 janvier garde le tatami à 10:30, mais plus la salle (en pause jusqu'au 20 janvier). */
   ok(/LUNDI 04 janv\. — sans cours — combat\n  05:30  Anki 1\n  06:30  Douche \+ préparation\n  06:45  Petit-déjeuner \+ Coran \(1 page\)\n  07:20  Anki 2\n/.test(t4) && /  10:20  Trajet club\n  10:30  🥋 JJB\n/.test(t4) && !/Trajet salle/.test(t4.split('MARDI')[0]), 'lundi 4 janvier : la grille combat, ligne par ligne (le tatami, sans la salle)');

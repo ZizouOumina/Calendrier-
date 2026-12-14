@@ -1,5 +1,50 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, vers 09:05 — « je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop ko »
+> **Ce que je lui ai répondu** : dors, réveil à 10:15 ; au réveil, debout tout de suite, la lumière, de l'eau froide sur
+>   le visage, un grand verre d'eau ; à 10:20, Anatomía 7. Pendant sa sieste, je décale son plan et son agenda ; ce soir,
+>   coucher toujours à 21:35.
+> **La Batcave** (version 248 « Sieste du lundi 14, étude à 10:20 », puis 249 « Chaque sieste garde son événement ») :
+>   `REVEILS_DATES['2026-12-14']` — le bloc de 09:00 (« Étudier en avance ») devient « 😴 Micro-sieste », jusqu'à 10:20,
+>   avec une consigne datée qui ne vaut qu'à 09:00 (`CONSIGNES_DATEES`, la nouvelle forme `{a:'09:00', t}`, lue par
+>   `consigneDatee`) : celle de la micro-sieste de 12:40 ne change pas. `GCAL_RECONSTRUCTION_TACHES` à 19. Dans
+>   l'agenda, un bloc prend maintenant l'événement de son titre qui est à SON heure avant le premier libre (`trouver`,
+>   dans `pousserRappelsJour`) : sans relevé du jour, la sieste de 09:00 aurait repris la micro-sieste de 12:40 et l'aurait
+>   déplacée à 09:00 (puis une seconde aurait été créée à 12:40).
+> **Le plan** : de 08:30 à 09:00, il téléchargeait ses cours — l'« Anki 2 » ne compte pas (`PASSES` dans `plan.py`) et
+>   Anatomía 7 commence à 10:20 (la `NOTE` du 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 7. »).
+>   1 h 38 de moins ce jour-là : 4 temas le lundi 14 (Anatomía 7, 8, 9.1, 9.2 ; Anatomía 1.1 commence le soir,
+>   Epidemiología 1 passe au mardi 15 à 07:35), 7 h 11 au minuteur — ce qu'il peut encore faire dès 10:20 : l'« Anki 2 » de
+>   08:30 n'est plus de l'étude ce matin-là (`typeBlocJour`, un littéral daté : ni cible, ni minuteur, ni plancher, ni
+>   « bloc manqué » ; il était à 7 h 36 dans la version 249) ; 42 le dimanche 20, 60 le mercredi 23, 63 le jeudi 24, les 70 le **vendredi 25 vers 18:15**
+>   (Epidemiología 21, dans le « Lire » de 17:00 et le « Réexpliquer » de 18:00).
+> **L'agenda** (à la main, à 09:14) : l'occurrence de 09:00 de « Étudier en avance » renommée « 😴 Micro-sieste », avec la
+>   consigne de la sieste ; les consignes de 10:20, 11:20, 13:00, 14:00 et 15:00 réécrites ; l'« Anki 2 » de 08:30 reprend
+>   sa consigne ordinaire. À 09:32, la consigne de 10:20 passe à 7 h 11 au minuteur. À sa prochaine ouverture, la reconstruction 19 reprend chaque jour jusqu'au 24 janvier.
+> **Les listes d'examen** (Notion, en tête de la page de chaque tema : « 📄 Le cours » avec le lien du PDF, « ✅ À savoir
+>   pour l'examen » — 20 cases, le terme espagnol en gras et le français —, « ⚠️ Pièges » — 5) : Anatomía 7, 8, 9.1, 9.2,
+>   1.1 et Epidemiología 1 (la page d'Anatomía 7 relue : juste) ; pour le mardi 15, Biología 1 (20 cases, le PDF lu
+>   jusqu'à la diapo 61 ; ses 8 « Pregunta » sans réponse dans le cours) et Antropología 1 (15 cases : un résumé de 5
+>   pages ; la partie IV, « Revolución antropológica del siglo XX », manque à son index), Anatomía 1.2 (« Homeostasis de
+>   los líquidos corporales » : c'est là qu'est l'homéostasie ; le potentiel d'action n'y est qu'une figure) et
+>   Epidemiología 2 (Demografía estática ; ses diapos se contredisent quatre fois — pyramide « campana », âges de
+>   Burgdöfer, population « de hecho » / « de derecho », −70 mV —, chaque fois dans les pièges). Le mardi 15 est couvert ;
+>   les suivantes (mercredi 16) attendent qu'il ait vu la première, à 10:20. À noter : le PDF d'Anatomía 1.1 couvre l'organisation du corps et la membrane (pas
+>   d'homéostasie : sans doute en 1.2) ; celui de 9.1 ne parle pas des types de fibres ; quelques diapos en images seules
+>   (Anatomía 8, Epidemiología 1).
+> **Le vendredi 25** : la fin du « Réexpliquer » (18:15 → 19:00) n'avait pas de consigne — le plan finissait au milieu du
+>   bloc. `allouer` (plan.py) y met maintenant une marge quand la file se vide au milieu d'un bloc : « 18:15 → 19:00 :
+>   marge, tes cartes du jour dans Anki, et ce qui a pris du retard ». Seul ce bloc change.
+> **À voir** : les temas des PDF absents du plan — Anatomía 14 et 15, Epidemiología 18, Documentación 1 à 8 (à lui
+>   proposer). Simulés (plan.py chargé tel quel, les 11 ajoutés à la file, Documentación en version courte avec
+>   Antropología) : environ 9 h de plus, les 81 temas finis le dimanche 27 vers 08:40 au lieu du vendredi 25 à 18:15.
+> **Guide et pages** : semaines du 14 et du 21 réextraites (celle du 14 une seconde fois, pour les 7 h 11) ; `build_guide.py`
+>   (l'en-tête de la semaine du 7 : 10:20, 60 le 23, les 70 vers 18:15) ; Ta semaine, Ta semaine type, Le plan machine (la
+>   date, les jalons, cinq phrases), Ta journée pas à pas (l'alerte), LISEZMOI, la docstring de `plan.py`. Publiés vers
+>   09:35 : la Batcave (version 250 « Lundi 14 : 7 h 11 au minuteur »), Ta journée pas à pas (160), Ta semaine (43), Le
+>   plan machine (23), Ta semaine type (35).
+> **Tests** : EN COURS
+
 > ### Lundi 14 décembre, 08:20 — « je me suis réveillé a 5h20 mais j'ai dormi a 2h, je commence a reviser à 8h30 j'ai deconné, tu as besoin de quoi », puis « j'ai les cours d'anat et d'anthropo deja telechargé la », puis, à 08:55, « j'ai telechargé tout les cours matières confondu, je fais quoi avec »
 > **Ce que je lui ai répondu** : rien à m'envoyer ; je décale sa journée (Anatomía 7 à 08:30) et je refais le plan des
 >   12 jours et son agenda avant 08:30 ; trois heures de sommeil : s'il ne fait rien avant 08:30, au lit jusqu'à 08:00 ;

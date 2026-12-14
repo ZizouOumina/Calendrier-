@@ -124,9 +124,11 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
   /* 13 décembre, 22:30 (levé à 15:45) : le dimanche 13 réel n'a plus d'étude -- seul le papier de 22:00 (25 min) compte ;
      le rattrapage repart le lundi 14 : 10 h 37 (de 05:30 aux cours, le tram et le papier compris)
      14 décembre, 08:20 (couché à 02:00, « je commence a reviser à 8h30 ») : le lundi 14 commence à 08:30 (REVEILS_DATES) --
-     Anki 1 (50 min) sort, Anki 2 passe de 83 à 25 min : 8 h 49 */
+     Anki 1 (50 min) sort, Anki 2 passe de 83 à 25 min : 8 h 49
+     14 décembre, vers 09:05 (sa sieste de 09:00 à 10:15) : « Étudier en avance » (73 min) devient la sieste, et l'« Anki 2 »
+     de 08:30 (25 min : il téléchargeait ses cours) ne compte plus (typeBlocJour) : 7 h 11, de 10:20 au papier de 21:00 */
   ok(c13.rev === 25 && c13.es === 0, 'le dimanche 13, levé à 15:45 : pas d\'étude (le ménage, le batch), seul le papier de 22:00 compte, 25 min (' + c13.rev + ' · ' + c13.es + ')');
-  ok(c14.rev === 529 && c14.es === 0, 'le lundi 14, le premier jour du rattrapage : 8 h 49, dès 08:30 (couché à 02:00), le tram et le papier compris (' + c14.rev + ' · ' + c14.es + ')');
+  ok(c14.rev === 431 && c14.es === 0, 'le lundi 14, le premier jour du rattrapage : 7 h 11, dès 10:20 (couché à 02:00, puis sa sieste ; l\'« Anki 2 » de 08:30 ne compte pas), le tram et le papier compris (' + c14.rev + ' · ' + c14.es + ')');
   ok(c15.rev === 555 && c15.es === 0, 'le mardi 15 : 9 h 15, la grille entière (le soir, le batch), le tram et le papier compris (' + c15.rev + ' · ' + c15.es + ')');
   ok(c16.rev === 530 && c16.es === 0, 'le mercredi 16 : 8 h 50, la matinée du club comprise (pas de JJB), le tram et le papier aussi (' + c16.rev + ' · ' + c16.es + ')');
   const plan = await texte(fr, 'dash-plan');
@@ -282,12 +284,15 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
      10:20 (« Lire ») à 11:35 (« Réexpliquer »), puis Anatomía 1.1. Sept temas le lundi 14, 10 h 37 au minuteur.
      14 décembre, 08:20 (couché à 02:00, « je commence a reviser à 8h30 ») : le lundi 14 commence à 08:30 -- Anatomía 7 de
      08:30 (la fin d'« Anki 2 ») à 09:45 (« Étudier en avance »), Anatomía 8 jusqu'à 11:00, 9.1 jusqu'à 12:15, 9.2 de 13:00
-     à 14:15 (« Simulation dentaire »), puis Anatomía 1.1 et Epidemiología 1. Six temas le lundi 14, 8 h 49 au minuteur. */
-  const matin = await C(fr, 'Anki 2', '2026-12-14', '08:30'), appro = await C(fr, 'Étudier en avance', '2026-12-14', '09:00'), reexp13 = await C(fr, 'Simulation dentaire', '2026-12-14', '14:00');
+     à 14:15 (« Simulation dentaire »), puis Anatomía 1.1 et Epidemiología 1. Six temas le lundi 14, 8 h 49 au minuteur.
+     14 décembre, vers 09:05 (sa sieste de 09:00 à 10:15) : Anatomía 7 de 10:20 (« Lire ») à 11:35 (« Réexpliquer »),
+     Anatomía 8 jusqu'à 13:30, 9.1 jusqu'à 14:45 (« Simulation dentaire »), 9.2 de 15:00 à 16:15 (« Approfondir »), puis
+     Anatomía 1.1 (la suite le mardi 15). Quatre temas le lundi 14, 7 h 11 au minuteur. */
+  const matin = await C(fr, 'Lire', '2026-12-14', '10:20'), appro = await C(fr, 'Réexpliquer', '2026-12-14', '11:20'), reexp13 = await C(fr, 'Approfondir', '2026-12-14', '15:00');
   /* 9 décembre, le sprint : 1 h 15 par tema -- Anatomía 7 finit à 07:35, Anatomía 8 à 08:50, puis Anatomía 1.1 ;
      « Approfondir » (13:00) n'est plus du bonus : Epidemiología 1 */
-  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 12 : 6 temas finis aujourd’hui, 8 h 49 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le vendredi 25 décembre, au Luxembourg\. Le rattrapage repart ce matin à 08:30, avec Anatomía 7\./.test(matin) && /08:30 → 09:00 : Anatomía 7 · Sistema muscular \(la suite au bloc suivant\)\./.test(matin) && !/Actividad 5|génétique|plancher|Bonus/.test(matin), 'le premier bloc du lundi 14 : « jour 1 sur 12 », Anatomía 7 dès 08:30, toute l\'étude compte (' + matin.slice(0, 120) + '…)');
-  ok(/^📚 Anatomía 7 \(fin\) · Anatomía 8 — 09:00 → 09:45 : la fin d’Anatomía 7\. 09:45 → 10:20 : Anatomía 8 · Tejido muscular/.test(appro) && /^📚 Anatomía 9\.2 \(fin\) · Anatomía 1\.1 — 14:00 → 14:15 : la fin d’Anatomía 9\.2\. 14:15 → 15:00 : Anatomía 1\.1 · Homeostasis I/.test(reexp13) && !/Bonus/.test(appro + reexp13), '1 h 15 par tema, sans bonus (' + appro.slice(0, 80) + '…)');
+  ok(/^📚 Anatomía 7 — Rattrapage, jour 1 sur 12 : 4 temas finis aujourd’hui, 7 h 11 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le vendredi 25 décembre, au Luxembourg\. Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 7\./.test(matin) && /10:20 → 11:20 : Anatomía 7 · Sistema muscular \(la suite au bloc suivant\)\./.test(matin) && !/Actividad 5|génétique|plancher|Bonus/.test(matin), 'le premier bloc du lundi 14 : « jour 1 sur 12 », Anatomía 7 dès 10:20, après sa sieste, toute l\'étude compte (' + matin.slice(0, 120) + '…)');
+  ok(/^📚 Anatomía 7 \(fin\) · Anatomía 8 — 11:20 → 11:35 : la fin d’Anatomía 7\. 11:35 → 12:20 : Anatomía 8 · Tejido muscular/.test(appro) && /^📚 Anatomía 9\.2 · Anatomía 1\.1 — 15:00 → 16:15 : Anatomía 9\.2 · Fisiología del músculo cardíaco y liso\. 16:15 → 16:50 : Anatomía 1\.1 · Homeostasis I/.test(reexp13) && !/Bonus/.test(appro + reexp13), '1 h 15 par tema, sans bonus (' + appro.slice(0, 80) + '…)');
   /* 9 décembre, 02:00 : le batch de 12:20 déborde (le déjeuner vers 13:15, les dents, la vaisselle) -- « Approfondir » sort de la
      grille du 9 : la micro-sieste sans sieste dure jusqu'à 14:00 et le dit ; Epidemiología 1 passe au jeudi 10, 07:05, dans le
      créneau de la salle devenu « Lire » */

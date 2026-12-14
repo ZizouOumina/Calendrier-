@@ -22,7 +22,7 @@
    {
     "h": "10:20",
     "l": "Lire",
-    "c": "📚 Anatomía 7 — Rattrapage, jour 1 sur 12 : 4 temas finis aujourd’hui, 7 h 36 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le vendredi 25 décembre, au Luxembourg. Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 7. 10:20 → 11:20 : Anatomía 7 · Sistema muscular (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 35 min, IA fermée · « tema » dans le Projet Dentaire 10 min · vérification dans le cours 5 min · 20 cartes écrites par toi (20 min : une par chose que le prof pourrait demander, pas une par diapo ; textes à trous pour les listes et les tableaux, 3 trous = 3 cartes), puis « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, 10 cartes, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
+    "c": "📚 Anatomía 7 — Rattrapage, jour 1 sur 12 : 4 temas finis aujourd’hui, 7 h 11 au minuteur. Tous tes blocs d’étude comptent : le rattrapage finit le vendredi 25 décembre, au Luxembourg. Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 7. 10:20 → 11:20 : Anatomía 7 · Sistema muscular (la suite au bloc suivant). Protocole, 1 h 15 par tema (une lecture active : tu approfondis en janvier) : survol 5 min · partie par partie 35 min, IA fermée · « tema » dans le Projet Dentaire 10 min · vérification dans le cours 5 min · 20 cartes écrites par toi (20 min : une par chose que le prof pourrait demander, pas une par diapo ; textes à trous pour les listes et les tableaux, 3 trous = 3 cartes), puis « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología et Documentación : version courte, 40 min, 10 cartes, sans « tema ». Minuteur : Révision, avec la matière du tema — même dans un bloc Anki ou Projets."
    },
    {
     "h": "11:20",
@@ -474,7 +474,7 @@
    ]
   },
   "cible": {
-   "rev": 456,
+   "rev": 431,
    "proj": 0,
    "es": 0
   },

@@ -116,7 +116,8 @@ jeudi 24, les 70 le vendredi 25 vers 16:50, au Luxembourg.
 bloc de 09:00 du lundi 14 devient sa sieste (REVEILS_DATES dans la Batcave ; grilles.json réextraite) et l'« Anki 2 » de
 08:30, passé à télécharger ses cours, ne compte pas (PASSES) -- 1 h 38 de moins. Le plan commence à 10:20 : 4 temas le
 lundi 14 (Anatomía 7 à 9.2 ; Anatomía 1.1 commence le soir, Epidemiología 1 passe au mardi 15), 42 le dimanche 20, 60 le
-mercredi 23, 63 le jeudi 24, les 70 le vendredi 25 vers 18:15, au Luxembourg.
+mercredi 23, 63 le jeudi 24, les 70 le vendredi 25 vers 18:15, au Luxembourg. Epidemiología 21 y finit au milieu du
+« Réexpliquer » de 18:00 : la fin du bloc, jusqu'à 19:00, est une marge (allouer, quand la file se vide).
 """
 import copy, json, os, sys
 
@@ -218,7 +219,12 @@ def allouer(blocs, a_faire, file, iso, segs):
         if t0 >= fin: i += 1; continue
         if not a_faire:
             if iso >= FILE_DES and file: a_faire.append(file.pop(0))
-            elif iso >= FILE_DES: break                                       # la file est vide : les blocs suivants gardent leur consigne
+            elif iso >= FILE_DES:                                             # la file est vide : les blocs suivants gardent leur consigne
+                # 14 décembre : la file se vide au milieu d'un bloc (le vendredi 25, Epidemiología 21 finit à 18:15 dans le
+                # « Réexpliquer » de 18:00, qui va jusqu'à 19:00) -- la fin de ce bloc est une marge, pas 45 minutes sans consigne
+                if segs[lab] and t0 > deb:
+                    segs[lab].append({'nom': 'Marge', 'det': 'tes cartes du jour dans Anki, et ce qui a pris du retard', 'de': t0, 'a': fin, 'suite': False, 'fin_de': False})
+                break
             else:
                 segs[lab].append({'nom': 'Marge', 'det': 'tes cartes du jour dans Anki, et ce qui a pris du retard', 'de': t0, 'a': fin, 'suite': False, 'fin_de': False}); t0 = fin; continue
         it = a_faire[0]
