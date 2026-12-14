@@ -21,9 +21,10 @@
 >   les 7 blocs d'étude du mardi 15 posés à la main, comme le plan. La Batcave et l'agenda disent la même chose : il peut
 >   l'ouvrir ce soir sans rien défaire (ce qui remplace la consigne de 17:57).
 > **Notion** : les 6 listes du mardi 15 (Anatomía 1.1 et 1.2, Epidemiología 1 et 2, Biología 1, Antropología 1), 20 points
->   et des pièges chacune (15 points en Antropología).
+>   et des pièges chacune (15 points en Antropología) ; deux retouches : « anthropos » (Antropología 1), l'attribution
+>   discutée de Janssen (Biología 1).
 > **Tests** : recalés au plan du 15 et au soir du 14 (test48, 78, 84, 87, 109, 118 -- une scène de plus, « 2 unvicies » --,
->   120, 123, 124, 129, 130).
+>   120, 123, 124, 129, 130) ; campagne complète (124 tests), les 7 audits, saisons A et B (187 jours) : tout vert.
 
 > ### Lundi 14 décembre, vers 18:05 — « mais je sais que je vais me reveiller dans la nuit »
 > **Ce que je lui ai répondu** : ce n'est pas grave, c'est même pour ça qu'il se couche à 20:40 (une heure de marge), et le
