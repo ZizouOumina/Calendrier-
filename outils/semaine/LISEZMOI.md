@@ -48,6 +48,15 @@ python3 outils/semaine/build_guide.py
   le **vendredi 25 vers 18:15**. Semaines du 14 et du 21 réextraites. Dans l'agenda, un bloc prend l'événement de son
   titre qui est à SON heure avant le premier libre (les deux siestes du lundi 14 portent le même titre). Le dernier jour,
   quand la file se vide au milieu d'un bloc (le vendredi 25, à 18:15), la fin du bloc est une marge (`allouer`).
+- Depuis le 14 décembre, 10:01 et 10:07 (« tu as pas compté doccu tdc va, depche toi de me faire un plan final avant que
+  je commence », puis « et les 7 premiers temas d'anat, j'ai pas ouvert un cours frere ») : Documentación entre au
+  rattrapage, 8 temas à 1 h 15 et 20 cartes (de vrais cours en PowerPoint ; seule Antropología reste en version
+  courte), en dernier, les samedi 26 et dimanche 27 ; Anatomía 14 et 15 et Epidemiología 18, trouvés dans ses cours,
+  aussi. Il part de zéro : Anatomía reprend dans l'ordre, de 1.1 (à 10:20 le lundi 14) à 15 -- plus rien en tête
+  (`FORCE`). Le plan : 81 temas en 14 jours, 60 le mercredi 23, 70 le vendredi 25, les 81 le **dimanche 27 vers
+  14:45** (Documentación 8), au Luxembourg ; la révision d'examen commence ce jour-là à 17:30. Documentación n'a plus
+  de première lecture en janvier (`DOC_PREMIERE_LECTURE` arrêtée au 1er décembre). L'agenda repart une fois
+  (`GCAL_RECONSTRUCTION_TACHES` à 20). Semaines du 14 et du 21 réextraites.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

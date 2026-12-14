@@ -1,5 +1,53 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 14 décembre, 09:56 à 10:07 — « et tu penses que anki me fera apprendre tout les cours si je loupe pas un jour, ca fait combien de cartes par cours si on estime », « j'ai combien de question par matière. tu as pas compté doccu tdc va, depche toi de me faire un plan final avant que je commence », puis « et les 7 premiers temas d'anat, j'ai pas ouvert un cours frere »
+> **Ce que je lui ai répondu (Anki, 09:56)** : Anki seul, non ; Anki chaque jour plus la lecture, oui pour l'essentiel — il
+>   garde environ 9 cartes sur 10, mais seulement ce qui est sur les cartes. 20 cartes par tema (10 en Antropología) :
+>   Anatomía 26 temas → 520, Epidemiología 20 → 400, Biología 14 → 280, Antropología 10 → 100, environ 1 300. Jusqu'au 25,
+>   60 à 140 nouvelles cartes et jusqu'à 320 révisions par jour (1 h à 1 h 45) ; en janvier, 10 à 30 min par jour. Un
+>   sous-paquet par matière, pour revoir une matière entière la veille de son examen.
+> **À 10:01, le plan final** : Anatomía 28 temas (560 cartes), Epidemiología 21 (420), Biología 14 (280), Documentación 8
+>   (160), Antropología 10 (100) — 81 temas, 1 520 cartes. Documentación à 1 h 15 et 20 cartes (de vrais cours en PowerPoint
+>   de l'UE, pas des résumés comme Antropología), en dernier : son examen, le 18 janvier, est l'avant-dernier. Tout fini le
+>   dimanche 27 vers 14:45.
+> **À 10:07** : Anatomía 1 à 6 étaient dans le plan, et rien n'est compté comme fait ; puisqu'il part de zéro, Anatomía
+>   passe dans l'ordre. À 10:20, Anatomía 1.1 (pas 7) : sa page Notion, le PDF et la liste en haut. Aujourd'hui Anatomía
+>   1.1, Epidemiología 1, Biología 1 et Antropología 1, chacun avec sa liste ; Anatomía 1 et 2 cette semaine, 3 à 6 d'ici
+>   le lundi 21, 7 à 11 les 22 et 23, la fin les 24 et 25 ; la fin ne bouge pas. Puis : son agenda du jour corrigé (10:20
+>   Anatomía 1.1, 11:35 Epidemiología 1, 13:30 Biología 1, 15:00 Antropología 1, 15:40 Anatomía 1.2), les jours suivants à
+>   sa prochaine ouverture de la Batcave.
+> **Le plan** (`plan.py`) : Documentación 1 à 8 (`DO`, `do` : 1 h 15, 20 cartes ; les titres de ses PDF), arrivés le
+>   vendredi 18, au bout de la file ; Anatomía 14 et 15, Epidemiología 18 (ses PDF du jour : `AN`, `EP`, `ARRIVEES` du 14) ;
+>   plus rien en tête le 14 (`FORCE` retiré) ; Anatomía dans l'ordre, de 1.1 à 15 (`A`) ; la `NOTE` du 14 : « Après ta
+>   sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. » Par jour : 4 le lundi 14, 7, 6, 6, 5, 7, 7 (42 le dimanche
+>   20), 7, 4, 7 (60 le mercredi 23), 3 le jeudi 24, 7 le vendredi 25, 6 le samedi 26, 5 le dimanche 27 : les 81 vers
+>   14:45 (Documentación 8, de 13:30 à 14:45, puis une marge jusqu'à 15:30), au Luxembourg.
+> **La Batcave** (version 252 « Anatomía dans l'ordre, Documentación au plan », puis 253) : le plan régénéré ; le
+>   protocole ne garde la version courte que pour Antropología ; `DOC_PREMIERE_LECTURE` arrêtée au 1er décembre
+>   (Documentación est lue au rattrapage, plus de première lecture les 13 et 14 janvier) ; la consigne de sa sieste dit « À
+>   10:20 : Anatomía 1.1 » ; `GCAL_RECONSTRUCTION_TACHES` à 20. La révision d'examen commence le dimanche 27 à 17:30
+>   (J-11) ; les premières annales et le premier examen blanc d'Anatomía, le lundi 28 (J-10).
+> **L'agenda** (à la main, vers 10:10) : 10:20 Lire (Anatomía 1.1, la consigne entière), 11:20 Réexpliquer (la fin
+>   d'Anatomía 1.1, Epidemiología 1), 13:00 Question ouverte (la fin d'Epidemiología 1, Biología 1), 14:00 Simulation
+>   dentaire (la fin de Biología 1, une marge), 15:00 Approfondir (Antropología 1, Anatomía 1.2). La reconstruction 20
+>   reprend chaque jour jusqu'au 24 janvier à sa prochaine ouverture. Vers 10:33, le mardi 15 aussi, à la main : il
+>   n'était pas encore reconstruit (« jour 2 sur 12 », la fin le vendredi 25) ; ses 7 blocs d'étude prennent les textes
+>   de la Batcave finale, de 05:30 (Anki, la fin d'Anatomía 1.2, Epidemiología 2) à 14:00 (la fin de Biología 3,
+>   Antropología 3), mêmes heures.
+> **Notion** : les pages Documentación Tema 1 à 8 (avec le Tema et le lien du PDF ; la base n'avait que 11 pages-modèles
+>   en français, laissées telles quelles), Anatomía Tema 14 et 15, Epidemiología Tema 18 — « 📄 Le cours » en tête ; leurs
+>   listes viendront avant leur jour. Anatomía 1.1 et 1.2, Epidemiología 2 avaient déjà leur liste. Celles du mardi 15
+>   (Biología 2 et 3, Antropología 2 et 3, Anatomía 2.1 I et II — un seul PDF, coupé en deux —, Epidemiología 3) :
+>   lancées vers 10:40, au même format.
+> **Guide et pages** : semaines du 14 et du 21 réextraites ; `build_guide.py` (l'en-tête de la semaine) ; Ta semaine, Ta
+>   semaine type, Le plan machine (81 temas, environ 95 h, les jalons), Ta journée pas à pas (l'alerte : Anatomía 1.1 dès
+>   10:20, les 81 le dimanche 27, la révision dès 17:30), LISEZMOI, la docstring de `plan.py`.
+> **Tests** : recalés — test118 (le compteur à 20, la sieste et le Lire de 10:20 à Anatomía 1.1, jour 1 sur 14 ; une
+>   nouvelle scène, 2 vicies : un relevé à 19 repart une fois), test120 et test124 (la fin le dimanche 27 ; les consignes
+>   du 21 au 28), test129 et test130 (Anatomía 1.1, 14 jours, Antropología 7 le vendredi 18). Les heures de ses messages
+>   corrigées dans les commentaires (10:01 et 10:07, pas 10:04 et 10:08). Campagne complète sur la version finale : 124
+>   sur 124 (test35 et test17, le minuteur, tombés sous la charge de cinq files, verts relancés seuls).
+
 > ### Lundi 14 décembre, vers 09:05 — « je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop ko », puis, à 09:48, « tu as fait quoi? »
 > **Ce que je lui ai répondu** : dors, réveil à 10:15 ; au réveil, debout tout de suite, la lumière, de l'eau froide sur
 >   le visage, un grand verre d'eau ; à 10:20, Anatomía 7. Pendant sa sieste, je décale son plan et son agenda ; ce soir,

@@ -118,6 +118,15 @@ bloc de 09:00 du lundi 14 devient sa sieste (REVEILS_DATES dans la Batcave ; gri
 lundi 14 (Anatomía 7 à 9.2 ; Anatomía 1.1 commence le soir, Epidemiología 1 passe au mardi 15), 42 le dimanche 20, 60 le
 mercredi 23, 63 le jeudi 24, les 70 le vendredi 25 vers 18:15, au Luxembourg. Epidemiología 21 y finit au milieu du
 « Réexpliquer » de 18:00 : la fin du bloc, jusqu'à 19:00, est une marge (allouer, quand la file se vide).
+
+14 décembre, 10:01 (« tu as pas compté doccu tdc va, depche toi de me faire un plan final avant que je commence ») :
+Documentación entre au plan, 8 temas -- de vrais cours (des PowerPoint de l'UE), donc 1 h 15 et 20 cartes comme les
+autres (DO, do) ; ils arrivent le vendredi 18 et passent en dernier (son examen, le 18 janvier, est l'avant-dernier). Les
+cours téléchargés ont aussi donné Anatomía 14 et 15 et Epidemiología 18 (AN, EP, ARRIVEES du 14). Puis 10:07 (« et les 7
+premiers temas d'anat, j'ai pas ouvert un cours frere ») : il part de zéro -- plus rien en tête (FORCE du 14 retiré),
+Anatomía reprend dans l'ordre, de 1.1 à 15 (A). Le plan : 81 temas en 14 jours ; 4 le lundi 14 (Anatomía 1.1 à 10:20,
+Epidemiología 1, Biología 1, Antropología 1 ; Anatomía 1.2 commence le soir), 42 le dimanche 20, 60 le mercredi 23, 63 le
+jeudi 24, 70 le vendredi 25, 76 le samedi 26, les 81 le dimanche 27 vers 14:45 (Documentación 8, au Luxembourg).
 """
 import copy, json, os, sys
 
@@ -138,7 +147,8 @@ AN = {'1.1': 'Homeostasis I', '1.2': 'Homeostasis II', '2.1 I': 'Fisiología de 
       '6.2': 'Sistema esquelético II', '6.3': 'Tejido óseo y cartilaginoso', '10.1': 'Sistema nervioso I', '10.2': 'Sistema nervioso II',
       '11': 'Tejido nervioso', '12.1': 'Potencial de acción', '12.2': 'Transmisión sináptica', '13.1': 'Sistema somatosensorial',
       '13.2': 'Sistema nervioso autónomo', '7': 'Sistema muscular', '8': 'Tejido muscular',
-      '9.1': 'Fisiología del músculo esquelético', '9.2': 'Fisiología del músculo cardíaco y liso'}
+      '9.1': 'Fisiología del músculo esquelético', '9.2': 'Fisiología del músculo cardíaco y liso',
+      '14': 'Mucosa oral, características generales', '15': 'Órganos de la cavidad oral: labios, lengua, paladar'}   # 14 décembre, 10:01 : 14 et 15, absents du plan jusque-là
 BI = {'1': 'Introducción a la Biología Celular', '2': 'Membrana plasmática', '3': 'Citoesqueleto', '4': 'Síntesis y degradación de proteínas',
       '5': 'Sistema de endomembranas', '6': 'Mitocondria', '7': 'El núcleo interfásico', '8': 'Mitosis', '9': 'Meiosis',
       '10': 'Aspectos generales de la genética humana', '11': 'Herencia mendeliana', '12': 'Transmisión de caracteres mendelianos',
@@ -147,7 +157,7 @@ EP = {'1': 'Concepto de salud y determinantes', '2': 'Demografía estática', '3
       '5': 'Introducción a la estadística', '6': 'Medidas de asociación y contraste de hipótesis', '7': 'Epidemiología descriptiva',
       '8': 'Estudios de casos y controles', '9': 'Estudios de morbilidad y mortalidad', '10': 'Estudios de cohortes',
       '11': 'Ensayos clínicos', '12': 'Inmunización activa y pasiva', '13': 'Enfermedades transmisibles', '14': 'Transmisión intestinal', '15': 'VIH',
-      '16': 'Hepatitis', '17': 'Transmisión aérea, tuberculosis y gripe', '19': 'Cáncer', '20': 'Diabetes y obesidad',
+      '16': 'Hepatitis', '17': 'Transmisión aérea, tuberculosis y gripe', '18': 'Estilos de vida y salud', '19': 'Cáncer', '20': 'Diabetes y obesidad',
       '21': 'Enfermedades cardiovasculares y neurodegenerativas'}
 AT = {'1': 'Introducción a la Antropología', '2': 'Los modelos asistenciales', '3': 'La ética profesional', '4': 'Paleodontología y paleopatologías',
       '5': 'La Antigüedad', '6': 'La Edad Media', '7': 'El Renacimiento', '8': 'El siglo XVIII', '9': 'El siglo XIX', '10': 'El siglo XX'}
@@ -159,6 +169,13 @@ def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').rep
 def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': MIN_TEMA, 'tema': True}
 def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': MIN_TEMA, 'tema': True}
 def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', version courte', 'min': MIN_COURT, 'tema': True}
+# 14 décembre, 10:01 (« tu as pas compté doccu », « dépêche-toi de me faire un plan final ») : Documentación entre au plan,
+# 8 temas -- de vrais cours (des PowerPoint en 4 parties, pas des résumés comme Antropología) : 1 h 15 et 20 cartes
+DO = {'1': 'Fuentes de información, primarias y secundarias', '2': 'Bases de datos en Ciencias de la Salud',
+      '3': 'Honestidad académica, plagio y citas (Vancouver)', '4': 'El método científico: la pregunta de investigación',
+      '5': 'El método científico: hipótesis, diseño y análisis', '6': 'Tipos de publicaciones científicas',
+      '7': 'El artículo científico', '8': 'Ética de la publicación y de la investigación'}   # les titres de ses PDF (« Tema 1…8 »)
+def do(k): return {'nom': 'Documentación ' + k, 'det': DO[k], 'min': MIN_TEMA, 'tema': True}
 def x(nom, det, m, jour=False): return {'nom': nom, 'det': det, 'min': m, 'tema': False, 'jour': jour}   # jour=True : pour une échéance du jour même, ne se reporte pas
 # 13 décembre, 04:43 : le temps d'Anki se calcule chaque matin à partir des cartes écrites les jours d'avant (au lieu de 15 min) :
 # une carte écrite un jour entre dans Anki le lendemain (« Nouvelles cartes/jour » à 150), puis revient environ 1, 4, 12 et
@@ -181,20 +198,22 @@ def ANKI(minutes=15, nouv=0, rev=0, iso=None):
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
 FORCE = {
- '2026-12-14': [an('7'), an('8'), an('9.1'), an('9.2')],   # 13 décembre, 15:45 : rien fait le dimanche 13 -- ils passent au lundi 14, en tête. Avant : ce que le samedi 12 demandait (rien fait) passait au dimanche 13, en tête. 04:21 : l'actividad 5, la génétique, le simulacro, le cuestionario 4 et l'actividad 3 sont faits (ses mots) -- plus de bloc pour eux ; Anatomía 7 à 9.2 restent en tête, comme annoncé
+ # 14 décembre, 10:07 (« et les 7 premiers temas d'anat, j'ai pas ouvert un cours frere ») : il part de zéro -- Anatomía
+ # reprend dans l'ordre (1.1 à 10:20), 7 à 9.2 à leur place, après 6.3 ; plus rien en tête ce jour-là. Avant :
+ # '2026-12-14': [an('7'), an('8'), an('9.1'), an('9.2')],   # 13 décembre, 15:45 : rien fait le dimanche 13 -- ils passent au lundi 14, en tête. Avant : ce que le samedi 12 demandait (rien fait) passait au dimanche 13, en tête. 04:21 : l'actividad 5, la génétique, le simulacro, le cuestionario 4 et l'actividad 3 sont faits (ses mots) -- plus de bloc pour eux ; Anatomía 7 à 9.2 restent en tête, comme annoncé
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-14': 'Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 7.',   # 14 décembre, 08:20 : couché à 02:00, il commence à 08:30 ; vers 09:05 : il dort jusqu'à 10:15 (PASSES)
+ '2026-12-14': 'Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1.',   # 14 décembre, 08:20 : couché à 02:00, il commence à 08:30 ; vers 09:05 : il dort jusqu'à 10:15 (PASSES)
 }
-# Les temas donnés en cours après le départ : dans la file le lendemain du cours (Anatomía 7 à 9 sont dans FORCE)
+# Les temas donnés en cours après le départ : dans la file le lendemain du cours
 ARRIVEES = {
- '2026-12-14': [ep('17'), at('10'), bi('14'), ep('19'), ep('20')],   # ceux du 10 et du 11 entrent au départ (13 décembre, 15:45 : le plan repart du lundi 14)
- '2026-12-18': [ep('21')],
+ '2026-12-14': [ep('17'), ep('18'), at('10'), bi('14'), ep('19'), ep('20')],   # 14 décembre, 10:01 : Epidemiología 18 avec eux   # ceux du 10 et du 11 entrent au départ (13 décembre, 15:45 : le plan repart du lundi 14)
+ '2026-12-18': [ep('21')] + [do(k) for k in '12345678'],   # 14 décembre, 10:01 : Documentación tout au bout -- son examen (le 18 janvier) est l'avant-dernier
 }
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise
 A = [an(k) for k in ['1.1', '1.2', '2.1 I', '2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3',
-                     '10.1', '10.2', '11', '12.1', '12.2', '13.1', '13.2']]   # 10 à 13 : vus en tri le jour 1, étudiés ici
+                     '7', '8', '9.1', '9.2', '10.1', '10.2', '11', '12.1', '12.2', '13.1', '13.2', '14', '15']]   # 10 à 13 : vus en tri le jour 1, étudiés ici
 E = [ep(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']]
 B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13']]
 T = [at(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9']]   # 7 à 9 : le cuestionario du vendredi 4 est passé, ils restent pour l'examen
@@ -203,7 +222,8 @@ T = [at(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9']]   # 7 à 9 : 
 # vendredi, « Español · escribir largo » (05:30) y devient « Projets perso matinal » -- le même nom que le bloc de projet
 # du dimanche matin, que le rattrapage prend depuis le 26 novembre. Celui du vendredi reste à la boutique.
 # 14 décembre, vers 09:05 : « je vais commencer a reviser a 10h15, la je vais dormir pendant 1h la je suis trop ko » -- de
-# 08:30 à 09:00, il téléchargeait ses cours (rien d'étudié) : le bloc passé ne compte pas, Anatomía 7 commence à 10:20.
+# 08:30 à 09:00, il téléchargeait ses cours (rien d'étudié) : le bloc passé ne compte pas, le rattrapage commence à 10:20
+# (avec Anatomía 1.1 depuis 10:07 ; avant, Anatomía 7).
 PASSES = {'2026-12-14': {'Anki 2'}}
 def hors_plan(iso, lab):
     import datetime
@@ -278,7 +298,7 @@ def construire():
             for y in reversed(a_faire[1:]): file.insert(0, y)
         plan[iso] = {lab: L for lab, L in segs.items() if L}
         finis[iso] = [s['nom'] for L in segs.values() for s in L if s.get('tema') and not s['suite'] and not s.get('bonus')]
-        cartes_veille = sum(CARTES_COURT if n.startswith(('Antropología', 'Documentación')) else CARTES_TEMA for n in finis[iso])
+        cartes_veille = sum(CARTES_COURT if n.startswith('Antropología') else CARTES_TEMA for n in finis[iso])   # Documentación : 20 (14 décembre, 10:01)
     return plan, finis, [y['nom'] for y in file] + ([reste['nom']] if reste else []), paliers
 
 def de(n): return ("d’" if n[0] in 'AEIOUÁÉÍÓÚaeiou' else 'de ') + n
