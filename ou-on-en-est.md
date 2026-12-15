@@ -59,8 +59,8 @@
 >   sous la charge) vert seul ; les 7 audits verts, verif-pages après un correctif : elle ouvrait chaque page en
 >   file://, où Chromium refuse le fetch -- le calendrier restait sur « n'a pas pu se charger » ; elle sert maintenant
 >   les pages par HTTP, comme claude.ai (une origine factice servie depuis le disque), et compte comme un défaut un
->   fichier introuvable ou ce message à l'écran ; saison A : tout vert, saison B en cours. Publiés : la Batcave v264,
->   « Ta semaine » v52, la semaine type v43, le plan (machine) v31, la prise en main v168, le calendrier (même lien).
+>   fichier introuvable ou ce message à l'écran ; saisons A et B : tout vert. Publiés : la Batcave v264, « Ta semaine »
+>   v52, la semaine type v43, le plan (machine) v31, la prise en main v168, le calendrier (même lien).
 
 > ### Mardi 15 décembre, 16:38 — « fais moi juste le meilleur plan possible »
 > **Ses mots** : « fais moi juste le meilleur plan possible » (après ma réponse de 16:25, qui proposait encore « 1 h par
