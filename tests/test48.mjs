@@ -148,8 +148,11 @@ console.log('\n== 112) Semis : un seul palier, le mois ==');
      144,0 h.
      15 decembre, 12:18 (« je viens de me lever », il a dormi jusque-la) : l'etude du mardi 15 commence a 13:00 -- toute la
      matinee sort (Approfondir, Anki 2, Etudier en avance, Question ouverte) : 458 -> 235 min ce jour-la, 9 486 min, x 0,89 =
-     140,7 h. */
-  ok(m9 && Math.abs(m9.cible - 140.7) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le lundi 14, celui-ci de 10:20 au trajet de l\'aller, après sa sieste et sans soirée, le mardi 15 dès 13:00, le tram et le papier compris, le dimanche 13 sans étude, levé à 15:45, Luxembourg compris, le 9 et le 11 malades sans rien, le 10 avant le palier 1) : 144,0 h (' + (m9 && m9.cible) + ')');
+     140,7 h.
+     15 decembre, 13:03 (« J'ai de la fievre ») et 13:20 (« avant le 26 max ») : le mardi 15, malade, n'a plus de grille
+     (235 -> 0) ; le mercredi 16 prend le batch du mardi a 12:20 (530 -> 515) ; le mercredi 23, les blocs boutique vont a
+     l'etude (579 -> 739) : 9 486 - 235 - 15 + 160 = 9 396 min, x 0,89 = 139,4 h. */
+  ok(m9 && Math.abs(m9.cible - 139.4) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le lundi 14, celui-ci de 10:20 au trajet de l\'aller, après sa sieste et sans soirée, le tram et le papier compris, le dimanche 13 sans étude, levé à 15:45, Luxembourg compris, le 9, le 11 et le 15 malades sans rien, le 10 avant le palier 1, le batch du mardi le mercredi 16, la boutique du 23 à l\'étude) : 139,4 h (' + (m9 && m9.cible) + ')');
   ok(m9 && m9.auto === true, 'la cible est marquée automatique : elle suivra la grille');
   ok(!o.liste.some(x => /exo:|snus|eau_moy|depenses_var/.test(x.metrique)),
      'ni niveaux, ni snus, ni eau, ni dépenses : ils ne sont plus semés du tout');
@@ -257,7 +260,8 @@ console.log('\n== 113) Comparaison sur des données réelles ==');
      14 decembre, vers 09:05 (sa sieste) : 286 min sur 9 886, x 146,6 h = 4,2 h -- inchange.
      14 decembre, vers 18:10 (le lundi 14 hors du plan, sans soiree) : 286 min sur 9 806, x 145,5 h = 4,2 h -- inchange.
      15 decembre, 05:55 (le mardi 15 des 08:15) : 286 min sur 9 709, x 144,0 h = 4,2 h -- inchange.
-     15 decembre, 12:18 (le mardi 15 des 13:00) : 286 min sur 9 486, x 140,7 h = 4,2 h -- inchange. */
+     15 decembre, 12:18 (le mardi 15 des 13:00) : 286 min sur 9 486, x 140,7 h = 4,2 h -- inchange.
+     15 decembre, 13:03 (le mardi 15 malade) : 286 min sur 9 396, x 139,4 h = 4,2 h -- inchange. */
   ok(rev && /réel 12,0 h/.test(rev.txt) && /attendu 4,2 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'Révision : réel 12,0 h pour 4,2 h attendues le dimanche 13 à 10:00 (toute l\'étude compte depuis le samedi 12 ; le dimanche 13, levé à 15:45, sans étude) → dans les clous, 2,8 % du mois, trop tôt pour juger : ' + (rev && rev.txt.slice(0, 80)));
   const som = await ligne(fr, 'Sommeil');
     /* 23 septembre : la cible de sommeil est du sommeil REEL (Bevel), le temps au lit × 0,88.

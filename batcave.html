@@ -5970,7 +5970,9 @@
              'Écrit le ' + fmtDate(todayISO) + ' · plan de secours si la Batcave est injoignable.', ''];
     jours.forEach(function(iso){
       var dow = dowDe(iso), cle = cleJournee(dow), g = grilleDe(cle, iso);
-      l.push(DOW_NAMES_LONG[dow].toUpperCase() + ' ' + fmtDate(iso) + (sansCoursLe(iso) ? ' — sans cours' : '') + (jourDeCombat(iso) ? ' — combat' : ''));
+      /* 15 décembre, 13:03 : un jour `malade` (GRILLES_DATEES) n'a pas de grille -- son en-tête le dit, plutôt qu'un jour vide */
+      var malade = typeof jourMalade === 'function' && jourMalade(iso);
+      l.push(DOW_NAMES_LONG[dow].toUpperCase() + ' ' + fmtDate(iso) + (malade ? ' — malade : repos, sans grille' : (sansCoursLe(iso) ? ' — sans cours' : '') + (jourDeCombat(iso) ? ' — combat' : '')));
       g.forEach(function(b){ l.push('  ' + b[0] + '  ' + b[1]); });
       l.push('');
     });

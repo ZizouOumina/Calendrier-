@@ -217,19 +217,22 @@ console.log('\n== 294) Le panneau « Jours sans cours » : la saisie fait foi ==
      jeudi 12 -- on prend le mardi 17. 18 novembre : jour 1 au jeudi 19 -- on prend le mardi 24.
      26 novembre : jour 1 au samedi 28 (« une derniere fois ») -- le mardi 24 est avant le depart, on prend le mardi 1er decembre.
      30 novembre : jour 1 au mercredi 2 decembre -- le mardi 1er est avant le depart, le mardi 8 est deja ferie : on prend le
-     mardi 15 (le mois d'espagnol, son apres-midi sans cours : escribir, hablar, tutor). */
-  await fr.evaluate(() => { document.getElementById('sc-date').value = '2026-12-15'; document.getElementById('sc-add').click(); });
+     mardi 15 (le mois d'espagnol, son apres-midi sans cours : escribir, hablar, tutor).
+     15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15 est malade, sans grille (GRILLES_DATEES) -- on prend le mardi 22,
+     son dernier jour de cours, dans la même période « boutique ». */
+  await fr.evaluate(() => { document.getElementById('sc-date').value = '2026-12-22'; document.getElementById('sc-add').click(); });
   await page.waitForTimeout(300);
   const ap = await fr.evaluate(() => ({
-    sans: window.__bcSansCours('2026-12-15'),
-    g: window.__bcGrille('tuesday', '2026-12-15').map(b => b[0] + ' ' + b[1]),
+    sans: window.__bcSansCours('2026-12-22'),
+    g: window.__bcGrille('tuesday', '2026-12-22').map(b => b[0] + ' ' + b[1]),
     st: JSON.parse((window.__bcLire || ((k) => localStorage.getItem(k)))('batcave-jours-sans-cours')),
     note: document.getElementById('sans-cours-note').textContent
   }));
-  /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- le 15, dans la période « boutique », la plage libérée porte des projets */
-  ok(ap.sans === true && ap.g.includes('15:00 Projets perso 4') && ap.g.includes('21:35 Coucher'),
-     'le 15 décembre devient un jour sans cours, grille comprise');
-  ok(ap.st.ajoutes.length === 1 && ap.st.ajoutes[0] === '2026-12-15' && !ap.st.retires.length,
+  /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- le 15, dans la période « boutique », la plage libérée porte des projets
+     (15 décembre, 13:03 : le 22, dans la même période) */
+  ok(ap.sans === true && ap.g.includes('15:00 Projets perso 4') && ap.g.includes('21:35 Coucher') && !ap.g.some(x => /Cours$|Trajet cours/.test(x)),
+     'le 22 décembre devient un jour sans cours, grille comprise');
+  ok(ap.st.ajoutes.length === 1 && ap.st.ajoutes[0] === '2026-12-22' && !ap.st.retires.length,
      'on ne garde que l\'écart à la liste de départ : ' + JSON.stringify(ap.st));
   ok(/26 jours à venir/.test(ap.note), 'le relevé suit : « ' + ap.note + ' »');
 

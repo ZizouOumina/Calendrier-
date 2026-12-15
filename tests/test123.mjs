@@ -41,10 +41,11 @@ console.log('\n== 1) L\'agenda ne sonne qu\'aux départs, à la clôture et au c
     return { iso, n: b.length, sonnent: b.filter(x => x.rappel !== null).map(x => x.titre.replace('🦇 ', '') + ' ' + x.rappel), muets: b.filter(x => x.rappel === null).length };
   }));
   semaine.forEach(j => console.log('      ' + j.iso + ' : ' + j.sonnent.join(' · ') + ' (' + j.muets + ' blocs muets)'));
-  ok(semaine.every(j => j.sonnent.length >= 2 && j.sonnent.length <= 5), 'de 2 à 5 moments par jour (au lieu de ' + Math.min(...semaine.map(j => j.n)) + ' à ' + Math.max(...semaine.map(j => j.n)) + ')');
+  /* 15 décembre, 13:03 : le mardi 15, malade (GRILLES_DATEES) -- pas de grille : rien ne sonne ce jour-là */
+  ok(semaine.every(j => j.iso === '2026-12-15' ? j.n === 0 : (j.sonnent.length >= 2 && j.sonnent.length <= 5)), 'de 2 à 5 moments par jour, rien le mardi 15 (malade) (au lieu de ' + Math.min(...semaine.filter(j => j.iso !== '2026-12-15').map(j => j.n)) + ' à ' + Math.max(...semaine.map(j => j.n)) + ')');
   /* 14 décembre, vers 18:05 (nuit blanche, « je suis ko ») : le lundi 14 n'a plus de soirée, au lit à 20:40 -- pas de
      rappel de clôture ce soir-là ; le coucher sonne toujours */
-  ok(semaine.every(j => j.sonnent.includes('Coucher 30') && (j.iso === '2026-12-14' ? !j.sonnent.some(x => /Clôture/.test(x)) : j.sonnent.includes('Clôture du jour 0'))), 'chaque jour : la clôture à son heure (sauf le lundi 14, nuit blanche, au lit à 20:40) et le coucher 30 min avant');
+  ok(semaine.every(j => j.iso === '2026-12-15' ? !j.sonnent.length : (j.sonnent.includes('Coucher 30') && (j.iso === '2026-12-14' ? !j.sonnent.some(x => /Clôture/.test(x)) : j.sonnent.includes('Clôture du jour 0')))), 'chaque jour : la clôture à son heure (sauf le lundi 14, nuit blanche, au lit à 20:40) et le coucher 30 min avant (le mardi 15, malade, rien)');
   const lundi = semaine[0].sonnent, vendredi = semaine[4].sonnent;
   /* 8 décembre au soir, le sprint : pas de JJB du 10 décembre au 3 janvier -- le lundi 14 a la salle et les cours, pas le
      club ; le club sonne de nouveau le lundi 4 janvier, le premier tatami (un jour sans cours des vacances). */
@@ -56,7 +57,8 @@ console.log('\n== 1) L\'agenda ne sonne qu\'aux départs, à la clôture et au c
   const l21 = await fr.evaluate(() => window.__bcRappels('2027-01-21').filter(x => x.rappel !== null).map(x => x.titre.replace('🦇 ', '') + ' ' + x.rappel));
   ok(l21.includes('Trajet salle 5'), 'jeudi 21 janvier : la salle sonne de nouveau, la séance de référence (' + l21.join(', ') + ')');
   ok(vendredi.includes('Trajet mosquée 5'), 'vendredi : la mosquée pour la Jumu’ah (' + vendredi.join(', ') + ')');
-  const tous = await fr.evaluate(() => window.__bcRappels('2026-12-15'));
+  /* 15 décembre, 13:03 : le mardi 15 malade n'a plus de grille -- le mardi lu est le 22, le dernier jour de cours */
+  const tous = await fr.evaluate(() => window.__bcRappels('2026-12-22'));
   ok(tous.every(b => b.rappelBase === b.rappel), 'la grille type et la grille du jour s\'accordent : le rappel peut aller sur la série');
   await ctx.close();
 }

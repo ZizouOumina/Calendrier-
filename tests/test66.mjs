@@ -95,7 +95,15 @@ console.log('\n== 252) Mode partiels : J-7 avant le premier examen, jusqu\'au de
   /* 12 octobre : la phase Español court jusqu'au 12 novembre -- le dimanche 8 en fait encore partie.
      7 novembre : es-1 s'arrete le 7 et la reprise part le 9 -- le dimanche 8 est hors phase. */
   ok(p8 === null, 'le dimanche 8 novembre est hors phase (es-1 jusqu\'au 7, la reprise dès le 12) (' + (p8 && p8.id) + ')');
-  const g = await grille(fr, 'tuesday', '2026-12-15');
+  /* 15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15 est malade (GRILLES_DATEES) -- aucune grille, partiels ou non.
+     La session de décembre n'a plus d'autre mardi dans le programme (le 8 est férié) : le mardi en partiels vérifié plus bas
+     est le mardi 19 janvier, dans la session de janvier (du lundi 18 au lundi 25, Microbiología). Sans examens, ce mardi-là
+     a ses cours (15:30) ; en partiels, non. */
+  const g15 = await grille(fr, 'tuesday', '2026-12-15');
+  ok(g15.length === 0, 'le mardi 15 décembre, malade : aucune grille, même en partiels (' + g15.slice(0, 3).join(' · ') + ')');
+  const pj = await fr.evaluate(() => window.__bcPeriode('2027-01-19'));
+  ok(pj && pj.id === 'partiels' && pj.debut === '2027-01-18', 'le mardi 19 janvier est en mode partiels (la session de janvier, du lundi 18) (' + (pj && pj.id + ' ' + pj.debut) + ')');
+  const g = await grille(fr, 'tuesday', '2027-01-19');
   /* Depuis le 23 septembre, une journee de partiels est une journee SANS COURS, et rien
      d'autre : « pendant les partiels les seances restent les memes. mes journees ne
      changent pas. juste je n'ai pas cours ». La grille d'examen (Annales ciblées, Révision
@@ -105,21 +113,26 @@ console.log('\n== 252) Mode partiels : J-7 avant le premier examen, jusqu\'au de
      15 décembre, 05:55 (« je suis éteint », rendormi jusqu'à 07:25) : le mardi 15 commence à 07:25 (REVEILS_DATES) -- la
      douche, le petit-déjeuner, l'« Approfondir » de 08:15 ; dès 09:00, la grille du jour. Les partiels n'y changent rien.
      15 décembre, 12:18 (« je viens de me lever », il a dormi jusque-là) : le mardi 15 commence à 12:20 (REVEILS_DATES) --
-     la douche, le déjeuner à 12:40, pas de micro-sieste ; dès 13:00, la grille du jour (« Lire »). */
-  ok(g.includes('12:20 Douche + préparation') && g.includes('12:40 Déjeuner') && g.includes('13:00 Lire') && !g.some(x => /Micro-sieste/.test(x)) && !g.some(x => /^(0\d|1[01]):/.test(x)),
-     'la matinée sort (levé à 12:18) : la douche à 12:20, le déjeuner à 12:40, pas de micro-sieste, « Lire » à 13:00 (' + g.filter(x => /^1[23]:/.test(x)).join(' · ') + ')');
+     la douche, le déjeuner à 12:40, pas de micro-sieste ; dès 13:00, la grille du jour (« Lire »).
+     15 décembre, 13:03 : le mardi lu est le 19 janvier -- Anki 1 au réveil, la douche, le petit-déjeuner, l'« Approfondir »
+     de 07:20 (le créneau de la salle, en pause), Anki 2 à 09:00, le déjeuner à 12:20. Les partiels n'y changent rien. */
+  ok(g[0] === '05:30 Anki 1' && g.includes('07:20 Approfondir') && g.includes('09:00 Anki 2') && g.includes('12:20 Déjeuner'),
+     'la matinée d\'un mardi en partiels : Anki 1 au réveil, l\'« Approfondir » de 07:20, Anki 2 à 09:00, le déjeuner à 12:20 (' + g.filter(x => /^0[5-9]:|^12:20/.test(x)).join(' · ') + ')');
   ok(!g.some(x => /Cours$|Trajet cours|Clore le cours/.test(x)), 'mardi en partiels : ni cours, ni trajet, ni « Clore le cours du jour »');
   /* 13 décembre, 05:15 : la salle est en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le mardi 15, son créneau
      va à l'étude (07:20, un bloc que la journée n'a pas encore) ; les partiels, eux, ne la touchaient pas.
      15 décembre, 05:55 : rendormi jusqu'à 07:25 -- le créneau de 07:20 n'existe plus ce jour-là ; la journée commence à la
      douche de 07:25, toujours sans salle.
-     15 décembre, 12:18 : levé à 12:18 -- la journée commence à la douche de 12:20, toujours sans salle. */
-  ok(!g.some(x => /Sport|Trajet salle/.test(x)) && g[0] === '12:20 Douche + préparation' && g[1] === '12:40 Déjeuner' && !g.some(x => /^(0\d|1[01]):/.test(x)), 'le mardi 15 : pas de salle (en pause jusqu\'au 20 janvier) ; levé à 12:18, la journée commence à la douche de 12:20 (' + g.slice(0, 3).join(' · ') + ')');
+     15 décembre, 12:18 : levé à 12:18 -- la journée commence à la douche de 12:20, toujours sans salle.
+     15 décembre, 13:03 : le mardi 19 janvier, la veille de la fin de la pause -- toujours sans salle, ni le matin ni le soir. */
+  ok(!g.some(x => /Sport|Trajet salle|Salle/.test(x)), 'le mardi 19 janvier : pas de salle (en pause jusqu\'au 20 janvier) (' + g.filter(x => /^0[67]:|^19:/.test(x)).join(' · ') + ')');
   /* Regime combat : depuis le 1er octobre, plus de Muay Thai -- un mardi sans cours finit comme les autres jours, diner 19:00, coucher 21:35. */
   /* 12 octobre : jusqu'au 12 novembre, la phase Español renomme les blocs de projet de l'apres-midi libere. */
   /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le 15 décembre, la période « boutique » --
-     le bloc de 15:00 est un bloc de projets */
-  ok(g.includes('13:00 Lire') && g.includes('15:00 Projets perso 4') && g.includes('17:00 Réexpliquer') && g.includes('19:00 Dîner') && !g.some(x => /Muay Thai|club/i.test(x)) && g.includes('21:35 Coucher'),
+     le bloc de 15:00 est un bloc de projets.
+     15 décembre, 13:03 : le mardi 19 janvier, après la boutique -- 14:00 la simulation dentaire, 15:00 les cartes d'erreurs
+     de la semaine, 16:00 un bloc de projets. */
+  ok(g.includes('13:00 Lire') && g.includes('16:00 Projets perso 5') && g.includes('17:00 Réexpliquer') && g.includes('19:00 Dîner') && !g.some(x => /Muay Thai|club/i.test(x)) && g.includes('21:35 Coucher'),
      'l\'après-midi libérée comme un jour sans cours : Lire, projets, Réexpliquer, dîner 19:00, pas de Muay Thai, coucher 21:35 (' + g.filter(x => /^1[3-9]|^2/.test(x)).join(' · ') + ')');
   ok(!g.some(x => /ciblée|Fiches de synthèse/.test(x)), 'aucun bloc « ciblé » : la grille de partiels n\'existe plus');
   const gl = await grille(fr, 'monday', '2026-11-23');

@@ -1,5 +1,50 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 15 décembre, 12:41, 13:03 et 13:10 — « Et je suis encore ko », puis « J'ai de la fièvre »
+> **Ce que je lui ai répondu** : à 12:42, normal d'être dans le gaz après presque 14 h de sommeil ; avec des frissons, des
+>   courbatures ou de la fièvre (38 °C ou plus), il est malade : repos, et je décale tout ; sinon manger, la lumière du
+>   jour, l'eau froide sur le visage, un seul Pomodoro de 25 min à 13:30 sur Anatomía 1.1, pas de sieste.
+>   À 13:04 (« J'ai de la fièvre mais c'est la dernière fois qu'on décale ») : aujourd'hui il se soigne vraiment -- forcer
+>   avec de la fièvre, c'est risquer trois jours au lieu d'un. Paracétamol à la dose de la notice, beaucoup d'eau, du chaud
+>   avec du miel ; repos, il a le droit de dormir ; pas de cours à 15:30 (contagieux, il récupère les diapos) ; un dîner
+>   simple, pas de batch, au lit à 21:35. Médecin ou pharmacien au-dessus de 39 °C, avec des points blancs au fond de la
+>   gorge, du mal à avaler ou à respirer, ou encore de la fièvre dans trois jours. Demandé : sa température (pas de réponse).
+>   À 13:17 (13:10 : « des journées de fou pour pouvoir rattraper avant le 26 max », « je ne sais pas quoi mettre dans les
+>   flashcards » ; noté 13:20 dans le code) : **il finit le samedi 26 au plus tard** -- la boutique du mercredi 23 (2 h 40)
+>   passe à l'étude (12 temas ce jour-là), 1 h par tema et 15 cartes au lieu de 1 h 15 et 20, le sommeil ne bouge pas
+>   (21:35 → 05:20) ; les 81 temas le samedi 26 au matin, le reste du samedi en marge (à 1 h 15, il finissait le lundi 28).
+>   Le tema en 1 h : survol 5 min, lecture 30 min (une ★ dans la marge pour chaque chose qui peut tomber), 15 cartes en
+>   15 min (une par ★), « vérifie mes cartes » dans le Projet Dentaire avec le PDF, 10 min. Les cinq sortes de cartes, un
+>   exemple d'Anatomía 1.1 pour chacune (une définition, un chiffre, une liste en texte à trous, une cause et son effet, la
+>   différence qui fait le piège du QCM) ; une idée par carte, une réponse de quelques mots, en espagnol, jamais
+>   « explique… » ni une carte par diapo, et ce que le prof a répété, toujours. Demain : réveil 05:20, Anatomía 1.1 à
+>   05:30, le batch sauté ce soir à 12:20, pas de micro-sieste ; ce soir, le poulet du congélateur au frigo ; s'il a encore
+>   de la fièvre demain matin, il le dit (la marge du 26 est là pour ça). À 13:23 : son agenda de demain est prêt ; à
+>   13:39 : tout est en place, il n'a rien à faire.
+> **La Batcave** (v260, puis v261) : `GRILLES_DATEES` met le mardi 15 `malade` (pas de grille, rien de dû) ;
+>   `BATCHS_DECALES` met le batch du mardi au mercredi 16, 12:20 → 13:05, puis le déjeuner ; la boutique du mercredi 23 va
+>   à l'étude ; le protocole passe à 1 h par tema et 15 cartes (les cinq sortes de cartes) ; `GCAL_RECONSTRUCTION_TACHES`
+>   à 24 : sa prochaine ouverture repose l'agenda une fois. v261 : le plan de secours de la semaine (`planTexteSemaine`)
+>   écrit « malade : repos, sans grille » en tête du mardi 15, plutôt qu'un jour vide.
+> **Le rattrapage** (grilles.json réextraite, `plan.py` : `DEBUT` au 16, `MIN_TEMA` 60, `CARTES_TEMA` 15) : 11 jours -- 8
+>   temas le mercredi 16 (Anatomía 1.1 à 05:30, « jour 1 sur 11 », 8 h 35 au minuteur), 15 le jeudi 17, 30 le samedi 19,
+>   47 le lundi 21, 65 le mercredi 23, 70 le jeudi 24, 78 le vendredi 25, les 81 le **samedi 26 vers 10:20**
+>   (Documentación 8, au Luxembourg ; la marge jusqu'à 11:20). La révision commence ce jour-là à 11:20 (Anki, Anatomía I à
+>   J-12 ; « Réexpliquer » Biología celular à 18:00) ; le dimanche 27, le premier examen blanc (09:20), les premières
+>   annales (11:20) et les premiers exercices d'Epidemiología (13:30).
+> **L'agenda, à la main** : mardi 15, les blocs de l'après-midi et du soir supprimés, un « 🍲 Dîner simple (malade) » à
+>   18:00 et un « 🛌 Au lit à 21:35 » posés ; mercredi 16, les blocs d'étude aux nouveaux textes, le batch à 12:20 → 13:05,
+>   le déjeuner à 13:05, l'« Approfondir » à 13:20.
+> **Pages** : « Ma journée » et « Ta semaine » (v49) -- semaines du 14, du 21 et du 28 réextraites ; la semaine type
+>   (v40), le plan (machine, v28) et la prise en main (v165) au mercredi 16.
+> **Tests** : recalés au mardi malade -- ceux qui lisaient le mardi 15 lisent le mercredi 16 (le premier jour du plan), le
+>   mardi 22 (le dernier mardi de cours) ou le mardi 19 janvier (test66, en partiels) ; test83 lit la note de suivi le
+>   mardi 9 février (décembre n'a plus que onze jours de cours, sous le plancher de 12) ; les comptes refaits sur la sortie
+>   réelle (test52 : 386 événements sur dix-sept jours ; test118 : 1 120 posés sur 51 jours, puis 903 ; test48 : 139,4 h de
+>   révision en décembre ; test84 : 50 h 43 la semaine du 14 ; test120 et test131 : 43 jours au guide).
+>   Campagne complète (124 tests, tous verts du premier coup), les 7 audits, saisons A et B (187 jours) : tout vert --
+>   la saison A attendait encore des lignes le mardi 15 ; `zz-journee-saison.mjs` le traite maintenant comme le 9 et le 11.
+
 > ### Mardi 15 décembre, 12:18 — « Et Claude je viens de me lever j'étais trop fatigué »
 > **Ce que je lui ai répondu** (vers 12:20) : pas grave -- après la nuit blanche d'avant-hier et la gorge, son corps en
 >   avait besoin. 12:20 la douche ; 12:40 la boîte du midi, et le riz du soir lancé au rice cooker ; pas de micro-sieste ;

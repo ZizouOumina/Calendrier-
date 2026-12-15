@@ -53,7 +53,7 @@
      facultative, le samedi 12 (la séance de référence) ;
    - l'eau froide s'ouvre le lundi 21, qui n'est pas un jour d'eau froide : la première est le mercredi 23 (15 s), puis
      le vendredi 25 (30 s) et le dimanche 27 (30 à 60 s), au Luxembourg ;
-   - le pas-à-pas embarqué a 44 jours, du samedi 12 décembre au dimanche 24 janvier. */
+   - le pas-à-pas embarqué a 43 jours, du samedi 12 décembre au dimanche 24 janvier, sans le mardi 15 (malade). */
 import { chromium } from 'playwright';
 import fs from 'fs';
 const URL = 'http://127.0.0.1:8199/host.html';
@@ -281,7 +281,8 @@ console.log('\n== 6) Le pas-à-pas embarqué dit la même chose, jour par jour =
      9 décembre, 05:30 : malade -- le pas-à-pas va du jeudi 10 décembre au dimanche 24 janvier (46 jours) : le mercredi 9,
      sans grille, n'y est plus ; plus de nuit blanche, aucun soir sans lecture
      11 décembre : encore malade -- le pas-à-pas va du samedi 12 décembre au dimanche 24 janvier (44 jours) : ni le mercredi 9
-     ni le vendredi 11 */
+     ni le vendredi 11
+     15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15, malade, sans grille, n'y est plus non plus -- 43 jours */
   const { ctx, fr } = await ouvrir('2026-12-12T15:10:00+01:00', DONNEES);
   const r = await fr.evaluate(() => {
     const D = JSON.parse(document.getElementById('journees-guide').textContent), J = [];
@@ -338,8 +339,8 @@ console.log('\n== 6) Le pas-à-pas embarqué dit la même chose, jour par jour =
     });
     return out;
   });
-  ok(r.premier === '2026-12-12' && r.dernier === '2027-01-24' && !r.par['2026-12-09'] && !r.par['2026-12-11'], 'le pas-à-pas part du samedi 12 : ' + r.premier + ' → ' + r.dernier + ', sans le mercredi 9 ni le vendredi 11 (malade)');
-  ok(r.jours >= 44 && r.ecarts.length === 0, r.jours + ' jours : les étirements, les pages, les formules et l\'eau froide à la dose de la Batcave' + (r.ecarts.length ? ' — ' + r.ecarts.slice(0, 4).join(' ; ') : ''));
+  ok(r.premier === '2026-12-12' && r.dernier === '2027-01-24' && !r.par['2026-12-09'] && !r.par['2026-12-11'] && !r.par['2026-12-15'], 'le pas-à-pas part du samedi 12 : ' + r.premier + ' → ' + r.dernier + ', sans le mercredi 9, le vendredi 11 ni le mardi 15 (malade)');
+  ok(r.jours >= 43 && r.ecarts.length === 0, r.jours + ' jours : les étirements, les pages, les formules et l\'eau froide à la dose de la Batcave' + (r.ecarts.length ? ' — ' + r.ecarts.slice(0, 4).join(' ; ') : ''));
   ok(r.sansLecture.length === 0, 'plus aucun soir sans lecture : chaque soir a sa ligne « Écrans coupés », le samedi 12 compris (' + (r.sansLecture.join(' ') || 'aucun') + ')');
   ok(r.anciens === 0, 'plus de « Les 5 dernières minutes : les dix formules » : un seul déclencheur, le déjeuner');
   /* 8 décembre, 23:45 : l'espagnol en pause sur tout le pas-à-pas (du 9 décembre au 24 janvier) -- aucune ligne de natif */

@@ -206,7 +206,9 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
   await fr.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', {key:'c', bubbles:true})); });
   await page.waitForTimeout(300);
   const sac = await fr.evaluate(() => document.getElementById('cl-sac').textContent);
-  ok(!/maillot/.test(sac) && /cours/.test(sac) && !/kimono/.test(sac), 'lundi soir, la clôture dit le sac du mardi : les cours, plus de maillot (' + sac + ')');
+  /* 15 décembre, 13:03 : le mardi 15, malade (GRILLES_DATEES) -- pas de grille : le sac du mardi n'a ni les cours ni le
+     maillot, la gourde seule ; le sac des cours se lit le lundi 21 au soir, pour le mardi 22 (le bloc suivant) */
+  ok(!/maillot/.test(sac) && !/cours/.test(sac) && /gourde/.test(sac) && !/kimono/.test(sac), 'lundi 14 au soir, la clôture dit le sac du mardi 15, malade : la gourde seule, ni les cours ni le maillot (' + sac + ')');
   /* 11 novembre : la salle de 07:00 entre dans le sac (lundi, mardi, jeudi, samedi) */
   /* 13 décembre, 05:15 : la salle en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le mardi 15, pas de tenue */
   ok(!/tenue de salle|cadenas/.test(sac), 'et pas de salle le mardi 15 (en pause jusqu\'au 20 janvier) : ni tenue ni cadenas');
@@ -214,6 +216,16 @@ console.log('\n== 6) Le 21 octobre au soir : shake de récup, pesée chaque dima
   await page.waitForTimeout(200);
   const plan = await fr.evaluate(() => document.getElementById('snus-plan').innerText);
   ok(/3 à 5 minutes/.test(plan) && /112/.test(plan), 'le plan anti-envie est sous les compteurs');
+  await ctx.close();
+}
+{
+  /* 15 décembre, 13:03 : le mardi 15 malade -- le sac des cours se lit le lundi 21 au soir, pour le mardi 22, le dernier
+     jour de cours (la salle en pause jusqu'au 20 janvier, pas de JJB avant le 4 janvier) */
+  const { ctx, page, fr } = await ouvrir('2026-12-21T20:50:00+01:00');
+  await fr.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', {key:'c', bubbles:true})); });
+  await page.waitForTimeout(300);
+  const sac = await fr.evaluate(() => document.getElementById('cl-sac').textContent);
+  ok(!/maillot/.test(sac) && /cours/.test(sac) && !/kimono/.test(sac) && !/tenue de salle|cadenas/.test(sac), 'lundi 21 au soir, la clôture dit le sac du mardi 22 : les cours, ni maillot, ni kimono, ni salle (' + sac + ')');
   await ctx.close();
 }
 {

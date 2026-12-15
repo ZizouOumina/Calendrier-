@@ -169,8 +169,9 @@ console.log('\n== 2) Samedi 12 décembre à 10:25, le premier jour du palier 1 :
      13 décembre, 22:30 (levé à 15:45, « on commence tout demain ») : le rattrapage repart le lundi 14 -- il finit le
      vendredi 25, au Luxembourg
      14 décembre, 10:01 (« tu as pas compté doccu ») : Documentación entre au plan, au bout -- le dimanche 27, au Luxembourg
-     14 décembre, vers 18:05 (épuisé, rien de fait) : le rattrapage repart le mardi 15 -- le lundi 28, au Luxembourg */
-  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au lundi 14 décembre : tous tes blocs d’étude comptent, le rattrapage finit le lundi 28 décembre, au Luxembourg\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && !r.notes.some(n => /séance de référence/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
+     14 décembre, vers 18:05 (épuisé, rien de fait) : le rattrapage repart le mardi 15 -- le lundi 28, au Luxembourg
+     15 décembre, 13:03 (de la fièvre, « avant le 26 max ») : le mardi 15 malade, 1 h par tema -- le samedi 26, au Luxembourg */
+  ok(/^Le palier 1 commence ce matin, réveil 05:20\. D’abord la copie vierge/.test(r.notes[0]) && /^Palier 1 sur 4, jusqu’au lundi 14 décembre : tous tes blocs d’étude comptent, le rattrapage finit le samedi 26 décembre, au Luxembourg\. Les habitudes, elles, montent pas à pas\.$/.test(r.notes[1]) && !r.notes.some(n => /séance de référence/.test(n)) && r.notes.some(n => /^Pas encore vu le médecin pour les douleurs à la poitrine \? Le centro de salud ne donne pas de rendez-vous le week-end : prends-le en ligne aujourd’hui/.test(n)) && r.notes.some(n => /^L’espagnol est en pause jusqu’au S2 : ses blocs vont à la boutique dès aujourd’hui/.test(n)) && r.notes.some(n => /^13:30 : le coiffeur, puis les courses de la semaine\.$/.test(n)) && !r.notes.some(n => /JJB|Jumu|Jour 1|pas dormi|tatami/.test(n)),
      'les rappels du jour : le palier 1 commence (réveil 05:20, la copie vierge), le médecin en ligne (un samedi), l\'espagnol en pause, le coiffeur et les courses à 13:30 ; la séance de référence est passée au lundi 14 (13 décembre : aucune séance notée) ; ni JJB, ni Jumu’ah un samedi, ni « Jour 1 » (' + r.notes.length + ')');
   ok(r.prieres.length === 5 && /^Fajr 06:35/.test(r.prieres[0]), 'les cinq prières : ' + r.prieres.join(', '));   /* 8 décembre : le 9 décembre, Fajr à 06:32 (06:29 le 5, 06:27 le 2) */   /* 9 décembre : le jeudi 10, Fajr à 06:33 */   /* 11 décembre : le samedi 12, Fajr à 06:35 */
   ok(!r.alerte, 'la grille du jour est celle du pas à pas : aucune alerte');
@@ -279,10 +280,13 @@ console.log('\n== 4) Hier, demain : la journée d\'un autre jour, sans « mainte
   ok(!d.carte && d.now === 0, 'pas de « maintenant », rien de passé');
   ok(d.cases === 0 && d.puces > 5, 'les cases de ce jour-là, à cocher le jour même (' + d.puces + ')');
   ok(d.prec === '‹ Veille' && d.suiv === 'Lendemain ›' && d.auj, 'les boutons se disent par rapport au jour affiché, et « Aujourd\'hui » ramène');
-  /* 30 novembre : le mardi 1er est avant le jour 1, hors du guide ; le mardi 8 est férié -- le mardi lu est le 15 */
-  const batch = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-15'); return { titre: document.getElementById('mj-titre').textContent, alerte: !!document.querySelector('.mj-alerte'),
-    batch: [...document.querySelectorAll('#mj-fil > li')].some(li => /seconde session de batch/.test(li.textContent)) }; });
-  ok(batch.titre === 'Mardi 15 décembre' && !batch.alerte && batch.batch, 'mardi 15 décembre : la seconde session de batch est dans la journée');
+  /* 30 novembre : le mardi 1er est avant le jour 1, hors du guide ; le mardi 8 est férié -- le mardi lu est le 15
+     15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15 malade, sans grille -- sa session de batch passe au mercredi 16
+     à 12:20 (« Le batch d’hier soir ») ; le mardi lu est le 22 */
+  const batch = await fr.evaluate(() => { const lire = iso => { window.__bcJournee.aller(iso); return { titre: document.getElementById('mj-titre').textContent, alerte: !!document.querySelector('.mj-alerte'),
+    lignes: [...document.querySelectorAll('#mj-fil > li')].map(li => li.dataset.t + ' ' + li.textContent) }; }; return { m16: lire('2026-12-16'), m22: lire('2026-12-22') }; });
+  ok(batch.m22.titre === 'Mardi 22 décembre' && !batch.m22.alerte && batch.m22.lignes.some(t => /^19:10 .*seconde session de batch/.test(t)), 'mardi 22 décembre : la seconde session de batch est dans la journée, à 19:10');
+  ok(batch.m16.titre === 'Mercredi 16 décembre' && !batch.m16.alerte && batch.m16.lignes.some(t => /^12:20 .*Le batch d’hier soir/.test(t)), 'mercredi 16 décembre : la session du mardi 15, sautée (la fièvre), à 12:20 (« Le batch d’hier soir »)');
   await fr.evaluate(() => document.getElementById('mj-auj').click());
   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- le mercredi 9, malade, n'a pas de « maintenant » (11 décembre : le vendredi 11) */
   ok(await fr.evaluate(() => document.getElementById('mj-titre').textContent === 'Ma journée' && document.getElementById('mj-sous').textContent === 'Vendredi 11 décembre' && !!document.getElementById('mj-maintenant') && document.getElementById('mj-maintenant').hidden), '« Aujourd\'hui » revient au vendredi 11, malade : la carte « Maintenant » reste cachée');
@@ -367,22 +371,25 @@ console.log('\n== 5) La grille a changé depuis l\'écriture : l\'onglet le dit 
      30 novembre : le jour 1 au mercredi 2 -- le mardi 1er et le lundi 30 sortent du pas a pas ; leurs pareils sont le mardi 15
      (la veille des deux echeances du mercredi 16) et le lundi 14 (la veille de l'evaluation des problemes de genetique).
      13 décembre, 04:21 : ces échéances sont faites -- le lundi 14 et le mardi 15 sont des soirs ordinaires ; la veille d'une
-     préparation se lit le mercredi 6 janvier (l'examen d'Anatomía I du jeudi 7), avec ses examens. */
+     préparation se lit le mercredi 6 janvier (l'examen d'Anatomía I du jeudi 7), avec ses examens.
+     15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15 malade n'a plus de soir -- le mardi ordinaire lu est le 22. */
   const EXAMENS = {'batcave-examens': {'Anatomía I': '2027-01-07', 'Epidemiología': '2027-01-11', 'Biología celular': '2027-01-13', 'Documentación': '2027-01-18', 'Antropología': '2027-01-20'},
                    'batcave-examens-heures': {'Anatomía I': {debut:'13:30', fin:'15:30'}, 'Epidemiología': {debut:'08:30', fin:'10:30'}, 'Antropología': {debut:'08:30', fin:'10:30'}}};
   const { ctx, fr } = await ouvrir('2026-12-01T21:00:00+01:00', Object.assign({'batcave-echeances': ECHEANCES}, EXAMENS));
   await ouvrirOnglet(fr);
   /* 11 décembre : le vendredi 11, malade, sort du pas à pas -- le soir ordinaire lu est le vendredi 18 */
-  const r = await fr.evaluate(() => ['2026-12-18','2026-12-15','2026-12-14','2026-12-17','2027-01-06'].map(iso => { window.__bcJournee.aller(iso); return { iso, alerte: !!document.querySelector('.mj-alerte'),
+  const r = await fr.evaluate(() => ['2026-12-18','2026-12-22','2026-12-14','2026-12-17','2027-01-06'].map(iso => { window.__bcJournee.aller(iso); return { iso, alerte: !!document.querySelector('.mj-alerte'),
     prep: [...document.querySelectorAll('#mj-fil > li')].map(li => li.dataset.t + ' ' + li.querySelector('.mj-quoi > b').textContent).filter(x => /Préparer|Prépare demain|prépare demain/.test(x)),
     note: [...document.querySelectorAll('#mj-notes li')].map(li => li.textContent).filter(n => /^Ce soir à/.test(n))[0] || '' }; }));
   /* 4 décembre : le vendredi 4 n'est plus dans le pas à pas (il part du samedi 5) -- le soir ordinaire lu est le vendredi 11 */
-  ok(r.every(x => !x.alerte), 'avec ses échéances et ses examens, aucune alerte : ni le 14, le 15, le 17 ou le 18 décembre, ni le 6 janvier (' + r.filter(x => x.alerte).map(x => x.iso).join(', ') + ')');
+  ok(r.every(x => !x.alerte), 'avec ses échéances et ses examens, aucune alerte : ni le 14, le 17, le 18 ou le 22 décembre, ni le 6 janvier (' + r.filter(x => x.alerte).map(x => x.iso).join(', ') + ')');
   /* 19 novembre : le vendredi 20 n'a pas de veille d'echeance -- « Prepare demain » a 20:40, comme un soir ordinaire.
      18 novembre : un soir de preparation finit a 20:45, a l'heure de la douche -- « Prepare demain » passe apres elle, a 21:00.
      23 novembre : le mardi, la preparation prend 18:30, avant le batch de 19:10 -- « Prepare demain » garde 20:40 */
   ok(r[0].prep.join(' | ') === '20:40 Prépare demain', 'vendredi 18 décembre : ' + r[0].prep.join(' | '));
-  ok(r[1].prep.join(' | ') === '20:40 Prépare demain' && r[2].prep.join(' | ') === '20:40 Prépare demain' && !r[1].note && !r[2].note, 'lundi 14 et mardi 15 décembre, les échéances faites : des soirs ordinaires (' + r[2].prep.join(' | ') + ' / ' + r[1].prep.join(' | ') + ')');
+  ok(r[1].prep.join(' | ') === '20:40 Prépare demain' && r[2].prep.join(' | ') === '20:40 Prépare demain' && !r[1].note && !r[2].note, 'lundi 14 (les échéances faites) et mardi 22 décembre : des soirs ordinaires (' + r[2].prep.join(' | ') + ' / ' + r[1].prep.join(' | ') + ')');
+  const m15 = await fr.evaluate(() => { window.__bcJournee.aller('2026-12-15'); return { calme: (document.querySelector('.mj-alerte.calme') || {}).textContent || '', lignes: document.querySelectorAll('#mj-fil > li').length }; });
+  ok(/^Malade : ce jour-là, repos, sans grille/.test(m15.calme) && m15.lignes === 0, 'mardi 15, malade : ni soir, ni préparation (' + m15.calme.slice(0, 50) + ', ' + m15.lignes + ' lignes)');
   ok(r[3].prep.join(' | ') === '20:40 Plie le linge, puis prépare demain', 'jeudi 17 : le linge, rien à préparer (' + r[3].prep.join(' | ') + ')');
   ok(r[4].prep.join(' | ') === '19:30 Préparer l’examen d’Anatomía I | 21:00 Prépare demain', 'mercredi 6 janvier, la veille d\'Anatomía I : la préparation de 19:30, puis « Prépare demain » à 21:00 (' + r[4].prep.join(' | ') + ')');
   await ctx.close();
@@ -403,8 +410,9 @@ console.log('\n== 6) Le guide embarqué : du samedi 12 décembre au dimanche 24 
      janvier), du 10 décembre au 24 janvier ; le 9 sort du guide, le samedi 19 (sans échéance, la grille entière) le remplace
      parmi les cinq jours lus
      11 décembre : encore malade, « si je commence demain » -- le pas à pas part du samedi 12 : 44 jours (20 en décembre, 24 en
-     janvier), du 12 décembre au 24 janvier ; les cinq jours sans échéance lus sont les 12, 13, 17, 18 et 19 */
-  ok(g.n === 44 && g.premier === '2026-12-12' && g.dernier === '2027-01-24', '44 jours, du samedi ' + g.premier + ' au ' + g.dernier);
+     janvier), du 12 décembre au 24 janvier ; les cinq jours sans échéance lus sont les 12, 13, 17, 18 et 19
+     15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15 malade sort du guide -- 43 jours (19 en décembre, 24 en janvier) */
+  ok(g.n === 43 && g.premier === '2026-12-12' && g.dernier === '2027-01-24', '43 jours, du samedi ' + g.premier + ' au ' + g.dernier + ', sans le mardi 15 (malade)');
   ok(g.sansSig === 0 && g.minLignes >= 20, 'chacun avec sa grille d\'origine et au moins ' + g.minLignes + ' lignes');
   ok(g.identiques === 5, 'les jours sans échéance ont la même grille qu\'une Batcave neuve (' + g.identiques + '/5)');
   ok(g.mois >= 4 && g.rare >= 3, 'une fois par mois (' + g.mois + '), plus rarement (' + g.rare + ')');
@@ -432,7 +440,8 @@ console.log('\n== 6) Le guide embarqué : du samedi 12 décembre au dimanche 24 
       if(i !== '2026-12-13' && apres && d.some(r => r.titre === 'Brossage de dents' && r.t === apres)) out.apresDej++;
       rows.filter(r => r.k === 'etude').forEach(r => { out.etudes++; if(!(r.d || (r.pas && r.pas.length))) out.etudeVide++; if(/^Révisions · /.test(r.titre)) out.fusion++; }); });
     return out; });
-  ok(b3.trois === b3.jours && b3.apresDej === b3.jours && b3.jours === 43, 'trois brossages par jour, celui de midi à la fin du déjeuner (' + b3.trois + ' et ' + b3.apresDej + ' sur ' + b3.jours + ', hors le dimanche 13)');
+  /* 15 décembre, 13:03 : le mardi 15 malade sort du guide -- 42 jours, hors le dimanche 13 */
+  ok(b3.trois === b3.jours && b3.apresDej === b3.jours && b3.jours === 42, 'trois brossages par jour, celui de midi à la fin du déjeuner (' + b3.trois + ' et ' + b3.apresDej + ' sur ' + b3.jours + ', hors le dimanche 13)');
   ok(b3.sansDej13 === true && /(^|,)22:25$/.test(b3.d13 || ''), 'le dimanche 13 (levé à 15:45, sans déjeuner) : le brossage du soir à 22:25, avant le coucher (' + b3.d13 + ')');
   /* 18 novembre : 67 jours au lieu de 70 -- 290 lignes d'etude (plus de 300 sur 70 jours). 23 novembre : 62 jours, 276 lignes.
      26 novembre : 58 jours, 272 lignes -- le rattrapage fait des blocs de projet du 28 novembre au 21 decembre des lignes d'etude.

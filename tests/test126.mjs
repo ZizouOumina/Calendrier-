@@ -93,7 +93,8 @@ console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour
     }
     return {faux, vus, vides};
   });
-  ok(JSON.stringify(r.vides) === '["2026-12-09","2026-12-11"]', 'deux jours sans grille sur la saison : le mercredi 9 et le vendredi 11 décembre, malade (' + JSON.stringify(r.vides) + ')');
+  /* 15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15, malade, sans grille lui aussi */
+  ok(JSON.stringify(r.vides) === '["2026-12-09","2026-12-11","2026-12-15"]', 'trois jours sans grille sur la saison : le mercredi 9, le vendredi 11 et le mardi 15 décembre, malade (' + JSON.stringify(r.vides) + ')');
   ok(r.faux.length === 0, 'les 189 autres jours : le nettoyant matin et soir ; le Skinoren matin et soir jusqu\'au 8 décembre, « Pas de Skinoren » matin et soir dès le 10 (la pause), le soir seul le dimanche 13 et le lundi 14 (les journées ouvertes au petit-déjeuner)' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
   console.log('     blocs de douche vus : ' + JSON.stringify(r.vus));
 }

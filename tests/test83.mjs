@@ -110,15 +110,20 @@ console.log('\n== 3) À 12 jours et plus, la moyenne est ferme et le mot suit le
      dix-sept notes jusqu'au 21, dont le 8 et les deux d'avant le programme (le lundi 30 et le mardi 1er), plus le vendredi 27 */
   /* 11 decembre : encore malade, « si je commence demain » -- le vendredi 11 n'a plus de grille non plus. Lue le lundi 21, la
      fenetre (1er → 21 decembre) n'a plus que onze jours de cours : la lecture passe au mardi 22, le dernier jour de cours. */
-  const fin = '2026-12-22';   /* 26 novembre : jour 1 au samedi 28 -- treize jours de cours notes, du lundi 30 novembre au jeudi 17 decembre (le 8, ferie). */   /* 24 novembre : jour 1 au mardi 24 -- treize jours de cours notes, du mardi 24 au vendredi 11 decembre (le 8, ferie). */   /* 31 octobre : jour 1 au 1er novembre -- quinze jours de cours notes, du lundi 2 au vendredi 20. 15 octobre : seize notes jusqu'au 4 novembre, quatorze a partir du 16. 21 octobre : dix-sept notes jusqu'au vendredi 6, treize jours de cours a partir du 21 */
-  const { ctx, page, fr } = await ouvrir({'batcave-cours-suivi': notes(fin, 17, 3)}, '2026-12-22T21:00:00+01:00');
+  /* 15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15 n'a plus de cours non plus -- décembre ne garde que onze jours de
+     cours (du 2 au 22, sans le 8, le 9, le 11 ni le 15) : sous le plancher, quelle que soit la lecture. Elle passe au mardi
+     9 février 2027, au second semestre : la fenêtre va du 20 janvier au 9 février, et ses douze jours de cours sont
+     notés, du lundi 25 janvier au mardi 9 février (les 20, 21 et 22 janvier n'ont pas de cours). */
+  const fin = '2027-02-09';   /* avant le 15 décembre : '2026-12-22', dix-sept notes */   /* 26 novembre : jour 1 au samedi 28 -- treize jours de cours notes, du lundi 30 novembre au jeudi 17 decembre (le 8, ferie). */   /* 24 novembre : jour 1 au mardi 24 -- treize jours de cours notes, du mardi 24 au vendredi 11 decembre (le 8, ferie). */   /* 31 octobre : jour 1 au 1er novembre -- quinze jours de cours notes, du lundi 2 au vendredi 20. 15 octobre : seize notes jusqu'au 4 novembre, quatorze a partir du 16. 21 octobre : dix-sept notes jusqu'au vendredi 6, treize jours de cours a partir du 21 */
+  const { ctx, page, fr } = await ouvrir({'batcave-cours-suivi': notes(fin, 12, 3)}, '2027-02-09T21:00:00+01:00');
   await etudes(fr, page);
   await fr.evaluate(() => { const t = document.getElementById('portes-toggle'); if(t) t.click(); });
   await page.waitForTimeout(300);
   const c = await carte(fr);
   /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille, donc plus de cours : sa note
      ne compte pas. Douze jours de cours notés (du 2 au 21, sans le 8 ni le 9) : pile le plancher, et le chiffre est ferme.
-     11 décembre : ni le vendredi 11 -- douze jours de cours notés du 2 au 22 (sans le 8, le 9 ni le 11). */
+     11 décembre : ni le vendredi 11 -- douze jours de cours notés du 2 au 22 (sans le 8, le 9 ni le 11).
+     15 décembre, 13:03 : lue le 9 février, douze jours de cours notés du 25 janvier au 9 février. */
   ok(/3,00 \/ 3/.test(c.etat) && /12 jours de cours notés/.test(c.etat), 'douze 3 donnent 3,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
   ok(!/indicatif/.test(c.etat), 'à 12 jours, le plancher, plus de réserve');
   ok(/tu suis le fil/.test(c.etat), 'et le mot juste pour 3,00 : « tu suis le fil »');
@@ -131,14 +136,17 @@ console.log('\n== 4) Une note basse est dite sans détour, et renvoie à la lang
   /* 26 novembre : jour 1 au samedi 28 -- quatorze jours de cours, du lundi 30 novembre au vendredi 18 decembre (quinze notes : le mardi 8, ferie, ne compte pas) */
   /* 30 novembre : jour 1 au mercredi 2 decembre -- quatorze jours de cours, du mercredi 2 au mardi 22 decembre, le dernier
      jour de cours (quinze notes : le mardi 8, ferie, ne compte pas) ; la fenetre de 21 jours va pile du 2 au 22 */
-  const fin = '2026-12-22';   /* 12 octobre : quatorze jours de cours, du 13 au 30. 31 octobre : du lundi 2 au jeudi 19 novembre */
-  const { ctx, page, fr } = await ouvrir({'batcave-cours-suivi': notes(fin, 15, 1)}, '2026-12-22T21:00:00+01:00');
+  /* 15 décembre, 13:03 (« J'ai de la fièvre ») : sans le mardi 15, décembre n'a plus que onze jours de cours -- la lecture
+     passe au mardi 9 février 2027 : douze notes de 1, du lundi 25 janvier au mardi 9 février, douze jours de cours. */
+  const fin = '2027-02-09';   /* avant le 15 décembre : '2026-12-22', quinze notes */   /* 12 octobre : quatorze jours de cours, du 13 au 30. 31 octobre : du lundi 2 au jeudi 19 novembre */
+  const { ctx, page, fr } = await ouvrir({'batcave-cours-suivi': notes(fin, 12, 1)}, '2027-02-09T21:00:00+01:00');
   await etudes(fr, page);
   await fr.evaluate(() => { const t = document.getElementById('portes-toggle'); if(t) t.click(); });
   await page.waitForTimeout(300);
   const c = await carte(fr);
   /* 9 décembre, 05:30 : le mercredi 9, malade, n'a pas de cours -- treize jours de cours notés, du 2 au 22 (sans le 8 ni le 9).
-     11 décembre : le vendredi 11 non plus -- douze (sans le 8, le 9 ni le 11) */
+     11 décembre : le vendredi 11 non plus -- douze (sans le 8, le 9 ni le 11).
+     15 décembre, 13:03 : lue le 9 février, douze jours de cours notés du 25 janvier au 9 février. */
   ok(/1,00 \/ 3/.test(c.etat) && /12 jours de cours notés/.test(c.etat), 'douze 1 donnent 1,00 / 3 (' + (c.etat.match(/\d+ jours de cours notés[^.—]*/) || [''])[0] + ')');
   ok(/perds le fil souvent/.test(c.etat), 'le mot ne ménage pas : « tu perds le fil souvent »');
   ok(/c’est la langue, pas la matière|c'est la langue, pas la matière/.test(c.etat),
