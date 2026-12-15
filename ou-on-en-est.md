@@ -16,8 +16,12 @@
 > **L'agenda, à la main** : mardi 15, l'« Anki 1 » de 05:30 supprimé, la douche 07:25, le petit-déjeuner 07:40,
 >   l'« Approfondir » 08:15 → 09:00, les blocs de 09:00 à 14:50 aux temas du nouveau plan ; mercredi 16, les 7 blocs
 >   d'étude au nouveau plan (son agenda disait encore le plan d'avant-hier : « jour 3 », la fin le dimanche 27).
-> **Pages** : « Ma journée » et « Ta semaine » (v47) -- semaines du 14, du 21 et du 28 réextraites ; la semaine type, le
->   plan (machine) et la prise en main au mardi 08:15.
+> **Pages** : « Ma journée » et « Ta semaine » (v47) -- semaines du 14, du 21 et du 28 réextraites ; la semaine type (v38),
+>   le plan (machine, v26) et la prise en main (v163) au mardi 08:15.
+> **Tests** : recalés au mardi 08:15 (test48, 52 -- une scène de plus, « 171 bis » : ouverte à 07:30, la douche déjà
+>   commencée n'est pas reposée --, 66, 84, 109, 118 -- une scène de plus, « 2 duovicies » : l'agenda de la veille
+>   réaligné sans doublon --, 124, 129, 130) ; campagne complète (124 tests ; test17, tombé sous la charge, repasse seul),
+>   les 7 audits, saisons A et B (187 jours) : tout vert.
 
 > ### Lundi 14 décembre, 22:22 — « Je dors à 22h30 je sens que je commence à avoir mal à la gorge »
 > **Ce que je lui ai répondu** : au lit à 22:30, le téléphone posé. Pour la gorge : un grand verre d'eau et une cuillère de
