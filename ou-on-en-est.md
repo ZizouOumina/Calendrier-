@@ -45,6 +45,20 @@
 > **Pages** : « Ma journée » et « Ta semaine » (les semaines du 14, du 21, du 28 décembre et du 11 janvier réextraites,
 >   l'en-tête à 1 h 45 et 40 cartes), la semaine type, le plan (machine : 40 cartes, les dates, ≈ 136 h 45, les jalons),
 >   la prise en main ; le LISEZMOI.
+> **Tests** : recalés au plan de 16:59 -- test118 (la valeur à 27 ; une scène 2 septvicies : la Batcave ouverte le 15
+>   à 17:20 avec un relevé à 26 repose l'agenda une fois -- le 16 en Anatomía 1.1, « jour 1 sur 16 », 3 temas, 1 h 45 et
+>   40 cartes ; le 21 à 13:00 la fin d'Anatomía 11 ; le 29 à 10:00 la fin de Biología 4 puis Biología 5, et non plus la
+>   révision ; le 31 la fin de Biología 14 à 18:45 ; le 16 janvier Antropología 6 ; les scènes plus anciennes recalées :
+>   « jour 1 sur 16 », le 28 à 13:00 la fin de Biología 1, le 30 la suite de Biología 13, le 31 à 18:00 la fin de
+>   Biología 14 puis une marge), test120 (la note du palier : « le rattrapage finit le jeudi 31 décembre, le jour du
+>   retour »), test124 (les consignes du 21 décembre au 1er janvier et du 13 au 16 janvier, l'onglet Études), test129
+>   (les jours 1 à 16 sur 16 ; Anatomía 15 puis Epidemiología 1 le 23, Epidemiología 21 puis Biología 1 le 28, Biología
+>   14 le 31 ; rien les 1er, 2 et 12 janvier), test130 (la première consigne, le 16 en Anatomía 1.1, 1.2 et 2.1 I, les
+>   16 jours, rien le 1er janvier ; Antropología 7 lue le samedi 16). Campagne complète (124 tests) : 122 verts au
+>   premier passage ; test118 (deux scènes anciennes encore à « jour 1 sur 13 ») recalé puis vert, test17 (le minuteur,
+>   sous la charge) vert seul ; les audits : contraste, gabarits, câblage et vérification profonde verts, les trois
+>   autres en cours ; saison A : tout vert, saison B en cours. Publiés : la Batcave v264, « Ta semaine » v52, la semaine
+>   type v43, le plan (machine) v31, la prise en main v168, le calendrier (même lien).
 
 > ### Mardi 15 décembre, 16:38 — « fais moi juste le meilleur plan possible »
 > **Ses mots** : « fais moi juste le meilleur plan possible » (après ma réponse de 16:25, qui proposait encore « 1 h par
