@@ -103,15 +103,18 @@ console.log('\n== 252) Mode partiels : J-7 avant le premier examen, jusqu\'au de
      autrefois qu'elle s'appliquait, il verifie maintenant qu'elle ne revient pas. */
   /* 30 octobre : la salle ouvre a 07:00 -- Anki 1 au reveil, la seance, puis Anki 2 a 09:00.
      15 décembre, 05:55 (« je suis éteint », rendormi jusqu'à 07:25) : le mardi 15 commence à 07:25 (REVEILS_DATES) -- la
-     douche, le petit-déjeuner, l'« Approfondir » de 08:15 ; dès 09:00, la grille du jour. Les partiels n'y changent rien. */
-  ok(g.includes('08:15 Approfondir') && g.includes('09:00 Anki 2') && g.includes('10:00 Étudier en avance') && g.includes('11:20 Question ouverte ou autre'),
-     'la matinée ne change pas : Approfondir à 08:15 (le réveil du 15), Anki 2, Étudier en avance, Question ouverte ou autre');
+     douche, le petit-déjeuner, l'« Approfondir » de 08:15 ; dès 09:00, la grille du jour. Les partiels n'y changent rien.
+     15 décembre, 12:18 (« je viens de me lever », il a dormi jusque-là) : le mardi 15 commence à 12:20 (REVEILS_DATES) --
+     la douche, le déjeuner à 12:40, pas de micro-sieste ; dès 13:00, la grille du jour (« Lire »). */
+  ok(g.includes('12:20 Douche + préparation') && g.includes('12:40 Déjeuner') && g.includes('13:00 Lire') && !g.some(x => /Micro-sieste/.test(x)) && !g.some(x => /^(0\d|1[01]):/.test(x)),
+     'la matinée sort (levé à 12:18) : la douche à 12:20, le déjeuner à 12:40, pas de micro-sieste, « Lire » à 13:00 (' + g.filter(x => /^1[23]:/.test(x)).join(' · ') + ')');
   ok(!g.some(x => /Cours$|Trajet cours|Clore le cours/.test(x)), 'mardi en partiels : ni cours, ni trajet, ni « Clore le cours du jour »');
   /* 13 décembre, 05:15 : la salle est en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- le mardi 15, son créneau
      va à l'étude (07:20, un bloc que la journée n'a pas encore) ; les partiels, eux, ne la touchaient pas.
      15 décembre, 05:55 : rendormi jusqu'à 07:25 -- le créneau de 07:20 n'existe plus ce jour-là ; la journée commence à la
-     douche de 07:25, toujours sans salle. */
-  ok(!g.some(x => /Sport|Trajet salle/.test(x)) && g[0] === '07:25 Douche + préparation' && g.includes('07:40 Petit-déjeuner + Coran (1 page)') && !g.some(x => /^0[56]:/.test(x)), 'le mardi 15 : pas de salle (en pause jusqu\'au 20 janvier) ; rendormi jusqu\'à 07:25, la journée commence à la douche (' + g.filter(x => /^0[5-8]/.test(x)).join(' · ') + ')');
+     douche de 07:25, toujours sans salle.
+     15 décembre, 12:18 : levé à 12:18 -- la journée commence à la douche de 12:20, toujours sans salle. */
+  ok(!g.some(x => /Sport|Trajet salle/.test(x)) && g[0] === '12:20 Douche + préparation' && g[1] === '12:40 Déjeuner' && !g.some(x => /^(0\d|1[01]):/.test(x)), 'le mardi 15 : pas de salle (en pause jusqu\'au 20 janvier) ; levé à 12:18, la journée commence à la douche de 12:20 (' + g.slice(0, 3).join(' · ') + ')');
   /* Regime combat : depuis le 1er octobre, plus de Muay Thai -- un mardi sans cours finit comme les autres jours, diner 19:00, coucher 21:35. */
   /* 12 octobre : jusqu'au 12 novembre, la phase Español renomme les blocs de projet de l'apres-midi libere. */
   /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le 15 décembre, la période « boutique » --

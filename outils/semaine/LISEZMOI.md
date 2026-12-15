@@ -11,7 +11,10 @@ python3 outils/semaine/build_guide.py
 
 - Les mêmes jours sont écrits dans `batcave.html` (bloc `#journees-guide`) : c'est l'onglet « Ma journée » de la
   Batcave. Chaque jour y porte la grille d'où il a été écrit (`sig`) ; la Batcave prévient si la sienne a changé depuis.
-  Après toute ré-extraction, relancer `build_guide.py` puis republier la Batcave.
+  Après toute ré-extraction, relancer `build_guide.py` puis republier la Batcave. `build_guide.py` réécrit
+  `batcave.html` : relancer `cd tests && bash sync.sh` avant les tests, sinon le serveur de test sert l'ancien guide
+  (le 15 décembre, à 12:18, une première passe ciblée l'a vu : « Ma journée » du mardi 15 levait l'alerte de grille
+  changée).
 - Depuis le 13 décembre, 04:43 (« tout les jours je veux reviser de 5h30 a l'heure des cours. minimum 10h par jour »,
   « 10 cafrtes anki par cours ne suffit vraiment pas, cest des cours de 100 diapositives ») : des journées d'étude de
   10 h du dimanche 13 au mercredi 20 janvier (`ETUDE_INTENSIVE` dans la Batcave) -- la salle en pause, son créneau du
@@ -74,6 +77,13 @@ python3 outils/semaine/build_guide.py
   23, les 81 le **lundi 28 vers 12:15** (Documentación 8) ; la révision commence ce jour-là à 13:00, l'examen blanc reste
   à 15:00. L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 22) ; ceux du mardi 15 et du mercredi 16 ont été mis
   à la main. Semaines du 14, du 21 et du 28 réextraites.
+- Depuis le 15 décembre, 12:18 (« Et Claude je viens de me lever j'étais trop fatigué ») : levé à 12:18. Le mardi 15
+  commence à 13:00 (`REVEILS_DATES` : douche 12:20, déjeuner 12:40 -- qui lance le riz du soir, `CONSIGNES_DATEES` --, pas
+  de micro-sieste, `des` à 13:00) : 3 h 55 au minuteur. Le rattrapage (grilles.json réextraite, `plan.py`) : 1 tema le
+  mardi 15 (Anatomía 1.1 ; Epidemiología 1 commence à 14:15), 8 le mercredi 16, 34 le dimanche 20, 52 le mercredi 23, les
+  81 le **lundi 28 vers 15:30** (Documentación 8) ; la révision commence ce jour-là à 18:00, le premier examen blanc
+  d'Anatomía passe au mardi 29 à 15:00. L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 23) ; ceux du mardi 15
+  (l'après-midi) et du mercredi 16 ont été mis à la main. Semaines du 14, du 21 et du 28 réextraites.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

@@ -141,6 +141,13 @@ rendort jusqu'à 07:25, et le mardi 15 commence à 08:15 (REVEILS_DATES dans la 
 de moins. 5 temas le mardi 15 (Anatomía 1.1 à 08:15, Epidemiología 1, Biología 1, Antropología 1, Anatomía 1.2 ;
 Epidemiología 2 passe au mercredi 16), 37 le dimanche 20, 55 le mercredi 23, 58 le jeudi 24, 65 le vendredi 25, 71 le
 samedi 26, 77 le dimanche 27, les 81 le lundi 28 vers 12:15 (Documentación 8, au Luxembourg).
+
+15 décembre, 12:18 (« Et Claude je viens de me lever j'étais trop fatigué ») : levé à 12:18, le mardi 15 commence à 13:00
+(REVEILS_DATES dans la Batcave : la douche à 12:20, le déjeuner à 12:40, pas de micro-sieste ; grilles.json réextraite) --
+toute la matinée en moins. 1 tema le mardi 15 (Anatomía 1.1 à 13:00 ; Epidemiología 1 commence à 14:15 et finit le
+mercredi 16 à 06:25), 8 le mercredi 16, 34 le dimanche 20, 52 le mercredi 23, 56 le jeudi 24, 62 le vendredi 25, 69 le
+samedi 26, 75 le dimanche 27, les 81 le lundi 28 vers 15:30 (Documentación 8, au Luxembourg) : ce jour-là, la révision
+commence à 18:00, et le premier examen blanc d'Anatomía passe au mardi 29, 15:00.
 """
 import copy, json, os, sys
 
@@ -218,7 +225,7 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-15': 'Le rattrapage repart ce matin avec Anatomía 1.1 : les temas d’hier sont dans ta journée.',   # 14 décembre, vers 18:05 : rien de fait le lundi 14 (avant, le 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. »)
+ '2026-12-15': 'Le rattrapage commence à 13:00, avec Anatomía 1.1 ; le reste de ta journée ne bouge pas.',   # 15 décembre, 12:18 : levé à 12:18 (avant : « Le rattrapage repart ce matin avec Anatomía 1.1 : les temas d’hier sont dans ta journée. » -- 14 décembre, vers 18:05 : rien de fait le lundi 14 ; avant, le 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. »)
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours
 ARRIVEES = {

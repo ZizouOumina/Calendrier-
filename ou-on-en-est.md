@@ -1,5 +1,35 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 15 décembre, 12:18 — « Et Claude je viens de me lever j'étais trop fatigué »
+> **Ce que je lui ai répondu** (vers 12:20) : pas grave -- après la nuit blanche d'avant-hier et la gorge, son corps en
+>   avait besoin. 12:20 la douche ; 12:40 la boîte du midi, et le riz du soir lancé au rice cooker ; pas de micro-sieste ;
+>   13:00 Anatomía 1.1 (le « Lire ») ; le cours de 15:30 et la soirée ne bougent pas (coucher 21:35). Demandé : la gorge,
+>   de la fièvre ? (pas encore de réponse). Puis : la Batcave et l'agenda à jour pour aujourd'hui et demain -- 13:00
+>   Anatomía 1.1, 14:15 le début d'Epidemiología 1 (la suite demain à 05:45, après Anki), 7 temas demain ; la fin du
+>   rattrapage le **lundi 28 vers 15:30** au lieu de 12:15.
+> **La Batcave** (v258, puis v259 avec le guide) : `REVEILS_DATES` au mardi 15 -- la douche à 12:20, le déjeuner à 12:40,
+>   `des` à 13:00 (pas de micro-sieste) ; `CONSIGNES_DATEES` : le déjeuner du 15 lance aussi le riz du soir (pas de
+>   petit-déjeuner ce matin), puis sa page de Coran. 3 h 55 au minuteur au lieu de 7 h 38. Le réveil fixe de demain
+>   (05:20) et le coucher de 21:35 ne bougent pas : c'est ce qui recale son sommeil. `GCAL_RECONSTRUCTION_TACHES` à 23 :
+>   sa prochaine ouverture repose l'agenda jusqu'au 24 janvier, une fois.
+> **Le rattrapage** (grilles.json réextraite, `plan.py` relancé) : 1 tema le mardi 15 (Anatomía 1.1 à 13:00 ;
+>   Epidemiología 1 commence à 14:15 et finit le mercredi 16 à 06:25), 8 le mercredi 16, 34 le dimanche 20 (Antropología
+>   7 passe du samedi 19 au dimanche 20), 52 le mercredi 23, 56 le jeudi 24, 62 le vendredi 25, 69 le samedi 26, 75 le
+>   dimanche 27, les 81 le **lundi 28 vers 15:30** (Documentación 8, au Luxembourg ; une marge jusqu'à 16:50). La révision
+>   commence ce jour-là à 18:00 (« Réexpliquer », Biología celular, J-16) ; les exercices, les annales et l'examen blanc
+>   du lundi 28 après-midi sautent : les premiers exercices d'Epidemiología, les premières annales et le premier examen
+>   blanc d'Anatomía passent au mardi 29 (11:20, 14:00, 15:00 ; J-13 et J-9).
+> **L'agenda, à la main** : mardi 15, la douche à 12:20 → 12:40, le déjeuner à 12:40 → 13:00 (avec le riz), la
+>   micro-sieste supprimée, le brossage d'après le déjeuner à 13:00, le « Lire » et le « Réexpliquer » au nouveau plan ;
+>   la matinée passée laissée telle quelle ; mercredi 16, les 7 blocs d'étude au nouveau plan.
+> **Pages** : « Ma journée » et « Ta semaine » (v48) -- semaines du 14, du 21 et du 28 réextraites ; la semaine type (v39),
+>   le plan (machine, v27) et la prise en main (v164) au mardi 13:00.
+> **Tests** : recalés au mardi 13:00 (test48, 52, 66, 84, 109, 118 -- « 2 duovicies » réécrite pour ce plan, et une scène
+>   de plus, « 2 tervicies » : ouverte à 12:25 sur l'agenda du matin de 07:25, la douche et le déjeuner réalignés, la
+>   micro-sieste retirée, la matinée passée intacte --, 124, 129, 130). La première passe ciblée tournait sur une copie de
+>   test d'avant le guide (`sync.sh` à relancer après `build_guide.py`, noté dans le LISEZMOI) ; resynchronisée, les 9 tests recalés
+>   repassent au vert ; la campagne complète, les 7 audits et les saisons A et B tournent (résultat au prochain commit).
+
 > ### Mardi 15 décembre, 05:55 — « Je suis éteint wallah trop trop fatigué »
 > **Ce que je lui ai répondu** (à 05:58) : réveil à 07:25 et se rendormir tout de suite -- un cycle de sommeil complet,
 >   moins KO qu'après une demi-heure. À 07:25 la douche, le petit-déjeuner, Anatomía 1.1 à 08:15 ; le cours de 15:30 ne

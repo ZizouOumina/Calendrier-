@@ -101,8 +101,10 @@ console.log('\n== 402) Le plan de secours en texte ==');
      grille du sprint (Anki 1 à 05:30, l'étude à 07:20).
      14 décembre, vers 09:05 (« je vais dormir pendant 1h ») : le bloc de 09:00 devient sa sieste, jusqu'à 10:20 (« Lire »).
      15 décembre, 05:55 (« je suis éteint », rendormi jusqu'à 07:25) : le mardi 15 commence à 07:25 (REVEILS_DATES) -- la
-     douche, le petit-déjeuner à 07:40, l'« Approfondir » de 08:15 ; « Anki 1 » sort ; la grille du sprint reprend à 09:00. */
-  ok(/LUNDI 14 déc\.\n  08:00  Petit-déjeuner \+ Coran \(1 page\)\n  08:30  Anki 2\n  09:00  😴 Micro-sieste\n  10:20  Lire\n/.test(t) && /MARDI 15 déc\.\n  07:25  Douche \+ préparation\n  07:40  Petit-déjeuner \+ Coran \(1 page\)\n  08:15  Approfondir\n  09:00  Anki 2\n/.test(t) && !/🥋 JJB|Trajet salle|  Sport\n/.test(t.split('MERCREDI')[0]), 'lundi 14 dès 08:00 (couché à 02:00), sa sieste de 09:00 à 10:20, mardi 15 dès 07:25 (rendormi) puis la grille du sprint dès 09:00, ligne par ligne, sans salle ni JJB');
+     douche, le petit-déjeuner à 07:40, l'« Approfondir » de 08:15 ; « Anki 1 » sort ; la grille du sprint reprend à 09:00.
+     15 décembre, 12:18 (« je viens de me lever », il a dormi jusque-là) : le mardi 15 commence à 12:20 (REVEILS_DATES) --
+     la douche, le déjeuner à 12:40, pas de micro-sieste ; la grille du sprint reprend à 13:00, au « Lire ». */
+  ok(/LUNDI 14 déc\.\n  08:00  Petit-déjeuner \+ Coran \(1 page\)\n  08:30  Anki 2\n  09:00  😴 Micro-sieste\n  10:20  Lire\n/.test(t) && /MARDI 15 déc\.\n  12:20  Douche \+ préparation\n  12:40  Déjeuner\n  13:00  Lire\n  14:00  Réexpliquer\n/.test(t) && !/🥋 JJB|Trajet salle|  Sport\n/.test(t.split('MERCREDI')[0]), 'lundi 14 dès 08:00 (couché à 02:00), sa sieste de 09:00 à 10:20, mardi 15 dès 12:20 (levé à 12:18, sans micro-sieste) puis la grille du sprint dès 13:00, ligne par ligne, sans salle ni JJB');
   const t4 = await fr.evaluate(() => window.__bcPlanTexte('2027-01-04'));
   /* 13 décembre, 05:15 : le lundi 4 janvier garde le tatami à 10:30, mais plus la salle (en pause jusqu'au 20 janvier). */
   ok(/LUNDI 04 janv\. — sans cours — combat\n  05:30  Anki 1\n  06:30  Douche \+ préparation\n  06:45  Petit-déjeuner \+ Coran \(1 page\)\n  07:20  Anki 2\n/.test(t4) && /  10:20  Trajet club\n  10:30  🥋 JJB\n/.test(t4) && !/Trajet salle/.test(t4.split('MARDI')[0]), 'lundi 4 janvier : la grille combat, ligne par ligne (le tatami, sans la salle)');

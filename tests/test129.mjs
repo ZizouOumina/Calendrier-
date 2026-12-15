@@ -161,16 +161,18 @@ console.log('\n== 3) Le jour 1 : le JJB, les repas, le cuestionario ==');
      « Lire » de 10:20 n'a plus de tema ; le rattrapage repart le mardi 15 au premier bloc de la grille (« Anki 1 », 05:30),
      Anatomía 1.1 : jour 1 sur 14, 6 temas finis le soir, 9 h 15 au minuteur ; la fin le lundi 28 vers 11:00
      15 décembre, 05:55 (« je suis éteint », rendormi jusqu'à 07:25) : le mardi 15 commence à 08:15 (REVEILS_DATES) --
-     Anatomía 1.1 dans l'« Approfondir » de 08:15, 5 temas finis le soir, 7 h 38 au minuteur ; la fin le lundi 28 vers 12:15 */
+     Anatomía 1.1 dans l'« Approfondir » de 08:15, 5 temas finis le soir, 7 h 38 au minuteur ; la fin le lundi 28 vers 12:15
+     15 décembre, 12:18 (« je viens de me lever », il a dormi jusque-là) : l'étude du mardi 15 commence à 13:00 --
+     Anatomía 1.1 dans le « Lire » de 13:00, 1 tema fini le soir, 3 h 55 au minuteur ; la fin le lundi 28 vers 15:30 */
   const anki10 = await C(fr, 'Lire', '2026-12-14', '10:20');
-  const appro15 = await C(fr, 'Approfondir', '2026-12-15', '08:15');
+  const lire15 = await C(fr, 'Lire', '2026-12-15', '13:00');
   const anki0830 = await C(fr, 'Anki 2', '2026-12-14', '08:30');
   ok(!/Rattrapage, jour/.test((await G(fr, '2026-12-13')).map(l => l).join(' ')) && (await G(fr, '2026-12-13'))[0] === 'Petit-déjeuner + Coran (1 page)', 'le dimanche 13, levé à 15:45 : la journée commence au petit-déjeuner, sans bloc d\'étude du rattrapage');
   /* 9 décembre, le sprint : toute l'étude compte dès le 9, 1 h 15 par tema -- 16 jours, le dernier le jeudi 24 au matin
      9 décembre, 02:00 : le bloc de 13:00 sort de la grille du 9 (le batch déborde), son heure passe au jeudi 10 à 07:00 --
      3 h 36 au minuteur le 9 (au lieu de 4 h 31), toujours 3 temas finis */
-  ok(!/📚|Rattrapage, jour/.test(anki10) && /^📚 Anatomía 1\.1 — Rattrapage, jour 1 sur 14 : 5 temas finis aujourd’hui, 7 h 38 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le lundi 28 décembre, au Luxembourg\. Le rattrapage repart ce matin avec Anatomía 1\.1 : les temas d’hier sont dans ta journée\./.test(appro15) && /08:15 → 09:00 : Anatomía 1\.1 · Homeostasis I/.test(appro15) && !/Anatomía 7|Actividad 5|génétique/.test(appro15) && !/plancher|Bonus/.test(appro15) && !/Rattrapage, jour|Anatomía/.test(anki0830),
-     'le lundi 14, épuisé (nuit blanche), sort du plan : son « Lire » de 10:20 sans tema, « Anki 2 » de 08:30 sans rattrapage ; le rattrapage repart le mardi 15, jour 1 sur 14 : Anatomía 1.1 dès 08:15 (rendormi jusqu\'à 07:25 ; il part de zéro : Anatomía dans l\'ordre ; les quatre rendus sont faits), 5 temas finis le soir, et toute l\'étude compte (7 h 38) ; la fin le lundi 28');
+  ok(!/📚|Rattrapage, jour/.test(anki10) && /^📚 Anatomía 1\.1 — Rattrapage, jour 1 sur 14 : 1 tema fini aujourd’hui, 3 h 55 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le lundi 28 décembre, au Luxembourg\. Le rattrapage commence à 13:00, avec Anatomía 1\.1 ; le reste de ta journée ne bouge pas\./.test(lire15) && /13:00 → 14:00 : Anatomía 1\.1 · Homeostasis I/.test(lire15) && !/Anatomía 7|Actividad 5|génétique/.test(lire15) && !/plancher|Bonus/.test(lire15) && !/Rattrapage, jour|Anatomía/.test(anki0830),
+     'le lundi 14, épuisé (nuit blanche), sort du plan : son « Lire » de 10:20 sans tema, « Anki 2 » de 08:30 sans rattrapage ; le rattrapage repart le mardi 15, jour 1 sur 14 : Anatomía 1.1 dès 13:00 (levé à 12:18 ; il part de zéro : Anatomía dans l\'ordre ; les quatre rendus sont faits), 1 tema fini le soir, et toute l\'étude compte (3 h 55) ; la fin le lundi 28');
   await ctx.close();
 }
 

@@ -138,8 +138,11 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
      5 h 51, de 10:20 au trajet de l'aller */
   ok(c14.rev === 351 && c14.es === 0, 'le lundi 14, épuisé : 5 h 51, de 10:20 au trajet de l\'aller (couché à 02:00, puis sa sieste ; l\'« Anki 2 » de 08:30 ne compte pas) ; ni Anki au retour, ni papier, ni clôture du cours (' + c14.rev + ' · ' + c14.es + ')');
   /* 15 décembre, 05:55 (« je suis éteint », rendormi jusqu'à 07:25) : le mardi 15 commence à 08:15 (REVEILS_DATES) -- l'Anki 1
-     de 05:30 (50 min) sort, l'Approfondir tombe de 92 à 45 min : 9 h 15 -> 7 h 38 */
-  ok(c15.rev === 458 && c15.es === 0, 'le mardi 15, rendormi jusqu\'à 07:25 : 7 h 38, dès 08:15 (le soir, le batch), le tram et le papier compris (' + c15.rev + ' · ' + c15.es + ')');
+     de 05:30 (50 min) sort, l'Approfondir tombe de 92 à 45 min : 9 h 15 -> 7 h 38
+     15 décembre, 12:18 (« je viens de me lever j'étais trop fatigué ») : le mardi 15 commence à 13:00 (REVEILS_DATES : la
+     douche à 12:20, le déjeuner à 12:40) -- toute la matinée sort : 3 h 55, le « Lire » de 13:00, le « Réexpliquer » de
+     14:00, le tram et le papier */
+  ok(c15.rev === 235 && c15.es === 0, 'le mardi 15, levé à 12:18 : 3 h 55, dès 13:00 (le soir, le batch), le tram et le papier compris (' + c15.rev + ' · ' + c15.es + ')');
   ok(c16.rev === 530 && c16.es === 0, 'le mercredi 16 : 8 h 50, la matinée du club comprise (pas de JJB), le tram et le papier aussi (' + c16.rev + ' · ' + c16.es + ')');
   const plan = await texte(fr, 'dash-plan');
   /* 11 décembre : la fin du rattrapage se lit dans le plan (finRattrapageTexte) : le samedi 26, au Luxembourg
@@ -318,13 +321,15 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
      (la fin de l'« Approfondir ») à 09:30 (« Anki 2 »), Epidemiología 1 jusqu'à 10:45 (« Étudier en avance »), Biología 1
      jusqu'à 12:00 (« Question ouverte ou autre »), Antropología 1 de 12:00 à 13:20 (« Lire », version courte : 40 min),
      Anatomía 1.2 jusqu'à 14:35 (« Réexpliquer »), puis la marge. Cinq temas le mardi 15, 7 h 38 au minuteur ; Epidemiología 2
-     ouvre le mercredi 16. */
-  const matin = await C(fr, 'Approfondir', '2026-12-15', '08:15'), appro = await C(fr, 'Anki 2', '2026-12-15', '09:00'), reexp13 = await C(fr, 'Étudier en avance', '2026-12-15', '10:00');
-  const qo15 = await C(fr, 'Question ouverte ou autre', '2026-12-15', '11:20'), lire15 = await C(fr, 'Lire', '2026-12-15', '13:00');
+     ouvre le mercredi 16.
+     15 décembre, 12:18 (« je viens de me lever j'étais trop fatigué ») : le mardi 15 commence à 13:00 -- Anatomía 1.1 de
+     13:00 (« Lire ») à 14:15 (« Réexpliquer »), puis Epidemiología 1 jusqu'à 14:50, la suite le mercredi 16 à 05:45 (après
+     l'Anki matinal), jusqu'à 06:25. Un tema le mardi 15, 3 h 55 au minuteur. */
+  const lire15 = await C(fr, 'Lire', '2026-12-15', '13:00'), reex15 = await C(fr, 'Réexpliquer', '2026-12-15', '14:00'), m16 = await C(fr, 'Anki matinal', '2026-12-16', '05:30');
   /* 9 décembre, le sprint : 1 h 15 par tema -- Anatomía 7 finit à 07:35, Anatomía 8 à 08:50, puis Anatomía 1.1 ;
      « Approfondir » (13:00) n'est plus du bonus : Epidemiología 1 */
-  ok(/^📚 Anatomía 1\.1 — Rattrapage, jour 1 sur 14 : 5 temas finis aujourd’hui, 7 h 38 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le lundi 28 décembre, au Luxembourg\. Le rattrapage repart ce matin avec Anatomía 1\.1 : les temas d’hier sont dans ta journée\./.test(matin) && /08:15 → 09:00 : Anatomía 1\.1 · Homeostasis I \(la suite au bloc suivant\)\./.test(matin) && !/Anatomía 7|Actividad 5|génétique|plancher|Bonus|sieste/.test(matin), 'le premier bloc du mardi 15 : « jour 1 sur 14 », Anatomía 1.1 dès 08:15 (rendormi jusqu\'à 07:25 ; il part de zéro), les temas du lundi dans la journée, toute l\'étude compte (' + matin.slice(0, 120) + '…)');
-  ok(/^📚 Anatomía 1\.1 \(fin\) · Epidemiología 1 — 09:00 → 09:30 : la fin d’Anatomía 1\.1\. 09:30 → 10:00 : Epidemiología 1 · Concepto de salud y determinantes/.test(appro) && /^📚 Epidemiología 1 \(fin\) · Biología 1 — 10:00 → 10:45 : la fin d’Epidemiología 1\. 10:45 → 11:20 : Biología 1 · Introducción a la Biología Celular \(la suite au bloc suivant\)/.test(reexp13) && /12:00 → 12:20 : Antropología 1 · Introducción a la Antropología, version courte \(la suite au bloc suivant\)/.test(qo15) && /^📚 Antropología 1 \(fin\) · Anatomía 1\.2 — 13:00 → 13:20 : la fin d’Antropología 1\. 13:20 → 14:00 : Anatomía 1\.2 · Homeostasis II/.test(lire15) && !/Bonus/.test(appro + reexp13 + qo15 + lire15), '1 h 15 par tema (40 min en Antropología), sans bonus (' + appro.slice(0, 80) + '…)');
+  ok(/^📚 Anatomía 1\.1 — Rattrapage, jour 1 sur 14 : 1 tema fini aujourd’hui, 3 h 55 au minuteur\. Tous tes blocs d’étude comptent : le rattrapage finit le lundi 28 décembre, au Luxembourg\. Le rattrapage commence à 13:00, avec Anatomía 1\.1 ; le reste de ta journée ne bouge pas\./.test(lire15) && /13:00 → 14:00 : Anatomía 1\.1 · Homeostasis I \(la suite au bloc suivant\)\./.test(lire15) && !/Anatomía 7|Actividad 5|génétique|plancher|Bonus|sieste/.test(lire15), 'le premier bloc du mardi 15 : « jour 1 sur 14 », Anatomía 1.1 dès 13:00 (levé à 12:18 ; il part de zéro), toute l\'étude compte (' + lire15.slice(0, 120) + '…)');
+  ok(/^📚 Anatomía 1\.1 \(fin\) · Epidemiología 1 — 14:00 → 14:15 : la fin d’Anatomía 1\.1\. 14:15 → 14:50 : Epidemiología 1 · Concepto de salud y determinantes \(la suite demain matin\)/.test(reex15) && /05:45 → 06:25 : la fin d’Epidemiología 1\./.test(m16) && !/Bonus/.test(lire15 + reex15 + m16), '1 h 15 par tema : Anatomía 1.1 finit à 14:15, Epidemiología 1 le mercredi 16 à 06:25, sans bonus (' + reex15.slice(0, 80) + '…)');
   /* 9 décembre, 02:00 : le batch de 12:20 déborde (le déjeuner vers 13:15, les dents, la vaisselle) -- « Approfondir » sort de la
      grille du 9 : la micro-sieste sans sieste dure jusqu'à 14:00 et le dit ; Epidemiología 1 passe au jeudi 10, 07:05, dans le
      créneau de la salle devenu « Lire » */
@@ -428,8 +433,9 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
   const j27 = await jour('2026-12-27'), j28 = await jour('2026-12-28'), j29 = await jour('2026-12-29');
   ok(/Rattrapage, jour 10 sur 14/.test(r24) && /Rattrapage, jour 11 sur 14/.test(r1) && /Rattrapage, jour 12 sur 14/.test(r2 || '') && /Rattrapage, jour 13 sur 14/.test(j27) && /Rattrapage, jour 14 sur 14/.test(j28) && /le rattrapage finit le lundi 28 décembre, au Luxembourg/.test(r1 + j28) && /Documentación 8/.test(j28) && !/Documentación 8/.test(j27) && !/Rattrapage, jour/.test(j29), 'le jeudi 24, jour 10 sur 14 ; le samedi 26, jour 12 ; le dernier jour est le lundi 28 (Documentación 8), au Luxembourg ; le mardi 29, plus de rattrapage');
   ok(/^📚 [^—]* — Rattrapage, jour 7 sur 14 : \d+ temas? finis? aujourd’hui/.test(r19) && !/Palier/.test(r19) && /au minuteur\./.test(r19), 'le lundi 21 : le rattrapage sans palier, sur toute la grille (' + (r19 || '').slice(0, 80) + ')');
-  const j16 = await fr.evaluate(() => { const dow = 6, i = '2026-12-19'; return window.__bcGrille(window.__bcCle(dow), i).map(b => window.__bcConsigne(b[1], dow, i, b[0]) || '').join(' '); });
-  ok(/Antropología 7 · El Renacimiento/.test(j16), 'Antropología 7 à 9, que le cuestionario du vendredi 4 réclamait, sont rentrés dans la file (le 7 : samedi 19)');
+  /* 15 décembre, 12:18 (le mardi 15 dès 13:00) : Antropología 7 glisse au dimanche 20 */
+  const j16 = await fr.evaluate(() => { const dow = 0, i = '2026-12-20'; return window.__bcGrille(window.__bcCle(dow), i).map(b => window.__bcConsigne(b[1], dow, i, b[0]) || '').join(' '); });
+  ok(/Antropología 7 · El Renacimiento/.test(j16), 'Antropología 7 à 9, que le cuestionario du vendredi 4 réclamait, sont rentrés dans la file (le 7 : dimanche 20)');
   /* 15 décembre, 05:55 (le mardi 15 dès 08:15) : le plan glisse de 1 h 37 -- Epidemiología 21 passe au dimanche 27 ; la
      lecture va jusqu'au 27 */
   const tout = await fr.evaluate(() => { let t = ''; for(let d = new Date('2026-12-12T12:00:00'); d <= new Date('2026-12-27T12:00:00'); d.setDate(d.getDate() + 1)){ const i = d.toISOString().slice(0, 10), dow = d.getDay(); t += window.__bcGrille(window.__bcCle(dow), i).map(b => window.__bcConsigne(b[1], dow, i, b[0]) || '').join(' '); } return t; });
