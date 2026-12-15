@@ -1,5 +1,20 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 15 décembre, 16:38 — « fais moi juste le meilleur plan possible »
+> **Ses mots** : « fais moi juste le meilleur plan possible » (après ma réponse de 16:25, qui proposait encore « 1 h par
+>   tema, fini le samedi 26, moins dans le détail »).
+> **Ce que j'ai décidé** : rien ne change -- le plan de 15:41 est le meilleur possible, et je ne lui propose plus d'autre
+>   choix. Pourquoi : tout dans le détail (1 h 30, 25 cartes), ce qu'il a demandé à 14:20 ; chaque grosse matière finie
+>   plus de deux semaines avant son examen (Anatomía 17 jours, Epidemiología 17, Biología 16) ; ses journées sont pleines
+>   (10 h d'étude et plus, 7 h 45 de sommeil) : aller plus vite voudrait dire moins dormir, et il oublierait ce qu'il
+>   apprend. Pesé et écarté : Documentación et Antropología du 28 au 30 décembre (la date qu'il refuse, et deux jours de
+>   révision d'Anatomía en moins) ; un tema de Documentación ou d'Antropología par jour pendant la révision (mieux espacé,
+>   mais la révision d'Anatomía perd 1 h 30 par jour, et le plan changerait encore une fois).
+> **Ce que je lui ai répondu** : le plan en cinq lignes (Anatomía du 16 au 21, Epidemiología du 21 au 25, Biología du 26
+>   au 28, la révision du 28 à 14:00 au 13 janvier, l'examen le plus proche d'abord, Documentación et Antropología du 13
+>   au soir au 16), les trois raisons ; la Batcave lui dit quoi faire à chaque bloc, et s'il perd une journée, je recale le
+>   plan ; demain, réveil 05:20, Anatomía 1.1 à 05:30.
+
 > ### Mardi 15 décembre, 15:41 — « non pas le 30 cest trop tard, je ne peux pas finir si tard »
 > **Ses mots** : « non pas le 30 cest trop tard, je ne peux pas finir si tard ».
 > **Le calcul** : à 1 h 30 par tema, les 81 demandent environ 116 h 30 ; ses blocs d'étude jusqu'au vendredi 25 n'en
