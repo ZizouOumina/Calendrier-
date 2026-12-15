@@ -1,5 +1,25 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 15 décembre, 18:10 — « dcp je revise de quelle h aquelle h tout les jours »
+> **Ses mots** : « dcp je revise de quelle h aquelle h tout les jours, et j'ai quoi comme temps pour le sport, fais moi
+>   un bilan de la repartition du temps ».
+> **Le bilan** (calculé sur `calendrier-examens.json`, les 36 jours du 16 décembre au 20 janvier) : lever 05:20,
+>   coucher 21:35 ; l'étude de 05:30 à 21:30 (05:30 → 06:30, 07:20 → 12:20, 13:00 → 19:00, souvent 19:30 → 20:45, et
+>   21:00 → 21:30 sur papier) ; 330 h 21 de travail réel (la cible de la Batcave, pauses de Pomodoro déduites), 9 h 11
+>   par jour, 353 h 25 de blocs ; ≈ 65 h par semaine pleine ; le plus long le mercredi 23 (12 h 19), les plus courts le
+>   24 (voyage, 5 h 50), le 31 (retour, 5 h 23) et les jours d'examen (6 h à 7 h 50). Sur 24 h en moyenne : étude
+>   9 h 49, sommeil 8 h 10 (7 h 45 la nuit, 25 min de sieste), repas, courses et batch 2 h 29, cours et examens
+>   1 h 09, douches 44 min, voyages, mosquée, ménage et médecin 35 min, sport 28 min, famille 22 min, temps libre
+>   14 min. Le sport du plan actuel : rien en décembre (10 min de mobilité le dimanche), en janvier le JJB les 4, 6, 8,
+>   13 et 15 et la salle les 5, 7, 11, 14 et 18 -- 13 h 45, plus 2 h 10 de trajets au club. Le vrai temps libre :
+>   8 h 20 en cinq semaines, plus 13 h 25 en famille au Luxembourg.
+> **Ma proposition corrigée** : le « Temps libre » des mardis soir est la deuxième session de batch cooking (le 22
+>   décembre, 19:10 ; le 12 et le 19 janvier, 19:30 ; le 5, à 18:00) -- la salle du mardi 22 et du mardi 19 que je
+>   proposais vers 17:30 tombait dessus. Elle passe à 9 séances : samedi 26 et mardi 29 (45 min, au Luxembourg, sur le
+>   temps en famille), vendredi 1er, mardi 5, jeudi 7, lundi 11, mercredi 13, jeudi 14 et lundi 18 janvier
+>   (19:30 → 20:45, la marche comprise) : 10 h 15 ; le JJB arrêté jusqu'au 20 janvier, ses créneaux à la révision
+>   (≈ 10 h). Toujours rien d'appliqué : j'attends sa réponse.
+
 > ### Mardi 15 décembre, 16:59 à 17:30 — « je pense meme que 25 cartes par tema cest pas assez », puis la salle
 > **Ses mots** : à 16:59, « dcp tu peux me faire un calendrier détaillé, avec chaque cours par heure etc... il faut
 >   vraiment que ca soit parfait, et je pense meme que 25 cartes par tema cest pas assez, il m'en faut plus pour que ca
