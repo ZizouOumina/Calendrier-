@@ -84,6 +84,18 @@ python3 outils/semaine/build_guide.py
   81 le **lundi 28 vers 15:30** (Documentación 8) ; la révision commence ce jour-là à 18:00, le premier examen blanc
   d'Anatomía passe au mardi 29 à 15:00. L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 23) ; ceux du mardi 15
   (l'après-midi) et du mercredi 16 ont été mis à la main. Semaines du 14, du 21 et du 28 réextraites.
+- Depuis le 15 décembre, 13:03 puis 13:20 (« J'ai de la fièvre mais c'est la dernière fois qu'on décale », « Je dois
+  faire des journées de fou pour pouvoir rattraper avant le 26 max ») : le mardi 15 est un jour de repos sans grille
+  (`GRILLES_DATEES` : `malade`). Le batch du mardi soir passe au mercredi 16 à 12:20 (`BATCHS_DECALES`, le bloc
+  `🍲 Batch (session du mardi)`, puis le déjeuner à 13:05, pas de micro-sieste) ; les boîtes de jeudi à samedi en sortent.
+  Le mercredi 23, les trois blocs de la boutique vont à l'étude (`GRILLES_DATEES` : `renommer`). Le protocole passe à
+  **1 h par tema et 15 cartes** (`MIN_TEMA`, `CARTES_TEMA` dans `plan.py` ; Antropología reste à 40 min et 10 cartes),
+  avec les cinq sortes de cartes (une définition, un chiffre, une liste en texte à trous, une cause et son effet, une
+  différence entre deux notions). Le rattrapage (`plan.py`, `DEBUT` au 16) : 8 temas le mercredi 16, 39 le dimanche 20,
+  65 le mercredi 23, les 81 le **samedi 26 vers 10:20** (Documentación 8) ; la révision commence ce jour-là à 11:20, le
+  premier examen blanc d'Anatomía passe au dimanche 27 à 09:20. Le réglage du paquet Anki passe au jeudi 17. L'agenda
+  repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 24) ; ceux du mardi 15 (vidé) et du mercredi 16 ont été mis à la main.
+  Semaines du 14, du 21 et du 28 réextraites.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

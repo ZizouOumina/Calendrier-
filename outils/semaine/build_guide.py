@@ -331,6 +331,8 @@ def construire(J, semaine, k):
             if manque: r = (r[0], r[1], r[2], r[3] + [manque + ' ' + next((p_ for p_ in phrases(c) if p_.startswith('Fais avec ce que tu as')), '')])
         elif lab == 'Déjeuner':
             r = ('repas', ('Le batch, puis ton déjeuner' if c.startswith('Le batch') else 'Déjeuner' + (', un repas frais' if 'repas frais' in c else '')), '', phrases(c) + ['La vaisselle tout de suite.', 'Ta gourde remplie une deuxième fois.'])
+            # 15 décembre, 13:03 : le mercredi 16, le batch a son propre bloc juste avant (12:20) -- le déjeuner en est la première portion
+            if '🍲 Batch (session du mardi)' in labs: r = (r[0], 'Déjeuner, la première portion du batch', r[2], r[3])
             # 15 novembre, « rajoute un 3e brossage de dents après le déjeuner » : à la fin du repas, avant la sieste
 
         elif lab == '😴 Micro-sieste': r = ('soin', 'Pas de sieste aujourd’hui' if (blanche or c.startswith('Pas de sieste')) else 'Micro-sieste', c, None)
@@ -405,6 +407,8 @@ def construire(J, semaine, k):
         elif lab == '🍲 Batch du retour': r = ('maison', 'Le batch du retour', c, None)
         # 9 décembre, 05:30 : le jeudi 10, les courses et le batch dans le bloc de 11:20 (GRILLES_DATEES dans la Batcave)
         elif lab == '🛒 Courses et batch': r = ('maison', 'Les courses, puis le batch', '', phrases(c))
+        # 15 décembre, 13:03 : la fièvre -- le batch du mardi 15 passe au mercredi 16 à 12:20, avant le déjeuner (BATCHS_DECALES dans la Batcave)
+        elif lab == '🍲 Batch (session du mardi)': r = ('maison', 'Le batch d’hier soir', '', phrases(c))
         elif lab.startswith('🩺 Docteur Majerus'): r = ('rdv', 'Le Docteur Majerus, à 08:00', c, None)
         elif lab == 'Collation': r = ('repas', 'Collation', c, None)
         if r is None: raise SystemExit(iso + ' : bloc inconnu : ' + lab)
@@ -873,7 +877,11 @@ def tete(S, jours, lundi=None):
         # 14 décembre, vers 18:05 (« mais la j'ai pas dormi de la nuit je tiens pas debout », puis « ajd j'ai réussi a rien faire
         # je suis ko ») : rien du lundi 14, au lit à 20:40 -- le rattrapage repart le mardi 15 à 05:30 avec Anatomía 1.1, les 81
         # le lundi 28 vers 11:00.
-        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Dimanche 13, levé à 15:45 : pas d’étude — le ménage jusqu’à 18:00, le batch de 18:00 à 19:50, au lit à 22:30. Lundi 14, épuisé : rien du plan, au lit à 20:40. Le rattrapage repart le mardi 15 à 05:30 avec Anatomía 1.1 — Anatomía dans l’ordre, du 1.1 au 15 —, en journées d’étude de 10 h : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 10 h le mardi, 9 h 40 le mercredi et le jeudi, 8 h 15 le vendredi. 1 h 15 par tema et 20 cartes Anki (40 minutes et 10 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). 14 jours : 56 temas le mercredi 23 au soir, et les 81 le lundi 28 vers 11:00 (Documentación 8, la dernière matière : son examen est l’avant-dernier), au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. L’espagnol est en pause jusqu’au S2 (25 janvier).')
+        # 15 décembre, 13:03 puis 13:20 (« J'ai de la fièvre mais c'est la dernière fois qu'on décale », « Je dois faire des
+        # journées de fou pour pouvoir rattraper avant le 26 max ») : le mardi 15, repos ; le batch passe au mercredi 16 à
+        # 12:20 ; le rattrapage repart le mercredi 16 à 05:30 avec Anatomía 1.1, à 1 h par tema et 15 cartes, et la boutique
+        # du mercredi 23 va à l'étude -- 65 temas le mercredi 23 au soir, les 81 le samedi 26 vers 10:20.
+        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Dimanche 13, levé à 15:45 : pas d’étude — le ménage jusqu’à 18:00, le batch de 18:00 à 19:50, au lit à 22:30. Lundi 14, épuisé : rien du plan, au lit à 20:40. Mardi 15, de la fièvre : repos, au lit à 21:35 ; le batch passe au mercredi 16 à 12:20. Le rattrapage repart le mercredi 16 à 05:30 avec Anatomía 1.1 — Anatomía dans l’ordre, du 1.1 au 15 —, en journées d’étude : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 9 h 20 le mercredi (le batch à midi), 9 h 40 le jeudi, 8 h 15 le vendredi. 1 h par tema et 15 cartes Anki (40 minutes et 10 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch), et le mercredi 23, la boutique aussi. 11 jours : 65 temas le mercredi 23 au soir, et les 81 le samedi 26 vers 10:20 (Documentación 8, la dernière matière : son examen est l’avant-dernier), au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. L’espagnol est en pause jusqu’au S2 (25 janvier).')
     ev = []   # les evenements de la semaine, dans l'ordre des jours
     for j in S:
         ls = [b['l'] for b in j['blocs']]

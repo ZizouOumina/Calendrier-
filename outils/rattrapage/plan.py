@@ -148,6 +148,19 @@ toute la matinée en moins. 1 tema le mardi 15 (Anatomía 1.1 à 13:00 ; Epidemi
 mercredi 16 à 06:25), 8 le mercredi 16, 34 le dimanche 20, 52 le mercredi 23, 56 le jeudi 24, 62 le vendredi 25, 69 le
 samedi 26, 75 le dimanche 27, les 81 le lundi 28 vers 15:30 (Documentación 8, au Luxembourg) : ce jour-là, la révision
 commence à 18:00, et le premier examen blanc d'Anatomía passe au mardi 29, 15:00.
+
+15 décembre, 13:03 (« J'ai de la fièvre mais c'est la dernière fois qu'on décale j'ai trop de retard je peux plus me
+permettre de rater des cours ») : le mardi 15 est un jour malade (GRILLES_DATEES dans la Batcave : sans grille). Le plan
+repart du mercredi 16 (DEBUT, FILE_DES) : pas d'Anki ce premier jour, Anatomía 1.1 ouvre le bloc de 05:30 ; le réglage du
+paquet passe au jeudi 17 (ANKI_REGLAGES) ; les temas arrivés le 10 et le 11 entrent le 16 (ARRIVEES). Le batch du mardi
+passe au mercredi 16 à 12:20 : « Approfondir » commence à 13:20. Seul, ce décalage finissait le mardi 29 vers 10:00.
+Puis, à 13:20 (« Je dois faire des journées de fou pour pouvoir rattraper avant le 26 max. Donc tu peux me rajouter du
+temps de reviseion j'ai énormément de cours à rattraper », « je ne sais pas quoi mettre dans les flashcards ») : le
+mercredi 23, les trois blocs de la boutique vont au rattrapage (GRILLES_DATEES, 2 h 40) ; 1 h par tema et 15 cartes
+(MIN_TEMA, CARTES_TEMA ; Antropología reste à 40 min et 10 cartes). Le sommeil, les cours et la famille au Luxembourg ne
+bougent pas. Le plan : 8 temas le mercredi 16, 30 le samedi 19, 47 le lundi 21, 65 le mercredi 23, 78 le vendredi 25, les 81
+le samedi 26 vers 10:20 (Documentación 8, au Luxembourg) -- la suite du samedi est une marge. Avec 1 h 15 et 20 cartes, le
+lundi 28 vers 15:30.
 """
 import copy, json, os, sys
 
@@ -155,8 +168,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
 G = json.load(open(os.path.join(ICI, 'grilles.json'), encoding='utf-8'))
 
-DEBUT = '2026-12-15'          # le mardi 15 décembre : le lundi 14, nuit blanche, rien de fait (« ajd j'ai réussi a rien faire »), le plan repart (le jour 1 reste le mercredi 2 ; avant : le 14, le 13, le 12, le 10, le 9, le 5, le 2, le 28 novembre)
-FILE_DES = '2026-12-15'       # la file dès le premier jour du plan
+DEBUT = '2026-12-16'          # le mercredi 16 décembre : le mardi 15, malade (« J'ai de la fièvre »), le plan repart (le jour 1 reste le mercredi 2 ; avant : le 15, le 14, le 13, le 12, le 10, le 9, le 5, le 2, le 28 novembre)
+FILE_DES = '2026-12-16'       # la file dès le premier jour du plan
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
         "Cartes d'erreurs de la semaine", 'Simulation dentaire', 'Réexpliquer', 'Projets perso 3', 'Projets perso matinal'}
 mn = lambda h: int(h[:2]) * 60 + int(h[3:])
@@ -182,10 +195,11 @@ EP = {'1': 'Concepto de salud y determinantes', '2': 'Demografía estática', '3
       '21': 'Enfermedades cardiovasculares y neurodegenerativas'}
 AT = {'1': 'Introducción a la Antropología', '2': 'Los modelos asistenciales', '3': 'La ética profesional', '4': 'Paleodontología y paleopatologías',
       '5': 'La Antigüedad', '6': 'La Edad Media', '7': 'El Renacimiento', '8': 'El siglo XVIII', '9': 'El siglo XIX', '10': 'El siglo XX'}
-MIN_TEMA, MIN_COURT = 75, 40   # 13 décembre, 07:20 (« B ») : 1 h 15 par tema et 20 cartes, 40 min et 10 cartes en version courte --
-                               # fini le jeudi 24 au matin, avant le Luxembourg (de 04:43 à 07:20 : 90 et 45, 20 à 30 cartes ; du 9 au
-                               # 13 décembre : 75 et 35 ; avant le 9 décembre, 90 et 40)
-CARTES_TEMA, CARTES_COURT = 20, 10   # les cartes écrites par tema -- elles font le temps d'Anki des jours suivants (25 et 12 de 04:43 à 07:20)
+MIN_TEMA, MIN_COURT = 60, 40   # 15 décembre, 13:20 (« des journées de fou pour pouvoir rattraper avant le 26 max ») : 1 h par tema et
+                               # 15 cartes, 40 min et 10 cartes en version courte -- fini le samedi 26 au matin (du 13 décembre, 07:20,
+                               # au 15 : 75 min et 20 cartes ; de 04:43 à 07:20 : 90 et 45, 20 à 30 cartes ; du 9 au 13 décembre : 75 et
+                               # 35 ; avant le 9 décembre, 90 et 40)
+CARTES_TEMA, CARTES_COURT = 15, 10   # les cartes écrites par tema -- elles font le temps d'Anki des jours suivants (20 et 10 du 13 au 15 décembre ; 25 et 12 de 04:43 à 07:20)
 def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').replace(' b', ' (epitelial)'), 'det': AN[k], 'min': MIN_TEMA, 'tema': True}
 def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': MIN_TEMA, 'tema': True}
 def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': MIN_TEMA, 'tema': True}
@@ -209,7 +223,7 @@ def charge_anki(nouvelles):
     rev = round(1.15 * sum(nouvelles[k - r] for r in RETOURS if k - r >= 0))
     sec = nouvelles[k] * 25 + rev * 10
     return (max(15, -(-sec // 300) * 5) if sec else 0), nouvelles[k], rev
-ANKI_REGLAGES = '2026-12-16'   # le premier matin d'Anki : les limites du paquet, une fois pour toutes (le mercredi 16 : le mardi 15, premier jour du plan, n'a pas d'Anki ; avant, le mardi 15)
+ANKI_REGLAGES = '2026-12-17'   # le premier matin d'Anki : les limites du paquet, une fois pour toutes (le jeudi 17 : le mercredi 16, premier jour du plan, n'a pas d'Anki ; avant, le mercredi 16, le mardi 15)
 def ANKI(minutes=15, nouv=0, rev=0, iso=None):
     parts = (['%d nouvelles cartes' % nouv] if nouv else []) + (['%d révisions' % rev] if rev else [])
     det = 'environ ' + ' et '.join(parts) if parts else 'les cartes des jours d’avant'
@@ -225,11 +239,12 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-15': 'Le rattrapage commence à 13:00, avec Anatomía 1.1 ; le reste de ta journée ne bouge pas.',   # 15 décembre, 12:18 : levé à 12:18 (avant : « Le rattrapage repart ce matin avec Anatomía 1.1 : les temas d’hier sont dans ta journée. » -- 14 décembre, vers 18:05 : rien de fait le lundi 14 ; avant, le 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. »)
+ '2026-12-16': 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h par tema et 15 cartes. À 12:20, le batch d’hier soir, puis ton déjeuner.',   # 15 décembre, 13:03 puis 13:20 : la fièvre, puis « avant le 26 max »
+ # avant, le 15 : 'Le rattrapage commence à 13:00, avec Anatomía 1.1 ; le reste de ta journée ne bouge pas.' -- 15 décembre, 12:18 : levé à 12:18 (avant : « Le rattrapage repart ce matin avec Anatomía 1.1 : les temas d’hier sont dans ta journée. » -- 14 décembre, vers 18:05 : rien de fait le lundi 14 ; avant, le 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. »)
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours
 ARRIVEES = {
- '2026-12-15': [ep('17'), ep('18'), at('10'), bi('14'), ep('19'), ep('20')],   # 14 décembre, 10:01 : Epidemiología 18 avec eux   # ceux du 10 et du 11 entrent au départ (13 décembre, 15:45 : le plan repartait du lundi 14 ; 14 décembre, vers 18:05 : du mardi 15)
+ '2026-12-16': [ep('17'), ep('18'), at('10'), bi('14'), ep('19'), ep('20')],   # 14 décembre, 10:01 : Epidemiología 18 avec eux   # ceux du 10 et du 11 entrent au départ (13 décembre, 15:45 : le plan repartait du lundi 14 ; 14 décembre, vers 18:05 : du mardi 15 ; 15 décembre, 13:03 : du mercredi 16)
  '2026-12-18': [ep('21')] + [do(k) for k in '12345678'],   # 14 décembre, 10:01 : Documentación tout au bout -- son examen (le 18 janvier) est l'avant-dernier
 }
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise
