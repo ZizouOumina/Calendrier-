@@ -179,11 +179,14 @@ console.log('\n== 171) Activer : un événement par bloc, aujourd\'hui (restants
      d'etude a 07:20 (2 de moins chacun) ; au Luxembourg, le creneau de la salle reste un bloc d'etude (le lundi 28 : 22).
      21 (mardi 15, la cloture comprise, moins Anki 1 deja commence) + 21 (mercredi 16) + 23 (mercredi 23) + 18 (jeudi 24)
      + 23 (vendredi 25) + 22 (lundi 28) + 23 + 23 (29-30 dec.) + 19 (jeudi 31) + 23 (1er janv.) + 24 (4 janv.) + 23 (5 janv.)
-     + 25 (6 janv.) + 25 x 3 (20-22 janv.) + 22 + 22 (23-24 janv.) = 407. Toujours dix-huit journees poussees. */
+     + 25 (6 janv.) + 25 x 3 (20-22 janv.) + 22 + 22 (23-24 janv.) = 407. Toujours dix-huit journees poussees.
+     15 décembre, 05:55 (« je suis éteint », rendormi jusqu'à 07:25) : le mardi 15 commence à 07:25 (REVEILS_DATES) -- plus
+     d'Anki 1 ce jour-là ; à 06:30, rien n'a commencé : toujours 21 (la clôture comprise), 407. */
   ok(crees.length === 407, '407 événements créés : mardi 15 et mercredi 16 décembre, les jours de semaine des vacances de Noël (Luxembourg compris) et les jours sans cours de fin janvier, et la clôture de chaque soir (' + crees.length + ')');
   const cloches = crees.filter(c => /🔔/.test(c.input.summary)).map(c => c.input.startTime.slice(0, 16) + ' ' + c.input.summary);
   ok(cloches.length === 0, 'aucune notification de tâche : les tâches du jour vivent dans « Ma journée » (' + (cloches.join(' | ') || 'aucune') + ')');
-  /* Anki 1 (05:30) a commence a 06:30 : il n'est pas envoye. Anki 2, a 09:00, l'est. */
+  /* Anki 1 (05:30) a commence a 06:30 : il n'est pas envoye. Anki 2, a 09:00, l'est.
+     15 décembre : plus d'Anki 1 le mardi 15 (rendormi jusqu'à 07:25) ; la règle du bloc commencé se vérifie en 171 bis. */
   const rev1 = crees.find(c => c.input.summary === '🦇 Anki 2' && c.input.startTime.startsWith('2026-12-15'));
   ok(!!rev1 && rev1.input.startTime === '2026-12-15T09:00:00+01:00' && rev1.input.endTime === '2026-12-15T10:00:00+01:00', 'Anki 2 : 09:00 → 10:00 heure de Madrid (' + (rev1 && rev1.input.startTime) + ')');
   /* 17 novembre, « fais la 2 » : seuls les départs, la clôture et le coucher sonnent ; un bloc d'étude est dans l'agenda sans notification */
@@ -201,7 +204,7 @@ console.log('\n== 171) Activer : un événement par bloc, aujourd\'hui (restants
   const r8 = await local(fr, 'batcave-gcal-2026-12-15'), r9 = await local(fr, 'batcave-gcal-2026-12-16');
   ok(r8 && Object.keys(r8).length === 21 && r9 && Object.keys(r9).length === 21 && Object.values(r8).every(x => x.id && x.empreinte && x.cree === true), 'relevés locaux : 21 + 21 blocs (la clôture comprise ; le mardi 15 sans la salle, le mercredi 16 sans JJB) avec id, empreinte et marque « créé par la Batcave » (' + (r8 && Object.keys(r8).length) + ' + ' + (r9 && Object.keys(r9).length) + ')');
   const opt = await local(fr, 'batcave-gcal-ecriture');
-  ok(opt && opt.actif === true && opt.bilan && opt.bilan.crees === 407 && opt.bilan.passes === 1, 'option active, bilan : 407 créés, 1 déjà commencé non envoyé');
+  ok(opt && opt.actif === true && opt.bilan && opt.bilan.crees === 407 && opt.bilan.passes === 0, 'option active, bilan : 407 créés, aucun bloc déjà commencé (le mardi 15 commence à 07:25)');
   const lus = await appels(fr, 'list_events');
   ok(lus.length === 18, 'chaque journée poussée est relue dans Google avant l\'envoi (' + lus.length + ' lectures pour 18 jours)');
   /* second envoi : rien à créer */
@@ -234,12 +237,29 @@ console.log('\n== 171) Activer : un événement par bloc, aujourd\'hui (restants
   await ctx.close();
 }
 
+console.log('\n== 171 bis) Un bloc déjà commencé n\'est pas envoyé : le mardi 15 à 07:30, la douche de 07:25 ==');
+{
+  /* 15 décembre, 05:55 : rendormi jusqu'à 07:25, le mardi 15 commence par la douche (REVEILS_DATES). Activée à 07:30, la
+     Batcave n'envoie pas la douche, commencée depuis cinq minutes ; le petit-déjeuner de 07:40 et tout le reste partent. */
+  const { ctx, fr, page } = await ouvrir('2026-12-15T07:30:00+01:00');
+  await fr.evaluate(() => document.getElementById('gcal-toggle').click());
+  await page.waitForTimeout(600);
+  const crees = await appels(fr, 'create_event');
+  const mardi = crees.filter(c => c.input.startTime.startsWith('2026-12-15'));
+  const opt = await local(fr, 'batcave-gcal-ecriture');
+  ok(opt && opt.bilan && opt.bilan.passes === 1 && opt.bilan.crees === 406 && crees.length === 406, 'bilan : 406 créés, 1 déjà commencé non envoyé (' + JSON.stringify(opt && opt.bilan && {crees: opt.bilan.crees, passes: opt.bilan.passes}) + ')');
+  ok(!mardi.some(c => /Douche \+ préparation/.test(c.input.summary)) && mardi.some(c => c.input.summary === '🦇 Petit-déjeuner + Coran (1 page)' && c.input.startTime === '2026-12-15T07:40:00+01:00') && mardi.some(c => c.input.summary === '🦇 Approfondir' && c.input.startTime === '2026-12-15T08:15:00+01:00'), 'la douche de 07:25 n\'est pas posée ; le petit-déjeuner de 07:40 et l\'« Approfondir » de 08:15 le sont');
+  await ctx.close();
+}
+
 console.log('\n== 172) Option active au démarrage : envoi automatique ; bloc déplacé → mise à jour ==');
 {
   /* 13 décembre : la salle en pause, le mardi 15 commence par Anki 1, la douche, le petit-déjeuner et un bloc d'étude à
-     07:20 -- Anki 2 (09:00) est son cinquième bloc : la clé de relevé « p4 » (c'était « p6 » avec la salle). */
+     07:20 -- Anki 2 (09:00) est son cinquième bloc : la clé de relevé « p4 » (c'était « p6 » avec la salle).
+     15 décembre, 05:55 (rendormi jusqu'à 07:25) : le mardi 15 commence par la douche de 07:25, le petit-déjeuner et
+     l'« Approfondir » de 08:15 -- Anki 2 est son quatrième bloc : « p3 ». */
   const { ctx, fr, page } = await ouvrir(MARDI, {'batcave-gcal-ecriture': {actif:true, depuis:'2026-09-14'},
-    'batcave-gcal-2026-12-15': {'p4': {id:'ancien1', empreinte:'2026-12-15T08:40:00+01:00|2026-12-15T09:40:00+01:00|🦇 Anki 2'}}});
+    'batcave-gcal-2026-12-15': {'p3': {id:'ancien1', empreinte:'2026-12-15T08:40:00+01:00|2026-12-15T09:40:00+01:00|🦇 Anki 2'}}});
   /* 12 novembre : l'événement du relevé doit EXISTER dans l'agenda -- un identifiant du relevé que l'agenda ne
      porte plus ne compte plus (supprimé à la main, ou doublon retiré), le bloc repart du titre. */
   await fr.evaluate(() => window.__gcalEvents.push({id:'ancien1', summary:'🦇 Anki 2', description:'', start:{dateTime:'2026-12-15T08:40:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-15T09:40:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}));
@@ -287,7 +307,7 @@ console.log('\n== 172b) Ton agenda porte déjà le planning en événements réc
      26 novembre : le jour 1 est le samedi 28 ; le mardi 1er decembre a sa boite, la consigne ordinaire du dejeuner. */
   ok(maj.some(m => m.input.eventId === 'rec3_20260908' && /La boîte du jour : les pâtes/.test(m.input.description || '') && !/Réchauffage — repas préparés le dimanche/.test(m.input.description || '')), 'le déjeuner adopté reprend la consigne du jour (la boîte de pâtes), pas la description de septembre');
   const r8 = await local(fr, 'batcave-gcal-2026-12-15');
-  ok(r8 && r8['p4'] && r8['p4'].id === 'rec1_20260908' && r8['p4'].cree === false, 'le relevé pointe sur l\'instance récurrente adoptée, marquée « pas créée par la Batcave »');
+  ok(r8 && r8['p3'] && r8['p3'].id === 'rec1_20260908' && r8['p3'].cree === false, 'le relevé pointe sur l\'instance récurrente adoptée, marquée « pas créée par la Batcave »');
   /* désactiver : les 3 événements adoptés (les tiens) restent, seuls les 38 créés partent */
   await fr.evaluate(() => document.getElementById('gcal-toggle').click());
   await page.waitForTimeout(700);
