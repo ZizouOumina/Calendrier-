@@ -56,9 +56,11 @@
 >   14 le 31 ; rien les 1er, 2 et 12 janvier), test130 (la première consigne, le 16 en Anatomía 1.1, 1.2 et 2.1 I, les
 >   16 jours, rien le 1er janvier ; Antropología 7 lue le samedi 16). Campagne complète (124 tests) : 122 verts au
 >   premier passage ; test118 (deux scènes anciennes encore à « jour 1 sur 13 ») recalé puis vert, test17 (le minuteur,
->   sous la charge) vert seul ; les audits : contraste, gabarits, câblage et vérification profonde verts, les trois
->   autres en cours ; saison A : tout vert, saison B en cours. Publiés : la Batcave v264, « Ta semaine » v52, la semaine
->   type v43, le plan (machine) v31, la prise en main v168, le calendrier (même lien).
+>   sous la charge) vert seul ; les 7 audits verts, verif-pages après un correctif : elle ouvrait chaque page en
+>   file://, où Chromium refuse le fetch -- le calendrier restait sur « n'a pas pu se charger » ; elle sert maintenant
+>   les pages par HTTP, comme claude.ai (une origine factice servie depuis le disque), et compte comme un défaut un
+>   fichier introuvable ou ce message à l'écran ; saison A : tout vert, saison B en cours. Publiés : la Batcave v264,
+>   « Ta semaine » v52, la semaine type v43, le plan (machine) v31, la prise en main v168, le calendrier (même lien).
 
 > ### Mardi 15 décembre, 16:38 — « fais moi juste le meilleur plan possible »
 > **Ses mots** : « fais moi juste le meilleur plan possible » (après ma réponse de 16:25, qui proposait encore « 1 h par
