@@ -1,5 +1,51 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 15 décembre, 16:59 à 17:30 — « je pense meme que 25 cartes par tema cest pas assez », puis la salle
+> **Ses mots** : à 16:59, « dcp tu peux me faire un calendrier détaillé, avec chaque cours par heure etc... il faut
+>   vraiment que ca soit parfait, et je pense meme que 25 cartes par tema cest pas assez, il m'en faut plus pour que ca
+>   soit parfait » ; puis ses objectifs jusqu'à la fin du S2, et « mais pour l'instant cest secondaire ca, le plus
+>   important cest de cartonner a mes examens la que je ne peux pas rater sous aucun pretexte » ; à 17:05, « tu penses
+>   queje devrais me limiter a 25 cartes par tema ou quoi » et « je ne peux pas me permettre de rater les examens, cest a
+>   point negatif, j'ai l'habitude de faire les choses de derniere minute mais la cest super important et je stresse » ;
+>   vers 17:30, « la je veux que salle de sport et revisions a fond jusque l'examen », puis « donne moi le calendrier
+>   comme il est deja, sans salle pour voir ».
+> **Ce que j'ai choisi** : 40 cartes environ et 1 h 45 par tema (Antropología : 20 cartes et 1 h 15), toujours dans
+>   l'ordre des examens. Essayés : 35 cartes et 1 h 40 (Biología finie le mercredi 30) ; 45 et 1 h 50 (le vendredi 1er
+>   janvier) ; 50 et 2 h (le samedi 2). Au-delà de 40, Biología mange la révision de janvier ; et Anki suit les cartes :
+>   jusqu'à 2 h 50 par jour les 30 et 31 décembre.
+> **Les dates** : Anatomía finie le **mercredi 23** vers 10:45 (15 jours avant son examen), Epidemiología le **lundi 28**
+>   vers 11:25 (14 jours), Biología le **jeudi 31** vers 18:45, le jour du retour (13 jours) ; Documentación du mercredi
+>   13 janvier au soir au vendredi 15 (08:55), Antropología jusqu'au samedi 16 (18:15). La révision commence le vendredi
+>   1er janvier à 08:20, le premier examen blanc d'Anatomía ce jour-là à 15:00. Environ 136 h 45 de temas.
+> **Le rattrapage** (`plan.py` : `MIN_TEMA` 105, `MIN_COURT` 75, `CARTES_TEMA` 40, `CARTES_COURT` 20) : 16 jours en
+>   décembre, 4 en janvier -- 3 temas le mercredi 16 (« jour 1 sur 16 »), 14 le samedi 19, 26 le mardi 22, 32 le
+>   mercredi 23, 39 le vendredi 25, 52 le lundi 28, 63 le jeudi 31 ; puis 64 le mercredi 13 janvier au soir, 70 le jeudi
+>   14, 76 le vendredi 15, les 81 le samedi 16. À 17:15 : le dernier bloc d'étude d'un jour dit « la fin demain matin »
+>   (il disait « la fin au bloc suivant »).
+> **Le calendrier heure par heure** (une page neuve : `calendrier-examens.html` et `calendrier-examens.json`, générés par
+>   `outils/calendrier/gen_calendrier.py` depuis les semaines de la Batcave et `plan.py` ; le générateur s'arrête si une
+>   heure du plan manque dans la Batcave ou si un cours n'y tombe pas à l'heure de l'agenda) : du mercredi 16 décembre
+>   au mercredi 20 janvier, chaque jour bloc par bloc, chaque tema découpé (survol, partie par partie, cartes,
+>   vérification), les examens, les six semaines et une frise par matière. Publié sans salle ajoutée, comme il l'a
+>   demandé.
+> **La Batcave** (v264) : `RATTRAPAGE_TEMAS` régénéré, le protocole à 1 h 45 et 40 cartes, « le jour du retour » dans
+>   `finRattrapageTexte` ; `GCAL_RECONSTRUCTION_TACHES` à 27 : sa prochaine ouverture repose l'agenda une fois.
+> **L'agenda, à la main** : mercredi 16, les sept blocs d'étude aux nouveaux textes (Anatomía 1.1 à 05:30 et sa fin à
+>   07:20, 1.2 à 08:20, 2.1 I à 10:20 et sa fin à 11:20, 2.1 II à 13:20 et sa suite à 14:00, « la fin demain matin »).
+> **La salle, en attente de sa réponse (rien d'appliqué)** : ma proposition -- pas de salle tant qu'il a de la fièvre, ni
+>   les deux jours d'après ; la salle sur son temps libre, 19:30 → 20:45 : le mardi 22, au Luxembourg le samedi 26 et le
+>   mardi 29 (45 min, prises sur le temps en famille), puis les vendredi 1er, mardi 5, jeudi 7, lundi 11, mercredi 13,
+>   jeudi 14, lundi 18 et mardi 19 janvier (11 séances, aucune date ne bouge) ; le JJB arrêté jusqu'au 20 janvier, ses
+>   créneaux des 4, 6, 8, 13 et 15 à la révision (10 h de plus, dont 2 h le matin de l'examen de Biología, ce qui règle
+>   aussi le JJB d'avant l'examen du 13). Déconseillé : la salle aussi les samedi 19, dimanche 20 et mercredi 23 au soir
+>   (3 h 45 de révision en moins, Biología finie le vendredi 1er).
+> **Ses objectifs jusqu'à la fin du S2** (notés pour après le 20 janvier ; « secondaire » d'ici là) : parler espagnol
+>   couramment ; revoir les cours du S1 en les approfondissant, et pareil pour le S2 ; des bases en néerlandais ; lancer
+>   son business d'achat-revente de voitures, avec une entreprise luxembourgeoise.
+> **Pages** : « Ma journée » et « Ta semaine » (les semaines du 14, du 21, du 28 décembre et du 11 janvier réextraites,
+>   l'en-tête à 1 h 45 et 40 cartes), la semaine type, le plan (machine : 40 cartes, les dates, ≈ 136 h 45, les jalons),
+>   la prise en main ; le LISEZMOI.
+
 > ### Mardi 15 décembre, 16:38 — « fais moi juste le meilleur plan possible »
 > **Ses mots** : « fais moi juste le meilleur plan possible » (après ma réponse de 16:25, qui proposait encore « 1 h par
 >   tema, fini le samedi 26, moins dans le détail »).

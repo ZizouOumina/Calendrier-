@@ -185,6 +185,17 @@ et 25 cartes ne bougent pas. Le plan : Anatomía finie le lundi 21 vers 13:40 (1
 puis Documentación du mercredi 13 au soir au jeudi 14 (17:40) et Antropología jusqu'au samedi 16 (08:50), 18 temas en
 trois jours et demi. Tout en décembre dans cet ordre : le mercredi 30 (Antropología 10) ; à 1 h 15 et 20 cartes, le mardi
 29 ; à 1 h et 15 cartes, le samedi 26.
+
+15 décembre, 16:59 et 17:05 (« je pense meme que 25 cartes par tema cest pas assez, il m'en faut plus pour que ca soit
+parfait », puis « tu penses queje devrais me limiter a 25 cartes par tema ou quoi ») : pas de limite à 25 -- une carte par
+détail qui peut tomber au QCM, 40 environ pour un cours de 100 diapos (CARTES_TEMA ; 20 en Antropología, CARTES_COURT).
+Le tema passe à 1 h 45 (MIN_TEMA : survol 5, partie par partie 50, cartes 40, vérification 10 ; Antropología 1 h 15), et
+Anki grossit d'autant les jours suivants (jusqu'à 2 h 50 les 30 et 31 décembre, environ 200 nouvelles cartes et 500
+révisions). Le plan : Anatomía finie le mercredi 23 vers 10:45 (15 jours avant son examen), Epidemiología le lundi 28 vers
+11:25 (14 jours), Biología le jeudi 31 vers 18:45, le jour du retour (13 jours) ; Documentación du mercredi 13 au soir au
+vendredi 15 (08:55) et Antropología jusqu'au samedi 16 (18:15). Essayés : 35 cartes et 1 h 40, Biología le mercredi 30 ;
+45 et 1 h 50, le vendredi 1er janvier ; 50 et 2 h, le samedi 2. 17:15 : le dernier bloc d'étude d'un jour dit « la fin
+demain matin » (il disait « la fin au bloc suivant », qui est le lendemain).
 """
 import copy, datetime, json, os, sys
 
@@ -219,17 +230,22 @@ EP = {'1': 'Concepto de salud y determinantes', '2': 'Demografía estática', '3
       '21': 'Enfermedades cardiovasculares y neurodegenerativas'}
 AT = {'1': 'Introducción a la Antropología', '2': 'Los modelos asistenciales', '3': 'La ética profesional', '4': 'Paleodontología y paleopatologías',
       '5': 'La Antigüedad', '6': 'La Edad Media', '7': 'El Renacimiento', '8': 'El siglo XVIII', '9': 'El siglo XIX', '10': 'El siglo XX'}
-MIN_TEMA, MIN_COURT = 90, 60   # 15 décembre, 14:20 (« je veux aller dans le détail de chaque cours, je veux pas viser le 5, je peux
+MIN_TEMA, MIN_COURT = 105, 75  # 15 décembre, 16:59 et 17:05 (« je pense meme que 25 cartes par tema cest pas assez, il m'en faut
+                               # plus pour que ca soit parfait », « tu penses queje devrais me limiter a 25 cartes par tema ou quoi ») :
+                               # une carte par détail qui peut tomber, 40 environ pour un cours de 100 diapositives -- 1 h 45 par tema
+                               # (survol 5, lecture 50, cartes 40, vérification 10), 1 h 15 et 20 cartes en Antropología. Avant :
+                               # 15 décembre, 14:20 (« je veux aller dans le détail de chaque cours, je veux pas viser le 5, je peux
                                # pas prendre le risque d'avoir une mauvaise note ») : 1 h 30 par tema et une carte par détail qui peut
                                # tomber (25 environ), 1 h et 15 cartes en Antropología -- gardés à 15:41 (« pas le 30 ») : l'ordre des
                                # examens et janvier pour Documentación et Antropología, plutôt que moins de détail (de 13:20 à 14:20 : 60 et 40, 15 et 10 cartes, fini le samedi 26 ; du 13 décembre, 07:20,
                                # au 15 : 75 min et 20 cartes ; de 04:43 à 07:20 : 90 et 45, 20 à 30 cartes ; du 9 au 13 décembre : 75 et
                                # 35 ; avant le 9 décembre, 90 et 40)
-CARTES_TEMA, CARTES_COURT = 25, 15   # les cartes écrites par tema -- elles font le temps d'Anki des jours suivants (15 et 10 le 15 décembre de 13:20 à 14:20 ; 20 et 10 du 13 au 15 décembre ; 25 et 12 de 04:43 à 07:20)
+CARTES_TEMA, CARTES_COURT = 40, 20   # les cartes écrites par tema -- elles font le temps d'Anki des jours suivants (25 et 15 le 15 décembre de 14:20 à 16:59 ; 15 et 10 le 15 décembre de 13:20 à 14:20 ; 20 et 10 du 13 au 15 décembre ; 25 et 12 de 04:43 à 07:20)
+def duree(m): return '%d h %02d' % (m // 60, m % 60) if m % 60 else '%d h' % (m // 60)   # 15 décembre, 16:59 : « 1 h 45 », lu dans MIN_TEMA
 def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').replace(' b', ' (epitelial)'), 'det': AN[k], 'min': MIN_TEMA, 'tema': True}
 def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': MIN_TEMA, 'tema': True}
 def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': MIN_TEMA, 'tema': True}
-def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', en 1 h', 'min': MIN_COURT, 'tema': True}   # 15 décembre, 14:20 : « dans le détail » -- plus de « version courte » (40 min avant)
+def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', en ' + duree(MIN_COURT), 'min': MIN_COURT, 'tema': True}   # 15 décembre, 14:20 : « dans le détail » -- plus de « version courte » (40 min avant)
 # 14 décembre, 10:01 (« tu as pas compté doccu », « dépêche-toi de me faire un plan final ») : Documentación entre au plan,
 # 8 temas -- de vrais cours (des PowerPoint en 4 parties, pas des résumés comme Antropología) : 1 h 15 et 20 cartes
 DO = {'1': 'Fuentes de información, primarias y secundarias', '2': 'Bases de datos en Ciencias de la Salud',
@@ -249,12 +265,12 @@ def charge_anki(nouvelles):
     rev = round(1.15 * sum(nouvelles[k - r] for r in RETOURS if k - r >= 0))
     sec = nouvelles[k] * 25 + rev * 10
     return (max(15, -(-sec // 300) * 5) if sec else 0), nouvelles[k], rev
-ANKI_REGLAGES = '2026-12-17'   # le premier matin d'Anki : les limites du paquet, une fois pour toutes (le jeudi 17 : le mercredi 16, premier jour du plan, n'a pas d'Anki ; avant, le mercredi 16, le mardi 15)
+ANKI_REGLAGES = '2026-12-17'   # le premier matin d'Anki : les limites du paquet, une fois pour toutes (15 décembre, 16:59 : jusqu'à 240 nouvelles cartes un jour de 6 temas -- les nouvelles à 9999 aussi, plus à 200) (le jeudi 17 : le mercredi 16, premier jour du plan, n'a pas d'Anki ; avant, le mercredi 16, le mardi 15)
 def ANKI(minutes=15, nouv=0, rev=0, iso=None):
     parts = (['%d nouvelles cartes' % nouv] if nouv else []) + (['%d révisions' % rev] if rev else [])
     det = 'environ ' + ' et '.join(parts) if parts else 'les cartes des jours d’avant'
     if iso == ANKI_REGLAGES:
-        det += ' (avant de commencer, une fois pour toutes : dans les options du paquet, « Nouvelles cartes/jour » à 200 et « Révisions maximales/jour » à 9999, pour qu’Anki ne te cache aucune carte)'
+        det += ' (avant de commencer, une fois pour toutes : dans les options du paquet, « Nouvelles cartes/jour » et « Révisions maximales/jour » à 9999, pour qu’Anki ne te cache aucune carte)'
     return x('Anki', det, minutes)
 
 # Ce que les échéances demandent, au jour dit (cronogramas de le-semestre.html et ses échéances saisies dans la Batcave)
@@ -265,7 +281,7 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-16': 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h 30 par tema, dans le détail — une carte par détail qui peut tomber, 25 environ. Anatomía d’abord, en entier : son examen est le premier. Plus de boutique jusqu’au dernier examen : tous tes blocs sont de la révision. À 12:20, le batch d’hier soir, puis ton déjeuner.',   # 15 décembre, 13:03, 13:20, 14:20 puis 15:41 : la fièvre, « avant le 26 max », « je veux aller dans le détail de chaque cours » et « pas de boutique jusque apres les exmanes », puis « pas le 30 » (l'ordre des examens)
+ '2026-12-16': 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à ' + duree(MIN_TEMA) + ' par tema, dans le détail — une carte par détail qui peut tomber, %d environ. Anatomía d’abord, en entier : son examen est le premier. Plus de boutique jusqu’au dernier examen : tous tes blocs sont de la révision. À 12:20, le batch d’hier soir, puis ton déjeuner.' % CARTES_TEMA,   # 15 décembre, 13:03, 13:20, 14:20, 15:41 puis 16:59 (40 cartes, 1 h 45) : la fièvre, « avant le 26 max », « je veux aller dans le détail de chaque cours » et « pas de boutique jusque apres les exmanes », puis « pas le 30 » (l'ordre des examens)
  # avant, à 14:20 : la même, sans « Anatomía d’abord, en entier : son examen est le premier. »
  # avant, à 13:20 : 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h par tema et 15 cartes. À 12:20, le batch d’hier soir, puis ton déjeuner.'
  # avant, le 15 : 'Le rattrapage commence à 13:00, avec Anatomía 1.1 ; le reste de ta journée ne bouge pas.' -- 15 décembre, 12:18 : levé à 12:18 (avant : « Le rattrapage repart ce matin avec Anatomía 1.1 : les temas d’hier sont dans ta journée. » -- 14 décembre, vers 18:05 : rien de fait le lundi 14 ; avant, le 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. »)
@@ -420,7 +436,8 @@ def entrees(plan, finis, paliers):
     def horizon(iso):
         if iso < JANVIER:
             t = ' Tous tes blocs d’étude comptent, dans l’ordre des examens : ' + ', '.join('%s jusqu’au %s' % (m, jour_fr(fin_mat[m])) for m in mats_dec)
-            t += ', au Luxembourg' if dec[-1] > '2026-12-24' else ', avant le Luxembourg'
+            # 15 décembre, 16:59 : 40 cartes -- Biología finit le jeudi 31, le jour du retour (l'avion à 05:45, Biología 14 à la maison)
+            t += ', le jour du retour' if dec[-1] == '2026-12-31' else ', au Luxembourg' if dec[-1] > '2026-12-24' else ', avant le Luxembourg'
             return t + ((' ; %s, du %s au %s janvier, après l’examen de Biología.' % (et(mats_jan), jour_fr(jan[0]), jour_fr(jan[-1]))) if jan else '.')
         return ' %s, dans l’ordre de leurs examens (le lundi 18 et le mercredi 20) : fini le %s, puis la révision.' % (' puis '.join(mats_jan), jour_fr(jan[-1]))
     def jalons(iso):
@@ -433,7 +450,7 @@ def entrees(plan, finis, paliers):
             ph.append('Ensuite, jusqu’à l’examen de Biología (le mercredi 13 janvier), la révision des examens : tes blocs reprennent leurs consignes (examens blancs, annales, réexplications).')   # la fenêtre de janvier est déjà dans la première phrase
         if jan and iso == jan[0]:
             ph.insert(0, ('L’examen de Biología est fait : ce soir, Documentación commence.' if iso == EXAMENS['Biología'] else 'Hier, l’examen de Biología.')
-                      + ' Comme en décembre : 1 h 30 par tema et une carte par détail qui peut tomber, 25 environ (1 h et 15 cartes en Antropología).')
+                      + ' Comme en décembre : %s par tema et une carte par détail qui peut tomber, %d environ (%s et %d cartes en Antropología).' % (duree(MIN_TEMA), CARTES_TEMA, duree(MIN_COURT), CARTES_COURT))   # 15 décembre, 16:59 : lus dans les constantes
         return ph
     for iso in jours:
         ph_ = jan if iso >= JANVIER else dec
@@ -451,12 +468,14 @@ def entrees(plan, finis, paliers):
             # 13 décembre, 05:45 : Anki coupé en deux blocs (1 h 50 le lundi 21) disait deux fois « environ 137 nouvelles cartes et
             # 300 révisions » -- comme s'il fallait les faire deux fois. Le second morceau dit « la fin d'Anki », là où il s'est arrêté.
             if s['nom'] == 'Anki':
-                if s['fin_de']: return plage + ' : la ' + ('suite' if s['suite'] else 'fin') + ' d’Anki, là où tu t’es arrêté' + (' (la fin au bloc suivant)' if s['suite'] else '') + '.'
-                return plage + ' : Anki, ' + s['det'] + '.' + ((' À ' + hm(s['a']) + ', arrête-toi où tu en es : la fin au bloc suivant.') if s['suite'] else '')
+                if s['fin_de']: return plage + ' : la ' + ('suite' if s['suite'] else 'fin') + ' d’Anki, là où tu t’es arrêté' + ((' (la fin au bloc suivant)' if bi_ < len(labs) - 1 else ' (la fin demain matin)') if s['suite'] else '') + '.'
+                return plage + ' : Anki, ' + s['det'] + '.' + ((' À ' + hm(s['a']) + ', arrête-toi où tu en es : la fin ' + ('au bloc suivant.' if bi_ < len(labs) - 1 else 'demain matin.')) if s['suite'] else '')
             if s.get('bonus'):
                 if s['fin_de']: return plage + ' : ' + ('la suite ' if s['suite'] else 'la fin ') + de(s['nom']) + '.'
                 return plage + ' : ' + s['nom'] + ' · ' + s['det'] + (' (à continuer)' if s['suite'] else '') + '.'
-            if s['fin_de'] and s['suite']: return plage + ' : la suite ' + de(s['nom']) + ((' (la fin tout de suite, en bonus : c’est pour aujourd’hui).' if s.get('jour') else ' (la fin demain matin, ou tout de suite en bonus).') if s is dernier else ' (la fin au bloc suivant).')
+            # 15 décembre, 17:15 : le dernier bloc d'étude du jour disait « (la fin au bloc suivant) » -- le bloc suivant est
+            # demain matin (mercredi 16, Lire 14:00 → 14:50, la suite d'Anatomía 2.1 II) ; il le dit, comme « la suite demain matin »
+            if s['fin_de'] and s['suite']: return plage + ' : la suite ' + de(s['nom']) + ((' (la fin tout de suite, en bonus : c’est pour aujourd’hui).' if s.get('jour') else ' (la fin demain matin, ou tout de suite en bonus).') if s is dernier else (' (la fin au bloc suivant).' if bi_ < len(labs) - 1 else ' (la fin demain matin).'))
             if s['fin_de']: return plage + ' : la fin ' + de(s['nom']) + '.'
             suite = ''
             if s['suite']:

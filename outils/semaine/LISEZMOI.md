@@ -121,6 +121,17 @@ python3 outils/semaine/build_guide.py
   `build_guide.py` aussi (`dates_rattrapage`, `jalons_rattrapage` : chaque en-tête de semaine dit quelle matière est
   rattrapée quel jour). L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 26). Semaines du 14, du 21, du 28
   décembre et du 11 janvier réextraites.
+- Depuis le 15 décembre, 16:59 (« je pense meme que 25 cartes par tema cest pas assez », puis à 17:05 « tu penses queje
+  devrais me limiter a 25 cartes par tema ou quoi ») : une carte par détail qui peut tomber, 40 environ pour un cours de
+  100 diapos, et 1 h 45 par tema (survol 5, partie par partie 50, cartes 40, vérification 10 ; Antropología 1 h 15 et
+  20 cartes) -- `MIN_TEMA`, `CARTES_TEMA` dans `plan.py`, `RATTRAPAGE_PROTOCOLE` dans la Batcave. Anatomía finie le
+  mercredi 23 vers 10:45, Epidemiología le lundi 28 vers 11:25, Biología le jeudi 31 vers 18:45, le jour du retour
+  (`finRattrapageTexte` et `fin_rattrapage_texte` le disent) ; Documentación jusqu'au vendredi 15 janvier, Antropología
+  jusqu'au samedi 16. Le dernier bloc d'étude d'un jour dit « la fin demain matin » (17:15). L'agenda repart une fois
+  (`GCAL_RECONSTRUCTION_TACHES` à 27) ; celui du mercredi 16 a été mis à la main. Les six semaines réextraites. Une page
+  nouvelle, le calendrier heure par heure (`calendrier-examens.html`, écrit par `outils/calendrier/gen_calendrier.py`
+  depuis ces semaines et `plan.py`) : chaque jour du 16 décembre au 20 janvier, chaque tema à son heure et l'étape du
+  protocole qu'il couvre, les cours de la fac (relevé de l'agenda) et les examens. À relancer après chaque réextraction.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

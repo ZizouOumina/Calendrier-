@@ -1,0 +1,425 @@
+<title>Calendrier heure par heure</title>
+<meta name="claude:search" content="Un calendrier d'étude heure par heure jusqu'aux examens : pour chaque jour, chaque bloc à son heure, le tema à travailler, l'étape du protocole (survol, lecture, cartes, vérification), les cours, les repas et les examens. On choisit un jour dans une grille de six semaines ou avec les flèches ; la journée s'affiche comme un agenda papier, l'heure en marge, une couleur par matière. Planning de révisions, emploi du temps, agenda d'examens.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* Le calendrier des examens : la palette de la Batcave (« ardoise et laiton »), une couleur par matière.
+     Les jours viennent de calendrier-examens.json (outils/calendrier/gen_calendrier.py), rien n'est écrit à la main. */
+  :root{
+    color-scheme:dark;
+    --bg:#191b1e; --surface:#212428; --raised:#2a2e33; --line:#2d3137; --line-fort:#3a4048;
+    --ink:#ede7da; --dim:#b3ac9e; --faint:#a8a192; --laiton:#d9a84e; --laiton-fond:rgba(217,168,78,.14);
+    --ana:#f07a6a; --epi:#64b5e8; --bio:#7bc77e; --doc:#ef8fc4; --antro:#b39cf2; --anki:#9fb0bf; --sur:#16181b;
+    --f-titre:"Rajdhani","Barlow Semi Condensed","Arial Narrow",sans-serif;
+    --f-texte:"Barlow","Segoe UI",system-ui,sans-serif;
+    --f-heure:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      color-scheme:light;
+      --bg:#ece9e2; --surface:#ffffff; --raised:#f5f3ee; --line:#e2ded5; --line-fort:#cfc9bd;
+      --ink:#1f1d19; --dim:#57534b; --faint:#625d54; --laiton:#8a5f12; --laiton-fond:rgba(138,95,18,.10);
+      --ana:#b33a2c; --epi:#1d6aa0; --bio:#2c7d3e; --doc:#a73c7a; --antro:#6343aa; --anki:#4f5f6e; --sur:#ffffff;
+    }
+  }
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --bg:#ece9e2; --surface:#ffffff; --raised:#f5f3ee; --line:#e2ded5; --line-fort:#cfc9bd;
+    --ink:#1f1d19; --dim:#57534b; --faint:#625d54; --laiton:#8a5f12; --laiton-fond:rgba(138,95,18,.10);
+    --ana:#b33a2c; --epi:#1d6aa0; --bio:#2c7d3e; --doc:#a73c7a; --antro:#6343aa; --anki:#4f5f6e; --sur:#ffffff;
+  }
+  *{box-sizing:border-box; min-width:0}
+  html{scroll-padding-top:8.5rem}
+  body{background:var(--bg); color:var(--ink); font:16px/1.5 var(--f-texte); margin:0; overflow-x:clip;
+       padding-left:max(5vw,16px,env(safe-area-inset-left,0px)); padding-right:max(5vw,16px,env(safe-area-inset-right,0px));}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+  .col{max-width:46rem; margin:0 auto}
+  h1,h2,h3{font-family:var(--f-titre); font-weight:700; margin:0; line-height:1.05; text-wrap:balance}
+  h1{font-size:clamp(2.1rem,6vw,3.1rem)}
+  h2{font-size:1.75rem}
+  h3{font-size:1.3rem}
+  .m-ana{--m:var(--ana)} .m-epi{--m:var(--epi)} .m-bio{--m:var(--bio)} .m-doc{--m:var(--doc)} .m-antro{--m:var(--antro)} .m-anki{--m:var(--anki)}
+  button{font:inherit; color:inherit; cursor:pointer}
+  button:focus-visible, a:focus-visible, summary:focus-visible{outline:2px solid var(--laiton); outline-offset:2px}
+
+  /* en-tête */
+  header{padding-block:28px 18px; display:grid; gap:12px}
+  .sous{color:var(--dim); margin:0; font-size:1.05rem; max-width:60ch}
+  .examens{list-style:none; margin:4px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr)); gap:8px}
+  .examens li{background:var(--surface); border:1px solid var(--line-fort); border-top:3px solid var(--m); border-radius:10px; padding:8px 10px; display:grid; gap:1px}
+  .examens b{font:700 1.05rem/1.15 var(--f-titre)}
+  .examens span{color:var(--dim); font-size:.86rem}
+  .examens .j{font:600 .95rem/1.2 var(--f-heure); color:var(--m)}
+  .examens li.fait{opacity:.55}
+
+  /* la barre des jours, collée en haut */
+  .barre{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding-block:8px 0; border-bottom:1px solid var(--line)}
+  .barre .col{display:grid; gap:6px}
+  .nav{display:grid; grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; gap:8px; align-items:center}
+  .nav button{height:2.75rem; border-radius:10px; border:1px solid var(--line-fort); background:var(--surface); font:700 1.4rem/1 var(--f-titre)}
+  .nav button:disabled{opacity:.35; cursor:default}
+  .nav .quand{text-align:center; display:grid; line-height:1.15}
+  .nav .quand b{font:700 1.35rem/1.1 var(--f-titre)}
+  .nav .quand span{font-size:.86rem; color:var(--dim)}
+  .jours{display:flex; gap:4px; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; scroll-snap-type:x proximity}
+  .jours button{flex:none; width:3.1rem; min-height:3.4rem; border-radius:9px; border:1px solid transparent; background:transparent; display:grid; justify-items:center; align-content:center; gap:1px; padding:4px 0; scroll-snap-align:center; color:var(--dim)}
+  .jours button .d{font-size:.8rem}
+  .jours button .n{font:700 1.25rem/1 var(--f-titre); color:var(--ink)}
+  .jours button .pts{display:flex; gap:2px; height:6px}
+  .jours button .pts i{width:6px; height:6px; border-radius:50%; background:var(--m)}
+  .jours button .pts i.ex{border-radius:1px; transform:rotate(45deg) scale(.9)}
+  .jours button[aria-current="true"]{background:var(--laiton-fond); border-color:var(--laiton); color:var(--ink)}
+  .jours button.auj .d{color:var(--laiton); font-weight:700}
+
+  /* la journée */
+  main{padding-block:18px 8px}
+  .jour{display:grid; gap:14px}
+  .jour-tete{display:grid; gap:10px}
+  .puces{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
+  .puces li{font-size:.9rem; padding:3px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--line-fort); color:var(--dim)}
+  .puces li b{color:var(--ink); font-weight:600}
+  .puces li.lux{border-color:var(--laiton); color:var(--ink)}
+  .exam-jour{border-radius:12px; padding:14px 16px; background:var(--m); color:var(--sur); display:grid; gap:2px}
+  .exam-jour b{font:700 1.6rem/1.1 var(--f-titre)}
+  .note{margin:0; padding:10px 12px; border-left:3px solid var(--laiton); background:var(--surface); border-radius:0 10px 10px 0; color:var(--ink); max-width:68ch}
+  .finis{margin:0; color:var(--dim); font-size:.95rem}
+  .finis span{color:var(--m); font-weight:600; white-space:nowrap}
+  .filtre{justify-self:start; display:inline-flex; gap:8px; align-items:center; font-size:.92rem; color:var(--dim); background:var(--surface); border:1px solid var(--line-fort); border-radius:10px; padding:8px 12px; min-height:44px}
+  .filtre[aria-pressed="true"]{border-color:var(--laiton); color:var(--ink)}
+
+  ol.fil{list-style:none; margin:0; padding:0}
+  ol.fil > li{display:grid; grid-template-columns:3.7rem minmax(0,1fr); gap:12px; padding:9px 0; border-bottom:1px solid var(--line); scroll-margin-top:9rem}
+  ol.fil > li:last-child{border-bottom:none}
+  .h{font:500 .95rem/1.35 var(--f-heure); font-variant-numeric:tabular-nums; padding-top:2px}
+  .h small{display:block; font-size:.8rem; color:var(--faint); font-weight:400}
+  .quoi{display:grid; gap:4px}
+  .quoi > b{font-weight:600; font-size:1.02rem}
+  .ag{font-size:.8rem; color:var(--faint)}
+  .vie .quoi summary{cursor:pointer; color:var(--dim); list-style:none; display:flex; gap:8px; align-items:baseline}
+  .vie .quoi summary::-webkit-details-marker{display:none}
+  .vie .quoi summary::after{content:"+"; color:var(--faint); font-family:var(--f-heure); font-size:.85rem}
+  .vie .quoi details[open] summary::after{content:"–"}
+  .vie .h{color:var(--dim)}
+  .quoi p{margin:2px 0 0; color:var(--dim); font-size:.94rem; max-width:64ch}
+  li.etude .quoi{border-left:3px solid var(--m,var(--laiton)); padding-left:11px}
+  li.etude .quoi > b{color:var(--ink)}
+  ul.segs{list-style:none; margin:2px 0 0; padding:0; display:grid; gap:6px}
+  ul.segs li{display:grid; gap:2px; padding:8px 10px; border-radius:9px; background:var(--surface); border:1px solid var(--line)}
+  ul.segs li.t{border-left:4px solid var(--m)}
+  ul.segs li.marge, ul.segs li.anki{background:transparent}
+  .plage{font:500 .85rem/1.3 var(--f-heure); color:var(--dim); font-variant-numeric:tabular-nums}
+  .tema{font-size:1.02rem}
+  .tema b{color:var(--m); font-weight:700}
+  .tema i{font-style:normal; color:var(--dim)}
+  .etapes{display:flex; flex-wrap:wrap; gap:4px 10px; font-size:.86rem; color:var(--dim)}
+  .etapes span b{font-family:var(--f-heure); font-weight:500; color:var(--ink)}
+  .suite{font-size:.86rem; color:var(--dim)}
+  .suite.ok{color:var(--m); font-weight:600}
+  .cours-l{display:grid; gap:4px; margin:2px 0 0; padding:0; list-style:none}
+  .cours-l li{font-size:.95rem}
+  .cours-l .plage{margin-right:6px}
+  .cours-l b{color:var(--m)}
+  li.exam .quoi{border-left:3px solid var(--m); padding-left:11px}
+  li.exam .quoi > b{font:700 1.35rem/1.1 var(--f-titre); color:var(--m)}
+  li.now{background:var(--laiton-fond); border-radius:10px; margin-inline:-8px; padding-inline:8px}
+  li.now .h::after{content:"en cours"; display:block; font:600 .8rem/1.4 var(--f-texte); color:var(--laiton); margin-top:2px}
+  ul.segs li.now{outline:2px solid var(--laiton); outline-offset:1px}
+  .masque{display:none}
+
+  /* vue d'ensemble */
+  .ensemble{padding-block:34px 10px; display:grid; gap:14px}
+  .ensemble p.aide{margin:0; color:var(--dim); max-width:62ch}
+  .mois{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px}
+  .mois .ent{font-size:.82rem; color:var(--faint); text-align:center; padding-bottom:2px}
+  .mois button, .mois .vide{min-height:5.1rem; border-radius:9px; border:1px solid var(--line); background:var(--surface); display:flex; flex-direction:column; align-items:stretch; gap:3px; padding:5px 4px; text-align:left}
+  .mois .vide{background:transparent; border-style:dashed; opacity:.5}
+  .mois .num{font:700 1.15rem/1 var(--f-titre); padding-left:2px}
+  .mois .num small{font:500 .8rem var(--f-texte); color:var(--faint); margin-left:3px}
+  .mois .tag{font-size:.8rem; line-height:1.25; border-radius:5px; padding:1px 4px; overflow:hidden; white-space:nowrap; text-overflow:clip}
+  .mois .tag.app{background:var(--m); color:var(--sur); font-weight:600}
+  .mois .tag.rev{border:1px solid var(--m); color:var(--m)}
+  .mois .tag.ex{background:var(--ink); color:var(--bg); font-weight:700}
+  .mois button.lux{border-color:var(--laiton)}
+  .mois button[aria-current="true"]{outline:2px solid var(--laiton); outline-offset:1px}
+  .mois button.auj .num{color:var(--laiton)}
+  .frise{display:grid; gap:12px}
+  .frise .ligne{display:grid; gap:4px}
+  .frise .titre{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 12px; font-size:.95rem}
+  .frise .titre b{color:var(--m)}
+  .frise .titre span{color:var(--dim)}
+  .frise .cases{display:grid; grid-template-columns:repeat(36,minmax(0,1fr)); gap:1px; height:18px}
+  .frise .cases i{border-radius:2px; background:var(--line)}
+  .frise .cases i.app{background:var(--m)}
+  .frise .cases i.rev{background:color-mix(in srgb, var(--m) 35%, transparent)}
+  .frise .cases i.ex{background:var(--ink)}
+  .frise .axe{display:flex; justify-content:space-between; font-size:.8rem; color:var(--faint)}
+
+  .proto{padding-block:30px 10px; display:grid; gap:12px}
+  .etapes-bar{display:flex; border-radius:10px; overflow:hidden; border:1px solid var(--line-fort)}
+  .etapes-bar div{padding:8px 8px; background:var(--surface); border-right:1px solid var(--line-fort); display:grid; gap:1px; min-width:0}
+  .etapes-bar div:last-child{border-right:none}
+  .etapes-bar b{font:700 1.05rem/1.1 var(--f-titre)}
+  .etapes-bar span{font:500 .85rem/1.2 var(--f-heure); color:var(--dim)}
+  .proto ul{margin:0; padding-left:1.2rem; display:grid; gap:6px; color:var(--dim); max-width:66ch}
+  .proto ul b{color:var(--ink); font-weight:600}
+  footer{padding-block:26px 40px; color:var(--faint); font-size:.88rem}
+  footer p{margin:0; max-width:66ch}
+  @media (max-width:520px){
+    ol.fil > li{grid-template-columns:3.2rem minmax(0,1fr); gap:10px}
+    .mois button, .mois .vide{min-height:4.6rem; padding:4px 3px}
+    .etapes-bar b{font-size:.95rem}
+  }
+  @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto !important} }
+</style>
+<script id="meta" type="application/json">{"tema":105,"cartes":40,"court":75,"cartesCourt":20,"phases":[["survol",5],["lecture ★",50],["cartes",40],["vérification",10]],"phasesCourt":[["survol",5],["lecture ★",40],["cartes",20],["vérification",10]],"temas":{"ana":28,"epi":21,"bio":14,"doc":8,"antro":10},"heures":{"ana":2940,"epi":2205,"bio":1470,"doc":840,"antro":750},"releve":"2026-12-15"}</script><!-- </meta-genere> -->
+
+<div class="col">
+  <header>
+    <h1>Calendrier heure par heure</h1>
+    <p class="sous">Du mercredi 16 décembre au mercredi 20 janvier : chaque bloc à son heure, le tema à travailler et l’étape du protocole, jusqu’au dernier examen.</p>
+    <ul class="examens" id="examens" aria-label="Les examens"></ul>
+  </header>
+</div>
+
+<div class="barre">
+  <div class="col">
+    <div class="nav">
+      <button id="prec" aria-label="Jour précédent">‹</button>
+      <div class="quand"><b id="quand-nom">Chargement…</b><span id="quand-sous"></span></div>
+      <button id="suiv" aria-label="Jour suivant">›</button>
+    </div>
+    <div class="jours" id="jours" role="tablist" aria-label="Les jours"></div>
+  </div>
+</div>
+
+<main class="col">
+  <section class="jour" id="jour" aria-live="polite"><p class="sous">Chargement du calendrier…</p></section>
+</main>
+
+<section class="col ensemble" aria-labelledby="t-ens">
+  <h2 id="t-ens">Les six semaines</h2>
+  <p class="aide">Plein : la matière apprise ce jour-là, tema par tema. Contour : sa révision. Inversé : l’examen. Bordure dorée : au Luxembourg. Un jour se touche pour l’ouvrir.</p>
+  <div class="mois" id="mois"></div>
+  <h3>Chaque matière : apprise, puis révisée</h3>
+  <div class="frise" id="frise"></div>
+</section>
+
+<section class="col proto" aria-labelledby="t-proto">
+  <h2 id="t-proto">Un tema, du début à la fin</h2>
+  <div class="etapes-bar" id="etapes-bar"></div>
+  <ul id="proto-l"></ul>
+</section>
+
+<footer class="col">
+  <p id="pied">Tiré de la Batcave et du plan de rattrapage. Si une journée glisse, la Batcave refait le plan, et ce calendrier suit au relevé suivant.</p>
+</footer>
+
+<script>
+{
+  const META = (() => { try { return JSON.parse(document.getElementById('meta').textContent || '{}'); } catch (e) { return {}; } })();
+  const MAT = {ana: 'Anatomía', epi: 'Epidemiología', bio: 'Biología', doc: 'Documentación', antro: 'Antropología'};
+  const COURT = {ana: 'Ana', epi: 'Epi', bio: 'Bio', doc: 'Doc', antro: 'Antro'};
+  const JC = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  const MC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const ETUDE = new Set(['tema', 'rev', 'anki', 'papier', 'clore', 'prep', 'exam', 'cours', 'libre-etude']);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const isoLocal = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const dateDe = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+  const ecart = (a, b) => Math.round((dateDe(b) - dateDe(a)) / 864e5);
+  const mn = h => h ? (+h.slice(0, 2)) * 60 + (+h.slice(3, 5)) : 24 * 60;
+  const court = iso => { const d = dateDe(iso); return JC[d.getDay()] + ' ' + d.getDate() + ' ' + MC[d.getMonth()]; };
+  const $ = id => document.getElementById(id);
+
+  let J = [], idx = 0, seulEtude = false;
+  try { seulEtude = localStorage.getItem('cal-examens-etude') === '1'; } catch (e) {}
+
+  const examens = () => J.filter(j => j.examen).map(j => Object.assign({iso: j.iso}, j.examen));
+
+  function rendreExamens() {
+    const auj = isoLocal(new Date());
+    $('examens').innerHTML = examens().map(e => {
+      const n = ecart(auj, e.iso);
+      const j = n > 1 ? 'J-' + n : n === 1 ? 'demain' : n === 0 ? 'aujourd’hui' : 'fait';
+      return '<li class="m-' + esc(e.m) + (n < 0 ? ' fait' : '') + '"><b>' + esc(e.nom) + '</b><span>' + esc(court(e.iso)) + ' · ' + esc(e.h) + '</span><span class="j">' + esc(j) + '</span></li>';
+    }).join('');
+  }
+
+  function points(j) {
+    const p = j.mats.map(m => '<i class="m-' + esc(m) + '"></i>');
+    if (j.examen) p.push('<i class="ex m-' + esc(j.examen.m) + '"></i>');
+    else if (!j.mats.length) p.push(...j.revs.slice(0, 2).map(m => '<i class="m-' + esc(m) + '" style="opacity:.45"></i>'));
+    return p.join('');
+  }
+
+  function rendreJours() {
+    const auj = isoLocal(new Date());
+    $('jours').innerHTML = J.map((j, i) => {
+      const d = dateDe(j.iso);
+      return '<button role="tab" id="c-' + i + '" data-i="' + i + '" class="' + (j.iso === auj ? 'auj' : '') + '" aria-label="' + esc(j.nom) + '"><span class="d">' + esc(JC[d.getDay()]) + '</span><span class="n">' + d.getDate() + '</span><span class="pts">' + points(j) + '</span></button>';
+    }).join('');
+  }
+
+  function rendreMois() {
+    const auj = isoLocal(new Date());
+    const par = Object.fromEntries(J.map((j, i) => [j.iso, i]));
+    const d0 = dateDe(J[0].iso); d0.setDate(d0.getDate() - ((d0.getDay() + 6) % 7));            // le lundi d'avant
+    const d1 = dateDe(J[J.length - 1].iso); d1.setDate(d1.getDate() + (7 - d1.getDay()) % 7);   // le dimanche d'après
+    let h = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'].map(x => '<div class="ent">' + x + '</div>').join('');
+    for (let d = new Date(d0); d <= d1; d.setDate(d.getDate() + 1)) {
+      const iso = isoLocal(d), i = par[iso];
+      if (i == null) { h += '<div class="vide" aria-hidden="true"><span class="num">' + d.getDate() + '</span></div>'; continue; }
+      const j = J[i];
+      const tags = [];
+      if (j.examen) tags.push('<span class="tag ex">' + esc(COURT[j.examen.m] || 'Examen') + '</span>');
+      j.mats.forEach(m => tags.push('<span class="tag app m-' + esc(m) + '">' + esc(COURT[m]) + '</span>'));
+      if (!j.mats.length) j.revs.slice(0, j.examen ? 1 : 3).forEach(m => tags.push('<span class="tag rev m-' + esc(m) + '">' + esc(COURT[m]) + '</span>'));
+      const mois = d.getDate() === 1 || i === 0 ? '<small>' + esc(MC[d.getMonth()]) + '</small>' : '';
+      h += '<button data-i="' + i + '" class="' + (j.lux ? 'lux ' : '') + (iso === auj ? 'auj' : '') + '" aria-label="' + esc(j.nom) + '"><span class="num">' + d.getDate() + mois + '</span>' + tags.join('') + '</button>';
+    }
+    $('mois').innerHTML = h;
+  }
+
+  function rendreFrise() {
+    const n = J.length;
+    const lignes = Object.keys(MAT).map(m => {
+      const app = J.map(j => j.mats.includes(m)), rev = J.map(j => j.revs.includes(m));
+      const ex = J.findIndex(j => j.examen && j.examen.m === m);
+      const fin = app.lastIndexOf(true), deb = app.indexOf(true);
+      if (deb < 0) return '';
+      const cases = J.map((j, i) => '<i class="' + (i === ex ? 'ex' : app[i] ? 'app' : rev[i] ? 'rev' : '') + '" title="' + esc(court(j.iso)) + '"></i>').join('');
+      const marge = ex >= 0 ? ecart(J[fin].iso, J[ex].iso) : null;
+      const nT = (META.temas || {})[m];
+      return '<div class="ligne m-' + m + '"><div class="titre"><span><b>' + esc(MAT[m]) + '</b>' + (nT ? ' · ' + nT + ' temas' : '') + '</span><span>apprise du ' + esc(court(J[deb].iso)) + ' au ' + esc(court(J[fin].iso)) + (marge != null ? ' · examen ' + esc(court(J[ex].iso)) + ', ' + marge + ' jours après' : '') + '</span></div><div class="cases" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + cases + '</div></div>';
+    }).join('');
+    $('frise').innerHTML = lignes + '<div class="axe"><span>' + esc(court(J[0].iso)) + '</span><span>' + esc(court(J[n - 1].iso)) + '</span></div>';
+  }
+
+  function rendreProtocole() {
+    const ph = META.phases || [], tot = META.tema || 0;
+    if (!ph.length) return;
+    $('etapes-bar').innerHTML = ph.map(([nom, m]) => '<div style="flex:' + m + ' 1 0"><b>' + esc(nom) + '</b><span>' + m + ' min</span></div>').join('');
+    const h = m => Math.floor(m / 60) + ' h ' + pad(m % 60);
+    $('proto-l').innerHTML = [
+      '<b>' + h(tot) + ' par tema</b>, dans le détail. Chaque morceau de la journée dit l’étape où tu en es : le survol, la lecture partie par partie (une ★ dans la marge à chaque détail qui peut tomber au QCM), les cartes, puis la vérification.',
+      '<b>Une carte par ★, ' + (META.cartes || '') + ' environ</b> pour un cours de 100 diapos, plus s’il en demande plus : une définition, un chiffre, une liste en texte à trous (3 trous = 3 cartes), une cause et son effet, une différence, une exception. Une idée par carte, en espagnol.',
+      '<b>Antropología : ' + h(META.court || 0) + ', ' + (META.cartesCourt || '') + ' cartes.</b>',
+      'La vérification : « vérifie mes cartes » avec le PDF du cours, puis « liste les points [examen] sans carte » ; tu écris celles qui manquent. Tema fini : « fait » dans Notion.',
+      '<b>Au QCM à points négatifs</b> (−1/3 pour une fausse sur 4 propositions) : réponds dès que tu peux éliminer une proposition ; sinon, laisse vide.'
+    ].map(x => '<li>' + x + '</li>').join('');
+  }
+
+  function segment(s) {
+    const pl = '<span class="plage">' + esc(s.de) + ' → ' + esc(s.a) + '</span>';
+    if (s.k === 'marge') return '<li class="marge" data-de="' + esc(s.de) + '" data-a="' + esc(s.a) + '">' + pl + '<span class="tema"><i>Marge : ' + esc(s.x) + '</i></span></li>';
+    if (s.k === 'anki') {
+      const t = s.e === 'fin' || s.e === 'milieu' ? 'la fin d’Anki, là où tu t’es arrêté' : 'Anki : ' + s.x;
+      return '<li class="anki m-anki" data-de="' + esc(s.de) + '" data-a="' + esc(s.a) + '">' + pl + '<span class="tema"><b>' + esc(t) + '</b></span>' + (s.q ? '<span class="suite">arrête-toi à ' + esc(s.a) + ' : la suite ' + esc(s.q) + '</span>' : '') + '</li>';
+    }
+    const tot = (META.temas || {})[s.m];
+    const nom = s.e === 'fin' ? '<b>' + esc(s.n) + '</b> <i>· la fin</i>' : s.e === 'milieu' ? '<b>' + esc(s.n) + '</b> <i>· la suite</i>' : '<b>' + esc(s.n) + '</b> <i>· ' + esc(s.x) + '</i>';
+    const et = (s.p || []).map(([n, m]) => '<span>' + esc(n) + ' <b>' + m + '</b></span>').join('');
+    const fin = s.ok ? '<span class="suite ok">Tema fini' + (tot ? ' · ' + s.r + ' sur ' + tot + ' en ' + esc(MAT[s.m]) : '') + '</span>' : s.q ? '<span class="suite">la suite ' + esc(s.q) + '</span>' : '';
+    return '<li class="t m-' + esc(s.m) + '" data-de="' + esc(s.de) + '" data-a="' + esc(s.a) + '">' + pl + '<span class="tema">' + nom + '</span>' + (et ? '<span class="etapes">' + et + '</span>' : '') + fin + '</li>';
+  }
+
+  function bloc(b) {
+    const etude = ETUDE.has(b.k);
+    const m = b.k === 'anki' ? 'anki' : b.m || (b.s && b.s.find(s => s.m) || {}).m || '';
+    const cls = (etude ? 'etude' : 'vie') + (b.k === 'exam' ? ' exam' : '') + (m ? ' m-' + m : '') + (!etude && seulEtude ? ' masque' : '');
+    const h = '<div class="h">' + esc(b.h) + (b.f ? '<small>' + esc(b.f) + '</small>' : '') + '</div>';
+    let q;
+    if (b.k === 'tema') {
+      q = '<span class="ag">Dans l’agenda : ' + esc(b.l) + '</span><ul class="segs">' + b.s.map(segment).join('') + '</ul>';
+    } else if (b.k === 'cours') {
+      q = '<b>' + esc(b.t) + '</b><ul class="cours-l">' + b.cours.map(c => '<li class="m-' + esc(c.m) + '"><span class="plage">' + esc(c.de) + ' → ' + esc(c.a) + '</span><b>' + esc(c.nom) + '</b> · ' + esc(c.salle) + '</li>').join('') + '</ul><p>' + esc(b.c) + '</p>';
+    } else if (etude) {
+      q = '<b>' + esc(b.t) + '</b>' + (b.c ? '<p>' + esc(b.c) + '</p>' : '');
+    } else {
+      q = b.c && b.c !== 'Libre.' ? '<details><summary>' + esc(b.t) + '</summary><p>' + esc(b.c) + '</p></details>' : '<span class="ag" style="font-size:1rem;color:var(--dim)">' + esc(b.t) + '</span>';
+    }
+    return '<li class="' + cls + '" data-de="' + esc(b.h) + '" data-a="' + esc(b.f) + '">' + h + '<div class="quoi">' + q + '</div></li>';
+  }
+
+  function rendreJour() {
+    const j = J[idx];
+    const d = dateDe(j.iso), auj = isoLocal(new Date());
+    const n = ecart(auj, j.iso);
+    $('quand-nom').textContent = j.nom;
+    $('quand-sous').textContent = n === 0 ? 'aujourd’hui' : n === 1 ? 'demain' : n === -1 ? 'hier' : n > 0 ? 'dans ' + n + ' jours' : 'il y a ' + (-n) + ' jours';
+    $('prec').disabled = idx === 0; $('suiv').disabled = idx === J.length - 1;
+    const puces = [];
+    if (j.ratt) puces.push('<li><b>' + esc(j.ratt.t) + '</b>, jour ' + j.ratt.k + ' sur ' + j.ratt.n + '</li>');
+    if (j.etude) puces.push('<li><b>' + esc(j.etude) + '</b> d’étude au minuteur</li>');
+    if (j.ratt) puces.push('<li>' + esc(j.ratt.faits) + '</li>');
+    else if (j.revs.length && !j.examen) puces.push('<li>Révision : ' + j.revs.map(m => esc(MAT[m])).join(', ') + '</li>');
+    if (j.lux) puces.push('<li class="lux">Au Luxembourg</li>');
+    let tete = '';
+    if (j.examen) tete += '<div class="exam-jour m-' + esc(j.examen.m) + '"><span>Examen</span><b>' + esc(j.examen.nom) + '</b><span>' + esc(j.examen.h) + ' → ' + esc(j.examen.f) + '</span></div>';
+    tete += '<ul class="puces">' + puces.join('') + '</ul>';
+    if (j.ratt && j.ratt.note) tete += '<p class="note">' + esc(j.ratt.note) + '</p>';
+    if (j.finis.length) tete += '<p class="finis">Finis aujourd’hui : ' + j.finis.map(f => { const m = Object.keys(MAT).find(k => f.startsWith(MAT[k])); return '<span class="m-' + esc(m || '') + '">' + esc(f) + '</span>'; }).join(' · ') + '</p>';
+    const filtre = '<button class="filtre" id="filtre" aria-pressed="' + seulEtude + '">' + (seulEtude ? 'Afficher toute la journée' : 'Afficher l’étude seulement') + '</button>';
+    $('jour').innerHTML = '<div class="jour-tete">' + tete + filtre + '</div><ol class="fil">' + j.b.map(bloc).join('') + '</ol>';
+    $('filtre').addEventListener('click', () => {
+      seulEtude = !seulEtude;
+      try { localStorage.setItem('cal-examens-etude', seulEtude ? '1' : '0'); } catch (e) {}
+      rendreJour();
+    });
+    document.querySelectorAll('#jours button').forEach(bt => bt.setAttribute('aria-current', String(+bt.dataset.i === idx)));
+    document.querySelectorAll('#mois button').forEach(bt => bt.setAttribute('aria-current', String(+bt.dataset.i === idx)));
+    const c = $('c-' + idx), r = $('jours');
+    if (c && r) r.scrollTo({left: c.offsetLeft - r.clientWidth / 2 + c.clientWidth / 2, behavior: 'auto'});
+    maintenant();
+  }
+
+  function maintenant() {
+    document.querySelectorAll('#jour .now').forEach(e => e.classList.remove('now'));
+    const j = J[idx]; if (!j || j.iso !== isoLocal(new Date())) return;
+    const t = new Date(), m = t.getHours() * 60 + t.getMinutes();
+    document.querySelectorAll('#jour ol.fil > li, #jour ul.segs > li').forEach(li => {
+      if (mn(li.dataset.de) <= m && m < mn(li.dataset.a)) li.classList.add('now');
+    });
+  }
+
+  function aller(i, garderHash) {
+    idx = Math.max(0, Math.min(J.length - 1, i));
+    if (!garderHash) { try { history.replaceState(null, '', '#j-' + J[idx].iso); } catch (e) {} }
+    rendreJour();
+  }
+
+  function depart() {
+    const h = location.hash.replace(/^#/, '');
+    const i = J.findIndex(j => 'j-' + j.iso === h);
+    if (i >= 0) return i;
+    const auj = isoLocal(new Date()), k = J.findIndex(j => j.iso === auj);
+    return k >= 0 ? k : auj < J[0].iso ? 0 : J.length - 1;
+  }
+
+  $('prec').addEventListener('click', () => aller(idx - 1));
+  $('suiv').addEventListener('click', () => aller(idx + 1));
+  $('jours').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) aller(+b.dataset.i); });
+  $('mois').addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]');
+    if (!b) return;
+    aller(+b.dataset.i);
+    document.querySelector('.barre').scrollIntoView({block: 'start'});
+    window.scrollBy(0, -1);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowLeft') aller(idx - 1);
+    if (e.key === 'ArrowRight') aller(idx + 1);
+  });
+  window.addEventListener('hashchange', () => { if (J.length) aller(depart(), true); });
+
+  fetch('calendrier-examens.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+    J = data;
+    rendreExamens(); rendreJours(); rendreMois(); rendreFrise(); rendreProtocole();
+    aller(depart(), !location.hash);
+    setInterval(() => { maintenant(); }, 60000);
+  }).catch(() => {
+    $('jour').innerHTML = '<p class="sous">Le calendrier n’a pas pu se charger. Recharge la page.</p>';
+  });
+}
+</script>
