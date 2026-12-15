@@ -107,6 +107,20 @@ python3 outils/semaine/build_guide.py
   commence le jeudi 31 à 10:00, à la maison, le premier examen blanc d'Anatomía le vendredi 1er janvier à 15:00. Le jour
   du retour garde son bloc de 16:00 (`grilleLuxembourg`). L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 25) ;
   celui du mercredi 16 a été mis à la main. Les six semaines du 14 décembre au 18 janvier réextraites.
+- Depuis le 15 décembre, 15:41 (« non pas le 30 cest trop tard, je ne peux pas finir si tard ») : à 1 h 30 par tema, les
+  81 demandent environ 116 h ; ses blocs d'étude jusqu'au vendredi 25 n'en tiennent qu'environ 80 : tout avant le 26,
+  dans le détail, ne rentre pas sans sécher les cours ni couper Noël. Le rattrapage suit donc l'ordre des examens, une
+  matière après l'autre (`ORDRE` et `a_sa_place` dans `plan.py` : une arrivée se range avec sa matière), et garde 1 h 30
+  et 25 cartes : Anatomía finie le lundi 21 vers 13:40 (à 17 jours de son examen), Epidemiología le vendredi 25 vers
+  18:00, Biología le lundi 28 vers 13:30, au Luxembourg ; la révision commence ce jour-là à 14:00, le premier examen
+  blanc d'Anatomía à 15:00. Documentación et Antropología, les deux derniers examens, passent en janvier (`EN_JANVIER` ;
+  `JANVIER` au mercredi 13, le soir de l'examen de Biología : les blocs à partir de 16:00 seulement, `DES_HEURE`, sans
+  Anki du plan) : Documentación finie le jeudi 14 vers 17:40, Antropología le samedi 16 vers 08:50. Les autres essais :
+  tout en décembre dans cet ordre, le mercredi 30 ; 1 h 15 par tema, le mardi 29 ; 1 h, le samedi 26, moins dans le
+  détail. La Batcave connaît la phase de janvier (`rattrapageJanvier`, `datesRattrapage`, `texteJanvierRattrapage`) ;
+  `build_guide.py` aussi (`dates_rattrapage`, `jalons_rattrapage` : chaque en-tête de semaine dit quelle matière est
+  rattrapée quel jour). L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 26). Semaines du 14, du 21, du 28
+  décembre et du 11 janvier réextraites.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

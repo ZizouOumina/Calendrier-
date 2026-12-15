@@ -8,9 +8,10 @@ commencer le rattrapage samedi ».
 Le plan remplit les blocs d'étude et de projets de la grille RÉELLE (grilles.json, extraite par grilles.mjs avec sa
 sauvegarde), jamais l'espagnol, ni la clôture du cours, ni la préparation d'une veille d'échéance :
   1. ce qu'une échéance datée demande passe ce jour-là (FORCE) ;
-  2. le reste suit la file, dans l'ordre des examens (Anatomía, Epidemiología, Biología, un tema court d'Antropología
-     sur quatre) ;
-  3. un tema donné en cours après le départ entre dans la file le lendemain (ARRIVEES).
+  2. le reste suit la file, dans l'ordre des examens, une matière après l'autre : Anatomía, Epidemiología, Biología en
+     décembre ; Documentación et Antropología en janvier, au lendemain de l'examen de Biología (JANVIER, EN_JANVIER --
+     15 décembre, 15:41 ; avant, les trois premières à tour de rôle, un tema court d'Antropología sur quatre) ;
+  3. un tema donné en cours après le départ entre dans la file le lendemain, à la suite de sa matière (ARRIVEES).
 1 h 30 par tema, 40 min en Antropología ; 15 min d'Anki chaque matin dès le deuxième jour (13 décembre, 04:43 : 1 h 30 et
 45 min, Anki au poids des cartes écrites -- voir plus bas).
 
@@ -171,8 +172,21 @@ bloc d'étude voisin. 1 h 30 par tema et une carte par détail qui peut tomber, 
 Antropología, 1 h et 15 cartes). Le plan : 5 temas le mercredi 16, 20 le samedi 19, 37 le mardi 22, 44 le mercredi 23,
 Anatomía finie le lundi 28 (Anatomía 15), les 81 le mercredi 30 vers 18:40 (Documentación 8, au Luxembourg) -- du jeudi
 31 au premier examen, la révision. Avec 1 h 15 et 20 cartes, le lundi 28 ; avec 1 h 30 et 30 cartes, le vendredi 1er janvier.
+
+15 décembre, 15:41 (« non pas le 30 cest trop tard, je ne peux pas finir si tard ») : à 1 h 30 par tema, les 81 demandent
+environ 116 h, et ses blocs d'étude en ont environ 80 d'ici le vendredi 25 -- sans sécher un cours (« je peux plus me
+permettre de rater des cours ») ni toucher à Noël en famille, tout ne rentre pas avant le 26 dans le détail. Le plan suit
+donc l'ordre des examens, une matière après l'autre (ORDRE, a_sa_place) : Anatomía en entier, puis Epidemiología, puis
+Biología. Documentación et Antropología, les deux derniers examens (18 et 20 janvier), passent au mercredi 13 janvier, le
+soir de celui de Biología (JANVIER, EN_JANVIER ; DES_HEURE : ce jour-là, les blocs d'après l'épreuve seulement) ; entre les
+deux, aucun tema : les blocs gardent la révision d'examen de la Batcave (examens blancs, annales, réexplications). 1 h 30
+et 25 cartes ne bougent pas. Le plan : Anatomía finie le lundi 21 vers 13:40 (17 jours avant son examen ; avant, le lundi
+28), Epidemiología le vendredi 25 vers 18:00, Biología le lundi 28 vers 13:30 -- 63 temas en 13 jours, au Luxembourg ;
+puis Documentación du mercredi 13 au soir au jeudi 14 (17:40) et Antropología jusqu'au samedi 16 (08:50), 18 temas en
+trois jours et demi. Tout en décembre dans cet ordre : le mercredi 30 (Antropología 10) ; à 1 h 15 et 20 cartes, le mardi
+29 ; à 1 h et 15 cartes, le samedi 26.
 """
-import copy, json, os, sys
+import copy, datetime, json, os, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
@@ -207,8 +221,8 @@ AT = {'1': 'Introducción a la Antropología', '2': 'Los modelos asistenciales',
       '5': 'La Antigüedad', '6': 'La Edad Media', '7': 'El Renacimiento', '8': 'El siglo XVIII', '9': 'El siglo XIX', '10': 'El siglo XX'}
 MIN_TEMA, MIN_COURT = 90, 60   # 15 décembre, 14:20 (« je veux aller dans le détail de chaque cours, je veux pas viser le 5, je peux
                                # pas prendre le risque d'avoir une mauvaise note ») : 1 h 30 par tema et une carte par détail qui peut
-                               # tomber (25 environ), 1 h et 15 cartes en Antropología -- fini le mercredi 30 décembre vers 18:40, au
-                               # Luxembourg (de 13:20 à 14:20 : 60 et 40, 15 et 10 cartes, fini le samedi 26 ; du 13 décembre, 07:20,
+                               # tomber (25 environ), 1 h et 15 cartes en Antropología -- gardés à 15:41 (« pas le 30 ») : l'ordre des
+                               # examens et janvier pour Documentación et Antropología, plutôt que moins de détail (de 13:20 à 14:20 : 60 et 40, 15 et 10 cartes, fini le samedi 26 ; du 13 décembre, 07:20,
                                # au 15 : 75 min et 20 cartes ; de 04:43 à 07:20 : 90 et 45, 20 à 30 cartes ; du 9 au 13 décembre : 75 et
                                # 35 ; avant le 9 décembre, 90 et 40)
 CARTES_TEMA, CARTES_COURT = 25, 15   # les cartes écrites par tema -- elles font le temps d'Anki des jours suivants (15 et 10 le 15 décembre de 13:20 à 14:20 ; 20 et 10 du 13 au 15 décembre ; 25 et 12 de 04:43 à 07:20)
@@ -251,21 +265,43 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-16': 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h 30 par tema, dans le détail — une carte par détail qui peut tomber, 25 environ. Plus de boutique jusqu’au dernier examen : tous tes blocs sont de la révision. À 12:20, le batch d’hier soir, puis ton déjeuner.',   # 15 décembre, 13:03, 13:20 puis 14:20 : la fièvre, « avant le 26 max », puis « je veux aller dans le détail de chaque cours » et « pas de boutique jusque apres les exmanes »
+ '2026-12-16': 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h 30 par tema, dans le détail — une carte par détail qui peut tomber, 25 environ. Anatomía d’abord, en entier : son examen est le premier. Plus de boutique jusqu’au dernier examen : tous tes blocs sont de la révision. À 12:20, le batch d’hier soir, puis ton déjeuner.',   # 15 décembre, 13:03, 13:20, 14:20 puis 15:41 : la fièvre, « avant le 26 max », « je veux aller dans le détail de chaque cours » et « pas de boutique jusque apres les exmanes », puis « pas le 30 » (l'ordre des examens)
+ # avant, à 14:20 : la même, sans « Anatomía d’abord, en entier : son examen est le premier. »
  # avant, à 13:20 : 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h par tema et 15 cartes. À 12:20, le batch d’hier soir, puis ton déjeuner.'
  # avant, le 15 : 'Le rattrapage commence à 13:00, avec Anatomía 1.1 ; le reste de ta journée ne bouge pas.' -- 15 décembre, 12:18 : levé à 12:18 (avant : « Le rattrapage repart ce matin avec Anatomía 1.1 : les temas d’hier sont dans ta journée. » -- 14 décembre, vers 18:05 : rien de fait le lundi 14 ; avant, le 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. »)
 }
-# Les temas donnés en cours après le départ : dans la file le lendemain du cours
+# Les temas donnés en cours après le départ : dans la file le lendemain du cours, à la suite de leur matière (a_sa_place)
 ARRIVEES = {
- '2026-12-16': [ep('17'), ep('18'), at('10'), bi('14'), ep('19'), ep('20')],   # 14 décembre, 10:01 : Epidemiología 18 avec eux   # ceux du 10 et du 11 entrent au départ (13 décembre, 15:45 : le plan repartait du lundi 14 ; 14 décembre, vers 18:05 : du mardi 15 ; 15 décembre, 13:03 : du mercredi 16)
- '2026-12-18': [ep('21')] + [do(k) for k in '12345678'],   # 14 décembre, 10:01 : Documentación tout au bout -- son examen (le 18 janvier) est l'avant-dernier
+ '2026-12-16': [ep('17'), ep('18'), bi('14'), ep('19'), ep('20')],   # 14 décembre, 10:01 : Epidemiología 18 avec eux   # ceux du 10 et du 11 entrent au départ (13 décembre, 15:45 : le plan repartait du lundi 14 ; 14 décembre, vers 18:05 : du mardi 15 ; 15 décembre, 13:03 : du mercredi 16)
+ '2026-12-18': [ep('21')],   # 15 décembre, 15:41 : Documentación passe en janvier (EN_JANVIER) ; avant, ses 8 temas entraient ici, tout au bout de la file
 }
+# 15 décembre, 15:41 (« non pas le 30 cest trop tard, je ne peux pas finir si tard ») : à 1 h 30 par tema, les 81
+# demandent environ 116 h, et ses blocs d'étude en ont environ 80 d'ici le vendredi 25 -- sans sécher un cours ni toucher à
+# Noël en famille, tout ne rentre pas avant le 26. Le plan suit donc l'ordre des examens : Anatomía (jeudi 7 janvier) en
+# entier, puis Epidemiología (lundi 11), puis Biología (mercredi 13), en décembre ; Documentación (lundi 18) et Antropología
+# (mercredi 20), les deux derniers examens, entrent dans la file le mercredi 13 janvier, le soir de celui de Biología.
+# Entre les deux, aucun tema : ses blocs gardent la révision d'examen de la Batcave (examens blancs, annales, réexplications).
+ORDRE = ['Anatomía', 'Epidemiología', 'Biología', 'Documentación', 'Antropología']   # l'ordre des examens : 7, 11, 13, 18 et 20 janvier
+EXAMENS = {'Anatomía': '2027-01-07', 'Epidemiología': '2027-01-11', 'Biología': '2027-01-13', 'Documentación': '2027-01-18', 'Antropología': '2027-01-20'}
+JANVIER = '2027-01-13'        # le mercredi 13 janvier, le soir de l'examen de Biología : Documentación, puis Antropología
+# Le jour de l'examen de Biología (13:30 → 15:30), le plan ne prend que les blocs d'après l'épreuve (Lire à 17:00, Réexpliquer
+# à 18:00) ; le matin garde la révision de Biología, Anki compris (toutes les cartes dues) -- pas d'Anki du plan ce jour-là.
+# Sans eux, ces deux blocs demandaient de relire Documentación et de réexpliquer Antropología avant de les avoir apprises.
+DES_HEURE = {'2027-01-13': '16:00'}
+EN_JANVIER = [do(k) for k in '12345678'] + [at(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']]
+def rang(y):
+    m = y['nom'].split(' ')[0]
+    return ORDRE.index(m) if m in ORDRE else -1                              # ce qui n'est pas un tema (une échéance) reste devant
+def a_sa_place(file, y):
+    """un tema qui entre dans la file se range à la suite de sa matière, avant la première matière d'un examen plus tardif"""
+    file.insert(next((i for i, z in enumerate(file) if rang(z) > rang(y)), len(file)), y)
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise
 A = [an(k) for k in ['1.1', '1.2', '2.1 I', '2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3',
                      '7', '8', '9.1', '9.2', '10.1', '10.2', '11', '12.1', '12.2', '13.1', '13.2', '14', '15']]   # 10 à 13 : vus en tri le jour 1, étudiés ici
 E = [ep(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']]
 B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13']]
-T = [at(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9']]   # 7 à 9 : le cuestionario du vendredi 4 est passé, ils restent pour l'examen
+# Antropología (1 à 10, avec 7 à 9 : le cuestionario du vendredi 4 est passé, ils restent pour l'examen) et Documentación : en
+# janvier, EN_JANVIER (15 décembre, 15:41 ; avant, un tema d'Antropología sur quatre dans la file de décembre)
 
 # 9 décembre, 00:35 : du 9 décembre au 24 janvier, les blocs d'espagnol vont à la boutique (ES_PAUSE dans la Batcave). Le
 # vendredi, « Español · escribir largo » (05:30) y devient « Projets perso matinal » -- le même nom que le bloc de projet
@@ -307,29 +343,32 @@ def allouer(blocs, a_faire, file, iso, segs):
         else: it['_entame'] = True
 
 def construire():
-    file = []
-    a, e, b, t = list(A), list(E), list(B), list(T)
-    while a or e or b or t:
-        for L in (a, e, b):
-            if L: file.append(L.pop(0))
-        if t and len(file) % 4 == 3: file.append(t.pop(0))
-        if not (a or e or b) and t: file.append(t.pop(0))
+    # 15 décembre, 15:41 : dans l'ordre des examens, une matière après l'autre (avant : Anatomía, Epidemiología et
+    # Biología à tour de rôle, un tema court d'Antropología sur quatre -- Anatomía finissait le lundi 28, à 10 jours de son examen)
+    file = [dict(y) for y in A + E + B]
     jours = [d for d in sorted(G) if d >= DEBUT]
     plan, finis, reste, paliers = {}, {}, None, {}
     entrees, cartes_veille = [], 0                                              # les cartes qui entrent dans Anki chaque matin
+    janvier = [dict(y) for y in EN_JANVIER]
     for k, iso in enumerate(jours):
-        file += ARRIVEES.get(iso, [])
-        lignes = [(mn(r[0]), mn(r[1]), r[2], (r[4] if len(r) > 4 else '')) for r in G[iso] if r[1] and not hors_plan(iso, r[2])]
+        for y in ARRIVEES.get(iso, []): a_sa_place(file, dict(y))
+        if iso >= JANVIER and janvier:
+            for y in janvier: a_sa_place(file, y)
+            janvier = []
+        lignes = [(mn(r[0]), mn(r[1]), r[2], (r[4] if len(r) > 4 else '')) for r in G[iso] if r[1] and not hors_plan(iso, r[2])
+                  and (iso not in DES_HEURE or mn(r[0]) >= mn(DES_HEURE[iso]))]   # 15 décembre, 15:41 : le soir de l'examen de Biología
         en_palier = any(fp for _, _, _, fp in lignes)                           # un jour du crescendo : la Batcave a donné un plancher
         if en_palier and any(lab in PRIS and not fp for _, _, lab, fp in lignes):
             raise SystemExit('grilles.json : un bloc du plan sans plancher le %s (PRIS diffère entre grilles.mjs et plan.py ?)' % iso)
         blocs = [(d, (mn(fp) if en_palier else f), lab) for d, f, lab, fp in lignes if lab in PRIS and (not en_palier or mn(fp) > d)]
         bonus = [(mn(fp), f, lab) for d, f, lab, fp in lignes if lab in PRIS and en_palier and mn(fp) < f]
         entrees.append(cartes_veille)
-        a_faire = ([ANKI(*charge_anki(entrees), iso=iso)] if k > 0 else []) + list(FORCE.get(iso, []))
-        if k > 0 and a_faire[0]['min'] < 15: a_faire[0]['min'] = 15
+        a_faire = ([ANKI(*charge_anki(entrees), iso=iso)] if k > 0 and iso not in DES_HEURE else []) + list(FORCE.get(iso, []))
+        if a_faire and a_faire[0]['nom'] == 'Anki' and a_faire[0]['min'] < 15: a_faire[0]['min'] = 15
         if reste: a_faire.insert(1 if a_faire and a_faire[0]['nom'] == 'Anki' else 0, reste); reste = None
-        if not (a_faire[1:] if k > 0 else a_faire) and not file: break          # plus rien à rattraper : la grille ordinaire revient
+        if not [y for y in a_faire if y['nom'] != 'Anki'] and not file:
+            if janvier: cartes_veille = 0; continue                             # la pause de janvier : la révision d'examen, rien d'écrit
+            break                                                               # plus rien à rattraper : la grille ordinaire revient
         segs = {lab: [] for _, _, lab, _ in lignes if lab in PRIS}               # dans l'ordre de la grille
         allouer(blocs, a_faire, file, iso, segs)
         if en_palier:
@@ -364,9 +403,41 @@ def date_fr(iso):
     d = datetime.date.fromisoformat(iso)
     return JOURS_FR[d.weekday()] + ' ' + ('1er' if d.day == 1 else str(d.day)) + ' ' + MOIS_FR[d.month - 1]
 
+def jour_fr(iso): return date_fr(iso).rsplit(' ', 1)[0]                       # « lundi 21 », sans le mois
+def matiere(n): return n.split(' ')[0]
+
 def entrees(plan, finis, paliers):
     jours, out = sorted(plan), []
-    for k, iso in enumerate(jours, 1):
+    # 15 décembre, 15:41 : deux temps -- décembre (Anatomía, Epidemiología, Biología) et janvier (Documentación,
+    # Antropología, après l'examen de Biología) ; chacun compte ses jours, et la fin de chaque matière se dit le jour où elle tombe
+    dec, jan = [d for d in jours if d < JANVIER], [d for d in jours if d >= JANVIER]
+    fin_mat, dernier_de = {}, {}
+    for d in jours:
+        for n in finis[d]: fin_mat[matiere(n)], dernier_de[matiere(n)] = d, n
+    mats_dec = [m for m in ORDRE if fin_mat.get(m, JANVIER) < JANVIER]
+    mats_jan = [m for m in ORDRE if fin_mat.get(m, '') >= JANVIER]
+    def et(L): return ', '.join(L[:-1]) + ' et ' + L[-1] if len(L) > 1 else ''.join(L)
+    def horizon(iso):
+        if iso < JANVIER:
+            t = ' Tous tes blocs d’étude comptent, dans l’ordre des examens : ' + ', '.join('%s jusqu’au %s' % (m, jour_fr(fin_mat[m])) for m in mats_dec)
+            t += ', au Luxembourg' if dec[-1] > '2026-12-24' else ', avant le Luxembourg'
+            return t + ((' ; %s, du %s au %s janvier, après l’examen de Biología.' % (et(mats_jan), jour_fr(jan[0]), jour_fr(jan[-1]))) if jan else '.')
+        return ' %s, dans l’ordre de leurs examens (le lundi 18 et le mercredi 20) : fini le %s, puis la révision.' % (' puis '.join(mats_jan), jour_fr(jan[-1]))
+    def jalons(iso):
+        ph = []
+        for m in ORDRE:
+            if fin_mat.get(m) != iso: continue
+            a = max(s['a'] for L in plan[iso].values() for s in L if s['nom'] == dernier_de[m] and not s['suite'] and not s.get('bonus'))
+            ph.append('%s finit vers %s : %s est rattrapée%s.' % (dernier_de[m], hm(a), m, (', à %d jours de son examen' % (datetime.date.fromisoformat(EXAMENS[m]) - datetime.date.fromisoformat(iso)).days) if m in EXAMENS else ''))
+        if iso == (dec[-1] if dec else None) and jan:
+            ph.append('Ensuite, jusqu’à l’examen de Biología (le mercredi 13 janvier), la révision des examens : tes blocs reprennent leurs consignes (examens blancs, annales, réexplications).')   # la fenêtre de janvier est déjà dans la première phrase
+        if jan and iso == jan[0]:
+            ph.insert(0, ('L’examen de Biología est fait : ce soir, Documentación commence.' if iso == EXAMENS['Biología'] else 'Hier, l’examen de Biología.')
+                      + ' Comme en décembre : 1 h 30 par tema et une carte par détail qui peut tomber, 25 environ (1 h et 15 cartes en Antropología).')
+        return ph
+    for iso in jours:
+        ph_ = jan if iso >= JANVIER else dec
+        k, n_jours = ph_.index(iso) + 1, len(ph_)
         blocs, labs, lignes = plan[iso], list(plan[iso]), []
         pal = paliers.get(iso)
         # 9 décembre, 00:35 : l'étude en entier dès le 9 -- un jour de palier sans bonus d'étude se dit comme un jour
@@ -407,13 +478,14 @@ def entrees(plan, finis, paliers):
                 # en soit la cause -- « les échéances d'abord » ne se dit que si le jour en porte une (FORCE, hors tema)
                 faits = (('%d tema%s fini%s' % (n, 's' if n > 1 else '', 's' if n > 1 else '')) if n
                          else 'les échéances d’abord' if any(not f.get('tema') for f in FORCE.get(iso, [])) else 'un tema avancé')
+                titre = 'Rattrapage de janvier' if iso >= JANVIER else 'Rattrapage'
                 if pal:
-                    phrases.append('Palier %d sur %d — ton plancher du jour : {MINUTEUR} au minuteur%s ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. Rattrapage, jour %d sur %d : %s aujourd’hui.'
-                                   % (numero_palier(iso), N_PALIERS, (', jusqu’à ' + hm(pal['fin'])) if pal.get('fin') else '', k, len(jours), faits))
+                    phrases.append('Palier %d sur %d — ton plancher du jour : {MINUTEUR} au minuteur%s ; la suite de la grille est du bonus. Ce que tu fais en bonus ne se refait pas le lendemain : tu prends la suite. %s, jour %d sur %d : %s aujourd’hui.'
+                                   % (numero_palier(iso), N_PALIERS, (', jusqu’à ' + hm(pal['fin'])) if pal.get('fin') else '', titre, k, n_jours, faits))
                 else:
-                    phrases.append('Rattrapage, jour %d sur %d : %s aujourd’hui, {MINUTEUR} au minuteur.' % (k, len(jours), faits)
-                                   + (' Tous tes blocs d’étude comptent : le rattrapage finit le %s, %s.' % (date_fr(jours[-1]), 'au Luxembourg' if jours[-1] > '2026-12-24' else 'avant le Luxembourg') if iso >= '2026-12-10' else ''))
+                    phrases.append('%s, jour %d sur %d : %s aujourd’hui, {MINUTEUR} au minuteur.' % (titre, k, n_jours, faits) + horizon(iso))
                 if NOTE.get(iso): phrases.append(NOTE[iso])
+                phrases += jalons(iso)
             phrases += [phrase(s, bi_) for s in du_plancher]
             if en_bonus:
                 phrases.append(('Bonus, au-delà du plancher :' if du_plancher else 'Bonus (palier %d sur %d), au-delà du plancher du jour — si tu le fais, il compte :' % (numero_palier(iso), N_PALIERS)))
@@ -438,6 +510,8 @@ if __name__ == '__main__':
     s = open(BATCAVE, encoding='utf-8').read()
     a, b = '    /* <rattrapage-genere> */\n', '\n    /* </rattrapage-genere> */'
     if s.count(a) != 1 or s.count(b) != 1: raise SystemExit('repères <rattrapage-genere> introuvables dans batcave.html')
+    if ("function rattrapageJanvier(){ return '%s'; }" % JANVIER) not in s:   # 15 décembre, 15:41 : la Batcave dit la fin de décembre avec la même date
+        raise SystemExit('batcave.html : rattrapageJanvier() ne rend pas %s (JANVIER)' % JANVIER)
     i, j = s.index(a) + len(a), s.index(b)
     open(BATCAVE, 'w', encoding='utf-8').write(s[:i] + js + s[j:])
     print('écrit dans batcave.html :', len(js), 'caractères')

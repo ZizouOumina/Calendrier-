@@ -81,16 +81,35 @@ JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'
 COURT = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam']
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 def nom_mois(iso): return MOIS[int(iso[5:7]) - 1]
-def fin_rattrapage():
-    """11 décembre : la dernière date du plan de rattrapage écrit dans la Batcave (RATTRAPAGE_TEMAS, entre ses repères)."""
+def dates_rattrapage():
+    """11 décembre : les dates du plan de rattrapage écrit dans la Batcave (RATTRAPAGE_TEMAS, entre ses repères).
+    15 décembre, 15:41 (« non pas le 30 cest trop tard ») : deux temps -- décembre, puis Documentación et Antropología en
+    janvier, à partir de rattrapageJanvier() (la même date que JANVIER dans outils/rattrapage/plan.py)."""
     bc = open(SP + '../../batcave.html', encoding='utf-8').read()
     a, b = bc.index('/* <rattrapage-genere> */'), bc.index('/* </rattrapage-genere> */')
-    return sorted(re.findall(r'"(\d{4}-\d{2}-\d{2})": \{', bc[a:b]))[-1]
+    rj = re.search(r"function rattrapageJanvier\(\)\{ return '(\d{4}-\d{2}-\d{2})'; \}", bc).group(1)
+    toutes = sorted(re.findall(r'"(\d{4}-\d{2}-\d{2})": \{', bc[a:b]))
+    return [d for d in toutes if d < rj], [d for d in toutes if d >= rj]
+def jalons_rattrapage():
+    """15 décembre, 15:41 : le jour et l'heure où chaque matière finit, tels que le plan les écrit dans la Batcave
+    (« Anatomía 15 finit vers 13:40 : Anatomía est rattrapée »)"""
+    bc = open(SP + '../../batcave.html', encoding='utf-8').read()
+    a, b = bc.index('/* <rattrapage-genere> */'), bc.index('/* </rattrapage-genere> */')
+    return [(iso, m, h) for iso, reste in re.findall(r'"(\d{4}-\d{2}-\d{2})": \{(.*)', bc[a:b])
+            for h, m in re.findall(r'finit vers (\d\d:\d\d) : (\S+) est rattrapée', reste)]
+def fin_rattrapage():
+    """la dernière date de décembre (15 décembre, 15:41 : celles de janvier se disent à part)"""
+    return dates_rattrapage()[0][-1]
+def jour_court(iso):
+    import datetime as _dtf
+    return JOURS[(_dtf.date.fromisoformat(iso).weekday() + 1) % 7].lower() + ' ' + ('1er' if int(iso[8:]) == 1 else str(int(iso[8:])))
 def fin_rattrapage_texte():
     import datetime as _dtf
-    f = fin_rattrapage()
+    dec, jan = dates_rattrapage()
+    f = dec[-1]
     t = 'le rattrapage finit le ' + date_longue(f, (_dtf.date.fromisoformat(f).weekday() + 1) % 7)
-    return t + (', au Luxembourg' if f > LUX[0] else ' au matin, avant l’avion' if f == LUX[0] else '')
+    t += (', au Luxembourg' if f > LUX[0] else ' au matin, avant l’avion' if f == LUX[0] else '')
+    return t + ((' ; Documentación et Antropología du ' + jour_court(jan[0]) + ' au ' + jour_court(jan[-1]) + ' janvier, après l’examen de Biología') if jan else '')
 def date_longue(iso, dow): return JOURS[dow].lower() + ' ' + ('1er' if int(iso[8:]) == 1 else str(int(iso[8:]))) + ' ' + nom_mois(iso)
 
 ETUDE = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
@@ -889,7 +908,10 @@ def tete(S, jours, lundi=None):
         # 15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes », « je veux aller dans le détail de chaque
         # cours ») : plus de boutique jusqu'au 20 janvier ; 1 h 30 par tema et 25 cartes -- 44 temas le mercredi 23 au soir,
         # Anatomía finie le lundi 28, les 81 le mercredi 30 vers 18:40.
-        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Dimanche 13, levé à 15:45 : pas d’étude — le ménage jusqu’à 18:00, le batch de 18:00 à 19:50, au lit à 22:30. Lundi 14, épuisé : rien du plan, au lit à 20:40. Mardi 15, de la fièvre : repos, au lit à 21:35 ; le batch passe au mercredi 16 à 12:20. Le rattrapage repart le mercredi 16 à 05:30 avec Anatomía 1.1 — Anatomía dans l’ordre, du 1.1 au 15 —, en journées d’étude : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 9 h 20 le mercredi (le batch à midi), 9 h 40 le jeudi, 8 h 15 le vendredi. 1 h 30 par tema, dans le détail : une carte Anki par détail qui peut tomber, 25 environ (1 h et 15 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). Plus de boutique jusqu’au dernier examen : tous les blocs de projet sont de la révision. 15 jours : 44 temas le mercredi 23 au soir, Anatomía finie le lundi 28, et les 81 le mercredi 30 vers 18:40 (Documentación 8, la dernière matière : son examen est l’avant-dernier), au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. L’espagnol est en pause jusqu’au S2 (25 janvier).')
+        # 15 décembre, 15:41 (« non pas le 30 cest trop tard, je ne peux pas finir si tard ») : l'ordre des examens --
+        # Anatomía finie le lundi 21, Epidemiología le vendredi 25, Biología le lundi 28 vers 13:30 ; Documentación et
+        # Antropología du mercredi 13 (le soir, après l'examen de Biología) au samedi 16 janvier.
+        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Dimanche 13, levé à 15:45 : pas d’étude — le ménage jusqu’à 18:00, le batch de 18:00 à 19:50, au lit à 22:30. Lundi 14, épuisé : rien du plan, au lit à 20:40. Mardi 15, de la fièvre : repos, au lit à 21:35 ; le batch passe au mercredi 16 à 12:20. Le rattrapage repart le mercredi 16 à 05:30 avec Anatomía 1.1 — Anatomía dans l’ordre, du 1.1 au 15 —, en journées d’étude : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 9 h 20 le mercredi (le batch à midi), 9 h 40 le jeudi, 8 h 15 le vendredi. 1 h 30 par tema, dans le détail : une carte Anki par détail qui peut tomber, 25 environ (1 h et 15 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). Plus de boutique jusqu’au dernier examen : tous les blocs de projet sont de la révision. Une matière après l’autre, dans l’ordre des examens : Anatomía jusqu’au lundi 21 (vers 13:40), Epidemiología jusqu’au vendredi 25, Biología jusqu’au lundi 28 vers 13:30, au Luxembourg — puis la révision d’examen ; Documentación et Antropología, les deux derniers examens, du mercredi 13 au samedi 16 janvier, à partir du soir de celui de Biología. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. L’espagnol est en pause jusqu’au S2 (25 janvier).')
     ev = []   # les evenements de la semaine, dans l'ordre des jours
     for j in S:
         ls = [b['l'] for b in j['blocs']]
@@ -919,6 +941,9 @@ def tete(S, jours, lundi=None):
         L.append('Partiels : la Batcave est en mode partiels (pas de cours) ; chaque examen a sa préparation la veille au soir et le matin, et la page le dit jour par jour. Les cours de la fac restent dans ton agenda.')
     if inter:
         L.append('Jeudi 21 et vendredi 22 janvier : entre les deux semestres, pas de cours. Le second semestre commence lundi 25 janvier.')
+    # 15 décembre, 15:41 : l'ordre des examens -- la semaine dit quelle matière y est finie, et quand
+    jl_ = [(iso, m, h) for iso, m, h in jalons_rattrapage() if S[0]['iso'] <= iso <= S[-1]['iso']]
+    if jl_: L.append('Dans l’ordre des examens : ' + ', '.join(('%s rattrapée le %s vers %s' if k == 0 else '%s le %s vers %s') % (m, jour_court(iso), h) for k, (iso, m, h) in enumerate(jl_)) + '.')
     L += ev
     if not espagnol and sans_boutique: L.append('Pas de boutique jusqu’au dernier examen, le mercredi 20 janvier : tous les blocs de projet sont de la révision. Elle reprend après.')
     elif not espagnol: L.append('Les blocs Projets perso sont à la boutique : chacun dit quoi faire dans le Dossier E-commerce. Un devoir de la fac passe toujours avant.')
@@ -938,7 +963,10 @@ def tete(S, jours, lundi=None):
         # 13 décembre : le rattrapage repart le dimanche 13, le dernier jour de la semaine du 7 -- il y COMMENCE (le samedi 12
         # n'a pas de tema) : la phrase dit d'où il part, pas « jusqu'au dimanche 13 … ensuite, quelle matière réviser »
         prem = min((j for j in S if any(b['c'].startswith('📚') for b in j['blocs'])), key=lambda j: j['iso'])
+        # 15 décembre, 15:41 : le rattrapage de janvier (Documentación et Antropología, du mercredi 13 au samedi 16) commence et
+        # finit dans la même semaine -- la révision d'examen avant et après
         communs[0] = ('Le rattrapage : chaque bloc d’étude dit quel tema faire, et de quelle heure à quelle heure' + (' ; l’espagnol garde ses blocs.' if espagnol else '.') if n_ratt == len(S)
+                      else 'Du ' + date_longue(prem['iso'], prem['dow']) + ' au ' + date_longue(dern['iso'], dern['dow']) + ', le rattrapage de Documentación et d’Antropología : chaque bloc d’étude dit quel tema faire, et de quelle heure à quelle heure ; avant et après, les blocs d’étude disent quelle matière réviser — l’examen le plus proche, et un ou deux blocs par jour pour les suivants.' if prem['iso'] != S[0]['iso'] and dern['iso'] != S[-1]['iso']
                       else 'Le rattrapage à partir du ' + date_longue(prem['iso'], prem['dow']) + ' : chaque bloc d’étude dit quel tema faire, et de quelle heure à quelle heure.' if dern['iso'] == S[-1]['iso']
                       else 'Le rattrapage jusqu’au ' + date_longue(dern['iso'], dern['dow']) + ' : chaque bloc d’étude dit quel tema faire ; ensuite, les blocs d’étude disent quelle matière réviser — l’examen le plus proche, et un ou deux blocs par jour pour les suivants.')
     elif n_exam:

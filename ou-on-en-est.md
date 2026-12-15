@@ -1,5 +1,47 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 15 décembre, 15:41 — « non pas le 30 cest trop tard, je ne peux pas finir si tard »
+> **Ses mots** : « non pas le 30 cest trop tard, je ne peux pas finir si tard ».
+> **Le calcul** : à 1 h 30 par tema, les 81 demandent environ 116 h 30 ; ses blocs d'étude jusqu'au vendredi 25 n'en
+>   tiennent qu'environ 80. Tout finir avant le 26, dans le détail, ne rentre pas sans sécher les cours (il ne veut plus
+>   en rater) ni couper Noël. Pesé : tout en décembre dans l'ordre des examens, le mercredi 30 aussi (la date qu'il
+>   refuse) ; 1 h 15 par tema, le mardi 29 ; 1 h, le samedi 26, mais moins dans le détail (refusé à 14:20).
+> **Ce que j'ai choisi, sans lui reposer de question** : l'ordre des examens, une matière après l'autre, en gardant
+>   1 h 30 et 25 cartes -- chaque matière est finie bien avant son examen. Anatomía le **lundi 21** vers 13:40 (examen le
+>   jeudi 7 janvier), Epidemiología le **vendredi 25** vers 18:00 (le 11), Biología le **lundi 28** vers 13:30, au
+>   Luxembourg (le 13). Documentación et Antropología, les deux derniers examens, du **mercredi 13 janvier au soir**
+>   (après l'examen de Biología, les blocs dès 16:00) au **samedi 16** : Documentación finie le jeudi 14 vers 17:40
+>   (examen le 18), Antropología le samedi 16 vers 08:50 (le 20). La révision commence le lundi 28 à 14:00 ; le premier
+>   examen blanc d'Anatomía, ce jour-là à 15:00.
+> **Ce que je lui ai dit pendant le travail** : à 15:51, je pars sur un plan dans l'ordre des examens ; à 15:56, le plan
+>   est écrit dans la Batcave ; à 16:00, les semaines régénérées ; à 16:05, les tests ; vers 16:17, l'agenda du
+>   mercredi 16 à jour. La réponse avec les dates, une fois tout publié.
+> **Le rattrapage** (`plan.py` : `ORDRE`, `a_sa_place`, `EN_JANVIER`, `JANVIER` au 13 janvier, `DES_HEURE` à 16:00) :
+>   13 jours en décembre et 4 en janvier -- 5 temas le mercredi 16 (« jour 1 sur 13 », Anatomía 1.1 à 05:30, 8 h 35 au
+>   minuteur, rien que de l'Anatomía jusqu'à 14:50), 18 le samedi 19, 30 le lundi 21, 41 le mercredi 23, 49 le
+>   vendredi 25, 63 le lundi 28 ; puis 64 le mercredi 13 janvier au soir (« Rattrapage de janvier, jour 1 sur 4 »), 72 le
+>   jeudi 14, 79 le vendredi 15, les 81 le samedi 16.
+> **La Batcave** (v263) : `rattrapageJanvier()`, `datesRattrapage()` et `texteJanvierRattrapage()` ; la fin du
+>   rattrapage dite en deux temps partout (`finRattrapageTexte`, la note de l'onglet Études, la note du palier, la
+>   première consigne du matin : « Tous tes blocs d'étude comptent, dans l'ordre des examens… ») ;
+>   `GCAL_RECONSTRUCTION_TACHES` à 26 : sa prochaine ouverture repose l'agenda une fois.
+> **L'agenda, à la main** : mercredi 16, les sept blocs d'étude de 05:30 à 14:50 aux nouveaux textes, tout en Anatomía
+>   (1.1 → 2.2).
+> **Pages** : « Ma journée » et « Ta semaine » -- les semaines du 14, du 21, du 28 décembre et du 11 janvier réextraites,
+>   chaque en-tête dit quelle matière est rattrapée quel jour ; la semaine type, le plan (machine : une colonne
+>   « Rattrapée » dans le tableau des matières, ≈ 116 h 30 au total) et la prise en main au plan de 15:41 ; le LISEZMOI.
+> **Tests** : test118 (la valeur à 26 ; une scène 2 sexvicies : la Batcave ouverte le 15 à 16:10 avec un relevé à 25
+>   repose l'agenda une fois -- le 16 en Anatomía 1.1, « jour 1 sur 13 », le 21 « Anatomía 15 (fin) · Epidemiología 1 »,
+>   le 29 la révision d'Anatomía sans rattrapage, le 13 janvier Documentación 1, « Rattrapage de janvier, jour 1 sur 4 »,
+>   le 16 Antropología 9 et 10 ; les scènes plus anciennes recalées : « jour 1 sur 13 », le 28 à 13:00 la fin de
+>   Biología 14 puis une marge), test120 (la note du palier), test124 (les consignes du 21 au 31 décembre et du 13 au
+>   16 janvier, l'onglet Études), test129 (les jours 1 à 13 sur 13, rien du 29 décembre au 2 janvier ni le 12,
+>   « Rattrapage de janvier, jour 1 à 4 sur 4 » du 13 au 16, rien le 17), test130 (la première consigne, le 16 tout en
+>   Anatomía, les 13 jours et les 4 de janvier ; Antropología 7 lue directement : sans données d'examen, le cours du
+>   15 janvier reste dans la grille). Campagne complète (124 tests) : 119 verts au premier passage, test118 et les 4
+>   autres recalés puis verts ; les 7 audits verts ; saisons A et B : tout vert. Publiés : la Batcave v263,
+>   « Ta semaine » v51, la semaine type v42, le plan (machine) v30, la prise en main v167.
+
 > ### Mardi 15 décembre, 14:20 — « je veux pas de boutique jusque apres les exmanes que des revisoons je veux »
 > **Ses mots** : « non mais tu as pas compris, je veux pas de boutique jusque apres les exmanes que des revisoons je veux.
 >   et je veux aller dans le détail de chaque cours, je veux pas viser le 5, je peux pas prendre le risque d'avoir une
