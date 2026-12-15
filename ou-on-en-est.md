@@ -28,7 +28,9 @@
 >   de plus, « 2 tervicies » : ouverte à 12:25 sur l'agenda du matin de 07:25, la douche et le déjeuner réalignés, la
 >   micro-sieste retirée, la matinée passée intacte --, 124, 129, 130). La première passe ciblée tournait sur une copie de
 >   test d'avant le guide (`sync.sh` à relancer après `build_guide.py`, noté dans le LISEZMOI) ; resynchronisée, les 9 tests recalés
->   repassent au vert ; la campagne complète, les 7 audits et les saisons A et B tournent (résultat au prochain commit).
+>   repassent au vert. Campagne complète (124 tests : 123 du premier coup ; test118, une vérification de « 2 tervicies »
+>   attendait une heure dans la mise à jour du « Lire » qui garde la sienne, corrigée, repasse seul), les 7 audits, saisons
+>   A et B (187 jours) : tout vert.
 
 > ### Mardi 15 décembre, 05:55 — « Je suis éteint wallah trop trop fatigué »
 > **Ce que je lui ai répondu** (à 05:58) : réveil à 07:25 et se rendormir tout de suite -- un cycle de sommeil complet,
