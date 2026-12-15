@@ -121,9 +121,11 @@ console.log('\n== 287) Un jour sans cours : la plage se libère, sans jamais dou
      passe donc au suivant, « Réexpliquer ». Toujours un seul « Lire » dans la journee. */
   /* 8 décembre au soir, le sprint du rattrapage : pas de JJB du 10 décembre au 3 janvier -- comme le 6 octobre, « Lire »
      prend la matinée du club à 10:20, et la plage libérée passe au suivant, « Réexpliquer ». */
-  ok(g.includes('16:50 Collation entraînement') && g.includes('17:00 Projets perso 5') && g.includes('18:00 Réexpliquer')
+  /* 15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes ») : plus de bloc de projet jusqu'au dernier
+     examen, le 20 janvier -- le bloc de 17:00 passe à l'étude ; après la collation, « Réexpliquer » commence plus tôt, à 17:00. */
+  ok(g.includes('16:50 Collation entraînement') && g.includes('17:00 Réexpliquer') && !g.some(x => /Projets perso/.test(x))
      && g.filter(x => / Lire$/.test(x)).length === 1 && g.includes('10:20 Lire') && !g.some(x => /JJB|Trajet club/.test(x)),
-     'la plage devient un bloc de projet puis « Réexpliquer » — sans JJB jusqu\'au 3 janvier, « Lire » prend la matinée du club à 10:20');
+     'la plage devient « Réexpliquer » dès 17:00, sans bloc de projet jusqu\'au dernier examen — sans JJB jusqu\'au 3 janvier, « Lire » prend la matinée du club à 10:20');
   ok(g.includes('19:00 Dîner') && g.includes('21:35 Coucher'), 'le soir : dîner 19:00, coucher 21:35 (la même heure tous les jours au régime combat)');
   /* 9 décembre, 05:30 : malade, « on commence tout jeudi » -- les lundis 14 et 21, le long bloc boutique de 15:00
      (Projets perso 4) va au rattrapage (GRILLES_DATEES : « Approfondir ») : il n'est reposé nulle part ailleurs, et

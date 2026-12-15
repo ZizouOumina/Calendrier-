@@ -1,5 +1,45 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 15 décembre, 14:20 — « je veux pas de boutique jusque apres les exmanes que des revisoons je veux »
+> **Ses mots** : « non mais tu as pas compris, je veux pas de boutique jusque apres les exmanes que des revisoons je veux.
+>   et je veux aller dans le détail de chaque cours, je veux pas viser le 5, je peux pas prendre le risque d'avoir une
+>   mauvaise note, il ya plein de détailes que je dois connaitre par cours ».
+> **Ce que je lui ai répondu** : vers 14:30, compris -- il restait 9 h de boutique d'ici au dernier examen (les 28 et 30
+>   décembre, les 5, 12, 14 et 19 janvier) : tout passe à la révision, le bandeau du haut ne dit plus « Boutique » ; plus
+>   de temps et une carte par détail, donc la fin glisse de quelques jours après le 26, la date exacte suivait. Puis la
+>   décision : plus de boutique jusqu'au mercredi 20 janvier ; **1 h 30 par tema, dans le détail** -- une ★ à chaque
+>   détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément de liste, une différence), une carte par
+>   ★, 25 environ (Antropología : 1 h et 15 cartes) ; les 81 temas le **mercredi 30 vers 18:40**, au Luxembourg ; Anatomía
+>   finie le lundi 28, puis la révision, Anatomía d'abord ; Anki jusqu'à 2 h par jour fin décembre, déjà compté ; demain,
+>   5 temas, Anatomía 1.1 à 05:30. Pesé avant de choisir : 1 h 15 et 20 cartes finissaient le lundi 28 ; 1 h 30 et 30
+>   cartes, le vendredi 1er janvier.
+> **La Batcave** (v262) : `ETUDE_SANS_BOUTIQUE_DES` (le 15 décembre) -- dans `etudeIntensive`, chaque bloc « Projets
+>   perso » devient de l'étude, sans plafond, jusqu'au 20 janvier (un nom d'étude libre, sinon fondu dans le bloc d'étude
+>   voisin ; les 10 h ne bornent plus que le ménage et le temps libre) ; au Luxembourg, un nom reste pour « Trajet salle » ;
+>   le jour du retour garde son bloc de 16:00 (`grilleLuxembourg`). Les grilles qui changent : les 20, 23, 28, 30 et 31
+>   décembre, les 5, 12, 14 et 19 janvier ; plus un seul bloc « Projets perso » du 16 décembre au 20 janvier. La période
+>   `boutique-1` s'appelle « Révisions » ; le mode partiels et la page de l'espagnol disent « pas de boutique avant le
+>   dernier examen ». Le protocole (`RATTRAPAGE_PROTOCOLE`) : survol 5 min, partie par partie 50 min, IA fermée, une ★ par
+>   détail ; une carte par ★, écrite par lui (25 min) ; « vérifie mes cartes » et « liste les points [examen] sans
+>   carte » (10 min). `GCAL_RECONSTRUCTION_TACHES` à 25 : sa prochaine ouverture repose l'agenda une fois.
+> **Le rattrapage** (grilles.json réextraite, `plan.py` : `MIN_TEMA` 90, `MIN_COURT` 60, `CARTES_TEMA` 25,
+>   `CARTES_COURT` 15) : 15 jours, environ 117 h -- 5 temas le mercredi 16 (« jour 1 sur 15 », 8 h 35 au minuteur), 20 le
+>   samedi 19, 37 le mardi 22, 44 le mercredi 23, 52 le vendredi 25, 69 le lundi 28 (Anatomía 15 : Anatomía finie), les
+>   81 le **mercredi 30 vers 18:40** (Documentación 8, au Luxembourg). La révision commence le jeudi 31 à 10:00, à la
+>   maison (Anatomía I à J-7) ; le premier examen blanc d'Anatomía, le vendredi 1er janvier à 15:00.
+> **L'agenda, à la main** : mercredi 16, les sept blocs d'étude de 05:30 à 14:50 aux nouveaux textes.
+> **Pages** : « Ma journée » et « Ta semaine » -- les six semaines du 14 décembre au 18 janvier réextraites, « que des
+>   révisions, pas de boutique jusqu'au dernier examen » ; corrigé au passage : le guide disait « jour férié » pour le
+>   mardi 15, malade. La semaine type, le plan (machine) et la prise en main au plan de 14:20.
+> **Tests** : recalés au plan de 14:20 -- test130 (jour 1 sur 15, les 81 le mercredi 30, la « Question ouverte » du 16),
+>   test129 (les jours 1 à 15 sur 15, rien du 31 au 2 janvier ; l'onglet Études du 16), test124 (les consignes du 21 au
+>   31), test120, test118 (1 114 puis 897 posés, la valeur à 25, et une scène 2 quinvicies : les six blocs de projet à
+>   venir partent, les blocs d'étude voisins s'allongent, le « Lire » du 23 prend 15:00 → 18:00), test87 et test88 (un
+>   jour déclaré sans cours : « Réexpliquer » dès 17:00 ou dès 15:00), test68 (les vacances du 23 : la journée tient en
+>   étude), test66, test52 (381 blocs), test48 (141,0 h). Corrigé au passage : l'onglet Études ne dit « aux révisions
+>   jusqu'au dernier examen » qu'à partir du 15. Campagne complète (124 tests) : 114 verts au premier passage, les 10
+>   autres recalés puis verts un par un ; les 7 audits ; saisons A et B : tout vert.
+
 > ### Mardi 15 décembre, 12:41, 13:03 et 13:10 — « Et je suis encore ko », puis « J'ai de la fièvre »
 > **Ce que je lui ai répondu** : à 12:42, normal d'être dans le gaz après presque 14 h de sommeil ; avec des frissons, des
 >   courbatures ou de la fièvre (38 °C ou plus), il est malade : repos, et je décale tout ; sinon manger, la lumière du

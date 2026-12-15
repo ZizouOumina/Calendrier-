@@ -23,6 +23,7 @@ SEMAINES = ['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04'
 # les deux semestres.
 FERIES = {'2026-12-08': 'l’Immaculée Conception'}
 VACANCES = ('2026-12-23', '2027-01-06')
+SANS_BOUTIQUE = ('2026-12-15', '2027-01-20')   # 15 décembre, 14:20 : plus de boutique jusqu'au dernier examen (ETUDE_SANS_BOUTIQUE_DES dans la Batcave)
 INTERSEMESTRE = ('2027-01-21', '2027-01-22')
 ES_FIN = '2026-12-08'                     # le dernier jour du mois d'espagnol (ES_REPRISE_FIN dans la Batcave) : 8 decembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ca au S2 ») -- l'espagnol s'arrete le mardi 8, ses blocs vont a la boutique des le 9 ; avant : 30 novembre, un mois pile depuis le mercredi 2 decembre (avant : le 27, le 23, le 19, le 18 decembre)
 
@@ -786,8 +787,12 @@ def tete(S, jours, lundi=None):
     import datetime as _dt
     fin_d = _dt.date.fromisoformat(ES_FIN)
     jour_fin, jour_ecom = date_longue(ES_FIN, (fin_d.weekday() + 1) % 7), JOURS[(fin_d.weekday() + 2) % 7].lower()
+    # 15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes que des revisoons je veux ») : du 15 au dernier
+    # examen, les semaines ne parlent plus d'e-commerce (SANS_BOUTIQUE ; ETUDE_SANS_BOUTIQUE_DES dans la Batcave)
+    sans_boutique = any(SANS_BOUTIQUE[0] <= j['iso'] <= SANS_BOUTIQUE[1] for j in S)
     sous = 'Réveil 05:20 · coucher 21:35 · ' + ('mois d’espagnol jusqu’au ' + jour_fin if espagnol and not debut_ecom else
-                                                ('fin du mois d’espagnol, l’e-commerce commence ' + jour_ecom if debut_ecom else 'l’e-commerce, une semaine du dossier'))
+                                                ('fin du mois d’espagnol, l’e-commerce commence ' + jour_ecom if debut_ecom else
+                                                 ('que des révisions, pas de boutique jusqu’au dernier examen' if sans_boutique else 'l’e-commerce, une semaine du dossier')))
     examens = [(j, b) for j in S for b in j['blocs'] if b['l'].startswith('Examen · ')]
     partiels = any(j.get('periode') == 'partiels' for j in S)
     vacances = any(VACANCES[0] <= j['iso'] <= VACANCES[1] for j in S)
@@ -881,7 +886,10 @@ def tete(S, jours, lundi=None):
         # journées de fou pour pouvoir rattraper avant le 26 max ») : le mardi 15, repos ; le batch passe au mercredi 16 à
         # 12:20 ; le rattrapage repart le mercredi 16 à 05:30 avec Anatomía 1.1, à 1 h par tema et 15 cartes, et la boutique
         # du mercredi 23 va à l'étude -- 65 temas le mercredi 23 au soir, les 81 le samedi 26 vers 10:20.
-        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Dimanche 13, levé à 15:45 : pas d’étude — le ménage jusqu’à 18:00, le batch de 18:00 à 19:50, au lit à 22:30. Lundi 14, épuisé : rien du plan, au lit à 20:40. Mardi 15, de la fièvre : repos, au lit à 21:35 ; le batch passe au mercredi 16 à 12:20. Le rattrapage repart le mercredi 16 à 05:30 avec Anatomía 1.1 — Anatomía dans l’ordre, du 1.1 au 15 —, en journées d’étude : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 9 h 20 le mercredi (le batch à midi), 9 h 40 le jeudi, 8 h 15 le vendredi. 1 h par tema et 15 cartes Anki (40 minutes et 10 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch), et le mercredi 23, la boutique aussi. 11 jours : 65 temas le mercredi 23 au soir, et les 81 le samedi 26 vers 10:20 (Documentación 8, la dernière matière : son examen est l’avant-dernier), au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. L’espagnol est en pause jusqu’au S2 (25 janvier).')
+        # 15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes », « je veux aller dans le détail de chaque
+        # cours ») : plus de boutique jusqu'au 20 janvier ; 1 h 30 par tema et 25 cartes -- 44 temas le mercredi 23 au soir,
+        # Anatomía finie le lundi 28, les 81 le mercredi 30 vers 18:40.
+        L.insert(0, 'Vendredi 11, malade : repos. La montée par paliers est repartie le samedi 12 décembre, pour tes habitudes : palier 1 jusqu’au lundi 14, palier 2 du mardi 15 au jeudi 17, palier 3 du vendredi 18 au dimanche 20, tout le lundi 21. Dimanche 13, levé à 15:45 : pas d’étude — le ménage jusqu’à 18:00, le batch de 18:00 à 19:50, au lit à 22:30. Lundi 14, épuisé : rien du plan, au lit à 20:40. Mardi 15, de la fièvre : repos, au lit à 21:35 ; le batch passe au mercredi 16 à 12:20. Le rattrapage repart le mercredi 16 à 05:30 avec Anatomía 1.1 — Anatomía dans l’ordre, du 1.1 au 15 —, en journées d’étude : de 05:30 jusqu’aux cours, Anki dans le tram (aller et retour) et 30 min sur papier à 21:00 — 9 h 20 le mercredi (le batch à midi), 9 h 40 le jeudi, 8 h 15 le vendredi. 1 h 30 par tema, dans le détail : une carte Anki par détail qui peut tomber, 25 environ (1 h et 15 cartes en Antropología) ; le créneau de la salle et la soirée libre vont à l’étude (sauf le mardi soir, le batch). Plus de boutique jusqu’au dernier examen : tous les blocs de projet sont de la révision. 15 jours : 44 temas le mercredi 23 au soir, Anatomía finie le lundi 28, et les 81 le mercredi 30 vers 18:40 (Documentación 8, la dernière matière : son examen est l’avant-dernier), au Luxembourg. Le premier examen, Anatomía, est le jeudi 7 janvier. Le jour 1 du programme reste le mercredi 2 : rien ne recommence. L’espagnol est en pause jusqu’au S2 (25 janvier).')
     ev = []   # les evenements de la semaine, dans l'ordre des jours
     for j in S:
         ls = [b['l'] for b in j['blocs']]
@@ -893,7 +901,9 @@ def tete(S, jours, lundi=None):
             ev.append(jl + ' : examen ' + de(ex['l'][len('Examen · '):]) + ' à ' + ex['h'] + (', départ ' + dep if dep else '') + ' — la veille au soir et le matin, sa préparation.')
         elif j['dow'] in (1, 2, 3, 4, 5) and 'Cours' not in ls and j['iso'] in FERIES:
             ev.append(jl + ' : jour férié (' + FERIES[j['iso']] + '), pas de cours — l’après-midi suit la grille.')
-        elif j['dow'] in (1, 2, 3, 4, 5) and 'Cours' not in ls and not (VACANCES[0] <= j['iso'] <= VACANCES[1]) and j.get('periode') != 'partiels' and not (INTERSEMESTRE[0] <= j['iso'] <= INTERSEMESTRE[1]):
+        # 15 décembre, 14:20 : un jour malade n'a aucun bloc (GRILLES_DATEES) -- ce n'est pas un jour férié (le mardi 15 le
+        # disait, depuis 13:03)
+        elif ls and j['dow'] in (1, 2, 3, 4, 5) and 'Cours' not in ls and not (VACANCES[0] <= j['iso'] <= VACANCES[1]) and j.get('periode') != 'partiels' and not (INTERSEMESTRE[0] <= j['iso'] <= INTERSEMESTRE[1]):
             ev.append(jl + ' : jour férié, pas de cours — l’après-midi suit la grille.')
         if 'Español · simulación' in ls:
             m = re.search(r'passage (\d) sur (\d)', next(b['c'] for b in j['blocs'] if b['l'] == 'Español · simulación'))
@@ -904,13 +914,14 @@ def tete(S, jours, lundi=None):
         if debut_ecom is j: ev.append(jl + ' : les blocs Projets perso reviennent, l’e-commerce commence (Dossier E-commerce).')
         if any('Photos' in h for h in hab): ev.append(jl + (' : les photos du point de départ, au réveil, et une brosse à dents neuve.' if j['iso'] == PREMIERES_PHOTOS else ' : les photos du point d’étape, au réveil.'))
     if vacances:
-        L.append('Vacances de Noël : pas de cours du mercredi 23 décembre au mercredi 6 janvier. Du jeudi 24 au jeudi 31 au matin, le Luxembourg : l’étude, la boutique et la famille. La salle revient le soir le mardi 5 janvier (19:30 → 20:45), le JJB le lundi 4.')
+        L.append('Vacances de Noël : pas de cours du mercredi 23 décembre au mercredi 6 janvier. Du jeudi 24 au jeudi 31 au matin, le Luxembourg : l’étude et la famille. La salle revient le soir le mardi 5 janvier (19:30 → 20:45), le JJB le lundi 4.')
     if partiels:
         L.append('Partiels : la Batcave est en mode partiels (pas de cours) ; chaque examen a sa préparation la veille au soir et le matin, et la page le dit jour par jour. Les cours de la fac restent dans ton agenda.')
     if inter:
         L.append('Jeudi 21 et vendredi 22 janvier : entre les deux semestres, pas de cours. Le second semestre commence lundi 25 janvier.')
     L += ev
-    if not espagnol: L.append('Les blocs Projets perso sont à la boutique : chacun dit quoi faire dans le Dossier E-commerce. Un devoir de la fac passe toujours avant.')
+    if not espagnol and sans_boutique: L.append('Pas de boutique jusqu’au dernier examen, le mercredi 20 janvier : tous les blocs de projet sont de la révision. Elle reprend après.')
+    elif not espagnol: L.append('Les blocs Projets perso sont à la boutique : chacun dit quoi faire dans le Dossier E-commerce. Un devoir de la fac passe toujours avant.')
     d = int(lundi[8:])
     titre = 'Semaine du ' + (('1er' if d == 1 else str(d)) + ' ' + nom_mois(lundi))
     if S[0]['dow'] != 1:

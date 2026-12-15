@@ -229,8 +229,10 @@ console.log('\n== 294) Le panneau « Jours sans cours » : la saisie fait foi ==
     note: document.getElementById('sans-cours-note').textContent
   }));
   /* 8 décembre, 23:45 : l'espagnol s'arrête le mardi 8 -- le 15, dans la période « boutique », la plage libérée porte des projets
-     (15 décembre, 13:03 : le 22, dans la même période) */
-  ok(ap.sans === true && ap.g.includes('15:00 Projets perso 4') && ap.g.includes('21:35 Coucher') && !ap.g.some(x => /Cours$|Trajet cours/.test(x)),
+     (15 décembre, 13:03 : le 22, dans la même période)
+     15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes ») : plus de bloc de projet jusqu'au dernier
+     examen -- les deux blocs de 15:00 et 16:00 passent à l'étude, et le « Réexpliquer » commence dès 15:00 */
+  ok(ap.sans === true && ap.g.includes('15:00 Réexpliquer') && !ap.g.some(x => /Projets perso/.test(x)) && ap.g.includes('21:35 Coucher') && !ap.g.some(x => /Cours$|Trajet cours/.test(x)),
      'le 22 décembre devient un jour sans cours, grille comprise');
   ok(ap.st.ajoutes.length === 1 && ap.st.ajoutes[0] === '2026-12-22' && !ap.st.retires.length,
      'on ne garde que l\'écart à la liste de départ : ' + JSON.stringify(ap.st));

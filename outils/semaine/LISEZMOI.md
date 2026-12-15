@@ -96,6 +96,17 @@ python3 outils/semaine/build_guide.py
   premier examen blanc d'Anatomía passe au dimanche 27 à 09:20. Le réglage du paquet Anki passe au jeudi 17. L'agenda
   repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 24) ; ceux du mardi 15 (vidé) et du mercredi 16 ont été mis à la main.
   Semaines du 14, du 21 et du 28 réextraites.
+- Depuis le 15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes que des revisoons je veux. et je veux
+  aller dans le détail de chaque cours ») : du 15 décembre au dernier examen (le mercredi 20 janvier), tous les blocs
+  « Projets perso » vont à l'étude, sans plafond (`ETUDE_SANS_BOUTIQUE_DES` dans `etudeIntensive` : un nom d'étude libre,
+  sinon fondu dans le bloc d'étude voisin ; 9 h de plus, les 28 et 30 décembre, les 5, 12, 14 et 19 janvier). La période
+  `boutique-1` s'appelle « Révisions » ; `build_guide.py` le dit (`SANS_BOUTIQUE`). Le protocole passe à **1 h 30 par
+  tema, dans le détail** : une ★ à chaque détail qui peut tomber au QCM, une carte par ★, 25 environ (`MIN_TEMA`,
+  `CARTES_TEMA` dans `plan.py` ; Antropología, 1 h et 15 cartes). Le rattrapage : 5 temas le mercredi 16, 20 le samedi
+  19, 44 le mercredi 23, Anatomía finie le lundi 28, les 81 le **mercredi 30 vers 18:40** (Documentación 8) ; la révision
+  commence le jeudi 31 à 10:00, à la maison, le premier examen blanc d'Anatomía le vendredi 1er janvier à 15:00. Le jour
+  du retour garde son bloc de 16:00 (`grilleLuxembourg`). L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 25) ;
+  celui du mercredi 16 a été mis à la main. Les six semaines du 14 décembre au 18 janvier réextraites.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

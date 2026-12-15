@@ -131,9 +131,11 @@ console.log('\n== 252) Mode partiels : J-7 avant le premier examen, jusqu\'au de
   /* 8 décembre, 23:45 (« on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 ») : le 15 décembre, la période « boutique » --
      le bloc de 15:00 est un bloc de projets.
      15 décembre, 13:03 : le mardi 19 janvier, après la boutique -- 14:00 la simulation dentaire, 15:00 les cartes d'erreurs
-     de la semaine, 16:00 un bloc de projets. */
-  ok(g.includes('13:00 Lire') && g.includes('16:00 Projets perso 5') && g.includes('17:00 Réexpliquer') && g.includes('19:00 Dîner') && !g.some(x => /Muay Thai|club/i.test(x)) && g.includes('21:35 Coucher'),
-     'l\'après-midi libérée comme un jour sans cours : Lire, projets, Réexpliquer, dîner 19:00, pas de Muay Thai, coucher 21:35 (' + g.filter(x => /^1[3-9]|^2/.test(x)).join(' · ') + ')');
+     de la semaine, 16:00 un bloc de projets.
+     15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes ») : le bloc de projets de 16:00 se fond dans les
+     cartes d'erreurs de 15:00 (deux heures, jusqu'à 17:00) -- plus un seul bloc de projets avant le dernier examen. */
+  ok(g.includes('13:00 Lire') && g.includes("15:00 Cartes d'erreurs de la semaine") && !g.some(x => /Projets perso/.test(x)) && g.includes('17:00 Réexpliquer') && g.includes('19:00 Dîner') && !g.some(x => /Muay Thai|club/i.test(x)) && g.includes('21:35 Coucher'),
+     'l\'après-midi libérée comme un jour sans cours : Lire, les cartes d\'erreurs (le bloc de projets fondu dedans : pas de boutique avant le dernier examen), Réexpliquer, dîner 19:00, pas de Muay Thai, coucher 21:35 (' + g.filter(x => /^1[3-9]|^2/.test(x)).join(' · ') + ')');
   ok(!g.some(x => /ciblée|Fiches de synthèse/.test(x)), 'aucun bloc « ciblé » : la grille de partiels n\'existe plus');
   const gl = await grille(fr, 'monday', '2026-11-23');
   /* 24 novembre : le jour 1 passe au mardi 24 -- le lundi 23, veille du jour 1, garde la grille ordinaire (ses cours, son 15:00 de projet) :

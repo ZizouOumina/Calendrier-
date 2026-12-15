@@ -161,6 +161,16 @@ mercredi 23, les trois blocs de la boutique vont au rattrapage (GRILLES_DATEES, 
 bougent pas. Le plan : 8 temas le mercredi 16, 30 le samedi 19, 47 le lundi 21, 65 le mercredi 23, 78 le vendredi 25, les 81
 le samedi 26 vers 10:20 (Documentación 8, au Luxembourg) -- la suite du samedi est une marge. Avec 1 h 15 et 20 cartes, le
 lundi 28 vers 15:30.
+
+15 décembre, 14:20 (« non mais tu as pas compris, je veux pas de boutique jusque apres les exmanes que des revisoons je
+veux. et je veux aller dans le détail de chaque cours, je veux pas viser le 5, je peux pas prendre le risque d'avoir une
+mauvaise note, il ya plein de détailes que je dois connaitre par cours ») : jusqu'au dernier examen, tous les blocs de
+projet vont à l'étude (ETUDE_SANS_BOUTIQUE_DES dans la Batcave : 9 h de plus, les 28 et 30 décembre, les 5, 12, 14 et 19
+janvier) ; les « Projets perso 3 » et « matinal » des 20 et 23 décembre prennent un nom d'étude ou se fondent dans le
+bloc d'étude voisin. 1 h 30 par tema et une carte par détail qui peut tomber, 25 environ (MIN_TEMA, CARTES_TEMA ;
+Antropología, 1 h et 15 cartes). Le plan : 5 temas le mercredi 16, 20 le samedi 19, 37 le mardi 22, 44 le mercredi 23,
+Anatomía finie le lundi 28 (Anatomía 15), les 81 le mercredi 30 vers 18:40 (Documentación 8, au Luxembourg) -- du jeudi
+31 au premier examen, la révision. Avec 1 h 15 et 20 cartes, le lundi 28 ; avec 1 h 30 et 30 cartes, le vendredi 1er janvier.
 """
 import copy, json, os, sys
 
@@ -195,15 +205,17 @@ EP = {'1': 'Concepto de salud y determinantes', '2': 'Demografía estática', '3
       '21': 'Enfermedades cardiovasculares y neurodegenerativas'}
 AT = {'1': 'Introducción a la Antropología', '2': 'Los modelos asistenciales', '3': 'La ética profesional', '4': 'Paleodontología y paleopatologías',
       '5': 'La Antigüedad', '6': 'La Edad Media', '7': 'El Renacimiento', '8': 'El siglo XVIII', '9': 'El siglo XIX', '10': 'El siglo XX'}
-MIN_TEMA, MIN_COURT = 60, 40   # 15 décembre, 13:20 (« des journées de fou pour pouvoir rattraper avant le 26 max ») : 1 h par tema et
-                               # 15 cartes, 40 min et 10 cartes en version courte -- fini le samedi 26 au matin (du 13 décembre, 07:20,
+MIN_TEMA, MIN_COURT = 90, 60   # 15 décembre, 14:20 (« je veux aller dans le détail de chaque cours, je veux pas viser le 5, je peux
+                               # pas prendre le risque d'avoir une mauvaise note ») : 1 h 30 par tema et une carte par détail qui peut
+                               # tomber (25 environ), 1 h et 15 cartes en Antropología -- fini le mercredi 30 décembre vers 18:40, au
+                               # Luxembourg (de 13:20 à 14:20 : 60 et 40, 15 et 10 cartes, fini le samedi 26 ; du 13 décembre, 07:20,
                                # au 15 : 75 min et 20 cartes ; de 04:43 à 07:20 : 90 et 45, 20 à 30 cartes ; du 9 au 13 décembre : 75 et
                                # 35 ; avant le 9 décembre, 90 et 40)
-CARTES_TEMA, CARTES_COURT = 15, 10   # les cartes écrites par tema -- elles font le temps d'Anki des jours suivants (20 et 10 du 13 au 15 décembre ; 25 et 12 de 04:43 à 07:20)
+CARTES_TEMA, CARTES_COURT = 25, 15   # les cartes écrites par tema -- elles font le temps d'Anki des jours suivants (15 et 10 le 15 décembre de 13:20 à 14:20 ; 20 et 10 du 13 au 15 décembre ; 25 et 12 de 04:43 à 07:20)
 def an(k): return {'nom': 'Anatomía ' + k.replace(' a', ' (introducción)').replace(' b', ' (epitelial)'), 'det': AN[k], 'min': MIN_TEMA, 'tema': True}
 def bi(k): return {'nom': 'Biología ' + k, 'det': BI[k], 'min': MIN_TEMA, 'tema': True}
 def ep(k): return {'nom': 'Epidemiología ' + k, 'det': EP[k], 'min': MIN_TEMA, 'tema': True}
-def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', version courte', 'min': MIN_COURT, 'tema': True}
+def at(k): return {'nom': 'Antropología ' + k, 'det': AT[k] + ', en 1 h', 'min': MIN_COURT, 'tema': True}   # 15 décembre, 14:20 : « dans le détail » -- plus de « version courte » (40 min avant)
 # 14 décembre, 10:01 (« tu as pas compté doccu », « dépêche-toi de me faire un plan final ») : Documentación entre au plan,
 # 8 temas -- de vrais cours (des PowerPoint en 4 parties, pas des résumés comme Antropología) : 1 h 15 et 20 cartes
 DO = {'1': 'Fuentes de información, primarias y secundarias', '2': 'Bases de datos en Ciencias de la Salud',
@@ -239,7 +251,8 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-16': 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h par tema et 15 cartes. À 12:20, le batch d’hier soir, puis ton déjeuner.',   # 15 décembre, 13:03 puis 13:20 : la fièvre, puis « avant le 26 max »
+ '2026-12-16': 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h 30 par tema, dans le détail — une carte par détail qui peut tomber, 25 environ. Plus de boutique jusqu’au dernier examen : tous tes blocs sont de la révision. À 12:20, le batch d’hier soir, puis ton déjeuner.',   # 15 décembre, 13:03, 13:20 puis 14:20 : la fièvre, « avant le 26 max », puis « je veux aller dans le détail de chaque cours » et « pas de boutique jusque apres les exmanes »
+ # avant, à 13:20 : 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h par tema et 15 cartes. À 12:20, le batch d’hier soir, puis ton déjeuner.'
  # avant, le 15 : 'Le rattrapage commence à 13:00, avec Anatomía 1.1 ; le reste de ta journée ne bouge pas.' -- 15 décembre, 12:18 : levé à 12:18 (avant : « Le rattrapage repart ce matin avec Anatomía 1.1 : les temas d’hier sont dans ta journée. » -- 14 décembre, vers 18:05 : rien de fait le lundi 14 ; avant, le 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. »)
 }
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours

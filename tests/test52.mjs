@@ -87,7 +87,7 @@ const appels = (fr, tool) => fr.evaluate(t => window.__appels.filter(a => a.tool
    de référence passe au 22, le dernier jour de cours (la grille du sprint, sans REVEILS_DATES, le batch le soir), et son
    lendemain, le mercredi 23, le premier jour des vacances (sans cours, la boutique à l'étude). */
 const MARDI = '2026-12-22T06:30:00+01:00';
-const TOTAL = 386, N_MARDI = 21, N_MERCREDI = 23, JOURS = 17, PASSES = 1;   /* la composition : 171 */
+const TOTAL = 381, N_MARDI = 21, N_MERCREDI = 21, JOURS = 17, PASSES = 1;   /* 15 décembre, 14:20 : plus de boutique jusqu'au dernier examen -- les blocs de projet se fondent dans l'étude voisine : 386 → 381, le mercredi 23 de 23 à 21 */   /* la composition : 171 */
 
 console.log('\n== 170) Désactivé par défaut, panneau visible avec le connecteur ==');
 {
@@ -193,7 +193,12 @@ console.log('\n== 171) Activer : un événement par bloc, aujourd\'hui (restants
      le dernier jour de cours ; le mercredi 23 est à la fois le lendemain et un jour sans cours : 21 (mardi 22, la clôture
      comprise, moins Anki 1 déjà commencé) + 23 (mercredi 23, la boutique à l'étude) + 18 (jeudi 24) + 23 (vendredi 25)
      + 22 (lundi 28) + 23 + 23 (29-30 déc.) + 19 (jeudi 31) + 23 (1er janv.) + 24 (4 janv.) + 23 (5 janv.) + 25 (6 janv.)
-     + 25 x 3 (20-22 janv.) + 22 + 22 (23-24 janv.) = 386. Dix-sept journées poussées. */
+     + 25 x 3 (20-22 janv.) + 22 + 22 (23-24 janv.) = 386. Dix-sept journées poussées.
+     15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes ») : chaque bloc de projet devient de l'étude
+     jusqu'au 20 janvier -- sans nom d'étude libre, il se fond dans le bloc d'étude voisin : le mercredi 23 (deux blocs), le
+     lundi 28, le mercredi 30 et le mardi 5 en perdent un. 21 (mardi 22) + 21 (mercredi 23) + 18 (jeudi 24) + 23 (vendredi
+     25) + 21 (lundi 28) + 23 + 22 (29-30 déc.) + 19 (jeudi 31) + 23 (1er janv.) + 24 (4 janv.) + 22 (5 janv.) + 25 (6
+     janv.) + 25 x 3 (20-22 janv.) + 22 + 22 (23-24 janv.) = 381. Toujours dix-sept journées poussées. */
   ok(crees.length === TOTAL, TOTAL + ' événements créés : mardi 22 et mercredi 23 décembre, les jours de semaine des vacances de Noël (Luxembourg compris) et les jours sans cours de fin janvier, et la clôture de chaque soir (' + crees.length + ')');
   const cloches = crees.filter(c => /🔔/.test(c.input.summary)).map(c => c.input.startTime.slice(0, 16) + ' ' + c.input.summary);
   ok(cloches.length === 0, 'aucune notification de tâche : les tâches du jour vivent dans « Ma journée » (' + (cloches.join(' | ') || 'aucune') + ')');
@@ -267,7 +272,7 @@ console.log('\n== 171 bis) Un bloc déjà commencé n\'est pas envoyé : le mard
   const opt = await local(fr, 'batcave-gcal-ecriture');
   /* 386, moins les sept blocs du mardi 22 de 06:30 au déjeuner de 12:20 (la douche, le petit-déjeuner, l'« Approfondir »,
      Anki 2, « Étudier en avance », la « Question ouverte », le déjeuner) : 379 ; huit blocs du jour déjà commencés (Anki 1
-     de 05:30 compris) ne partent pas */
+     de 05:30 compris) ne partent pas. 15 décembre, 14:20 (plus de boutique) : 381 − 7 = 374 */
   ok(opt && opt.bilan && opt.bilan.passes === 8 && opt.bilan.crees === TOTAL - 7 && crees.length === TOTAL - 7, 'bilan : ' + (TOTAL - 7) + ' créés, 8 blocs du jour déjà commencés non envoyés, le déjeuner de 12:20 compris (' + JSON.stringify(opt && opt.bilan && {crees: opt.bilan.crees, passes: opt.bilan.passes}) + ')');
   ok(!mardi.some(c => /Déjeuner|Douche \+ préparation|Anki 1|Approfondir/.test(c.input.summary)) && mardi.some(c => c.input.summary === '🦇 😴 Micro-sieste' && c.input.startTime === '2026-12-22T12:40:00+01:00') && mardi.some(c => c.input.summary === '🦇 Lire' && c.input.startTime === '2026-12-22T13:00:00+01:00'), 'le déjeuner de 12:20 et la matinée ne sont pas posés ; la micro-sieste de 12:40 et le « Lire » de 13:00 le sont (' + mardi.slice(0, 3).map(c => c.input.startTime.slice(11, 16) + ' ' + c.input.summary).join(', ') + ')');
   await ctx.close();

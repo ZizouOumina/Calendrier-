@@ -120,7 +120,9 @@ console.log('\n== 266) Vacances et « aujourd\'hui ne compte pas » ==');
      déclare jour par jour avec « Aujourd'hui ne compte pas », qui sort le jour des moyennes. */
   ok(!g.some(x => /15:30 Cours/.test(x)) && g.some(x => /Lire/.test(x)) && g.some(x => /Réexpliquer/.test(x)),
      'pendant les vacances, la plage de cours se libère : Lire et Réexpliquer prennent sa place');
-  ok(g.some(x => /Anki 1/.test(x)) && g.some(x => /Projets perso/.test(x)),
+  /* 15 décembre, 14:20 (« je veux pas de boutique jusque apres les exmanes ») : jusqu'au dernier examen, plus de bloc de
+     projet -- la journée de travail tient en étude : le « Lire » prend 15:00 → 18:00, à la place des deux blocs de la boutique */
+  ok(g.some(x => /Anki 1/.test(x)) && g.includes('15:00 Lire') && !g.some(x => /Projets perso|Temps libre/.test(x)),
      'et le reste de la journée de travail tient — ce n\'est pas du temps libre');
   const prevu = await fr.evaluate(() => window.__bcPrevu('2026-12-24'));
   ok(prevu.rev > 0 && prevu.proj === 0, 'la grille prévoit donc bien de la révision (les projets, eux, n\'ont plus de cible) : ' + JSON.stringify(prevu));

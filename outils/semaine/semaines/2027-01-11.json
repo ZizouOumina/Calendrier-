@@ -541,13 +541,8 @@
    },
    {
     "h": "15:00",
-    "l": "Projets perso 4",
-    "c": "Examen de Biología celular demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
-   },
-   {
-    "h": "16:00",
-    "l": "Projets perso 5",
-    "c": "Examen de Biología celular demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Cartes d'erreurs de la semaine",
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Biología celular, demain, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "17:00",
@@ -921,7 +916,7 @@
    ]
   },
   "cible": {
-   "rev": 565,
+   "rev": 675,
    "proj": 0,
    "es": 0
   },
@@ -1001,7 +996,7 @@
    {
     "h": "17:00",
     "l": "Lire",
-    "c": "Première lecture — Documentación, le lundi 18 janvier (J-5) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Documentación, le lundi 18 janvier (J-5) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "18:00",
@@ -1414,7 +1409,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Première lecture — Documentación, le lundi 18 janvier (J-4) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Documentación, le lundi 18 janvier (J-4), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "06:30",
@@ -1429,22 +1424,22 @@
    {
     "h": "07:20",
     "l": "Approfondir",
-    "c": "Première lecture — Documentación, le lundi 18 janvier (J-4) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Annales — Documentación, le lundi 18 janvier (J-4). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Première lecture — Documentación, le lundi 18 janvier (J-4) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Documentación, le lundi 18 janvier (J-4), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "Première lecture — Documentación, le lundi 18 janvier (J-4) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Révision d’examen — Documentación, le lundi 18 janvier (J-4) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "11:20",
     "l": "Question ouverte ou autre",
-    "c": "Première lecture — Documentación, le lundi 18 janvier (J-4) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Question d’examen — Documentación, le lundi 18 janvier (J-4) : une question ouverte ou 10 QCM des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire. Chaque erreur devient une carte."
    },
    {
     "h": "12:20",
@@ -1459,12 +1454,12 @@
    {
     "h": "13:00",
     "l": "Simulation dentaire",
-    "c": "Première lecture — Documentación, le lundi 18 janvier (J-4) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Examen blanc — Documentación, le lundi 18 janvier (J-4) : les trois quarts du bloc aux conditions de l’épreuve (sans support, en espagnol), puis la correction ; une carte par erreur."
    },
    {
     "h": "14:00",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Première lecture — Documentación, le lundi 18 janvier (J-4) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Documentación, le lundi 18 janvier (J-4), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "14:50",
@@ -1473,18 +1468,8 @@
    },
    {
     "h": "15:00",
-    "l": "Projets perso 4",
-    "c": "Pas de cours aujourd'hui : l'après-midi devient deux blocs de projet, celui-ci d'abord. Même règle que les autres : un livrable à rendre d'abord, sinon la prochaine ligne non cochée du dossier e-commerce."
-   },
-   {
-    "h": "16:00",
-    "l": "Projets perso 5",
-    "c": "Un jour sans cours, l'après-midi : même règle, un livrable d'abord, sinon la boutique."
-   },
-   {
-    "h": "17:00",
     "l": "Lire",
-    "c": "Première lecture — Documentación, le lundi 18 janvier (J-4) : le tema suivant de ton cronograma, version courte (40 min : survol, partie par partie IA fermée, vérification, 10 cartes écrites par toi, puis « vérifie mes cartes »). Puis le suivant."
+    "c": "Documentación, le lundi 18 janvier (J-4) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "18:00",
@@ -1853,7 +1838,7 @@
    ]
   },
   "cible": {
-   "rev": 565,
+   "rev": 675,
    "proj": 0,
    "es": 0
   },

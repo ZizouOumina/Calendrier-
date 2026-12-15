@@ -541,13 +541,8 @@
    },
    {
     "h": "15:00",
-    "l": "Projets perso 4",
-    "c": "Examen d’Antropología demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
-   },
-   {
-    "h": "16:00",
-    "l": "Projets perso 5",
-    "c": "Examen d’Antropología demain : ce bloc passe à la révision — les études d’abord. La boutique reprend après l’épreuve."
+    "l": "Cartes d'erreurs de la semaine",
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Antropología, demain, un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "17:00",
@@ -921,7 +916,7 @@
    ]
   },
   "cible": {
-   "rev": 565,
+   "rev": 675,
    "proj": 0,
    "es": 0
   },
