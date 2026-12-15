@@ -181,8 +181,11 @@ console.log('\n== 84.6) Cibles hebdo : constantes en revision, croissantes en pr
      14 décembre, vers 09:05 (sa sieste de 09:00 à 10:15) : « Étudier en avance » (73 min) devient la sieste, l'« Anki 2 » de
      08:30 (25 min, ses cours téléchargés) ne compte plus : 431 + 555 + 530 + 535 + 455 + 584 + 603 = 3 693 min, 61 h 33
      14 décembre, vers 18:05 et 18:10 (nuit blanche, « je suis ko ») : le lundi 14 sort du plan, sa soirée aussi (ni papier,
-     ni clôture du cours, ni Anki au retour) : 351 + 555 + 530 + 535 + 455 + 584 + 603 = 3 613 min, 60 h 13 */
-  ok(pr(rep.es) === 0 && pr(rep.rev) === 60.22, 'la semaine du 14 decembre, dans la période boutique et l\'étude intensive : plus d\'espagnol, et 60 h 13 de revision (le lundi 14 de 10:20 au trajet de l\'aller, après sa sieste et sans soirée, le mercredi 05:30 reste de l\'Anki, les blocs de projets du rattrapage, les matins sans JJB, les soirées du rattrapage et l\'Approfondir du lundi 14) (' + pr(rep.es) + ' / ' + pr(rep.rev) + ')');
+     ni clôture du cours, ni Anki au retour) : 351 + 555 + 530 + 535 + 455 + 584 + 603 = 3 613 min, 60 h 13
+     15 décembre, 05:55 (« je suis éteint », rendormi jusqu'à 07:25) : le mardi 15 commence à 08:15 (REVEILS_DATES) --
+     l'Anki 1 de 05:30 (50 min) sort, l'Approfondir tombe de 92 à 45 min : 351 + 458 + 530 + 535 + 455 + 584 + 603 =
+     3 516 min, 58 h 36 */
+  ok(pr(rep.es) === 0 && pr(rep.rev) === 58.6, 'la semaine du 14 decembre, dans la période boutique et l\'étude intensive : plus d\'espagnol, et 58 h 36 de revision (le lundi 14 de 10:20 au trajet de l\'aller, après sa sieste et sans soirée, le mardi 15 dès 08:15, le mercredi 05:30 reste de l\'Anki, les blocs de projets du rattrapage, les matins sans JJB, les soirées du rattrapage et l\'Approfondir du lundi 14) (' + pr(rep.es) + ' / ' + pr(rep.rev) + ')');
   ok(pr(t.proj) === 0, 'grille type : plus aucun projet prevu, sans minuteur depuis le 25 septembre (' + pr(t.proj) + ')');
 }
 

@@ -67,6 +67,13 @@ python3 outils/semaine/build_guide.py
   11:00** (Documentación 8), au Luxembourg ; la révision commence ce jour-là à 11:20, le premier examen blanc d'Anatomía
   reste le lundi 28 à 15:00. L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 21) ; celui du mardi 15 a été mis à
   la main. Semaines du 14 et du 21 réextraites.
+- Depuis le 15 décembre, 05:55 (« Je suis éteint wallah trop trop fatigué » ; couché à 22:30, la gorge qui gratte) : il
+  se rendort jusqu'à 07:25. Le mardi 15 commence à 08:15 (`REVEILS_DATES` : douche 07:25, petit-déjeuner 07:40, la fin de
+  l'« Approfondir » à 08:15, `des` à 09:00) : le bloc de 05:30 saute, 7 h 38 au minuteur. Le rattrapage (grilles.json
+  réextraite, `plan.py`) : 5 temas le mardi 15 (Epidemiología 2 passe au mercredi 16), 37 le dimanche 20, 55 le mercredi
+  23, les 81 le **lundi 28 vers 12:15** (Documentación 8) ; la révision commence ce jour-là à 13:00, l'examen blanc reste
+  à 15:00. L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 22) ; ceux du mardi 15 et du mercredi 16 ont été mis
+  à la main. Semaines du 14, du 21 et du 28 réextraites.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

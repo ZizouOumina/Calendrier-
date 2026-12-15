@@ -1,5 +1,31 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 15 décembre, 05:55 — « Je suis éteint wallah trop trop fatigué »
+> **Ce que je lui ai répondu** (à 05:58) : réveil à 07:25 et se rendormir tout de suite -- un cycle de sommeil complet,
+>   moins KO qu'après une demi-heure. À 07:25 la douche, le petit-déjeuner, Anatomía 1.1 à 08:15 ; le cours de 15:30 ne
+>   bouge pas ; s'il a de la fièvre au réveil, il le dit. Vers 06:05 : la Batcave et l'agenda recalés, 5 temas aujourd'hui
+>   (Epidemiología 2 passe à demain matin), la fin du rattrapage le lundi 28 vers 12:15 au lieu de 11:00.
+> **La Batcave** (v257) : `REVEILS_DATES` au mardi 15 -- la douche à 07:25, le petit-déjeuner à 07:40, la fin de
+>   l'« Approfondir » à 08:15 (`des` à 09:00) ; le bloc de 05:30 saute. 7 h 38 au minuteur au lieu de 9 h 15.
+>   `GCAL_RECONSTRUCTION_TACHES` à 22 : sa prochaine ouverture repose l'agenda jusqu'au 24 janvier, une fois.
+> **Le rattrapage** (grilles.json réextraite, `plan.py` relancé) : 5 temas le mardi 15 (Anatomía 1.1 à 08:15,
+>   Epidemiología 1, Biología 1, Antropología 1, Anatomía 1.2), 11 le mercredi 16 (Epidemiología 2 l'ouvre à 06:10), 37
+>   le dimanche 20, 55 le mercredi 23, 58 le jeudi 24, 65 le vendredi 25, 71 le samedi 26, 77 le dimanche 27, les 81 le
+>   **lundi 28 vers 12:15** (Documentación 8, au Luxembourg). La révision commence ce jour-là à 13:00 ; les annales à
+>   14:00 et le premier examen blanc d'Anatomía à 15:00 ne bougent pas.
+> **L'agenda, à la main** : mardi 15, l'« Anki 1 » de 05:30 supprimé, la douche 07:25, le petit-déjeuner 07:40,
+>   l'« Approfondir » 08:15 → 09:00, les blocs de 09:00 à 14:50 aux temas du nouveau plan ; mercredi 16, les 7 blocs
+>   d'étude au nouveau plan (son agenda disait encore le plan d'avant-hier : « jour 3 », la fin le dimanche 27).
+> **Pages** : « Ma journée » et « Ta semaine » (v47) -- semaines du 14, du 21 et du 28 réextraites ; la semaine type, le
+>   plan (machine) et la prise en main au mardi 08:15.
+
+> ### Lundi 14 décembre, 22:22 — « Je dors à 22h30 je sens que je commence à avoir mal à la gorge »
+> **Ce que je lui ai répondu** : au lit à 22:30, le téléphone posé. Pour la gorge : un grand verre d'eau et une cuillère de
+>   miel ce soir ; demain, boire beaucoup, un gargarisme d'eau tiède salée matin et soir, du paracétamol si ça fait mal
+>   (selon la notice) ; pharmacie ou médecin au-delà de 38,5 °C, avec des points blancs au fond de la gorge ou si avaler
+>   devient très dur. Le plan ne bougeait pas (réveil 05:25) ; s'il se réveillait avec de la fièvre ou très mal en
+>   avalant : se rendormir et me le dire. Rien changé ce soir-là (il se couchait huit minutes plus tard).
+
 > ### Lundi 14 décembre, vers 18:08 — « ok parce que ajd j'ai reussi a rien faire je suis ko »
 > **Ce que je lui ai répondu** : il n'a pas « rien fait » : 75 questions type examen aujourd'hui (ses examens blancs).
 >   Le plan se décale d'un jour pendant qu'il dort : les temas d'aujourd'hui passent à demain ; mardi 15 à 05:30, il

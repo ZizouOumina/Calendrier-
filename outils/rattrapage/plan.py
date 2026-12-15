@@ -135,6 +135,12 @@ plan. Le plan repart du mardi 15 (DEBUT, FILE_DES) : pas d'Anki ce premier jour 
 entrent le 15 (ARRIVEES). Le plan : 81 temas en 14 jours ; 6 le mardi 15 (Anatomía 1.1, Epidemiología 1, Biología 1,
 Antropología 1, Anatomía 1.2, Epidemiología 2), 38 le dimanche 20, 56 le mercredi 23, 59 le jeudi 24, 66 le vendredi 25,
 72 le samedi 26, 78 le dimanche 27, les 81 le lundi 28 vers 11:00 (Documentación 8, au Luxembourg).
+
+15 décembre, 05:55 (« Je suis éteint wallah trop trop fatigué » ; couché à 22:30, la gorge qui commence à gratter) : il se
+rendort jusqu'à 07:25, et le mardi 15 commence à 08:15 (REVEILS_DATES dans la Batcave ; grilles.json réextraite) -- 1 h 37
+de moins. 5 temas le mardi 15 (Anatomía 1.1 à 08:15, Epidemiología 1, Biología 1, Antropología 1, Anatomía 1.2 ;
+Epidemiología 2 passe au mercredi 16), 37 le dimanche 20, 55 le mercredi 23, 58 le jeudi 24, 65 le vendredi 25, 71 le
+samedi 26, 77 le dimanche 27, les 81 le lundi 28 vers 12:15 (Documentación 8, au Luxembourg).
 """
 import copy, json, os, sys
 
