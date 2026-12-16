@@ -156,15 +156,19 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
      tema -- le samedi 26, au Luxembourg
      15 décembre, 14:20 (« dans le détail », plus de boutique) : 1 h 30 par tema -- le mercredi 30, au Luxembourg
      15 décembre, 15:41 (« pas le 30, c'est trop tard ») : l'ordre des examens -- le lundi 28, au Luxembourg ; Documentación
-     et Antropología du mercredi 13 au samedi 16 janvier, après l'examen de Biología */
-  ok(/Palier 1 sur 4 — aujourd’hui, toute ton étude compte : 4 h 46 au minuteur \(le rattrapage finit le jeudi 31, le jour du retour ; Documentación et Antropología du mercredi 13 au samedi 16 janvier, après l’examen de Biología\)\. Les habitudes montent pas à pas/.test(plan) && !/plancher|bonus/.test(plan), 'le plan du jour dit le palier et que toute l\'étude compte (' + (plan || '').slice(0, 130) + '…)');
+     et Antropología du mercredi 13 au samedi 16 janvier, après l'examen de Biología
+     15 décembre, 16:59 (40 cartes, 1 h 45 par tema) : le jeudi 31, le jour du retour ; Documentación et Antropología
+     toujours en janvier
+     16 décembre, 15:40 (le rythme réel : une minute par diapo, les cartes prêtes) : tout est lu en décembre -- le dimanche
+     27, au Luxembourg ; plus rien en janvier ; le 28 et le 29, en famille */
+  ok(/Palier 1 sur 4 — aujourd’hui, toute ton étude compte : 4 h 46 au minuteur \(le rattrapage finit le dimanche 27, au Luxembourg\)\. Les habitudes montent pas à pas/.test(plan) && !/plancher|bonus/.test(plan), 'le plan du jour dit le palier et que toute l\'étude compte (' + (plan || '').slice(0, 130) + '…)');
   ok(/jusqu’au 14 déc\./.test(plan), 'et jusqu\'à quand');
   ok(/Révision — 0 sur 4 h 46 — il reste 4 h 46/.test(plan), 'la révision du jour se compte sur la grille entière : 4 h 46');
   const nCases = (/Ma journée : (\d+) cases pas encore cochées/.exec(plan) || [])[1];
   ok(nCases === '9', 'neuf cases, le samedi (la coupe de cheveux en plus) (' + nCases + ')');
   ok(!/Absence/.test(plan), 'aucune « absence » pour les jours du 2 au 11 : ils ne devaient rien');
   const sem = await texte(fr, 'dash-semaine');
-  ok(/Palier 1 sur 4 jusqu'au 14 déc\. : l'étude en entier \(le rattrapage finit le jeudi 31, le jour du retour ; Documentación et Antropología du mercredi 13 au samedi 16 janvier, après l’examen de Biología\), le reste à 40 %/.test(sem), 'la ligne de la semaine le dit aussi (' + (sem || '').slice(0, 130) + '…)');
+  ok(/Palier 1 sur 4 jusqu'au 14 déc\. : l'étude en entier \(le rattrapage finit le dimanche 27, au Luxembourg\), le reste à 40 %/.test(sem), 'la ligne de la semaine le dit aussi (' + (sem || '').slice(0, 130) + '…)');
 
   console.log('\n== 3) Les cases de « Ma journée » montent par paliers ==');
   /* 8 décembre : la montée repart le mercredi 9 -- la veille est le mardi 8, le palier 1 s'ouvre le mercredi 9, le palier 2
@@ -279,7 +283,9 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
   /* 13 décembre, 22:30 (levé à 15:45) : le rattrapage repart le lundi 14 -- le dimanche 13 n'a pas de tema non plus */
   /* 14 décembre, vers 18:05 (épuisé, rien de fait) : le rattrapage repart le mardi 15 -- le lundi 14 n'a plus de tema */
   /* 15 décembre, 13:03 : malade le mardi 15 -- le rattrapage repart le mercredi 16 */
-  const joursR = jours.filter(i => i >= '2026-12-16');
+  /* 16 décembre, 15:40 (le rythme réel) : le mercredi 16, écrit à la main, n'a plus de tema -- le rattrapage repart le
+     jeudi 17 */
+  const joursR = jours.filter(i => i >= '2026-12-17');
   /* 13 décembre, 07:20 : B -- 12 jours, la fin le jeudi 24, avant le Luxembourg
      13 décembre, 22:30 : 12 jours, du lundi 14 au vendredi 25, au Luxembourg
      14 décembre, 10:01 : Documentación au plan -- 14 jours, du lundi 14 au dimanche 27, au Luxembourg
@@ -288,8 +294,14 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
      15 décembre, 14:20 (« dans le détail », plus de boutique) : 15 jours, du mercredi 16 au mercredi 30, au Luxembourg
      15 décembre, 15:41 (« pas le 30, c'est trop tard ») : l'ordre des examens -- 13 jours en décembre, du mercredi 16 au
      lundi 28, au Luxembourg (Anatomía jusqu'au lundi 21, Epidemiología jusqu'au vendredi 25, Biología jusqu'au lundi 28) ;
-     Documentación et Antropología du mercredi 13 au samedi 16 janvier */
-  ok(!/Rattrapage, jour/.test(pl['2026-12-12'].premier + pl['2026-12-13'].premier + pl['2026-12-14'].premier + pl['2026-12-15'].premier) && joursR.every(i => /Rattrapage, jour \d+ sur 16 : \d+ temas? finis? aujourd’hui, [^.]* au minuteur\. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología\./.test(pl[i].premier) && !/plancher|Bonus/.test(pl[i].premier)), 'la consigne du premier bloc de chaque jour, dès le mardi 15 : le jour du rattrapage, et que tous les blocs comptent ; le lundi 14, plus de tema (' + joursR.filter(i => !/Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier/.test(pl[i].premier)).join(', ') + ')');
+     Documentación et Antropología du mercredi 13 au samedi 16 janvier
+     15 décembre, 16:59 (40 cartes, 1 h 45 par tema) : 16 jours en décembre, du mercredi 16 au jeudi 31, le jour du retour
+     (Anatomía jusqu'au mercredi 23, Epidemiología jusqu'au lundi 28, Biología jusqu'au jeudi 31)
+     16 décembre, 15:40 (le rythme réel : une minute par diapo, les cartes prêtes) : 11 jours, du jeudi 17 au dimanche 27,
+     au Luxembourg (Anatomía jusqu'au samedi 19, Epidemiología jusqu'au mardi 22, Biología jusqu'au mercredi 23,
+     Documentación jusqu'au vendredi 25, Antropología jusqu'au dimanche 27) ; plus rien en janvier ; le 28 et le 29, en
+     famille */
+  ok(!/Rattrapage, jour/.test(pl['2026-12-12'].premier + pl['2026-12-13'].premier + pl['2026-12-14'].premier + pl['2026-12-15'].premier + pl['2026-12-16'].premier) && joursR.every(i => /Rattrapage, jour \d+ sur 11 : \d+ temas? finis? aujourd’hui, [^.]* au minuteur\. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au samedi 19, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au vendredi 25, Antropología jusqu’au dimanche 27, au Luxembourg\./.test(pl[i].premier) && !/plancher|Bonus/.test(pl[i].premier)), 'la consigne du premier bloc de chaque jour, dès le jeudi 17 : le jour du rattrapage, et que tous les blocs comptent ; du samedi 12 au mercredi 16 (écrit à la main), pas de tema (' + joursR.filter(i => !/Antropología jusqu’au dimanche 27, au Luxembourg/.test(pl[i].premier)).join(', ') + ')');
   ok(joursR.every(i => { const m = /aujourd’hui, ([^.]*) au minuteur\./.exec(pl[i].premier); const c = pl[i].cible, h = Math.floor(c / 60), r = c % 60; return m && m[1] === (h ? (r ? h + ' h ' + (r < 10 ? '0' : '') + r : h + ' h') : r + ' min'); }), 'et le même temps au minuteur que le tableau de bord');
 
   console.log('\n== 5) Les consignes : toute l\'étude compte, plus de bonus ==');
@@ -349,14 +361,20 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
      temas le mercredi 16, toujours 8 h 35 au minuteur.
      15 décembre, 15:41 (« pas le 30, c'est trop tard ») : l'ordre des examens, Anatomía d'abord -- Anatomía 1.1 de 05:30
      à 07:50, Anatomía 1.2 jusqu'à 09:20, Anatomía 2.1 I jusqu'à 10:50, puis Anatomía 2.1 II. Cinq temas le mercredi 16,
-     toujours 8 h 35 au minuteur. */
-  const m16 = await C(fr, 'Anki matinal', '2026-12-16', '05:30'), a16 = await C(fr, 'Anki 1', '2026-12-16', '07:20'), e16 = await C(fr, 'Étudier en avance', '2026-12-16', '08:20'), q16 = await C(fr, 'Question ouverte ou autre', '2026-12-16', '10:20');
+     toujours 8 h 35 au minuteur.
+     16 décembre, 15:40 (le rythme réel : une minute par diapo, les cartes prêtes) : le mercredi 16, écrit à la main
+     (Anatomía 1.1, 1.2 et la moitié du 2.1), n'a plus de tema ; le premier jour est le jeudi 17 -- « Anki 1 » (05:30) : les
+     cartes dues jusqu'à 06:00, puis Anatomía 2.1 II jusqu'à 06:30. Onze temas le jeudi 17, 8 h 55 au minuteur. */
+  const m16 = await C(fr, 'Anki matinal', '2026-12-16', '05:30'), a17 = await C(fr, 'Anki 1', '2026-12-17', '05:30'), l17 = await C(fr, 'Lire', '2026-12-17', '07:20'), k17 = await C(fr, 'Anki 2', '2026-12-17', '09:00'), e17 = await C(fr, 'Étudier en avance', '2026-12-17', '10:00');
   /* 9 décembre, le sprint : 1 h 15 par tema -- Anatomía 7 finit à 07:35, Anatomía 8 à 08:50, puis Anatomía 1.1 ;
      « Approfondir » (13:00) n'est plus du bonus : Epidemiología 1 */
-  ok(/^📚 Anatomía 1\.1 — Rattrapage, jour 1 sur 16 : 3 temas finis aujourd’hui, 8 h 35 au minuteur\. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología\. Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1\.1, à 1 h 45 par tema, dans le détail — une carte par détail qui peut tomber, 40 environ\. Anatomía d’abord, en entier : son examen est le premier\./.test(m16) && /05:30 → 06:30 : Anatomía 1\.1 · Homeostasis I \(la suite au bloc suivant\)\./.test(m16) && !/Anatomía 7|Actividad 5|génétique|plancher|Bonus/.test(m16), 'le premier bloc du mercredi 16 : « jour 1 sur 16 », Anatomía 1.1 à 05:30 (le mardi 15, malade ; il part de zéro), Anatomía d\'abord, toute l\'étude compte (' + m16.slice(0, 80) + '…)');
+  ok(!/📚|Rattrapage, jour/.test(m16) && /^📚 Anatomía 2\.1 II — Rattrapage, jour 1 sur 11 : 11 temas finis aujourd’hui, 8 h 55 au minuteur\. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au samedi 19, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au vendredi 25, Antropología jusqu’au dimanche 27, au Luxembourg\. Le rythme réel, dès ce matin : une minute par diapo, et tes cartes sont prêtes/.test(a17) && /05:30 → 06:00 : Anki, les cartes dues \(le 1\.1 et le 1\.2\)/.test(a17) && /06:00 → 06:30 : Anatomía 2\.1 II · Fisiología de la sangre II \(43 diapos\) : la fin du 2\.1, là où tu t’es arrêté hier soir ; fini, importe ses 65 cartes\./.test(a17) && !/Anatomía 7|Actividad 5|génétique|plancher|Bonus/.test(a17), 'le mercredi 16, écrit à la main, sans tema ; le premier bloc du jeudi 17 : « jour 1 sur 11 », les cartes dues, puis Anatomía 2.1 II à 06:00, au rythme réel (une minute par diapo, les cartes prêtes) ; toute l\'étude compte (' + a17.slice(0, 80) + '…)');
   /* 15 décembre, 16:59 (« 25 cartes par tema cest pas assez ») : 1 h 45 par tema et 40 cartes -- Anatomía 1.1 finit à 08:05,
-     Anatomía 1.2 de 08:20 à 10:05, Anatomía 2.1 I à 10:20 ; 3 temas le mercredi 16 */
-  ok(/^📚 Anatomía 1\.1 \(fin\) — 07:20 → 08:05 : la fin d’Anatomía 1\.1\. 08:05 → 08:20 : marge, tes cartes du jour dans Anki\./.test(a16) && /^📚 Anatomía 1\.2 — 08:20 → 10:05 : Anatomía 1\.2 · Homeostasis II\. 10:05 → 10:20 : marge/.test(e16) && /^📚 Anatomía 2\.1 I — 10:20 → 11:20 : Anatomía 2\.1 I · Fisiología de la sangre I \(la suite au bloc suivant\)\./.test(q16) && !/Epidemiología|Biología|Antropología/.test(a16 + e16 + q16) && !/Bonus/.test(m16 + a16 + e16 + q16), '1 h 45 par tema, Anatomía d\'abord : Anatomía 1.1 jusqu\'à 08:05, 1.2 de 08:20 à 10:05, 2.1 I à 10:20 -- aucune autre matière, sans bonus (' + a16.slice(0, 80) + '…)');
+     Anatomía 1.2 de 08:20 à 10:05, Anatomía 2.1 I à 10:20 ; 3 temas le mercredi 16
+     16 décembre, 15:40 (le rythme réel) : le jeudi 17, une minute par diapo -- « Lire » (07:20) : Anatomía 2.2 (31 diapos)
+     jusqu'à 07:50, 2.3 (24) jusqu'à 08:15, 3.1, l'introduction (42), jusqu'à 09:00 ; « Anki 2 » (09:00) : 3.1, l'épithélium
+     (42), jusqu'à 09:40, puis les nouvelles cartes ; « Étudier en avance » (10:00) : 3.2 (53) jusqu'à 10:55 */
+  ok(/^📚 Anatomía 2\.2 · Anatomía 2\.3 · Anatomía 3\.1 \(introducción\) — 07:20 → 07:50 : Anatomía 2\.2 · Hemostasia y coagulación \(31 diapos\)\. 07:50 → 08:15 : Anatomía 2\.3 · Grupos sanguíneos y tipos de sangre \(24 diapos\)\. 08:15 → 09:00 : Anatomía 3\.1 \(introducción\) · Introducción a la histología \(42 diapos\)\./.test(l17) && /^📚 Anatomía 3\.1 \(epitelial\) — 09:00 → 09:40 : Anatomía 3\.1 \(epitelial\) · Tejido epitelial \(42 diapos\)\. 09:40 → 10:00 : Anki, les nouvelles cartes/.test(k17) && /^📚 Anatomía 3\.2 · Anatomía 4 I · Anatomía 4 II — 10:00 → 10:55 : Anatomía 3\.2 · Tejido conjuntivo \(53 diapos\)\./.test(e17) && !/Epidemiología|Biología|Antropología/.test(l17 + k17 + e17) && !/Bonus/.test(a17 + l17 + k17 + e17), 'une minute par diapo, Anatomía d\'abord : 2.2 et 2.3 de 07:20 à 08:15, 3.1 jusqu\'à 09:40, puis les nouvelles cartes ; 3.2 de 10:00 à 10:55 -- aucune autre matière, sans bonus (' + l17.slice(0, 80) + '…)');
   /* 9 décembre, 02:00 : le batch de 12:20 déborde (le déjeuner vers 13:15, les dents, la vaisselle) -- « Approfondir » sort de la
      grille du 9 : la micro-sieste sans sieste dure jusqu'à 14:00 et le dit ; Epidemiología 1 passe au jeudi 10, 07:05, dans le
      créneau de la salle devenu « Lire » */
@@ -382,8 +400,10 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
   /* 14 décembre, vers 18:05 : le lundi 14 n'a plus de soirée (au lit à 20:40) -- la clôture du cours se lit le mardi 15
      (18:30, palier 2) et le jeudi 17 */
   /* 15 décembre, 13:03 : le mardi 15, malade, n'a plus de grille -- la clôture du cours se lit le mercredi 16 et le jeudi 17 */
-  const clore = await C(fr, 'Clore le cours du jour', '2026-12-16', '20:25'), clore11 = await C(fr, 'Clore le cours du jour', '2026-12-17', '20:25');
-  ok([clore, clore11].every(t => /^Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau\./.test(t) && !/Bonus|plancher/.test(t)), 'la clôture du cours, le mercredi 16 et le jeudi 17 au soir : plus de bonus, la consigne du rattrapage (' + clore.slice(0, 60) + ' · ' + clore11.slice(0, 60) + ')');
+  /* 16 décembre, 15:40 (le rythme réel) : le mercredi 16, écrit à la main, n'a plus de tema -- sa clôture redevient
+     l'ordinaire ; celle du rattrapage se lit le jeudi 17 et le vendredi 18 */
+  const clore = await C(fr, 'Clore le cours du jour', '2026-12-17', '20:25'), clore11 = await C(fr, 'Clore le cours du jour', '2026-12-18', '20:25');
+  ok([clore, clore11].every(t => /^Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau\./.test(t) && !/Bonus|plancher/.test(t)), 'la clôture du cours, le jeudi 17 et le vendredi 18 au soir : plus de bonus, la consigne du rattrapage (' + clore.slice(0, 60) + ' · ' + clore11.slice(0, 60) + ')');
   const es21 = await C(fr, 'Español · gramática', '2026-12-21', '14:00'), clore21 = await C(fr, 'Clore le cours du jour', '2026-12-21', '20:25');
   ok(!/Palier|Bonus/.test(es21) && !/Palier|Bonus/.test(clore21), 'après le dimanche 20, les consignes redeviennent celles de la grille');
   /* 13 décembre, 05:15 : la salle est en pause du 13 décembre au 20 janvier (ETUDE_INTENSIVE) -- ni le lundi 14 ni le mardi
@@ -468,15 +488,19 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
      26, jour 11 ; le lundi 28, jour 13 ; les mardi 29 et mercredi 30, plus de rattrapage. Documentación et Antropología
      en janvier, 4 jours : du mercredi 13 au soir (Documentación 1) au samedi 16 (Antropología 10) ; le dimanche 17, plus
      de rattrapage. Antropología 7 tombe le vendredi 15 janvier. */
-  console.log('\n== 6) Le rattrapage : 13 jours, du mercredi 16 au lundi 28 décembre, puis 4 en janvier, du mercredi 13 au samedi 16 ==');
+  console.log('\n== 6) Le rattrapage : 11 jours, du jeudi 17 au dimanche 27 décembre ; plus rien en janvier ==');
   const r1 = await C(fr, 'Anki 2', '2026-12-25', '05:30'), r24 = await C(fr, 'Anki 1', '2026-12-24', '05:30'), r2 = await C(fr, 'Anki 1', '2026-12-26', '05:30'), r19 = await C(fr, 'Anki 1', '2026-12-21', '05:30');
   const jour = iso => fr.evaluate(i => { const dow = new Date(i + 'T12:00:00').getDay(); return window.__bcGrille(window.__bcCle(dow), i).map(b => window.__bcConsigne(b[1], dow, i, b[0]) || '').join(' '); }, iso);
-  const j28 = await jour('2026-12-28'), j29 = await jour('2026-12-29'), j30 = await jour('2026-12-30'), j31 = await jour('2026-12-31'), j01 = await jour('2027-01-01'), j13 = await jour('2027-01-13'), j16j = await jour('2027-01-16'), j17 = await jour('2027-01-17');
+  const j27 = await jour('2026-12-27'), j28 = await jour('2026-12-28'), j29 = await jour('2026-12-29'), j30 = await jour('2026-12-30'), j31 = await jour('2026-12-31'), j01 = await jour('2027-01-01'), j13 = await jour('2027-01-13'), j16j = await jour('2027-01-16'), j17 = await jour('2027-01-17');
   /* 15 décembre, 16:59 (40 cartes, 1 h 45 par tema) : 16 jours en décembre -- Epidemiología finie le lundi 28, Biología 14 le
-     jeudi 31, le jour du retour ; le vendredi 1er janvier, plus de tema */
-  ok(/Rattrapage, jour 9 sur 16/.test(r24) && /Rattrapage, jour 10 sur 16/.test(r1) && /Rattrapage, jour 11 sur 16/.test(r2 || '') && /Biología jusqu’au jeudi 31, le jour du retour/.test(r1) && /Rattrapage, jour 13 sur 16/.test(j28) && /Epidemiología 21 \(fin\) · Biología 1/.test(j28) && /Rattrapage, jour 14 sur 16/.test(j29) && /Rattrapage, jour 15 sur 16/.test(j30) && /Rattrapage, jour 16 sur 16/.test(j31) && /Biología 14 \(fin\)/.test(j31) && !/Rattrapage, jour|📚/.test(j01), 'le jeudi 24, jour 9 sur 16 ; le vendredi 25, jour 10 ; le samedi 26, jour 11 ; le lundi 28, Epidemiología finie, Biología commence ; le dernier jour de décembre est le jeudi 31, le jour du retour (Biología 14) ; le vendredi 1er janvier, plus de tema');
-  ok(/Rattrapage de janvier, jour 1 sur 4/.test(j13) && /Documentación 1 · /.test(j13) && /Rattrapage de janvier, jour 4 sur 4/.test(j16j) && /Antropología 10 · El siglo XX/.test(j16j) && !/Rattrapage|📚/.test(j17), 'janvier : jour 1 sur 4 le mercredi 13 (Documentación 1), jour 4 sur 4 le samedi 16 (Antropología 10) ; le dimanche 17, plus de tema');
-  ok(/^📚 [^—]* — Rattrapage, jour 6 sur 16 : \d+ temas? finis? aujourd’hui/.test(r19) && !/Palier/.test(r19) && /au minuteur\./.test(r19), 'le lundi 21 : le rattrapage sans palier, sur toute la grille (' + (r19 || '').slice(0, 80) + ')');
+     jeudi 31, le jour du retour ; le vendredi 1er janvier, plus de tema
+     16 décembre, 15:40 (le rythme réel : une minute par diapo, les cartes prêtes) : 11 jours, du jeudi 17 au dimanche 27,
+     au Luxembourg -- le jeudi 24, jour 8 ; le vendredi 25, jour 9 (Documentación finie vers 18:58) ; le samedi 26, jour
+     10 ; le dimanche 27, jour 11 sur 11 (Antropología 10, fini vers 10:33) ; le lundi 28 et le mardi 29, en famille, puis
+     plus rien : tout est lu en décembre, plus rien en janvier */
+  ok(/Rattrapage, jour 8 sur 11/.test(r24) && /Rattrapage, jour 9 sur 11/.test(r1) && /Rattrapage, jour 10 sur 11/.test(r2 || '') && /Antropología jusqu’au dimanche 27, au Luxembourg/.test(r1) && /Documentación 8 finit vers 18:58 : Documentación est rattrapée/.test(r1) && /Rattrapage, jour 11 sur 11/.test(j27) && /Antropología 10 \(fin\)/.test(j27) && ![j28, j29, j30, j31, j01].some(t => /Rattrapage, jour|📚/.test(t)), 'le jeudi 24, jour 8 sur 11 ; le vendredi 25, jour 9 (Documentación finie vers 18:58) ; le samedi 26, jour 10 ; le dernier jour est le dimanche 27, au Luxembourg (Antropología 10) ; du lundi 28 (en famille, et le 29) au vendredi 1er janvier, plus de tema');
+  ok(![j13, j16j, j17].some(t => /Rattrapage|📚/.test(t)), 'janvier : plus rien du rattrapage, tout est lu en décembre -- ni le mercredi 13, ni le samedi 16, ni le dimanche 17');
+  ok(/^📚 [^—]* — Rattrapage, jour 5 sur 11 : \d+ temas? finis? aujourd’hui/.test(r19) && !/Palier/.test(r19) && /au minuteur\./.test(r19), 'le lundi 21 : le rattrapage sans palier, sur toute la grille (' + (r19 || '').slice(0, 80) + ')');
   /* 15 décembre, 12:18 (le mardi 15 dès 13:00) : Antropología 7 glisse au dimanche 20
      15 décembre, 13:03 puis 13:20 (1 h par tema) : il revient au samedi 19
      15 décembre, 14:20 (1 h 30 par tema) : il passe au lundi 21
@@ -484,8 +508,10 @@ console.log('\n== 1) Les paliers : trois jours chacun, du samedi 12 au dimanche 
   /* le vendredi 15 janvier, sans les dates d'examen enregistrées, la grille garde le cours de 15:30 : la consigne du « Lire »
      de 17:00 se lit directement (avec ses examens, la grille a ce bloc : outils/rattrapage/grilles.json) */
   /* 15 décembre, 16:59 (40 cartes, 1 h 45 par tema) : Antropología 7 passe au samedi 16, à 09:20 */
-  const j16 = await fr.evaluate(() => window.__bcConsigne('Approfondir', 6, '2027-01-16', '09:00') || '');
-  ok(/Antropología 7 · El Renacimiento/.test(j16), 'Antropología 7 à 9, que le cuestionario du vendredi 4 réclamait, sont rentrés dans la file (le 7 : samedi 16 janvier)');
+  /* 16 décembre, 15:40 (le rythme réel) : tout est lu en décembre -- Antropología 7 passe au samedi 26, au Luxembourg, à
+     la fin du « Lire » de 17:00 (17:40 → 18:00) */
+  const j26 = await fr.evaluate(() => window.__bcConsigne('Lire', 6, '2026-12-26', '17:00') || '');
+  ok(/Antropología 7 · El Renacimiento/.test(j26), 'Antropología 7 à 9, que le cuestionario du vendredi 4 réclamait, sont rentrés dans la file (le 7 : samedi 26 décembre, au Luxembourg)');
   /* 15 décembre, 05:55 (le mardi 15 dès 08:15) : le plan glisse de 1 h 37 -- Epidemiología 21 passe au dimanche 27 ; la
      lecture va jusqu'au 27
      15 décembre, 14:20 (1 h 30 par tema) : Epidemiología 21 passe au mardi 29, Anatomía 13.2 au lundi 28 ; la lecture va

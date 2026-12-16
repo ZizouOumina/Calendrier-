@@ -306,7 +306,11 @@ console.log('\n== 6) Le pas-à-pas embarqué dit la même chose, jour par jour =
          garde les étirements à la dose du jour, sans livre. Un soir sans ce bloc (un examen), et hors de ces journées, la
          ligne « Écrans coupés » et sa lecture. La grille qui compte est celle d'où le guide a été écrit (j.sig, avec les
          examens) : la grille de ce test, sans eux, garde le bloc de 21:00 les jours d'examen. */
-      const papierAttendu = String(j.sig || '').split('|').some(x => / 📖 Écran off — lecture papier$/.test(x)) && j.iso >= '2026-12-13' && j.iso <= '2027-01-20';
+      /* 16 décembre, 15:40 (le rythme réel, « le 28 et le 29 decembre je suis en famille je révise pas ») : ces deux jours
+         n'ont pas d'étude, même sur papier (etudeHorsBureau, jourEnFamille) -- le bloc de 21:00 y garde la ligne « Écrans
+         coupés » et son livre, comme hors des journées de 10 h */
+      const enFamille = j.iso === '2026-12-28' || j.iso === '2026-12-29';
+      const papierAttendu = String(j.sig || '').split('|').some(x => / 📖 Écran off — lecture papier$/.test(x)) && j.iso >= '2026-12-13' && j.iso <= '2027-01-20' && !enFamille;
       if(papierAttendu !== papierEtude) out.ecarts.push(j.iso + (papierAttendu ? ' : pas de ligne « Sur papier »' : ' : une ligne « Sur papier » hors des journées de 10 h'));
       if(sansLecture){
         out.sansLecture.push(j.iso);
