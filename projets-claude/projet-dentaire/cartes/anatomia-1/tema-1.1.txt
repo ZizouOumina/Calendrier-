@@ -5,7 +5,7 @@
 #deck column:3
 #guid column:4
 Corazón: «su pared está formada por endocardio, miocardio y pericardio». ¿Anatomía, histología o fisiología?	Histología (2 aurículas y 2 ventrículos = anatomía; bombear la sangre = fisiología)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-004
-Niveles de organización del cuerpo, de menor a mayor	Átomos → biomoléculas → células → tejidos → órganos → aparatos y sistemas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-005
+Niveles de organización del cuerpo, de menor a mayor	Átomos → biomoléculas → células → tejidos → órganos → aparatos y sistemas (y por encima, el organismo)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-005
 ¿Cuáles son los 4 elementos principales del cuerpo?	C, H, O, N (carbono, hidrógeno, oxígeno, nitrógeno)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-006
 ¿Qué es la célula?	La unidad básica estructural y funcional del cuerpo humano	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-010
 ¿Qué orgánulo sintetiza glucoproteínas y fosfolípidos?	El retículo endoplasmático rugoso	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-013
@@ -20,20 +20,20 @@ Proteínas: ¿qué orgánulo las sintetiza y cuál las modifica?	Los ribosomas l
 ¿Qué sistema produce las células sanguíneas y almacena minerales?	El óseo	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-030
 ¿Qué sistema transporta las grasas, mantiene los líquidos corporales y protege frente a los patógenos?	El linfático	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-032
 ¿Qué 3 sistemas mantienen el equilibrio ácido-base?	Cardiovascular, respiratorio y urinario	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-034
-¿Cómo describe el curso la membrana plasmática?	Un «mar» de lípidos fluidos con un mosaico de muchas proteínas diferentes	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-037
+Según el curso, ¿cómo es la distribución de la membrana plasmática?	Un «mar» de lípidos fluidos en continuo movimiento que contiene un mosaico de muchas proteínas diferentes	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-037
 Difusión simple: ¿usa proteínas de membrana? ¿Qué deja pasar?	No usa proteínas; pasan pequeñas moléculas hidrófobas y gases	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-043
 La difusión facilitada: ¿transporte pasivo o activo?	Pasivo: usa una proteína, pero no gasta energía	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-045
 Difusión facilitada: ¿qué 2 tipos de proteínas?	Canales y carriers	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-046
 Transporte activo primario: ¿qué energía usa y por qué?	La del ATP, porque va en contra del gradiente electroquímico	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-050
 Bomba sodio-potasio (el transportador ATP-dependiente más importante): ¿qué saca y qué introduce?	Saca 3 Na⁺ e introduce 2 K⁺	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-051
 ¿Para qué es muy importante la bomba sodio-potasio?	Para controlar el volumen celular	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-052
-La bomba sodio-potasio es un contratransporte: ¿activo primario o secundario?	Primario (usa el ATP directamente)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-053
+La bomba sodio-potasio mueve Na⁺ y K⁺ en sentidos opuestos: ¿transporte activo primario o secundario?	Primario: usa el ATP directamente (en el curso, simporte y antiporte son del secundario)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-053
 Transporte activo secundario: ¿de dónde saca la energía?	Del gradiente creado antes por un transporte activo primario: acopla una reacción no favorable a otra espontánea (a favor de gradiente)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-054
 Simporte o cotransporte: ¿sentido de los 2 solutos?	El mismo sentido	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-056
 Antiporte o contratransporte: ¿sentido de los 2 solutos?	Sentidos opuestos	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-057
-¿Cuántos tipos principales de endocitosis describe el curso?	3: mediada por receptores, fagocitosis y pinocitosis	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-060
+¿Cuántos tipos principales de endocitosis describe el curso?	3: mediada por receptores, fagocitosis y pinocitosis (otra diapositiva solo cita fagocitosis o pinocitosis)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-060
 Endocitosis mediada por receptores: ¿selectiva? Ejemplo	Muy selectiva (ligandos específicos); ej. colesterol (LDL)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-061
 Fagocitosis: ¿qué engulle y qué células la hacen?	Grandes partículas (bacterias, virus, células desgastadas); solo los fagocitos	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-062
 ¿Qué tipo de endocitosis no usa proteínas receptoras?	La pinocitosis	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-065
-Exocitosis constitutiva: ¿cómo es y para qué sirve?	Flujo continuo de vesículas desde el Golgi; renueva la membrana celular	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-067
+Exocitosis constitutiva: ¿cómo es y para qué sirve?	Flujo continuo de vesículas desde el Golgi; renueva la membrana (sus proteínas también van a la matriz extracelular o sirven de nutrientes o señales)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-067
 Exocitosis inducida (regulada): ¿cuándo y en qué células?	Tras un estímulo externo, en células secretoras (ej. productoras de hormonas, epitelios glandulares)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-068
