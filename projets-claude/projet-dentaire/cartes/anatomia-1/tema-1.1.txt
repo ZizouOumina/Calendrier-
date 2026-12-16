@@ -4,71 +4,36 @@
 #tags:anatomia-1 tema-1.1
 #deck column:3
 #guid column:4
-¿Qué estudia la anatomía?	Las estructuras corporales y las relaciones entre ellas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-001
-¿Qué estudia la histología?	Las estructuras microscópicas de los tejidos	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-002
-¿Qué estudia la fisiología?	Las funciones corporales	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-003
-Corazón: «su pared está formada por endocardio, miocardio y pericardio». ¿Anatomía, histología o fisiología?	Histología	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-004
+Corazón: «su pared está formada por endocardio, miocardio y pericardio». ¿Anatomía, histología o fisiología?	Histología (2 aurículas y 2 ventrículos = anatomía; bombear la sangre = fisiología)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-004
 Niveles de organización del cuerpo, de menor a mayor	Átomos → biomoléculas → células → tejidos → órganos → aparatos y sistemas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-005
 ¿Cuáles son los 4 elementos principales del cuerpo?	C, H, O, N (carbono, hidrógeno, oxígeno, nitrógeno)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-006
-Ca, K, Na, P, Mg, Cl, Fe: ¿elementos principales?	No: son «otros elementos» (los principales son C, H, O, N)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-007
-Agua, NaCl, bicarbonato, fosfatos: ¿compuestos orgánicos o inorgánicos?	Inorgánicos	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-008
-El ATP: ¿compuesto orgánico o inorgánico?	Orgánico (como hidratos de carbono, lípidos, proteínas y ácidos nucleicos)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-009
 ¿Qué es la célula?	La unidad básica estructural y funcional del cuerpo humano	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-010
-¿Qué contiene y qué hace el núcleo?	Contiene el genoma y controla las funciones celulares	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-011
-¿Qué orgánulo sintetiza el ATP (la «moneda energética»)?	La mitocondria	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-012
 ¿Qué orgánulo sintetiza glucoproteínas y fosfolípidos?	El retículo endoplasmático rugoso	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-013
 ¿Qué orgánulo sintetiza lípidos y libera calcio en las células musculares?	El retículo endoplasmático liso	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-014
 ¿Qué 2 orgánulos detoxifican sustancias?	El retículo endoplasmático liso y los peroxisomas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-015
-¿Qué orgánulo sintetiza las proteínas?	Los ribosomas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-016
-¿Qué orgánulo modifica las proteínas?	El aparato de Golgi (no las sintetiza)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-017
+Proteínas: ¿qué orgánulo las sintetiza y cuál las modifica?	Los ribosomas las sintetizan; el aparato de Golgi las modifica	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-016
 ¿Qué orgánulo degrada, con enzimas hidrolíticas, el material que entra en la célula?	Los lisosomas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-018
-¿Qué estructura da forma, organización y movimiento a la célula?	El citoesqueleto	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-019
-¿Qué es un tejido?	Un conjunto de células similares, que suelen tener un origen embrionario común, con funciones especializadas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-020
-¿Cuáles son los 4 grandes grupos de tejidos?	Epitelial, conectivo, muscular y nervioso	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-021
 ¿Qué tejido recubre cavidades, superficies y conductos, y forma las glándulas?	El epitelial	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-022
-¿Qué tejido protege, sustenta y mantiene unidos los órganos (soporte estructural y metabólico)?	El conectivo	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-023
 ¿Qué es un órgano?	Una estructura de al menos 2 tipos de tejidos distintos, con estructura y función definidas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-024
-Estómago (ejemplo del curso): ¿qué 3 tejidos tiene?	Serosa (epitelio + tejido conjuntivo), tejido muscular y tejido epitelial	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-025
 ¿Cuántos sistemas hay en el organismo?	11	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-026
-¿Qué sistema regula la temperatura corporal y recibe los estímulos?	El tegumentario	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-027
 ¿Qué sistema genera calor?	El muscular (el tegumentario regula la temperatura)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-028
-¿Qué 2 sistemas eliminan desechos?	El tegumentario y el digestivo	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-029
 ¿Qué sistema produce las células sanguíneas y almacena minerales?	El óseo	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-030
-«Equilibrio (estabilidad)»: ¿función de qué sistema?	Del óseo (no confundir con el equilibrio ácido-base)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-031
 ¿Qué sistema transporta las grasas, mantiene los líquidos corporales y protege frente a los patógenos?	El linfático	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-032
-¿Qué sistema regula la composición de los líquidos corporales?	El urinario (el linfático los mantiene)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-033
 ¿Qué 3 sistemas mantienen el equilibrio ácido-base?	Cardiovascular, respiratorio y urinario	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-034
-¿Qué sistema previene las hemorragias y mantiene la tensión arterial?	El cardiovascular	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-035
-¿Qué sistema transporta gases y nutrientes?	El cardiovascular (el respiratorio suministra O₂ y elimina CO₂)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-036
 ¿Cómo describe el curso la membrana plasmática?	Un «mar» de lípidos fluidos con un mosaico de muchas proteínas diferentes	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-037
-¿Cuáles son las 4 funciones de la membrana plasmática?	Barrera interior/exterior, control del paso de sustancias, identificación celular, señalización intercelular	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-038
-¿Qué proteínas de membrana son solo integrales?	Carrier, canal iónico y receptor	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-039
-¿Qué proteínas de membrana pueden ser integrales y periféricas?	Las enzimas y los linkers	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-040
-¿Qué es el marcador de identidad celular?	Una glucoproteína de membrana	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-041
-¿Cuáles son los 3 grandes tipos de transporte?	Pasivo, activo y de macromoléculas	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-042
 Difusión simple: ¿usa proteínas de membrana? ¿Qué deja pasar?	No usa proteínas; pasan pequeñas moléculas hidrófobas y gases	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-043
-Ejemplo de difusión simple según el curso	La ósmosis (y la difusión)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-044
 La difusión facilitada: ¿transporte pasivo o activo?	Pasivo: usa una proteína, pero no gasta energía	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-045
 Difusión facilitada: ¿qué 2 tipos de proteínas?	Canales y carriers	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-046
-Canales: ¿qué dejan pasar y según qué son selectivos?	Iones, por un poro hidrofílico; selectivos por tamaño y carga	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-047
-Canales: ¿en qué células son muy importantes?	En las neuronas y las células musculares	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-048
-Carriers: ¿cómo transportan?	Se unen selectivamente a la molécula y cambian de conformación	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-049
 Transporte activo primario: ¿qué energía usa y por qué?	La del ATP, porque va en contra del gradiente electroquímico	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-050
 Bomba sodio-potasio (el transportador ATP-dependiente más importante): ¿qué saca y qué introduce?	Saca 3 Na⁺ e introduce 2 K⁺	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-051
 ¿Para qué es muy importante la bomba sodio-potasio?	Para controlar el volumen celular	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-052
 La bomba sodio-potasio es un contratransporte: ¿activo primario o secundario?	Primario (usa el ATP directamente)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-053
-¿Qué acopla el transporte activo secundario?	Una reacción no favorable con una reacción espontánea (a favor de gradiente)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-054
-¿De dónde saca la energía el transporte activo secundario?	Del gradiente creado antes por un transporte activo primario (no usa ATP directamente)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-055
+Transporte activo secundario: ¿de dónde saca la energía?	Del gradiente creado antes por un transporte activo primario: acopla una reacción no favorable a otra espontánea (a favor de gradiente)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-054
 Simporte o cotransporte: ¿sentido de los 2 solutos?	El mismo sentido	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-056
 Antiporte o contratransporte: ¿sentido de los 2 solutos?	Sentidos opuestos	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-057
-Ejemplo del curso de transporte activo secundario	La glucosa, que entra junto con el Na⁺ (cotransporte)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-058
-Si se bloquea la bomba sodio-potasio, ¿qué pasa con el transporte activo secundario?	Se para: ya no hay gradiente de Na⁺	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-059
 ¿Cuántos tipos principales de endocitosis describe el curso?	3: mediada por receptores, fagocitosis y pinocitosis	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-060
 Endocitosis mediada por receptores: ¿selectiva? Ejemplo	Muy selectiva (ligandos específicos); ej. colesterol (LDL)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-061
 Fagocitosis: ¿qué engulle y qué células la hacen?	Grandes partículas (bacterias, virus, células desgastadas); solo los fagocitos	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-062
-Fagocitosis: ¿con qué rodea la partícula y qué vesícula forma?	Con pseudópodos; forma un fagosoma	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-063
-¿Qué capta la pinocitosis (endocitosis en fase masiva)?	Pequeñas gotas de líquido extracelular, con todos sus solutos	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-064
 ¿Qué tipo de endocitosis no usa proteínas receptoras?	La pinocitosis	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-065
-¿Qué 2 tipos de exocitosis hay?	Constitutiva e inducida (o regulada)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-066
 Exocitosis constitutiva: ¿cómo es y para qué sirve?	Flujo continuo de vesículas desde el Golgi; renueva la membrana celular	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-067
 Exocitosis inducida (regulada): ¿cuándo y en qué células?	Tras un estímulo externo, en células secretoras (ej. productoras de hormonas, epitelios glandulares)	Dentaire::01 Anatomía y fisiología I	dent-ana1-1.1-068
