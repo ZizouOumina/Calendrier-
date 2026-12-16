@@ -188,20 +188,28 @@ console.log('\n== 277) L\'espagnol progresse : les portes s\'ouvrent, et pas tro
 
 console.log('\n== 278) Vacances de Noël : une journée sans cours, pas du temps libre ==');
 {
-  const { ctx, fr } = await ouvrir('2026-12-28');
+  /* 16 décembre, 15:40 : le lundi 28 et le mardi 29, en famille, sans étude (ses mots, le 15 : « sachant que le 28
+     et le 29 decembre je suis en famille je révise pas ») -- la journée sans cours se vérifie le mercredi 30, au
+     Luxembourg ; le 28, lui, ne prévoit plus rien. */
+  const { ctx, fr } = await ouvrir('2026-12-30');
   const v = await fr.evaluate(() => {
-    const g = window.__bcGrille(window.__bcCle(new Date('2026-12-28T12:00:00').getDay()), '2026-12-28');
+    const g = window.__bcGrille(window.__bcCle(new Date('2026-12-30T12:00:00').getDay()), '2026-12-30');
+    const g28 = window.__bcGrille(window.__bcCle(new Date('2026-12-28T12:00:00').getDay()), '2026-12-28');
     return { travail: g.filter(b => window.__bcTypeBloc(b[1])).length,
              libre: g.filter(b => b[1] === 'Temps libre').length,
-             prevu: window.__bcPrevu('2026-12-28'),
+             prevu: window.__bcPrevu('2026-12-30'),
+             travail28: g28.filter(b => window.__bcTypeBloc(b[1])).length,
+             famille28: g28.filter(b => /famille/i.test(b[1])).length,
+             prevu28: window.__bcPrevu('2026-12-28'),
              semaine: document.getElementById('dash-semaine').innerText.replace(/\s+/g, ' ') };
   });
   /* Depuis le 19 septembre, des vacances sont une JOURNÉE SANS COURS, exactement : la plage
      de cours se libère, le reste de la journée de travail tient. Deux façons différentes de ne
      pas avoir cours pour un seul geste, ça n'avait pas lieu d'être. Une vraie coupure se
      déclare jour par jour avec « Aujourd'hui ne compte pas », qui sort le jour des moyennes. */
-  ok(v.travail > 0, 'le 28 décembre reste une journée de travail (' + v.travail + ' blocs)');
+  ok(v.travail > 0, 'le 30 décembre reste une journée de travail (' + v.travail + ' blocs)');
   ok(v.prevu.rev > 0, 'et elle prévoit quelque chose : ' + JSON.stringify(v.prevu));
+  ok(v.travail28 === 0 && v.famille28 > 0 && !v.prevu28.rev, 'le lundi 28, en famille : aucun bloc d\u2019étude, rien de prévu (' + v.travail28 + ' blocs de travail, ' + v.famille28 + ' en famille, ' + JSON.stringify(v.prevu28) + ')');
   ok(!/undefined|NaN/.test(v.semaine), 'la charge de la semaine reste lisible : ' + v.semaine.slice(0, 90));
   await ctx.close();
 }
