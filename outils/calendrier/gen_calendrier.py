@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le calendrier heure par heure, du mercredi 16 décembre au mercredi 20 janvier (calendrier-examens.html).
+"""Le calendrier heure par heure, du jeudi 17 décembre au mercredi 20 janvier (calendrier-examens.html).
 
 15 décembre, 16:59 : « dcp tu peux me faire un calendrier détaillé, avec chaque cours par heure etc... il faut vraiment que
 ca soit parfait ». La page ne pense rien par elle-même : chaque jour vient de la Batcave (les semaines extraites par
@@ -9,6 +9,12 @@ les deux disent les mêmes heures, bloc par bloc ; sinon il s'arrête.
 
 Il écrit calendrier-examens.json (un jour par ligne) et, dans calendrier-examens.html, le bloc <meta-genere> (le protocole
 d'un tema, ses minutes, la date du relevé). Les cours de la fac viennent de Google Agenda (relevé du 15 décembre).
+
+16 décembre, 15:40 : le rythme réel -- une minute par diapo, ses points notés sur sa feuille, puis l'import de ses cartes,
+écrites par Claude (plan.py : RYTHME, CARTES_PAR_DIAPO). Un tema n'a plus d'étapes minutées (avant : survol 5, lecture,
+cartes 40, vérification 10) ; la page dit le protocole une fois, en bas. Le calendrier part du jeudi 17, le premier jour du
+plan (le mercredi 16 est passé, et le plan n'y a plus rien) ; une ligne du jour qui n'est ni un tema ni Anki (la question
+ouverte du jeudi 17, ECRIT) se dit comme une tâche, sans « tema fini ».
 
     python3 outils/calendrier/gen_calendrier.py
 """
@@ -22,7 +28,7 @@ PAGE = os.path.join(RACINE, 'calendrier-examens.html')
 sys.path.insert(0, os.path.join(RACINE, 'outils', 'rattrapage'))
 import plan as P   # noqa: E402
 
-DU, AU = '2026-12-16', '2027-01-20'
+DU, AU = '2026-12-17', '2027-01-20'   # 16 décembre : le plan part du jeudi 17 (avant : du mercredi 16)
 LUX = ('2026-12-24', '2026-12-31')     # SEJOUR_LUX dans la Batcave
 MAT = {'Anatomía': 'ana', 'Epidemiología': 'epi', 'Biología': 'bio', 'Documentación': 'doc', 'Antropología': 'antro'}
 JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
@@ -69,19 +75,6 @@ def premiere_matiere(c):
     return min(pos)[1] if pos else ''
 
 
-def phases(debut, d, total, cartes):
-    """Les étapes du protocole couvertes par ce morceau : survol 5, partie par partie, une minute par carte, vérification 10."""
-    survol, verif = 5, 10
-    lecture = total - survol - cartes - verif
-    bornes = [('survol', 0, survol), ('lecture ★', survol, survol + lecture),
-              ('cartes', survol + lecture, survol + lecture + cartes), ('vérification', total - verif, total)]
-    out = []
-    for nom, a, b in bornes:
-        x = min(b, debut + d) - max(a, debut)
-        if x > 0: out.append([nom, x])
-    return out
-
-
 def main():
     plan, finis, restants, _ = P.construire()
     if restants: raise SystemExit('plan.py : des temas restent sans jour : %s' % restants)
@@ -96,16 +89,16 @@ def main():
         isos.append(d.isoformat()); d += datetime.timedelta(days=1)
 
     # chaque morceau de tema, dans l'ordre : pour dire où il reprend, et quelles étapes du protocole il couvre
-    morceaux, fait, rang = [], {}, {}
+    morceaux, rang = [], {}
     for iso in sorted(plan):
         for lab, L in plan[iso].items():
             for s in L:
                 if s['nom'] != 'Marge': morceaux.append((iso, lab, s))
-                if s['nom'] not in ('Anki', 'Marge') and s['nom'] not in rang:
+                if s.get('tema') and s['nom'] not in rang:
                     m = matiere_de(s['nom']); rang[s['nom']] = 1 + sum(1 for t in rang if matiere_de(t) == m)
     duree_tema = {}
     for iso, lab, s in morceaux:
-        if s['nom'] != 'Anki': duree_tema[s['nom']] = duree_tema.get(s['nom'], 0) + s['a'] - s['de']
+        if s.get('tema'): duree_tema[s['nom']] = duree_tema.get(s['nom'], 0) + s['a'] - s['de']
     suivant = {}
     for i, (iso, lab, s) in enumerate(morceaux):
         if s['suite']:   # Anki reprend le même jour ; un tema, au morceau suivant, quel que soit le jour
@@ -137,14 +130,12 @@ def main():
                     elif s['nom'] == 'Anki':
                         S.update(k='anki', x=s['det'], e=('milieu' if s['suite'] else 'fin') if s['fin_de'] else ('debut' if s['suite'] else 'entier'))
                         if s['suite']: S['q'] = reprise(iso, s)
+                    elif not s.get('tema'): S.update(k='tache', n=s['nom'], x=s['det'])   # la question ouverte du jeudi 17
                     else:
                         m = matiere_de(s['nom'])
                         if m and m not in mats: mats.append(m)
-                        debut = fait.get(s['nom'], 0); fait[s['nom']] = debut + s['a'] - s['de']
-                        tot = duree_tema[s['nom']]
                         S.update(k='tema', m=m, n=s['nom'], x=s['det'], r=rang[s['nom']],
-                                 e=('milieu' if s['suite'] else 'fin') if s['fin_de'] else ('debut' if s['suite'] else 'entier'),
-                                 p=phases(debut, s['a'] - s['de'], tot, P.CARTES_COURT if tot == P.MIN_COURT else P.CARTES_TEMA))
+                                 e=('milieu' if s['suite'] else 'fin') if s['fin_de'] else ('debut' if s['suite'] else 'entier'))
                         if s['suite']: S['q'] = reprise(iso, s)
                         if not s['suite']: S['ok'] = 1   # le tema est fini à la fin de ce morceau
                     segs.append(S)
@@ -158,7 +149,7 @@ def main():
                     m2 = re.match(r'(Rattrapage(?: de janvier)?), jour (\d+) sur (\d+) : (.+?) aujourd’hui, (.+?) au minuteur\.\s*', intro)
                     if not m2: raise SystemExit('%s : début du rattrapage illisible : %s' % (iso, intro[:120]))
                     reste = intro[m2.end():]
-                    reste = re.sub(r'^Tous tes blocs d’étude comptent, dans l’ordre des examens : .*?après l’examen de Biología\.\s*', '', reste)
+                    reste = re.sub(r'^Tous tes blocs d’étude comptent, dans l’ordre des examens : [^.]*\.\s*', '', reste)   # 16 décembre : sans janvier, la phrase finit au Luxembourg
                     reste = re.sub(r'^Documentación puis Antropología, dans l’ordre de leurs examens \(.*?\) : fini le .*?, puis la révision\.\s*', '', reste)
                     ratt = {'t': m2.group(1), 'k': int(m2.group(2)), 'n': int(m2.group(3)), 'faits': m2.group(4), 'min': m2.group(5), 'note': reste.strip()}
                 blocs.append(B); continue
@@ -207,9 +198,8 @@ def main():
     lignes = [json.dumps(j, ensure_ascii=False, separators=(',', ':')) for j in sortie]
     open(SORTIE_JSON, 'w', encoding='utf-8').write('[\n' + ',\n'.join(lignes) + '\n]\n')
 
-    meta = {'tema': P.MIN_TEMA, 'cartes': P.CARTES_TEMA, 'court': P.MIN_COURT, 'cartesCourt': P.CARTES_COURT,
-            'phases': [['survol', 5], ['lecture ★', P.MIN_TEMA - 5 - P.CARTES_TEMA - 10], ['cartes', P.CARTES_TEMA], ['vérification', 10]],
-            'phasesCourt': [['survol', 5], ['lecture ★', P.MIN_COURT - 5 - P.CARTES_COURT - 10], ['cartes', P.CARTES_COURT], ['vérification', 10]],
+    # 16 décembre : le protocole au rythme réel (avant : tema, cartes, court, cartesCourt, phases, phasesCourt -- 1 h 45 et 40 cartes)
+    meta = {'rythme': P.RYTHME, 'cartesParDiapo': P.CARTES_PAR_DIAPO, 'minPage': P.MIN_PAGE_COURT, 'cartesPage': P.CARTES_PAGE_COURT,
             'temas': {k: sum(1 for t in duree_tema if matiere_de(t) == k) for k in MAT.values()},
             'heures': {k: sum(v for t, v in duree_tema.items() if matiere_de(t) == k) for k in MAT.values()},
             'releve': datetime.datetime.now().strftime('%Y-%m-%d')}

@@ -6,13 +6,8 @@
   "blocs": [
    {
     "h": "05:30",
-    "l": "Anki 1",
-    "c": "📚 Anki — Rattrapage, jour 13 sur 16 : 5 temas finis aujourd’hui, 11 h 14 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. Epidemiología 21 finit vers 11:25 : Epidemiología est rattrapée, à 14 jours de son examen. 05:30 → 06:40 : Anki, environ 160 nouvelles cartes et 460 révisions. À 06:40, arrête-toi où tu en es : la fin au bloc suivant. Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
-   },
-   {
-    "h": "06:40",
-    "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Epidemiología 20 (suite) — 06:40 → 07:55 : la fin d’Anki, là où tu t’es arrêté. 07:55 → 08:15 : la suite d’Epidemiología 20 (la fin au bloc suivant)."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "08:15",
@@ -26,18 +21,8 @@
    },
    {
     "h": "09:00",
-    "l": "Étudier en avance",
-    "c": "📚 Epidemiología 20 (fin) · Epidemiología 21 — 09:00 → 09:40 : la fin d’Epidemiología 20. 09:40 → 10:20 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas (la suite au bloc suivant)."
-   },
-   {
-    "h": "10:20",
-    "l": "Lire",
-    "c": "📚 Epidemiología 21 (suite) — 10:20 → 11:20 : la suite d’Epidemiología 21 (la fin au bloc suivant)."
-   },
-   {
-    "h": "11:20",
-    "l": "Anki 2",
-    "c": "📚 Epidemiología 21 (fin) · Biología 1 — 11:20 → 11:25 : la fin d’Epidemiología 21. 11:25 → 12:20 : Biología 1 · Introducción a la Biología Celular (la suite au bloc suivant)."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "12:20",
@@ -51,18 +36,8 @@
    },
    {
     "h": "13:00",
-    "l": "Question ouverte ou autre",
-    "c": "📚 Biología 1 (fin) — 13:00 → 13:50 : la fin de Biología 1. 13:50 → 14:00 : marge, tes cartes du jour dans Anki."
-   },
-   {
-    "h": "14:00",
-    "l": "Approfondir",
-    "c": "📚 Biología 2 — 14:00 → 15:00 : Biología 2 · Membrana plasmática (la suite au bloc suivant)."
-   },
-   {
-    "h": "15:00",
-    "l": "Simulation dentaire",
-    "c": "📚 Biología 2 (fin) · Biología 3 — 15:00 → 15:45 : la fin de Biología 2. 15:45 → 16:50 : Biología 3 · Citoesqueleto (la suite au bloc suivant)."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "16:50",
@@ -71,8 +46,8 @@
    },
    {
     "h": "17:00",
-    "l": "Réexpliquer",
-    "c": "📚 Biología 3 (fin) · Biología 4 — 17:00 → 17:40 : la fin de Biología 3. 17:40 → 19:00 : Biología 4 · Síntesis y degradación de proteínas (la suite demain matin)."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "19:00",
@@ -92,7 +67,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -351,7 +326,7 @@
    "Dîner": []
   },
   "cible": {
-   "rev": 674,
+   "rev": 0,
    "proj": 0,
    "es": 0
   },
@@ -365,8 +340,8 @@
   "blocs": [
    {
     "h": "05:30",
-    "l": "Anki 1",
-    "c": "📚 Anki — Rattrapage, jour 14 sur 16 : 4 temas finis aujourd’hui, 9 h 05 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. 05:30 → 06:40 : Anki, environ 200 nouvelles cartes et 414 révisions. À 06:40, arrête-toi où tu en es : la fin au bloc suivant. Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "06:40",
@@ -385,18 +360,8 @@
    },
    {
     "h": "09:00",
-    "l": "Anki 2",
-    "c": "📚 Anki — 09:00 → 10:00 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."
-   },
-   {
-    "h": "10:00",
-    "l": "Étudier en avance",
-    "c": "📚 Biología 4 (fin) · Biología 5 — 10:00 → 10:25 : la fin d’Anki, là où tu t’es arrêté. 10:25 → 10:50 : la fin de Biología 4. 10:50 → 11:20 : Biología 5 · Sistema de endomembranas (la suite au bloc suivant)."
-   },
-   {
-    "h": "11:20",
-    "l": "Question ouverte ou autre",
-    "c": "📚 Biología 5 (suite) — 11:20 → 12:20 : la suite de Biología 5 (la fin au bloc suivant)."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "12:20",
@@ -410,13 +375,8 @@
    },
    {
     "h": "13:00",
-    "l": "Lire",
-    "c": "📚 Biología 5 (fin) · Biología 6 — 13:00 → 13:15 : la fin de Biología 5. 13:15 → 14:00 : Biología 6 · Mitocondria (la suite au bloc suivant)."
-   },
-   {
-    "h": "14:00",
-    "l": "Approfondir",
-    "c": "📚 Biología 6 (suite) — 14:00 → 14:50 : la suite de Biología 6 (la fin au bloc suivant)."
+    "l": "En famille",
+    "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
    {
     "h": "14:50",
@@ -425,21 +385,6 @@
    },
    {
     "h": "15:00",
-    "l": "Simulation dentaire",
-    "c": "📚 Biología 6 (fin) · Biología 7 — 15:00 → 15:10 : la fin de Biología 6. 15:10 → 16:00 : Biología 7 · El núcleo interfásico (la suite au bloc suivant)."
-   },
-   {
-    "h": "16:00",
-    "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Biología 7 (fin) — 16:00 → 16:55 : la fin de Biología 7. 16:55 → 17:00 : marge, tes cartes du jour dans Anki."
-   },
-   {
-    "h": "17:00",
-    "l": "Réexpliquer",
-    "c": "📚 Biología 8 — 17:00 → 18:10 : Biología 8 · Mitosis (la suite demain matin)."
-   },
-   {
-    "h": "18:10",
     "l": "En famille",
     "c": "Le temps avec ta famille, le téléphone loin de la table : c’est pour ça que tu rentres."
    },
@@ -461,7 +406,7 @@
    {
     "h": "21:00",
     "l": "📖 Écran off — lecture papier",
-    "c": "Trente minutes sur papier, qui comptent dans ton étude du jour. D’abord la clôture du jour dans la Batcave (deux minutes) et le minuteur lancé (Révision) ; puis le téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), une lampe douce. Tes 5 min d’étirements. Une feuille blanche : de mémoire, ce que tu as étudié aujourd’hui — le plan de chaque tema et ce que le prof pourrait demander. Ce qui ne revient pas, entoure-le : demain matin, tu le vérifies dans le cours et tu en fais une carte."
+    "c": "Avant d'éteindre : la clôture du jour dans la Batcave, deux minutes. Puis téléphone en charge hors de portée, réveil posé loin du lit. Chambre vers 18 °C (fenêtre ouverte dix minutes), noir complet. Tes 5 min d'étirements. Un livre papier, sans objectif de pages."
    },
    {
     "h": "21:30",
@@ -694,7 +639,7 @@
    "Dîner": []
   },
   "cible": {
-   "rev": 545,
+   "rev": 0,
    "proj": 0,
    "es": 0
   },
@@ -709,7 +654,7 @@
    {
     "h": "05:30",
     "l": "Anki matinal",
-    "c": "📚 Anki — Rattrapage, jour 15 sur 16 : 5 temas finis aujourd’hui, 11 h 10 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. 05:30 → 06:30 : Anki, environ 160 nouvelles cartes et 644 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant. Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, le jeudi 7 janvier (J-8), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "06:30",
@@ -724,22 +669,22 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Anki — 07:20 → 08:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, le jeudi 7 janvier (J-8), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Biología 8 (fin) · Biología 9 — 08:20 → 09:15 : la fin d’Anki, là où tu t’es arrêté. 09:15 → 09:50 : la fin de Biología 8. 09:50 → 10:20 : Biología 9 · Meiosis (la suite au bloc suivant)."
+    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-8) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "10:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Biología 9 (suite) — 10:20 → 11:20 : la suite de Biología 9 (la fin au bloc suivant)."
+    "c": "Exercices — Epidemiología, le lundi 11 janvier (J-12) : des calculs d’examen (tableau 2×2, RR, OR, taux, démographie), 25 min sans support, puis la correction ; ou une question ouverte. Chaque erreur devient une carte."
    },
    {
     "h": "11:20",
     "l": "Anki 2",
-    "c": "📚 Biología 9 (fin) · Biología 10 — 11:20 → 11:35 : la fin de Biología 9. 11:35 → 12:20 : Biología 10 · Aspectos generales de la genética humana (la suite au bloc suivant)."
+    "c": "Toutes tes cartes dues de dentaire, les révisions d’abord, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : Anatomía I, le jeudi 7 janvier (J-8), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "12:20",
@@ -754,12 +699,12 @@
    {
     "h": "13:00",
     "l": "Approfondir",
-    "c": "📚 Biología 10 (fin) — 13:00 → 14:00 : la fin de Biología 10."
+    "c": "Annales — Anatomía I, le jeudi 7 janvier (J-8). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "14:00",
     "l": "Simulation dentaire",
-    "c": "📚 Biología 11 — 14:00 → 14:50 : Biología 11 · Herencia mendeliana (la suite au bloc suivant)."
+    "c": "Examen blanc — Anatomía I, le jeudi 7 janvier (J-8) : les trois quarts du bloc aux conditions de l’épreuve (sans support, en espagnol), puis la correction ; une carte par erreur."
    },
    {
     "h": "14:50",
@@ -769,17 +714,17 @@
    {
     "h": "15:00",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Biología 11 (fin) · Biología 12 — 15:00 → 15:55 : la fin de Biología 11. 15:55 → 17:00 : Biología 12 · Transmisión de caracteres mendelianos (la suite au bloc suivant)."
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Anatomía I, le jeudi 7 janvier (J-8), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "17:00",
     "l": "Lire",
-    "c": "📚 Biología 12 (fin) · Biología 13 — 17:00 → 17:40 : la fin de Biología 12. 17:40 → 18:00 : Biología 13 · Polimorfismos genéticos (la suite au bloc suivant)."
+    "c": "Anatomía I, le jeudi 7 janvier (J-8) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "📚 Biología 13 (suite) — 18:00 → 19:00 : la suite de Biología 13 (la fin demain matin)."
+    "c": "Réexpliquer — Biología celular, le mercredi 13 janvier (J-14) : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "19:00",
@@ -1096,12 +1041,12 @@
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Anki — Rattrapage, jour 16 sur 16 : 2 temas finis aujourd’hui, 5 h 23 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. Biología 14 finit vers 18:45 : Biología est rattrapée, à 13 jours de son examen. Ensuite, jusqu’à l’examen de Biología (le mercredi 13 janvier), la révision des examens : tes blocs reprennent leurs consignes (examens blancs, annales, réexplications). 10:00 → 11:20 : Anki, environ 200 nouvelles cartes et 506 révisions. À 11:20, arrête-toi où tu en es : la fin au bloc suivant. Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
+    "c": "Révision d’examen — Anatomía I, le jeudi 7 janvier (J-7) d’abord. Un tema entier, sans support : écris son plan de tête, redis-le à voix haute, puis vérifie dans le cours ; chaque trou devient une carte. Le tema le moins sûr en premier. Minuteur : Révision, avec la matière."
    },
    {
     "h": "11:20",
     "l": "Approfondir",
-    "c": "📚 Anki — 11:20 → 12:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."
+    "c": "Annales — Anatomía I, le jeudi 7 janvier (J-7). Une question ouverte d’examen ou un sujet des années passées, 25 min sans support, en espagnol ; puis « examen » dans le projet Dentaire : le contenu d’abord, la langue ensuite. Chaque erreur devient une carte."
    },
    {
     "h": "12:20",
@@ -1131,17 +1076,17 @@
    {
     "h": "16:00",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Biología 13 (fin) — 16:00 → 16:30 : la fin d’Anki, là où tu t’es arrêté. 16:30 → 16:55 : la fin de Biología 13. 16:55 → 17:00 : marge, tes cartes du jour dans Anki."
+    "c": "Les cartes ratées de la semaine, les erreurs des examens blancs et des exercices → une carte de correction par cause, étiquette « erreur ». Fini avant la fin du bloc : Anatomía I, le jeudi 7 janvier (J-7), un tema de tête : son plan écrit sans support, redit à voix haute, vérifié dans le cours ; chaque trou devient une carte."
    },
    {
     "h": "17:00",
     "l": "Lire",
-    "c": "📚 Biología 14 — 17:00 → 18:00 : Biología 14 · Técnicas de análisis en genética humana (la suite au bloc suivant)."
+    "c": "Anatomía I, le jeudi 7 janvier (J-7) : relis dans le cours le tema que tu as le moins bien redit, une seule question en tête — qu’est-ce que je ne saurais pas écrire à l’épreuve ? Trois cartes au plus à la fin. Rien d’autre d’ouvert."
    },
    {
     "h": "18:00",
     "l": "Réexpliquer",
-    "c": "📚 Biología 14 (fin) — 18:00 → 18:45 : la fin de Biología 14. 18:45 → 19:00 : marge, tes cartes du jour dans Anki, et ce qui a pris du retard."
+    "c": "Réexpliquer — Biología celular, le mercredi 13 janvier (J-13) : un mécanisme ou un tema, quatre minutes à voix haute, sans notes, enregistré au téléphone ; puis vérifie dans le cours, et chaque trou devient une carte. Puis le suivant, jusqu’à la fin du bloc."
    },
    {
     "h": "19:00",

@@ -132,6 +132,19 @@ python3 outils/semaine/build_guide.py
   nouvelle, le calendrier heure par heure (`calendrier-examens.html`, écrit par `outils/calendrier/gen_calendrier.py`
   depuis ces semaines et `plan.py`) : chaque jour du 16 décembre au 20 janvier, chaque tema à son heure et l'étape du
   protocole qu'il couvre, les cours de la fac (relevé de l'agenda) et les examens. À relancer après chaque réextraction.
+- Depuis le 16 décembre, 15:40 (levé à 12:45, « Je stresse à mort wallah j'ai trop de retard », puis « donnes mois les
+  cartes ») : le rythme réel. Il lit à une minute par diapo et note ses points sur papier ; ses cartes Anki sont écrites
+  pour lui, prêtes à importer (`projets-claude/projet-dentaire/cartes/`). `plan.py` compte les diapos de chaque PDF
+  (`PAGES`, `diapos`, `RYTHME`, `CARTES_PAR_DIAPO` ; Antropología, des résumés : `MIN_PAGE_COURT` et
+  `CARTES_PAGE_COURT`) ; Documentación et Antropología repassent en décembre (`EN_JANVIER` vide) ; le lundi 28 et le
+  mardi 29 sont en famille, sans étude (`FAMILLE` ; `jourEnFamille` dans la Batcave, les grilles de ces deux jours
+  refaites). Le plan repart le jeudi 17 à 05:30 ; ce jeudi-là est écrit à la main, à l'identique de son agenda
+  (`ECRIT`, `ecrire_jour`) : la fin du 2.1, du 2.2 au 6.2, le début du 6.3. Puis Anatomía finie le samedi 19,
+  Epidemiología le mardi 22, Biología le mercredi 23, Documentación le vendredi 25, Antropología le dimanche 27 vers
+  10:33 : les 78 temas, environ 57 h ; la révision ce jour-là dès 11:20. Le premier Anki du jeudi rappelle les deux
+  limites à 9999 (`LIMITES_ANKI`). L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 28). Semaines du 14, du 21,
+  du 28 décembre et du 11 janvier réextraites ; le calendrier heure par heure repart du jeudi 17 (`DU`), son protocole
+  dit le vrai rythme.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

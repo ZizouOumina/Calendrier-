@@ -1,5 +1,5 @@
 <title>Calendrier heure par heure</title>
-<meta name="claude:search" content="Un calendrier d'étude heure par heure jusqu'aux examens : pour chaque jour, chaque bloc à son heure, le tema à travailler, l'étape du protocole (survol, lecture, cartes, vérification), les cours, les repas et les examens. On choisit un jour dans une grille de six semaines ou avec les flèches ; la journée s'affiche comme un agenda papier, l'heure en marge, une couleur par matière. Planning de révisions, emploi du temps, agenda d'examens.">
+<meta name="claude:search" content="Un calendrier d'étude heure par heure jusqu'aux examens : pour chaque jour, chaque bloc à son heure, le tema à travailler, le nombre de diapos à lire, les cours, les repas et les examens. On choisit un jour dans une grille de six semaines ou avec les flèches ; la journée s'affiche comme un agenda papier, l'heure en marge, une couleur par matière. Planning de révisions, emploi du temps, agenda d'examens.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
@@ -171,12 +171,12 @@
   }
   @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto !important} }
 </style>
-<script id="meta" type="application/json">{"tema":105,"cartes":40,"court":75,"cartesCourt":20,"phases":[["survol",5],["lecture ★",50],["cartes",40],["vérification",10]],"phasesCourt":[["survol",5],["lecture ★",40],["cartes",20],["vérification",10]],"temas":{"ana":28,"epi":21,"bio":14,"doc":8,"antro":10},"heures":{"ana":2940,"epi":2205,"bio":1470,"doc":840,"antro":750},"releve":"2026-12-15"}</script><!-- </meta-genere> -->
+<script id="meta" type="application/json">{"rythme":1,"cartesParDiapo":0.85,"minPage":4,"cartesPage":3,"temas":{"ana":25,"epi":21,"bio":14,"doc":8,"antro":10},"heures":{"ana":1009,"epi":849,"bio":708,"doc":456,"antro":392},"releve":"2026-12-16"}</script><!-- </meta-genere> -->
 
 <div class="col">
   <header>
     <h1>Calendrier heure par heure</h1>
-    <p class="sous">Du mercredi 16 décembre au mercredi 20 janvier : chaque bloc à son heure, le tema à travailler et l’étape du protocole, jusqu’au dernier examen.</p>
+    <p class="sous">Du jeudi 17 décembre au mercredi 20 janvier : chaque bloc à son heure et le cours à lire, à une minute par diapo, jusqu’au dernier examen.</p>
     <ul class="examens" id="examens" aria-label="Les examens"></ul>
   </header>
 </div>
@@ -295,16 +295,19 @@
     $('frise').innerHTML = lignes + '<div class="axe"><span>' + esc(court(J[0].iso)) + '</span><span>' + esc(court(J[n - 1].iso)) + '</span></div>';
   }
 
+  /* 16 décembre, 15:40 : le rythme réel -- une minute par diapo, tes points sur ta feuille, puis l'import des cartes,
+     écrites pour toi (avant : 1 h 45 par tema, survol, lecture, 40 cartes à écrire, vérification) */
   function rendreProtocole() {
-    const ph = META.phases || [], tot = META.tema || 0;
-    if (!ph.length) return;
-    $('etapes-bar').innerHTML = ph.map(([nom, m]) => '<div style="flex:' + m + ' 1 0"><b>' + esc(nom) + '</b><span>' + m + ' min</span></div>').join('');
-    const h = m => Math.floor(m / 60) + ' h ' + pad(m % 60);
+    if (!META.rythme) return;
+    const etapes = [['Lire', 'une minute par diapo', 6], ['Noter', 'tes points sur ta feuille, en lisant', 3], ['Importer', 'ses cartes dans Anki', 1], ['Notion', '« fait »', 1]];
+    $('etapes-bar').innerHTML = etapes.map(([nom, q, f]) => '<div style="flex:' + f + ' 1 0"><b>' + esc(nom) + '</b><span>' + esc(q) + '</span></div>').join('');
+    const virgule = x => String(x).replace('.', ',');
     $('proto-l').innerHTML = [
-      '<b>' + h(tot) + ' par tema</b>, dans le détail. Chaque morceau de la journée dit l’étape où tu en es : le survol, la lecture partie par partie (une ★ dans la marge à chaque détail qui peut tomber au QCM), les cartes, puis la vérification.',
-      '<b>Une carte par ★, ' + (META.cartes || '') + ' environ</b> pour un cours de 100 diapos, plus s’il en demande plus : une définition, un chiffre, une liste en texte à trous (3 trous = 3 cartes), une cause et son effet, une différence, une exception. Une idée par carte, en espagnol.',
-      '<b>Antropología : ' + h(META.court || 0) + ', ' + (META.cartesCourt || '') + ' cartes.</b>',
-      'La vérification : « vérifie mes cartes » avec le PDF du cours, puis « liste les points [examen] sans carte » ; tu écris celles qui manquent. Tema fini : « fait » dans Notion.',
+      '<b>Une minute par diapo</b>, ta règle : un cours de 60 diapos, c’est une heure. Chaque morceau de la journée dit où tu en es dans le cours : le début, la suite, la fin.',
+      '<b>Tes points sur ta feuille</b>, en lisant : ce qui peut tomber au QCM (une définition, un chiffre, une liste, une cause et son effet, une différence, une exception), une ★ pour le très probable.',
+      '<b>Les cartes sont prêtes</b> : environ ' + virgule(META.cartesParDiapo) + ' par diapo, vérifiées sur le cours. Cours fini : tu importes son fichier dans Anki (le paquet « Dentaire » se remplit seul), puis « fait » dans Notion.',
+      '<b>Antropología</b> : des résumés denses, environ ' + META.minPage + ' min et ' + META.cartesPage + ' cartes par page.',
+      '<b>En retard sur les heures ?</b> Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.',
       '<b>Au QCM à points négatifs</b> (−1/3 pour une fausse sur 4 propositions) : réponds dès que tu peux éliminer une proposition ; sinon, laisse vide.'
     ].map(x => '<li>' + x + '</li>').join('');
   }
@@ -312,6 +315,7 @@
   function segment(s) {
     const pl = '<span class="plage">' + esc(s.de) + ' → ' + esc(s.a) + '</span>';
     if (s.k === 'marge') return '<li class="marge" data-de="' + esc(s.de) + '" data-a="' + esc(s.a) + '">' + pl + '<span class="tema"><i>Marge : ' + esc(s.x) + '</i></span></li>';
+    if (s.k === 'tache') return '<li class="t" data-de="' + esc(s.de) + '" data-a="' + esc(s.a) + '">' + pl + '<span class="tema"><b>' + esc(s.n) + '</b> <i>· ' + esc(s.x) + '</i></span></li>';   // 16 décembre : la question ouverte du jeudi 17
     if (s.k === 'anki') {
       const t = s.e === 'fin' || s.e === 'milieu' ? 'la fin d’Anki, là où tu t’es arrêté' : 'Anki : ' + s.x;
       return '<li class="anki m-anki" data-de="' + esc(s.de) + '" data-a="' + esc(s.a) + '">' + pl + '<span class="tema"><b>' + esc(t) + '</b></span>' + (s.q ? '<span class="suite">arrête-toi à ' + esc(s.a) + ' : la suite ' + esc(s.q) + '</span>' : '') + '</li>';

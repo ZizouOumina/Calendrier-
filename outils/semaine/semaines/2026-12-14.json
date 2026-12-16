@@ -828,7 +828,7 @@
    {
     "h": "05:30",
     "l": "Anki matinal",
-    "c": "📚 Anatomía 1.1 — Rattrapage, jour 1 sur 16 : 3 temas finis aujourd’hui, 8 h 35 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h 45 par tema, dans le détail — une carte par détail qui peut tomber, 40 environ. Anatomía d’abord, en entier : son examen est le premier. Plus de boutique jusqu’au dernier examen : tous tes blocs sont de la révision. À 12:20, le batch d’hier soir, puis ton déjeuner. 05:30 → 06:30 : Anatomía 1.1 · Homeostasis I (la suite au bloc suivant). Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
+    "c": "Jour off de sport : une heure de cartes de dentaire, deux Pomodoros 25 + 5. Toutes les échéances, puis les cartes des matières faibles. Le 2 janvier, ce créneau passe aux projets comme les autres — la file se vide alors dans Anki 1 et Anki 2."
    },
    {
     "h": "06:30",
@@ -843,22 +843,22 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Anatomía 1.1 (fin) — 07:20 → 08:05 : la fin d’Anatomía 1.1. 08:05 → 08:20 : marge, tes cartes du jour dans Anki."
+    "c": "Toutes les échéances de dentaire, deux Pomodoros 25 + 5 sans téléphone. File vide avant la fin : cartes du cours suivant à partir des notes."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 1.2 — 08:20 → 10:05 : Anatomía 1.2 · Homeostasis II. 10:05 → 10:20 : marge, tes cartes du jour dans Anki."
+    "c": "Un tema que le prof n'a pas encore donné (la matière la plus loin de ses 3 d'avance). Lire les diapos en espagnol, une phrase à toi par point, « ? » dans la marge, 15-25 cartes Dentaire importées (40 en Anatomía). Puis, dans le projet Claude Dentaire : « estudia · matière Tn · tes ? » — la réponse en sept parties, la chaîne du mécanisme pour tout tema d'Anatomía, Biología ou Epidemiología, tes dix lignes en espagnol dans Notion, les cartes de la réponse importées. Pomodoro nommé « Étudier · matière Tn ». Une base qui manque (« base · notion ») passe devant tout le reste."
    },
    {
     "h": "10:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 2.1 I — 10:20 → 11:20 : Anatomía 2.1 I · Fisiología de la sangre I (la suite au bloc suivant)."
+    "c": "Une heure de révision, à toi de choisir ce qui sert le plus cette semaine : une question ouverte d'examen rédigée en espagnol (25 min sans support, puis « examen » avec Claude : contenu, puis langue), des exercices d'Epidemiología (tableau 2×2, RR, OR, taux), le blanc du prochain questionnaire (15 questions, 20 min, livre fermé), ou la préparation d'un TP. Chaque erreur → une carte."
    },
    {
     "h": "11:20",
     "l": "Anki 2",
-    "c": "📚 Anatomía 2.1 I (fin) — 11:20 → 12:05 : la fin d’Anatomía 2.1 I. 12:05 → 12:20 : marge, tes cartes du jour dans Anki."
+    "c": "Suite des échéances de dentaire. Les 5 dernières minutes : échéances du paquet Business (glossaire dropshipping)."
    },
    {
     "h": "12:20",
@@ -873,12 +873,12 @@
    {
     "h": "13:20",
     "l": "Approfondir",
-    "c": "📚 Anatomía 2.1 II — 13:20 → 14:00 : Anatomía 2.1 II · Fisiología de la sangre II (la suite au bloc suivant)."
+    "c": "Le sujet, c'est toi qui le choisis : le tema que le prof vient de donner, ou celui qui te servira le plus au fauteuil. Une heure : 25 min de lecture dans la référence (Guyton, Karp, Greenhalgh, Abbas), 15 min de teach-back enregistré en espagnol sans notes, 10 min de cartes de mécanisme en chaîne, 10 min de vignettes (« profundiza · sujet » dans le projet Dentaire). L'enregistrement se garde : Réexpliquer le réécoute. À la fin, écris le sujet dans Études → Approfondissements — c'est ce qui déclenche J+7, J+30 et J+90."
    },
    {
     "h": "14:00",
     "l": "Lire",
-    "c": "📚 Anatomía 2.1 II (suite) — 14:00 → 14:50 : la suite d’Anatomía 2.1 II (la fin demain matin)."
+    "c": "Le chapitre que la réponse « estudia » du matin a indiqué : un bloc, un livre, en espagnol ou en anglais, une seule question en tête — qu'est-ce que le cours n'a pas expliqué ? Trois cartes au plus à la fin. Rien d'autre d'ouvert."
    },
    {
     "h": "14:50",
@@ -908,7 +908,7 @@
    {
     "h": "20:25",
     "l": "Clore le cours du jour",
-    "c": "Ce soir, le cours n'a pas été préparé le matin : le rattrapage a pris le créneau. Vingt minutes pour le fixer, en espagnol : « cierra » dans le projet Dentaire avec tes « ? » d'amphi et ce que le prof a souligné, en cartes. Il entre ensuite dans la file du rattrapage."
+    "c": "Le tema a déjà été étudié et approfondi le matin d'avant : vingt minutes par cours, pas plus. Dans le projet Dentaire : « cierra · matière Tn · tes ? d'amphi ». Ce que le prof a souligné et qui n'était pas dans les diapos → 3 à 5 cartes ; les cartes floues corrigées ; la case « Fiché » cochée et la note 0-3 du cours à la clôture. Deux cours : 20 + 20, fini à 21:10."
    },
    {
     "h": "20:45",
@@ -1325,7 +1325,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Anatomía 2.1 II (suite) — Rattrapage, jour 2 sur 16 : 4 temas finis aujourd’hui, 8 h 55 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. 05:30 → 06:20 : Anki, environ 120 nouvelles cartes (avant de commencer, une fois pour toutes : dans les options du paquet, « Nouvelles cartes/jour » et « Révisions maximales/jour » à 9999, pour qu’Anki ne te cache aucune carte). 06:20 → 06:30 : la suite d’Anatomía 2.1 II (la fin au bloc suivant). Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
+    "c": "📚 Anatomía 2.1 II — Rattrapage, jour 1 sur 11 : 11 temas finis aujourd’hui, 8 h 55 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au samedi 19, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au vendredi 25, Antropología jusqu’au dimanche 27, au Luxembourg. Le rythme réel, dès ce matin : une minute par diapo, et tes cartes sont prêtes — pour chaque cours, tu lis, tu notes tes points sur ta feuille, puis tu importes ses cartes dans Anki. Hier : Anatomía 1.1, 1.2 et la première moitié du 2.1. Tout est en décembre, dans l’ordre des examens ; le 28 et le 29, en famille. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite. 05:30 → 06:00 : Anki, les cartes dues (le 1.1 et le 1.2) (avant de commencer, une fois pour toutes : dans les options du paquet, « Nouvelles cartes/jour » et « Révisions maximales/jour » à 9999, pour qu’Anki ne te cache aucune carte). 06:00 → 06:30 : Anatomía 2.1 II · Fisiología de la sangre II (43 diapos) : la fin du 2.1, là où tu t’es arrêté hier soir ; fini, importe ses 65 cartes. Protocole, au rythme réel : une minute par diapo. Tu lis le cours partie par partie, et tu notes sur ta feuille ce qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence). Puis tu importes ses cartes dans Anki : elles sont prêtes, Claude te les envoie, et le paquet « Dentaire » se remplit seul. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : des résumés denses, environ 4 min par page. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
    },
    {
     "h": "06:30",
@@ -1340,22 +1340,22 @@
    {
     "h": "07:20",
     "l": "Lire",
-    "c": "📚 Anatomía 2.1 II (fin) · Anatomía 2.2 — 07:20 → 07:25 : la fin d’Anatomía 2.1 II. 07:25 → 09:00 : Anatomía 2.2 · Coagulación (la suite au bloc suivant)."
+    "c": "📚 Anatomía 2.2 · Anatomía 2.3 · Anatomía 3.1 (introducción) — 07:20 → 07:50 : Anatomía 2.2 · Hemostasia y coagulación (31 diapos). 07:50 → 08:15 : Anatomía 2.3 · Grupos sanguíneos y tipos de sangre (24 diapos). 08:15 → 09:00 : Anatomía 3.1 (introducción) · Introducción a la histología (42 diapos)."
    },
    {
     "h": "09:00",
     "l": "Anki 2",
-    "c": "📚 Anatomía 2.2 (fin) · Anatomía 2.3 — 09:00 → 09:10 : la fin d’Anatomía 2.2. 09:10 → 10:00 : Anatomía 2.3 · Tipos de sangre (la suite au bloc suivant)."
+    "c": "📚 Anatomía 3.1 (epitelial) — 09:00 → 09:40 : Anatomía 3.1 (epitelial) · Tejido epitelial (42 diapos). 09:40 → 10:00 : Anki, les nouvelles cartes (le 2.1 d’abord, puis le 2.2 et le 2.3) ; ce qui reste passe au tram."
    },
    {
     "h": "10:00",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 2.3 (fin) · Anatomía 3.1 (introducción) — 10:00 → 10:55 : la fin d’Anatomía 2.3. 10:55 → 11:20 : Anatomía 3.1 (introducción) · Introducción a la histología (la suite au bloc suivant)."
+    "c": "📚 Anatomía 3.2 · Anatomía 4 I · Anatomía 4 II — 10:00 → 10:55 : Anatomía 3.2 · Tejido conjuntivo (53 diapos). 10:55 → 11:10 : Anatomía 4 I · Piel I (16 diapos). 11:10 → 11:20 : Anatomía 4 II · Piel II (15 diapos) (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Approfondir",
-    "c": "📚 Anatomía 3.1 (introducción) (suite) — 11:20 → 12:20 : la suite d’Anatomía 3.1 (introducción) (la fin au bloc suivant)."
+    "c": "📚 Anatomía 4 II (fin) · Anatomía 5 · Anatomía 6.1 — 11:20 → 11:25 : la fin d’Anatomía 4 II. 11:25 → 12:05 : Anatomía 5 · Introducción a la anatomía (40 diapos). 12:05 → 12:20 : Anatomía 6.1 · Sistema esquelético I (44 diapos) (la suite au bloc suivant)."
    },
    {
     "h": "12:20",
@@ -1370,12 +1370,12 @@
    {
     "h": "13:00",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 3.1 (introducción) (fin) · Anatomía 3.1 (epitelial) — 13:00 → 13:20 : la fin d’Anatomía 3.1 (introducción). 13:20 → 14:00 : Anatomía 3.1 (epitelial) · Tejido epitelial (la suite au bloc suivant)."
+    "c": "📚 Anatomía 6.1 (fin) · Anatomía 6.2 — 13:00 → 13:30 : la fin d’Anatomía 6.1. 13:30 → 14:00 : Anatomía 6.2 · Sistema esquelético II (26 diapos)."
    },
    {
     "h": "14:00",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 3.1 (epitelial) (suite) — 14:00 → 14:50 : la suite d’Anatomía 3.1 (epitelial) (la fin demain matin)."
+    "c": "📚 Question ouverte · Anatomía 6.3 — 14:00 → 14:10 : Question ouverte · ta réponse d’hier soir sur l’estomac, comparée à la réponse modèle de la fiche ; note-toi sur 10 avec le barème. 14:10 → 14:50 : Anatomía 6.3 · Tejido óseo y cartilaginoso (60 diapos) (la suite demain matin)."
    },
    {
     "h": "14:50",
@@ -1780,7 +1780,7 @@
    {
     "h": "05:30",
     "l": "Anki 2",
-    "c": "📚 Anki — Rattrapage, jour 3 sur 16 : 3 temas finis aujourd’hui, 7 h 35 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. 05:30 → 06:30 : Anki, environ 160 nouvelles cartes et 138 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant. Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
+    "c": "📚 Anki — Rattrapage, jour 2 sur 11 : 4 temas finis aujourd’hui, 7 h 35 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au samedi 19, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au vendredi 25, Antropología jusqu’au dimanche 27, au Luxembourg. 05:30 → 06:30 : Anki, environ 283 nouvelles cartes et 75 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant. Protocole, au rythme réel : une minute par diapo. Tu lis le cours partie par partie, et tu notes sur ta feuille ce qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence). Puis tu importes ses cartes dans Anki : elles sont prêtes, Claude te les envoie, et le paquet « Dentaire » se remplit seul. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : des résumés denses, environ 4 min par page. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
    },
    {
     "h": "06:30",
@@ -1795,22 +1795,22 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Anatomía 3.1 (epitelial) (fin) — 07:20 → 07:50 : la fin d’Anki, là où tu t’es arrêté. 07:50 → 08:05 : la fin d’Anatomía 3.1 (epitelial). 08:05 → 08:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anki — 07:20 → 08:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."
    },
    {
     "h": "08:20",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 3.2 — 08:20 → 10:05 : Anatomía 3.2 · Tejido conjuntivo. 10:05 → 10:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 6.3 (fin) · Anatomía 7 · Anatomía 8 — 08:20 → 08:35 : la fin d’Anki, là où tu t’es arrêté. 08:35 → 08:55 : la fin d’Anatomía 6.3. 08:55 → 09:51 : Anatomía 7 · Sistema muscular (56 diapos). 09:51 → 10:20 : Anatomía 8 · Tejido muscular (41 diapos) (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 4 I — 10:20 → 11:20 : Anatomía 4 I · Piel I (la suite au bloc suivant)."
+    "c": "📚 Anatomía 8 (fin) · Anatomía 9.1 — 10:20 → 10:32 : la fin d’Anatomía 8. 10:32 → 11:20 : Anatomía 9.1 · Fisiología del músculo esquelético (67 diapos) (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Lire",
-    "c": "📚 Anatomía 4 I (fin) — 11:20 → 12:05 : la fin d’Anatomía 4 I. 12:05 → 12:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 9.1 (fin) · Anatomía 9.2 — 11:20 → 11:39 : la fin d’Anatomía 9.1. 11:39 → 12:20 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso (48 diapos) (la suite demain matin)."
    },
    {
     "h": "12:20",
@@ -2267,7 +2267,7 @@
    {
     "h": "05:30",
     "l": "Anki 1",
-    "c": "📚 Anki — Rattrapage, jour 4 sur 16 : 4 temas finis aujourd’hui, 9 h 44 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. 05:30 → 06:30 : Anki, environ 120 nouvelles cartes et 184 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant. Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
+    "c": "📚 Anki — Rattrapage, jour 3 sur 11 : 11 temas finis aujourd’hui, 9 h 44 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au samedi 19, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au vendredi 25, Antropología jusqu’au dimanche 27, au Luxembourg. Anatomía 15 finit vers 19:18 : Anatomía est rattrapée, à 19 jours de son examen. 05:30 → 06:30 : Anki, environ 191 nouvelles cartes et 325 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant. Protocole, au rythme réel : une minute par diapo. Tu lis le cours partie par partie, et tu notes sur ta feuille ce qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence). Puis tu importes ses cartes dans Anki : elles sont prêtes, Claude te les envoie, et le paquet « Dentaire » se remplit seul. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : des résumés denses, environ 4 min par page. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
    },
    {
     "h": "06:30",
@@ -2282,17 +2282,17 @@
    {
     "h": "07:20",
     "l": "Anki 2",
-    "c": "📚 Anatomía 4 II — 07:20 → 07:45 : la fin d’Anki, là où tu t’es arrêté. 07:45 → 09:00 : Anatomía 4 II · Piel II (la suite au bloc suivant)."
+    "c": "📚 Anatomía 9.2 (fin) — 07:20 → 08:35 : la fin d’Anki, là où tu t’es arrêté. 08:35 → 08:42 : la fin d’Anatomía 9.2. 08:42 → 09:00 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "09:00",
     "l": "Approfondir",
-    "c": "📚 Anatomía 4 II (fin) · Anatomía 5 — 09:00 → 09:30 : la fin d’Anatomía 4 II. 09:30 → 11:15 : Anatomía 5 · Introducción a la anatomía. 11:15 → 11:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 10.1 · Anatomía 10.2 · Anatomía 11 — 09:00 → 09:50 : Anatomía 10.1 · Sistema nervioso I (50 diapos). 09:50 → 10:16 : Anatomía 10.2 · Sistema nervioso II (26 diapos). 10:16 → 11:07 : Anatomía 11 · Tejido nervioso (51 diapos). 11:07 → 11:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "11:20",
     "l": "Lire",
-    "c": "📚 Anatomía 6.1 — 11:20 → 12:20 : Anatomía 6.1 · Sistema esquelético I (la suite au bloc suivant)."
+    "c": "📚 Anatomía 12.1 — 11:20 → 12:18 : Anatomía 12.1 · Potencial de acción (58 diapos). 12:18 → 12:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "12:20",
@@ -2317,17 +2317,17 @@
    {
     "h": "16:00",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Anatomía 6.1 (fin) — 16:00 → 16:45 : la fin d’Anatomía 6.1. 16:45 → 17:00 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anatomía 12.2 · Anatomía 13.1 — 16:00 → 16:40 : Anatomía 12.2 · Transmisión sináptica (40 diapos). 16:40 → 17:00 : Anatomía 13.1 · Sistema somatosensorial (64 diapos) (la suite au bloc suivant)."
    },
    {
     "h": "17:00",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 6.2 — 17:00 → 18:00 : Anatomía 6.2 · Sistema esquelético II (la suite au bloc suivant)."
+    "c": "📚 Anatomía 13.1 (fin) — 17:00 → 17:44 : la fin d’Anatomía 13.1. 17:44 → 18:00 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "18:00",
     "l": "Simulation dentaire",
-    "c": "📚 Anatomía 6.2 (fin) · Anatomía 6.3 — 18:00 → 18:45 : la fin d’Anatomía 6.2. 18:45 → 19:30 : Anatomía 6.3 · Tejido óseo y cartilaginoso (la suite au bloc suivant)."
+    "c": "📚 Anatomía 13.2 · Anatomía 14 · Anatomía 15 — 18:00 → 18:37 : Anatomía 13.2 · Sistema nervioso autónomo (37 diapos). 18:37 → 18:52 : Anatomía 14 · Mucosa oral, características generales (15 diapos). 18:52 → 19:18 : Anatomía 15 · Órganos de la cavidad oral: labios, lengua, paladar (26 diapos). 19:18 → 19:30 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "19:30",
@@ -2337,7 +2337,7 @@
    {
     "h": "20:00",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 6.3 (suite) — 20:00 → 20:45 : la suite d’Anatomía 6.3 (la fin demain matin)."
+    "c": "📚 Epidemiología 1 — 20:00 → 20:32 : Epidemiología 1 · Concepto de salud y determinantes (32 diapos). 20:32 → 20:45 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "20:45",
@@ -2742,7 +2742,7 @@
    {
     "h": "05:30",
     "l": "Approfondir",
-    "c": "📚 Anki — Rattrapage, jour 5 sur 16 : 5 temas finis aujourd’hui, 10 h 03 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au mercredi 23, Epidemiología jusqu’au lundi 28, Biología jusqu’au jeudi 31, le jour du retour ; Documentación et Antropología, du mercredi 13 au samedi 16 janvier, après l’examen de Biología. 05:30 → 06:30 : Anki, environ 160 nouvelles cartes et 138 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant. Protocole, 1 h 45 par tema, dans le détail : survol 5 min · partie par partie 50 min, IA fermée, une ★ dans la marge à chaque détail qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence) · une carte par ★, écrite par toi — 40 environ pour un cours de 100 diapos, plus s’il en demande plus (40 min : une définition, un chiffre, une liste en texte à trous — 3 trous = 3 cartes —, une cause et son effet, une différence entre deux notions, une exception ; une idée par carte, une réponse de quelques mots, en espagnol ; jamais une carte par diapo) · « vérifie mes cartes » avec le PDF du cours, et « liste les points [examen] sans carte » : tu écris celles qui manquent (10 min). Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : 1 h 15, 20 cartes. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
+    "c": "📚 Anki — Rattrapage, jour 4 sur 11 : 10 temas finis aujourd’hui, 10 h 03 au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au samedi 19, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au vendredi 25, Antropología jusqu’au dimanche 27, au Luxembourg. 05:30 → 06:30 : Anki, environ 378 nouvelles cartes et 325 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant. Protocole, au rythme réel : une minute par diapo. Tu lis le cours partie par partie, et tu notes sur ta feuille ce qui peut tomber au QCM (un chiffre, un nom, une exception, un élément d’une liste, une différence). Puis tu importes ses cartes dans Anki : elles sont prêtes, Claude te les envoie, et le paquet « Dentaire » se remplit seul. Tema fini : passe-le à « fait » dans Notion, c’est le compteur du rattrapage. Antropología : des résumés denses, environ 4 min par page. Minuteur : Révision, avec la matière du tema — même dans un bloc Anki."
    },
    {
     "h": "06:30",
@@ -2757,27 +2757,27 @@
    {
     "h": "07:20",
     "l": "Anki 1",
-    "c": "📚 Anatomía 6.3 (fin) — 07:20 → 07:50 : la fin d’Anki, là où tu t’es arrêté. 07:50 → 08:05 : la fin d’Anatomía 6.3. 08:05 → 08:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Anki — 07:20 → 08:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."
    },
    {
     "h": "08:20",
     "l": "Anki 2",
-    "c": "📚 Anatomía 7 — 08:20 → 09:20 : Anatomía 7 · Sistema muscular (la suite au bloc suivant)."
+    "c": "📚 Anki — 08:20 → 09:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."
    },
    {
     "h": "09:20",
     "l": "Simulation dentaire",
-    "c": "📚 Anatomía 7 (fin) — 09:20 → 10:05 : la fin d’Anatomía 7. 10:05 → 10:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Epidemiología 2 — 09:20 → 09:55 : la fin d’Anki, là où tu t’es arrêté. 09:55 → 10:20 : Epidemiología 2 · Demografía estática (52 diapos) (la suite au bloc suivant)."
    },
    {
     "h": "10:20",
     "l": "Réexpliquer",
-    "c": "📚 Anatomía 8 — 10:20 → 11:20 : Anatomía 8 · Tejido muscular (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 2 (fin) · Epidemiología 3 — 10:20 → 10:47 : la fin d’Epidemiología 2. 10:47 → 11:20 : Epidemiología 3 · Demografía dinámica (51 diapos) (la suite au bloc suivant)."
    },
    {
     "h": "11:20",
     "l": "Question ouverte ou autre",
-    "c": "📚 Anatomía 8 (fin) — 11:20 → 12:05 : la fin d’Anatomía 8. 12:05 → 12:20 : marge, tes cartes du jour dans Anki."
+    "c": "📚 Epidemiología 3 (fin) · Epidemiología 4 — 11:20 → 11:38 : la fin d’Epidemiología 3. 11:38 → 12:13 : Epidemiología 4 · Sistemas de información sanitaria (35 diapos). 12:13 → 12:20 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "12:20",
@@ -2792,7 +2792,7 @@
    {
     "h": "13:30",
     "l": "Étudier en avance",
-    "c": "📚 Anatomía 9.1 — 13:30 → 14:30 : Anatomía 9.1 · Fisiología del músculo esquelético (la suite au bloc suivant)."
+    "c": "📚 Epidemiología 5 · Epidemiología 6 — 13:30 → 14:07 : Epidemiología 5 · Introducción a la estadística (37 diapos). 14:07 → 14:30 : Epidemiología 6 · Medidas de asociación y contraste de hipótesis (46 diapos) (la suite au bloc suivant)."
    },
    {
     "h": "14:30",
@@ -2802,7 +2802,7 @@
    {
     "h": "16:30",
     "l": "Cartes d'erreurs de la semaine",
-    "c": "📚 Anatomía 9.1 (fin) · Anatomía 9.2 — 16:30 → 17:15 : la fin d’Anatomía 9.1. 17:15 → 19:00 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso."
+    "c": "📚 Epidemiología 6 (fin) · Epidemiología 7 · Epidemiología 8 — 16:30 → 16:53 : la fin d’Epidemiología 6. 16:53 → 17:20 : Epidemiología 7 · Epidemiología descriptiva (27 diapos). 17:20 → 17:47 : Epidemiología 8 · Estudios de casos y controles (27 diapos). 17:47 → 18:16 : Epidemiología 9 · Estudios de morbilidad y mortalidad (29 diapos). 18:16 → 18:43 : Epidemiología 10 · Estudios de cohortes (27 diapos). 18:43 → 19:00 : marge, tes cartes du jour dans Anki."
    },
    {
     "h": "19:00",
@@ -2817,7 +2817,7 @@
    {
     "h": "19:40",
     "l": "Lire",
-    "c": "📚 Anatomía 10.1 — 19:40 → 20:45 : Anatomía 10.1 · Sistema nervioso I (la suite demain matin)."
+    "c": "📚 Epidemiología 11 · Epidemiología 12 — 19:40 → 20:03 : Epidemiología 11 · Ensayos clínicos (23 diapos). 20:03 → 20:45 : Epidemiología 12 · Inmunización activa y pasiva (50 diapos) (la suite demain matin)."
    },
    {
     "h": "20:45",
