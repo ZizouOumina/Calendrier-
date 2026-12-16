@@ -1,5 +1,28 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 16 décembre, 05:24 à 16:30 — « donnes mois les cartes », puis « Je stresse à mort wallah j'ai trop de retard »
+> **Ses mots** : à 05:59, « donnes mois les cartes, je me rends compte que j'ai pas le temps de tout faire, je maitrise pas
+>   anki, donc ca sert a rien si je les ecris moi meme, je vais quand meme les ecrire sur une feuille » ; à 07:10, « Je
+>   suis ko j'ai envie de dormir un peu » ; à 12:46, « Putain j'en ai marre j'ai pas réussi à à me lever je viens de me
+>   lever » ; à 12:49, « Je stresse à mort wallah j'ai trop de retard » ; à 14:13, « Je peux faire comment j'en ai marre
+>   j'ai l'impression que je vais rater ».
+> **Sa journée** : le 1.1 lu dès 05:24 ; endormi après 07:10, levé à 12:45 ; la suite du mercredi recalée à la main
+>   dans son agenda : le 1.2, puis la première moitié du 2.1, le soir.
+> **Ses cartes, écrites pour lui** (`projets-claude/projet-dentaire/cartes/anatomia-1/`, une par cours, prêtes à importer ;
+>   vérifiées sur les diapos) : 1.1 (45), 1.2 (47), 2.1 (65), 2.2 (25), 2.3 (18), 3.2 (44), 4 (25), 6.3 (49). En route :
+>   3.1, 5, 6.1 et 6.2 (pour jeudi), puis 7, 8 et 9.1 (pour vendredi). Les deux limites d'Anki à 9999.
+> **Le rythme réel** (`plan.py`) : il lit à une minute par diapo et note ses points sur papier ; les diapos de chaque PDF
+>   sont comptées. 78 temas restent, environ 57 h de lecture. Le plan repart le jeudi 17 à 05:30 ; ce jeudi est écrit à
+>   l'identique de son agenda, recalé à la main pendant son cours (`ECRIT`) : la fin du 2.1, du 2.2 au 6.2, le début du
+>   6.3 (11 cours). Puis Anatomía finie le **samedi 19**, Epidemiología le **mardi 22**, Biología le **mercredi 23**,
+>   Documentación le **vendredi 25**, au Luxembourg, Antropología le **dimanche 27** vers 10:30 : tout est lu ; la
+>   révision dès 11:20. Le lundi 28 et le mardi 29, en famille, sans étude (`FAMILLE`, `jourEnFamille`). À 1 min 15 par
+>   diapo, tout serait lu le mercredi 30 ; à 1 min 30, le vendredi 1er janvier.
+> **La Batcave** : `RATTRAPAGE_TEMAS` régénéré, le protocole « une minute par diapo, cartes prêtes », le 28 et le 29 en
+>   famille ; `GCAL_RECONSTRUCTION_TACHES` à 28 : sa prochaine ouverture repose l'agenda une fois (les mêmes heures que
+>   son jeudi écrit à la main, avec les mots de la Batcave). Semaines, guide, ta semaine, semaine type, plan machine,
+>   prise en main, calendrier heure par heure (depuis le jeudi 17) et LISEZMOI au nouveau plan.
+
 > ### Mardi 15 décembre, 18:10 — « dcp je revise de quelle h aquelle h tout les jours »
 > **Ses mots** : « dcp je revise de quelle h aquelle h tout les jours, et j'ai quoi comme temps pour le sport, fais moi
 >   un bilan de la repartition du temps ».
