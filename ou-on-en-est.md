@@ -1,5 +1,19 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 17 décembre, 21:06 — « Ok là je vais dormir. Je suis ko je me réveille à 4h20 »
+> **Ses mots** : à 21:06, « Ok là je vais dormir. Je suis ko je me réveille à 4h20 », puis « Comme ça je range avant de
+>   réviser » et « J'ai fait que le 1.1 pour l'instant ».
+> **Sa soirée** : couché vers 21:10 ; ni le 1.2 (prévu à 13:50), ni le 2.1 et le 2.2 (de 20:25 à 22:25) ne sont lus.
+> **Son agenda** : le vendredi 18, « ⏰ Réveil + rangement » de 04:20 à 05:25, posé sans 🦇 (la Batcave n'y touche pas) ;
+>   les blocs d'étude du vendredi matin réécrits à la main au nouveau plan (05:30 Anki puis le 1.2 ; 07:20 la fin du 1.2
+>   et le 2.1 I ; 08:20 le 2.1 II, le 2.2, le 2.3 et le début du 3.1 ; 10:20 le 3.1 ; 11:20 le 3.2).
+> **Le plan** (`plan.py`) : il repart du vendredi 18 (`DEBUT`, `FILE_DES`), le 1.2 en tête ; `ANKI_AVANT` à [45, 0] (seules
+>   les cartes du 1.1 sont dans Anki) ; les arrivées du 17 passent au 18, avec le 21 ; `ECRIT` vide (le jeudi écrit
+>   reste en `ECRIT_JEUDI_17`). 80 temas en 10 jours : Anatomía finie le dimanche 20, Epidemiología le mercredi 23,
+>   Biología le jeudi 24, Documentación le samedi 26, Antropología le **dimanche 27 vers 12:15** (avant : 09:40).
+> **La Batcave** : le plan écrit ; `GCAL_RECONSTRUCTION_TACHES` à 30. **À faire avant 04:20** : semaines et guide, tests
+>   recalés, campagne, audits, saisons, publication.
+
 > ### Jeudi 17 décembre, 13:29 à 14:30 — « je viens juste de me réveiller », puis « J'ai annulé mon voyage au Luxembourg »
 > **Ses mots** : à 13:29, « Écoute hier j'ai dormi à 22 h et je viens juste de me réveiller. J'ai pas bossé je suis
 >   dans la merde. Vraiment aide moi s'il te plaît » ; à 13:55, « J'ai annulé mon voyage au Luxembourg, hein, du coup.
