@@ -16,6 +16,7 @@ import fs from 'fs';
 const [debut = '2026-12-02', fin = '2027-06-06', quoi = 'AB'] = process.argv.slice(2);
 const URL = process.env.BC_HOST || 'http://127.0.0.1:8199/host.html';
 const DONNEES = process.env.DONNEES ? JSON.parse(fs.readFileSync(process.env.DONNEES, 'utf8')) : null;
+const SEJOUR = ['2000-01-01', '2000-01-01'];   /* 17 décembre, 13:55 : le séjour au Luxembourg annulé (il valait '2026-12-24', '2026-12-31') */
 let echecs = 0;
 const ko = m => { echecs++; console.log('  FAIL ' + m); };
 const isoDe = d => d.toISOString().slice(0, 10);
@@ -50,9 +51,11 @@ function tombe(h, iso){
   /* 8 décembre, 23:45, « on abandonne l'apprentissage de l'espagnol, je ferai ça au S2 » : ses trois cases ne tombent pas
      du 9 décembre au 24 janvier (le S2 commence le 25) -- la règle, réécrite ici à part */
   if (['core-es-conversacion', 'core-es-formulas', 'core-es-lectura'].includes(h.id) && iso >= '2026-12-09' && iso <= '2027-01-24') return false;
-  /* 9 décembre, 00:35, « je rentre au Luxembourg le 24 », « je reviens le 31 au matin » : du 25 au 30, il est chez sa famille --
-     les cases de l'appartement et « Nouvelles à la famille » ne tombent pas (la règle, réécrite ici à part) */
-  if (['core-menage', 'core-draps', 'core-entretien-semaine', 'core-entretien-mois', 'core-frigo', 'core-robot-filtre', 'core-famille'].includes(h.id) && iso > '2026-12-24' && iso < '2026-12-31') return false;
+  /* 9 décembre, 00:35, « je rentre au Luxembourg le 24 », « je reviens le 31 au matin » : du 25 au 30, il était chez sa
+     famille -- les cases de l'appartement et « Nouvelles à la famille » ne tombaient pas (la règle, réécrite ici à part).
+     17 décembre, 13:55, « J'ai annulé mon voyage au Luxembourg […] Je reste à Alicante » : plus de séjour (SEJOUR_LUX de la
+     Batcave à des dates neutres, comme ici ; il valait '2026-12-24', '2026-12-31') -- ces cases tombent à leur jour. */
+  if (['core-menage', 'core-draps', 'core-entretien-semaine', 'core-entretien-mois', 'core-frigo', 'core-robot-filtre', 'core-famille'].includes(h.id) && iso > SEJOUR[0] && iso < SEJOUR[1]) return false;
   /* 13 décembre, 05:25 : du 13 au 23 décembre, le ménage du dimanche va à l'étude (les journées de 10 h) -- sa case ne tombe
      pas, ni celles qui se font pendant lui (REGROUPES, plus bas : le rideau, le détartrage, le robot…) ; les draps restent.
      Celles d'un cycle reviennent à leur date suivante, sans report (la règle, réécrite ici à part) */
@@ -65,7 +68,7 @@ function tombe(h, iso){
   /* 9 décembre : une tâche rare tombée pendant le séjour au Luxembourg (le frigo du samedi 26, l'entretien du mois et le
      filtre du robot du dimanche 27) revient au même jour de la semaine qui suit -- la règle, réécrite ici à part */
   const avant = new Date(Date.parse(iso + 'T12:00:00Z') - 7 * 864e5).toISOString().slice(0, 10);
-  return ['core-menage', 'core-draps', 'core-entretien-semaine', 'core-entretien-mois', 'core-frigo', 'core-robot-filtre', 'core-famille'].includes(h.id) && avant > '2026-12-24' && avant < '2026-12-31' && cyc(avant);
+  return ['core-menage', 'core-draps', 'core-entretien-semaine', 'core-entretien-mois', 'core-frigo', 'core-robot-filtre', 'core-famille'].includes(h.id) && avant > SEJOUR[0] && avant < SEJOUR[1] && cyc(avant);
 }
 const libelle = (h, dow) => (h.icon ? h.icon + ' ' : '') + h.label + (h.id === 'core-dhuhr' && dow === 5 ? ' · Jumu’ah' : '');
 /* 17 novembre, « et la 5 » : le jour où sa case mère tombe, l'entretien se range dans le ménage du dimanche et le linge rare

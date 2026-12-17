@@ -155,8 +155,13 @@ console.log('\n== 112) Semis : un seul palier, le mois ==');
      15 decembre, 14:20 (« je veux pas de boutique jusque apres les exmanes ») : les blocs de projet du lundi 28 et du
      mercredi 30 vont a l'etude (619 -> 674, 615 -> 670) : 9 396 + 110 = 9 506 min, x 0,89 = 141,0 h.
      16 decembre, 15:40 (le rythme reel) : le lundi 28 et le mardi 29, en famille, sans etude (FAMILLE, jourEnFamille) --
-     leurs 674 et 545 min sortent : 9 506 - 1 219 = 8 287 min, x 0,89 = 122,9 h. */
-  ok(m9 && Math.abs(m9.cible - 122.9) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le lundi 14, celui-ci de 10:20 au trajet de l\'aller, après sa sieste et sans soirée, le tram et le papier compris, le dimanche 13 sans étude, levé à 15:45, Luxembourg compris, le 9, le 11 et le 15 malades sans rien, le 10 avant le palier 1, le batch du mardi le mercredi 16, la boutique du 23 à l\'étude, puis tous les blocs de projet jusqu\'au dernier examen, le 28 et le 29 en famille) : 141,0 h (' + (m9 && m9.cible) + ')');
+     leurs 674 et 545 min sortent : 9 506 - 1 219 = 8 287 min, x 0,89 = 122,9 h.
+     17 decembre, 13:29 (« hier j'ai dormi a 22 h et je viens juste de me reveiller ») puis 13:55 (« J'ai annule mon voyage
+     au Luxembourg [...] Je reste a Alicante ») : le jeudi 17 commence a 13:00 (REVEILS_DATES : la matinee sort, la soiree
+     lit jusqu'a 22:25) -- 535 -> 290 min ; plus de sejour : le jeudi 24 et le jeudi 31 deviennent des journees pleines
+     (350 -> 675, 323 -> 675), le samedi 26 et le dimanche 27 gagnent 38 et 5 min, le lundi 28 et le mardi 29 sont des
+     journees d'etude (0 -> 667, 0 -> 620) : 8 287 + 1 762 = 10 049 min, x 0,89 = 149,1 h. */
+  ok(m9 && Math.abs(m9.cible - 149.1) < 0.05, 'révision de décembre calculée depuis la grille, toute l\'étude comptant dès le samedi 12 (journées de 10 h dès le lundi 14, celui-ci de 10:20 au trajet de l\'aller, après sa sieste et sans soirée, le tram et le papier compris, le dimanche 13 sans étude, levé à 15:45, le jeudi 17 dès 13:00, le 9, le 11 et le 15 malades sans rien, le 10 avant le palier 1, le batch du mardi le mercredi 16, la boutique du 23 à l\'étude, puis tous les blocs de projet jusqu\'au dernier examen, les vacances à Alicante, le 28 et le 29 compris) : 149,1 h (' + (m9 && m9.cible) + ')');
   ok(m9 && m9.auto === true, 'la cible est marquée automatique : elle suivra la grille');
   ok(!o.liste.some(x => /exo:|snus|eau_moy|depenses_var/.test(x.metrique)),
      'ni niveaux, ni snus, ni eau, ni dépenses : ils ne sont plus semés du tout');
@@ -340,8 +345,9 @@ console.log('\n== 114) Éditer une cible, supprimer, ajouter ==');
      13 decembre, 07:45 : le tram et le papier comptent -- 44 x 396 / 10 588 = 1,6 h ; 3,7 % du mois : « dans les clous »
      13 decembre, 22:30 (leve a 15:45) : le dimanche 13 sans etude -- 44 x 286 / 10 092 = 1,2 h ; « dans les clous »
      14 decembre, 08:20 (le lundi 14 des 08:30, 108 min de moins dans le mois) : 44 x 286 / 9 984 = 1,26 -> 1,3 h
-     16 decembre, 15:40 (le 28 et le 29 en famille, 1 219 min de moins dans le mois) : 44 x 286 / 8 287 = 1,52 -> 1,5 h */
-  ok(rev && /attendu 1,5 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,5 h, 12 h réelles → dans les clous, sans retard (' + (rev && rev.txt.slice(0, 70)) + ')');
+     16 decembre, 15:40 (le 28 et le 29 en famille, 1 219 min de moins dans le mois) : 44 x 286 / 8 287 = 1,52 -> 1,5 h
+     17 decembre (le jeudi 17 des 13:00, le Luxembourg annule : 1 762 min de plus dans le mois) : 44 x 286 / 10 049 = 1,25 -> 1,3 h */
+  ok(rev && /attendu 1,3 h/.test(rev.txt) && /dans les clous/.test(rev.txt) && !/retard/.test(rev.led), 'recalcul immédiat sur une cible de 44 h : attendu 1,3 h, 12 h réelles → dans les clous, sans retard (' + (rev && rev.txt.slice(0, 70)) + ')');
   ok((await local(fr, 'batcave-objectifs')).liste.find(x => x.id === 'M2026-12:revision_h').auto === false, 'une cible saisie à la main sort du calcul automatique');
   const avant = (await local(fr, 'batcave-objectifs')).liste.length;
   await fr.evaluate(() => document.querySelector('[data-obj-del="M2026-12:sommeil_moy"]').click());

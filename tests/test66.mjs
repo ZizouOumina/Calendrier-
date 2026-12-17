@@ -183,8 +183,11 @@ console.log('\n== 253) Jour d\'examen et veille ==');
   const v = await grille(fr, 'weekend', '2026-11-29');
   /* 21 octobre : la mobilite des hanches prend 19:30 -> 19:40, le temps libre commence a 19:40 */
   ok(v.includes('19:40 Préparer · Examen · Anatomía I') && v.includes('19:30 🧘 Mobilité des hanches') && v.includes('09:20 Simulation dentaire'), 'dimanche 29 novembre : le temps libre du soir prépare l\'examen (après les dix minutes de mobilité), l\'annale du matin reste');
+  /* 17 décembre, 13:29 (« hier j'ai dormi à 22 h et je viens juste de me réveiller ») : le jeudi 17 est une journée vécue,
+     écrite à la main (REVEILS_DATES, des: '24:00') -- elle passe avant l'examen fictif de ce test. La règle du jour d'examen
+     se vérifie juste en dessous, le jeudi 3 décembre, à la même heure. */
   const j = await grille(fr, 'weekday', '2026-12-17');
-  ok(j.includes('15:00 Examen · Bioquímica') && j.includes('13:30 Préparer · Examen · Bioquímica') && j.includes('14:30 Trajet · Examen · Bioquímica') && !j.some(x => /Cours$/.test(x)), 'jeudi 17 décembre : préparation 13:30, trajet 14:30, examen 15:00 → 17:00, le cours de 15:30 sacrifié');
+  ok(j[0] === '13:00 Réexpliquer' && !j.some(x => /Examen/.test(x)), 'jeudi 17 décembre : la journée vécue (levé à 13:30) passe avant l\'examen fictif du test (' + j.slice(0, 2) + ')');
   /* 30 novembre : Bioquímica au jeudi 17 -- le lendemain du dernier examen est le vendredi 18 (le mois repris court jusqu'au 1er janvier) */
   const jour1 = await fr.evaluate(() => ({ p: window.__bcPeriode('2026-12-18'), g: window.__bcGrille('friday', '2026-12-18').map(b => b[1]), h: window.__bcGrille('friday', '2026-12-18').map(b => b[0] + ' ' + b[1]) }));
   /* 7 novembre : apres les partiels, c'est le mois d'espagnol repris qui reprend (jusqu'au 8 decembre) */
@@ -193,6 +196,16 @@ console.log('\n== 253) Jour d\'examen et veille ==');
   /* 13 décembre, 05:15 : jusqu'au 20 janvier, le matinal du vendredi va à l'étude (ETUDE_INTENSIVE) */
   const m530 = jour1.h.find(x => x.startsWith('05:30 ')) || '';
   ok(jour1.p && jour1.p.id === 'boutique-1' && !jour1.g.includes('Projets perso matinal') && /^05:30 (Anki 2|Lire|Approfondir|Réexpliquer|Question ouverte ou autre|Simulation dentaire|Étudier en avance|Cartes d'erreurs de la semaine)$/.test(m530) && !jour1.g.some(x => /Español/.test(x)) && jour1.g.includes('Cours'), 'le vendredi 18 : fin des partiels, la période boutique (le matinal de 05:30 à l\'étude jusqu\'au 20 janvier : ' + m530 + ') et les cours reviennent');
+  await ctx.close();
+}
+
+{
+  /* 17 décembre : la règle du jour d'examen, vérifiée un autre jeudi de cours (le jeudi 17 est une journée vécue) --
+     Bioquímica au jeudi 3 décembre, de 15:00 à 17:00. */
+  const EX3 = {'batcave-examens': {'Anatomía I':'2026-11-30', 'Bioquímica':'2026-12-03', 'Microbiología':'2027-01-25'}, 'batcave-examens-heures': {'Bioquímica': {debut:'15:00', fin:'17:00'}}};
+  const { ctx, fr } = await ouvrir('2026-12-03T06:00:00+01:00', EX3);
+  const j3 = await grille(fr, 'weekday', '2026-12-03');
+  ok(j3.includes('15:00 Examen · Bioquímica') && j3.includes('13:30 Préparer · Examen · Bioquímica') && j3.includes('14:30 Trajet · Examen · Bioquímica') && !j3.some(x => /Cours$/.test(x)), 'jeudi 3 décembre : préparation 13:30, trajet 14:30, examen 15:00 → 17:00, le cours de 15:30 sacrifié (' + j3.filter(x => /Examen|Cours/.test(x)) + ')');
   await ctx.close();
 }
 

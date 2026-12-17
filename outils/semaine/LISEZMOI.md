@@ -145,6 +145,20 @@ python3 outils/semaine/build_guide.py
   limites à 9999 (`LIMITES_ANKI`). L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 28). Semaines du 14, du 21,
   du 28 décembre et du 11 janvier réextraites ; le calendrier heure par heure repart du jeudi 17 (`DU`), son protocole
   dit le vrai rythme.
+- Depuis le 17 décembre, 13:29 puis 13:55 (« Écoute hier j'ai dormi à 22 h et je viens juste de me réveiller. J'ai pas
+  bossé », puis « J'ai annulé mon voyage au Luxembourg, hein, du coup. Je reste à Alicante. Donc le 28 et le 29, je
+  révise et je gagne le temps de voyage du 24 et du 31 ») : levé à 13:30 ; le mercredi 16, seul Anatomía 1.1 est fait.
+  Le jeudi 17 est écrit à la main dans la Batcave (`REVEILS_DATES`, `des: '24:00'` : Réexpliquer à 13:00, les cours,
+  la lecture de 20:25 à 22:25, le coucher à 23:00) et dans `plan.py` (`ECRIT` : le 1.2 dès 13:50, le 2.1 et le 2.2 le
+  soir ; `ANKI_AVANT`, `CARTES_VEILLE`). Plus de séjour : `SEJOUR_LUX`, `LUX_RDV` et `BATCH_RETOUR` sont vides et
+  `jourEnFamille` ne rend plus rien dans la Batcave ; `FAMILLE` est vide dans `plan.py`, `LUX` dans `build_guide.py`
+  (les prières à l'heure d'Alicante tous les jours, plus de note « au Luxembourg », les têtes des semaines du 21 et du
+  28 réécrites). Du jeudi 24 au jeudi 31, des journées d'étude à Alicante, le lundi 28 et le mardi 29 compris ; les
+  courses le samedi 26, le batch et le ménage le dimanche 27. Le plan : 80 temas, environ 58 h 35 -- Anatomía finie le
+  dimanche 20 vers 14:10, Epidemiología le mercredi 23 vers 10:25, Biología le jeudi 24 vers 16:00, Documentación le
+  vendredi 25 vers 18:30, Antropología le dimanche 27 vers 09:40 ; la révision ce jour-là dès 10:20. L'agenda repart
+  une fois (`GCAL_RECONSTRUCTION_TACHES` à 29). Semaines du 14, du 21 et du 28 décembre réextraites, le calendrier heure
+  par heure régénéré.
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,

@@ -1,5 +1,36 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 17 décembre, 13:29 à 14:30 — « je viens juste de me réveiller », puis « J'ai annulé mon voyage au Luxembourg »
+> **Ses mots** : à 13:29, « Écoute hier j'ai dormi à 22 h et je viens juste de me réveiller. J'ai pas bossé je suis
+>   dans la merde. Vraiment aide moi s'il te plaît » ; à 13:55, « J'ai annulé mon voyage au Luxembourg, hein, du coup.
+>   Je reste à Alicante. Donc le 28 et le 29, je révise et je gagne le temps de voyage du 24 et du 31. En fait, je suis
+>   très très stressé et j'ai vraiment pas envie de rater, du coup j'ai complètement annulé. »
+> **Sa journée** : couché mercredi à 22:00, levé jeudi à 13:30 ; seul le 1.1 est compté comme fait. Le jeudi est écrit
+>   dans `REVEILS_DATES` (de 13:00 à 23:00) : à 13:00, réexpliquer, puis le 1.2 dès 13:50 ; la question ouverte à
+>   14:00 ; la collation à 14:50 ; les cours de 15:30 à 19:30 ; le dîner à 20:00 ; « Lire » de 20:25 à 22:25 (2.1 I,
+>   2.1 II, 2.2) ; la douche à 22:25, le papier à 22:40, les dents à 22:55, le coucher à 23:00 ; réveil vendredi à 05:20.
+>   Son agenda du soir est posé à la main, aux heures et aux titres de la Batcave. La consigne du riz du dîner est dans
+>   la collation de 14:50.
+> **Le plan** (`plan.py`) : 80 temas, environ 58 h 35, en 11 jours. Le jeudi 17 est le jour 1 (1.2, 2.1 I, 2.1 II,
+>   2.2). Anatomía finie le **dimanche 20**, Epidemiología le **mercredi 23**, Biología le **jeudi 24**, Documentación le
+>   **vendredi 25**, Antropología le **dimanche 27** vers 09:40 : tout est lu, la révision commence à 10:20. Plus de
+>   Luxembourg : du 24 au 31, des journées d'étude à Alicante, le 28 et le 29 compris (`FAMILLE = ()`). À 1 min 15 par
+>   diapo, tout serait lu le lundi 28 ; à 1 min 30, le mardi 29.
+> **La Batcave** (v266) : le jeudi 17 réel ; `SEJOUR_LUX`, `LUX_RDV` et `BATCH_RETOUR` à des dates neutres,
+>   `jourEnFamille` toujours faux, `LUX` du guide aussi ; `GCAL_RECONSTRUCTION_TACHES` à 29 : sa prochaine ouverture
+>   repose l'agenda une fois, du 17 décembre au 24 janvier. Semaines du 14, du 21 et du 28 réextraites ; guide, ta
+>   semaine, semaine type, plan machine, prise en main, calendrier heure par heure et LISEZMOI sans Luxembourg. Les trois
+>   rendez-vous du 28 et du 29 posés par sa famille restent dans son agenda : la Batcave n'y touche pas, il les annule.
+>   Le libellé du rendez-vous annulé ne porte plus de nom (« Rendez-vous ORL »), dans la Batcave, le guide et ce journal.
+> **Son agenda** : la soirée posée à la main aux heures de la Batcave (« Lire » 20:25 → 22:25, douche 22:25, papier
+>   22:40, dents 22:55, coucher 23:00) ; le riz du dîner lancé avant de partir (collation de 14:50, dîner de 20:00).
+> **Ses cartes** (`cartes/anatomia-1/`) : 10.2 (24) et 14 (14) prêts ; 7, 9.2, 10.1, 11, 12.1, 12.2, 13.1, 13.2 et 15 en
+>   route, pour samedi et dimanche ; puis Epidemiología (ses consignes sont écrites, tema par tema).
+> **Vérifié** : tests recalés (48, 52, 66, 84, 85, 118, 119, 120, 124, 126, 129, 130, 131) ; `zz-journee-saison.mjs` sans
+>   séjour (`SEJOUR` neutre) ; campagne complète (124 tests ; test17 a échoué une fois sous la charge, il repasse seul), les
+>   7 audits (`_verif-reel-28` avec `DONNEES`), saisons A et B (187 jours) : tout vert. Publiés : la Batcave v266, ta
+>   semaine, prise en main, plan machine, semaine type, calendrier heure par heure.
+
 > ### Mercredi 16 décembre, 05:24 à 16:30 — « donnes mois les cartes », puis « Je stresse à mort wallah j'ai trop de retard »
 > **Ses mots** : à 05:59, « donnes mois les cartes, je me rends compte que j'ai pas le temps de tout faire, je maitrise pas
 >   anki, donc ca sert a rien si je les ecris moi meme, je vais quand meme les ecrire sur une feuille » ; à 07:10, « Je
@@ -1140,7 +1171,7 @@
 > **Le Luxembourg** (`SEJOUR_LUX`, du jeudi 24 au jeudi 31, `grilleLuxembourg`) : le 24, la matinée d'Alicante, à 13:00
 >   la valise et l'appartement, puis le voyage (l'heure de son vol décidera : à lui demander) ; du 25 au 30, ni salle, ni
 >   courses, ni batch, ni ménage (`LUX_CASES_EN_PAUSE`), les repas en famille, la prière du vendredi à l'heure de là-bas,
->   le Docteur Majerus le mardi 29 à 08:00 ; le 31, la douche et le Skinoren avant de partir (05:30), l'étude à 10:00,
+>   le rendez-vous ORL le mardi 29 à 08:00 ; le 31, la douche et le Skinoren avant de partir (05:30), l'étude à 10:00,
 >   les courses à 13:00, un petit batch à 14:30 (`BATCH_RETOUR`). Les tâches rares tombées pendant le séjour (le frigo
 >   du samedi 26, l'entretien du mois et le filtre du robot du dimanche 27) reviennent le samedi 2 et le dimanche 3
 >   (`habitVautLe`).

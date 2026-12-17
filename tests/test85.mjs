@@ -190,7 +190,10 @@ console.log('\n== 278) Vacances de Noël : une journée sans cours, pas du temps
 {
   /* 16 décembre, 15:40 : le lundi 28 et le mardi 29, en famille, sans étude (ses mots, le 15 : « sachant que le 28
      et le 29 decembre je suis en famille je révise pas ») -- la journée sans cours se vérifie le mercredi 30, au
-     Luxembourg ; le 28, lui, ne prévoit plus rien. */
+     Luxembourg ; le 28, lui, ne prévoit plus rien.
+     17 décembre, 13:55 (« J'ai annulé mon voyage au Luxembourg [...] Je reste à Alicante. Donc le 28 et le 29, je
+     révise ») : plus de séjour ni de jours en famille -- le lundi 28 redevient une journée sans cours pleine d'étude, à
+     Alicante, comme le mercredi 30. */
   const { ctx, fr } = await ouvrir('2026-12-30');
   const v = await fr.evaluate(() => {
     const g = window.__bcGrille(window.__bcCle(new Date('2026-12-30T12:00:00').getDay()), '2026-12-30');
@@ -209,7 +212,7 @@ console.log('\n== 278) Vacances de Noël : une journée sans cours, pas du temps
      déclare jour par jour avec « Aujourd'hui ne compte pas », qui sort le jour des moyennes. */
   ok(v.travail > 0, 'le 30 décembre reste une journée de travail (' + v.travail + ' blocs)');
   ok(v.prevu.rev > 0, 'et elle prévoit quelque chose : ' + JSON.stringify(v.prevu));
-  ok(v.travail28 === 0 && v.famille28 > 0 && !v.prevu28.rev, 'le lundi 28, en famille : aucun bloc d\u2019étude, rien de prévu (' + v.travail28 + ' blocs de travail, ' + v.famille28 + ' en famille, ' + JSON.stringify(v.prevu28) + ')');
+  ok(v.travail28 > 0 && v.famille28 === 0 && v.prevu28.rev >= 600, 'le lundi 28, à Alicante : une journée d\u2019étude, plus rien en famille (' + v.travail28 + ' blocs de travail, ' + v.famille28 + ' en famille, ' + JSON.stringify(v.prevu28) + ')');
   ok(!/undefined|NaN/.test(v.semaine), 'la charge de la semaine reste lisible : ' + v.semaine.slice(0, 90));
   await ctx.close();
 }

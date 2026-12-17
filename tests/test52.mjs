@@ -87,7 +87,7 @@ const appels = (fr, tool) => fr.evaluate(t => window.__appels.filter(a => a.tool
    de référence passe au 22, le dernier jour de cours (la grille du sprint, sans REVEILS_DATES, le batch le soir), et son
    lendemain, le mercredi 23, le premier jour des vacances (sans cours, la boutique à l'étude). */
 const MARDI = '2026-12-22T06:30:00+01:00';
-const TOTAL = 368, N_MARDI = 21, N_MERCREDI = 21, JOURS = 17, PASSES = 1;   /* 15 décembre, 14:20 : plus de boutique jusqu'au dernier examen -- les blocs de projet se fondent dans l'étude voisine : 386 → 381, le mercredi 23 de 23 à 21. 16 décembre, 15:40 : le lundi 28 et le mardi 29 en famille, sans étude : 381 → 368 */   /* la composition : 171 */
+const TOTAL = 385, N_MARDI = 21, N_MERCREDI = 21, JOURS = 17, PASSES = 1;   /* 15 décembre, 14:20 : plus de boutique jusqu'au dernier examen -- les blocs de projet se fondent dans l'étude voisine : 386 → 381, le mercredi 23 de 23 à 21. 16 décembre, 15:40 : le lundi 28 et le mardi 29 en famille, sans étude : 381 → 368. 17 décembre, 13:55 : le Luxembourg annulé, il reste à Alicante : 368 → 385 */   /* la composition : 171 */
 
 console.log('\n== 170) Désactivé par défaut, panneau visible avec le connecteur ==');
 {
@@ -202,8 +202,13 @@ console.log('\n== 171) Activer : un événement par bloc, aujourd\'hui (restants
      16 décembre, 15:40 (« le 28 et le 29 decembre je suis en famille je révise pas ») : ces deux jours n'ont plus de bloc
      d'étude (FAMILLE, jourEnFamille) -- chaque plage d'étude devient « En famille » d'un seul tenant : le lundi 28 passe de
      21 à 15 blocs, le mardi 29 (le rendez-vous de 07:30 compris) de 23 à 16. 381 − 6 − 7 = 368. Toujours dix-sept
+     journées poussées.
+     17 décembre, 13:55 (« J'ai annulé mon voyage au Luxembourg, hein, du coup. Je reste à Alicante. Donc le 28 et le 29, je
+     révise ») : plus de séjour, plus de jours en famille -- le jeudi 24 passe de 18 à 21 blocs (plus de voyage : la journée
+     entière, la clôture comprise), le lundi 28 de 15 à 21, le mardi 29 de 16 à 22 (plus de rendez-vous ; le temps libre de
+     18:00, celui du batch du mardi), le jeudi 31 de 19 à 21 (plus de retour). 368 + 3 + 6 + 6 + 2 = 385. Toujours dix-sept
      journées poussées. */
-  ok(crees.length === TOTAL, TOTAL + ' événements créés : mardi 22 et mercredi 23 décembre, les jours de semaine des vacances de Noël (Luxembourg compris) et les jours sans cours de fin janvier, et la clôture de chaque soir (' + crees.length + ')');
+  ok(crees.length === TOTAL, TOTAL + ' événements créés : mardi 22 et mercredi 23 décembre, les jours de semaine des vacances de Noël (à Alicante) et les jours sans cours de fin janvier, et la clôture de chaque soir (' + crees.length + ')');
   const cloches = crees.filter(c => /🔔/.test(c.input.summary)).map(c => c.input.startTime.slice(0, 16) + ' ' + c.input.summary);
   ok(cloches.length === 0, 'aucune notification de tâche : les tâches du jour vivent dans « Ma journée » (' + (cloches.join(' | ') || 'aucune') + ')');
   /* Anki 1 (05:30) a commence a 06:30 : il n'est pas envoye. Anki 2, a 09:00, l'est.
@@ -277,7 +282,7 @@ console.log('\n== 171 bis) Un bloc déjà commencé n\'est pas envoyé : le mard
   /* 386, moins les sept blocs du mardi 22 de 06:30 au déjeuner de 12:20 (la douche, le petit-déjeuner, l'« Approfondir »,
      Anki 2, « Étudier en avance », la « Question ouverte », le déjeuner) : 379 ; huit blocs du jour déjà commencés (Anki 1
      de 05:30 compris) ne partent pas. 15 décembre, 14:20 (plus de boutique) : 381 − 7 = 374. 16 décembre, 15:40 (le 28 et
-     le 29 en famille) : 368 − 7 = 361 */
+     le 29 en famille) : 368 − 7 = 361. 17 décembre, 13:55 (le Luxembourg annulé) : 385 − 7 = 378 */
   ok(opt && opt.bilan && opt.bilan.passes === 8 && opt.bilan.crees === TOTAL - 7 && crees.length === TOTAL - 7, 'bilan : ' + (TOTAL - 7) + ' créés, 8 blocs du jour déjà commencés non envoyés, le déjeuner de 12:20 compris (' + JSON.stringify(opt && opt.bilan && {crees: opt.bilan.crees, passes: opt.bilan.passes}) + ')');
   ok(!mardi.some(c => /Déjeuner|Douche \+ préparation|Anki 1|Approfondir/.test(c.input.summary)) && mardi.some(c => c.input.summary === '🦇 😴 Micro-sieste' && c.input.startTime === '2026-12-22T12:40:00+01:00') && mardi.some(c => c.input.summary === '🦇 Lire' && c.input.startTime === '2026-12-22T13:00:00+01:00'), 'le déjeuner de 12:20 et la matinée ne sont pas posés ; la micro-sieste de 12:40 et le « Lire » de 13:00 le sont (' + mardi.slice(0, 3).map(c => c.input.startTime.slice(11, 16) + ' ' + c.input.summary).join(', ') + ')');
   await ctx.close();
@@ -303,7 +308,7 @@ console.log('\n== 172) Option active au démarrage : envoi automatique ; bloc d�
   const maj = await appels(fr, 'update_event');
   ok(maj.length === 1 && maj[0].input.eventId === 'ancien1' && maj[0].input.startTime === '2026-12-22T13:00:00+01:00', 'le bloc dont l\'heure a changé est mis à jour, pas recréé');
   const crees = await appels(fr, 'create_event');
-  ok(crees.length === TOTAL - 1, 'les ' + (TOTAL - 1) + ' autres sont créés au démarrage (' + crees.length + ')');   /* 30 novembre : 442 − 1 (le mardi de référence au 15). 8 décembre au soir : 414 − 1. 9 décembre : 415 − 1. 13 décembre : 407 − 1. 15 décembre, 12:18 : 401 − 1. 15 décembre, 13:03 : 386 − 1 (le mardi de référence au 22) */
+  ok(crees.length === TOTAL - 1, 'les ' + (TOTAL - 1) + ' autres sont créés au démarrage (' + crees.length + ')');   /* 30 novembre : 442 − 1 (le mardi de référence au 15). 8 décembre au soir : 414 − 1. 9 décembre : 415 − 1. 13 décembre : 407 − 1. 15 décembre, 12:18 : 401 − 1. 15 décembre, 13:03 : 386 − 1 (le mardi de référence au 22). 16 décembre, 15:40 : 368 − 1. 17 décembre, 13:55 : 385 − 1 */
   const st = await fr.evaluate(() => document.getElementById('gcal-statut').textContent);
   ok(/actif · dernier envoi/.test(st), 'statut : ' + st);
   await ctx.close();

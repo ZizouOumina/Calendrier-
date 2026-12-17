@@ -214,6 +214,14 @@ de lecture, puis la révision. À une minute et quart par diapo, tout est lu le 
 vendredi 1er janvier. Le jeudi 17, déjà écrit à la main dans son agenda (« Ton agenda de demain est prêt » : la fin du 2.1
 de 06:00 à 06:30, après ses cartes dues, puis 2.2 à 6.2, et 40 min du 6.3), est repris tel quel (ECRIT) : la Batcave dit la
 même journée que son agenda, et la suite du 6.3 ouvre le vendredi 18.
+
+17 décembre, 13:29 (« Écoute hier j'ai dormi à 22 h et je viens juste de me réveiller. J'ai pas bossé je suis dans la
+merde ») : couché le mercredi 16 à 22:00, levé le jeudi 17 à 13:30 -- seul Anatomía 1.1 est fait. Le jeudi est réécrit
+(ECRIT, et REVEILS_DATES dans la Batcave) : le 1.2 de 13:50 à 14:45, ses cartes à 14:45 et dans le tram, le cours, puis le
+soir de 20:25 à 22:25 le 2.1 en entier et le 2.2 ; le coucher à 23:00. Puis, vers 13:55 (« J'ai annulé mon voyage au
+Luxembourg, hein, du coup. Je reste à Alicante. Donc le 28 et le 29, je révise et je gagne le temps de voyage du 24 et du
+31 ») : du 24 au 31, des journées d'Alicante -- les vacances, sans cours, à 10 h d'étude -- et plus de jour en famille
+(FAMILLE vide).
 """
 import copy, datetime, json, os, sys
 
@@ -221,7 +229,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 BATCAVE = os.path.join(ICI, '..', '..', 'batcave.html')
 G = json.load(open(os.path.join(ICI, 'grilles.json'), encoding='utf-8'))
 
-DEBUT = '2026-12-17'          # le jeudi 17 décembre : le mercredi 16, levé à 12:45, a fait 1.1, 1.2 et 2.1 I ; le plan repart au rythme réel (le jour 1 reste le mercredi 2 ; avant : le 16, le 15, le 14, le 13, le 12, le 10, le 9, le 5, le 2, le 28 novembre)
+DEBUT = '2026-12-17'          # le jeudi 17 décembre, levé à 13:30 : le mercredi 16, seul Anatomía 1.1 est fait ; le plan repart du jeudi après-midi, au rythme réel (avant, le 16 à 15:40 : 1.1, 1.2 et 2.1 I comptés faits, le jeudi entier écrit) (le jour 1 reste le mercredi 2 ; avant : le 16, le 15, le 14, le 13, le 12, le 10, le 9, le 5, le 2, le 28 novembre)
 FILE_DES = '2026-12-17'       # la file dès le premier jour du plan
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
         "Cartes d'erreurs de la semaine", 'Simulation dentaire', 'Réexpliquer', 'Projets perso 3', 'Projets perso matinal'}
@@ -313,9 +321,10 @@ def charge_anki(nouvelles):
     rev = round(1.15 * sum(nouvelles[k - r] for r in RETOURS if k - r >= 0))
     sec = nouvelles[k] * 25 + rev * 10
     return (max(15, -(-sec // 300) * 5) if sec else 0), nouvelles[k], rev
-# 16 décembre : le premier matin du plan a déjà ses cartes -- celles du 1.1 et du 1.2 (45 et 47), entrées dans Anki le
-# mercredi 16, puis les 65 du 2.1, importées le jeudi 17 quand il le finit (celles de sa seconde moitié y sont : 0 plus bas)
-ANKI_AVANT, CARTES_VEILLE = [92], 65
+# 17 décembre : les cartes du 1.1 (45) sont entrées dans Anki le mercredi 16 ; celles du 1.2 (47), le jeudi 17, importées à
+# 14:45 et faites dans le tram (0 plus bas) ; les 65 du 2.1 entrent avec sa seconde moitié, le soir (0 pour la première).
+# Avant (16 décembre) : [92], 65 -- le 1.1 et le 1.2 le mercredi 16, le 2.1 le jeudi matin
+ANKI_AVANT, CARTES_VEILLE = [45], 47
 ANKI_REGLAGES = '2026-12-17'   # le premier matin d'Anki : les limites du paquet, une fois pour toutes (15 décembre, 16:59 : jusqu'à 240 nouvelles cartes un jour de 6 temas -- les nouvelles à 9999 aussi, plus à 200) (le jeudi 17 : le mercredi 16, premier jour du plan, n'a pas d'Anki ; avant, le mercredi 16, le mardi 15)
 def ANKI(minutes=15, nouv=0, rev=0, iso=None):
     parts = (['%d nouvelles cartes' % nouv] if nouv else []) + (['%d révisions' % rev] if rev else [])
@@ -332,35 +341,48 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-17': 'Le rythme réel, dès ce matin : une minute par diapo, et tes cartes sont prêtes — pour chaque cours, tu lis, tu notes tes points sur ta feuille, puis tu importes ses cartes dans Anki. Hier : Anatomía 1.1, 1.2 et la première moitié du 2.1. Tout est en décembre, dans l’ordre des examens ; le 28 et le 29, en famille. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.',   # 16 décembre, 15:40 (« Je stresse à mort wallah j'ai trop de retard »)
+ '2026-12-17': 'Levé à 13:30 : la journée repart cet après-midi. Hier, seul Anatomía 1.1 est fait : à 13:50, le 1.2 ; ce soir, après le dîner, le 2.1 en entier puis le 2.2. Pour chaque cours : une minute par diapo, tes points sur ta feuille, puis tu importes ses cartes dans Anki. Tout reste en décembre, dans l’ordre des examens ; tu restes à Alicante, le 24, le 28, le 29 et le 31 sont des journées d’étude. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.',   # 17 décembre, 13:29 (« Écoute hier j'ai dormi à 22 h et je viens juste de me réveiller »)
+ # avant, le 16 à 15:40 (« Je stresse à mort wallah j'ai trop de retard ») : 'Le rythme réel, dès ce matin : une minute par diapo, et tes cartes sont prêtes — pour chaque cours, tu lis, tu notes tes points sur ta feuille, puis tu importes ses cartes dans Anki. Hier : Anatomía 1.1, 1.2 et la première moitié du 2.1. Tout est en décembre, dans l’ordre des examens ; le 28 et le 29, en famille. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.'
  # avant, le 16 : 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à ' + duree(MIN_TEMA) + ' par tema, dans le détail — une carte par détail qui peut tomber, %d environ. Anatomía d’abord, en entier : son examen est le premier. Plus de boutique jusqu’au dernier examen : tous tes blocs sont de la révision. À 12:20, le batch d’hier soir, puis ton déjeuner.' % CARTES_TEMA,   # 15 décembre, 13:03, 13:20, 14:20, 15:41 puis 16:59 (40 cartes, 1 h 45) : la fièvre, « avant le 26 max », « je veux aller dans le détail de chaque cours » et « pas de boutique jusque apres les exmanes », puis « pas le 30 » (l'ordre des examens)
  # avant, à 14:20 : la même, sans « Anatomía d’abord, en entier : son examen est le premier. »
  # avant, à 13:20 : 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à 1 h par tema et 15 cartes. À 12:20, le batch d’hier soir, puis ton déjeuner.'
  # avant, le 15 : 'Le rattrapage commence à 13:00, avec Anatomía 1.1 ; le reste de ta journée ne bouge pas.' -- 15 décembre, 12:18 : levé à 12:18 (avant : « Le rattrapage repart ce matin avec Anatomía 1.1 : les temas d’hier sont dans ta journée. » -- 14 décembre, vers 18:05 : rien de fait le lundi 14 ; avant, le 14 : « Après ta sieste, le rattrapage commence à 10:20, avec Anatomía 1.1. »)
 }
-# 16 décembre, 14:55 : le jeudi 17 est écrit à la main dans son agenda (« Ton agenda de demain est prêt […] tu finis le 2.1,
-# puis tu lis du 2.2 au 6.2 et tu commences le 6.3 ») ; le plan le reprend tel quel, pour que la Batcave dise la même journée
-# (et que la reconstruction de l'agenda y remette les mêmes heures). Chaque ligne : bloc, début, fin, ce qui s'y fait, son
+# 17 décembre, 13:29 (« Écoute hier j'ai dormi à 22 h et je viens juste de me réveiller. J'ai pas bossé je suis dans la
+# merde ») : levé à 13:30, seul Anatomía 1.1 est fait. Le jeudi est écrit à la main dans son agenda -- le 1.2 de 13:50 à
+# 14:45, ses cartes à 14:45 et dans le tram, le cours, puis le soir de 20:25 à 22:25 : le 2.1 en entier et le 2.2 -- ; le
+# plan le reprend tel quel, pour que la Batcave dise la même journée (et que la reconstruction de l'agenda y remette les
+# mêmes heures). Avant, le 16 à 14:55 : le jeudi entier, du 2.1 II au début du 6.3 (plus bas, en commentaire). Chaque ligne : bloc, début, fin, ce qui s'y fait, son
 # détail (None : celui du tema) ; « demain » : le tema continue le lendemain, en tête. Un tema finit à sa dernière ligne.
 ECRIT = {'2026-12-17': [
- ('Anki 1', '05:30', '06:00', 'Anki', 'les cartes dues, celles du 1.1 et du 1.2'),
- ('Anki 1', '06:00', '06:30', 'Anatomía 2.1 II', 'Fisiología de la sangre II (43 diapos) : la fin du 2.1, là où tu t’es arrêté hier soir ; fini, importe ses 65 cartes'),
- ('Lire', '07:20', '07:50', 'Anatomía 2.2', None),
- ('Lire', '07:50', '08:15', 'Anatomía 2.3', None),
- ('Lire', '08:15', '09:00', 'Anatomía 3.1 (introducción)', None),
- ('Anki 2', '09:00', '09:40', 'Anatomía 3.1 (epitelial)', None),
- ('Anki 2', '09:40', '10:00', 'Anki', 'les nouvelles cartes (le 2.1 d’abord, puis le 2.2 et le 2.3) ; ce qui reste passe au tram'),
- ('Étudier en avance', '10:00', '10:55', 'Anatomía 3.2', None),
- ('Étudier en avance', '10:55', '11:10', 'Anatomía 4 I', None),
- ('Étudier en avance', '11:10', '11:20', 'Anatomía 4 II', None),
- ('Approfondir', '11:20', '11:25', 'Anatomía 4 II', None),
- ('Approfondir', '11:25', '12:05', 'Anatomía 5', None),
- ('Approfondir', '12:05', '12:20', 'Anatomía 6.1', None),
- ('Réexpliquer', '13:00', '13:30', 'Anatomía 6.1', None),
- ('Réexpliquer', '13:30', '14:00', 'Anatomía 6.2', None),
- ('Question ouverte ou autre', '14:00', '14:10', 'Question ouverte', 'ta réponse d’hier soir sur l’estomac, comparée à la réponse modèle de la fiche ; note-toi sur 10 avec le barème'),
- ('Question ouverte ou autre', '14:10', '14:50', 'Anatomía 6.3', None, 'demain'),
+ ('Réexpliquer', '13:50', '14:00', 'Anatomía 1.2', 'Homeostasis II (53 diapos) : les dix premières diapos'),
+ ('Question ouverte ou autre', '14:00', '14:45', 'Anatomía 1.2', None),
+ ('Question ouverte ou autre', '14:45', '14:50', 'Anki', 'importe les 47 cartes du 1.2 et synchronise ; dans le tram, celles du 1.1 et du 1.2, les nouvelles d’abord'),
+ ('Lire', '20:25', '21:08', 'Anatomía 2.1 I', None),
+ ('Lire', '21:08', '21:51', 'Anatomía 2.1 II', 'Fisiología de la sangre II (43 diapos) : la fin du 2.1 ; fini, importe ses 65 cartes'),
+ ('Lire', '21:51', '22:22', 'Anatomía 2.2', None),
+ ('Lire', '22:22', '22:25', 'Anki', 'importe les cartes du 2.2 et synchronise ; celles du 2.1 et du 2.2 se font demain matin'),
 ]}
+# avant (16 décembre, 14:55), le jeudi entier écrit à la main -- il s'est levé à 13:30 :
+# ECRIT = {'2026-12-17': [
+#  ('Anki 1', '05:30', '06:00', 'Anki', 'les cartes dues, celles du 1.1 et du 1.2'),
+#  ('Anki 1', '06:00', '06:30', 'Anatomía 2.1 II', 'Fisiología de la sangre II (43 diapos) : la fin du 2.1, là où tu t’es arrêté hier soir ; fini, importe ses 65 cartes'),
+#  ('Lire', '07:20', '07:50', 'Anatomía 2.2', None),
+#  ('Lire', '07:50', '08:15', 'Anatomía 2.3', None),
+#  ('Lire', '08:15', '09:00', 'Anatomía 3.1 (introducción)', None),
+#  ('Anki 2', '09:00', '09:40', 'Anatomía 3.1 (epitelial)', None),
+#  ('Anki 2', '09:40', '10:00', 'Anki', 'les nouvelles cartes (le 2.1 d’abord, puis le 2.2 et le 2.3) ; ce qui reste passe au tram'),
+#  ('Étudier en avance', '10:00', '10:55', 'Anatomía 3.2', None),
+#  ('Étudier en avance', '10:55', '11:10', 'Anatomía 4 I', None),
+#  ('Étudier en avance', '11:10', '11:20', 'Anatomía 4 II', None),
+#  ('Approfondir', '11:20', '11:25', 'Anatomía 4 II', None),
+#  ('Approfondir', '11:25', '12:05', 'Anatomía 5', None),
+#  ('Approfondir', '12:05', '12:20', 'Anatomía 6.1', None),
+#  ('Réexpliquer', '13:00', '13:30', 'Anatomía 6.1', None),
+#  ('Réexpliquer', '13:30', '14:00', 'Anatomía 6.2', None),
+#  ('Question ouverte ou autre', '14:00', '14:10', 'Question ouverte', 'ta réponse d’hier soir sur l’estomac, comparée à la réponse modèle de la fiche ; note-toi sur 10 avec le barème'),
+#  ('Question ouverte ou autre', '14:10', '14:50', 'Anatomía 6.3', None, 'demain'),
+# ]}
 # Les temas donnés en cours après le départ : dans la file le lendemain du cours, à la suite de leur matière (a_sa_place)
 ARRIVEES = {
  '2026-12-17': [ep('17'), ep('18'), bi('14'), ep('19'), ep('20')],   # 14 décembre, 10:01 : Epidemiología 18 avec eux   # ceux du 10 et du 11 entrent au départ (13 décembre, 15:45 : le plan repartait du lundi 14 ; 14 décembre, vers 18:05 : du mardi 15 ; 15 décembre, 13:03 : du mercredi 16 ; 16 décembre, 15:40 : du jeudi 17)
@@ -379,7 +401,7 @@ JANVIER = '2027-01-13'        # le mercredi 13 janvier, le soir de l'examen de B
 # à 18:00) ; le matin garde la révision de Biología, Anki compris (toutes les cartes dues) -- pas d'Anki du plan ce jour-là.
 # Sans eux, ces deux blocs demandaient de relire Documentación et de réexpliquer Antropología avant de les avoir apprises.
 DES_HEURE = {'2027-01-13': '16:00'}
-FAMILLE = ('2026-12-28', '2026-12-29')   # 16 décembre : « le 28 et le 29 decembre je suis en famille je révise pas » -- la Batcave n'y met aucun bloc d'étude (jourEnFamille)
+FAMILLE = ()   # 17 décembre (« J'ai annulé mon voyage au Luxembourg […] Donc le 28 et le 29, je révise ») : plus de jour en famille ; avant, le 16 : ('2026-12-28', '2026-12-29') (« le 28 et le 29 decembre je suis en famille je révise pas »)
 # 16 décembre, 15:40 (« finisse tout les cours le plus vite possible », « ya pas bcp de docu et de anthropo ») : au rythme
 # réel, tout rentre en décembre -- Documentación et Antropología suivent Biología dans la file (D, T) ; janvier n'a plus de
 # tema (avant : EN_JANVIER = Documentación 1 à 8, puis Antropología 1 à 10, du mercredi 13 au soir au samedi 16)
@@ -391,9 +413,10 @@ def a_sa_place(file, y):
     """un tema qui entre dans la file se range à la suite de sa matière, avant la première matière d'un examen plus tardif"""
     file.insert(next((i for i, z in enumerate(file) if rang(z) > rang(y)), len(file)), y)
 # La file au départ : ce qui a été donné avant le 27 novembre et qu'aucune échéance ne réclame à une date précise
-A = [an(k) for k in ['2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3',
-                     '7', '8', '9.1', '9.2', '10.1', '10.2', '11', '12.1', '12.2', '13.1', '13.2', '14', '15']]   # 10 à 13 : vus en tri le jour 1, étudiés ici ; 1.1, 1.2 et 2.1 I : faits le mercredi 16
-CARTES['Anatomía 2.1 II'] = 0   # ses cartes sont dans les 65 du 2.1, importées le jeudi 17 (CARTES_VEILLE)
+A = [an(k) for k in ['1.2', '2.1 I', '2.1 II', '2.2', '2.3', '3.1 a', '3.1 b', '3.2', '4 I', '4 II', '5', '6.1', '6.2', '6.3',
+                     '7', '8', '9.1', '9.2', '10.1', '10.2', '11', '12.1', '12.2', '13.1', '13.2', '14', '15']]   # 10 à 13 : vus en tri le jour 1, étudiés ici ; 1.1 : fait le mercredi 16 (17 décembre ; avant : 1.1, 1.2 et 2.1 I)
+CARTES['Anatomía 1.2'] = 0       # 17 décembre : ses 47 cartes entrent le jour même (CARTES_VEILLE)
+CARTES['Anatomía 2.1 I'], CARTES['Anatomía 2.1 II'] = 0, 65   # les 65 du 2.1 entrent avec sa seconde moitié (avant : 0 pour le 2.1 II, CARTES_VEILLE)
 E = [ep(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']]
 B = [bi(k) for k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13']]
 # Documentación (8 temas) et Antropología (1 à 10, avec 7 à 9 : le cuestionario du vendredi 4 est passé, ils restent pour
@@ -555,7 +578,8 @@ def entrees(plan, finis, paliers):
         if iso < JANVIER:
             t = ' Tous tes blocs d’étude comptent, dans l’ordre des examens : ' + ', '.join('%s jusqu’au %s' % (m, jour_fr(fin_mat[m])) for m in mats_dec)
             # 15 décembre, 16:59 : 40 cartes -- Biología finit le jeudi 31, le jour du retour (l'avion à 05:45, Biología 14 à la maison)
-            t += ', le jour du retour' if dec[-1] == '2026-12-31' else ', au Luxembourg' if dec[-1] > '2026-12-24' else ', avant le Luxembourg'
+            # 17 décembre : le séjour au Luxembourg est annulé, la fin ne se situe plus par rapport à lui (avant : « , le jour du
+            # retour », « , au Luxembourg » ou « , avant le Luxembourg »)
             return t + ((' ; %s, du %s au %s janvier, après l’examen de Biología.' % (et(mats_jan), jour_fr(jan[0]), jour_fr(jan[-1]))) if jan else '.')
         return ' %s, dans l’ordre de leurs examens (le lundi 18 et le mercredi 20) : fini le %s, puis la révision.' % (' puis '.join(mats_jan), jour_fr(jan[-1]))
     def jalons(iso):

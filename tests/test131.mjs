@@ -266,12 +266,19 @@ console.log('\n== 5) Les consignes des blocs suivent la dose du jour ==');
   ok(/^Trente minutes sur papier/.test(e['2026-12-18']) && /Tes 2 min d’étirements\. Une feuille blanche/.test(e['2026-12-18']) && !/livre/.test(e['2026-12-18']), 'vendredi 18 : trente minutes sur papier, « Tes 2 min d’étirements »');
   ok(['2026-12-21', '2026-12-22'].every(i => /^Trente minutes sur papier/.test(e[i]) && /Tes 5 min d’étirements\. Une feuille blanche/.test(e[i])), 'lundi 21 et mardi 22 : 5 min d’étirements, puis la feuille blanche');
   const m = {};
-  for(const i of ['2026-12-17', '2026-12-18', '2026-12-20', '2026-12-21', '2026-12-22']) m[i] = await C(fr, 'Déjeuner', i);
-  ok(m['2026-12-17'] && !/formules/.test(m['2026-12-17']), 'jeudi 17 : le déjeuner ne parle pas encore des formules');
+  for(const i of ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-20', '2026-12-21', '2026-12-22']) m[i] = await C(fr, 'Déjeuner', i);
+  /* 17 décembre, 13:29 (« hier j'ai dormi à 22 h et je viens juste de me réveiller ») : le jeudi 17 est une journée vécue,
+     écrite à la main à partir de 13:00 (REVEILS_DATES) -- elle n'a pas de déjeuner. Le déjeuner d'avant le palier des
+     formules se lit la veille, le mercredi 16 (celui de la fin du batch, à 13:05). */
+  ok(m['2026-12-17'] === null && m['2026-12-16'] && !/formules/.test(m['2026-12-16']), 'jeudi 17 : pas de déjeuner (levé à 13:30, la journée part de 13:00) ; mercredi 16 : le déjeuner ne parle pas encore des formules');
   ok(['2026-12-18', '2026-12-20', '2026-12-21', '2026-12-22'].every(i => m[i] && !/formules/.test(m[i])) && /^Un repas frais, le dimanche/.test(m['2026-12-20']), 'les formules en pause : le déjeuner n\'en parle pas, ni le 18, ni le 20 (repas frais), ni le 21, ni le 22');
   const b13 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-13'), b20 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-20'), b27 = await C(fr, '🍲 Batch cooking de la semaine', '2026-12-27');
   /* 8 décembre au soir : le dimanche 27, il est au Luxembourg -- ni batch, ni laverie */
-  ok([b13, b20].every(b => /\)\. Un livre papier pendant que ça tourne ; de retour/.test(b)) && !/Un livre papier pendant que ça tourne/.test(b27 || ''), 'la laverie : un livre papier le 13 et le 20 (l\'espagnol en pause) ; le 27, au Luxembourg, pas de laverie');
+  /* 17 décembre, 13:55 (« J'ai annulé mon voyage au Luxembourg, hein, du coup. Je reste à Alicante. Donc le 28 et le 29, je
+     révise ») : le dimanche 27, à Alicante, le batch et la laverie comme chaque dimanche -- et le ménage y revient (le lit se
+     refait à son début), ce que la laverie du 13 et du 20 annonce */
+  ok([b13, b20, b27].every(b => /\)\. Un livre papier pendant que ça tourne ; de retour/.test(b || '')) && [b13, b20].every(b => /pas de ménage cette semaine : il revient le dimanche 27/.test(b)) && /le lit se refait au début du ménage/.test(b27 || ''),
+     'la laverie : un livre papier le 13, le 20 et le 27 (l\'espagnol en pause) ; le 27, à Alicante, le ménage revient');
   await ctx.close();
 }
 
@@ -309,8 +316,9 @@ console.log('\n== 6) Le pas-à-pas embarqué dit la même chose, jour par jour =
       /* 16 décembre, 15:40 (le rythme réel, « le 28 et le 29 decembre je suis en famille je révise pas ») : ces deux jours
          n'ont pas d'étude, même sur papier (etudeHorsBureau, jourEnFamille) -- le bloc de 21:00 y garde la ligne « Écrans
          coupés » et son livre, comme hors des journées de 10 h */
-      const enFamille = j.iso === '2026-12-28' || j.iso === '2026-12-29';
-      const papierAttendu = String(j.sig || '').split('|').some(x => / 📖 Écran off — lecture papier$/.test(x)) && j.iso >= '2026-12-13' && j.iso <= '2027-01-20' && !enFamille;
+      /* 17 décembre, 13:55 (« J'ai annulé mon voyage au Luxembourg, hein, du coup. Je reste à Alicante. Donc le 28 et le 29,
+         je révise ») : plus de jours en famille -- le 28 et le 29 sont des journées d'étude, la ligne « Sur papier » comprise */
+      const papierAttendu = String(j.sig || '').split('|').some(x => / 📖 Écran off — lecture papier$/.test(x)) && j.iso >= '2026-12-13' && j.iso <= '2027-01-20';
       if(papierAttendu !== papierEtude) out.ecarts.push(j.iso + (papierAttendu ? ' : pas de ligne « Sur papier »' : ' : une ligne « Sur papier » hors des journées de 10 h'));
       if(sansLecture){
         out.sansLecture.push(j.iso);

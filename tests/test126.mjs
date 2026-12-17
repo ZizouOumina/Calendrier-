@@ -87,15 +87,18 @@ console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour
          s'ouvre à 07:30 sur le petit-déjeuner, l'étude à 08:00 (REVEILS_DATES) -- la douche du matin sort, celle du soir
          reste : ce jour-là, un nettoyant et un « Pas de Skinoren », le soir.
          14 décembre, 08:20 (couché à 02:00, « je commence a reviser à 8h30 ») : le lundi 14 aussi s'ouvre au petit-déjeuner,
-         à 08:00 (REVEILS_DATES) -- même chose, le soir seul. */
-      else if(iso === '2026-12-13' || iso === '2026-12-14'){ if(pause !== 1 || nett !== 1 || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(txt)) faux.push(iso + ' (' + pause + ' « Pas de Skinoren », ' + nett + ' nettoyant, le soir seul attendu)'); }
+         à 08:00 (REVEILS_DATES) -- même chose, le soir seul.
+         17 décembre, 13:29 (« hier j'ai dormi à 22 h et je viens juste de me réveiller ») : le jeudi 17 s'ouvre à 13:00
+         (REVEILS_DATES), sa douche de cinq minutes prise au lever, dans le premier bloc -- pas de « Douche + préparation »
+         ce jour-là : le soir seul, à 22:25. */
+      else if(iso === '2026-12-13' || iso === '2026-12-14' || iso === '2026-12-17'){ if(pause !== 1 || nett !== 1 || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(txt)) faux.push(iso + ' (' + pause + ' « Pas de Skinoren », ' + nett + ' nettoyant, le soir seul attendu)'); }
       else if(pause < 2 || nett < 2 || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(txt)) faux.push(iso + ' (' + pause + ' « Pas de Skinoren », ' + nett + ' nettoyant)');
     }
     return {faux, vus, vides};
   });
   /* 15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15, malade, sans grille lui aussi */
   ok(JSON.stringify(r.vides) === '["2026-12-09","2026-12-11","2026-12-15"]', 'trois jours sans grille sur la saison : le mercredi 9, le vendredi 11 et le mardi 15 décembre, malade (' + JSON.stringify(r.vides) + ')');
-  ok(r.faux.length === 0, 'les 189 autres jours : le nettoyant matin et soir ; le Skinoren matin et soir jusqu\'au 8 décembre, « Pas de Skinoren » matin et soir dès le 10 (la pause), le soir seul le dimanche 13 et le lundi 14 (les journées ouvertes au petit-déjeuner)' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
+  ok(r.faux.length === 0, 'les 189 autres jours : le nettoyant matin et soir ; le Skinoren matin et soir jusqu\'au 8 décembre, « Pas de Skinoren » matin et soir dès le 10 (la pause), le soir seul le dimanche 13 et le lundi 14 (les journées ouvertes au petit-déjeuner) et le jeudi 17 (levé à 13:30)' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
   console.log('     blocs de douche vus : ' + JSON.stringify(r.vus));
 }
 
