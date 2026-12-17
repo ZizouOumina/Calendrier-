@@ -42,7 +42,7 @@
 >   9.2 (37), 10.1 (50), 10.2 (24), 11 (45), 12.1 (47), 12.2 (35), 13.1 (52), 13.2 (32), 14 (14) et 15 (24) prêts : toute
 >   l'Anatomía est écrite ; celles de samedi (7 à 12.1) lui sont envoyées jeudi soir. Epidemiología
 >   (`cartes/epidemiologia/`) : le 1 (33), le 2 (41), le 3 (50), le 4 (33), le 5 (32), le 6 (37), le 7 (26), le 8 (24), le 9 (29), le 10 (28), le 11 (30), le 12 (53), le 13 (30), le 14 (58), le 15 (40), le 16 (39), le 17 (44), le 19 (50), le 20 (56) et le 21 (44) prêts (le 18 n'a pas de PDF) ; Biología
->   (`cartes/biologia-celular/`) : le 1 (52) et le 2 (80) prêts. Celles de dimanche (Anatomía 12.2 à 15, Epidemiología 1 à 5) lui sont
+>   (`cartes/biologia-celular/`) : le 1 (52), le 2 (80) et le 3 (40) prêts. Celles de dimanche (Anatomía 12.2 à 15, Epidemiología 1 à 5) lui sont
 >   envoyées jeudi soir, puis Epidemiología 6 à 21 (jeudi, vers 21:50) ; les autres suivent (leurs consignes sont écrites, tema par tema). Le 15 ne parle
 >   que de la langue et des dents (ni lèvres ni palais, malgré son titre) ; son résumé contredit trois fois les diapos
 >   (émail, ligament, « zona cementosa ») : la carte suit la diapo, le résumé entre crochets.
