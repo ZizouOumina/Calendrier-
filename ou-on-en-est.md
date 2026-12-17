@@ -27,7 +27,7 @@
 > **Ses cartes** (`cartes/anatomia-1/`) : 7 (190 : les muscles des tableaux, origine, insertion et action de chacun),
 >   9.2 (37), 10.1 (50), 10.2 (24), 11 (45), 12.1 (47), 12.2 (35), 13.1 (52), 13.2 (32), 14 (14) et 15 (24) prêts : toute
 >   l'Anatomía est écrite ; celles de samedi (7 à 12.1) lui sont envoyées jeudi soir. Epidemiología
->   (`cartes/epidemiologia/`) : le 1 (33) et le 2 (41) prêts, les autres suivent (leurs consignes sont écrites, tema par tema). Le 15 ne parle
+>   (`cartes/epidemiologia/`) : le 1 (33), le 2 (41) et le 3 (50) prêts, les autres suivent (leurs consignes sont écrites, tema par tema). Le 15 ne parle
 >   que de la langue et des dents (ni lèvres ni palais, malgré son titre) ; son résumé contredit trois fois les diapos
 >   (émail, ligament, « zona cementosa ») : la carte suit la diapo, le résumé entre crochets.
 >   Le 12.1 commence par un repaso du tema 2 (cartes 001–005, déjà vues dans le 1.2) ; le pic du potentiel d'action est à
