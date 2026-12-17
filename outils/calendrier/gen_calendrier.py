@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le calendrier heure par heure, du jeudi 17 décembre au mercredi 20 janvier (calendrier-examens.html).
+"""Le calendrier heure par heure, du vendredi 18 décembre au mercredi 20 janvier (calendrier-examens.html).
 
 15 décembre, 16:59 : « dcp tu peux me faire un calendrier détaillé, avec chaque cours par heure etc... il faut vraiment que
 ca soit parfait ». La page ne pense rien par elle-même : chaque jour vient de la Batcave (les semaines extraites par
@@ -16,6 +16,9 @@ cartes 40, vérification 10) ; la page dit le protocole une fois, en bas. Le cal
 plan (le mercredi 16 est passé, et le plan n'y a plus rien) ; une ligne du jour qui n'est ni un tema ni Anki (la question
 ouverte du jeudi 17, ECRIT) se dit comme une tâche, sans « tema fini ».
 
+17 décembre, 21:06 (« J'ai fait que le 1.1 pour l'instant ») : le jeudi 17 est passé, et le plan repart du vendredi 18
+avec le 1.2 ; le calendrier part du vendredi 18 (avant : du jeudi 17).
+
     python3 outils/calendrier/gen_calendrier.py
 """
 import datetime, json, os, re, subprocess, sys
@@ -28,7 +31,7 @@ PAGE = os.path.join(RACINE, 'calendrier-examens.html')
 sys.path.insert(0, os.path.join(RACINE, 'outils', 'rattrapage'))
 import plan as P   # noqa: E402
 
-DU, AU = '2026-12-17', '2027-01-20'   # 16 décembre : le plan part du jeudi 17 (avant : du mercredi 16)
+DU, AU = '2026-12-18', '2027-01-20'   # 17 décembre, 21:06 : le plan part du vendredi 18 (avant : du jeudi 17, du mercredi 16)
 LUX = ('2026-12-24', '2026-12-31')     # SEJOUR_LUX dans la Batcave
 MAT = {'Anatomía': 'ana', 'Epidemiología': 'epi', 'Biología': 'bio', 'Documentación': 'doc', 'Antropología': 'antro'}
 JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']

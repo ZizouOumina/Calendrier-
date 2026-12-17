@@ -159,6 +159,14 @@ python3 outils/semaine/build_guide.py
   vendredi 25 vers 18:30, Antropología le dimanche 27 vers 09:40 ; la révision ce jour-là dès 10:20. L'agenda repart
   une fois (`GCAL_RECONSTRUCTION_TACHES` à 29). Semaines du 14, du 21 et du 28 décembre réextraites, le calendrier heure
   par heure régénéré.
+- Depuis le 17 décembre, 21:06 (« Ok là je vais dormir. Je suis ko je me réveille à 4h20 », puis « J'ai fait que le 1.1
+  pour l'instant ») : couché vers 21:10, ni le 1.2 ni la lecture du soir (le 2.1 et le 2.2). Le plan repart du **vendredi
+  18** (`DEBUT`, `FILE_DES` dans `plan.py`) : à 05:30, ses cartes dues dans Anki (les 45 du 1.1, `ANKI_AVANT` à [45, 0]),
+  puis le 1.2, le 2.1 et le 2.2, et la suite dans l'ordre ; `ECRIT` est vide. 80 temas en 10 jours : Anatomía finie le
+  dimanche 20, Epidemiología le mercredi 23, Biología le jeudi 24, Documentación le samedi 26, Antropología le **dimanche
+  27 vers 12:15** (avant : 09:40). L'agenda repart une fois (`GCAL_RECONSTRUCTION_TACHES` à 30) ; celui du vendredi matin
+  a été mis à la main, avec « ⏰ Réveil + rangement » de 04:20 à 05:25, sans 🦇 (la Batcave n'y touche pas). Semaines du
+  14 et du 21 réextraites (celle du 28 n'a pas changé) ; le calendrier heure par heure part du vendredi 18 (`DU`).
 - Depuis le 13 décembre, 23:50 (« Tu me mets 10h de révision par jour et à la limite on garde la salle mais le soir
   avant de dormir ») : la salle revient le soir, cinq fois en janvier, de 19:30 à 20:45, trajets compris, à la place
   de la soirée libre (`SALLE_SOIR` dans la Batcave, `💪 Salle du soir` dans le guide) : les mardi 5, jeudi 7, lundi 11,
