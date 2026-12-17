@@ -25,7 +25,8 @@
 > **Son agenda** : la soirée posée à la main aux heures de la Batcave (« Lire » 20:25 → 22:25, douche 22:25, papier
 >   22:40, dents 22:55, coucher 23:00) ; le riz du dîner lancé avant de partir (collation de 14:50, dîner de 20:00).
 > **Ses cartes** (`cartes/anatomia-1/`) : 9.2 (37), 10.1 (50), 10.2 (24), 11 (45), 12.1 (47), 12.2 (35), 13.1 (52),
->   13.2 (32), 14 (14) et 15 (24) prêts ; le 7 en route, pour samedi 10:00 ; puis Epidemiología (ses consignes sont écrites, tema par tema). Le 15 ne parle
+>   13.2 (32), 14 (14) et 15 (24) prêts ; le 7 en route, pour samedi 10:00. Epidemiología
+>   (`cartes/epidemiologia/`) : le 1 (33) prêt ; puis Epidemiología (ses consignes sont écrites, tema par tema). Le 15 ne parle
 >   que de la langue et des dents (ni lèvres ni palais, malgré son titre) ; son résumé contredit trois fois les diapos
 >   (émail, ligament, « zona cementosa ») : la carte suit la diapo, le résumé entre crochets.
 >   Le 12.1 commence par un repaso du tema 2 (cartes 001–005, déjà vues dans le 1.2) ; le pic du potentiel d'action est à
