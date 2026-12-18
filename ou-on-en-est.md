@@ -40,6 +40,7 @@
 >   Vers 23:01 : QCM Anatomía 7 versés (93 de plus ; 976 en tout ; page v7). Cartes 7-047, 120, 151 et 171 : les erreurs du cours
 >   (ECM, extensor radial largo, isquiocavernoso, triángulo femoral) portent maintenant « en realidad ».
 >   Vers 23:58 : QCM Anatomía 8, 9.1 et 9.2 versés (184 de plus : 67, 60 et 57 ; 1160 en tout ; page v8). Les petites incohérences du cours (fonctions du muscle 4 ou 5, noyaux cardiaques 1 ou 1-2) ne touchent aucune question.
+>   Vers 00:40 : coucher à 02:30 (au lieu de 04:00), lever à 10:30. Agenda du 19 recalé à la main : écran off 02:00, coucher 02:30, douche 10:30, petit-déjeuner 10:50, étude 11:20 → 12:50 (la suite, là où il s'est arrêté) ; à 15:00 et 16:50, les cartes dues puis la suite des temas. La Batcave garde la grille de 12:00 pour le 19.
 
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
