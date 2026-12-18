@@ -39,6 +39,7 @@
 >   dit maintenant que le cours se trompe : ils sont à l'union du col et du corps, pas de la tête et du col.
 >   Vers 23:01 : QCM Anatomía 7 versés (93 de plus ; 976 en tout ; page v7). Cartes 7-047, 120, 151 et 171 : les erreurs du cours
 >   (ECM, extensor radial largo, isquiocavernoso, triángulo femoral) portent maintenant « en realidad ».
+>   Vers 23:58 : QCM Anatomía 8, 9.1 et 9.2 versés (184 de plus : 67, 60 et 57 ; 1160 en tout ; page v8). Les petites incohérences du cours (fonctions du muscle 4 ou 5, noyaux cardiaques 1 ou 1-2) ne touchent aucune question.
 
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
