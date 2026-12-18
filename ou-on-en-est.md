@@ -31,6 +31,8 @@
 >   petit-déjeuner (après 08:20 en janvier), pas de sieste, dîner trois heures avant le coucher, écran off 30 min avant, un
 >   « Simulation dentaire » (examen blanc) par jour. Le 31 porte deux couchers (01:00 et 23:30). `nuit` 8 (8,5 le 1er) ;
 >   `GCAL_RECONSTRUCTION_TACHES` à 33 ; plan.py : `NUIT_VEILLE` jusqu'au 31 (le plan, lui, finit toujours le 26).
+>   Puis 1.1 et 1.2 portés à 50 chacune (316). Vers 20:17 : QCM Anatomía 3.1 et 3.2 relus et versés (217 de plus : 135 et 82 ;
+>   533 en tout ; page v4) ; les cartes douteuses du cours (3.1-032, 041, 044 ; 3.2-007, 025) évitées comme pièges.
 
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
