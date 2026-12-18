@@ -1,5 +1,28 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
+> **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
+>   à 14:55, « Je me suis rendormi jusque mtn » ; puis « sache que je ne vais plus en cours donc on peut augmenter la
+>   cadence direct ».
+> **Sa nuit** : couché à 22:39, réveillé vers 00:50, sorti vers 02:00, endormi vers 05:30 jusqu'à 12:20, puis de 12:40 à
+>   14:50. La matinée du vendredi est perdue (seul le 1.1 est fait).
+> **Le rythme** (Batcave, `REVEILS_DATES`) : du 18 au 27, lever 12:00, coucher 04:00, plus de cours. Chaque date est écrite
+>   en entier : de 00:00 à 04:00 la fin de la soirée d'avant (Lire, Approfondir, Étudier en avance, papier, dents,
+>   coucher) ; 12:00 douche, petit-déjeuner, marche au jour (le samedi, les courses) ; étude de 13:20 à 23:40, déjeuner
+>   16:20, dîner 20:50, une demi-heure libre ; en-cas à 23:40. Courses les samedis, batch les dimanches (ménage le 27),
+>   Jumu'ah le 25. Champs `lever`, `coucher` et `nuit` (heureLever, heureCoucher, objectifSommeilPour : 8 h) ; la barre
+>   du jour et « avant ton coucher » passent minuit. Consignes de « 🚶 Marche au soleil » et « Collation du soir ».
+>   `GCAL_RECONSTRUCTION_TACHES` à 31. Le lundi 28 n'a que sa nuit et son réveil (12:00), puis sa grille dès 13:00.
+> **Le plan** (`plan.py`) : `NUIT_VEILLE` (19 au 28) -- une nuit se remplit avec la soirée d'avant, Anki reste au premier
+>   bloc après le réveil. 80 temas en 8 jours : Anatomía finie le dimanche 20 (22:16), Epidemiología le mardi 22,
+>   Biología dans la nuit du mercredi 23 (01:44), Documentación dans celle du jeudi 24 (02:02), Antropología dans la nuit
+>   du vendredi 25 au samedi 26, **vers 02:00** (avant : le dimanche 27 vers 12:15). Ce soir : du 1.2 à Anatomía 8.
+> **Son agenda** : « 📚 Étude : les 8 temas, puis la suite » de 15:20 à 03:30, posé sans 🦇 ; le reste attend qu'il
+>   ouvre la Batcave (la reconstruction 31 remet tout au nouveau rythme).
+> **Reste** : le retour vers le matin à partir du 28 (une heure plus tôt chaque jour) ; test118, test124, test129 et
+>   test130 à recaler ; semaines, guide, ta-semaine, semaine-type et calendrier heure par heure à régénérer ; audits et
+>   saisons.
+
 > ### Jeudi 17 décembre, 21:06 — « Ok là je vais dormir. Je suis ko je me réveille à 4h20 »
 > **Ses mots** : à 21:06, « Ok là je vais dormir. Je suis ko je me réveille à 4h20 », puis « Comme ça je range avant de
 >   réviser » et « J'ai fait que le 1.1 pour l'instant ».

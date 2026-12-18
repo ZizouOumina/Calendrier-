@@ -227,6 +227,11 @@ Luxembourg, hein, du coup. Je reste à Alicante. Donc le 28 et le 29, je révise
 réviser », et « J'ai fait que le 1.1 pour l'instant ») : couché vers 21:10, seul le 1.1 est fait -- ni le 1.2 (13:50),
 ni le 2.1 et le 2.2 (de 20:25 à 22:25). Le plan repart du vendredi 18 (DEBUT) : les cartes du 1.1 sont dans Anki
 (ANKI_AVANT) ; après ses cartes dues à 05:30, le 1.2 ouvre la journée. Le réveil à 04:20 et le rangement sont posés dans son agenda, hors de la Batcave.
+
+18 décembre, 15:00 (« je vais juste réviser la nuit et dormir comme je fais mtn », puis « je ne vais plus en cours donc on
+peut augmenter la cadence direct ») : levé à 14:50, la matinée du vendredi est perdue. Du vendredi 18 au dimanche 27, le
+rythme décalé -- lever 12:00, coucher 04:00, plus de cours (REVEILS_DATES dans la Batcave, grilles.json réextraite). Le plan
+repart du vendredi 18 à 15:20 ; une nuit appartient à la journée de la veille (NUIT_VEILLE).
 """
 import copy, datetime, json, os, sys
 
@@ -236,10 +241,16 @@ G = json.load(open(os.path.join(ICI, 'grilles.json'), encoding='utf-8'))
 
 DEBUT = '2026-12-18'          # le vendredi 18 décembre : jeudi soir, couché vers 21:10 -- seul le 1.1 est fait (ni le 1.2, ni le 2.1, ni le 2.2) ; le plan repart du vendredi matin (avant, le 17 : levé à 13:30, seul le 1.1 fait, le plan repartait du jeudi après-midi ; le 16 à 15:40 : 1.1, 1.2 et 2.1 I comptés faits, le jeudi entier écrit) (le jour 1 reste le mercredi 2 ; avant : le 17, le 16, le 15, le 14, le 13, le 12, le 10, le 9, le 5, le 2, le 28 novembre)
 FILE_DES = '2026-12-18'       # la file dès le premier jour du plan
+# 18 décembre, 15:00 : du 18 au 27, coucher 04:00 et lever 12:00. Les blocs d'avant 05:00 de ces dates sont la fin de la
+# soirée d'avant : le plan les remplit avec elle (le tema du soir continue après minuit), et Anki reste au premier bloc
+# après le réveil -- le jour d'Anki change à 04:00, l'heure du coucher. Le lundi 28 : sa nuit est la fin du dimanche 27.
+NUIT_VEILLE = {'2026-12-%02d' % j for j in range(19, 29)}
+NUIT_LABELS = {}              # pour chaque journée : les blocs pris dans la nuit du lendemain (écrits à la date du lendemain)
+def lendemain(iso): return (datetime.date.fromisoformat(iso) + datetime.timedelta(days=1)).isoformat()
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
         "Cartes d'erreurs de la semaine", 'Simulation dentaire', 'Réexpliquer', 'Projets perso 3', 'Projets perso matinal'}
 mn = lambda h: int(h[:2]) * 60 + int(h[3:])
-hm = lambda m: '%02d:%02d' % (m // 60, m % 60)
+hm = lambda m: '%02d:%02d' % ((m // 60) % 24, m % 60)   # 18 décembre : une minute d'après minuit (1440 et plus) se lit à son heure
 
 AN = {'1.1': 'Homeostasis I', '1.2': 'Homeostasis II', '2.1 I': 'Fisiología de la sangre I', '2.1 II': 'Fisiología de la sangre II',
       '2.2': 'Hemostasia y coagulación', '2.3': 'Grupos sanguíneos y tipos de sangre', '3.1 a': 'Introducción a la histología', '3.1 b': 'Tejido epitelial',
@@ -348,7 +359,9 @@ FORCE = {
 }
 # Ce que la journée a de particulier : dit dans le premier bloc
 NOTE = {
- '2026-12-18': 'Hier, seul le 1.1 était fait : après tes cartes dues dans Anki, le 1.2, le 2.1 et le 2.2 ouvrent ta journée, puis tu continues dans l’ordre. Pour chaque cours : une minute par diapo, tes points sur ta feuille, puis tu importes ses cartes dans Anki. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.',   # 17 décembre, 21:06 (« Ok là je vais dormir. Je suis ko je me réveille à 4h20 », puis « J'ai fait que le 1.1 pour l'instant »)
+ '2026-12-18': 'Levé à 14:50 : ta journée part à 15:20 et va jusqu’à 03:30 cette nuit. Ton rythme jusqu’au 27 : lever 12:00, coucher 04:00, plus de cours. Après tes cartes dues dans Anki, le 1.2 ouvre ta journée, puis tu continues dans l’ordre. Pour chaque cours : une minute par diapo, tes points sur ta feuille, puis tu importes ses cartes dans Anki. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.',   # 18 décembre, 15:00 (« je vais juste réviser la nuit et dormir comme je fais mtn », « je ne vais plus en cours »)
+ '2026-12-19': 'Ton rythme jusqu’au 27 : lever 12:00, coucher 04:00. Au réveil, trente minutes dehors à la lumière du jour (aujourd’hui, les courses en tiennent lieu) ; pas de café après 22:00 ; à 03:30, écran off et ta feuille.',
+ # avant, le 17 à 21:06 : '2026-12-18': 'Hier, seul le 1.1 était fait : après tes cartes dues dans Anki, le 1.2, le 2.1 et le 2.2 ouvrent ta journée, puis tu continues dans l’ordre. Pour chaque cours : une minute par diapo, tes points sur ta feuille, puis tu importes ses cartes dans Anki. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.',   # 17 décembre, 21:06 (« Ok là je vais dormir. Je suis ko je me réveille à 4h20 », puis « J'ai fait que le 1.1 pour l'instant »)
  '2026-12-17': 'Levé à 13:30 : la journée repart cet après-midi. Hier, seul Anatomía 1.1 est fait : à 13:50, le 1.2 ; ce soir, après le dîner, le 2.1 en entier puis le 2.2. Pour chaque cours : une minute par diapo, tes points sur ta feuille, puis tu importes ses cartes dans Anki. Tout reste en décembre, dans l’ordre des examens ; tu restes à Alicante, le 24, le 28, le 29 et le 31 sont des journées d’étude. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.',   # 17 décembre, 13:29 (« Écoute hier j'ai dormi à 22 h et je viens juste de me réveiller »)
  # avant, le 16 à 15:40 (« Je stresse à mort wallah j'ai trop de retard ») : 'Le rythme réel, dès ce matin : une minute par diapo, et tes cartes sont prêtes — pour chaque cours, tu lis, tu notes tes points sur ta feuille, puis tu importes ses cartes dans Anki. Hier : Anatomía 1.1, 1.2 et la première moitié du 2.1. Tout est en décembre, dans l’ordre des examens ; le 28 et le 29, en famille. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite.'
  # avant, le 16 : 'Hier, malade, ne doit rien : le rattrapage repart ce matin avec Anatomía 1.1, à ' + duree(MIN_TEMA) + ' par tema, dans le détail — une carte par détail qui peut tomber, %d environ. Anatomía d’abord, en entier : son examen est le premier. Plus de boutique jusqu’au dernier examen : tous tes blocs sont de la révision. À 12:20, le batch d’hier soir, puis ton déjeuner.' % CARTES_TEMA,   # 15 décembre, 13:03, 13:20, 14:20, 15:41 puis 16:59 (40 cartes, 1 h 45) : la fièvre, « avant le 26 max », « je veux aller dans le détail de chaque cours » et « pas de boutique jusque apres les exmanes », puis « pas le 30 » (l'ordre des examens)
@@ -515,7 +528,16 @@ def construire():
             for y in janvier: a_sa_place(file, y)
             janvier = []
         lignes = [(mn(r[0]), mn(r[1]), r[2], (r[4] if len(r) > 4 else '')) for r in G[iso] if r[1] and not hors_plan(iso, r[2])
-                  and (iso not in DES_HEURE or mn(r[0]) >= mn(DES_HEURE[iso]))]   # 15 décembre, 15:41 : le soir de l'examen de Biología
+                  and (iso not in DES_HEURE or mn(r[0]) >= mn(DES_HEURE[iso]))   # 15 décembre, 15:41 : le soir de l'examen de Biología
+                  and not (iso in NUIT_VEILLE and r[0] < '05:00')]                # 18 décembre : sa nuit est à la veille
+        dem = lendemain(iso)
+        nuit = [r for r in G.get(dem, []) if dem in NUIT_VEILLE and r[0] < '05:00' and r[1] and not hors_plan(dem, r[2])]
+        # la nuit, en minutes d'après minuit (1440 et plus) ; un jour de palier : un bloc de nuit sans plancher compte en entier
+        palier_ = any(fp for _, _, _, fp in lignes)
+        p24 = lambda h: '%02d:%02d' % (mn(h) // 60 + 24, mn(h) % 60)
+        lignes += [(mn(r[0]) + 1440, mn(r[1]) + 1440, r[2], p24(r[4]) if len(r) > 4 and r[4] else (p24(r[1]) if palier_ and r[2] in PRIS else '')) for r in nuit]
+        NUIT_LABELS[iso] = {r[2] for r in nuit if r[2] in PRIS}
+        assert not (NUIT_LABELS[iso] & {lab for d, f, lab, fp in lignes if d < 1440}), iso   # un libellé par journée
         en_palier = any(fp for _, _, _, fp in lignes)                           # un jour du crescendo : la Batcave a donné un plancher
         if en_palier and any(lab in PRIS and not fp for _, _, lab, fp in lignes):
             raise SystemExit('grilles.json : un bloc du plan sans plancher le %s (PRIS diffère entre grilles.mjs et plan.py ?)' % iso)
@@ -574,7 +596,7 @@ def jour_fr(iso): return date_fr(iso).rsplit(' ', 1)[0]                       # 
 def matiere(n): return n.split(' ')[0]
 
 def entrees(plan, finis, paliers):
-    jours, out = sorted(plan), []
+    jours, out, par_date = sorted(plan), [], {}   # par_date : 18 décembre, une journée écrit aussi la nuit du lendemain
     # 15 décembre, 15:41 : deux temps -- décembre (Anatomía, Epidemiología, Biología) et janvier (Documentación,
     # Antropología, après l'examen de Biología) ; chacun compte ses jours, et la fin de chaque matière se dit le jour où elle tombe
     dec, jan = [d for d in jours if d < JANVIER], [d for d in jours if d >= JANVIER]
@@ -597,7 +619,7 @@ def entrees(plan, finis, paliers):
         for m in ORDRE:
             if fin_mat.get(m) != iso: continue
             a = max(s['a'] for L in plan[iso].values() for s in L if s['nom'] == dernier_de[m] and not s['suite'] and not s.get('bonus'))
-            ph.append('%s finit vers %s : %s est rattrapée%s.' % (dernier_de[m], hm(a), m, (', à %d jours de son examen' % (datetime.date.fromisoformat(EXAMENS[m]) - datetime.date.fromisoformat(iso)).days) if m in EXAMENS else ''))
+            ph.append('%s finit vers %s : %s est rattrapée%s.' % (dernier_de[m], hm(a) + (' cette nuit' if a >= 1440 else ''), m, (', à %d jours de son examen' % (datetime.date.fromisoformat(EXAMENS[m]) - datetime.date.fromisoformat(iso)).days) if m in EXAMENS else ''))
         if iso == (dec[-1] if dec else None) and jan:
             ph.append('Ensuite, jusqu’à l’examen de Biología (le mercredi 13 janvier), la révision des examens : tes blocs reprennent leurs consignes (examens blancs, annales, réexplications).')   # la fenêtre de janvier est déjà dans la première phrase
         elif iso == (dec[-1] if dec else None):
@@ -667,8 +689,12 @@ def entrees(plan, finis, paliers):
                 phrases.append(('Bonus, au-delà du plancher :' if du_plancher else 'Bonus (palier %d sur %d), au-delà du plancher du jour — si tu le fais, il compte :' % (numero_palier(iso), N_PALIERS)))
                 phrases += [phrase(s, bi_) for s in en_bonus]
             txt = ' · '.join(noms[:3]) + ' — ' + ' '.join(phrases)
-            lignes.append('%s: {t:%s%s}' % (json.dumps(lab, ensure_ascii=False), json.dumps(txt, ensure_ascii=False), ', p:1' if bi_ == 0 else ''))
-        out.append('    %s: {%s}' % (json.dumps(iso), ',\n                   '.join(lignes)))
+            if lendemain(iso) in NUIT_VEILLE: txt = txt.replace('demain matin', 'au réveil')   # 18 décembre : levé à 12:00
+            lignes.append((lendemain(iso) if lab in NUIT_LABELS.get(iso, ()) else iso,
+                           '%s: {t:%s%s}' % (json.dumps(lab, ensure_ascii=False), json.dumps(txt, ensure_ascii=False), ', p:1' if bi_ == 0 else '')))
+        for d_, l_ in lignes: par_date.setdefault(d_, []).append(l_)
+    for d_ in sorted(par_date):
+        out.append('    %s: {%s}' % (json.dumps(d_), ',\n                   '.join(par_date[d_])))
     return ',\n'.join(out)
 
 if __name__ == '__main__':

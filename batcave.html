@@ -15286,6 +15286,7 @@
       var coucher = heureCoucher();
       var minutesRevisionNeeded = Math.round((target-revH)*60);
       var minutesUntilBed = timeToMinutes(coucher) - nowMin;
+      if(minutesUntilBed < 0 && timeToMinutes(coucher) < timeToMinutes(heureLever())) minutesUntilBed += 1440;   /* 18 décembre : un coucher après minuit */
       if(minutesRevisionNeeded > minutesUntilBed){
         var finishMin = ((nowMin + minutesRevisionNeeded) % 1440 + 1440) % 1440;
         var finishLabel = (Math.floor(finishMin/60)+'').padStart(2,'0') + ':' + ((finishMin%60)+'').padStart(2,'0');
@@ -17741,6 +17742,9 @@
       return (coif ? "D’abord le coiffeur (30 €, prévu au budget). Puis les courses. " : "") +
         "Avant de partir, 10 min : regarde le frigo et le placard, fais le tour de la salle de bain et de la cuisine, et coche dans l'onglet Courses ce que tu as déjà. N'achète que ce qui te manque.";
     },
+    /* 18 décembre (le rythme décalé, REVEILS_DATES) : la marche au jour après le réveil, l'en-cas de 23:40 */
+    '🚶 Marche au soleil': "Trente minutes dehors, à la lumière du jour, le téléphone dans la poche : c'est elle qui garde ton rythme régulier pendant ces nuits d'étude.",
+    'Collation du soir': "Un en-cas léger, loin de l'écran : un fruit, un yaourt ou une poignée d'amandes, et un verre d'eau. Pas de café après 22:00.",
     'Collation entraînement': function(d, iso){
       return "50 g d'amandes, " + (sardinesLe(iso) ? "une boîte de sardines ou de maquereau" : "3 œufs durs") + ", 7 dattes. Tant qu'il reste du fromage de ta mère : une portion en plus (2 Vache qui rit, 30 g de Caprice des Dieux ou 30 g de Philadelphia).";
     },
@@ -18085,85 +18089,74 @@
        la preparation de la veille d'une echeance. 24 jours, les 70 temas finis le vendredi 25 decembre (30 novembre :
        le jour 1 au mercredi 2, les temas des 28-30 novembre rentres dans la file) ; ensuite, la grille ordinaire. Ne pas editer a la main : relancer le script. */
     /* <rattrapage-genere> */
-    "2026-12-18": {"Anki 2": {t:"Anatomía 1.2 — Rattrapage, jour 1 sur 10 : 8 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. Hier, seul le 1.1 était fait : après tes cartes dues dans Anki, le 1.2, le 2.1 et le 2.2 ouvrent ta journée, puis tu continues dans l’ordre. Pour chaque cours : une minute par diapo, tes points sur ta feuille, puis tu importes ses cartes dans Anki. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite. 05:30 → 05:45 : Anki, les cartes des jours d’avant. 05:45 → 06:30 : Anatomía 1.2 · Homeostasis II (53 diapos) (la suite au bloc suivant).", p:1},
-                   "Anki 1": {t:"Anatomía 1.2 (fin) · Anatomía 2.1 I — 07:20 → 07:28 : la fin d’Anatomía 1.2. 07:28 → 08:11 : Anatomía 2.1 I · Fisiología de la sangre I (43 diapos). 08:11 → 08:20 : marge, tes cartes du jour dans Anki."},
-                   "Étudier en avance": {t:"Anatomía 2.1 II · Anatomía 2.2 · Anatomía 2.3 — 08:20 → 09:03 : Anatomía 2.1 II · Fisiología de la sangre II (43 diapos). 09:03 → 09:34 : Anatomía 2.2 · Hemostasia y coagulación (31 diapos). 09:34 → 09:58 : Anatomía 2.3 · Grupos sanguíneos y tipos de sangre (24 diapos). 09:58 → 10:20 : Anatomía 3.1 (introducción) · Introducción a la histología (42 diapos) (la suite au bloc suivant)."},
-                   "Question ouverte ou autre": {t:"Anatomía 3.1 (introducción) (fin) · Anatomía 3.1 (epitelial) — 10:20 → 10:40 : la fin d’Anatomía 3.1 (introducción). 10:40 → 11:20 : Anatomía 3.1 (epitelial) · Tejido epitelial (42 diapos) (la suite au bloc suivant)."},
-                   "Lire": {t:"Anatomía 3.1 (epitelial) (fin) · Anatomía 3.2 — 11:20 → 11:22 : la fin d’Anatomía 3.1 (epitelial). 11:22 → 12:15 : Anatomía 3.2 · Tejido conjuntivo (53 diapos). 12:15 → 12:20 : marge, tes cartes du jour dans Anki."}},
-    "2026-12-19": {"Anki 1": {t:"Anki — Rattrapage, jour 2 sur 10 : 11 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. 05:30 → 06:30 : Anki, environ 275 nouvelles cartes. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Anki 2": {t:"Anatomía 4 I · Anatomía 4 II — 07:20 → 08:15 : la fin d’Anki, là où tu t’es arrêté. 08:15 → 08:31 : Anatomía 4 I · Piel I (16 diapos). 08:31 → 08:46 : Anatomía 4 II · Piel II (15 diapos). 08:46 → 09:00 : marge, tes cartes du jour dans Anki."},
-                   "Approfondir": {t:"Anatomía 5 · Anatomía 6.1 · Anatomía 6.2 — 09:00 → 09:40 : Anatomía 5 · Introducción a la anatomía (40 diapos). 09:40 → 10:24 : Anatomía 6.1 · Sistema esquelético I (44 diapos). 10:24 → 10:50 : Anatomía 6.2 · Sistema esquelético II (26 diapos). 10:50 → 11:20 : Anatomía 6.3 · Tejido óseo y cartilaginoso (60 diapos) (la suite au bloc suivant)."},
-                   "Lire": {t:"Anatomía 6.3 (fin) · Anatomía 7 — 11:20 → 11:50 : la fin d’Anatomía 6.3. 11:50 → 12:20 : Anatomía 7 · Sistema muscular (56 diapos) (la suite au bloc suivant)."},
-                   "Cartes d'erreurs de la semaine": {t:"Anatomía 7 (fin) · Anatomía 8 — 16:00 → 16:26 : la fin d’Anatomía 7. 16:26 → 17:00 : Anatomía 8 · Tejido muscular (41 diapos) (la suite au bloc suivant)."},
-                   "Question ouverte ou autre": {t:"Anatomía 8 (fin) · Anatomía 9.1 — 17:00 → 17:07 : la fin d’Anatomía 8. 17:07 → 18:00 : Anatomía 9.1 · Fisiología del músculo esquelético (67 diapos) (la suite au bloc suivant)."},
-                   "Simulation dentaire": {t:"Anatomía 9.1 (fin) · Anatomía 9.2 · Anatomía 10.1 — 18:00 → 18:14 : la fin d’Anatomía 9.1. 18:14 → 19:02 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso (48 diapos). 19:02 → 19:30 : Anatomía 10.1 · Sistema nervioso I (50 diapos) (la suite au bloc suivant)."},
-                   "Réexpliquer": {t:"Anatomía 10.1 (fin) · Anatomía 10.2 — 20:00 → 20:22 : la fin d’Anatomía 10.1. 20:22 → 20:45 : Anatomía 10.2 · Sistema nervioso II (26 diapos) (la suite demain matin)."}},
-    "2026-12-20": {"Approfondir": {t:"Anki — Rattrapage, jour 3 sur 10 : 10 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. Anatomía 15 finit vers 18:32 : Anatomía est rattrapée, à 18 jours de son examen. 05:30 → 06:30 : Anki, environ 394 nouvelles cartes et 368 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Anki 1": {t:"Anki — 07:20 → 08:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Anki 2": {t:"Anki — 08:20 → 09:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Simulation dentaire": {t:"Anatomía 10.2 (fin) — 09:20 → 10:10 : la fin d’Anki, là où tu t’es arrêté. 10:10 → 10:13 : la fin d’Anatomía 10.2. 10:13 → 10:20 : marge, tes cartes du jour dans Anki."},
-                   "Réexpliquer": {t:"Anatomía 11 — 10:20 → 11:11 : Anatomía 11 · Tejido nervioso (51 diapos). 11:11 → 11:20 : marge, tes cartes du jour dans Anki."},
-                   "Question ouverte ou autre": {t:"Anatomía 12.1 — 11:20 → 12:18 : Anatomía 12.1 · Potencial de acción (58 diapos). 12:18 → 12:20 : marge, tes cartes du jour dans Anki."},
-                   "Étudier en avance": {t:"Anatomía 12.2 · Anatomía 13.1 — 13:30 → 14:10 : Anatomía 12.2 · Transmisión sináptica (40 diapos). 14:10 → 14:30 : Anatomía 13.1 · Sistema somatosensorial (64 diapos) (la suite au bloc suivant)."},
-                   "Cartes d'erreurs de la semaine": {t:"Anatomía 13.1 (fin) · Anatomía 13.2 · Anatomía 14 — 16:30 → 17:14 : la fin d’Anatomía 13.1. 17:14 → 17:51 : Anatomía 13.2 · Sistema nervioso autónomo (37 diapos). 17:51 → 18:06 : Anatomía 14 · Mucosa oral, características generales (15 diapos). 18:06 → 18:32 : Anatomía 15 · Órganos de la cavidad oral: labios, lengua, paladar (26 diapos). 18:32 → 19:00 : Epidemiología 1 · Concepto de salud y determinantes (32 diapos) (la suite au bloc suivant)."},
-                   "Lire": {t:"Epidemiología 1 (fin) · Epidemiología 2 — 19:40 → 19:44 : la fin d’Epidemiología 1. 19:44 → 20:36 : Epidemiología 2 · Demografía estática (52 diapos). 20:36 → 20:45 : marge, tes cartes du jour dans Anki."}},
-    "2026-12-21": {"Anki 1": {t:"Anki — Rattrapage, jour 4 sur 10 : 9 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. 05:30 → 06:30 : Anki, environ 339 nouvelles cartes et 453 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Anki 2": {t:"Anki — 07:20 → 09:00 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Étudier en avance": {t:"Epidemiología 3 — 09:00 → 10:00 : la fin d’Anki, là où tu t’es arrêté. 10:00 → 10:20 : Epidemiología 3 · Demografía dinámica (51 diapos) (la suite au bloc suivant)."},
-                   "Lire": {t:"Epidemiología 3 (fin) · Epidemiología 4 — 10:20 → 10:51 : la fin d’Epidemiología 3. 10:51 → 11:20 : Epidemiología 4 · Sistemas de información sanitaria (35 diapos) (la suite au bloc suivant)."},
-                   "Réexpliquer": {t:"Epidemiología 4 (fin) · Epidemiología 5 — 11:20 → 11:26 : la fin d’Epidemiología 4. 11:26 → 12:03 : Epidemiología 5 · Introducción a la estadística (37 diapos). 12:03 → 12:20 : marge, tes cartes du jour dans Anki."},
-                   "Question ouverte ou autre": {t:"Epidemiología 6 — 13:00 → 13:46 : Epidemiología 6 · Medidas de asociación y contraste de hipótesis (46 diapos). 13:46 → 14:00 : marge, tes cartes du jour dans Anki."},
-                   "Simulation dentaire": {t:"Epidemiología 7 · Epidemiología 8 — 14:00 → 14:27 : Epidemiología 7 · Epidemiología descriptiva (27 diapos). 14:27 → 14:54 : Epidemiología 8 · Estudios de casos y controles (27 diapos). 14:54 → 15:00 : marge, tes cartes du jour dans Anki."},
-                   "Approfondir": {t:"Epidemiología 9 · Epidemiología 10 · Epidemiología 11 — 15:00 → 15:29 : Epidemiología 9 · Estudios de morbilidad y mortalidad (29 diapos). 15:29 → 15:56 : Epidemiología 10 · Estudios de cohortes (27 diapos). 15:56 → 16:19 : Epidemiología 11 · Ensayos clínicos (23 diapos). 16:19 → 16:50 : Epidemiología 12 · Inmunización activa y pasiva (50 diapos) (la suite demain matin)."}},
-    "2026-12-22": {"Anki 1": {t:"Anki — Rattrapage, jour 5 sur 10 : 7 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. 05:30 → 06:30 : Anki, environ 257 nouvelles cartes et 390 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Approfondir": {t:"Anki — 07:20 → 09:00 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Anki 2": {t:"Epidemiología 12 (fin) · Epidemiología 13 — 09:00 → 09:15 : la fin d’Anki, là où tu t’es arrêté. 09:15 → 09:34 : la fin d’Epidemiología 12. 09:34 → 09:58 : Epidemiología 13 · Enfermedades transmisibles (24 diapos). 09:58 → 10:00 : marge, tes cartes du jour dans Anki."},
-                   "Étudier en avance": {t:"Epidemiología 14 · Epidemiología 15 — 10:00 → 10:41 : Epidemiología 14 · Transmisión intestinal (41 diapos). 10:41 → 11:20 : Epidemiología 15 · VIH (42 diapos) (la suite au bloc suivant)."},
-                   "Question ouverte ou autre": {t:"Epidemiología 15 (fin) · Epidemiología 16 — 11:20 → 11:23 : la fin d’Epidemiología 15. 11:23 → 12:17 : Epidemiología 16 · Hepatitis (54 diapos). 12:17 → 12:20 : marge, tes cartes du jour dans Anki."},
-                   "Lire": {t:"Epidemiología 17 — 13:00 → 13:46 : Epidemiología 17 · Transmisión aérea, tuberculosis y gripe (46 diapos). 13:46 → 14:00 : marge, tes cartes du jour dans Anki."},
-                   "Réexpliquer": {t:"Epidemiología 18 — 14:00 → 14:50 : Epidemiología 18 · Estilos de vida y salud (50 diapos)."}},
-    "2026-12-23": {"Anki matinal": {t:"Anki — Rattrapage, jour 6 sur 10 : 10 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. Epidemiología 21 finit vers 13:11 : Epidemiología est rattrapée, à 19 jours de son examen. 05:30 → 06:30 : Anki, environ 260 nouvelles cartes et 612 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Anki 1": {t:"Anki — 07:20 → 08:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Étudier en avance": {t:"Epidemiología 19 — 08:20 → 09:55 : la fin d’Anki, là où tu t’es arrêté. 09:55 → 10:20 : Epidemiología 19 · Cáncer (55 diapos) (la suite au bloc suivant)."},
-                   "Question ouverte ou autre": {t:"Epidemiología 19 (fin) · Epidemiología 20 — 10:20 → 10:50 : la fin d’Epidemiología 19. 10:50 → 11:20 : Epidemiología 20 · Diabetes y obesidad (54 diapos) (la suite au bloc suivant)."},
-                   "Anki 2": {t:"Epidemiología 20 (fin) · Epidemiología 21 — 11:20 → 11:44 : la fin d’Epidemiología 20. 11:44 → 12:20 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas (47 diapos) (la suite au bloc suivant)."},
-                   "Approfondir": {t:"Epidemiología 21 (fin) · Biología 1 — 13:00 → 13:11 : la fin d’Epidemiología 21. 13:11 → 14:00 : Biología 1 · Introducción a la Biología Celular (61 diapos) (la suite au bloc suivant)."},
-                   "Cartes d'erreurs de la semaine": {t:"Biología 1 (fin) · Biología 2 — 14:00 → 14:12 : la fin de Biología 1. 14:12 → 14:50 : Biología 2 · Membrana plasmática (98 diapos) (la suite au bloc suivant)."},
-                   "Lire": {t:"Biología 2 (fin) · Biología 3 · Biología 4 — 15:00 → 16:00 : la fin de Biología 2. 16:00 → 16:53 : Biología 3 · Citoesqueleto (53 diapos). 16:53 → 17:37 : Biología 4 · Síntesis y degradación de proteínas (44 diapos). 17:37 → 18:00 : Biología 5 · Sistema de endomembranas (64 diapos) (la suite au bloc suivant)."},
-                   "Réexpliquer": {t:"Biología 5 (fin) — 18:00 → 18:41 : la fin de Biología 5. 18:41 → 19:00 : marge, tes cartes du jour dans Anki."},
-                   "Simulation dentaire": {t:"Biología 6 · Biología 7 — 19:30 → 19:59 : Biología 6 · Mitocondria (29 diapos). 19:59 → 20:41 : Biología 7 · El núcleo interfásico (42 diapos). 20:41 → 20:45 : marge, tes cartes du jour dans Anki."}},
-    "2026-12-24": {"Anki 1": {t:"Anki — Rattrapage, jour 7 sur 10 : 8 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. Biología 14 finit vers 17:48 : Biología est rattrapée, à 20 jours de son examen. 05:30 → 06:30 : Anki, environ 465 nouvelles cartes et 752 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Approfondir": {t:"Anki — 07:20 → 09:00 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Anki 2": {t:"Anki — 09:00 → 10:00 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Étudier en avance": {t:"Anki — 10:00 → 11:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Question ouverte ou autre": {t:"Biología 8 — 11:20 → 11:40 : la fin d’Anki, là où tu t’es arrêté. 11:40 → 12:20 : Biología 8 · Mitosis (49 diapos) (la suite au bloc suivant)."},
-                   "Simulation dentaire": {t:"Biología 8 (fin) · Biología 9 — 13:00 → 13:09 : la fin de Biología 8. 13:09 → 14:00 : Biología 9 · Meiosis (54 diapos) (la suite au bloc suivant)."},
-                   "Cartes d'erreurs de la semaine": {t:"Biología 9 (fin) · Biología 10 — 14:00 → 14:03 : la fin de Biología 9. 14:03 → 14:49 : Biología 10 · Aspectos generales de la genética humana (46 diapos). 14:49 → 14:50 : marge, tes cartes du jour dans Anki."},
-                   "Lire": {t:"Biología 11 · Biología 12 · Biología 13 — 15:00 → 15:36 : Biología 11 · Herencia mendeliana (36 diapos). 15:36 → 16:07 : Biología 12 · Transmisión de caracteres mendelianos (31 diapos). 16:07 → 17:03 : Biología 13 · Polimorfismos genéticos (56 diapos). 17:03 → 17:48 : Biología 14 · Técnicas de análisis en genética humana (45 diapos). 17:48 → 18:00 : marge, tes cartes du jour dans Anki."},
-                   "Réexpliquer": {t:"Documentación 1 · Documentación 2 — 18:00 → 18:39 : Documentación 1 · Fuentes de información, primarias y secundarias (39 diapos). 18:39 → 19:00 : Documentación 2 · Bases de datos en Ciencias de la Salud (48 diapos) (la suite demain matin)."}},
-    "2026-12-25": {"Anki 2": {t:"Anki — Rattrapage, jour 8 sur 10 : 5 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. 05:30 → 06:30 : Anki, environ 303 nouvelles cartes et 925 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Anki 1": {t:"Anki — 07:20 → 08:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Étudier en avance": {t:"Anki — 08:20 → 10:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Question ouverte ou autre": {t:"Documentación 2 (suite) — 10:20 → 11:05 : la fin d’Anki, là où tu t’es arrêté. 11:05 → 11:20 : la suite de Documentación 2 (la fin au bloc suivant)."},
-                   "Approfondir": {t:"Documentación 2 (fin) · Documentación 3 — 11:20 → 11:32 : la fin de Documentación 2. 11:32 → 12:20 : Documentación 3 · Honestidad académica, plagio y citas (Vancouver) (63 diapos) (la suite au bloc suivant)."},
-                   "Simulation dentaire": {t:"Documentación 3 (fin) · Documentación 4 — 15:00 → 15:15 : la fin de Documentación 3. 15:15 → 16:00 : Documentación 4 · El método científico: la pregunta de investigación (77 diapos) (la suite au bloc suivant)."},
-                   "Cartes d'erreurs de la semaine": {t:"Documentación 4 (fin) · Documentación 5 — 16:00 → 16:32 : la fin de Documentación 4. 16:32 → 17:00 : Documentación 5 · El método científico: hipótesis, diseño y análisis (77 diapos) (la suite au bloc suivant)."},
-                   "Lire": {t:"Documentación 5 (fin) — 17:00 → 17:49 : la fin de Documentación 5. 17:49 → 18:00 : marge, tes cartes du jour dans Anki."},
-                   "Réexpliquer": {t:"Documentación 6 · Documentación 7 — 18:00 → 18:34 : Documentación 6 · Tipos de publicaciones científicas (34 diapos). 18:34 → 19:00 : Documentación 7 · El artículo científico (86 diapos) (la suite demain matin)."}},
-    "2026-12-26": {"Anki 1": {t:"Anki — Rattrapage, jour 9 sur 10 : 9 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. Documentación 8 finit vers 11:27 : Documentación est rattrapée, à 23 jours de son examen. 05:30 → 06:30 : Anki, environ 254 nouvelles cartes et 644 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Anki 2": {t:"Anki — 07:20 → 09:00 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Approfondir": {t:"Documentación 7 (fin) · Documentación 8 — 09:00 → 09:55 : la fin d’Anki, là où tu t’es arrêté. 09:55 → 10:55 : la fin de Documentación 7. 10:55 → 11:20 : Documentación 8 · Ética de la publicación y de la investigación (32 diapos) (la suite au bloc suivant)."},
-                   "Lire": {t:"Documentación 8 (fin) · Antropología 1 · Antropología 2 — 11:20 → 11:27 : la fin de Documentación 8. 11:27 → 11:47 : Antropología 1 · Introducción a la Antropología (5 pages de résumé). 11:47 → 12:20 : Antropología 2 · Los modelos asistenciales (10 pages de résumé) (la suite au bloc suivant)."},
-                   "Cartes d'erreurs de la semaine": {t:"Antropología 2 (fin) · Antropología 3 · Antropología 4 — 16:00 → 16:07 : la fin d’Antropología 2. 16:07 → 16:31 : Antropología 3 · La ética profesional (6 pages de résumé). 16:31 → 17:00 : Antropología 4 · Paleodontología y paleopatologías (21 pages de résumé) (la suite au bloc suivant)."},
-                   "Réexpliquer": {t:"Antropología 4 (fin) — 17:00 → 17:55 : la fin d’Antropología 4. 17:55 → 18:00 : marge, tes cartes du jour dans Anki."},
-                   "Question ouverte ou autre": {t:"Antropología 5 · Antropología 6 — 18:00 → 18:36 : Antropología 5 · La Antigüedad (9 pages de résumé). 18:36 → 19:16 : Antropología 6 · La Edad Media (10 pages de résumé). 19:16 → 19:30 : marge, tes cartes du jour dans Anki."},
-                   "Simulation dentaire": {t:"Antropología 7 — 20:00 → 20:32 : Antropología 7 · El Renacimiento (8 pages de résumé). 20:32 → 20:45 : marge, tes cartes du jour dans Anki."}},
-    "2026-12-27": {"Lire": {t:"Anki — Rattrapage, jour 10 sur 10 : 3 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mercredi 23, Biología jusqu’au jeudi 24, Documentación jusqu’au samedi 26, Antropología jusqu’au dimanche 27. Antropología 10 finit vers 12:16 : Antropología est rattrapée, à 24 jours de son examen. Tout est lu. Ensuite, la révision des examens : tes blocs reprennent leurs consignes (Anki, examens blancs, annales, réexplications). 05:30 → 06:30 : Anki, environ 307 nouvelles cartes et 591 révisions. À 06:30, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
-                   "Anki 1": {t:"Anki — 07:20 → 08:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Anki 2": {t:"Anki — 08:20 → 09:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
-                   "Simulation dentaire": {t:"Anki — 09:20 → 10:10 : la fin d’Anki, là où tu t’es arrêté. 10:10 → 10:20 : marge, tes cartes du jour dans Anki."},
-                   "Réexpliquer": {t:"Antropología 8 · Antropología 9 — 10:20 → 10:44 : Antropología 8 · El siglo XVIII (6 pages de résumé). 10:44 → 11:20 : Antropología 9 · El siglo XIX (11 pages de résumé) (la suite au bloc suivant)."},
-                   "Approfondir": {t:"Antropología 9 (fin) · Antropología 10 — 11:20 → 11:28 : la fin d’Antropología 9. 11:28 → 12:16 : Antropología 10 · El siglo XX (12 pages de résumé). 12:16 → 12:20 : marge, tes cartes du jour dans Anki, et ce qui a pris du retard."}}
+    "2026-12-18": {"Anki matinal": {t:"Anatomía 1.2 · Anatomía 2.1 I — Rattrapage, jour 1 sur 8 : 16 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au jeudi 24, Antropología jusqu’au vendredi 25. Levé à 14:50 : ta journée part à 15:20 et va jusqu’à 03:30 cette nuit. Ton rythme jusqu’au 27 : lever 12:00, coucher 04:00, plus de cours. Après tes cartes dues dans Anki, le 1.2 ouvre ta journée, puis tu continues dans l’ordre. Pour chaque cours : une minute par diapo, tes points sur ta feuille, puis tu importes ses cartes dans Anki. En retard sur les heures ? Rien n’est perdu : tu continues dans l’ordre, sans sauter, et les blocs suivants prennent la suite. 15:20 → 15:35 : Anki, les cartes des jours d’avant. 15:35 → 16:28 : Anatomía 1.2 · Homeostasis II (53 diapos). 16:28 → 16:50 : Anatomía 2.1 I · Fisiología de la sangre I (43 diapos) (la suite au bloc suivant).", p:1},
+                   "Anki 1": {t:"Anatomía 2.1 I (fin) · Anatomía 2.1 II · Anatomía 2.2 — 16:50 → 17:11 : la fin d’Anatomía 2.1 I. 17:11 → 17:54 : Anatomía 2.1 II · Fisiología de la sangre II (43 diapos). 17:54 → 18:20 : Anatomía 2.2 · Hemostasia y coagulación (31 diapos) (la suite au bloc suivant)."},
+                   "Anki 2": {t:"Anatomía 2.2 (fin) · Anatomía 2.3 · Anatomía 3.1 (introducción) — 18:20 → 18:25 : la fin d’Anatomía 2.2. 18:25 → 18:49 : Anatomía 2.3 · Grupos sanguíneos y tipos de sangre (24 diapos). 18:49 → 19:31 : Anatomía 3.1 (introducción) · Introducción a la histología (42 diapos). 19:31 → 19:50 : marge, tes cartes du jour dans Anki."},
+                   "Question ouverte ou autre": {t:"Anatomía 3.1 (epitelial) · Anatomía 3.2 — 20:20 → 21:02 : Anatomía 3.1 (epitelial) · Tejido epitelial (42 diapos). 21:02 → 21:50 : Anatomía 3.2 · Tejido conjuntivo (53 diapos) (la suite au bloc suivant)."},
+                   "Réexpliquer": {t:"Anatomía 3.2 (fin) · Anatomía 4 I · Anatomía 4 II — 21:50 → 21:55 : la fin d’Anatomía 3.2. 21:55 → 22:11 : Anatomía 4 I · Piel I (16 diapos). 22:11 → 22:26 : Anatomía 4 II · Piel II (15 diapos). 22:26 → 23:06 : Anatomía 5 · Introducción a la anatomía (40 diapos). 23:06 → 23:40 : Anatomía 6.1 · Sistema esquelético I (44 diapos) (la suite au bloc suivant)."}},
+    "2026-12-19": {"Lire": {t:"Anatomía 6.1 (fin) · Anatomía 6.2 · Anatomía 6.3 — 00:00 → 00:10 : la fin d’Anatomía 6.1. 00:10 → 00:36 : Anatomía 6.2 · Sistema esquelético II (26 diapos). 00:36 → 01:30 : Anatomía 6.3 · Tejido óseo y cartilaginoso (60 diapos) (la suite au bloc suivant)."},
+                   "Approfondir": {t:"Anatomía 6.3 (fin) · Anatomía 7 · Anatomía 8 — 01:30 → 01:36 : la fin d’Anatomía 6.3. 01:36 → 02:32 : Anatomía 7 · Sistema muscular (56 diapos). 02:32 → 03:00 : Anatomía 8 · Tejido muscular (41 diapos) (la suite au bloc suivant)."},
+                   "Étudier en avance": {t:"Anatomía 8 (fin) — 03:00 → 03:13 : la fin d’Anatomía 8. 03:13 → 03:30 : marge, tes cartes du jour dans Anki."},
+                   "Anki 1": {t:"Anki — Rattrapage, jour 2 sur 8 : 7 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au jeudi 24, Antropología jusqu’au vendredi 25. Ton rythme jusqu’au 27 : lever 12:00, coucher 04:00. Au réveil, trente minutes dehors à la lumière du jour (aujourd’hui, les courses en tiennent lieu) ; pas de café après 22:00 ; à 03:30, écran off et ta feuille. 15:00 → 16:20 : Anki, environ 529 nouvelles cartes. À 16:20, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
+                   "Anki 2": {t:"Anki — 16:50 → 18:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Question ouverte ou autre": {t:"Anatomía 9.1 — 18:20 → 19:15 : la fin d’Anki, là où tu t’es arrêté. 19:15 → 19:50 : Anatomía 9.1 · Fisiología del músculo esquelético (67 diapos) (la suite au bloc suivant)."},
+                   "Réexpliquer": {t:"Anatomía 9.1 (fin) · Anatomía 9.2 — 19:50 → 20:22 : la fin d’Anatomía 9.1. 20:22 → 20:50 : Anatomía 9.2 · Fisiología del músculo cardíaco y liso (48 diapos) (la suite au bloc suivant)."},
+                   "Cartes d'erreurs de la semaine": {t:"Anatomía 9.2 (fin) · Anatomía 10.1 · Anatomía 10.2 — 21:50 → 22:10 : la fin d’Anatomía 9.2. 22:10 → 23:00 : Anatomía 10.1 · Sistema nervioso I (50 diapos). 23:00 → 23:26 : Anatomía 10.2 · Sistema nervioso II (26 diapos). 23:26 → 23:40 : marge, tes cartes du jour dans Anki."}},
+    "2026-12-20": {"Lire": {t:"Anatomía 11 · Anatomía 12.1 — 00:00 → 00:51 : Anatomía 11 · Tejido nervioso (51 diapos). 00:51 → 01:30 : Anatomía 12.1 · Potencial de acción (58 diapos) (la suite au bloc suivant)."},
+                   "Approfondir": {t:"Anatomía 12.1 (fin) · Anatomía 12.2 · Anatomía 13.1 — 01:30 → 01:49 : la fin d’Anatomía 12.1. 01:49 → 02:29 : Anatomía 12.2 · Transmisión sináptica (40 diapos). 02:29 → 03:00 : Anatomía 13.1 · Sistema somatosensorial (64 diapos) (la suite au bloc suivant)."},
+                   "Étudier en avance": {t:"Anatomía 13.1 (suite) — 03:00 → 03:30 : la suite d’Anatomía 13.1 (la fin au réveil)."},
+                   "Anki matinal": {t:"Anki — Rattrapage, jour 3 sur 8 : 11 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au jeudi 24, Antropología jusqu’au vendredi 25. Anatomía 15 finit vers 22:16 : Anatomía est rattrapée, à 18 jours de son examen. 13:20 → 14:50 : Anki, environ 288 nouvelles cartes et 660 révisions. À 14:50, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
+                   "Anki 2": {t:"Anki — 17:10 → 18:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Question ouverte ou autre": {t:"Anatomía 13.1 (fin) — 18:20 → 19:30 : la fin d’Anki, là où tu t’es arrêté. 19:30 → 19:33 : la fin d’Anatomía 13.1. 19:33 → 19:50 : marge, tes cartes du jour dans Anki."},
+                   "Réexpliquer": {t:"Anatomía 13.2 · Anatomía 14 — 19:50 → 20:27 : Anatomía 13.2 · Sistema nervioso autónomo (37 diapos). 20:27 → 20:42 : Anatomía 14 · Mucosa oral, características generales (15 diapos). 20:42 → 20:50 : marge, tes cartes du jour dans Anki."},
+                   "Cartes d'erreurs de la semaine": {t:"Anatomía 15 · Epidemiología 1 · Epidemiología 2 — 21:50 → 22:16 : Anatomía 15 · Órganos de la cavidad oral: labios, lengua, paladar (26 diapos). 22:16 → 22:48 : Epidemiología 1 · Concepto de salud y determinantes (32 diapos). 22:48 → 23:40 : Epidemiología 2 · Demografía estática (52 diapos)."}},
+    "2026-12-21": {"Lire": {t:"Epidemiología 3 · Epidemiología 4 — 00:00 → 00:51 : Epidemiología 3 · Demografía dinámica (51 diapos). 00:51 → 01:26 : Epidemiología 4 · Sistemas de información sanitaria (35 diapos). 01:26 → 01:30 : marge, tes cartes du jour dans Anki."},
+                   "Approfondir": {t:"Epidemiología 5 · Epidemiología 6 — 01:30 → 02:07 : Epidemiología 5 · Introducción a la estadística (37 diapos). 02:07 → 02:53 : Epidemiología 6 · Medidas de asociación y contraste de hipótesis (46 diapos). 02:53 → 03:00 : marge, tes cartes du jour dans Anki."},
+                   "Étudier en avance": {t:"Epidemiología 7 — 03:00 → 03:27 : Epidemiología 7 · Epidemiología descriptiva (27 diapos). 03:27 → 03:30 : marge, tes cartes du jour dans Anki."},
+                   "Anki matinal": {t:"Anki — Rattrapage, jour 4 sur 8 : 13 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au jeudi 24, Antropología jusqu’au vendredi 25. 13:20 → 14:50 : Anki, environ 357 nouvelles cartes et 331 révisions. À 14:50, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
+                   "Anki 1": {t:"Anki — 14:50 → 16:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Anki 2": {t:"Epidemiología 8 · Epidemiología 9 — 16:50 → 17:15 : la fin d’Anki, là où tu t’es arrêté. 17:15 → 17:42 : Epidemiología 8 · Estudios de casos y controles (27 diapos). 17:42 → 18:11 : Epidemiología 9 · Estudios de morbilidad y mortalidad (29 diapos). 18:11 → 18:20 : marge, tes cartes du jour dans Anki."},
+                   "Question ouverte ou autre": {t:"Epidemiología 10 · Epidemiología 11 · Epidemiología 12 — 18:20 → 18:47 : Epidemiología 10 · Estudios de cohortes (27 diapos). 18:47 → 19:10 : Epidemiología 11 · Ensayos clínicos (23 diapos). 19:10 → 19:50 : Epidemiología 12 · Inmunización activa y pasiva (50 diapos) (la suite au bloc suivant)."},
+                   "Réexpliquer": {t:"Epidemiología 12 (fin) · Epidemiología 13 · Epidemiología 14 — 19:50 → 20:00 : la fin d’Epidemiología 12. 20:00 → 20:24 : Epidemiología 13 · Enfermedades transmisibles (24 diapos). 20:24 → 20:50 : Epidemiología 14 · Transmisión intestinal (41 diapos) (la suite au bloc suivant)."},
+                   "Cartes d'erreurs de la semaine": {t:"Epidemiología 14 (fin) · Epidemiología 15 · Epidemiología 16 — 21:50 → 22:05 : la fin d’Epidemiología 14. 22:05 → 22:47 : Epidemiología 15 · VIH (42 diapos). 22:47 → 23:40 : Epidemiología 16 · Hepatitis (54 diapos) (la suite au bloc suivant)."}},
+    "2026-12-22": {"Lire": {t:"Epidemiología 16 (fin) · Epidemiología 17 · Epidemiología 18 — 00:00 → 00:01 : la fin d’Epidemiología 16. 00:01 → 00:47 : Epidemiología 17 · Transmisión aérea, tuberculosis y gripe (46 diapos). 00:47 → 01:30 : Epidemiología 18 · Estilos de vida y salud (50 diapos) (la suite au bloc suivant)."},
+                   "Approfondir": {t:"Epidemiología 18 (fin) · Epidemiología 19 · Epidemiología 20 — 01:30 → 01:37 : la fin d’Epidemiología 18. 01:37 → 02:32 : Epidemiología 19 · Cáncer (55 diapos). 02:32 → 03:00 : Epidemiología 20 · Diabetes y obesidad (54 diapos) (la suite au bloc suivant)."},
+                   "Étudier en avance": {t:"Epidemiología 20 (fin) — 03:00 → 03:26 : la fin d’Epidemiología 20. 03:26 → 03:30 : marge, tes cartes du jour dans Anki."},
+                   "Anki matinal": {t:"Anki — Rattrapage, jour 5 sur 8 : 8 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au jeudi 24, Antropología jusqu’au vendredi 25. Epidemiología 21 finit vers 19:07 : Epidemiología est rattrapée, à 20 jours de son examen. 13:20 → 14:50 : Anki, environ 444 nouvelles cartes et 411 révisions. À 14:50, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
+                   "Anki 1": {t:"Anki — 14:50 → 16:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Anki 2": {t:"Anki — 16:50 → 18:05 : la fin d’Anki, là où tu t’es arrêté. 18:05 → 18:20 : marge, tes cartes du jour dans Anki."},
+                   "Question ouverte ou autre": {t:"Epidemiología 21 · Biología 1 — 18:20 → 19:07 : Epidemiología 21 · Enfermedades cardiovasculares y neurodegenerativas (47 diapos). 19:07 → 19:50 : Biología 1 · Introducción a la Biología Celular (61 diapos) (la suite au bloc suivant)."},
+                   "Réexpliquer": {t:"Biología 1 (fin) · Biología 2 — 19:50 → 20:08 : la fin de Biología 1. 20:08 → 20:50 : Biología 2 · Membrana plasmática (98 diapos) (la suite au bloc suivant)."},
+                   "Cartes d'erreurs de la semaine": {t:"Biología 2 (fin) · Biología 3 — 21:50 → 22:46 : la fin de Biología 2. 22:46 → 23:39 : Biología 3 · Citoesqueleto (53 diapos). 23:39 → 23:40 : marge, tes cartes du jour dans Anki."}},
+    "2026-12-23": {"Lire": {t:"Biología 4 · Biología 5 — 00:00 → 00:44 : Biología 4 · Síntesis y degradación de proteínas (44 diapos). 00:44 → 01:30 : Biología 5 · Sistema de endomembranas (64 diapos) (la suite au bloc suivant)."},
+                   "Approfondir": {t:"Biología 5 (fin) · Biología 6 · Biología 7 — 01:30 → 01:48 : la fin de Biología 5. 01:48 → 02:17 : Biología 6 · Mitocondria (29 diapos). 02:17 → 02:59 : Biología 7 · El núcleo interfásico (42 diapos). 02:59 → 03:00 : marge, tes cartes du jour dans Anki."},
+                   "Étudier en avance": {t:"Biología 8 — 03:00 → 03:30 : Biología 8 · Mitosis (49 diapos) (la suite au réveil)."},
+                   "Anki matinal": {t:"Anki — Rattrapage, jour 6 sur 8 : 9 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au jeudi 24, Antropología jusqu’au vendredi 25. Biología 14 finit vers 01:44 cette nuit : Biología est rattrapée, à 21 jours de son examen. 13:20 → 14:50 : Anki, environ 372 nouvelles cartes et 1119 révisions. À 14:50, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
+                   "Anki 1": {t:"Anki — 14:50 → 16:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Anki 2": {t:"Anki — 16:50 → 18:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Question ouverte ou autre": {t:"Biología 8 (suite) — 18:20 → 19:35 : la fin d’Anki, là où tu t’es arrêté. 19:35 → 19:50 : la suite de Biología 8 (la fin au bloc suivant)."},
+                   "Réexpliquer": {t:"Biología 8 (fin) · Biología 9 — 19:50 → 19:54 : la fin de Biología 8. 19:54 → 20:48 : Biología 9 · Meiosis (54 diapos). 20:48 → 20:50 : marge, tes cartes du jour dans Anki."},
+                   "Cartes d'erreurs de la semaine": {t:"Biología 10 · Biología 11 · Biología 12 — 21:50 → 22:36 : Biología 10 · Aspectos generales de la genética humana (46 diapos). 22:36 → 23:12 : Biología 11 · Herencia mendeliana (36 diapos). 23:12 → 23:40 : Biología 12 · Transmisión de caracteres mendelianos (31 diapos) (la suite au bloc suivant)."}},
+    "2026-12-24": {"Lire": {t:"Biología 12 (fin) · Biología 13 · Biología 14 — 00:00 → 00:03 : la fin de Biología 12. 00:03 → 00:59 : Biología 13 · Polimorfismos genéticos (56 diapos). 00:59 → 01:30 : Biología 14 · Técnicas de análisis en genética humana (45 diapos) (la suite au bloc suivant)."},
+                   "Approfondir": {t:"Biología 14 (fin) · Documentación 1 · Documentación 2 — 01:30 → 01:44 : la fin de Biología 14. 01:44 → 02:23 : Documentación 1 · Fuentes de información, primarias y secundarias (39 diapos). 02:23 → 03:00 : Documentación 2 · Bases de datos en Ciencias de la Salud (48 diapos) (la suite au bloc suivant)."},
+                   "Étudier en avance": {t:"Documentación 2 (fin) — 03:00 → 03:11 : la fin de Documentación 2. 03:11 → 03:30 : marge, tes cartes du jour dans Anki."},
+                   "Anki matinal": {t:"Anki — Rattrapage, jour 7 sur 8 : 9 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au jeudi 24, Antropología jusqu’au vendredi 25. Documentación 8 finit vers 02:02 cette nuit : Documentación est rattrapée, à 25 jours de son examen. 13:20 → 14:50 : Anki, environ 344 nouvelles cartes et 759 révisions. À 14:50, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
+                   "Anki 1": {t:"Anki — 14:50 → 16:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Anki 2": {t:"Anki — 16:50 → 18:20 : la fin d’Anki, là où tu t’es arrêté."},
+                   "Question ouverte ou autre": {t:"Documentación 3 · Documentación 4 — 18:20 → 19:23 : Documentación 3 · Honestidad académica, plagio y citas (Vancouver) (63 diapos). 19:23 → 19:50 : Documentación 4 · El método científico: la pregunta de investigación (77 diapos) (la suite au bloc suivant)."},
+                   "Réexpliquer": {t:"Documentación 4 (fin) — 19:50 → 20:40 : la fin de Documentación 4. 20:40 → 20:50 : marge, tes cartes du jour dans Anki."},
+                   "Cartes d'erreurs de la semaine": {t:"Documentación 5 · Documentación 6 — 21:50 → 23:07 : Documentación 5 · El método científico: hipótesis, diseño y análisis (77 diapos). 23:07 → 23:40 : Documentación 6 · Tipos de publicaciones científicas (34 diapos) (la suite au bloc suivant)."}},
+    "2026-12-25": {"Lire": {t:"Documentación 6 (fin) · Documentación 7 — 00:00 → 00:01 : la fin de Documentación 6. 00:01 → 01:27 : Documentación 7 · El artículo científico (86 diapos). 01:27 → 01:30 : marge, tes cartes du jour dans Anki."},
+                   "Approfondir": {t:"Documentación 8 · Antropología 1 · Antropología 2 — 01:30 → 02:02 : Documentación 8 · Ética de la publicación y de la investigación (32 diapos). 02:02 → 02:22 : Antropología 1 · Introducción a la Antropología (5 pages de résumé). 02:22 → 03:00 : Antropología 2 · Los modelos asistenciales (10 pages de résumé) (la suite au bloc suivant)."},
+                   "Étudier en avance": {t:"Antropología 2 (fin) · Antropología 3 — 03:00 → 03:02 : la fin d’Antropología 2. 03:02 → 03:26 : Antropología 3 · La ética profesional (6 pages de résumé). 03:26 → 03:30 : marge, tes cartes du jour dans Anki."},
+                   "Anki matinal": {t:"Anki — Rattrapage, jour 8 sur 8 : 7 temas finis aujourd’hui, {MINUTEUR} au minuteur. Tous tes blocs d’étude comptent, dans l’ordre des examens : Anatomía jusqu’au dimanche 20, Epidemiología jusqu’au mardi 22, Biología jusqu’au mercredi 23, Documentación jusqu’au jeudi 24, Antropología jusqu’au vendredi 25. Antropología 10 finit vers 01:58 cette nuit : Antropología est rattrapée, à 26 jours de son examen. Tout est lu. Ensuite, la révision des examens : tes blocs reprennent leurs consignes (Anki, examens blancs, annales, réexplications). 12:50 → 13:15 : Anki, environ 376 nouvelles cartes et 806 révisions. À 13:15, arrête-toi où tu en es : la fin au bloc suivant.", p:1},
+                   "Anki 1": {t:"Anki — 14:30 → 16:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Anki 2": {t:"Anki — 16:50 → 18:20 : la suite d’Anki, là où tu t’es arrêté (la fin au bloc suivant)."},
+                   "Question ouverte ou autre": {t:"Antropología 4 — 18:20 → 19:30 : la fin d’Anki, là où tu t’es arrêté. 19:30 → 19:50 : Antropología 4 · Paleodontología y paleopatologías (21 pages de résumé) (la suite au bloc suivant)."},
+                   "Réexpliquer": {t:"Antropología 4 (suite) — 19:50 → 20:50 : la suite d’Antropología 4 (la fin au bloc suivant)."},
+                   "Cartes d'erreurs de la semaine": {t:"Antropología 4 (fin) · Antropología 5 · Antropología 6 — 21:50 → 21:54 : la fin d’Antropología 4. 21:54 → 22:30 : Antropología 5 · La Antigüedad (9 pages de résumé). 22:30 → 23:10 : Antropología 6 · La Edad Media (10 pages de résumé). 23:10 → 23:40 : Antropología 7 · El Renacimiento (8 pages de résumé) (la suite au bloc suivant)."}},
+    "2026-12-26": {"Lire": {t:"Antropología 7 (fin) · Antropología 8 · Antropología 9 — 00:00 → 00:02 : la fin d’Antropología 7. 00:02 → 00:26 : Antropología 8 · El siglo XVIII (6 pages de résumé). 00:26 → 01:10 : Antropología 9 · El siglo XIX (11 pages de résumé). 01:10 → 01:30 : Antropología 10 · El siglo XX (12 pages de résumé) (la suite au bloc suivant)."},
+                   "Approfondir": {t:"Antropología 10 (fin) — 01:30 → 01:58 : la fin d’Antropología 10. 01:58 → 03:00 : marge, tes cartes du jour dans Anki, et ce qui a pris du retard."}}
     /* </rattrapage-genere> */
   };
   function consigneRattrapage(label, iso){
@@ -19200,7 +19193,69 @@
                        '2026-12-17': {matin: [['13:00', 'Réexpliquer'], ['14:00', 'Question ouverte ou autre'], ['14:50', 'Collation entraînement'],
                                               ['15:00', 'Trajet cours'], ['15:30', 'Cours'], ['19:30', 'Trajet retour'], ['20:00', 'Dîner'],
                                               ['20:25', 'Lire'], ['22:25', '\ud83d\udebf Douche du soir'], ['22:40', '\ud83d\udcd6 Écran off — lecture papier'],
-                                              ['22:55', 'Brossage de dents'], ['23:00', 'Coucher']], des: '24:00'}};
+                                              ['22:55', 'Brossage de dents'], ['23:00', 'Coucher']], des: '24:00'},
+                       /* 18 décembre, 15:00, ses mots : « je vais juste réviser la nuit et dormir comme je fais mtn », puis « je ne vais
+                          plus en cours donc on peut augmenter la cadence direct ». Levé à 14:50 (la nuit du 17 : réveillé vers 00:50,
+                          endormi vers 05:30) : du vendredi 18 au dimanche 27, le rythme décalé -- lever 12:00, coucher 04:00, plus de
+                          cours. Chaque date est écrite en entier (des : 24:00) : de 00:00 à 04:00, la fin de la soirée d'avant (« Lire »,
+                          « Approfondir », « Étudier en avance », le papier à 03:30, les dents, le coucher) ; à 12:00, la douche, le
+                          petit-déjeuner, une marche au jour (le samedi, les courses) ; l'étude de 13:20 à 23:40 avec le déjeuner à 16:20,
+                          le dîner à 20:50 et une demi-heure libre après ; un en-cas à 23:40 (aucun bloc ne passe minuit : l'agenda les
+                          écrit au jour dit). Les courses le samedi, le batch le dimanche (le ménage le 27), Jumu'ah le vendredi 25. Le
+                          vendredi 18 commence à 15:00 (son déjeuner), l'étude à 15:20. lever, coucher et nuit : l'heure du lever (heureLever),
+                          celle du coucher de la soirée (heureCoucher : 04:00, après minuit) et la cible de la nuit qui finit ce jour-là
+                          (objectifSommeilPour) -- huit heures, de 04:00 à 12:00. Le lundi 28 garde sa grille dès 13:00 en attendant le retour vers le matin (une heure
+                          plus tôt chaque jour, à écrire) : seule sa nuit, la fin du dimanche 27, et son réveil à 12:00 sont ici. Le plan
+                          du rattrapage remplit la nuit avec la soirée d'avant (outils/rattrapage/plan.py, NUIT_VEILLE). */
+                       '2026-12-18': {matin: [['15:00', 'Déjeuner'], ['15:20', 'Anki matinal'], ['16:50', 'Anki 1'], ['18:20', 'Anki 2'],
+                                              ['19:50', 'Dîner'], ['20:20', 'Question ouverte ou autre'], ['21:50', 'Réexpliquer'], ['23:40', 'Collation du soir']], des: '24:00', coucher: '04:00'},
+                       '2026-12-19': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', '🛒 Courses de la semaine'], ['14:30', 'Rangement des courses'], ['15:00', 'Anki 1'], ['16:20', 'Déjeuner'],
+                                              ['16:50', 'Anki 2'], ['18:20', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'], ['20:50', 'Dîner'],
+                                              ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-20': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', '🚶 Marche au soleil'], ['13:20', 'Anki matinal'], ['14:50', '🍲 Batch cooking de la semaine'], ['16:40', 'Déjeuner'],
+                                              ['17:10', 'Anki 2'], ['18:20', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'], ['20:50', 'Dîner'],
+                                              ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-21': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', '🚶 Marche au soleil'], ['13:20', 'Anki matinal'], ['14:50', 'Anki 1'], ['16:20', 'Déjeuner'],
+                                              ['16:50', 'Anki 2'], ['18:20', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'], ['20:50', 'Dîner'],
+                                              ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-22': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', '🚶 Marche au soleil'], ['13:20', 'Anki matinal'], ['14:50', 'Anki 1'], ['16:20', 'Déjeuner'],
+                                              ['16:50', 'Anki 2'], ['18:20', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'], ['20:50', 'Dîner'],
+                                              ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-23': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', '🚶 Marche au soleil'], ['13:20', 'Anki matinal'], ['14:50', 'Anki 1'], ['16:20', 'Déjeuner'],
+                                              ['16:50', 'Anki 2'], ['18:20', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'], ['20:50', 'Dîner'],
+                                              ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-24': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', '🚶 Marche au soleil'], ['13:20', 'Anki matinal'], ['14:50', 'Anki 1'], ['16:20', 'Déjeuner'],
+                                              ['16:50', 'Anki 2'], ['18:20', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'], ['20:50', 'Dîner'],
+                                              ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-25': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', 'Anki matinal'], ['13:15', 'Trajet mosquée'], ['13:30', "Jumu'ah (khutba + prière ~14h)"], ['14:30', 'Anki 1'],
+                                              ['16:20', 'Déjeuner'], ['16:50', 'Anki 2'], ['18:20', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'],
+                                              ['20:50', 'Dîner'], ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-26': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', '🛒 Courses de la semaine'], ['14:30', 'Rangement des courses'], ['15:00', 'Anki 1'], ['16:20', 'Déjeuner'],
+                                              ['16:50', 'Anki 2'], ['18:20', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'], ['20:50', 'Dîner'],
+                                              ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-27': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)'],
+                                              ['12:50', '🚶 Marche au soleil'], ['13:20', 'Anki matinal'], ['14:50', '🍲 Batch cooking de la semaine'], ['16:40', 'Déjeuner'],
+                                              ['17:10', '🧽 Ménage — sols, salle de bain, poussière'], ['18:10', 'Question ouverte ou autre'], ['19:50', 'Réexpliquer'], ['20:50', 'Dîner'],
+                                              ['21:20', 'Temps libre'], ['21:50', "Cartes d'erreurs de la semaine"], ['23:40', 'Collation du soir']], des: '24:00', lever: '12:00', coucher: '04:00', nuit: 8},
+                       '2026-12-28': {matin: [['00:00', 'Lire'], ['01:30', 'Approfondir'], ['03:00', 'Étudier en avance'], ['03:30', '📖 Écran off — lecture papier'],
+                                              ['03:50', 'Brossage de dents'], ['04:00', 'Coucher'], ['12:00', 'Douche + préparation'], ['12:20', 'Petit-déjeuner + Coran (1 page)']], des: '13:00', lever: '12:00', nuit: 8}};
   function reveilDate(g, iso){
     var r = (typeof REVEILS_DATES !== 'undefined' && REVEILS_DATES) ? REVEILS_DATES[iso || todayISO] : null;
     if(!g || !g.length || !r) return g;
@@ -19527,6 +19582,8 @@
      finirais apres … » auraient continue de viser l'heure du semestre 1. */
   function heureCoucher(cle, iso){
     var r = recalageDu(iso); if(r) return r.coucher;   /* le plan sommeil (RECALAGE_SOMMEIL) */
+    var rvc = (typeof REVEILS_DATES !== 'undefined' && REVEILS_DATES) ? REVEILS_DATES[iso || todayISO] : null;
+    if(rvc && rvc.coucher) return rvc.coucher;   /* 18 décembre : le coucher de la soirée, après minuit (04:00) */
     var plan = grilleBase(cle || scheduleKeyForToday(), iso);
     for(var i = plan.length - 1; i >= 0; i--){
       if(/Coucher/.test(plan[i][1])) return plan[i][0];
@@ -20339,7 +20396,7 @@
        (nuit blanche, puis une sieste jusqu'à 07:30), et la lire jusqu'à 07:30 en faisait une nuit de 9 h 55 au lit --
        la dette de sommeil et la cible du jour montaient de deux heures qu'il n'avait jamais à dormir. */
     var rv = (!nuit && typeof REVEILS_DATES !== 'undefined' && REVEILS_DATES) ? REVEILS_DATES[iso || todayISO] : null;
-    if(rv) return rv.matin[0][0];
+    if(rv) return rv.lever || rv.matin[0][0];   /* 18 décembre : une journée qui commence par la nuit d'avant (00:00) dit son vrai lever */
     var plan = grilleBase(cle || scheduleKeyForToday(), iso);
     return plan.length ? plan[0][0] : '05:00';
   }
@@ -20348,6 +20405,8 @@
      couche a 21:00 au lieu de 21:35 et leve a la meme heure. La cible monte donc deja de
      35 minutes, lue dans la grille. Ajouter le bonus par-dessus l'aurait comptee deux fois. */
   function objectifSommeilPour(iso){
+    var rvn = (typeof REVEILS_DATES !== 'undefined' && REVEILS_DATES) ? REVEILS_DATES[iso] : null;
+    if(rvn && rvn.nuit) return rvn.nuit;   /* 18 décembre : la nuit décalée (04:00 → 12:00), écrite avec sa journée */
     var d = new Date(iso + 'T00:00:00');
     var hier = (d.getDay() + 6) % 7;
     var couche = timeToMinutes(heureCoucher(cleJournee(hier), isoDecale(iso, -1)));
@@ -20594,8 +20653,11 @@
      l'instant ») : couché vers 21:10, seul le 1.1 est fait. Le plan repart du vendredi 18 (plan.py) : après ses cartes
      dues à 05:30, le 1.2 ouvre la journée, et chaque bloc d'étude du 18 au 27 décembre change de tema ; tout reste lu le
      dimanche 27, vers 12:15. La
-     valeur passe à 30 : un relevé à 29 (ou avant) repart une fois. */
-  var GCAL_RECONSTRUCTION_TACHES = 30;
+     valeur passe à 30 : un relevé à 29 (ou avant) repart une fois.
+     18 décembre, 15:00 (« je vais juste réviser la nuit et dormir comme je fais mtn », « je ne vais plus en cours ») : du
+     vendredi 18 au dimanche 27, lever 12:00, coucher 04:00, plus de cours (REVEILS_DATES) -- chaque journée change, et le
+     plan avec elles (plan.py). La valeur passe à 31 : un relevé à 30 (ou avant) repart une fois. */
+  var GCAL_RECONSTRUCTION_TACHES = 31;
   function reconstructionAJour(){
     var r = load('batcave-gcal-reconstruction', null);
     if(!r || typeof r !== 'object') return false;
@@ -21619,7 +21681,9 @@
 
     var startMin = timeToMinutes(heureLever()), endMin = timeToMinutes(heureCoucher());
     var nowMin = n.getHours()*60 + n.getMinutes();
-    var dayPct = clamp(Math.round(100*(nowMin-startMin)/(endMin-startMin)), 0, 100);
+    /* 18 décembre : un coucher après minuit (04:00) -- la journée va du lever au coucher du lendemain */
+    var finPct = endMin <= startMin ? endMin + 1440 : endMin, nowPct = (endMin <= startMin && nowMin < startMin) ? nowMin + 1440 : nowMin;
+    var dayPct = clamp(Math.round(100*(nowPct-startMin)/(finPct-startMin)), 0, 100);
     document.getElementById('cal-day-pct').innerHTML = dayPct + '<small>%</small>';
     document.getElementById('cal-day-fill').style.width = dayPct + '%';
     var sousTitre = document.getElementById('cal-day-sub');
