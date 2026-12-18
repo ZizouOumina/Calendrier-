@@ -14,6 +14,16 @@
 >   différentes n'existent pas : 14, 2.3, 6.2, 10.2, 15). Anatomía : environ 1 360 questions ; les cinq matières : près de
 >   4 000. Briefs d'Anatomía 1 à 10 régénérés ; le lot 2 (en cours) a reçu les nouveaux chiffres ; le lot 1 (33) sera
 >   complété à 50 par cours. Écriture tema par tema.
+> **« fais tout pendant que je bosse »** (vers 18:05) : la page des QCM est en ligne
+>   (`projets-claude/projet-dentaire/qcm/qcm-examens.html`, https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S) : un
+>   onglet par matière, série de 10 (les erreurs du jour d'abord, puis du neuf, correction à chaque question), examen blanc
+>   (30 questions réparties sur les cours, 45 min, correction à la fin), « mes erreurs » (une question ratée ou laissée en
+>   blanc revient le lendemain, puis 3 et 7 jours plus tard), barème −1/3, choix mélangés, clavier. Sa progression et ses
+>   séances vont dans la base de la page (`progreso/<matière>`, `sesiones`) : je peux les lire pour ses cartes d'erreurs.
+>   Les banques sont des fichiers à côté de la page (une question par ligne, `merge-qcm.py`) ; les matières sans questions
+>   ont un fichier vide. Briefs des cartes de Documentación (6 agents : 1-2, 3, 4, 5, 6-8, 7) et d'Antropología (5 : par
+>   paires ; des résumés denses, une carte pour 50 mots environ) écrits (`gen-brief-deck.py`). Biología 14 : pas de PDF de
+>   cette année dans son Drive (seulement celui d'un autre étudiant, de l'an dernier).
 
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
