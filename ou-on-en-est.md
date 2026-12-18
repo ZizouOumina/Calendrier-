@@ -19,6 +19,12 @@
 >   du vendredi 25 au samedi 26, **vers 02:00** (avant : le dimanche 27 vers 12:15). Ce soir : du 1.2 à Anatomía 8.
 > **Son agenda** : « 📚 Étude : les 8 temas, puis la suite » de 15:20 à 03:30, posé sans 🦇 ; le reste attend qu'il
 >   ouvre la Batcave (la reconstruction 31 remet tout au nouveau rythme).
+> **Les QCM** (vers 21:00, « J'ai pas de qcm. Je veux des qcm qui vont me rester sur tout ») : pas d'annales de l'UE
+>   (rien dans son Drive). Une banque en espagnol tirée de ses cartes vérifiées (`projets-claude/projet-dentaire/qcm/`, un
+>   fichier par matière) : 4 choix, une seule juste, −1/3 par faute (taux à confirmer), environ une question pour trois cartes,
+>   chaque carte utilisée au moins une fois, 30 % de « INCORRECTA », niveaux 1 à 3, une explication par question. Anatomía 1.1
+>   et 1.2 (33) prêts et relus ; la suite par lots, en alternance avec les cartes de Bio, Doc et Antro (un agent à la fois) ;
+>   la page pour les faire (séries de 10, examen blanc, chrono, erreurs qui reviennent) avant le 26.
 > **Reste** : le retour vers le matin à partir du 28 (une heure plus tôt chaque jour) ; test118, test124, test129 et
 >   test130 à recaler ; semaines, guide, ta-semaine, semaine-type et calendrier heure par heure à régénérer ; audits et
 >   saisons.
