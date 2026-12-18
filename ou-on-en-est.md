@@ -1,5 +1,20 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 18 décembre, 17:36 — « Je veux faire minimum 50 qcm par cours. Et je vais commencer à réviser à 18 h la »
+> **Ce soir** (`REVEILS_DATES['2026-12-18']`) : la journée part à 18:00 (avant : 15:20) -- 18:00 Anki matinal, 19:30 Anki 1,
+>   21:00 dîner, 21:30 Anki 2, 23:00 Question ouverte ou autre, 23:40 collation ; la nuit ne bouge pas (03:30 écran off,
+>   04:00 coucher). `GCAL_RECONSTRUCTION_TACHES` à 32 ; Batcave v269. Son agenda : « 📚 Étude : du 1.2 au 6.2 », de 18:00 à
+>   03:30 (13 temas, puis la suite : 6.3, 7, 8).
+> **Le plan** (`plan.py`, note du 18) : 2 h 50 d'étude en moins, tout glisse d'autant. Anatomía finie dans la nuit du
+>   dimanche 20 (00:26), Epidemiología le mardi 22 (20:37), Biología le jeudi 24 (18:40), Documentación le vendredi 25
+>   (19:42), Antropología le samedi 26 à 20:48 (avant : dans la nuit du 25, vers 02:00). Le 26 au soir et le 27 restent
+>   des jours de révision.
+> **Les QCM** : au moins 50 par cours (`gen-brief-qcm.py` : max(50, une pour trois cartes) ; 100 pour Anatomía 2.1 et 3.1,
+>   deux PDF complets chacun ; un plancher de deux par carte pour les tout petits cours, où 50 questions vraiment
+>   différentes n'existent pas : 14, 2.3, 6.2, 10.2, 15). Anatomía : environ 1 360 questions ; les cinq matières : près de
+>   4 000. Briefs d'Anatomía 1 à 10 régénérés ; le lot 2 (en cours) a reçu les nouveaux chiffres ; le lot 1 (33) sera
+>   complété à 50 par cours. Écriture tema par tema.
+
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
 >   à 14:55, « Je me suis rendormi jusque mtn » ; puis « sache que je ne vais plus en cours donc on peut augmenter la
