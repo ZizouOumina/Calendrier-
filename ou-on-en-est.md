@@ -11,8 +11,8 @@
 >   les cartes du 1.1 sont dans Anki) ; les arrivées du 17 passent au 18, avec le 21 ; `ECRIT` vide (le jeudi écrit
 >   reste en `ECRIT_JEUDI_17`). 80 temas en 10 jours : Anatomía finie le dimanche 20, Epidemiología le mercredi 23,
 >   Biología le jeudi 24, Documentación le samedi 26, Antropología le **dimanche 27 vers 12:15** (avant : 09:40).
-> **La Batcave** : le plan écrit ; `GCAL_RECONSTRUCTION_TACHES` à 30. **À faire avant 04:20** : semaines et guide, tests
->   recalés, campagne, audits, saisons, publication.
+> **La Batcave** : le plan écrit ; `GCAL_RECONSTRUCTION_TACHES` à 30. **Fait jeudi soir** : semaines, guide, pages et
+>   publication (21:50) ; test118 recalé (208 ok). **Reste** : recaler test124, test129 et test130, puis audits et saisons.
 
 > ### Jeudi 17 décembre, 13:29 à 14:30 — « je viens juste de me réveiller », puis « J'ai annulé mon voyage au Luxembourg »
 > **Ses mots** : à 13:29, « Écoute hier j'ai dormi à 22 h et je viens juste de me réveiller. J'ai pas bossé je suis
