@@ -24,6 +24,13 @@
 >   ont un fichier vide. Briefs des cartes de Documentación (6 agents : 1-2, 3, 4, 5, 6-8, 7) et d'Antropología (5 : par
 >   paires ; des résumés denses, une carte pour 50 mots environ) écrits (`gen-brief-deck.py`). Biología 14 : pas de PDF de
 >   cette année dans son Drive (seulement celui d'un autre étudiant, de l'an dernier).
+>   Vers 18:40 : QCM Anatomía 2.1 à 2.3 relus et versés (216 de plus, 249 en tout ; page v2). **Le retour vers le matin**
+>   (Batcave v270, `REVEILS_DATES` du 28 au 3 janvier écrits en entier) : une heure plus tôt chaque jour, le lever comme
+>   ancre — 12:00 le 28, 11:00, 10:00, 09:00 le 31, 08:00 le 1er, 07:00, 06:00 le 3, puis la grille (05:30) dès le lundi 4 ;
+>   coucher 03:00, 02:00, 01:00, 23:30 le 31, 23:00, 22:00, 21:30. Des journées de 15 h : marche au soleil après le
+>   petit-déjeuner (après 08:20 en janvier), pas de sieste, dîner trois heures avant le coucher, écran off 30 min avant, un
+>   « Simulation dentaire » (examen blanc) par jour. Le 31 porte deux couchers (01:00 et 23:30). `nuit` 8 (8,5 le 1er) ;
+>   `GCAL_RECONSTRUCTION_TACHES` à 33 ; plan.py : `NUIT_VEILLE` jusqu'au 31 (le plan, lui, finit toujours le 26).
 
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;

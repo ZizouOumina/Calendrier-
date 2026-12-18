@@ -244,7 +244,9 @@ FILE_DES = '2026-12-18'       # la file dès le premier jour du plan
 # 18 décembre, 15:00 : du 18 au 27, coucher 04:00 et lever 12:00. Les blocs d'avant 05:00 de ces dates sont la fin de la
 # soirée d'avant : le plan les remplit avec elle (le tema du soir continue après minuit), et Anki reste au premier bloc
 # après le réveil -- le jour d'Anki change à 04:00, l'heure du coucher. Le lundi 28 : sa nuit est la fin du dimanche 27.
-NUIT_VEILLE = {'2026-12-%02d' % j for j in range(19, 29)}
+# 18 décembre, vers 18:40 : le retour vers le matin (coucher 03:00, 02:00, 01:00 les nuits du 28, du 29 et du 30) -- les
+# nuits du 29, du 30 et du 31 sont encore celles de la veille. Avant : range(19, 29).
+NUIT_VEILLE = {'2026-12-%02d' % j for j in range(19, 32)}
 NUIT_LABELS = {}              # pour chaque journée : les blocs pris dans la nuit du lendemain (écrits à la date du lendemain)
 def lendemain(iso): return (datetime.date.fromisoformat(iso) + datetime.timedelta(days=1)).isoformat()
 PRIS = {'Anki 1', 'Anki 2', 'Anki matinal', 'Étudier en avance', 'Question ouverte ou autre', 'Lire', 'Approfondir',
