@@ -37,6 +37,8 @@
 >   « trocoide y artrodia ») porte maintenant « dice el curso ; en realidad, gínglimo y artrodia ».
 >   Vers 22:06 : QCM Anatomía 6.2 et 6.3 versés (134 de plus : 61 et 73 ; 883 en tout ; page v6). La carte 6.2-017 (trocánteres)
 >   dit maintenant que le cours se trompe : ils sont à l'union du col et du corps, pas de la tête et du col.
+>   Vers 23:01 : QCM Anatomía 7 versés (93 de plus ; 976 en tout ; page v7). Cartes 7-047, 120, 151 et 171 : les erreurs du cours
+>   (ECM, extensor radial largo, isquiocavernoso, triángulo femoral) portent maintenant « en realidad ».
 
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
