@@ -35,6 +35,8 @@
 >   533 en tout ; page v4) ; les cartes douteuses du cours (3.1-032, 041, 044 ; 3.2-007, 025) évitées comme pièges.
 >   Vers 21:20 : QCM Anatomía 4, 5 et 6.1 versés (216 de plus : 57, 77 et 82 ; 749 en tout ; page v5). La carte 5-045 (ATM
 >   « trocoide y artrodia ») porte maintenant « dice el curso ; en realidad, gínglimo y artrodia ».
+>   Vers 22:06 : QCM Anatomía 6.2 et 6.3 versés (134 de plus : 61 et 73 ; 883 en tout ; page v6). La carte 6.2-017 (trocánteres)
+>   dit maintenant que le cours se trompe : ils sont à l'union du col et du corps, pas de la tête et du col.
 
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
