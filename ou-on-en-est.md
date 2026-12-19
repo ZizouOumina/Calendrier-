@@ -41,6 +41,7 @@
 >   (ECM, extensor radial largo, isquiocavernoso, triángulo femoral) portent maintenant « en realidad ».
 >   Vers 23:58 : QCM Anatomía 8, 9.1 et 9.2 versés (184 de plus : 67, 60 et 57 ; 1160 en tout ; page v8). Les petites incohérences du cours (fonctions du muscle 4 ou 5, noyaux cardiaques 1 ou 1-2) ne touchent aucune question.
 >   Vers 00:40 : coucher à 02:30 (au lieu de 04:00), lever à 10:30. Agenda du 19 recalé à la main : écran off 02:00, coucher 02:30, douche 10:30, petit-déjeuner 10:50, étude 11:20 → 12:50 (la suite, là où il s'est arrêté) ; à 15:00 et 16:50, les cartes dues puis la suite des temas. La Batcave garde la grille de 12:00 pour le 19.
+>   Vers 01:18 : QCM Anatomía 10.1, 10.2 et 11 versés (193 de plus : 84, 53 et 56 ; 1353 en tout ; page v9). Deux QCM du 10.2 parlent maintenant de vertèbres, pas de segments (engrosamientos). Cartes 10.1-046, 10.1-048 et 10.2-022 : le vague naît du bulbe, le XI a deux racines, le plexus sacré va de L4 à S4 (« en realidad »).
 
 > ### Vendredi 18 décembre, 15:00 — « je vais juste réviser la nuit et dormir comme je fais mtn »
 > **Ses mots** : à 12:27, « En fait Nsm de me régler je pense je vais juste réviser la nuit et dormir comme je fais mtn » ;
