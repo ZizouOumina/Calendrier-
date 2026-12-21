@@ -12,10 +12,12 @@ QTE = {'Anat': {'4':(31,20),'5':(40,44),'6.1':(44,44),'6.2':(26,16),'6.3':(60,42
  'Doc': {'1':(39,26),'2':(48,20),'3':(63,43),'4':(77,67),'5':(77,54),'6':(34,22),'7':(86,69),'8':(32,25)},
  'Antro': {'1':(5,28),'2':(10,44),'3':(6,None),'4':(21,None),'5':(9,None),'6':(10,None),'7':(8,None),'8':(6,None),'9':(11,None),'10':(12,None)}}
 METHODE = ("But et heure de fin sur ta feuille, téléphone dans une autre pièce. Chaque idée redite en une phrase ; "
-           "45 min, 5 min debout, 40 min. Fin du tema : 3 min de page blanche, de tête. Ce qui reste passe au B5.")
+           "45 min, 5 min debout, 40 min. Après le cours : 3 min de page blanche, de tête. Cartes : « Bien » dès que tu as l'idée principale. Ce qui reste passe au B5.")
+QCM_OK = {'Anat'}  # matières dont la page QCM a déjà la banque
 def quoi(m, t):
     d, c = QTE[m][t]; u = 'pages' if m == 'Antro' else 'diapos'
-    return '%d %s, puis %s' % (d, u, ('ses %d cartes esencial' % c) if c else 'ses cartes esencial')
+    q = '2 séries de 10 QCM du tema (erreurs dans « Ma fiche »), puis ' if m in QCM_OK else ''
+    return '%d %s, puis %s%s' % (d, u, q, ('ses %d cartes esencial' % c) if c else 'ses cartes esencial')
 def tema(m, t): return '%s %s · %s' % (m, t, NOMS[m][t])
 def etude(spec):
     """'Anat 5' | 'Anat 7 (début)' | 'Anat 7 (fin)' | 'Anat 6.2 → 6.3' | 'Anat 9.1 (fin) → 9.2' """
@@ -25,9 +27,9 @@ def etude(spec):
         t1 = ('%s : reprends où tu t\'es arrêté, jusqu\'au bout' % tema(m, a)) if fin else ('%s : %s' % (tema(m, a), quoi(m, a)))
         return '%s. Puis %s : %s, tant que le bloc dure. %s' % (t1, tema(m, b), quoi(m, b), METHODE)
     if reste.endswith(' (début)'):
-        t = reste[:-8]; return '%s (%s en tout) : dans l\'ordre, diapos puis cartes ; tu t\'arrêtes où tu es à la fin du bloc. %s' % (tema(m, t), quoi(m, t), METHODE)
+        t = reste[:-8]; return '%s (%s en tout) : dans l\'ordre, %s ; tu t\'arrêtes où tu es à la fin du bloc. %s' % (tema(m, t), quoi(m, t), 'diapos, QCM puis cartes' if m in QCM_OK else 'diapos puis cartes', METHODE)
     if reste.endswith(' (fin)'):
-        t = reste[:-6]; return '%s : reprends où tu t\'es arrêté, jusqu\'au bout, puis les cartes qui restent. %s' % (tema(m, t), METHODE)
+        t = reste[:-6]; return '%s : reprends où tu t\'es arrêté, jusqu\'au bout, puis %s qui restent. %s' % (tema(m, t), 'les QCM et les cartes' if m in QCM_OK else 'les cartes', METHODE)
     return '%s : %s. %s' % (tema(m, reste), quoi(m, reste), METHODE)
 
 R = {  # blocs de révision : label → consigne
@@ -133,19 +135,24 @@ P = {}
 def jour(iso, g): P[iso] = sorted(g, key=lambda b: b[0])
 def b5(spec=None): return B(5, spec) if spec else ('B5 · Finir le jour', None)
 
+# Lundi 21, vers 16:45 : il fait le 4 et le 5 ce soir, revoit 3.1 et 3.2, et se couche à minuit ; Epi 1 passe au B1 du 22.
+T21_B3 = "Les 3 tableaux des tissus (épithéliums, glandes, conjonctif) : lis, cache, redessine de tête, corrige en rouge. Puis 1 série de 10 QCM du 3.1 et 1 du 3.2."
+T21_B5 = "Finis le 5 : diapos, QCM et cartes. Puis le 3.2 : 3 séries de 10 QCM ; le 3.1 : « Mes pièges » dans « Ma fiche », puis 2 séries. Stop à 23:00."
+T21_COUCHER = "Minuit. Lever à 07:30 demain quand même : c'est l'heure du lever qui cale ton sommeil."
+ANKI_22 = "Tes révisions Anki du jour. Puis redessine de tête les 3 tableaux des tissus (5 min) et vérifie. Puis 10 QCM d'Anat sur les temas d'hier (page QCM, une série) : note le score sur ta feuille."
 # Lundi 21 (aujourd'hui)
 g = []
 for h, l, *c in [('08:30','Douche + préparation'),('09:00','Petit-déjeuner + Coran (1 page)'),('09:20','Anki · réglages',C['Anki · réglages']),
     ('09:40',)+B(1,'Consolidation 1.1 → 3.2'),('11:10','Pause',C['Pause']),('11:25',)+B(2,'QCM 1.1 → 3.2'),('13:00','Déjeuner'),
-    ('13:30','🚶 Marche au soleil',C['🚶 Marche au soleil']),('14:00','Rendez-vous',C['Rendez-vous']),('15:30',)+B(3,'Anat 4'),
+    ('13:30','🚶 Marche au soleil',C['🚶 Marche au soleil']),('14:00','Rendez-vous',C['Rendez-vous']),('15:30','B3 · Anat 3.1 + 3.2 : les tableaux',T21_B3),
     ('17:00','Collation entraînement',C['Collation entraînement']),('17:15','💪 Salle',C['💪 Salle']),('18:30','Temps libre',"Prière du soir, puis libre."),
-    ('18:45',)+B(4,'Epi 1'),('20:15','Dîner',C['Dîner']),('21:00','Anki du soir + bilan',C['Anki du soir + bilan']),('21:30','Temps libre',"Appelle quelqu'un que tu aimes, ou détends-toi."),
-    ('22:00','Collation du soir',C['Collation du soir']),('22:15','Temps libre',"Détente, pas de révision."),('22:30','Écran off',C['Écran off']),('23:15','Brossage de dents'),('23:30','Coucher')]:
+    ('18:45',)+B(4,'Anat 4 → 5'),('20:15','Dîner',C['Dîner']),('21:00','Anki du soir + bilan',C['Anki du soir + bilan']),('21:30','B5 · Anat 5 (fin) + 3.1 / 3.2',T21_B5),
+    ('23:00','Collation du soir',C['Collation du soir']),('23:15','Écran off',C['Écran off']),('23:45','Brossage de dents'),('23:59','Coucher',T21_COUCHER)]:
     g.append([h, l] + list(c))
 jour('2026-12-21', g)
 
 S = lambda *x: [B(i + 1, s) for i, s in enumerate(x)]
-jour('2026-12-22', standard('courses', S('Anat 5', 'Anat 6.1', 'Epi 2', 'Bio 1') + [b5()]))
+jour('2026-12-22', standard('courses', S('Epi 1', 'Anat 6.1', 'Epi 2', 'Bio 1') + [b5()], anki=ANKI_22))
 jour('2026-12-23', standard('salle', S('Anat 6.2 → 6.3', 'Anat 6.3 (fin)', 'Epi 3', 'Bio 2 (début)') + [b5()]))
 jour('2026-12-24', standard('marche', S('Anat 7 (début)', 'Anat 7 (fin)', 'Epi 4', 'Bio 2 (fin)') + [b5()]))
 jour('2026-12-25', standard('marche', S('Anat 8', 'Anat 9.1 (début)', 'Epi 5', 'Bio 3') + [b5()]))
