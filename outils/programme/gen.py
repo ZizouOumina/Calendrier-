@@ -141,9 +141,10 @@ def b5(spec=None): return B(5, spec) if spec else ('B5 · Finir le jour', None)
 # Vers 17:00 : les tableaux ne sont pas faits ; ils ouvrent la soirée à 17:30 et le 4 commence à 18:00.
 T21_B3 = "Les tableaux 1 à 4 de « Mes tableaux d'Anat » (les tissus) : lis, cache, redessine de tête, corrige en rouge."
 T21_COLLATION = "Amandes, 3 œufs, 7 dattes et un grand verre d'eau. Puis vraie pause jusqu'à 17:30, sans écran. Maghrib : à 18:00, juste après les tableaux."
-T21_B5 = "Finis le 5 : diapos, 2 séries de 10 QCM, puis les cartes qui restent. Stop à 22:15 : ce qui reste passe au B5 de demain."
+# Vers 20:15 : le 5 est trop long pour ce soir. Après la fin du 4, il fait le 14 et le 15 (courts) ; le 5 passe au B2 du 22 (avant le 6.1, qui s'appuie dessus), le 6.1 au B5 du 22, et le créneau du 14 → 15 du 31 devient « tes erreurs ».
+T21_B5 = "D'abord finis le 4 : 2 séries de 10 QCM, puis ses cartes (paquet filtré tag:tema-4). Puis le 14 (15 diapos) et le 15 (26 diapos) : les diapos, puis une série de 10 QCM pour chacun. Stop à 22:15 : leurs cartes et ce qui reste passent à l'Anki de demain soir."
 T21_REPARER = "Les tableaux 5 à 10 de « Mes tableaux d'Anat » (15 min) : chaque ligne en jaune, redis-la en une phrase. Puis le 3.2 : 2 séries de 10 QCM. Puis le 3.1 : 2 séries. Objectif 8/10 par série ; note les scores sur ta feuille."
-T21_PAPIER = "Plus d'écran, mais tu révises encore, sur papier : redessine les tableaux 1 à 4 (les tissus), puis la page blanche du 4 et du 5. Lumière douce."
+T21_PAPIER = "Plus d'écran, mais tu révises encore, sur papier : redessine les tableaux 1 à 4 (les tissus), puis la page blanche du 4, du 14 et du 15. Lumière douce."
 T21_COUCHER = "Minuit. Lever à 07:30 demain quand même : c'est l'heure du lever qui cale ton sommeil."
 ANKI_22 = "Tes révisions Anki du jour. Puis redessine de tête les 3 tableaux des tissus (5 min) et vérifie. Puis 10 QCM d'Anat sur les temas d'hier (page QCM, une série) : note le score sur ta feuille."
 # Lundi 21 (aujourd'hui)
@@ -152,14 +153,14 @@ for h, l, *c in [('08:30','Douche + préparation'),('09:00','Petit-déjeuner + C
     ('09:40',)+B(1,'Consolidation 1.1 → 3.2'),('11:10','Pause',C['Pause']),('11:25',)+B(2,'QCM 1.1 → 3.2'),('13:00','Déjeuner'),
     ('13:30','🚶 Marche au soleil',C['🚶 Marche au soleil']),('14:00','Rendez-vous',C['Rendez-vous']),('15:30','Temps libre'),
     ('17:00','Collation',T21_COLLATION),('17:30','B3 · Anat 3.1 + 3.2 : les tableaux',T21_B3),
-    ('18:00',)+B(4,'Anat 4 → 5'),('19:15','Dîner','Isha, puis dîner. '+C['Dîner']),('20:00','Anki du soir + bilan',C['Anki du soir + bilan']),
-    ('20:30','B5 · Anat 5 (fin)',T21_B5),('22:15','Collation du soir',C['Collation du soir']),('22:30','B5 · Anat 1.1 → 3.2 : réparer',T21_REPARER),
+    ('18:00',)+B(4,'Anat 4'),('19:15','Dîner','Isha, puis dîner. '+C['Dîner']),('20:00','Anki du soir + bilan',C['Anki du soir + bilan']),
+    ('20:30','B5 · Anat 4 (fin) + 14 + 15',T21_B5),('22:15','Collation du soir',C['Collation du soir']),('22:30','B5 · Anat 1.1 → 3.2 : réparer',T21_REPARER),
     ('23:30','Écran off',T21_PAPIER),('23:50','Brossage de dents'),('23:59','Coucher',T21_COUCHER)]:
     g.append([h, l] + list(c))
 jour('2026-12-21', g)
 
 S = lambda *x: [B(i + 1, s) for i, s in enumerate(x)]
-jour('2026-12-22', standard('courses', S('Epi 1', 'Anat 6.1', 'Epi 2', 'Bio 1') + [b5()], anki=ANKI_22))
+jour('2026-12-22', standard('courses', S('Epi 1', 'Anat 5', 'Epi 2', 'Bio 1') + [b5('Anat 6.1')], anki=ANKI_22))
 jour('2026-12-23', standard('salle', S('Anat 6.2 → 6.3', 'Anat 6.3 (fin)', 'Epi 3', 'Bio 2 (début)') + [b5()]))
 jour('2026-12-24', standard('marche', S('Anat 7 (début)', 'Anat 7 (fin)', 'Epi 4', 'Bio 2 (fin)') + [b5()]))
 jour('2026-12-25', standard('marche', S('Anat 8', 'Anat 9.1 (début)', 'Epi 5', 'Bio 3') + [b5()]))
@@ -168,7 +169,7 @@ jour('2026-12-27', standard('marche', S('Anat 10.1 (début)', 'Anat 10.1 (fin) �
 jour('2026-12-28', standard('salle', S('Anat 11', 'Anat 12.1 (début)', 'Epi 9', 'Bio 6') + [b5()]))
 jour('2026-12-29', standard('courses', S('Anat 12.1 (fin) → 12.2', 'Anat 12.2 (fin)', 'Epi 10', 'Bio 7') + [b5()]))
 jour('2026-12-30', standard('salle', S('Anat 13.1 (début)', 'Anat 13.1 (fin) → 13.2', 'Epi 11', 'Bio 8') + [b5()]))
-jour('2026-12-31', standard('libre', S('Anat 14 → 15', 'Anat : finir ce qui reste', 'Epi 12', 'Bio 9')))
+jour('2026-12-31', standard('libre', S('Anat : finir ce qui reste', 'Anat : tes erreurs', 'Epi 12', 'Bio 9')))
 REV = ['Anat : 30 QCM chrono', 'Anat : images + question écrite']
 # vendredi 1er : tout une heure plus tard, pas de B5 (marche à 18:00)
 g = standard('aucun', S(*REV, 'Epi 13', 'Bio 10'), anki=ANKI_SEUL, decal=1)
