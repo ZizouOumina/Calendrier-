@@ -139,11 +139,11 @@ def b5(spec=None): return B(5, spec) if spec else ('B5 · Finir le jour', None)
 # Vers 16:50 : pas de salle, il révise de 17:30 à minuit.
 # Vers 16:55 : finir le 5 et bien connaître tout ce qui est fait : le dernier B5 passe par tous ses pièges.
 # Vers 17:00 : les tableaux ne sont pas faits ; ils ouvrent la soirée à 17:30 et le 4 commence à 18:00.
-T21_B3 = "Les 3 tableaux des tissus (épithéliums, glandes, conjonctif), 10 min chacun : lis, cache, redessine de tête, corrige en rouge."
+T21_B3 = "Les tableaux 1 à 4 de « Mes tableaux d'Anat » (les tissus) : lis, cache, redessine de tête, corrige en rouge."
 T21_COLLATION = "Amandes, 3 œufs, 7 dattes et un grand verre d'eau. Puis vraie pause jusqu'à 17:30, sans écran. Maghrib : à 18:00, juste après les tableaux."
 T21_B5 = "Finis le 5 : diapos, 2 séries de 10 QCM, puis les cartes qui restent. Stop à 22:15 : ce qui reste passe au B5 de demain."
-T21_REPARER = "« Ma fiche », « Mes pièges », tous les temas de 1.1 à 3.2 (15 min) : chaque piège, tu le redis en une phrase. Puis le 3.2 : 2 séries de 10 QCM. Puis le 3.1 : 2 séries. Objectif 8/10 par série ; note les scores sur ta feuille."
-T21_PAPIER = "Plus d'écran, mais tu révises encore, sur papier : redessine les 3 tableaux des tissus, puis la page blanche du 4 et du 5. Lumière douce."
+T21_REPARER = "Les tableaux 5 à 10 de « Mes tableaux d'Anat » (15 min) : chaque ligne en jaune, redis-la en une phrase. Puis le 3.2 : 2 séries de 10 QCM. Puis le 3.1 : 2 séries. Objectif 8/10 par série ; note les scores sur ta feuille."
+T21_PAPIER = "Plus d'écran, mais tu révises encore, sur papier : redessine les tableaux 1 à 4 (les tissus), puis la page blanche du 4 et du 5. Lumière douce."
 T21_COUCHER = "Minuit. Lever à 07:30 demain quand même : c'est l'heure du lever qui cale ton sommeil."
 ANKI_22 = "Tes révisions Anki du jour. Puis redessine de tête les 3 tableaux des tissus (5 min) et vérifie. Puis 10 QCM d'Anat sur les temas d'hier (page QCM, une série) : note le score sur ta feuille."
 # Lundi 21 (aujourd'hui)
