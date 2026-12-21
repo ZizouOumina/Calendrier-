@@ -1,0 +1,181 @@
+# -*- coding: utf-8 -*-
+"""Page « Programme des examens » : la grille de PROGRAMME_EXAMENS, minute par minute.
+python3 outils/programme/page.py <programme.js> <sortie.html>"""
+import json, sys
+src = open(sys.argv[1], encoding='utf-8').read()
+P = json.loads(src[src.index('{'):src.rindex(';')])
+X = {  # consignes courtes des blocs que la Batcave remplit elle-même
+ 'Douche + préparation': "Fenêtres ouvertes 10 min. Douche, habillé avec les vêtements posés hier soir.",
+ 'Petit-déjeuner + Coran (1 page)': "Le riz du soir au rice cooker (125 g crus), puis le shake. Une page de Coran.",
+ 'Déjeuner': "La boîte du jour : pâtes 125 g, poulet 100 g, brocoli, 20 ml d'huile d'olive crue, sel et épices.",
+ 'Brossage de dents': "2 min avec le fluor, puis au lit.",
+ 'Coucher': "Au lit. Si tu ne dors pas au bout de 20 min, lève-toi, lis 10 min sous une lumière faible, et reviens.",
+ 'Trajet retour': "Retour tranquille, sans réviser.",
+}
+REGLAGES = ("Une seule fois : 1. Importe les 3 fichiers « -tri » avec « Mettre à jour ». 2. Suspends les detalle : cherche "
+            "tag:detalle -is:suspended, puis Cmd+A et Cmd+J. 3. Options : 200 nouvelles par jour, 9999 révisions, les nouvelles "
+            "après les révisions. 4. Paquet filtré : deck:Dentaire::01* tag:esencial (tag:tema-1.* OR tag:tema-2.* OR tag:tema-3.*), "
+            "limite 300, ordre d'ajout, « replanifier » coché.")
+for j in P.values():
+    for b in j:
+        if b[1] == 'Anki · réglages': b[2] = REGLAGES
+def typo(t):
+    for a, b in (('« ', '«\u00a0'), (' »', '\u00a0»'), (' :', '\u00a0:'), (' ;', '\u00a0;'), (' ?', '\u00a0?'), (' !', '\u00a0!')): t = t.replace(a, b)
+    return t
+data = typo(json.dumps(P, ensure_ascii=False, separators=(',', ':'))).replace('<', '\\u003c')
+extra = typo(json.dumps(X, ensure_ascii=False, separators=(',', ':'))).replace('<', '\\u003c')
+html = r'''<title>Programme des examens</title>
+<meta name="claude:search" content="Un emploi du temps d'étude minute par minute, du 21 décembre au 20 janvier, avec la consigne de chaque bloc. En haut, le bloc en cours, le temps qui reste et le bloc suivant ; dessous, la journée entière, et une rangée de jours pour passer d'un jour à l'autre. Sobre : fond blanc, une couleur par matière, comme un planning de révisions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5b6670,#9aa8ae);--line:light-dark(#e3e7ea,#22302f);--soft:light-dark(#f3f6f6,#142022);--acc:light-dark(#0b5d63,#5ec7cc);--on:light-dark(#fff,#06282b);
+--anat:light-dark(#b4232c,#ff8088);--epi:light-dark(#1d4ed8,#86a8ff);--bio:light-dark(#15803d,#62d690);--doc:light-dark(#7e22ce,#c9a2ff);--antro:light-dark(#b45309,#ffb766);--exam:light-dark(#14161a,#e8eef0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.w{max-width:880px;margin:0 auto;padding-block:22px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(32px,6.5vw,46px);line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:800}
+.sub{color:var(--mute);margin:8px 0 18px}
+.now{background:var(--acc);color:var(--on);border-radius:18px;padding:22px 22px 20px}
+.now .k{font-size:14px;opacity:.85;font-weight:600}
+.now .t{font-size:clamp(26px,5.5vw,38px);line-height:1.1;font-weight:800;margin:6px 0 4px;letter-spacing:-.01em}
+.now .h{font-size:16px;font-weight:600;opacity:.9}
+.now .c{font-size:17px;margin:12px 0 0;line-height:1.5}
+.bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--on) 25%,transparent);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--on);border-radius:6px}
+.next{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--on) 25%,transparent);font-size:15px}
+.exams{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 6px;font-size:14px;color:var(--mute)}
+.exams b{color:var(--ink);font-weight:600}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 10px;margin:0 -2px}
+.days button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px/1.2 inherit;cursor:pointer;text-align:center}
+.days button small{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.days button.ex{border-color:var(--ink)}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days button[aria-pressed=true] small{color:var(--bg);opacity:.8}
+.days button:focus-visible,.nav button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 6px}
+.nav h2{font-size:22px;margin:0;font-weight:700}
+.nav button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.obj{color:var(--mute);margin:0 0 10px;font-size:15px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+li .hh{font-weight:600;font-variant-numeric:tabular-nums;font-size:15px}
+li .hh small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+li .l{font-weight:650;display:flex;align-items:baseline;gap:8px}
+li .l i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--m,transparent);transform:translateY(-1px)}
+li .c{grid-column:2;color:var(--mute);font-size:15px;line-height:1.5}
+li.passe{opacity:.45}
+li.ici{background:var(--soft);border-radius:12px;border-top-color:transparent;padding-inline:10px;margin-inline:-10px}
+li.ici .l::after{content:"maintenant";font-size:13px;font-weight:600;color:var(--on);background:var(--acc);border-radius:6px;padding:1px 7px;margin-left:auto}
+.m-anat{--m:var(--anat)}.m-epi{--m:var(--epi)}.m-bio{--m:var(--bio)}.m-doc{--m:var(--doc)}.m-antro{--m:var(--antro)}.m-exam{--m:var(--exam)}
+h3{font-size:20px;margin:34px 0 8px}
+.rules{margin:0;padding-left:1.1em}.rules li{display:list-item;border:0;padding:4px 0}
+</style>
+<div class="w">
+<h1>Programme des examens</h1>
+<p class="sub">Du lundi 21 décembre au mercredi 20 janvier, minute par minute. La page suit l'heure : en haut, ce que tu fais maintenant.</p>
+<section class="now" id="now" aria-live="polite"><div class="k">Maintenant</div><div class="t">Chargement…</div></section>
+<div class="exams" id="exams"></div>
+<div class="days" id="days" role="toolbar" aria-label="Jours"></div>
+<div class="nav"><button id="prev" aria-label="Jour précédent">‹</button><h2 id="titre"></h2><button id="suiv" aria-label="Jour suivant">›</button></div>
+<p class="obj" id="obj"></p>
+<ol id="liste"></ol>
+<h3>Les règles</h3>
+<ul class="rules">
+<li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, 40 min.</li>
+<li>Fin de chaque tema : 3 min de page blanche, de tête. Tu ne relis que ce que tu as raté.</li>
+<li>En retard ? Ce qui reste passe au B5, puis au B5 du lendemain. On ne refait jamais le plan.</li>
+<li>Journée finie en avance : commence le premier tema de demain.</li>
+<li>Rien après 23:00, lever à l'heure même après une mauvaise nuit, sieste 20 min max avant 15:00.</li>
+<li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
+</ul>
+</div>
+<script type="application/json" id="data">''' + data + r'''</script>
+<script type="application/json" id="extra">''' + extra + r'''</script>
+<script>
+{
+const P = JSON.parse(document.getElementById('data').textContent);
+const X = JSON.parse(document.getElementById('extra').textContent);
+const JOURS = Object.keys(P).sort();
+const J = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], JL = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const M = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'], ML = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const EX = [['2027-01-07','13:30','Anatomía'],['2027-01-11','08:30','Epidemiología'],['2027-01-13','13:30','Biología'],['2027-01-18','08:30','Documentación'],['2027-01-20','08:30','Antropología']];
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const mn = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mat = l => /Examen/.test(l) ? 'exam' : /Anat|Consolidation|QCM 1\.1/.test(l) ? 'anat' : /\bEpi\b/.test(l) ? 'epi' : /\bBio\b/.test(l) ? 'bio' : /\bDoc\b/.test(l) ? 'doc' : /Antro/.test(l) ? 'antro' : /^Examen/.test(l) ? 'exam' : '';
+const blocs = j => { const b = P[j] || []; const n = P[JOURS[JOURS.indexOf(j) + 1]];
+  return b.map((x, i) => ({h: x[0], l: x[1], c: x[2] || X[x[1]] || '', fin: i + 1 < b.length ? b[i + 1][0] : (n ? n[0][0] : null), demain: i + 1 >= b.length})); };
+const examDe = j => EX.find(e => e[0] === j);
+function courant(){
+  const d = new Date(), t = d.getHours() * 60 + d.getMinutes(), auj = iso(d);
+  if(P[auj]){ const b = blocs(auj); let k = -1; b.forEach((x, i) => { if(mn(x.h) <= t) k = i; }); if(k >= 0) return {j: auj, i: k, b, t}; }
+  const y = new Date(d); y.setDate(y.getDate() - 1); const yj = iso(y);
+  if(P[yj]){ const b = blocs(yj); return {j: yj, i: b.length - 1, b, t: t + 1440}; }
+  return null;
+}
+let sel = null;
+function rendNow(cur){
+  const el = document.getElementById('now');
+  if(!cur){ const avant = iso(new Date()) < JOURS[0];
+    el.innerHTML = '<div class="k">Maintenant</div><div class="t">' + (avant ? 'Le programme commence le 21 décembre' : 'Les examens sont finis') + '</div>'; return; }
+  const x = cur.b[cur.i], deb = mn(x.h);
+  let fin = x.fin ? mn(x.fin) + (x.demain ? 1440 : 0) : null;
+  const reste = fin !== null ? Math.max(0, fin - cur.t) : null, tot = fin !== null ? fin - deb : null;
+  const nxt = cur.b[cur.i + 1] || (blocs(JOURS[JOURS.indexOf(cur.j) + 1])[0]);
+  const dort = x.l === 'Coucher';
+  const dur = m => m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
+  el.innerHTML = '<div class="k">Maintenant' + (reste !== null ? ' · encore ' + dur(reste) : '') + '</div>'
+    + '<div class="t">' + esc(dort ? 'Dors' : x.l) + '</div>'
+    + '<div class="h">' + esc(x.h) + (x.fin ? ' → ' + esc(x.fin) : '') + '</div>'
+    + (x.c ? '<p class="c">' + esc(x.c) + '</p>' : '')
+    + (tot ? '<div class="bar"><i style="width:' + Math.min(100, Math.round(100 * (cur.t - deb) / tot)) + '%"></i></div>' : '')
+    + (nxt ? '<div class="next">Ensuite, à ' + esc(nxt.h) + '\u00a0: <b>' + esc(nxt.l) + '</b></div>' : '');
+}
+function rendExams(){
+  const auj = dt(iso(new Date()));
+  document.getElementById('exams').innerHTML = EX.map(e => { const n = Math.round((dt(e[0]) - auj) / 864e5);
+    const d = dt(e[0]); return '<span><b>' + e[2] + '</b> ' + J[d.getDay()] + ' ' + d.getDate() + ' à ' + e[1] + (n > 0 ? ' · J−' + n : n === 0 ? " · aujourd'hui" : ' · fait') + '</span>'; }).join('');
+}
+function rendJours(){
+  const auj = iso(new Date());
+  document.getElementById('days').innerHTML = JOURS.map(j => { const d = dt(j);
+    return '<button type="button" data-j="' + j + '" aria-pressed="' + (j === sel) + '"' + (examDe(j) ? ' class="ex"' : '') + '>' + J[d.getDay()] + ' ' + d.getDate()
+      + '<small>' + (j === auj ? "aujourd'hui" : examDe(j) ? 'examen' : M[d.getMonth()]) + '</small></button>'; }).join('');
+  const b = document.querySelector('#days [aria-pressed=true]'); if(b) b.scrollIntoView({block: 'nearest', inline: 'center'});
+}
+function rendJour(cur){
+  const d = dt(sel), b = blocs(sel);
+  document.getElementById('titre').textContent = JL[d.getDay()][0].toUpperCase() + JL[d.getDay()].slice(1) + ' ' + d.getDate() + ' ' + ML[d.getMonth()];
+  const etudes = b.filter(x => /^B[1-5] · /.test(x.l)).map(x => x.l.replace(/^B\d · /, ''));
+  const ex = examDe(sel);
+  document.getElementById('obj').textContent = (ex ? 'Examen de ' + ex[2] + ' à ' + ex[1] + '. ' : '') + (etudes.length ? 'Au programme : ' + etudes.join(' · ') : '');
+  const auj = iso(new Date());
+  document.getElementById('liste').innerHTML = b.map((x, i) => {
+    const ici = cur && cur.j === sel && cur.i === i, passe = sel < auj || (cur && cur.j === sel && i < cur.i);
+    const m = mat(x.l);
+    return '<li class="' + (ici ? 'ici' : passe ? 'passe' : '') + '"><div class="hh">' + esc(x.h) + (x.fin && !x.demain ? '<small>→ ' + esc(x.fin) + '</small>' : '') + '</div>'
+      + '<div class="l' + (m ? ' m-' + m : '') + '"><i></i>' + esc(x.l) + '</div>' + (x.c ? '<div class="c">' + esc(x.c) + '</div>' : '') + '</li>'; }).join('');
+}
+function tout(){
+  const cur = courant();
+  if(!sel){ const auj = iso(new Date()); sel = P[auj] ? auj : (auj < JOURS[0] ? JOURS[0] : JOURS[JOURS.length - 1]); if(cur) sel = cur.j; }
+  rendNow(cur); rendExams(); rendJours(); rendJour(cur);
+}
+document.getElementById('days').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; sel = b.dataset.j; tout(); });
+const pas = n => { const k = JOURS.indexOf(sel) + n; if(k >= 0 && k < JOURS.length){ sel = JOURS[k]; tout(); } };
+document.getElementById('prev').addEventListener('click', () => pas(-1));
+document.getElementById('suiv').addEventListener('click', () => pas(1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') pas(-1); if(e.key === 'ArrowRight') pas(1); });
+tout();
+setInterval(() => { const cur = courant(); rendNow(cur); rendJour(cur); }, 30000);
+}
+</script>
+'''
+i, j = html.index('<div class="w">'), html.index('<script type="application/json" id="data">')
+html = html[:i] + typo(html[i:j]) + html[j:]
+open(sys.argv[2], 'w', encoding='utf-8').write(html)
+print(len(html), 'octets')
