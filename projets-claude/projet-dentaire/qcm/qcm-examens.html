@@ -1,5 +1,5 @@
 <title>QCM des examens</title>
-<meta name="claude:search" content="Un entraîneur de QCM d'examen en espagnol pour la première année d'odontologie, une matière par onglet. On lance une série de 10 questions, un examen blanc chronométré de 30 questions ou la révision de ses erreurs, avec correction expliquée et barème négatif d'un tiers. Ressemble à une plateforme d'annales ou à un quiz de révision.">
+<meta name="claude:search" content="Un entraîneur de QCM d'examen en espagnol pour la première année d'odontologie, une matière par onglet. On lance une série de 10 questions, un examen blanc chronométré de 30 questions ou la révision de ses erreurs, avec correction expliquée et barème négatif d'un tiers. Ressemble à une plateforme d'annales ou à un quiz de révision. Une fiche reprend les questions ratées, écrites avec la réponse du cours, et chaque cours en entier.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -252,7 +252,7 @@ function home(){
   if(b===null||b===undefined)return `<p class="note">Chargement des questions de ${esc(m.nom)}… <span id="bytes"></span></p>`;
   const j=jours(m.ex),head=`<div class="hero"><h2>${esc(m.nom)}</h2><p class="note" style="margin:0">Examen ${esc(dateFr(m.ex))} à ${m.h} · dans ${j} jour${j>1?'s':''}</p></div>`;
   if(!b.length)return head+`<div class="empty"><h3>Les questions arrivent bientôt</h3><p style="margin-top:6px">Elles s'écrivent à partir de tes cartes, cours par cours, au moins 50 par cours. Elles apparaîtront ici dès qu'elles sont relues.</p></div>`;
-  const T=temas(k),s=stats(k,b),sc=s.vu?Math.round(100*s.o/s.vu):0,err=pickErr(k,S.tema).length,dueN=stats(k,pool(k,S.tema)).due;
+  const T=temas(k),s=stats(k,b),sc=s.vu?Math.round(100*s.o/s.vu):0,err=pickErr(k,S.tema).length,dueN=stats(k,pool(k,S.tema)).due,nP=pool(k,S.tema).filter(q=>rates(k,q)>0).length;
   const opts=['<option value="">Tous les cours ('+num(b.length,0)+' questions)</option>',...T.map(g=>`<option value="${esc(g.t)}"${g.t===S.tema?' selected':''}>${esc(g.t)} · ${esc((TIT[k]||{})[g.t]||'')} (${g.qs.length})</option>`)].join('');
   const ses=(S.ses[k]||localSes.filter(x=>x.mat===k)).slice(0,6);
   return head+`<div class="grid"><section>
@@ -261,8 +261,9 @@ function home(){
       <button class="go" data-go="serie"><span><b>Série de 10</b><br><span>tes erreurs du jour d'abord, puis du neuf ; correction à chaque question</span></span><span aria-hidden="true">→</span></button>
       <button class="go alt" data-go="exam"><span><b>Examen blanc</b><br><span>${Math.min(EXAM,b.length)} questions sur tous les cours · ${EXAM_MIN} min · correction à la fin</span></span><span aria-hidden="true">→</span></button>
       <button class="go alt" data-go="err"${err?'':' disabled'}><span><b>Mes erreurs</b><br><span>${err?(dueN?dueN+' à revoir aujourd\'hui':'aucune à revoir aujourd\'hui ; les prochaines en avance'):'aucune pour l\'instant'}</span></span><span aria-hidden="true">→</span></button>
+      <button class="go alt" data-fiche="pieges"><span><b>Ma fiche</b><br><span>${nP?nP+' piège'+(nP>1?'s':'')+' : tes':'Tes'} questions ratées, écrites comme le cours, et tout le cours tema par tema</span></span><span aria-hidden="true">→</span></button>
     </div>
-    <label for="tema">Série et erreurs sur</label><select id="tema">${opts}</select>
+    <label for="tema">Série, erreurs et fiche sur</label><select id="tema">${opts}</select>
     <p class="note">Une question ratée ou laissée en blanc revient le lendemain, puis 3 et 7 jours plus tard tant que tu la réussis. Clavier : 1 à 4 pour répondre, 0 pour « je ne sais pas », Entrée pour la suivante.</p>
   </section><section>
     <h3>Par cours</h3>
@@ -299,7 +300,28 @@ function fin(){
   <div class="row2">${miss.length?`<button class="btn main" data-redo>Refaire les ${miss.length} ratée${miss.length>1?'s':''}</button>`:''}<button class="btn" data-again>${Q.mode==='exam'?'Nouvel examen blanc':'Nouvelle série'}</button><button class="btn quiet" data-home>Accueil</button></div>
   ${miss.length?`<h3 style="margin-top:26px">À retenir</h3>`+miss.map(it=>{const q=it.q,p=it.pick;return `<div class="miss"><p class="note" style="margin:0">Tema ${esc(q.tema)} · ${NIV[q.nivel]||''}</p><p class="stem">${esc(q.enunciado)}</p>${p!==null&&p>=0?`<p class="ans k">Ta réponse : ${esc(q.opciones[p])}</p>`:'<p class="ans">Laissée en blanc</p>'}<p class="ans g">Bonne réponse : ${esc(q.opciones[q.correcta])}</p><p class="exp">${esc(q.explicacion)}</p></div>`}).join(''):'<p class="note" style="margin-top:18px">Aucune erreur : tout est juste.</p>'}</div>`;
 }
-function render(){document.body.classList.toggle('focus',S.view!=='home');paintMats();app.innerHTML=S.view==='quiz'&&S.quiz?quiz():S.view==='fin'&&S.quiz?fin():home();if(S.view==='quiz')tick()}
+// Ma fiche : les questions ratées (ou tout un tema) écrites comme des phrases du cours
+function rates(k,q){const a=(S.prog[k]||{})[key(q.id)];return a?a[2]+a[3]:0}
+function fiche(){
+  const m=cur(),k=m.k,b=S.banks[k];
+  if(!b||!b.length)return home();
+  const P=S.prog[k]||{},T=temas(k),mode=S.fiche==='tout'?'tout':'pieges',tit=t=>(TIT[k]||{})[t]||'';
+  const opts=[`<option value="">${mode==='tout'?'Choisis un cours':'Tous les cours'}</option>`,...T.map(g=>`<option value="${esc(g.t)}"${g.t===S.tema?' selected':''}>${esc(g.t)} · ${esc(tit(g.t))}</option>`)].join('');
+  let list=pool(k,S.tema);if(mode==='pieges')list=list.filter(q=>rates(k,q)>0);
+  const head=`<div class="q"><h2>Ma fiche · ${esc(m.nom)}</h2>
+  <p class="note">${mode==='pieges'?'Chaque question que tu as ratée ou laissée en blanc au moins une fois, avec la réponse du cours.':'Toutes les questions du tema, avec la réponse du cours.'} Lis une partie, cache l'écran, redis-la de tête, puis refais une série.</p>
+  <div class="row2"><button class="btn${mode==='pieges'?' main':''}" data-fiche="pieges" aria-pressed="${mode==='pieges'}">Mes pièges</button><button class="btn${mode==='tout'?' main':''}" data-fiche="tout" aria-pressed="${mode==='tout'}">Tout le cours</button><button class="btn quiet" data-home>Accueil</button></div>
+  <label for="tema">Cours</label><select id="tema">${opts}</select>`;
+  if(mode==='tout'&&!S.tema)return head+`<p class="note" style="margin-top:14px">Choisis un cours dans la liste.</p></div>`;
+  if(!list.length)return head+`<p class="note" style="margin-top:14px">${mode==='pieges'?'Aucune erreur ici pour l\'instant.':'Aucune question.'}</p></div>`;
+  const by={};for(const q of list)(by[q.tema]||(by[q.tema]=[])).push(q);
+  return head+Object.keys(by).sort(tsort).map(t=>`<h3 style="margin-top:26px">${esc(t)} · ${esc(tit(t))} <span class="note">(${by[t].length})</span></h3>`+by[t].map(q=>{
+    const a=P[key(q.id)],n=rates(k,q),enc=n&&a[6]!=='o',vrai=q.tipo==='incorrecta'?q.opciones.filter((_,i)=>i!==q.correcta):[];
+    return `<div class="miss">${n?`<p class="note" style="margin:0">${enc?'<b style="color:var(--ko)">encore raté</b>':'corrigé'} · raté ${n} fois</p>`:''}<p class="stem">${esc(q.enunciado)}</p>`
+      +(q.tipo==='incorrecta'?`<p class="ans k">Faux : ${esc(q.opciones[q.correcta])}</p>`+vrai.map(v=>`<p class="ans g">Vrai : ${esc(v)}</p>`).join(''):`<p class="ans g">${esc(q.opciones[q.correcta])}</p>`)
+      +`<p class="exp">${esc(q.explicacion)}</p></div>`}).join('')).join('')+`</div>`;
+}
+function render(){document.body.classList.toggle('focus',S.view!=='home'&&S.view!=='fiche');paintMats();app.innerHTML=S.view==='quiz'&&S.quiz?quiz():S.view==='fin'&&S.quiz?fin():S.view==='fiche'?fiche():home();if(S.view==='quiz')tick()}
 
 mats.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;if(S.view==='quiz'&&S.quiz&&!S.quiz.end)return;S.mat=b.dataset.mat;S.tema='';S.view='home';const m=cur();loadBank(m);loadProg(m.k);render()});
 app.addEventListener('change',e=>{if(e.target.id==='tema'){S.tema=e.target.value;render()}});
@@ -317,6 +339,7 @@ app.addEventListener('click',e=>{
   else if('quit' in d){if(Q.mode==='exam'||Q.items.some(x=>x.done)){if(!S.ask){S.ask=true;t.textContent='Sûr ? Re-clique pour quitter';return}}S.quiz=null;S.view='home';S.ask=false;clearInterval(timer.t);render()}
   else if('redo' in d)start('err',Q.items.filter(it=>res(it)!=='o').map(it=>it.q));
   else if('again' in d)start(Q.mode==='exam'?'exam':'serie');
+  else if('fiche' in d){S.view='fiche';S.fiche=d.fiche;if(d.fiche==='tout'&&!S.tema){const k=cur().k,T=temas(k),g=T.find(g=>g.qs.some(q=>rates(k,q)>0&&(S.prog[k]||{})[key(q.id)][6]!=='o'))||T[0];S.tema=g?g.t:''}render();window.scrollTo(0,0)}
   else if('home' in d){S.view='home';S.quiz=null;render()}
 });
 document.addEventListener('keydown',e=>{
