@@ -136,8 +136,12 @@ def jour(iso, g): P[iso] = sorted(g, key=lambda b: b[0])
 def b5(spec=None): return B(5, spec) if spec else ('B5 · Finir le jour', None)
 
 # Lundi 21, vers 16:45 : il fait le 4 et le 5 ce soir, revoit 3.1 et 3.2, et se couche à minuit ; Epi 1 passe au B1 du 22.
+# Vers 16:50 : pas de salle, il révise de 17:30 à minuit.
 T21_B3 = "Les 3 tableaux des tissus (épithéliums, glandes, conjonctif) : lis, cache, redessine de tête, corrige en rouge. Puis 1 série de 10 QCM du 3.1 et 1 du 3.2."
-T21_B5 = "Finis le 5 : diapos, QCM et cartes. Puis le 3.2 : 3 séries de 10 QCM ; le 3.1 : « Mes pièges » dans « Ma fiche », puis 2 séries. Stop à 23:00."
+T21_COLLATION = "Amandes, 3 œufs, 7 dattes et un grand verre d'eau. Puis vraie pause jusqu'à 17:30, sans écran. Maghrib : à la pause de 18:15."
+T21_B5 = "Finis le 5 : diapos, 2 séries de 10 QCM, puis les cartes qui restent. Stop à 22:15 : ce qui reste passe au B5 de demain."
+T21_REPARER = "Le 3.2 : 3 séries de 10 QCM. Puis le 3.1 : « Mes pièges » dans « Ma fiche », puis 2 séries. Note les scores sur ta feuille."
+T21_PAPIER = "Plus d'écran, mais tu révises encore, sur papier : redessine les 3 tableaux des tissus, puis la page blanche du 4 et du 5. Lumière douce."
 T21_COUCHER = "Minuit. Lever à 07:30 demain quand même : c'est l'heure du lever qui cale ton sommeil."
 ANKI_22 = "Tes révisions Anki du jour. Puis redessine de tête les 3 tableaux des tissus (5 min) et vérifie. Puis 10 QCM d'Anat sur les temas d'hier (page QCM, une série) : note le score sur ta feuille."
 # Lundi 21 (aujourd'hui)
@@ -145,9 +149,10 @@ g = []
 for h, l, *c in [('08:30','Douche + préparation'),('09:00','Petit-déjeuner + Coran (1 page)'),('09:20','Anki · réglages',C['Anki · réglages']),
     ('09:40',)+B(1,'Consolidation 1.1 → 3.2'),('11:10','Pause',C['Pause']),('11:25',)+B(2,'QCM 1.1 → 3.2'),('13:00','Déjeuner'),
     ('13:30','🚶 Marche au soleil',C['🚶 Marche au soleil']),('14:00','Rendez-vous',C['Rendez-vous']),('15:30','B3 · Anat 3.1 + 3.2 : les tableaux',T21_B3),
-    ('17:00','Collation entraînement',C['Collation entraînement']),('17:15','💪 Salle',C['💪 Salle']),('18:30','Temps libre',"Prière du soir, puis libre."),
-    ('18:45',)+B(4,'Anat 4 → 5'),('20:15','Dîner',C['Dîner']),('21:00','Anki du soir + bilan',C['Anki du soir + bilan']),('21:30','B5 · Anat 5 (fin) + 3.1 / 3.2',T21_B5),
-    ('23:00','Collation du soir',C['Collation du soir']),('23:15','Écran off',C['Écran off']),('23:45','Brossage de dents'),('23:59','Coucher',T21_COUCHER)]:
+    ('17:00','Collation',T21_COLLATION),
+    ('17:30',)+B(4,'Anat 4 → 5'),('19:15','Dîner','Isha, puis dîner. '+C['Dîner']),('20:00','Anki du soir + bilan',C['Anki du soir + bilan']),
+    ('20:30','B5 · Anat 5 (fin)',T21_B5),('22:15','Collation du soir',C['Collation du soir']),('22:30','B5 · Anat 3.2 + 3.1 : réparer',T21_REPARER),
+    ('23:30','Écran off',T21_PAPIER),('23:50','Brossage de dents'),('23:59','Coucher',T21_COUCHER)]:
     g.append([h, l] + list(c))
 jour('2026-12-21', g)
 
