@@ -66,6 +66,7 @@ R = {  # blocs de révision : label → consigne
  'Antro : tes erreurs': "Ta feuille d'erreurs : refais chaque question ratée sans regarder.",
  'Antro 1 → 5 : page blanche': "Pour chaque tema de 1 à 5 : noms, dates et idées de tête sur une page, puis vérifie.",
  'Antro 6 → 10 : page blanche': "Pour chaque tema de 6 à 10 : noms, dates et idées de tête sur une page, puis vérifie.",
+ 'Epi : page blanche 1 → 10': "Pour chaque tema de 1 à 10 : le plan et les idées clés de tête sur une page, puis vérifie dans le cours. Si t'es vidé après l'examen, 30 min suffisent.",
  'Antro : dernier tour': "Léger : ta feuille d'erreurs. Rien de nouveau. Coucher 22:30.",
  'Doc 1 (si t\'es frais)': "Seulement si t'es frais : " + etude('Doc 1'),
  'Consolidation 1.1 → 3.2': "Tes cartes Anki de 1.1 à 3.2 (le paquet filtré du matin). Chaque carte ratée : relis la diapo, redis-la en une phrase.",
@@ -74,7 +75,8 @@ R = {  # blocs de révision : label → consigne
 def B(n, spec):
     lab = 'B%d · %s' % (n, spec)
     return (lab, R[spec] if spec in R else etude(spec))
-FIN_AVANT = "Prière du soir d'abord si pas encore faite. Finis ce qui reste de la journée, dans l'ordre. Si tout est fini : 2 séries de 10 QCM d'Anat sur les temas déjà lus."
+FIN_REV = "Prière du soir d'abord si pas encore faite. Finis ce qui reste de la journée, dans l'ordre. Si tout est fini : 2 séries de 10 QCM d'Anat sur les temas déjà lus."
+FIN_AVANT = "Prière du soir d'abord si pas encore faite. Finis ce qui reste de la journée, dans l'ordre. Si tout est fini : commence le premier tema de demain. Chaque minute d'avance, c'est du temps en plus pour les QCM à la fin."
 FIN_APRES = "Prière du soir d'abord si pas encore faite. Finis ce qui reste de la journée, dans l'ordre. Si tout est fini : tes cartes Anki dues."
 C = {  # consignes des blocs de vie
  'Lever, prière, lumière': "Debout tout de suite, même après une mauvaise nuit. Prière, puis 10 min de lumière du jour.",
@@ -145,8 +147,8 @@ jour('2026-12-21', g)
 S = lambda *x: [B(i + 1, s) for i, s in enumerate(x)]
 jour('2026-12-22', standard('courses', S('Anat 5', 'Anat 6.1', 'Epi 2', 'Bio 1') + [b5()]))
 jour('2026-12-23', standard('salle', S('Anat 6.2 → 6.3', 'Anat 6.3 (fin)', 'Epi 3', 'Bio 2 (début)') + [b5()]))
-jour('2026-12-24', standard('libre', S('Anat 7 (début)', 'Anat 7 (fin)', 'Epi 4', 'Bio 2 (fin)')))
-jour('2026-12-25', standard('libre', S('Anat 8', 'Anat 9.1 (début)', 'Epi 5', 'Bio 3')))
+jour('2026-12-24', standard('marche', S('Anat 7 (début)', 'Anat 7 (fin)', 'Epi 4', 'Bio 2 (fin)') + [b5()]))
+jour('2026-12-25', standard('marche', S('Anat 8', 'Anat 9.1 (début)', 'Epi 5', 'Bio 3') + [b5()]))
 jour('2026-12-26', standard('salle', S('Anat 9.1 (fin) → 9.2', 'Anat 9.2 (fin)', 'Epi 6', 'Bio 4') + [b5()]))
 jour('2026-12-27', standard('marche', S('Anat 10.1 (début)', 'Anat 10.1 (fin) → 10.2', 'Epi 7 → 8', 'Bio 5') + [b5()], dim=True))
 jour('2026-12-28', standard('salle', S('Anat 11', 'Anat 12.1 (début)', 'Epi 9', 'Bio 6') + [b5()]))
@@ -158,12 +160,12 @@ REV = ['Anat : 30 QCM chrono', 'Anat : images + question écrite']
 g = standard('aucun', S(*REV, 'Epi 13', 'Bio 10'), anki=ANKI_SEUL, decal=1)
 g = [b for b in g if b[0] < '20:00' and b[1] not in ('Temps libre',)]
 g += [['17:45', 'Collation entraînement', C['Collation entraînement']]] if not any(b[1] == 'Collation entraînement' for b in g) else []
-g += [['18:00', '🚶 Marche 30 min', C['🚶 Marche 30 min']], ['18:30', 'Temps libre', "Libre jusqu'au dîner."]]
+g += [['18:00', '🚶 Marche 30 min', C['🚶 Marche 30 min']], ['18:30'] + list(B(5, 'Anat : tes erreurs'))]
 a2 = []; soiree(lambda h, l, c=None: a2.append([h, l] + ([c] if c else [])), '23:30'); g += a2
 jour('2027-01-01', g)
 jour('2027-01-02', standard('salle', S(*REV, 'Epi 14', 'Bio 11') + [b5('Anat : tes erreurs')], anki=ANKI_SEUL))
 jour('2027-01-03', standard('marche', S(*REV, 'Epi 15', 'Bio 12') + [b5('Anat : tes erreurs')], dim=True, anki=ANKI_SEUL))
-jour('2027-01-04', standard('salle', S(*REV, 'Epi 16', 'Bio 13') + [b5()], anki=ANKI_SEUL))
+jour('2027-01-04', standard('salle', S(*REV, 'Epi 16', 'Bio 13') + [b5()], anki=ANKI_SEUL, fin=FIN_REV))
 jour('2027-01-05', standard('courses', S(*REV, 'Epi 17', 'Epi 19') + [b5('Anat : tes erreurs')], anki=ANKI_SEUL))
 jour('2027-01-06', standard('marche', S('Anat : examen blanc complet', 'Anat : correction', 'Anat : images', 'Anat : questions écrites') + [b5('Anat : tes erreurs')], soir='23:00', anki=ANKI_SEUL))
 
@@ -185,8 +187,8 @@ def soir_std():
     a2 = []; soiree(lambda h, l, c=None: a2.append([h, l] + ([c] if c else [])), '23:30'); return a2
 
 # jeudi 7 : Anat 13:30
-g = matin_examen_aprem('Anat', '15:00', 'Anat : dernier tour') + [['15:30', 'Temps libre', "C'est fait. Repos, pas de révision ce soir."],
-    ['16:45', 'Collation entraînement', C['Collation entraînement']], ['17:00', 'Temps libre', "Repos."]] + soir_std()
+g = matin_examen_aprem('Anat', '15:00', 'Anat : dernier tour') + [['15:30', 'Temps libre', "C'est fait. Repos jusqu'au B5."],
+    ['16:45', 'Collation entraînement', C['Collation entraînement']], ['17:00', 'Temps libre', "Repos jusqu'au B5."], ['18:30'] + list(B(5, 'Epi : page blanche 1 → 10'))] + soir_std()
 g = [b for b in g if not (b[1] == 'Anki du soir + bilan')] + [['20:45', 'Anki du soir + bilan', "Seulement les cartes dues, 20 min max. Puis ta feuille : demain, Epi."]]
 jour('2027-01-07', g)
 FINA = FIN_APRES
@@ -195,7 +197,7 @@ jour('2027-01-09', standard('salle', S('Epi : examen blanc', 'Epi : correction +
 jour('2027-01-10', standard('marche', S('Epi : examen blanc complet', 'Epi : correction', 'Epi : calculs', 'Epi : tes erreurs') + [b5('Epi : formules')], dim=True, soir='22:30', anki="Tes révisions Anki du jour, Epi d'abord.", fin=FINA))
 g = matin_examen_830('Epi') + [['11:00', 'Anki matinal', "Tes révisions Anki du jour, Bio d'abord."], ['11:45', 'Temps libre', "C'est fait. Souffle."], ['12:30', 'Déjeuner'],
     ['13:00', '🚶 Marche au soleil', C['🚶 Marche au soleil']], ['13:30'] + list(B(3, 'Bio : QCM 1 → 7')), ['15:00', 'Pause', C['Pause']], ['15:15'] + list(B(4, 'Bio : QCM 8 → 13')),
-    ['16:45', 'Collation entraînement', C['Collation entraînement']], ['17:00', '💪 Salle', C['💪 Salle']], ['18:30', 'Temps libre', "Prière du soir, puis libre."]] + soir_std()
+    ['16:45', 'Collation entraînement', C['Collation entraînement']], ['17:00', '💪 Salle', C['💪 Salle']], ['18:30'] + list(B(5, 'Bio : tes erreurs'))] + soir_std()
 jour('2027-01-11', g)
 jour('2027-01-12', standard('courses', S('Bio : examen blanc', 'Bio : tes erreurs', 'Bio : génétique', 'Bio : images') + [b5('Bio : dernier tour')], anki="Tes révisions Anki du jour, Bio d'abord.", fin=FINA))
 g = matin_examen_aprem('Bio', '15:30', 'Bio : dernier tour') + [['16:00', 'Temps libre', "C'est fait. Souffle."], ['16:45', 'Collation entraînement', C['Collation entraînement']],
