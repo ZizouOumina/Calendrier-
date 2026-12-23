@@ -26,6 +26,7 @@ NOMS = {'1.1':'Homeostasis I','1.2':'Homeostasis II','2.1':'Fisiología de la sa
         '10.2':'Sistema nervioso II','11':'Tejido nervioso','12.1':'Potencial de acción','12.2':'Transmisión sináptica',
         '13.1':'Sistema somatosensorial','13.2':'Sistema nervioso autónomo','14':'Mucosa oral','15':'Labios, lengua, paladar'}
 ordre = lambda t: [int(x) for x in t.split('.')]
+COURTE = 100   # une réponse de 100 caractères ou moins reste une carte Anki (elle est aussi dans les tableaux)
 
 
 def lire_cartes():
@@ -65,9 +66,13 @@ def fusionner(lots, cartes):
     return [par_tema[t] for t in sorted(par_tema, key=ordre) if par_tema[t]['tableaux']]
 
 
-GABARIT = '''<title>Anat en tableaux</title>
+GABARIT = '''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anat en tableaux</title>
 <meta name="claude:search" content="Fiches de révision d'anatomie et physiologie I en tableaux, du tema 1.1 au 15, tirées des cartes Anki trop longues : homéostasie, sang, tissus, peau, squelette, muscles, système nerveux, cavité buccale. On lit un tableau, on le cache et on le redessine de mémoire. Page sobre avec un onglet par cours ; aussi appelée fiche de synthèse ou aide-mémoire.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -105,7 +110,8 @@ footer{padding-block:24px 48px;color:var(--mut);font-size:14px}
 footer a{color:var(--acc)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);font-weight:600}.stack td:first-child::before{display:none}}
 </style>
-
+</head>
+<body>
 <header class="w">
   <h1>Anat en tableaux</h1>
   <p class="lead">Tes cartes d'Anat trop longues, rangées en tableaux, cours par cours. Elles sortent d'Anki : c'est ici que tu les apprends. Les cartes courtes restent dans Anki.</p>
@@ -136,6 +142,8 @@ document.getElementById('m').innerHTML = D.map(s => `<section id="${id(s.tema)}"
 document.getElementById('nav').innerHTML = D.map(s => `<a href="#${id(s.tema)}">${esc(s.tema)}</a>`).join('');
 }
 </script>
+</body>
+</html>
 '''
 
 
@@ -144,11 +152,22 @@ def main():
     cartes = lire_cartes()
     D = fusionner(lots, cartes)
     DONNEES.write_text(json.dumps(D, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    couvertes = {g for s in D for g in s['cartes']}
+    rep = {g: a for v in cartes.values() for q, a, d, g in v}
+    couvertes = {g for s in D for g in s['cartes'] if len(rep[g]) > COURTE}
     total = sum(len(cartes[s['tema']]) for s in D)
     ntab = sum(len(s['tableaux']) for s in D)
-    stats = '%d tableaux sur %d cours · sur ces cours, %d cartes passent en tableaux et %d restent dans Anki' % (
-        ntab, len(D), len(couvertes), total - len(couvertes))
+    r = total - len(couvertes)
+    stats = '%d tableaux sur %d cours · sur ces cours, %d cartes passent en tableaux et %d %s dans Anki.' % (
+        ntab, len(D), len(couvertes), r, 'reste' if r < 2 else 'restent')
+    tous, faits = sorted(NOMS, key=ordre), {s['tema'] for s in D}
+    trous, run = [], []
+    for t in tous + [None]:
+        if t is not None and t not in faits:
+            run.append(t)
+        elif run:
+            trous.append(run[0] if len(run) == 1 else '%s à %s' % (run[0], run[-1])); run = []
+    if trous:
+        stats += ' Pas encore en tableaux : %s.' % ' et '.join(trous)
     data = json.dumps([{k: s[k] for k in ('tema', 'nom', 'tableaux')} for s in D], ensure_ascii=False).replace('<', '\\u003c')
     PAGE.write_text(GABARIT.replace('__STATS__', html.escape(stats)).replace('__DATA__', data), encoding='utf-8')
     head = ['#separator:Tab', '#html:false', '#notetype:Basique', '#tags:anatomia-1',
@@ -159,8 +178,8 @@ def main():
             rows.append('\t'.join([q, a, deck, g, 'tema-%s esencial%s' % (t, ' tableau' if g in couvertes else '')]))
     Path(anki).write_text('\n'.join(head + rows) + '\n', encoding='utf-8')
     for s in D:
-        n = len(cartes[s['tema']])
-        print('%-5s %2d tableaux · %3d en tableaux · %3d restent' % (s['tema'], len(s['tableaux']), len(s['cartes']), n - len(s['cartes'])))
+        n = len(cartes[s['tema']]); k = len([g for g in s['cartes'] if g in couvertes])
+        print('%-5s %2d tableaux · %3d en tableaux · %3d restent' % (s['tema'], len(s['tableaux']), k, n - k))
     print(stats)
 
 
