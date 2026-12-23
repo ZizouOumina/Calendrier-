@@ -2760,6 +2760,32 @@
     ]
    },
    {
+    "titre": "Las dos clasificaciones juntas: funcional × estructural",
+    "colonnes": [
+     "Funcional",
+     "Movilidad",
+     "Tipos estructurales que caen aquí (ejemplos del curso)"
+    ],
+    "lignes": [
+     [
+      "Sinartrosis",
+      "inmóvil",
+      "suturas (fibrosas: craneales) · gonfosis (fibrosa: diente en su alveolo) · sincondrosis (cartilaginosa: placa epifisaria)"
+     ],
+     [
+      "Anfiartrosis",
+      "movimiento limitado",
+      "sindesmosis (fibrosa: tibioperonea distal) · membranas interóseas (fibrosas: radio y cúbito, tibia y peroné) · sínfisis (cartilaginosa: pubis, discos intervertebrales)"
+     ],
+     [
+      "Diartrosis",
+      "gran movimiento",
+      "todas las sinoviales: artrodia, gínglimo, trocoide, condílea, silla de montar, enartrosis (y la ATM)"
+     ]
+    ],
+    "note": "Trampa: la gonfosis es una sindesmosis, pero no se mueve (sinartrosis)."
+   },
+   {
     "titre": "Articulaciones: clasificación estructural",
     "colonnes": [
      "Clase",
@@ -2835,9 +2861,10 @@
       "Sínfisis (cartilaginosa)",
       "disco de fibrocartílago",
       "poco móvil (anfiartrosis)",
-      "todas en la línea media; pubis"
+      "todas en la línea media: sínfisis del pubis y, entre los cuerpos vertebrales, los discos intervertebrales"
      ]
-    ]
+    ],
+    "note": "Entre vértebras: los cuerpos se unen por sínfisis (disco de fibrocartílago, sin cavidad sinovial). Detrás, entre las apófisis articulares, hay articulaciones sinoviales planas (artrodia): esto no está en tus cartas. Trampa: sincondrosis = cartílago hialino, inmóvil; sínfisis = fibrocartílago, poco móvil."
    },
    {
     "titre": "Movimientos articulares",
