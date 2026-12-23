@@ -1,5 +1,2199 @@
 [
  {
+  "tema": "1.1",
+  "nom": "Homeostasis I",
+  "tableaux": [
+   {
+    "titre": "Anatomía, histología y fisiología",
+    "colonnes": [
+     "Ciencia",
+     "Estudia",
+     "Es la base de"
+    ],
+    "lignes": [
+     [
+      "Anatomía",
+      "las estructuras corporales y sus relaciones",
+      "—"
+     ],
+     [
+      "Histología",
+      "las estructuras microscópicas de los tejidos",
+      "la histopatología (estudio del tejido alterado)"
+     ],
+     [
+      "Fisiología",
+      "las funciones corporales",
+      "la fisiopatología y la farmacología"
+     ]
+    ]
+   },
+   {
+    "titre": "Niveles de organización (de menor a mayor)",
+    "colonnes": [
+     "Nivel",
+     "Definición del curso",
+     "Ejemplo / dato"
+    ],
+    "lignes": [
+     [
+      "Átomos",
+      "—",
+      "4 elementos principales: C, H, O, N (carbono, hidrógeno, oxígeno, nitrógeno); «otros elementos»: Ca, K, Na, P, Mg, Cl y Fe"
+     ],
+     [
+      "Biomoléculas",
+      "—",
+      "—"
+     ],
+     [
+      "Célula",
+      "unidad básica estructural y funcional del cuerpo humano",
+      "célula muscular"
+     ],
+     [
+      "Orgánulo",
+      "cualquiera de una serie de estructuras organizadas o especializadas dentro de una célula viva",
+      "ver tabla de orgánulos"
+     ],
+     [
+      "Tejido",
+      "conjunto de células similares, que suelen tener un origen embrionario común, con funciones especializadas (lo estudia la histología)",
+      "tejido muscular; 4 grandes grupos: epitelial, conectivo, muscular y nervioso"
+     ],
+     [
+      "Órgano",
+      "estructura de al menos 2 tipos de tejidos distintos, con estructura y función definidas",
+      "músculo; estómago (serosa = epitelio + tejido conjuntivo; tejido muscular; tejido epitelial)"
+     ],
+     [
+      "Aparatos y sistemas",
+      "varios órganos que trabajan coordinados para una función común; hay 11, interactúan entre sí para mantener la salud, proteger contra las enfermedades y permitir la reproducción",
+      "sistema muscular"
+     ],
+     [
+      "Organismo",
+      "por encima de aparatos y sistemas",
+      "—"
+     ]
+    ],
+    "note": "Ej. del curso: célula muscular → tejido muscular → músculo (un órgano) → sistema muscular."
+   },
+   {
+    "titre": "Orgánulos y membrana plasmática",
+    "colonnes": [
+     "Estructura",
+     "Función / descripción"
+    ],
+    "lignes": [
+     [
+      "Núcleo",
+      "contiene el genoma y controla las funciones celulares"
+     ],
+     [
+      "Ribosomas",
+      "sintetizan las proteínas"
+     ],
+     [
+      "Retículo endoplasmático rugoso",
+      "sintetiza glucoproteínas y fosfolípidos"
+     ],
+     [
+      "Retículo endoplasmático liso",
+      "sintetiza lípidos; libera calcio en las células musculares; detoxifica sustancias"
+     ],
+     [
+      "Aparato de Golgi",
+      "modifica las proteínas"
+     ],
+     [
+      "Lisosomas",
+      "degradan, con enzimas hidrolíticas, el material que entra en la célula"
+     ],
+     [
+      "Peroxisomas",
+      "detoxifican sustancias"
+     ],
+     [
+      "Mitocondria",
+      "síntesis de ATP («moneda energética»)"
+     ],
+     [
+      "Citoesqueleto",
+      "forma, organización y movimiento de la célula"
+     ],
+     [
+      "Membrana plasmática: distribución",
+      "un «mar» de lípidos fluidos en continuo movimiento que contiene un mosaico de muchas proteínas diferentes"
+     ],
+     [
+      "Membrana plasmática: 4 funciones",
+      "barrera entre el interior y el exterior; controla el flujo de sustancias hacia dentro y hacia fuera; identificación celular (ej. células inmunes); señalización intercelular"
+     ]
+    ],
+    "note": "Los 2 orgánulos que detoxifican: retículo endoplasmático liso y peroxisomas."
+   },
+   {
+    "titre": "Tejidos (4 grandes grupos) y sistemas: función",
+    "colonnes": [
+     "Tejido / sistema",
+     "Función"
+    ],
+    "lignes": [
+     [
+      "Tejido epitelial",
+      "recubre cavidades, superficies y conductos; forma las glándulas"
+     ],
+     [
+      "Tejido conectivo",
+      "protege y sustenta el cuerpo y mantiene unidos los órganos (soporte estructural y metabólico)"
+     ],
+     [
+      "Tejido muscular",
+      "los movimientos"
+     ],
+     [
+      "Tejido nervioso",
+      "inicia y transmite los impulsos nerviosos"
+     ],
+     [
+      "Sistema óseo",
+      "produce las células sanguíneas y almacena minerales"
+     ],
+     [
+      "Sistema linfático",
+      "transporta las grasas, mantiene los líquidos corporales y protege frente a los patógenos"
+     ]
+    ]
+   },
+   {
+    "titre": "Transporte a través de la membrana: pasivo y activo",
+    "colonnes": [
+     "Tipo",
+     "Proteína / especificidad",
+     "Dirección y energía",
+     "Detalle"
+    ],
+    "lignes": [
+     [
+      "Difusión simple (pasivo)",
+      "no usa proteínas: no específica",
+      "a favor de gradiente",
+      "pasan pequeñas moléculas hidrófobas y gases (ej. del curso: ósmosis y difusión)"
+     ],
+     [
+      "Difusión facilitada (pasivo)",
+      "usa proteínas selectivas (canales y carriers): específica",
+      "a favor de gradiente; no gasta energía",
+      "canales: poro hidrofílico para iones, selectivo por tamaño y carga, alterna entre abierto y cerrado (clave en neuronas y células musculares); carriers: se unen selectivamente a la molécula y cambian de conformación"
+     ],
+     [
+      "Activo primario",
+      "proteína selectiva: específico",
+      "en contra del gradiente electroquímico: usa la energía del ATP",
+      "bomba sodio-potasio (el transportador ATP-dependiente más importante): saca 3 Na⁺ e introduce 2 K⁺; muy importante para controlar el volumen celular; la figura la llama «contratransporte», pero es primario: usa el ATP directamente"
+     ],
+     [
+      "Activo secundario",
+      "proteína selectiva: específico",
+      "un soluto en contra, acoplado a otro (Na⁺) que va a favor; energía del gradiente de Na⁺ creado antes por el primario (bomba Na⁺/K⁺); no usa ATP directamente",
+      "acopla una reacción no favorable a otra espontánea (a favor de gradiente); si se bloquea la bomba, se para"
+     ],
+     [
+      "Secundario: simporte o cotransporte",
+      "—",
+      "los 2 solutos en el mismo sentido",
+      "ej.: la glucosa, que entra junto con el Na⁺"
+     ],
+     [
+      "Secundario: antiporte o contratransporte",
+      "—",
+      "los 2 solutos en sentidos opuestos",
+      "—"
+     ]
+    ],
+    "note": "3 grandes tipos: pasivo (difusión simple y facilitada), activo (primario y secundario) y de macromoléculas (endocitosis y exocitosis). Dirección del flujo: tabla «muy importante» del curso."
+   },
+   {
+    "titre": "Transporte de macromoléculas: endocitosis y exocitosis",
+    "colonnes": [
+     "Tipo",
+     "Qué / cómo",
+     "Células / ejemplo"
+    ],
+    "lignes": [
+     [
+      "Endocitosis mediada por receptores",
+      "muy selectiva (ligandos específicos)",
+      "ej. colesterol (LDL)"
+     ],
+     [
+      "Fagocitosis",
+      "engulle grandes partículas sólidas (bacterias, virus, células desgastadas); tras unirse a un receptor, las rodea con pseudópodos y forma un fagosoma",
+      "solo los fagocitos"
+     ],
+     [
+      "Pinocitosis",
+      "no usa proteínas receptoras",
+      "—"
+     ],
+     [
+      "Exocitosis constitutiva",
+      "flujo continuo de vesículas desde el Golgi; renueva la membrana (sus proteínas también van a la matriz extracelular o sirven de nutrientes o señales)",
+      "—"
+     ],
+     [
+      "Exocitosis inducida (regulada)",
+      "tras un estímulo externo",
+      "células secretoras (ej. productoras de hormonas, epitelios glandulares)"
+     ]
+    ],
+    "note": "El curso describe 3 tipos principales de endocitosis: mediada por receptores, fagocitosis y pinocitosis (otra diapositiva solo cita fagocitosis o pinocitosis)."
+   }
+  ],
+  "cartes": [
+   "dent-ana1-1.1-001",
+   "dent-ana1-1.1-005",
+   "dent-ana1-1.1-006",
+   "dent-ana1-1.1-010",
+   "dent-ana1-1.1-013",
+   "dent-ana1-1.1-014",
+   "dent-ana1-1.1-015",
+   "dent-ana1-1.1-016",
+   "dent-ana1-1.1-018",
+   "dent-ana1-1.1-019",
+   "dent-ana1-1.1-020",
+   "dent-ana1-1.1-021",
+   "dent-ana1-1.1-022",
+   "dent-ana1-1.1-023",
+   "dent-ana1-1.1-024",
+   "dent-ana1-1.1-026",
+   "dent-ana1-1.1-030",
+   "dent-ana1-1.1-032",
+   "dent-ana1-1.1-037",
+   "dent-ana1-1.1-038",
+   "dent-ana1-1.1-042",
+   "dent-ana1-1.1-043",
+   "dent-ana1-1.1-045",
+   "dent-ana1-1.1-046",
+   "dent-ana1-1.1-047",
+   "dent-ana1-1.1-050",
+   "dent-ana1-1.1-051",
+   "dent-ana1-1.1-052",
+   "dent-ana1-1.1-053",
+   "dent-ana1-1.1-054",
+   "dent-ana1-1.1-056",
+   "dent-ana1-1.1-057",
+   "dent-ana1-1.1-060",
+   "dent-ana1-1.1-061",
+   "dent-ana1-1.1-062",
+   "dent-ana1-1.1-065",
+   "dent-ana1-1.1-067",
+   "dent-ana1-1.1-068",
+   "dent-ana1-1.1-069",
+   "dent-ana1-1.1-070"
+  ]
+ },
+ {
+  "tema": "1.2",
+  "nom": "Homeostasis II",
+  "tableaux": [
+   {
+    "titre": "Homeostasis y retroalimentación",
+    "colonnes": [
+     "Concepto",
+     "Definición",
+     "Detalle / ejemplos"
+    ],
+    "lignes": [
+     [
+      "Homeostasis (u homeostasia)",
+      "propiedad de regular el medio interno para mantener estables y relativamente constantes las condiciones vitales (como la temperatura o el pH)",
+      "colaboran todos los órganos y tejidos"
+     ],
+     [
+      "Medio interno («mar que baña las células»)",
+      "el líquido extracelular (LEC), con los iones y nutrientes necesarios para mantener vivas las células",
+      "O₂, CO₂, nutrientes, desechos, iones, temperatura, pH, volumen, presión: no un valor fijo sino un rango de valores; deben permanecer relativamente inalterados"
+     ],
+     [
+      "Estado estable fisiológico",
+      "equilibrio entre las demandas del organismo y la respuesta a esas demandas",
+      "—"
+     ],
+     [
+      "Retroalimentación negativa",
+      "revierte el estímulo original y devuelve el factor a su valor previo",
+      "la más habitual: glucemia, presión arterial, gases sanguíneos, regulación endocrina"
+     ],
+     [
+      "Retroalimentación positiva",
+      "potencia el estímulo original",
+      "mucho menos frecuente; puede provocar «círculos viciosos»; útil en la coagulación sanguínea y la inducción del parto"
+     ]
+    ]
+   },
+   {
+    "titre": "Agua corporal y compartimentos",
+    "colonnes": [
+     "Compartimento",
+     "Proporción",
+     "Límite / composición"
+    ],
+    "lignes": [
+     [
+      "Agua corporal total",
+      "60 % del peso corporal (varía con la edad y la grasa: más grasa, menos agua)",
+      "recién nacido: 70-80 %; más de 1 año: 60-70 %; anciano: <50 %"
+     ],
+     [
+      "Líquido intracelular (LIC)",
+      "2/3 del agua corporal",
+      "separado del LEC por la membrana celular"
+     ],
+     [
+      "Líquido extracelular (LEC)",
+      "1/3 del agua corporal",
+      "= medio interno"
+     ],
+     [
+      "Líquido intersticial",
+      "3/4 del LEC",
+      "separado del plasma por la pared capilar (endotelio, permeable a iones y moléculas pequeñas)"
+     ],
+     [
+      "Plasma",
+      "1/4 del LEC",
+      "única diferencia con el intersticial: más proteínas (ej. albúmina)"
+     ],
+     [
+      "Líquido transcelular",
+      "parte del LEC",
+      "LCR y líquidos digestivo, intraocular, peritoneal, pericárdico, pleural y articular"
+     ]
+    ],
+    "note": "El LEC se transporta en 2 etapas: 1) la sangre por los vasos; 2) el líquido entre capilares y espacios intercelulares (mezcla por difusión)."
+   },
+   {
+    "titre": "Iones y osmolalidad: LEC vs LIC",
+    "colonnes": [
+     "Parámetro",
+     "LEC (fuera)",
+     "LIC (dentro)"
+    ],
+    "lignes": [
+     [
+      "Iones que predominan",
+      "Na⁺; además Cl⁻ (103), HCO₃⁻ (28) y Ca²⁺ (1,2)",
+      "K⁺; además las proteínas (40)"
+     ],
+     [
+      "«¡Recuerda!» del curso",
+      "Na⁺, Cl⁻ y HCO₃⁻",
+      "K⁺"
+     ],
+     [
+      "Ion que determina la presión osmótica (osmolalidad)",
+      "Na⁺ (con sus aniones acompañantes)",
+      "K⁺"
+     ],
+     [
+      "Osmolaridad (tabla)",
+      "290",
+      "290"
+     ]
+    ],
+    "note": "Composición iónica constante para que se produzca el potencial de membrana; volumen celular constante porque si no aparecen daños celulares o incluso la muerte celular."
+   },
+   {
+    "titre": "Movimiento del agua: presiones y ósmosis",
+    "colonnes": [
+     "Concepto",
+     "Definición",
+     "Detalle"
+    ],
+    "lignes": [
+     [
+      "Presión hidrostática",
+      "fuerza que ejerce un líquido sobre las paredes del recipiente en el que se encuentra",
+      "en la pared capilar saca el líquido al intersticio (deriva del bombeo del corazón)"
+     ],
+     [
+      "Ósmosis",
+      "flujo neto de agua a través de una membrana semipermeable (permeable al agua, no al soluto), de donde hay menos solutos a donde hay más",
+      "«el agua va al sitio que tiene más solutos»"
+     ],
+     [
+      "Presión osmótica (π)",
+      "presión necesaria para detener el flujo de agua a través de una membrana semipermeable (la ósmosis)",
+      "—"
+     ],
+     [
+      "Presión oncótica (coloidosmótica)",
+      "presión osmótica que ejercen las proteínas plasmáticas (actúa a través de la pared capilar)",
+      "en la pared capilar retiene el líquido: lo atrae y evita su salida"
+     ],
+     [
+      "Osmolaridad",
+      "depende del número de partículas",
+      "normal: 280-295 mOsm/L (la tabla da 290 en LEC y LIC)"
+     ],
+     [
+      "Flujo neto de agua LIC ↔ LEC",
+      "normalmente nulo",
+      "prácticamente no hay gradientes de presión hidrostática y hay equilibrio osmótico"
+     ]
+    ],
+    "note": "Las 2 fuerzas que mueven el agua entre compartimentos: la presión hidrostática y la osmótica."
+   },
+   {
+    "titre": "Tonicidad e infusiones IV de NaCl",
+    "colonnes": [
+     "Solución",
+     "Solutos respecto al interior celular",
+     "Ejemplo",
+     "Infusión IV: agua y LIC"
+    ],
+    "lignes": [
+     [
+      "Isotónica",
+      "equivalente (flujo neto de agua nulo)",
+      "NaCl 0,9 %",
+      "el LEC aumenta en el volumen administrado; el LIC no cambia (no hay desplazamiento de líquido)"
+     ],
+     [
+      "Hipotónica",
+      "menor",
+      "NaCl 0,45 %",
+      "agua del LEC al LIC: el volumen del LIC aumenta (al final, igual osmolalidad en ambos)"
+     ],
+     [
+      "Hipertónica",
+      "mayor",
+      "NaCl 1,3 %",
+      "agua del LIC al LEC: el volumen del LIC disminuye (al final, igual osmolalidad en ambos)"
+     ]
+    ],
+    "note": "LEC con concentración alta (falta de agua o exceso de solutos): el riñón retiene más agua y excreta una orina concentrada."
+   },
+   {
+    "titre": "Potencial de membrana",
+    "colonnes": [
+     "Concepto",
+     "Dato"
+    ],
+    "lignes": [
+     [
+      "Potencial de difusión",
+      "lo genera una diferencia de concentración iónica entre los dos lados de la membrana (→ potencial de membrana); depende de la polaridad de la carga eléctrica, la permeabilidad de la membrana y la concentración iónica dentro y fuera"
+     ],
+     [
+      "Predominio de cargas negativas dentro",
+      "dentro hay menos cargas positivas que fuera y la mayoría de las proteínas intracelulares son negativas"
+     ],
+     [
+      "Potencial de membrana (intracelular respecto al extracelular)",
+      "−70 mV: el interior es negativo respecto al exterior (membrana «polarizada»)"
+     ],
+     [
+      "Potencial de reposo",
+      "membrana muy permeable al K⁺, que sale por canales; poco al Na⁺, que entra más despacio"
+     ],
+     [
+      "Bomba Na⁺/K⁺-ATPasa",
+      "mantiene el voltaje de membrana negativo: extrae 3 Na⁺ e introduce 2 K⁺ (mecanismo dependiente de ATP)"
+     ],
+     [
+      "Despolarización",
+      "más cargas positivas dentro: potencial menos negativo"
+     ],
+     [
+      "Hiperpolarización",
+      "menos cargas positivas dentro: potencial más negativo"
+     ]
+    ]
+   },
+   {
+    "titre": "Equilibrio ácido-base",
+    "colonnes": [
+     "Concepto",
+     "Dato"
+    ],
+    "lignes": [
+     [
+      "Ácido",
+      "donador de protones: libera H⁺ en agua (ej. HCl)"
+     ],
+     [
+      "Base",
+      "receptor de protones (ej. KOH, NaOH)"
+     ],
+     [
+      "Origen de los H⁺",
+      "la dieta (proteínas y grasas) y el metabolismo (CO₂, ácido láctico, cetoácidos)"
+     ],
+     [
+      "Salida de los H⁺",
+      "por la orina (H⁺) y los pulmones (CO₂)"
+     ],
+     [
+      "pH normal",
+      "medio extracelular: 7,4; sangre: 7,4 ± 0,04 (ligeramente alcalina)"
+     ],
+     [
+      "Acidosis",
+      "↑H⁺ o ↓HCO₃⁻, con hiperpotasemia"
+     ],
+     [
+      "Alcalosis",
+      "hipopotasemia"
+     ],
+     [
+      "Regulación del pH",
+      "2 etapas: 1) los H⁺ se amortiguan o neutralizan; 2) se eliminan. Sistemas más conocidos: respiratorio y renal; otros: los tampones (proteínas como la hemoglobina, bicarbonato)"
+     ],
+     [
+      "Pulmones",
+      "controlan el volumen corriente y la frecuencia respiratoria"
+     ],
+     [
+      "Riñones",
+      "controlan la cantidad de HCO₃⁻ que se excreta o se reabsorbe"
+     ],
+     [
+      "Tampón bicarbonato",
+      "el HCO₃⁻ capta H⁺ y forma ácido carbónico (H₂CO₃): el pH aumenta"
+     ]
+    ]
+   }
+  ],
+  "cartes": [
+   "dent-ana1-1.2-002",
+   "dent-ana1-1.2-005",
+   "dent-ana1-1.2-006",
+   "dent-ana1-1.2-007",
+   "dent-ana1-1.2-008",
+   "dent-ana1-1.2-009",
+   "dent-ana1-1.2-014",
+   "dent-ana1-1.2-016",
+   "dent-ana1-1.2-018",
+   "dent-ana1-1.2-019",
+   "dent-ana1-1.2-020",
+   "dent-ana1-1.2-023",
+   "dent-ana1-1.2-027",
+   "dent-ana1-1.2-028",
+   "dent-ana1-1.2-030",
+   "dent-ana1-1.2-031",
+   "dent-ana1-1.2-032",
+   "dent-ana1-1.2-034",
+   "dent-ana1-1.2-036",
+   "dent-ana1-1.2-037",
+   "dent-ana1-1.2-038",
+   "dent-ana1-1.2-040",
+   "dent-ana1-1.2-041",
+   "dent-ana1-1.2-042",
+   "dent-ana1-1.2-043",
+   "dent-ana1-1.2-044",
+   "dent-ana1-1.2-045",
+   "dent-ana1-1.2-047",
+   "dent-ana1-1.2-048",
+   "dent-ana1-1.2-050",
+   "dent-ana1-1.2-051",
+   "dent-ana1-1.2-052",
+   "dent-ana1-1.2-053",
+   "dent-ana1-1.2-054",
+   "dent-ana1-1.2-056",
+   "dent-ana1-1.2-058",
+   "dent-ana1-1.2-061",
+   "dent-ana1-1.2-064",
+   "dent-ana1-1.2-065",
+   "dent-ana1-1.2-067",
+   "dent-ana1-1.2-070"
+  ]
+ },
+ {
+  "tema": "2.1",
+  "nom": "Fisiología de la sangre",
+  "tableaux": [
+   {
+    "titre": "La sangre: generalidades",
+    "colonnes": [
+     "Concepto",
+     "Dato"
+    ],
+    "lignes": [
+     [
+      "Hematología",
+      "estudia la sangre, los tejidos que la forman y sus trastornos"
+     ],
+     [
+      "Sistema cardiovascular",
+      "corazón, sangre y vasos; transporta sustancias de unas células a otras"
+     ],
+     [
+      "Sangre",
+      "tejido conjuntivo «especial» porque es líquido. Funciones: transporte (O₂, CO₂, nutrientes, hormonas), regulación (pH y temperatura) y protección (coagulación y glóbulos blancos)"
+     ],
+     [
+      "Sangre centrifugada",
+      "plasma ~55 % (arriba); elementos formes ~45 % (al fondo), de los que el 99 % son glóbulos rojos; capa leucoplaquetaria: glóbulos blancos y plaquetas (<1 %), entre los rojos y el plasma"
+     ],
+     [
+      "Proteínas plasmáticas (sobre todo del hígado)",
+      "albúmina (la más pequeña y numerosa): presión oncótica y transporte; globulinas: transporte y anticuerpos (inmunoglobulinas); fibrinógeno: coagulación"
+     ],
+     [
+      "Suero",
+      "líquido que queda tras la coagulación: plasma sin las proteínas de la coagulación (sobre todo fibrinógeno). Suero: tubo seco, sin aditivos; plasma: tubo con anticoagulante"
+     ],
+     [
+      "Hematopoyesis",
+      "formación de los elementos formes (eritropoyesis, leucopoyesis y trombopoyesis) en la médula ósea roja: hueso esponjoso del esqueleto axial, las cinturas y las epífisis proximales del húmero y el fémur"
+     ]
+    ]
+   },
+   {
+    "titre": "Elementos formes",
+    "colonnes": [
+     "Elemento",
+     "Recuento normal (/µL)",
+     "Morfología",
+     "Vida media",
+     "Función"
+    ],
+    "lignes": [
+     [
+      "Eritrocito (glóbulo rojo)",
+      "5,4 millones (hombre); 4,8 millones (mujer)",
+      "disco bicóncavo de ~8 µm (figura: 7,5 µm de diámetro, 2 µm de grosor); sin núcleo ni orgánulos: no puede reproducirse y su metabolismo es limitado",
+      "~120 días",
+      "lleva O₂ de los pulmones a los tejidos (hemoglobina); transporta CO₂; regula el pH de la sangre (la Hb es un tampón y producen bicarbonato)"
+     ],
+     [
+      "Leucocitos (glóbulos blancos)",
+      "5.000-10.000",
+      "ver tabla de leucocitos",
+      "ver tabla de leucocitos",
+      "ver tabla de leucocitos"
+     ],
+     [
+      "Plaqueta (trombocito)",
+      "150.000-400.000",
+      "fragmento celular en disco, de 2-4 µm, sin núcleo",
+      "5-9 días (se eliminan en el bazo y el hígado)",
+      "forma el tapón plaquetario cuando se lesiona un vaso; su formación depende de la trombopoyetina"
+     ]
+    ],
+    "note": "Ventajas del disco bicóncavo: máxima área en relación con el volumen y gran superficie de difusión para el gas; deformabilidad para pasar por los capilares."
+   },
+   {
+    "titre": "Origen de las células de la sangre",
+    "colonnes": [
+     "Célula de origen",
+     "Da lugar a"
+    ],
+    "lignes": [
+     [
+      "Célula madre pluripotencial",
+      "células madre mieloides y linfoides"
+     ],
+     [
+      "Célula madre mieloide",
+      "eritrocitos, plaquetas, neutrófilos, eosinófilos, basófilos y monocitos; en los tejidos, el mastocito"
+     ],
+     [
+      "Célula madre linfoide",
+      "linfocitos B, T (y NK): empiezan en la médula ósea roja y terminan en los tejidos linfáticos"
+     ],
+     [
+      "Megacarioblasto → megacariocito",
+      "el megacariocito, una célula gigante, se fragmenta en la médula en 2.000-3.000 trozos: cada uno es una plaqueta"
+     ],
+     [
+      "Monocito",
+      "macrófago (en los tejidos); también osteoclastos y células dendríticas"
+     ],
+     [
+      "Linfocito B",
+      "plasmocito (célula plasmática)"
+     ]
+    ],
+    "note": "Las 3 células de los tejidos que salen de células de la sangre: macrófago (del monocito), plasmocito (del linfocito B) y mastocito (de la célula madre mieloide)."
+   },
+   {
+    "titre": "Eritrocito: hemoglobina, hierro y recambio",
+    "colonnes": [
+     "Concepto",
+     "Dato"
+    ],
+    "lignes": [
+     [
+      "Hemoglobina",
+      "4 globinas (2 α y 2 β), cada una con un grupo hemo con Fe²⁺ que une 1 O₂: hasta 4 O₂ por Hb; 280 millones de Hb por eritrocito"
+     ],
+     [
+      "Oxihemoglobina",
+      "Hb + O₂ (unión laxa y reversible, con el hierro en Fe²⁺)"
+     ],
+     [
+      "Carbaminohemoglobina",
+      "Hb + CO₂"
+     ],
+     [
+      "Metahemoglobina",
+      "Hb con el hierro en Fe³⁺ (el eritrocito gasta energía en evitarla)"
+     ],
+     [
+      "Hierro absorbido",
+      "vuelve a Fe³⁺ y viaja por el plasma unido a la transferrina; se almacena como ferritina o hemosiderina, sobre todo en el hígado"
+     ],
+     [
+      "Eritropoyesis",
+      "formación de eritrocitos, en la médula ósea; necesita B12, ácido fólico y hierro"
+     ],
+     [
+      "Eritropoyetina (EPO)",
+      "la liberan los riñones ante la hipoxia (falta de O₂); en la médula ósea acelera la división y la maduración de los precursores: más glóbulos rojos, más O₂ a los tejidos"
+     ],
+     [
+      "Eritrocatéresis (hemólisis)",
+      "destrucción de los viejos, en el bazo: al envejecer cambian sus proteínas de membrana y los macrófagos los reconocen y fagocitan; 80-90 % fuera de los vasos (hemólisis extravascular), el resto dentro (intravascular)"
+     ],
+     [
+      "Eritrocito viejo fagocitado",
+      "los macrófagos (bazo e hígado) separan hemo y globina; globina → aminoácidos reutilizables; hierro → transferrina → médula ósea, para nueva hemoglobina"
+     ]
+    ],
+    "note": "Si eritropoyesis y eritrocatéresis no se equilibran: anemia o policitemia."
+   },
+   {
+    "titre": "Hematocrito («muy importante»: porcentaje de glóbulos rojos de la sangre), anemia y policitemia",
+    "colonnes": [
+     "Estado",
+     "Definición / causas",
+     "Hematocrito"
+    ],
+    "lignes": [
+     [
+      "Normal",
+      "—",
+      "45 %"
+     ],
+     [
+      "Anemia",
+      "la sangre no lleva O₂ suficiente a las células. Causas: ↓ eritrocitos; ↓ B12 (anemia perniciosa); ↓ hierro (anemia ferropénica)",
+      "<40 % (figura: 30 %)"
+     ],
+     [
+      "Sin vitamina B12 o ácido fólico",
+      "se forman menos eritrocitos, y más grandes (macrocitos) y frágiles: el ácido fólico es necesario para sintetizar ADN",
+      "—"
+     ],
+     [
+      "Policitemia",
+      "↑ eritrocitos (fisiológica en la altitud)",
+      ">50 % (figura: 70 %)"
+     ],
+     [
+      "Deshidratación",
+      "—",
+      "figura: 70 %"
+     ]
+    ]
+   },
+   {
+    "titre": "Leucocitos",
+    "colonnes": [
+     "Leucocito",
+     "% (recuento diferencial)",
+     "Morfología",
+     "Vida / localización",
+     "Función"
+    ],
+    "lignes": [
+     [
+      "Neutrófilo (granulocito)",
+      "50-70 % (el más abundante)",
+      "10-15 µm; núcleo con 2-5 lóbulos unidos por cromatina; gránulos finos",
+      "4-8 h en sangre, en 2 compartimentos: circulante y marginal (pegado a la pared de los vasos)",
+      "fagocita: el primero en responder a la invasión bacteriana; destruye con lisozima, defensinas y oxidantes fuertes (anión superóxido, peróxido de hidrógeno, hipoclorito)"
+     ],
+     [
+      "Eosinófilo (granulocito)",
+      "1-4 % (otra diapositiva: 2-3 %)",
+      "núcleo con 2 lóbulos; grandes gránulos rojo-anaranjados (eosina) con peroxidasa",
+      "casi todos están en los tejidos",
+      "libera sustancias (fagocita poco: libera sus gránulos); combate la inflamación (neutraliza la histamina); destruye, liberando enzimas, parásitos demasiado grandes para fagocitarlos. Su aumento: alergia o parásitos"
+     ],
+     [
+      "Basófilo (granulocito)",
+      "0-1 % (otra diapositiva: 0,5-1 %): el menos abundante",
+      "el granulocito más pequeño (8-10 µm); gránulos azul-morados con heparina e histamina (y serotonina, bradicinina)",
+      "—",
+      "libera sustancias: activado por complejos antígeno-anticuerpo, libera heparina, histamina y serotonina → ↑ permeabilidad capilar, vasodilatación y atracción de eosinófilos. Mastocitos: los «basófilos de los tejidos»"
+     ],
+     [
+      "Monocito (agranulocito)",
+      "2-10 % (otra diapositiva: 3-7 %)",
+      "grande (10-18 µm); núcleo en riñón o herradura",
+      "10-20 h en sangre; en los tejidos se convierte en macrófago (en 2-3 h), que vive hasta 3 meses",
+      "fagocita (monocito/macrófago)"
+     ],
+     [
+      "Linfocito (agranulocito: T, B y NK)",
+      "20-40 %",
+      "ver tabla de linfocitos",
+      "ver tabla de linfocitos",
+      "anticuerpos e inmunidad celular"
+     ]
+    ],
+    "note": "Orden: neutrófilos > linfocitos > monocitos > eosinófilos > basófilos (otras diapositivas dan cifras algo distintas; el orden no cambia)."
+   },
+   {
+    "titre": "Migración, macrófagos e inmunidad",
+    "colonnes": [
+     "Concepto",
+     "Detalle"
+    ],
+    "lignes": [
+     [
+      "Diapédesis",
+      "salida de los leucocitos de los capilares, entre las células endoteliales, hacia la infección (rodamiento → adhesión → paso)"
+     ],
+     [
+      "Quimiotaxis",
+      "atracción por señales químicas"
+     ],
+     [
+      "Macrófagos según el tejido",
+      "histiocitos (tejido conectivo), células de Kupffer (hígado), macrófagos alveolares (pulmón), microglía (sistema nervioso)"
+     ],
+     [
+      "Sistema monocito/macrófago",
+      "además de fagocitar, participa en la fiebre y la inflamación, en la inmunidad celular y en la cicatrización"
+     ],
+     [
+      "Inmunidad innata (no específica)",
+      "macrófagos, neutrófilos y células NK"
+     ],
+     [
+      "Inmunidad adaptativa (específica)",
+      "linfocitos T y B"
+     ]
+    ]
+   },
+   {
+    "titre": "Linfocitos e inmunoglobulinas",
+    "colonnes": [
+     "Tipo",
+     "Característica",
+     "Función"
+    ],
+    "lignes": [
+     [
+      "Linfocito B",
+      "madura en la médula ósea; igual al T al microscopio (se distinguen por sus antígenos)",
+      "se convierte en célula plasmática, que produce anticuerpos (inmunoglobulinas); los T colaboradores lo estimulan con interleucinas"
+     ],
+     [
+      "Linfocito T",
+      "madura en el timo; 60-65 % de los linfocitos",
+      "inmunidad celular; esencial frente a bacterias intracelulares y virus (también tejidos extraños y tumores)"
+     ],
+     [
+      "T citotóxico",
+      "—",
+      "mata a sus dianas"
+     ],
+     [
+      "T colaborador (helper)",
+      "—",
+      "estimula (a los B, con interleucinas)"
+     ],
+     [
+      "T supresor",
+      "—",
+      "frena la respuesta"
+     ],
+     [
+      "NK",
+      "—",
+      "destruye células infectadas por virus o tumorales"
+     ],
+     [
+      "IgM",
+      "5 unidades, cadena J",
+      "la de la respuesta primaria"
+     ],
+     [
+      "IgG",
+      "la más común en la sangre",
+      "la de la respuesta secundaria; atraviesa la placenta"
+     ],
+     [
+      "IgA",
+      "—",
+      "mucosas y leche materna"
+     ],
+     [
+      "IgD",
+      "—",
+      "receptor de antígeno en los linfocitos B"
+     ],
+     [
+      "IgE",
+      "—",
+      "alergias: hace que mastocitos y basófilos liberen histamina"
+     ]
+    ],
+    "note": "5 tipos de inmunoglobulinas (IgM, IgG, IgD, IgA e IgE), producidas por las células plasmáticas (linfocitos B)."
+   }
+  ],
+  "cartes": [
+   "dent-ana1-2.1-001",
+   "dent-ana1-2.1-002",
+   "dent-ana1-2.1-004",
+   "dent-ana1-2.1-006",
+   "dent-ana1-2.1-007",
+   "dent-ana1-2.1-008",
+   "dent-ana1-2.1-011",
+   "dent-ana1-2.1-012",
+   "dent-ana1-2.1-013",
+   "dent-ana1-2.1-014",
+   "dent-ana1-2.1-062",
+   "dent-ana1-2.1-017",
+   "dent-ana1-2.1-063",
+   "dent-ana1-2.1-018",
+   "dent-ana1-2.1-019",
+   "dent-ana1-2.1-022",
+   "dent-ana1-2.1-023",
+   "dent-ana1-2.1-024",
+   "dent-ana1-2.1-025",
+   "dent-ana1-2.1-026",
+   "dent-ana1-2.1-029",
+   "dent-ana1-2.1-031",
+   "dent-ana1-2.1-032",
+   "dent-ana1-2.1-034",
+   "dent-ana1-2.1-035",
+   "dent-ana1-2.1-036",
+   "dent-ana1-2.1-037",
+   "dent-ana1-2.1-039",
+   "dent-ana1-2.1-040",
+   "dent-ana1-2.1-041",
+   "dent-ana1-2.1-042",
+   "dent-ana1-2.1-043",
+   "dent-ana1-2.1-044",
+   "dent-ana1-2.1-045",
+   "dent-ana1-2.1-046",
+   "dent-ana1-2.1-047",
+   "dent-ana1-2.1-048",
+   "dent-ana1-2.1-049",
+   "dent-ana1-2.1-050",
+   "dent-ana1-2.1-051",
+   "dent-ana1-2.1-052",
+   "dent-ana1-2.1-053",
+   "dent-ana1-2.1-058",
+   "dent-ana1-2.1-059"
+  ]
+ },
+ {
+  "tema": "2.2",
+  "nom": "Hemostasia y coagulación",
+  "tableaux": [
+   {
+    "titre": "Hemostasia: los 3 mecanismos (en orden) y después",
+    "colonnes": [
+     "Fase",
+     "Qué ocurre",
+     "Detalle"
+    ],
+    "lignes": [
+     [
+      "1) Vasoespasmo",
+      "el músculo liso de la pared se contrae de inmediato",
+      "—"
+     ],
+     [
+      "2) Tapón plaquetario (trombo blanco)",
+      "etapa A: adhesión; etapa B: secreción y agregación (ver tabla del tapón)",
+      "aún permeable (espacios entre plaquetas): defensa inicial antes de la coagulación; en ocasiones, si el orificio es suficientemente pequeño, detiene por completo el sangrado"
+     ],
+     [
+      "3) Coágulo de fibrina (coagulación)",
+      "la sangre, normalmente líquida, se vuelve más espesa, como un gel",
+      "coágulo: elementos formes atrapados en una red de fibras proteicas insolubles (fibrina)"
+     ],
+     [
+      "Retracción del coágulo (antes de que lo elimine la plasmina)",
+      "las plaquetas tiran de las fibras, que se contraen gradualmente",
+      "el coágulo acerca los bordes (↓ riesgo de nuevo daño)"
+     ],
+     [
+      "Reparación del vaso",
+      "fibroblastos (tejido conectivo) y nuevas células endoteliales (capa interna)",
+      "—"
+     ]
+    ],
+    "note": "Hemostasia (≠ homeostasia): secuencia de respuestas que detienen el sangrado al lesionarse los vasos; rápida, localizada en la zona lesionada y regulada «cuidadosamente». Mecanismos muy rápidos; varias veces al día."
+   },
+   {
+    "titre": "Tapón plaquetario: etapas y factores",
+    "colonnes": [
+     "Elemento",
+     "Qué es / qué hace",
+     "Detalle"
+    ],
+    "lignes": [
+     [
+      "Etapa A: adhesión plaquetaria",
+      "adhesión al subendotelio, sobre todo al colágeno (requiere vWF, glicoproteínas de membrana y membrana basal)",
+      "las plaquetas pasan de discoides a esféricas, con espículas (pseudópodos); ~2-3 s"
+     ],
+     [
+      "Etapa B: secreción y agregación",
+      "agregación: unión de las plaquetas entre sí; requiere ADP, TXA2 y Ca²⁺, liberados de sus gránulos (densos y α) en la activación o secreción plaquetaria",
+      "figura: también serotonina"
+     ],
+     [
+      "Factor de von Willebrand (vWF)",
+      "glucoproteína que se fija al subendotelio y a las plaquetas",
+      "facilita la adhesión de las plaquetas entre sí y al subendotelio"
+     ],
+     [
+      "Proagregantes",
+      "factor de von Willebrand, colágeno, TXA2 y ADP",
+      "—"
+     ],
+     [
+      "Antiagregantes",
+      "óxido nítrico (NO) y prostaciclina (PGI2)",
+      "en el endotelio normal no hay agregación"
+     ]
+    ]
+   },
+   {
+    "titre": "Coagulación: vía extrínseca vs intrínseca",
+    "colonnes": [
+     "Aspecto",
+     "Vía extrínseca",
+     "Vía intrínseca"
+    ],
+    "lignes": [
+     [
+      "Qué la inicia",
+      "un traumatismo tisular: el daño celular libera desde fuera (extrínseco) el factor tisular",
+      "el contacto directo con la sangre y su contenido (intrínseco): endotelio lesionado o rugoso → la sangre toca el colágeno"
+     ],
+     [
+      "Velocidad",
+      "gran velocidad: segundos",
+      "más compleja y más lenta: minutos"
+     ],
+     [
+      "Activación de la protrombinasa",
+      "el factor tisular, con el Ca²⁺ y otros factores",
+      "las plaquetas, activadas por la lesión endotelial, liberan fosfolípidos que activan factores (→ protrombinasa)"
+     ],
+     [
+      "Retroalimentación",
+      "—",
+      "protrombinasa y trombina: retroalimentación positiva → más plaquetas activadas"
+     ]
+    ],
+    "note": "Factores de la coagulación: van activándose unos a otros; la mayoría se identifican con números romanos, suelen ser proteicos y se sintetizan en el hígado; el calcio también es un factor."
+   },
+   {
+    "titre": "Cascada de la coagulación (4 pasos)",
+    "colonnes": [
+     "Paso",
+     "Qué ocurre"
+    ],
+    "lignes": [
+     [
+      "1",
+      "se forma la protrombinasa"
+     ],
+     [
+      "2",
+      "la protrombinasa convierte la protrombina (hígado, vitamina K) en trombina"
+     ],
+     [
+      "3",
+      "la trombina convierte el fibrinógeno soluble en fibrina insoluble"
+     ],
+     [
+      "4",
+      "la fibrina forma las fibras del coágulo"
+     ]
+    ]
+   },
+   {
+    "titre": "Factores I a IV (tabla del curso)",
+    "colonnes": [
+     "Factor",
+     "Nombre",
+     "Origen"
+    ],
+    "lignes": [
+     [
+      "I",
+      "fibrinógeno",
+      "hígado"
+     ],
+     [
+      "II",
+      "protrombina",
+      "hígado"
+     ],
+     [
+      "III",
+      "factor tisular o tromboplastina",
+      "tejidos dañados y plaquetas activadas"
+     ],
+     [
+      "IV",
+      "iones de calcio",
+      "dieta, huesos y plaquetas"
+     ]
+    ]
+   },
+   {
+    "titre": "Fibrinólisis, trombosis y embolia",
+    "colonnes": [
+     "Concepto",
+     "Definición",
+     "Detalle"
+    ],
+    "lignes": [
+     [
+      "Fibrinólisis",
+      "proceso que evita la formación inapropiada de coágulos",
+      "se basa en la plasmina, una proteína que disuelve los coágulos al degradar las fibras de fibrina"
+     ],
+     [
+      "Plasminógeno → plasmina",
+      "se convierte al unirse a la fibrina, con activadores del plasminógeno (PA, proteasas del endotelio)",
+      "PA muy bajos normalmente; aumentan con la trombina, el estrés, la oclusión venosa o la vasopresina"
+     ],
+     [
+      "Trombosis",
+      "coagulación dentro de un vaso no dañado",
+      "el trombo puede disolverse o desprenderse y ser arrastrado por la sangre"
+     ],
+     [
+      "Émbolo",
+      "un coágulo, una burbuja de aire o una gota de grasa de un vaso dañado, arrastrado por la sangre",
+      "cerebro → accidente cerebrovascular (diapositiva: «cardiovascular»); riñón → insuficiencia renal; corazón → infarto de miocardio"
+     ]
+    ],
+    "note": "Alteraciones de la coagulación → hemorragias o trombos."
+   }
+  ],
+  "cartes": [
+   "dent-ana1-2.2-001",
+   "dent-ana1-2.2-002",
+   "dent-ana1-2.2-003",
+   "dent-ana1-2.2-004",
+   "dent-ana1-2.2-005",
+   "dent-ana1-2.2-007",
+   "dent-ana1-2.2-008",
+   "dent-ana1-2.2-009",
+   "dent-ana1-2.2-010",
+   "dent-ana1-2.2-011",
+   "dent-ana1-2.2-012",
+   "dent-ana1-2.2-013",
+   "dent-ana1-2.2-014",
+   "dent-ana1-2.2-016",
+   "dent-ana1-2.2-020",
+   "dent-ana1-2.2-021",
+   "dent-ana1-2.2-022",
+   "dent-ana1-2.2-024",
+   "dent-ana1-2.2-025"
+  ]
+ },
+ {
+  "tema": "2.3",
+  "nom": "Grupos sanguíneos",
+  "tableaux": [
+   {
+    "titre": "Antígenos, anticuerpos y transfusión",
+    "colonnes": [
+     "Concepto",
+     "Definición / dato"
+    ],
+    "lignes": [
+     [
+      "Antígeno",
+      "cualquier sustancia capaz de desencadenar una respuesta inmune"
+     ],
+     [
+      "Aglutinógenos",
+      "los antígenos de superficie de los glóbulos rojos: determinados genéticamente, de glucolípidos y glucoproteínas"
+     ],
+     [
+      "Aglutininas",
+      "los anticuerpos del plasma (anticuerpo = aglutinina): reaccionan contra los antígenos A o B si se ponen en contacto; anti-A con el antígeno A, anti-B con el B"
+     ],
+     [
+      "Regla ABO",
+      "anticuerpos solo contra los antígenos que faltan en sus glóbulos rojos (tipo A: no anti-A, sí anti-B); si los tuviera contra los suyos: aglutinación → hemólisis (estallido celular) de sus propios glóbulos rojos"
+     ],
+     [
+      "Compatibilidad (tipo A que recibe A)",
+      "sin problema: los anticuerpos del receptor (anti-B) no se combinan con los antígenos del donante (A); antígeno y anticuerpo no encajan, no hay aglutinación"
+     ],
+     [
+      "Análisis del grupo (figura, 4 individuos)",
+      "se incuba la sangre con anticuerpos anti-A o anti-B; aglutina si tiene el antígeno de superficie correspondiente"
+     ],
+     [
+      "Transfusión",
+      "transferencia de sangre entera o de componentes sanguíneos (solo células o solo plasma) al torrente sanguíneo; posible pese a los distintos antígenos porque la sangre es el tejido más similar entre los seres humanos"
+     ],
+     [
+      "Conocer el grupo antes de transfundir («es muy importante»)",
+      "para evitar complicaciones graves por reacciones antígeno-anticuerpo: hay que valorar la compatibilidad; donantes y receptores deben ser compatibles"
+     ]
+    ]
+   },
+   {
+    "titre": "Sistema ABO",
+    "colonnes": [
+     "Grupo",
+     "Antígeno (glóbulos rojos) / aglutina con",
+     "Anticuerpos (plasma)",
+     "Dona a",
+     "Recibe de"
+    ],
+    "lignes": [
+     [
+      "A",
+      "A / solo con anti-A",
+      "anti-B",
+      "A y AB",
+      "A y O"
+     ],
+     [
+      "B",
+      "B / solo con anti-B",
+      "anti-A",
+      "B y AB",
+      "B y O"
+     ],
+     [
+      "AB",
+      "A y B / con ambos",
+      "ninguno",
+      "solo AB",
+      "todos (receptor universal)"
+     ],
+     [
+      "O",
+      "ninguno / con ninguno",
+      "anti-A y anti-B",
+      "cualquier tipo, pues no tiene antígenos: donante universal, «teóricamente»",
+      "solo O: sus anti-A y anti-B reaccionarían con los antígenos inyectados"
+     ]
+    ],
+    "note": "Ojo: antígenos en los glóbulos rojos; anticuerpos en el plasma."
+   },
+   {
+    "titre": "Factor Rh y combinaciones ABO-Rh (8 tipos)",
+    "colonnes": [
+     "Tipo",
+     "Antígeno / anticuerpos",
+     "Recibe de",
+     "Dona a"
+    ],
+    "lignes": [
+     [
+      "Rh+",
+      "antígeno Rh (figura: antígeno D); sin anti-Rh",
+      "Rh+ y Rh− (A+: de A+, A−, O+ y O−)",
+      "solo Rh+ (A+: a A+ y AB+)"
+     ],
+     [
+      "Rh−",
+      "ni antígeno ni, en circunstancias normales, anti-Rh",
+      "solo Rh− (A−: de A− y O−)",
+      "Rh+ y Rh− (A−: a A+, A−, AB+ y AB−)"
+     ],
+     [
+      "O− («cero negativo»)",
+      "—",
+      "solo O−",
+      "donante universal"
+     ],
+     [
+      "AB+",
+      "—",
+      "receptor universal",
+      "solo AB+"
+     ],
+     [
+      "O+ (ojo)",
+      "—",
+      "—",
+      "solo Rh+"
+     ],
+     [
+      "AB− (ojo)",
+      "—",
+      "solo Rh− (A−, B−, AB−, O−)",
+      "—"
+     ]
+    ],
+    "note": "Nombre: el antígeno Rh fue el primero que se descubrió en la sangre de Macacus Rhesus."
+   },
+   {
+    "titre": "Sensibilización Rh y eritroblastosis fetal",
+    "colonnes": [
+     "Situación",
+     "1.ª vez",
+     "Entre ambas",
+     "2.ª vez"
+    ],
+    "lignes": [
+     [
+      "Rh− que recibe sangre Rh+",
+      "1.ª transfusión: produce anticuerpos anti-Rh",
+      "los anti-Rh permanecen en la sangre (se sensibiliza; también por embarazo)",
+      "2.ª transfusión: esos anti-Rh provocan aglutinación y hemólisis de los glóbulos rojos donados"
+     ],
+     [
+      "Eritroblastosis fetal (madre Rh−, feto Rh+)",
+      "1.er embarazo: antígenos Rh+ del feto pasan a la madre Rh−",
+      "la madre tiene anticuerpos anti-Rh",
+      "2.º embarazo: esos anti-Rh pasan al segundo feto Rh+ (hemólisis)"
+     ]
+    ],
+    "note": "Eritroblastosis fetal: la enfermedad hemolítica del recién nacido, por incompatibilidad del Rh entre madre e hijo (figura: madre Rh− y feto Rh+)."
+   }
+  ],
+  "cartes": [
+   "dent-ana1-2.3-001",
+   "dent-ana1-2.3-003",
+   "dent-ana1-2.3-004",
+   "dent-ana1-2.3-005",
+   "dent-ana1-2.3-007",
+   "dent-ana1-2.3-008",
+   "dent-ana1-2.3-009",
+   "dent-ana1-2.3-010",
+   "dent-ana1-2.3-011",
+   "dent-ana1-2.3-012",
+   "dent-ana1-2.3-013",
+   "dent-ana1-2.3-014",
+   "dent-ana1-2.3-015",
+   "dent-ana1-2.3-016",
+   "dent-ana1-2.3-017",
+   "dent-ana1-2.3-018"
+  ]
+ },
+ {
+  "tema": "3.1",
+  "nom": "Histología y tejido epitelial",
+  "tableaux": [
+   {
+    "titre": "Los 4 tejidos básicos",
+    "colonnes": [
+     "Tejido",
+     "Definición del curso"
+    ],
+    "lignes": [
+     [
+      "Epitelial",
+      "cubre la superficie del organismo, reviste cavidades y conductos corporales y forma las glándulas"
+     ],
+     [
+      "Conjuntivo",
+      "protege y sustenta a los otros 3 tejidos básicos"
+     ],
+     [
+      "Muscular",
+      "células contráctiles responsables del movimiento"
+     ],
+     [
+      "Nervioso",
+      "recibe, transmite e integra información del medio externo e interno para controlar las actividades del organismo"
+     ]
+    ],
+    "note": "Tejido: conjunto organizado de células que funcionan de forma colectiva para realizar una función específica."
+   },
+   {
+    "titre": "Células epiteliales: características generales (4)",
+    "colonnes": [
+     "Característica",
+     "Detalle"
+    ],
+    "lignes": [
+     [
+      "Membrana basal",
+      "= lámina basal + reticular"
+     ],
+     [
+      "Adhesión",
+      "poca sustancia intercelular"
+     ],
+     [
+      "Polaridad morfológica y funcional",
+      "asimetría estructural y funcional de la mayoría de las células epiteliales; 3 superficies: apical (exterior o luz; secreción, absorción, movimiento), laterales (células vecinas), basal (membrana basal)"
+     ],
+     [
+      "Avasculares",
+      "los vasos rara vez atraviesan la membrana basal"
+     ]
+    ]
+   },
+   {
+    "titre": "Funciones de los epitelios",
+    "colonnes": [
+     "Función",
+     "Ejemplo del curso"
+    ],
+    "lignes": [
+     [
+      "Revestimiento y protección",
+      "epidermis"
+     ],
+     [
+      "Absorción",
+      "mucosa intestinal"
+     ],
+     [
+      "Secreción",
+      "glándulas"
+     ],
+     [
+      "Difusión gaseosa",
+      "alveolo"
+     ],
+     [
+      "Filtración de la luz",
+      "córnea, cristalino"
+     ],
+     [
+      "Recepción sensorial",
+      "mucosa olfatoria, tacto, gusto"
+     ]
+    ]
+   },
+   {
+    "titre": "Especializaciones de la superficie apical",
+    "colonnes": [
+     "Estructura",
+     "Qué es",
+     "Movilidad / función",
+     "Dónde"
+    ],
+    "lignes": [
+     [
+      "Cilios",
+      "extensiones tipo pelo de la superficie apical",
+      "el axonema (sistema de microtúbulos) les da motilidad; su batida reparte el material por el epitelio",
+      "vías respiratorias, tracto reproductor femenino"
+     ],
+     [
+      "Flagelo",
+      "—",
+      "—",
+      "espermatozoide"
+     ],
+     [
+      "Microvellosidades",
+      "proyecciones en dedo de la superficie apical de la mayoría de las células columnares",
+      "inmóviles; aumentan la absorción",
+      "casi todas: intestino delgado (borde en chapa), túbulo proximal renal"
+     ],
+     [
+      "Estereocilios",
+      "microvellosidades inusualmente largas e inmóviles",
+      "mecanosensoriales; en el epidídimo aumentan la absorción, son mayores y pueden ramificarse",
+      "sólo en epidídimo (tracto reproductor masculino) y oído interno"
+     ]
+    ]
+   },
+   {
+    "titre": "Uniones celulares y membrana basal",
+    "colonnes": [
+     "Unión / estructura",
+     "Localización",
+     "Estructura",
+     "Función"
+    ],
+    "lignes": [
+     [
+      "Ocluyentes, estrechas o herméticas",
+      "superficie lateral, justo bajo la superficie apical o luminal",
+      "—",
+      "sellan el espacio intercelular; mantienen la polaridad (proteínas basales o laterales no migran a la apical) y la adhesión"
+     ],
+     [
+      "Adherentes (de anclaje)",
+      "lateral, por lo general basales a las estrechas: cinturón continuo (desmosoma en cinturón)",
+      "en sus placas, actina de la red terminal; cadherina",
+      "unen los citoesqueletos en una fuerte red transcelular"
+     ],
+     [
+      "Desmosoma o mácula adherente (de anclaje)",
+      "lateral",
+      "2 densas placas unidas a filamentos intermedios (queratina) de 2 células vecinas",
+      "estables, no obstaculizan el flujo de sustancias; integridad ante tensión mecánica"
+     ],
+     [
+      "Gap o comunicantes",
+      "lateral",
+      "poros <2 nm (conexones de conexinas)",
+      "pasan iones positivos y moléculas pequeñas; acoplamiento eléctrico del músculo visceral y cardíaco → contracción síncrona"
+     ],
+     [
+      "Hemidesmosoma",
+      "dominio basal: membrana plasmática basal (solo en células unidas a lámina basal)",
+      "variante del desmosoma; en sus placas, citoqueratina; transmembrana: integrina",
+      "une el epitelio a la membrana basal"
+     ],
+     [
+      "Uniones focales",
+      "dominio basal",
+      "—",
+      "—"
+     ],
+     [
+      "Membrana basal",
+      "separa el epitelio de los tejidos de soporte",
+      "estructura no celular: colágeno tipo IV, proteoglicanos y laminina",
+      "barrera selectiva al paso de moléculas"
+     ]
+    ],
+    "note": "Lateral, de apical a basal: ocluyentes o estrechas → de anclaje (adherentes con actina; desmosomas con filamentos intermedios) → gap o comunicantes. Basal: hemidesmosomas y uniones focales."
+   },
+   {
+    "titre": "Clasificación de los epitelios",
+    "colonnes": [
+     "Criterio / forma",
+     "Detalle"
+    ],
+    "lignes": [
+     [
+      "Por función",
+      "revestimiento: lámina continua, de una o varias capas, que recubre superficies corporales; glandular: secreta moléculas y forma glándulas"
+     ],
+     [
+      "Tradicional (descriptiva)",
+      "nº de estratos y forma de las células más superficiales: simple (1 capa) o estratificado (≥2), plano, cúbico o cilíndrico; pseudoestratificado; de transición (urotelio)"
+     ],
+     [
+      "Escamoso o aplanado",
+      "ancho = profundidad > altura"
+     ],
+     [
+      "Cúbico o poligonal",
+      "ancho = profundidad = altura"
+     ],
+     [
+      "Columnar o cilíndrico",
+      "ancho = profundidad < altura"
+     ]
+    ]
+   },
+   {
+    "titre": "Epitelios simples (1 capa) y pseudoestratificado",
+    "colonnes": [
+     "Tipo",
+     "Células",
+     "Ejemplos del curso",
+     "Función"
+    ],
+    "lignes": [
+     [
+      "Simples en general",
+      "suelen ser aplanadas o cilíndricas; pueden tener microvellosidades o cilios",
+      "—",
+      "conectan compartimentos; difusión selectiva, absorción o secreción; pequeña protección física"
+     ],
+     [
+      "Simple plano o escamoso",
+      "aplanadas, irregulares (como escamas de pescado), en superficie continua (pavimentoso), sobre membrana basal; en el endotelio se reconocen por el núcleo, que sobresale a la luz",
+      "endotelios, mesotelios, alveolos, capa parietal del corpúsculo renal",
+      "resumen: transporte, secreción y facilita el movimiento de la víscera"
+     ],
+     [
+      "Simple cúbico",
+      "intermedias entre escamosas y cilíndricas; isodiamétricas; núcleo redondo central",
+      "pequeños conductos colectores renales, de glándulas salivales y del páncreas; superficie del ovario (su micrografía dice «mesotelio»); tiroides; plexos coroideos",
+      "suelen formar pequeños conductos y túbulos de absorción, secreción o excreción; resumen: revestimiento y secreción"
+     ],
+     [
+      "Simple cilíndrico",
+      "como las cúbicas pero más altas; núcleo alargado basal; microvellosidades o cilios",
+      "intestino delgado y grueso (muy absorbentes), estómago (muy secretor), vesícula biliar (absorbe agua, concentra la bilis), tracto reproductor femenino (cilios: óvulo → útero)",
+      "secreción y absorción; con cilios, mueven el moco (resumen: + protección, lubricación)"
+     ],
+     [
+      "Pseudoestratificado cilíndrico ciliado",
+      "todas tocan la membrana basal, pero no todas llegan a la superficie: parece tener >1 capa; núcleos a distintas alturas; las que llegan suelen estar ciliadas",
+      "epitelio respiratorio: columnares ciliadas (C) con caliciformes (G); tráquea: también basales y linfocitos",
+      "los cilios llevan el moco con partículas y detritus atrapados hacia la faringe"
+     ]
+    ]
+   },
+   {
+    "titre": "Epitelios estratificados (≥2 capas)",
+    "colonnes": [
+     "Tipo",
+     "Células / estratos",
+     "Ejemplos del curso",
+     "Función"
+    ],
+    "lignes": [
+     [
+      "Estratificados en general",
+      "polaridad en el crecimiento; basales cúbicas; se nombran por las superficiales",
+      "—",
+      "protección; no secretan ni absorben por su grosor (el resumen da secreción a algunos)"
+     ],
+     [
+      "Plano no queratinizado",
+      "basal (cúbicas, alta tasa mitótica), parabasal, intermedio (poligonales), superficial (escamosas, se desprenden)",
+      "boca, esófago, faringe, vagina, cérvix (resumen: laringe, canal anal)",
+      "—"
+     ],
+     [
+      "Plano queratinizado",
+      "basal, espinoso, granuloso, (lúcido) y córneo; las superficiales: planas, muertas, anucleadas y rellenas de queratina → capa superficial resistente no celular",
+      "la piel (epidermis)",
+      "barrera frente a la abrasión, la infección y la pérdida de agua"
+     ],
+     [
+      "Cúbico",
+      "2-3 capas; más fuerte que el simple; poco frecuente",
+      "conductos salivales y sudoríparos",
+      "—"
+     ],
+     [
+      "Cilíndrico",
+      "poco habitual",
+      "unión anorrectal y conductos de algunas glándulas (resumen: conjuntiva)",
+      "—"
+     ],
+     [
+      "De transición (urotelio)",
+      "intermedio entre estratificado cúbico y escamoso (ver tabla del urotelio)",
+      "tracto urinario: vejiga (resumen: también cálices renales y uréteres)",
+      "protege y permite la distensión"
+     ]
+    ],
+    "note": "La cavidad oral, habitualmente no queratinizada, puede queratinizarse cuando se expone a abrasión o desecación excesivas."
+   },
+   {
+    "titre": "Urotelio: vejiga vacía vs llena",
+    "colonnes": [
+     "Aspecto",
+     "Vejiga vacía",
+     "Vejiga llena"
+    ],
+    "lignes": [
+     [
+      "Capas aparentes",
+      "4-5",
+      "2-3"
+     ],
+     [
+      "Células basales",
+      "cúbicas",
+      "—"
+     ],
+     [
+      "Células intermedias",
+      "poligonales",
+      "extremadamente aplanadas"
+     ],
+     [
+      "Células superficiales",
+      "grandes y redondeadas (hasta 2 núcleos)",
+      "extremadamente aplanadas"
+     ]
+    ],
+    "note": "Superficiales: grandes, poco teñidas, membrana engrosada y más teñida (placas), núcleos grandes y redondos, algunas binucleadas. Intermedias y basales: varían con la distensión (tienden a aplanarse)."
+   },
+   {
+    "titre": "Glándulas exocrinas vs endocrinas",
+    "colonnes": [
+     "Aspecto",
+     "Exocrinas",
+     "Endocrinas"
+    ],
+    "lignes": [
+     [
+      "Adónde liberan el producto",
+      "sobre una superficie epitelial, en un conducto (contacto con el epitelio)",
+      "sin conductos: difunde directamente a la sangre"
+     ],
+     [
+      "Transporte (tabla)",
+      "por conductos",
+      "por la sangre"
+     ],
+     [
+      "Nº de células",
+      "unicelulares (caliciformes) o multicelulares",
+      "uni- o multicelulares"
+     ],
+     [
+      "Productos",
+      "enzimas, moco, mezclas con lípidos (sebo, bilis, leche)",
+      "hormonas: sustancia química de células epiteliales aisladas o glandulares, secretada a la sangre para influir específicamente sobre células diana"
+     ],
+     [
+      "Modo de secreción",
+      "merocrina, apocrina u holocrina",
+      "sólo merocrina"
+     ],
+     [
+      "Zonas",
+      "secretora (adenómero): células secretoras con membrana basal, en algunas con células contráctiles entre ambas; ductal (conducto excretor): saca la secreción de la glándula",
+      "—"
+     ]
+    ],
+    "note": "Glándula: célula o grupo de células especializadas en la secreción de moléculas. Paracrinas: a células contiguas, por difusión a través del conjuntivo."
+   },
+   {
+    "titre": "Glándulas exocrinas: estructura",
+    "colonnes": [
+     "Criterio / parte",
+     "Tipos / descripción",
+     "Ejemplos"
+    ],
+    "lignes": [
+     [
+      "Nº de células",
+      "unicelulares: la estructura más sencilla, células sueltas entre no secretoras; multicelulares: >1 célula, de complejidad variable",
+      "unicelulares: caliciformes"
+     ],
+     [
+      "Conducto",
+      "simple (no ramificado) o compuesta (ramificado)",
+      "compuestas (figura): tubular: glándulas duodenales del intestino delgado; alveolar: mamarias; tubuloalveolar: salivales"
+     ],
+     [
+      "Zona secretora",
+      "ramificada o no; tubular; acinar (esférica) o alveolar (luz más amplia); túbulo-acinar o mixta",
+      "—"
+     ],
+     [
+      "Cápsula y septos (compuesta)",
+      "cápsula: conjuntivo fibroso que rodea la glándula; septos: «láminas» de la cápsula que subdividen el parénquima en lóbulos y lobulillos (glándulas grandes)",
+      "—"
+     ],
+     [
+      "Parénquima y estroma (compuesta)",
+      "parénquima: células y conductos secretores; estroma: conjuntivo, vasos y fibras nerviosas",
+      "—"
+     ],
+     [
+      "Conductos de la compuesta (4)",
+      "interlobular, intralobular, interlobulillar e intralobulillar",
+      "—"
+     ]
+    ],
+    "note": "Esquemas glandulares del curso: acinos serosos y mucosos, semilunas serosas, mioepiteliales; conductos intercalar, estriado y excretor."
+   },
+   {
+    "titre": "Glándulas exocrinas: producto y modo de secreción",
+    "colonnes": [
+     "Tipo",
+     "Qué / cómo secreta",
+     "Ejemplos"
+    ],
+    "lignes": [
+     [
+      "Mucosas",
+      "secreción densa: glicoproteínas muy glicosiladas, proteoglicanos",
+      "mucinas de la sublingual"
+     ],
+     [
+      "Serosas",
+      "secreción acuosa: proteínas y glicoproteínas (enzimas)",
+      "parótida"
+     ],
+     [
+      "Seromucosas",
+      "mixta, densidad intermedia",
+      "—"
+     ],
+     [
+      "Merocrina",
+      "exocitosis; la más común (membrana recuperada por endocitosis)",
+      "caseína de la glándula mamaria"
+     ],
+     [
+      "Apocrina",
+      "vesículas íntegras con membrana; se pierde la zona apical; suelen ser lípidos",
+      "mamaria (lípidos de la leche), sudorípara"
+     ],
+     [
+      "Holocrina",
+      "la célula acumula el producto (sebo) y se desintegra, liberando todo",
+      "sebáceas"
+     ]
+    ]
+   }
+  ],
+  "cartes": [
+   "dent-ana1-3.1-001",
+   "dent-ana1-3.1-002",
+   "dent-ana1-3.1-003",
+   "dent-ana1-3.1-015",
+   "dent-ana1-3.1-016",
+   "dent-ana1-3.1-017",
+   "dent-ana1-3.1-018",
+   "dent-ana1-3.1-019",
+   "dent-ana1-3.1-021",
+   "dent-ana1-3.1-022",
+   "dent-ana1-3.1-023",
+   "dent-ana1-3.1-024",
+   "dent-ana1-3.1-025",
+   "dent-ana1-3.1-026",
+   "dent-ana1-3.1-027",
+   "dent-ana1-3.1-028",
+   "dent-ana1-3.1-029",
+   "dent-ana1-3.1-034",
+   "dent-ana1-3.1-035",
+   "dent-ana1-3.1-036",
+   "dent-ana1-3.1-037",
+   "dent-ana1-3.1-038",
+   "dent-ana1-3.1-039",
+   "dent-ana1-3.1-040",
+   "dent-ana1-3.1-041",
+   "dent-ana1-3.1-042",
+   "dent-ana1-3.1-043",
+   "dent-ana1-3.1-044",
+   "dent-ana1-3.1-045",
+   "dent-ana1-3.1-046",
+   "dent-ana1-3.1-047",
+   "dent-ana1-3.1-048",
+   "dent-ana1-3.1-049",
+   "dent-ana1-3.1-050",
+   "dent-ana1-3.1-051",
+   "dent-ana1-3.1-053",
+   "dent-ana1-3.1-054",
+   "dent-ana1-3.1-055",
+   "dent-ana1-3.1-056",
+   "dent-ana1-3.1-058",
+   "dent-ana1-3.1-060",
+   "dent-ana1-3.1-062",
+   "dent-ana1-3.1-063",
+   "dent-ana1-3.1-065",
+   "dent-ana1-3.1-066",
+   "dent-ana1-3.1-067",
+   "dent-ana1-3.1-068",
+   "dent-ana1-3.1-070",
+   "dent-ana1-3.1-071",
+   "dent-ana1-3.1-072",
+   "dent-ana1-3.1-074"
+  ]
+ },
+ {
+  "tema": "3.2",
+  "nom": "Tejido conjuntivo",
+  "tableaux": [
+   {
+    "titre": "Tejido conectivo vs epitelial",
+    "colonnes": [
+     "Característica",
+     "Conectivo",
+     "Epitelial"
+    ],
+    "lignes": [
+     [
+      "Constitución",
+      "mayoritariamente matriz extracelular: fibras + sustancia fundamental amorfa + líquido hístico; gran cantidad de tipos celulares",
+      "—"
+     ],
+     [
+      "Células",
+      "separadas, con matriz extracelular; de forma irregular",
+      "adheridas entre sí y ancladas en la membrana basal; de forma geométrica regular"
+     ],
+     [
+      "Polaridad",
+      "sin polaridad",
+      "con polaridad"
+     ],
+     [
+      "Vasos",
+      "contiene vasos sanguíneos (vascularizado e inervado)",
+      "avascular"
+     ],
+     [
+      "Origen",
+      "mesodérmico: deriva del mesénquima embrionario (mesodermo)",
+      "ecto, meso o endodérmico"
+     ],
+     [
+      "Qué proporciona",
+      "una matriz de soporte que además conecta físicamente elementos tisulares y celulares del organismo",
+      "—"
+     ],
+     [
+      "Funciones básicas (4)",
+      "soporte estructural y metabólico; reserva energética y metabólica; protección y barrera; reparación tisular",
+      "—"
+     ]
+    ]
+   },
+   {
+    "titre": "Células del tejido conectivo",
+    "colonnes": [
+     "Célula",
+     "Residente o móvil (migradora) / origen",
+     "Morfología",
+     "Función"
+    ],
+    "lignes": [
+     [
+      "Fibroblasto",
+      "residente; la predominante del tejido conectivo",
+      "estrellado; alta actividad mitótica; mucho RER y Golgi",
+      "estructural: sintetiza y mantiene la matriz (colágeno, elastina, glucosaminoglicanos, proteoglicanos…) y factores de crecimiento"
+     ],
+     [
+      "Fibrocito",
+      "fibroblasto menos activo pero más maduro",
+      "más pequeño, de forma alargada y con menos orgánulos (el fibroblasto es estrellado)",
+      "—"
+     ],
+     [
+      "Adipocito",
+      "residente",
+      "—",
+      "reserva de energía y producción de calor"
+     ],
+     [
+      "Macrófago",
+      "móvil; deriva de monocitos sanguíneos que infiltran el tejido conectivo",
+      "morfología variable, 10-80 µm; núcleo excéntrico e irregular; muchos lisosomas; pseudópodos (para moverse y fagocitar)",
+      "reacción inmune: elevada actividad fagocítica (incluso partículas grandes): defensa frente a microorganismos, eliminación de partículas muertas y residuos"
+     ],
+     [
+      "Mastocito",
+      "móvil; de la médula ósea; frecuente bajo la piel, en el revestimiento gastrointestinal y junto a los vasos",
+      "grande y redondo, 7-20 µm; núcleo central, redondo y pequeño; gránulos con histamina y glucosaminoglicanos",
+      "reacción inmune: su desgranulación libera histamina y otros mediadores vasoactivos → hipersensibilidad inmediata y shock anafiláctico"
+     ],
+     [
+      "Plasmocito",
+      "móvil; deriva de linfocitos B estimulados por antígenos; abundante donde pueden penetrar bacterias",
+      "grande y ovoide; núcleo excéntrico («carátula de reloj»); mucho RER",
+      "reacción inmune: productor primario de anticuerpos circulantes"
+     ],
+     [
+      "Leucocitos (células sanguíneas)",
+      "móviles",
+      "—",
+      "reacción inmune"
+     ]
+    ],
+    "note": "Todas derivan del mesénquima embrionario (figura: flechas de residentes también a macrófagos y mastocitos). Inflamación: la histamina ↑ la permeabilidad vascular; ↑ permeabilidad + ↑ flujo: edema, enrojecimiento y calor."
+   },
+   {
+    "titre": "Origen de las células del conectivo",
+    "colonnes": [
+     "Progenitor",
+     "Origina"
+    ],
+    "lignes": [
+     [
+      "Célula embrionaria mesenquimatosa pluripotente",
+      "fibroblastos, adipocitos, condroblastos y condrocitos, osteoblastos y osteocitos"
+     ],
+     [
+      "Progenitora hematopoyética (figura)",
+      "macrófago, mastocito, plasmocito y osteoclasto"
+     ]
+    ]
+   },
+   {
+    "titre": "Matriz extracelular: fibras y sustancia fundamental amorfa (SFA)",
+    "colonnes": [
+     "Componente",
+     "Composición",
+     "Propiedades / función",
+     "Dónde"
+    ],
+    "lignes": [
+     [
+      "Fibras (3 tipos: colágeno, reticulares, elásticas)",
+      "estructuras elongadas de proteínas que polimerizan tras ser secretadas por el fibroblasto",
+      "—",
+      "—"
+     ],
+     [
+      "Fibras de colágeno",
+      "28 tipos",
+      "la más abundante; grosor y longitud variables; extremadamente fuerte y resistente",
+      "—"
+     ],
+     [
+      "Fibras reticulares (reticulina)",
+      "colágeno tipo III",
+      "finas redes o mallas",
+      "estroma de órganos linfoides, glándulas endocrinas y otros órganos (hígado, riñones, corazón)"
+     ],
+     [
+      "Fibras elásticas",
+      "elastina",
+      "se estira hasta 15 veces y recupera su forma",
+      "tejidos que deben expandirse"
+     ],
+     [
+      "Sustancia fundamental amorfa",
+      "glucosaminoglicanos y proteoglicanos (con carga negativa), glucoproteínas de adhesión (laminina, fibronectina…), metaloproteinasas y H₂O, Na⁺, K⁺, Cl⁻, fosfato…",
+      "gel transparente (semifluido): soporte mecánico y estructural; rellena espacios entre fibras y células (migración celular); barrera frente a patógenos; difusión de sustancias",
+      "—"
+     ]
+    ],
+    "note": "Componentes básicos del tejido conectivo: células, fibras y sustancia fundamental amorfa."
+   },
+   {
+    "titre": "Conjuntivo laxo",
+    "colonnes": [
+     "Tipo",
+     "Fibras, células y SFA",
+     "Funciones",
+     "Localización"
+    ],
+    "lignes": [
+     [
+      "Aerolar",
+      "parece desorganizado: red laxa de fibras con células suspendidas; proporción fibras:células:SFA equilibrada; bien vascularizado; principalmente fibroblastos y macrófagos; flexible pero delicado",
+      "mecánica, metabólica y vigilancia inmunológica",
+      "bajo los epitelios (dermis); alrededor de fibras musculares, vasos y nervios; lámina propia digestiva y respiratoria; serosas; glándulas"
+     ],
+     [
+      "Reticular",
+      "abundantes fibras reticulares (colágeno III, argirófilas); células reticulares (fibroblastos especializados adheridos a las fibras), linfocitos y macrófagos; poca SFA",
+      "soporta células móviles (tabla: linfocitos y órganos linfoides); filtra sangre y linfa",
+      "estroma hepático; médula ósea, estroma del bazo y ganglios linfáticos; músculo (tabla: páncreas)"
+     ],
+     [
+      "Adiposo blanco (grasa amarilla)",
+      "unilocular: una gota de triglicéridos que desplaza el núcleo a la periferia",
+      "—",
+      "—"
+     ],
+     [
+      "Adiposo pardo",
+      "plurilocular (multilocular): muchas gotitas y numerosas mitocondrias; célula poligonal, núcleo central redondo, aspecto vacuolado; muy vascularizado e inervado",
+      "regula la temperatura corporal",
+      "mamíferos recién nacidos y animales en hibernación; muy raro en humanos adultos"
+     ]
+    ],
+    "note": "Clasificación del curso: conjuntivo laxo (aerolar, reticular, adiposo blanco y pardo) y denso (regular, irregular, elástico); cartílago; hueso; tejido hematopoyético [tabla: reticular y adiposo, «especializados»]."
+   },
+   {
+    "titre": "Conjuntivo denso",
+    "colonnes": [
+     "Tipo",
+     "Fibras, células y SFA",
+     "Función",
+     "Ejemplos / localización"
+    ],
+    "lignes": [
+     [
+      "Denso en general",
+      "colágeno, casi todo de tipo I (la reticulina es tipo III), y también fibras elásticas; principalmente fibroblastos maduros; menos SFA que el laxo",
+      "soporte mecánico",
+      "—"
+     ],
+     [
+      "Denso regular",
+      "haces paralelos «en forma de cuerda»: ↑ colágeno en haces paralelos alineado con fibroblastos; poca SFA; fibroblastos (tendón) en forma de huso, comprimidos y paralelos a los haces",
+      "transmite la fuerza de la contracción muscular y une huesos entre sí",
+      "tendones, ligamentos, aponeurosis, estroma corneal"
+     ],
+     [
+      "Denso irregular",
+      "«en forma de tela», parece mal organizado: ↓ células, ↑ colágeno al azar; fibroblastos (ej.: labio canino) con finas extensiones citoplásmicas, comprimidos por haces de colágeno",
+      "resiste la tracción desde cualquier dirección; cubre órganos y tejidos frágiles",
+      "capa reticular de la dermis; mayoría de las cápsulas de órganos; submucosa del SD (digestivo); periostio"
+     ],
+     [
+      "Denso elástico",
+      "predominan las fibras, la mayoría elásticas, en gruesos haces paralelos (↑ fibras elásticas); ↓ células: pocos fibroblastos, que separan los haces; SFA escasa",
+      "soporte flexible (resistencia y elasticidad)",
+      "pulmón, arterias elásticas, ligamentos vocales, ligamento suspensorio del pene; en la arteria (aorta), fibras elásticas formando láminas (tinción de Verhoeff)"
+     ]
+    ],
+    "note": "Tabla resumen: los 3 densos tienen ↓SFA; el laxo: ≈ SFA, células y colágeno al azar."
+   },
+   {
+    "titre": "Figuras y micrografías",
+    "colonnes": [
+     "Imagen",
+     "Qué muestra"
+    ],
+    "lignes": [
+     [
+      "Figura de tipos de tejido conjuntivo",
+      "laxo, fibroso (tendón), adiposo, cartílago, hueso y sangre"
+     ],
+     [
+      "Piel de ratón curándose de una herida",
+      "bajo la epidermis se forma laxo (L): abundantes fibroblastos activos frente a las fibras de colágeno; la dermis intacta es denso irregular (D): pocos fibroblastos y muchos haces de colágeno"
+     ],
+     [
+      "Esquema resumen del tejido conjuntivo",
+      "células: fibroblasto, macrófago, mastocito, célula plasmática, adipocito, eosinófilo y neutrófilo; matriz: fibras de colágeno, elásticas y reticulares, sustancia fundamental; vaso sanguíneo"
+     ],
+     [
+      "Laxo bajo el epitelio de transición (uretra de primate, HE)",
+      "epitelio de transición, fibroblastos, fibras de colágeno laxas, sustancia fundamental y vasos sanguíneos"
+     ]
+    ]
+   }
+  ],
+  "cartes": [
+   "dent-ana1-3.2-001",
+   "dent-ana1-3.2-002",
+   "dent-ana1-3.2-003",
+   "dent-ana1-3.2-004",
+   "dent-ana1-3.2-005",
+   "dent-ana1-3.2-006",
+   "dent-ana1-3.2-007",
+   "dent-ana1-3.2-008",
+   "dent-ana1-3.2-009",
+   "dent-ana1-3.2-010",
+   "dent-ana1-3.2-011",
+   "dent-ana1-3.2-012",
+   "dent-ana1-3.2-013",
+   "dent-ana1-3.2-014",
+   "dent-ana1-3.2-015",
+   "dent-ana1-3.2-017",
+   "dent-ana1-3.2-018",
+   "dent-ana1-3.2-019",
+   "dent-ana1-3.2-021",
+   "dent-ana1-3.2-022",
+   "dent-ana1-3.2-023",
+   "dent-ana1-3.2-024",
+   "dent-ana1-3.2-025",
+   "dent-ana1-3.2-026",
+   "dent-ana1-3.2-027",
+   "dent-ana1-3.2-029",
+   "dent-ana1-3.2-032",
+   "dent-ana1-3.2-033",
+   "dent-ana1-3.2-034",
+   "dent-ana1-3.2-035",
+   "dent-ana1-3.2-036",
+   "dent-ana1-3.2-037",
+   "dent-ana1-3.2-038",
+   "dent-ana1-3.2-039",
+   "dent-ana1-3.2-040",
+   "dent-ana1-3.2-041",
+   "dent-ana1-3.2-043",
+   "dent-ana1-3.2-044"
+  ]
+ },
+ {
   "tema": "4",
   "nom": "Piel",
   "tableaux": [

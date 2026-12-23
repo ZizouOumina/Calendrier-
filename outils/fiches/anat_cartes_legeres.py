@@ -34,7 +34,7 @@ def sous_paquet(t):
 
 def propre(x):
     x = re.sub(r'\s+', ' ', str(x)).strip()
-    assert x and '\t' not in x and '<' not in x, x
+    assert x and '\t' not in x and not re.search(r'</?[a-zA-Z]', x), x
     return x
 
 
