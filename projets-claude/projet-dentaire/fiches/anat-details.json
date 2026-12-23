@@ -1,0 +1,1715 @@
+{
+ "intro": "Le reste de ce qui est long à apprendre, cours par cours : les listes, les chiffres, les séquences, « qui fait quoi ». Le detalle y est, puisqu'il est suspendu dans ton Anki. Ce que tes cartes courtes t'apprennent déjà n'y est pas.",
+ "tableaux": [
+  {
+   "tema": "1.1",
+   "titre": "Orgánulos: ¿quién hace qué?",
+   "colonnes": [
+    "Orgánulo",
+    "Qué hace"
+   ],
+   "lignes": [
+    [
+     "Núcleo",
+     "Contiene el genoma y controla las funciones celulares"
+    ],
+    [
+     "Mitocondria",
+     "Síntesis de ATP («moneda energética»)"
+    ],
+    [
+     "Ribosomas",
+     "Sintetizan las proteínas"
+    ],
+    [
+     "Aparato de Golgi",
+     "Modifica las proteínas; de él sale el flujo continuo de vesículas de la exocitosis constitutiva"
+    ],
+    [
+     "Retículo endoplasmático rugoso",
+     "Sintetiza glucoproteínas y fosfolípidos"
+    ],
+    [
+     "Retículo endoplasmático liso",
+     "Sintetiza lípidos, libera calcio en las células musculares y detoxifica"
+    ],
+    [
+     "Peroxisomas",
+     "Detoxifican (con el retículo liso)"
+    ],
+    [
+     "Lisosomas",
+     "Degradan con enzimas hidrolíticas el material que entra en la célula"
+    ],
+    [
+     "Citoesqueleto",
+     "Forma, organización y movimiento de la célula"
+    ]
+   ],
+   "note": "Detoxifican: retículo liso y peroxisomas. Las proteínas las hacen los ribosomas y las modifica el Golgi."
+  },
+  {
+   "tema": "1.1",
+   "titre": "Transporte a través de la membrana",
+   "colonnes": [
+    "Tipo",
+    "¿Proteína?",
+    "Sentido",
+    "Energía",
+    "Detalle"
+   ],
+   "lignes": [
+    [
+     "Difusión simple",
+     "No: no es específica",
+     "A favor de gradiente",
+     "Ninguna",
+     "Pequeñas moléculas hidrófobas y gases (ósmosis)"
+    ],
+    [
+     "Difusión facilitada",
+     "Sí (canal o carrier): específica",
+     "A favor de gradiente",
+     "Ninguna (pasivo)",
+     "Canal: poro hidrofílico para iones, selectivo por tamaño y carga, abierto o cerrado (neuronas, músculo). Carrier: se une a la molécula y cambia de conformación"
+    ],
+    [
+     "Activo primario",
+     "Sí: específico",
+     "En contra del gradiente electroquímico",
+     "ATP directo",
+     "Bomba Na⁺/K⁺: saca 3 Na⁺ e introduce 2 K⁺; controla el volumen celular"
+    ],
+    [
+     "Activo secundario",
+     "Sí: específico",
+     "Un soluto en contra, acoplado al Na⁺ que va a favor",
+     "El gradiente de Na⁺ de la bomba (sin ATP directo: si la bomba se bloquea, se para)",
+     "Simporte o cotransporte: mismo sentido (glucosa con Na⁺). Antiporte o contratransporte: sentidos opuestos"
+    ],
+    [
+     "Endocitosis mediada por receptores",
+     "Receptores: muy selectiva",
+     "Hacia dentro",
+     "—",
+     "Colesterol (LDL)"
+    ],
+    [
+     "Fagocitosis",
+     "Tras unirse a un receptor",
+     "Hacia dentro",
+     "—",
+     "Grandes partículas (bacterias, virus, células desgastadas); solo los fagocitos: pseudópodos → fagosoma"
+    ],
+    [
+     "Pinocitosis",
+     "No usa proteínas receptoras",
+     "Hacia dentro",
+     "—",
+     "—"
+    ],
+    [
+     "Exocitosis constitutiva",
+     "—",
+     "Hacia fuera",
+     "—",
+     "Flujo continuo de vesículas desde el Golgi; renueva la membrana"
+    ],
+    [
+     "Exocitosis inducida (regulada)",
+     "—",
+     "Hacia fuera",
+     "—",
+     "Tras un estímulo externo, en células secretoras (hormonas, epitelios glandulares)"
+    ]
+   ],
+   "note": "La figura llama «contratransporte» a la bomba Na⁺/K⁺, pero es activo primario: usa el ATP directamente. Tipos: pasivo (difusión simple y facilitada), activo (primario y secundario) y de macromoléculas (endocitosis y exocitosis)."
+  },
+  {
+   "tema": "1.1",
+   "titre": "Membrana plasmática: lo que se confunde",
+   "colonnes": [
+    "Tema",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "Modelo",
+     "Un «mar» de lípidos fluidos en movimiento, con un mosaico de muchas proteínas"
+    ],
+    [
+     "Proteínas solo integrales",
+     "Carrier, canal iónico y receptor"
+    ],
+    [
+     "Integrales y periféricas",
+     "Enzimas y linkers"
+    ],
+    [
+     "Marcador de identidad celular",
+     "Una glucoproteína"
+    ],
+    [
+     "Sus 4 funciones",
+     "Barrera entre interior y exterior; controla el flujo de sustancias; identificación celular (células inmunes); señalización intercelular"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "1.1",
+   "titre": "Niveles, tejidos y sistemas: ¿quién hace qué?",
+   "colonnes": [
+    "Nivel o sistema",
+    "Qué es o qué hace",
+    "Ejemplo o detalle"
+   ],
+   "lignes": [
+    [
+     "Químico",
+     "Elementos principales: C, H, O, N («otros»: Ca, K, Na, P, Mg, Cl, Fe)",
+     "Inorgánicos: agua, NaCl, bicarbonato, fosfatos. Orgánicos: hidratos de carbono, lípidos, proteínas, ácidos nucleicos, ATP"
+    ],
+    [
+     "Célula",
+     "Unidad básica estructural y funcional",
+     "Célula muscular"
+    ],
+    [
+     "Tejido",
+     "Células similares, de origen embrionario común, con funciones especializadas",
+     "Tejido muscular; 4 grupos: epitelial, conectivo, muscular, nervioso"
+    ],
+    [
+     "Órgano",
+     "Al menos 2 tipos de tejidos, con estructura y función definidas",
+     "El músculo; el estómago (serosa = epitelio + conjuntivo; muscular; epitelial)"
+    ],
+    [
+     "Sistema",
+     "Varios órganos coordinados para una función común: hay 11",
+     "Sistema muscular"
+    ],
+    [
+     "Tejido epitelial",
+     "Recubre cavidades, superficies y conductos; forma las glándulas",
+     "—"
+    ],
+    [
+     "Tejido conectivo",
+     "Protege y sustenta; mantiene unidos los órganos (soporte estructural y metabólico)",
+     "—"
+    ],
+    [
+     "Muscular / nervioso",
+     "Los movimientos / inicia y transmite los impulsos nerviosos",
+     "—"
+    ],
+    [
+     "Sistema óseo",
+     "Produce las células sanguíneas y almacena minerales",
+     "—"
+    ],
+    [
+     "Sistema linfático",
+     "Transporta las grasas, mantiene los líquidos y protege frente a los patógenos",
+     "—"
+    ],
+    [
+     "Temperatura",
+     "La regula el tegumentario (que recibe los estímulos); el calor lo genera el muscular",
+     "—"
+    ],
+    [
+     "Equilibrio ácido-base",
+     "Cardiovascular, respiratorio y urinario",
+     "—"
+    ]
+   ],
+   "note": "Ojo: el músculo es un órgano, no un tejido. Anatomía: estructuras y relaciones. Histología: lo microscópico (base de la histopatología). Fisiología: funciones (base de la fisiopatología y la farmacología). Corazón: «endocardio, miocardio y pericardio» = histología; 2 aurículas y 2 ventrículos = anatomía; bombear la sangre = fisiología."
+  },
+  {
+   "tema": "1.2",
+   "titre": "Iones y cifras: fuera (LEC) y dentro (LIC)",
+   "colonnes": [
+    "mEq/L",
+    "LEC (fuera)",
+    "LIC (dentro)"
+   ],
+   "lignes": [
+    [
+     "Na⁺",
+     "142: el principal ion extracelular",
+     "14"
+    ],
+    [
+     "K⁺",
+     "4",
+     "140: el principal ion intracelular"
+    ],
+    [
+     "Cl⁻",
+     "103",
+     "—"
+    ],
+    [
+     "HCO₃⁻",
+     "28",
+     "—"
+    ],
+    [
+     "Ca²⁺",
+     "1,2",
+     "—"
+    ],
+    [
+     "Proteínas",
+     "Más en el plasma que en el intersticio (albúmina)",
+     "40"
+    ],
+    [
+     "Fija la osmolalidad",
+     "Na⁺ (con sus aniones)",
+     "K⁺"
+    ],
+    [
+     "Osmolaridad",
+     "280-295 mOsm/L (tabla: 290)",
+     "290"
+    ],
+    [
+     "Cargas",
+     "Más cargas positivas que dentro",
+     "Negativo: −70 mV (menos cargas + y proteínas negativas)"
+    ]
+   ],
+   "note": "«¡Recuerda!»: intracelular K⁺; extracelular Na⁺, Cl⁻ y HCO₃⁻. En reposo la membrana es muy permeable al K⁺ (sale) y poco al Na⁺. Más cargas + dentro: despolarización (menos negativo); menos: hiperpolarización. «—»: el curso no da la cifra."
+  },
+  {
+   "tema": "1.2",
+   "titre": "Agua del cuerpo y balance de 24 h",
+   "colonnes": [
+    "Dato",
+    "Cifra"
+   ],
+   "lignes": [
+    [
+     "Agua corporal total",
+     "60 % del peso (más grasa, menos agua)"
+    ],
+    [
+     "Recién nacido / más de 1 año / anciano",
+     "70-80 % / 60-70 % / <50 %"
+    ],
+    [
+     "LIC",
+     "2/3 del agua; lo separa del LEC la membrana celular"
+    ],
+    [
+     "LEC (= medio interno)",
+     "1/3: intersticial 3/4 y plasma 1/4 (los separa la pared capilar)"
+    ],
+    [
+     "Transcelular (parte del LEC)",
+     "LCR, líquidos digestivo, intraocular, peritoneal, pericárdico, pleural y articular"
+    ],
+    [
+     "Entra (ml en 24 h)",
+     "Bebida 1500, alimentos 700, agua endógena 300"
+    ],
+    [
+     "Sale (ml en 24 h)",
+     "Orina 1500, sudoración 450-675, heces 250, respiración 150-225"
+    ],
+    [
+     "El agua del LEC depende de",
+     "El consumo, la excreción renal y las pérdidas por sudor, respiración y heces"
+    ]
+   ],
+   "note": "Entradas: 1500 + 700 + 300 = 2500 ml."
+  },
+  {
+   "tema": "1.2",
+   "titre": "Presiones, ósmosis y sueros IV",
+   "colonnes": [
+    "Concepto",
+    "Qué es o qué pasa"
+   ],
+   "lignes": [
+    [
+     "Ósmosis",
+     "El agua cruza una membrana semipermeable hacia donde hay más solutos («el agua va al sitio que tiene más solutos»)"
+    ],
+    [
+     "Presión osmótica (π)",
+     "La necesaria para detener la ósmosis; depende del número de partículas"
+    ],
+    [
+     "Presión hidrostática",
+     "La fuerza de un líquido sobre las paredes; en el capilar saca el líquido al intersticio (bombeo del corazón)"
+    ],
+    [
+     "Presión oncótica (coloidosmótica)",
+     "La osmótica de las proteínas plasmáticas: retiene el líquido en el capilar"
+    ],
+    [
+     "Entre LIC y LEC",
+     "Flujo neto nulo: sin gradiente hidrostático y en equilibrio osmótico"
+    ],
+    [
+     "NaCl 0,9 % (isotónico)",
+     "Sin flujo neto: el LEC aumenta en el volumen administrado; el LIC no cambia"
+    ],
+    [
+     "NaCl 0,45 % (hipotónico)",
+     "El agua pasa del LEC al LIC: el LIC aumenta"
+    ],
+    [
+     "NaCl 1,3 % (hipertónico)",
+     "El agua pasa del LIC al LEC: el LIC disminuye"
+    ],
+    [
+     "LEC concentrado (falta de agua)",
+     "El riñón retiene agua y da una orina concentrada"
+    ]
+   ],
+   "note": "Hipertónica: más solutos que el interior de la célula; hipotónica: menos; isotónica: igual. Tras la infusión, igual osmolalidad en LEC y LIC."
+  },
+  {
+   "tema": "1.2",
+   "titre": "pH y ácido-base",
+   "colonnes": [
+    "Dato",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "pH normal",
+     "7,4; sangre 7,4 ± 0,04, ligeramente alcalina (tema 2.1: 7,35-7,45)"
+    ],
+    [
+     "Límites de la vida",
+     "6,8 a 7,8 (figura: muerte <6,8 o >8,0); un pH extracelular <7 o >7,8 puede ser letal"
+    ],
+    [
+     "Ácido / base",
+     "Ácido: dona protones, libera H⁺ en agua (HCl). Base: los acepta (KOH, NaOH)"
+    ],
+    [
+     "De dónde vienen los H⁺",
+     "La dieta (proteínas y grasas) y el metabolismo (CO₂, ácido láctico, cetoácidos)"
+    ],
+    [
+     "Por dónde salen",
+     "La orina (H⁺) y los pulmones (CO₂)"
+    ],
+    [
+     "Regulación en 2 etapas",
+     "1) Los tampones amortiguan (bicarbonato; proteínas como la hemoglobina). 2) Se eliminan: pulmones (volumen corriente y frecuencia) y riñones (HCO₃⁻ excretado o reabsorbido)"
+    ],
+    [
+     "3 sistemas",
+     "Cardiovascular, respiratorio y urinario"
+    ],
+    [
+     "Tampón bicarbonato",
+     "El HCO₃⁻ capta H⁺ y forma ácido carbónico (H₂CO₃): el pH aumenta"
+    ],
+    [
+     "Tampón hemoglobina",
+     "La HbO₂ es un ácido más fuerte que la Hb"
+    ],
+    [
+     "Acidosis / alcalosis",
+     "↑H⁺ o ↓HCO₃⁻, con hiperpotasemia / con hipopotasemia"
+    ],
+    [
+     "Si se altera el pH",
+     "Las proteínas cambian de conformación y de función; cambia la actividad nerviosa (desequilibrios de K⁺)"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "1.2",
+   "titre": "Homeostasis: quién, cuándo y cómo",
+   "colonnes": [
+    "Concepto",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "Homeostasis",
+     "W. B. Cannon, 1928 (homeo- = similar, -estasis = condición): regular el medio interno para mantener constantes las condiciones vitales"
+    ],
+    [
+     "Medio interno",
+     "Claude Bernard, fisiólogo francés, 1860: el LEC, «mar que baña las células»; un rango de valores, no un valor fijo"
+    ],
+    [
+     "Estado estable fisiológico",
+     "Equilibrio entre las demandas del organismo y la respuesta a esas demandas"
+    ],
+    [
+     "Retroalimentación negativa",
+     "Revierte el estímulo; la más habitual: glucemia, presión arterial, gases sanguíneos, regulación endocrina"
+    ],
+    [
+     "Retroalimentación positiva",
+     "Potencia el estímulo; poco frecuente, «círculos viciosos»; útil en la coagulación y la inducción del parto"
+    ],
+    [
+     "El LEC circula en 2 etapas",
+     "1) La sangre por los vasos; 2) el líquido entre capilares y espacios intercelulares (difusión)"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "2.1",
+   "titre": "La sangre en cifras",
+   "colonnes": [
+    "Dato",
+    "Cifra"
+   ],
+   "lignes": [
+    [
+     "Temperatura y pH",
+     "~38 ºC; 7,35-7,45 (ligeramente alcalino)"
+    ],
+    [
+     "Peso y volemia",
+     "~8 % del peso corporal; hombre 5-6 L, mujer 4-5 L"
+    ],
+    [
+     "Centrifugada",
+     "Plasma ~55 % (arriba); elementos formes ~45 % (99 % glóbulos rojos); capa leucoplaquetaria (blancos y plaquetas) <1 %"
+    ],
+    [
+     "Hematocrito («muy importante»)",
+     "% de glóbulos rojos. Normal 45 %; anemia <40 % (figura: 30 %); policitemia >50 % (figura: 70 %, como la deshidratación)"
+    ],
+    [
+     "Plasma",
+     "Agua ~92 % (91,5 %), proteínas 7 %, otros solutos 1 %"
+    ],
+    [
+     "Proteínas del plasma (hígado)",
+     "Albúminas 54 % (presión oncótica y transporte), globulinas 38 % (transporte y anticuerpos), fibrinógeno 7 % (coagulación)"
+    ],
+    [
+     "Otros solutos",
+     "Electrolitos, nutrientes, gases, reguladoras (enzimas, hormonas, vitaminas) y desechos: urea, ácido úrico, creatinina, bilirrubina, amoníaco"
+    ],
+    [
+     "Suero",
+     "Plasma sin las proteínas de la coagulación (sobre todo fibrinógeno): tubo seco. Plasma: tubo con anticoagulante"
+    ],
+    [
+     "Recuentos por µL",
+     "Glóbulos rojos 5,4 millones (hombre) y 4,8 (mujer); blancos 5.000-10.000; plaquetas 150.000-400.000"
+    ],
+    [
+     "Eritrocito",
+     "Disco bicóncavo de ~8 µm (7,5 × 2 µm), sin núcleo ni orgánulos; vive ~120 días; 280 millones de Hb"
+    ],
+    [
+     "Plaqueta",
+     "Disco de 2-4 µm sin núcleo; vive 5-9 días (bazo e hígado); 2.000-3.000 por megacariocito; trombopoyetina"
+    ]
+   ],
+   "note": "El agua del plasma: solvente y medio de suspensión; absorbe, transporta y libera calor."
+  },
+  {
+   "tema": "2.1",
+   "titre": "Hematopoyesis: de la célula madre a cada célula",
+   "colonnes": [
+    "Célula final",
+    "Línea",
+    "Unidad formadora de colonias",
+    "Blasto"
+   ],
+   "lignes": [
+    [
+     "Eritrocito",
+     "Mieloide",
+     "UFC-E",
+     "Proeritroblasto"
+    ],
+    [
+     "Plaqueta",
+     "Mieloide",
+     "UFC-Meg",
+     "Megacarioblasto → megacariocito"
+    ],
+    [
+     "Neutrófilo",
+     "Mieloide",
+     "UFC-GM",
+     "Mieloblasto"
+    ],
+    [
+     "Monocito",
+     "Mieloide",
+     "UFC-GM",
+     "Monoblasto"
+    ],
+    [
+     "Eosinófilo",
+     "Mieloide",
+     "CFC-Eo (figura: de la UFC-GM)",
+     "Mieloblasto"
+    ],
+    [
+     "Basófilo",
+     "Mieloide",
+     "CFC-B (figura: de la UFC-GM)",
+     "Mieloblasto"
+    ],
+    [
+     "Linfocitos B, T y NK",
+     "Linfoide",
+     "—",
+     "Linfoblasto"
+    ]
+   ],
+   "note": "Dónde: médula ósea roja (hueso esponjoso del esqueleto axial, cinturas, epífisis proximales de húmero y fémur). Los linfoides empiezan en la médula y terminan en los tejidos linfáticos (los T maduran en el timo, los B en la médula). En los tejidos: macrófago (del monocito), plasmocito (del B), mastocito (de la madre mieloide). El monocito da también osteoclastos y células dendríticas."
+  },
+  {
+   "tema": "2.1",
+   "titre": "Eritropoyesis: dónde, cómo y qué necesita",
+   "colonnes": [
+    "Paso o dato",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "Antes de nacer",
+     "Embrión: saco vitelino; después hígado, bazo y ganglios linfáticos; desde el 8.º mes fetal, la médula ósea roja"
+    ],
+    [
+     "Adulto",
+     "Médula ósea roja"
+    ],
+    [
+     "Secuencia",
+     "Célula madre → proeritroblasto → eritroblasto → reticulocito → eritrocito"
+    ],
+    [
+     "Pierde el núcleo",
+     "El eritroblasto: da el reticulocito, que pasa a la sangre y madura en 1-2 días (~5 días en la médula)"
+    ],
+    [
+     "EPO",
+     "La liberan los riñones ante la hipoxia; acelera la división y la maduración de los precursores"
+    ],
+    [
+     "Necesita",
+     "Vitamina B12, ácido fólico (síntesis de ADN) y hierro. Sin B12 o fólico: menos eritrocitos, grandes (macrocitos) y frágiles"
+    ],
+    [
+     "Hierro, cobre, cobalto",
+     "Fe: forma parte de la hemoglobina. Cu: coenzima de su síntesis. Co: forma parte de la B12"
+    ],
+    [
+     "Eritrocatéresis (hemólisis)",
+     "Destrucción de los viejos (~120 días), en el bazo: los macrófagos los fagocitan, 80-90 % fuera de los vasos (extravascular)"
+    ],
+    [
+     "Anemia",
+     "La sangre no lleva O₂ suficiente: ↓ eritrocitos; ↓ B12 (perniciosa); ↓ hierro (ferropénica)"
+    ],
+    [
+     "Policitemia",
+     "↑ eritrocitos (fisiológica en la altitud)"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "2.1",
+   "titre": "Hierro y hemoglobina",
+   "colonnes": [
+    "Dato",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "Hemoglobina",
+     "4 globinas (2 α y 2 β), cada una con un hemo con Fe²⁺ que une 1 O₂: hasta 4 O₂"
+    ],
+    [
+     "Oxihemoglobina",
+     "Hb + O₂ (unión laxa y reversible, con Fe²⁺)"
+    ],
+    [
+     "Carbaminohemoglobina",
+     "Hb + CO₂"
+    ],
+    [
+     "Metahemoglobina",
+     "Hb con el hierro en Fe³⁺ (el eritrocito gasta energía en evitarla)"
+    ],
+    [
+     "Dónde está el hierro",
+     "Hemoglobina ~60 % (figura: 66 %); ferritina 15-30 % (hígado, bazo, médula); mioglobina 3-7 %; transferrina ~0,1 %"
+    ],
+    [
+     "Absorción",
+     "Llega como Fe³⁺; el ácido del estómago y la vitamina C lo reducen a Fe²⁺; se absorbe en el duodeno y el yeyuno"
+    ],
+    [
+     "Transporte y depósito",
+     "Vuelve a Fe³⁺ y viaja con la transferrina; se almacena como ferritina o hemosiderina, sobre todo en el hígado"
+    ],
+    [
+     "Energía del eritrocito",
+     "Solo glucosa, por glucólisis (anaerobia 90-95 %, aerobia 5-10 %): para su membrana, el Fe²⁺ y el 2,3-DPG"
+    ],
+    [
+     "2,3-DPG",
+     "Se une a la desoxihemoglobina en los tejidos: baja su afinidad por el O₂ y favorece que lo libere"
+    ],
+    [
+     "Funciones del eritrocito",
+     "Llevar O₂ (hemoglobina), transportar CO₂, regular el pH (la Hb es un tampón; producen bicarbonato)"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "2.1",
+   "titre": "El eritrocito viejo: del bazo a la orina y las heces",
+   "colonnes": [
+    "Paso",
+    "Qué pasa"
+   ],
+   "lignes": [
+    [
+     "1",
+     "Los macrófagos (bazo e hígado) lo fagocitan y separan hemo y globina"
+    ],
+    [
+     "2",
+     "Globina → aminoácidos reutilizables"
+    ],
+    [
+     "3",
+     "Hierro → transferrina → médula ósea, para nueva hemoglobina"
+    ],
+    [
+     "4",
+     "Hemo sin hierro → biliverdina (verde) → bilirrubina (amarilla)"
+    ],
+    [
+     "5",
+     "Bilirrubina → hígado → bilis → intestino"
+    ],
+    [
+     "6",
+     "Las bacterias la pasan a urobilinógeno"
+    ],
+    [
+     "7",
+     "Una parte da la urobilina (color de la orina); la mayoría sale como estercobilina (color de las heces)"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "2.1",
+   "titre": "Defensa: anticuerpos, linfocitos y macrófagos",
+   "colonnes": [
+    "Quién",
+    "Qué hace o qué lo caracteriza"
+   ],
+   "lignes": [
+    [
+     "IgM",
+     "La de la respuesta primaria (5 unidades, cadena J)"
+    ],
+    [
+     "IgG",
+     "La más común en la sangre y en la respuesta secundaria; atraviesa la placenta"
+    ],
+    [
+     "IgA",
+     "Mucosas y leche materna"
+    ],
+    [
+     "IgD",
+     "Receptor de antígeno en los linfocitos B"
+    ],
+    [
+     "IgE",
+     "Alergias: hace que mastocitos y basófilos liberen histamina"
+    ],
+    [
+     "Linfocitos B",
+     "Se convierten en células plasmáticas, que producen los anticuerpos (los T colaboradores los estimulan con interleucinas)"
+    ],
+    [
+     "Linfocitos T (60-65 %)",
+     "Inmunidad celular, frente a bacterias intracelulares y virus: citotóxicos (matan), colaboradores o helper (estimulan), supresores (frenan)"
+    ],
+    [
+     "NK",
+     "Destruyen células infectadas por virus o tumorales"
+    ],
+    [
+     "Innata / adaptativa",
+     "Innata: macrófagos, neutrófilos y NK. Adaptativa: linfocitos T y B"
+    ],
+    [
+     "Macrófagos según el tejido",
+     "Histiocitos (conectivo), células de Kupffer (hígado), macrófagos alveolares (pulmón), microglía (nervioso)"
+    ],
+    [
+     "Las armas del neutrófilo",
+     "Lisozima, defensinas y oxidantes fuertes (anión superóxido, peróxido de hidrógeno, hipoclorito)"
+    ],
+    [
+     "Qué activa al basófilo",
+     "Los complejos antígeno-anticuerpo: libera heparina, histamina y serotonina → ↑ permeabilidad, vasodilatación, atrae eosinófilos"
+    ],
+    [
+     "Diapédesis / quimiotaxis",
+     "Salida de los leucocitos entre las células endoteliales (rodamiento → adhesión → paso) / atracción por señales químicas"
+    ],
+    [
+     "Herida infectada (4 pasos)",
+     "1) La histamina ↑ la permeabilidad; 2) salen plasma y fagocitos (edema); 3) los fagocitos engullen las bacterias (pus); 4) las plaquetas sellan el capilar"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "2.2",
+   "titre": "Hemostasia paso a paso",
+   "colonnes": [
+    "Etapa",
+    "Qué pasa"
+   ],
+   "lignes": [
+    [
+     "1. Vasoespasmo",
+     "El músculo liso de la pared se contrae de inmediato"
+    ],
+    [
+     "2. Tapón A: adhesión",
+     "Al subendotelio, sobre todo al colágeno (vWF, glicoproteínas de membrana, membrana basal); de discoides a esféricas con espículas; ~2-3 s"
+    ],
+    [
+     "3. Tapón B: secreción y agregación",
+     "Se unen entre sí con ADP, TXA2 y Ca²⁺ de sus gránulos (densos y α; figura: serotonina). La secreción cambia las plaquetas, aumenta su adherencia, recluta y activa más, y lleva a la agregación y la coagulación"
+    ],
+    [
+     "El tapón (trombo blanco)",
+     "Aún permeable: defensa inicial; si el orificio es pequeño, puede detener el sangrado"
+    ],
+    [
+     "4. Coagulación",
+     "1) Protrombinasa; 2) protrombina (hígado, vitamina K) → trombina; 3) fibrinógeno soluble → fibrina insoluble; 4) fibras del coágulo"
+    ],
+    [
+     "5. Retracción",
+     "Las plaquetas tiran de las fibras: el coágulo acerca los bordes"
+    ],
+    [
+     "6. Reparación",
+     "Fibroblastos (tejido conectivo) y nuevas células endoteliales"
+    ],
+    [
+     "7. Fibrinólisis",
+     "La plasmina degrada la fibrina y elimina el coágulo"
+    ]
+   ],
+   "note": "Hemostasia (≠ homeostasia): rápida, localizada y regulada. Proagregantes: vWF, colágeno, TXA2, ADP. Antiagregantes: óxido nítrico y prostaciclina (PGI2). vWF: glucoproteína que fija las plaquetas al subendotelio y entre sí."
+  },
+  {
+   "tema": "2.2",
+   "titre": "Vía extrínseca vs intrínseca",
+   "colonnes": [
+    "Rasgo",
+    "Extrínseca",
+    "Intrínseca"
+   ],
+   "lignes": [
+    [
+     "La inicia",
+     "Un traumatismo tisular: el factor tisular (III) sale de las células dañadas, desde fuera",
+     "La sangre toca el endotelio lesionado o rugoso (colágeno): desde dentro"
+    ],
+    [
+     "Velocidad",
+     "Segundos",
+     "Minutos (más compleja)"
+    ],
+    [
+     "Sus factores",
+     "III y VII",
+     "XII, XI, IX y VIII; las plaquetas activadas liberan fosfolípidos"
+    ],
+    [
+     "Las dos acaban en",
+     "Ca²⁺, V y X → protrombinasa",
+     "Ca²⁺, V y X → protrombinasa"
+    ],
+    [
+     "Retroalimentación",
+     "—",
+     "Protrombinasa y trombina: positiva (más plaquetas activadas)"
+    ]
+   ],
+   "note": "Factores: casi todos proteínas del hígado, con número romano; el calcio también es un factor. Final común: I, II y XIII. Los números y los nombres: tabla «Factores de la coagulación» en Tes pièges."
+  },
+  {
+   "tema": "2.2",
+   "titre": "Después del coágulo: fibrinólisis, trombo, émbolo",
+   "colonnes": [
+    "Concepto",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "Fibrinólisis",
+     "Evita los coágulos inapropiados: la plasmina degrada la fibrina"
+    ],
+    [
+     "Plasminógeno → plasmina",
+     "Al unirse a la fibrina, con activadores del plasminógeno (PA, del endotelio)"
+    ],
+    [
+     "Qué aumenta los PA",
+     "Trombina, estrés, oclusión venosa, vasopresina (normalmente muy bajos)"
+    ],
+    [
+     "PAI-1 y PAI-2",
+     "Inhiben los activadores del plasminógeno"
+    ],
+    [
+     "α2-antiplasmina",
+     "Inhibe la plasmina libre (y la unida a fibrina)"
+    ],
+    [
+     "Por qué frenarla",
+     "Para limitarla a la fibrina, sin destruir el fibrinógeno circulante"
+    ],
+    [
+     "Trombosis",
+     "Coagulación dentro de un vaso no dañado; el trombo puede disolverse o desprenderse"
+    ],
+    [
+     "Émbolo",
+     "Coágulo, burbuja de aire o gota de grasa arrastrado por la sangre: cerebro → accidente cerebrovascular; riñón → insuficiencia renal; corazón → infarto de miocardio"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "2.3",
+   "titre": "ABO: antígenos, anticuerpos y donación",
+   "colonnes": [
+    "Grupo",
+    "Antígeno (glóbulos rojos)",
+    "Anticuerpos (plasma)",
+    "Dona a",
+    "Recibe de"
+   ],
+   "lignes": [
+    [
+     "A",
+     "A",
+     "anti-B",
+     "A y AB",
+     "A y O"
+    ],
+    [
+     "B",
+     "B",
+     "anti-A",
+     "B y AB",
+     "B y O"
+    ],
+    [
+     "AB",
+     "A y B",
+     "Ninguno",
+     "Solo AB",
+     "Todos (receptor universal)"
+    ],
+    [
+     "O",
+     "Ninguno",
+     "anti-A y anti-B",
+     "Todos (donante universal, «teóricamente»)",
+     "Solo O"
+    ]
+   ],
+   "note": "Aglutinógenos = antígenos de superficie de los glóbulos rojos (glucolípidos y glucoproteínas). Aglutininas = anticuerpos del plasma. Solo hay anticuerpos contra el antígeno que falta. Prueba: la sangre aglutina con el anti- de su antígeno (AB con los dos, O con ninguno)."
+  },
+  {
+   "tema": "2.3",
+   "titre": "Los 8 grupos ABO-Rh: de quién recibe, a quién dona",
+   "colonnes": [
+    "Grupo",
+    "Recibe de",
+    "Dona a"
+   ],
+   "lignes": [
+    [
+     "O−",
+     "Solo O−",
+     "Todos (donante universal)"
+    ],
+    [
+     "O+",
+     "O+ y O−",
+     "Solo Rh+: O+, A+, B+ y AB+"
+    ],
+    [
+     "A−",
+     "A− y O−",
+     "A+, A−, AB+ y AB−"
+    ],
+    [
+     "A+",
+     "A+, A−, O+ y O−",
+     "A+ y AB+"
+    ],
+    [
+     "B−",
+     "B− y O−",
+     "B+, B−, AB+ y AB−"
+    ],
+    [
+     "B+",
+     "B+, B−, O+ y O−",
+     "B+ y AB+"
+    ],
+    [
+     "AB−",
+     "Solo Rh−: A−, B−, AB− y O−",
+     "AB+ y AB−"
+    ],
+    [
+     "AB+",
+     "Todos (receptor universal)",
+     "Solo AB+"
+    ]
+   ],
+   "note": "Regla: un Rh− solo recibe Rh−; un Rh+ recibe de los dos. Así, un Rh− dona a los dos y un Rh+ solo a Rh+."
+  },
+  {
+   "tema": "2.3",
+   "titre": "Rh: transfusión y embarazo",
+   "colonnes": [
+    "Situación",
+    "Qué pasa"
+   ],
+   "lignes": [
+    [
+     "Por qué «Rh»",
+     "El antígeno se descubrió en la sangre del Macacus Rhesus"
+    ],
+    [
+     "Rh+ / Rh−",
+     "Rh+: antígeno Rh (figura: D), sin anti-Rh. Rh−: sin antígeno y, normalmente, sin anti-Rh"
+    ],
+    [
+     "Rh− recibe Rh+ (1.ª vez)",
+     "Fabrica anti-Rh, que se quedan en la sangre: se sensibiliza (también por un embarazo)"
+    ],
+    [
+     "Rh− recibe Rh+ (2.ª vez)",
+     "Los anti-Rh aglutinan y hemolizan los glóbulos rojos donados"
+    ],
+    [
+     "Eritroblastosis fetal",
+     "Enfermedad hemolítica del recién nacido: madre Rh− y feto Rh+"
+    ],
+    [
+     "1.er embarazo",
+     "Los antígenos Rh del feto pasan a la madre"
+    ],
+    [
+     "Entre embarazos",
+     "La madre tiene anti-Rh"
+    ],
+    [
+     "2.º embarazo",
+     "Los anti-Rh pasan al 2.º feto Rh+: hemólisis"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "2.3",
+   "titre": "Grupos en el mundo y otros sistemas",
+   "colonnes": [
+    "Dato",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "Grupo O",
+     "Centro y Sudamérica (90-100 %)"
+    ],
+    [
+     "Alelo B",
+     "Asia (20-30 %); casi ausente en América y Australia (0-5 %)"
+    ],
+    [
+     "Alelo A",
+     "0-5 % en Centro y Sudamérica"
+    ],
+    [
+     "Se clasifica según",
+     "Los antígenos de membrana de los glóbulos rojos y los anticuerpos del suero"
+    ],
+    [
+     "Sistemas citados",
+     "ABO, Rh, MNS, Duffy, Diego, P, Lutheran, Kell, Lewis, Kidd, Fisher…"
+    ],
+    [
+     "Transfusión",
+     "Sangre entera o componentes (solo células o solo plasma); posible porque la sangre es el tejido más similar entre humanos; antes, comprobar la compatibilidad"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "3.1",
+   "titre": "Lo demás del 3.1: embrión, criterios y enfermedades",
+   "colonnes": [
+    "Tema",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "Fecundación",
+     "En la trompa uterina. 1.ª división ~30 h; mórula 3-4 días; blastocisto 4½-5 días; implantación ~6 días"
+    ],
+    [
+     "Clasificar los epitelios (4 criterios)",
+     "Origen embrionario, función, número de capas, morfología celular"
+    ],
+    [
+     "Clasificar las exocrinas (4 criterios)",
+     "Número de células (uni- o pluricelulares), estructura (conducto y porción secretora), producto, forma de descarga"
+    ],
+    [
+     "Clasificar las endocrinas",
+     "Por su producto: polipéptidos, aminas biogénicas, lípidos (micrografía: islote pancreático)"
+    ],
+    [
+     "Formación de las glándulas",
+     "Las células epiteliales proliferan hacia el conjuntivo; la exocrina conserva conducto y porción secretora; la endocrina pierde el conducto (secretora junto a capilares)"
+    ],
+    [
+     "Epitelios glandulares",
+     "Adhesión (uniones, muy poco fluido), polaridad y renovación, membrana basal, mioepiteliales debajo, avascularidad, inervación"
+    ],
+    [
+     "Polaridad",
+     "Apical (luz: secreción, absorción, movimiento), laterales (células vecinas), basal (membrana basal)"
+    ],
+    [
+     "Síndrome de Kartagener",
+     "Discinesia ciliar primaria (cilios inmóviles): dificultad respiratoria crónica, infertilidad masculina, otitis media, tos, asma"
+    ],
+    [
+     "Bronquitis del fumador",
+     "Más caliciformes (más moco) y menos cilios (metaplasia escamosa): se obstruyen las vías"
+    ],
+    [
+     "Acné",
+     "Glándulas holocrinas: en la pubertad la testosterona (ambos sexos) da exceso de sebo y queratina, que bloquea los conductos; Propionibacterium acnes inflama"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "3.2",
+   "titre": "Fibras, sustancia fundamental y adiposo",
+   "colonnes": [
+    "Tema",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "4 funciones del conectivo",
+     "Soporte estructural y metabólico; reserva energética; protección y barrera; reparación tisular"
+    ],
+    [
+     "Componentes",
+     "Células, fibras (colágeno, reticulares, elásticas) y sustancia fundamental amorfa (SFA)"
+    ],
+    [
+     "Colágeno",
+     "La fibra más abundante; muy fuerte y resistente; 28 tipos"
+    ],
+    [
+     "Formación del colágeno",
+     "Cadenas pro-α → procolágeno → tropocolágeno (hélice de 280-300 nm) → fibrillas (bandas cada 64 nm) → fibras de tipo I → haces"
+    ],
+    [
+     "Fibras elásticas (elastina)",
+     "Se estiran hasta 15 veces y recuperan su forma"
+    ],
+    [
+     "Fibras reticulares",
+     "Colágeno III, argirófilas"
+    ],
+    [
+     "SFA: qué es",
+     "Gel transparente (semifluido): soporte, rellena espacios (migración celular), barrera frente a patógenos, difusión"
+    ],
+    [
+     "SFA: de qué está hecha",
+     "Glucosaminoglicanos y proteoglicanos (carga negativa), glucoproteínas de adhesión (laminina, fibronectina), metaloproteinasas, agua e iones"
+    ],
+    [
+     "Célula mesenquimatosa pluripotente",
+     "Da fibroblastos, adipocitos, condroblastos y condrocitos, osteoblastos y osteocitos. Macrófagos, mastocitos, plasmocitos y osteoclastos vienen de la progenitora hematopoyética"
+    ],
+    [
+     "Tejido adiposo",
+     "15-25 % del peso; mucho riego e inervación simpática; reserva (triglicéridos), aislante, amortiguación, endocrino"
+    ],
+    [
+     "Adipocito",
+     "Célula mesenquimal → lipoblasto → adipocito; puede desdiferenciarse al movilizar la grasa"
+    ],
+    [
+     "Panículo adiposo",
+     "Bebés: capa aislante en todo el cuerpo; adultos: en zonas concretas (hormonas sexuales y adrenocorticales); leptina"
+    ],
+    [
+     "Mastocitos: dónde y qué liberan",
+     "Bajo la piel, en el revestimiento digestivo y junto a los vasos. Histamina: ↑ permeabilidad (edema, enrojecimiento, calor); hipersensibilidad, shock anafiláctico"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "4",
+   "titre": "Epidermis: los 5 estratos, de profundo a superficial",
+   "colonnes": [
+    "Estrato",
+    "Cómo es"
+   ],
+   "lignes": [
+    [
+     "Basal (germinativo)",
+     "Una capa de células cuboides, con muchas células madre y los demás tipos celulares dispersos"
+    ],
+    [
+     "Espinoso",
+     "8-10 capas de queratinocitos muy unidos (figura: célula de Langerhans)"
+    ],
+    [
+     "Granuloso",
+     "3-5 capas con gránulos de queratohialina y cuerpos laminares (secreción rica en lípidos: sellador)"
+    ],
+    [
+     "Lúcido",
+     "3-5 capas de queratinocitos muertos, transparentes y aplanados; SOLO en la piel gruesa"
+    ],
+    [
+     "Córneo",
+     "Queratinocitos muertos aplanados: solo láminas de queratina"
+    ]
+   ],
+   "note": "Epidermis: epitelio plano estratificado queratinizado, con 4 células: queratinocitos (barrera), melanocitos, células de Langerhans y de Merkel. Más gruesa en palmas y plantas; más fina en los párpados. El resumen del curso dice «4 estratos» pero enumera 5."
+  },
+  {
+   "tema": "4",
+   "titre": "La piel por capas",
+   "colonnes": [
+    "Capa",
+    "Tejido",
+    "Qué tiene"
+   ],
+   "lignes": [
+    [
+     "Epidermis",
+     "Epitelio plano estratificado queratinizado",
+     "5 estratos"
+    ],
+    [
+     "Dermis papilar",
+     "Conjuntivo laxo",
+     "Papilas dérmicas, vasos sanguíneos y linfáticos, receptores (Meissner)"
+    ],
+    [
+     "Dermis reticular",
+     "Conectivo denso irregular",
+     "Colágeno y fibras elásticas: piel elástica y extensible"
+    ],
+    [
+     "Hipodermis",
+     "Conjuntivo laxo rico en adipocitos, en lobulillos con tabiques",
+     "Vasos, terminaciones nerviosas, glándulas; ancla la piel, reserva y aislante; se espesa al ganar peso"
+    ]
+   ],
+   "note": "La dermis no tiene estratos: 2 zonas, 10-40 veces más gruesa que la epidermis. La piel: el órgano más grande, ~16 % del peso, 1-2 mm. Funciones: protección, termorregulación y líquidos, sensibilidad, excreción y absorción, vitamina D (UVB), reservorio de sangre."
+  },
+  {
+   "tema": "4",
+   "titre": "Receptores de la piel: ¿qué detecta cada uno?",
+   "colonnes": [
+    "Receptor",
+    "Responde a"
+   ],
+   "lignes": [
+    [
+     "Terminaciones libres",
+     "Dolor (figura: dolor, calor, frío)"
+    ],
+    [
+     "Meissner",
+     "Tacto ligero y vibraciones (dermis papilar)"
+    ],
+    [
+     "Pacini",
+     "Vibraciones y presión (figura: presión profunda)"
+    ],
+    [
+     "Merkel",
+     "Información táctil"
+    ],
+    [
+     "Ruffini",
+     "Presión sostenida"
+    ],
+    [
+     "Krause",
+     "Función específica desconocida; tacto en la dermis, tendones y ligamentos (propiocepción)"
+    ],
+    [
+     "Plexo de la raíz del pelo",
+     "Tacto"
+    ],
+    [
+     "Nociceptores",
+     "Dolor ante estímulos dañinos (térmicos, mecánicos o químicos)"
+    ],
+    [
+     "Termorreceptores",
+     "Cambios de temperatura"
+    ],
+    [
+     "Quimiorreceptores",
+     "Gusto y olfato"
+    ]
+   ],
+   "note": "Ojo: Ruffini = presión sostenida, no vibración. Vibraciones: Pacini y Meissner."
+  },
+  {
+   "tema": "4",
+   "titre": "Glándulas de la piel",
+   "colonnes": [
+    "Rasgo",
+    "Sudoríparas ecrinas",
+    "Sudoríparas apocrinas",
+    "Sebáceas"
+   ],
+   "lignes": [
+    [
+     "Dónde vierten",
+     "Sobre la piel",
+     "En los folículos pilosos",
+     "En un folículo; sin pelo (labios), directamente en la piel"
+    ],
+    [
+     "Dónde están",
+     "Casi toda la piel (tubulares simples)",
+     "Distribución limitada: axilas, areola y pezones, conducto auditivo, región perianal",
+     "Junto al pelo; también en los labios"
+    ],
+    [
+     "Desde cuándo",
+     "Al nacer",
+     "La pubertad",
+     "—"
+    ],
+    [
+     "Producto",
+     "Sudor acuoso",
+     "Olor corporal; secreción apocrina (lípidos)",
+     "Sebo: ácidos grasos (pH bajo, antibacteriano), lípidos, restos celulares; secreción holocrina"
+    ],
+    [
+     "Para qué",
+     "Termorregulación",
+     "—",
+     "Proteger la piel: la lubrica, la mantiene suave, la impermeabiliza"
+    ],
+    [
+     "Tamaño",
+     "—",
+     "Mayores que las ecrinas",
+     "—"
+    ]
+   ],
+   "note": "Sudor: porción secretora profunda en la dermis + conducto; lo activan el calor, el ejercicio, las hormonas y el estrés emocional (palmas, plantas, axilas, frente). Ceruminosas: cerumen, en el oído externo."
+  },
+  {
+   "tema": "4",
+   "titre": "Pelo y uña: las partes",
+   "colonnes": [
+    "Estructura",
+    "Lo que dice el curso"
+   ],
+   "lignes": [
+    [
+     "Pelo",
+     "Tallo, raíz y folículo piloso (figura: bulbo)"
+    ],
+    [
+     "Folículo piloso",
+     "Invaginación tubular oblicua de la epidermis donde se produce y crece el pelo; con glándulas sebáceas, músculo erector y plexos sanguíneos"
+    ],
+    [
+     "Uña",
+     "Placas de células epidérmicas queratinizadas, muertas y duras: manipular objetos pequeños, proteger la punta de los dedos"
+    ],
+    [
+     "Uña, de distal a proximal",
+     "Extremo libre → cuerpo (placa) → lúnula → eponiquio (cutícula) → raíz"
+    ],
+    [
+     "Hiponiquio",
+     "= lecho ungular"
+    ],
+    [
+     "Células de la uña",
+     "Salen de las células superficiales de la matriz ungular"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "5",
+   "titre": "Articulaciones: tipo → movilidad → ejemplo",
+   "colonnes": [
+    "Tipo",
+    "Qué une los huesos",
+    "Movilidad",
+    "Ejemplo del curso"
+   ],
+   "lignes": [
+    [
+     "Fibrosa: sutura",
+     "Poco conectivo denso irregular",
+     "Inmóvil en el adulto (sinartrosis)",
+     "Solo en el cráneo: sutura coronal (frontal y parietal); si se fusiona: sinostosis"
+    ],
+    [
+     "Fibrosa: sindesmosis",
+     "Más conectivo denso irregular, en haz (ligamento)",
+     "Limitada (anfiartrosis)",
+     "Tibioperonea distal; gonfosis"
+    ],
+    [
+     "Fibrosa: gonfosis",
+     "Ligamento periodontal (denso irregular)",
+     "Inmóvil (sinartrosis), aunque es una sindesmosis",
+     "Las raíces de los dientes en sus cuencas"
+    ],
+    [
+     "Fibrosa: membrana interósea",
+     "Lámina de conectivo denso irregular",
+     "Leve (anfiartrosis)",
+     "Radio y cúbito; tibia y peroné"
+    ],
+    [
+     "Cartilaginosa: sincondrosis",
+     "Cartílago hialino",
+     "Inmóvil (sinartrosis)",
+     "Placa epifisaria (se vuelve sinostosis al acabar el crecimiento)"
+    ],
+    [
+     "Cartilaginosa: sínfisis",
+     "Disco de fibrocartílago",
+     "Poco móvil (anfiartrosis)",
+     "Pubis; todas en la línea media"
+    ],
+    [
+     "Sinovial",
+     "Cavidad sinovial; cápsula (fibrosa externa de denso irregular + sinovial interna); cartílago articular hialino",
+     "Gran movilidad (diartrosis)",
+     "Los 6 tipos de la tabla siguiente"
+    ]
+   ],
+   "note": "Fibrosas y cartilaginosas: sin cavidad sinovial. Las 3 fibrosas: suturas, sindesmosis, membranas interóseas. Todas las diartrosis son sinoviales. Enfermedad periodontal: inflamación y degeneración del ligamento periodontal y del hueso."
+  },
+  {
+   "tema": "5",
+   "titre": "Sinoviales: los 6 tipos (y la ATM)",
+   "colonnes": [
+    "Tipo",
+    "Superficies",
+    "Ejemplo del curso",
+    "Ejes"
+   ],
+   "lignes": [
+    [
+     "Artrodia",
+     "Planas o algo curvas",
+     "Navicular con 2.º y 3.er cuneiformes",
+     "Biaxial o triaxial"
+    ],
+    [
+     "Gínglimo (bisagra)",
+     "Convexa que encaja en cóncava",
+     "Codo: tróclea del húmero y escotadura troclear del cúbito",
+     "Uniaxial"
+    ],
+    [
+     "Trocoide",
+     "Redondeada o puntiforme, en un anillo de hueso y ligamento",
+     "Cabeza del radio y escotadura radial del cúbito",
+     "Uniaxial"
+    ],
+    [
+     "Condílea",
+     "Proyección ovalada en una depresión ovalada",
+     "Radio con escafoides y semilunar",
+     "Biaxial"
+    ],
+    [
+     "Silla de montar",
+     "Un hueso en forma de silla; el otro «se sienta» en ella",
+     "Trapecio y 1.er metacarpiano",
+     "Biaxial"
+    ],
+    [
+     "Enartrosis",
+     "Esfera en una depresión en copa",
+     "Cabeza del fémur y acetábulo del coxal",
+     "Triaxial"
+    ]
+   ],
+   "note": "ATM: la única articulación móvil entre huesos del cráneo (solo se mueve la mandíbula). El curso dice trocoide + artrodia (en realidad gínglimo + artrodia). Apófisis condílea de la mandíbula con fosa mandibular y tubérculo articular del temporal; disco articular (menisco) que separa 2 compartimentos, cavidad sinovial, cápsula, ligamentos lateral, esfenomandibular y estilomandibular. Compartimento inferior: abrir y cerrar; superior: protraer, retraer, lateralidad, rotación mínima."
+  },
+  {
+   "tema": "5",
+   "titre": "Movimientos por pares",
+   "colonnes": [
+    "Movimiento",
+    "Qué es",
+    "Su contrario"
+   ],
+   "lignes": [
+    [
+     "Flexión",
+     "Disminuye el ángulo entre los huesos",
+     "Extensión: lo aumenta"
+    ],
+    [
+     "Aducción",
+     "Se acerca a la línea media",
+     "Abducción: se aleja"
+    ],
+    [
+     "Rotación",
+     "Un hueso gira sobre su eje longitudinal (medial y lateral: hombro, cadera)",
+     "—"
+    ],
+    [
+     "Circunducción",
+     "Movimiento circular de la porción distal",
+     "—"
+    ],
+    [
+     "Inversión",
+     "Plantas hacia medial",
+     "Eversión: hacia lateral"
+    ],
+    [
+     "Dorsiflexión",
+     "Pie hacia el dorso (cara superior)",
+     "Flexión plantar: hacia la planta"
+    ],
+    [
+     "Supinación",
+     "El antebrazo gira la palma hacia adelante",
+     "Pronación: hacia atrás"
+    ],
+    [
+     "Oposición",
+     "El pulgar cruza la palma hasta los pulpejos de los dedos",
+     "—"
+    ]
+   ],
+   "note": "ATM (figura): elevación, depresión, protracción y retracción."
+  },
+  {
+   "tema": "5",
+   "titre": "Posición, planos y dirección",
+   "colonnes": [
+    "Término",
+    "Significado"
+   ],
+   "lignes": [
+    [
+     "Posición anatómica",
+     "De pie, frente al observador; cabeza y ojos al frente; brazos a los costados con las palmas al frente; piernas juntas, pies paralelos hacia delante"
+    ],
+    [
+     "Decúbito prono / supino",
+     "Boca abajo / boca arriba"
+    ],
+    [
+     "Plano sagital",
+     "Vertical: derecha e izquierda (mediosagital, parasagital)"
+    ],
+    [
+     "Plano frontal (coronal)",
+     "Vertical, paralelo a la frente: anterior (ventral) y posterior (dorsal)"
+    ],
+    [
+     "Plano transversal (horizontal)",
+     "Craneal (superior) y caudal (inferior); perpendicular al eje longitudinal"
+    ],
+    [
+     "Plano oblicuo",
+     "Cualquier ángulo distinto de 90°"
+    ],
+    [
+     "Superior / inferior",
+     "Cefálico o craneal: hacia la cabeza / caudal: lejos de ella"
+    ],
+    [
+     "Anterior / posterior",
+     "Ventral / dorsal"
+    ],
+    [
+     "Medial / lateral",
+     "Cerca de la línea media / lejos de ella"
+    ],
+    [
+     "Ipsilateral / contralateral",
+     "Del mismo lado / del lado opuesto"
+    ],
+    [
+     "Proximal / distal",
+     "Cerca de la unión del miembro con el tronco (o del origen) / lejos"
+    ],
+    [
+     "Superficial / profundo",
+     "Externo, cerca de la superficie / interno, lejos de ella"
+    ],
+    [
+     "Cubital / radial",
+     "Antebrazo: medial / lateral"
+    ],
+    [
+     "Tibial / peroneal",
+     "Pierna: medial / lateral"
+    ],
+    [
+     "Mano / pie",
+     "Dorsal y palmar / dorsal y plantar; «derecho» = el lado derecho del sujeto"
+    ]
+   ],
+   "note": "Ingle (ejemplo del curso): nervio femoral lateral a la arteria femoral; vena femoral medial."
+  },
+  {
+   "tema": "5",
+   "titre": "Cavidades y regiones",
+   "colonnes": [
+    "Cavidad",
+    "Qué la forma o la limita",
+    "Qué contiene"
+   ],
+   "lignes": [
+    [
+     "Craneal",
+     "Huesos craneales",
+     "Encéfalo"
+    ],
+    [
+     "Conducto vertebral",
+     "Columna vertebral",
+     "Médula espinal y comienzo de los nervios espinales"
+    ],
+    [
+     "Torácica",
+     "Costillas, músculos del tórax, esternón, columna torácica",
+     "2 pleurales (pleura; un pulmón cada una), la pericárdica (pericardio; corazón) y el mediastino"
+    ],
+    [
+     "Mediastino",
+     "Entre los pulmones: del esternón a la columna y de la 1.ª costilla al diafragma",
+     "Todo salvo los pulmones: corazón, esófago, tráquea, timo, grandes vasos"
+    ],
+    [
+     "Abdominopélvica",
+     "Del diafragma a la ingle",
+     "Abdominal: estómago, bazo, hígado, vesícula, intestino delgado, casi todo el grueso (peritoneo). Pélvica: vejiga, parte del grueso, órganos reproductores"
+    ]
+   ],
+   "note": "9 regiones, por filas: hipocondrio derecho, epigastrio, hipocondrio izquierdo; flanco derecho, umbilical, flanco izquierdo; fosa ilíaca derecha, hipogastrio, fosa ilíaca izquierda (separadas por las líneas medioclaviculares). Órganos de las cavidades del tronco = vísceras."
+  },
+  {
+   "tema": "5",
+   "titre": "Huesos: formas, partes y médula",
+   "colonnes": [
+    "Tipo o parte",
+    "Cómo es",
+    "Ejemplos"
+   ],
+   "lignes": [
+    [
+     "Largos",
+     "Diáfisis de hueso compacto; epífisis con mucho esponjoso",
+     "Fémur, tibia, peroné, húmero, cúbito, radio, falanges"
+    ],
+    [
+     "Cortos",
+     "Cúbicos y anchos, esponjosos salvo la superficie (compacta)",
+     "Carpo (muñeca), tarso (tobillo)"
+    ],
+    [
+     "Planos",
+     "2 capas paralelas y una esponjosa entre ellas; protegen",
+     "Cráneo, esternón, costillas, escápula"
+    ],
+    [
+     "Irregulares",
+     "Formas complejas",
+     "Vértebras, huesos de la cadera, algunos de la cara, calcáneo"
+    ],
+    [
+     "Sesamoideos",
+     "Forma de semilla de sésamo; protegen tendones",
+     "Rótula, palmas, plantas"
+    ],
+    [
+     "Hueso largo",
+     "Diáfisis (tubo), epífisis (extremos con cartílago articular), metáfisis (entre ambas); periostio fuera, endostio en el canal medular",
+     "—"
+    ],
+    [
+     "Médula ósea",
+     "Roja: esponjoso de epífisis y metáfisis (células sanguíneas). Amarilla: cavidad de la diáfisis en el adulto (triglicéridos)",
+     "—"
+    ],
+    [
+     "Tejido óseo",
+     "No laminar (inmaduro) → laminar: esponjoso (trabéculas, dentro) y compacto (osteonas, fuera)",
+     "—"
+    ],
+    [
+     "Carpo y tarso (figura)",
+     "Carpo: escafoides, semilunar, piramidal, trapecio, trapezoide, hueso grande y ganchoso",
+     "Tarso: astrágalo y calcáneo"
+    ]
+   ],
+   "note": "El hueso es un órgano (óseo, cartílago, conectivo denso, epitelio, adiposo, nervioso). 6 funciones: sostén e inserción muscular, protección, movimiento, minerales, médula roja (sangre), amarilla (triglicéridos). Remodelación: hueso nuevo y destrucción del viejo a la vez."
+  }
+ ]
+}
