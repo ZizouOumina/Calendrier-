@@ -1,5 +1,5 @@
 <title>QCM des examens</title>
-<meta name="claude:search" content="Un entraîneur de QCM d'examen en espagnol pour la première année d'odontologie, une matière par onglet. On choisit ses cours, puis on lance une série de 10 questions, un examen blanc chronométré de 20, 30 ou 60 questions ou la révision de ses erreurs, avec correction expliquée et barème négatif d'un tiers. Un code permet de refaire l'examen blanc d'un ami pour comparer les notes. Ressemble à une plateforme d'annales. Une fiche reprend les questions ratées et chaque cours en entier.">
+<meta name="claude:search" content="Un entraîneur de QCM d'examen en espagnol pour la première année d'odontologie, une matière par onglet. On choisit ses cours, puis on lance une série de 10 questions, un examen blanc chronométré de 20, 30 ou 60 questions ou la révision de ses erreurs, avec correction expliquée et barème négatif d'un tiers. Un code à 4 chiffres permet de refaire l'examen blanc d'un ami pour comparer les notes. Ressemble à une plateforme d'annales. Une fiche reprend les questions ratées et chaque cours en entier.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,6 +134,9 @@ const TIT={"ana":{"1.1":"Homeostasis I","1.2":"Homeostasis II","2.1":"Fisiologí
 "antro":{"1":"Introducción a la Antropología y a las Ciencias de la Salud","2":"La salud y la enfermedad en la historia","3":"Desarrollo histórico de la ética profesional","4":"La paleodontología","5":"La odontología en la Antigüedad","6":"La medicina medieval","7":"Odontología renacentista","8":"Medicina dental en el siglo XVIII","9":"La odontología en el siglo XIX","10":"El siglo XX"}};
 const SERIE=10,EXAM=30,EXAM_MIN=45,DAY=864e5,NIV=['','facile','moyen','difficile'],L='ABCD';
 const SITE='https://claude.ai/artifact/2MgesYg2mfgzzPbTjemDc5';
+// Codes à 4 chiffres : les cours (une plage de cours qui se suivent), la longueur et la variante du tirage.
+// Plages qui partent du 1er cours : 110 variantes chacune ; autres plages : 3 ; 9867 à 9999 : examens recopiés tels quels.
+const LENS=[20,30,60],VA=110,VB=3,FIX0=9867,FIXES={"ana":{"9999":{"ids":["q-ana-2.2-014","q-ana-4-047","q-ana-5-062","q-ana-3.1-057","q-ana-5-021","q-ana-2.1-106","q-ana-2.1-030","q-ana-2.3-019","q-ana-2.2-021","q-ana-3.2-029","q-ana-3.1-076","q-ana-3.1-041","q-ana-3.2-075","q-ana-3.1-093","q-ana-2.1-019","q-ana-2.1-055","q-ana-3.1-096","q-ana-3.1-124","q-ana-3.2-076","q-ana-3.1-029","q-ana-2.1-104","q-ana-2.1-023","q-ana-4-020","q-ana-2.3-011","q-ana-3.2-045","q-ana-3.1-056","q-ana-3.2-005","q-ana-1.1-037","q-ana-5-024","q-ana-1.1-008","q-ana-2.3-048","q-ana-2.2-009","q-ana-2.1-108","q-ana-3.1-032","q-ana-4-001","q-ana-3.1-108","q-ana-1.2-037","q-ana-5-057","q-ana-2.2-002","q-ana-1.2-013","q-ana-2.3-050","q-ana-2.1-008","q-ana-1.1-011","q-ana-1.2-016","q-ana-2.2-049","q-ana-3.1-067","q-ana-5-011","q-ana-2.3-035","q-ana-1.2-038","q-ana-3.2-066","q-ana-3.2-046","q-ana-2.1-105","q-ana-4-007","q-ana-4-003","q-ana-3.1-048","q-ana-5-072","q-ana-3.2-067","q-ana-5-070","q-ana-2.1-024","q-ana-1.1-038"],"nota":7.1}}};
 const app=document.getElementById('app'),mats=document.getElementById('mats');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(x,d=1)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -211,10 +214,20 @@ function dur(m){return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60
 // Examen à partager : matière, note ×10, puis 3 caractères par question (le cours, puis son numéro, en base 36)
 function codeOf(k,ids,nota){const T=Object.keys(TIT[k]||{}).sort(tsort);let s='';for(const id of ids||[]){const m=/^q-[a-z]+-([\d.]+)-(\d+)$/.exec(id),i=m?T.indexOf(m[1]):-1,n=m?+m[2]:-1;if(i<0||i>35||n<0||n>1295)return '';s+=i.toString(36)+n.toString(36).padStart(2,'0')}return s?k+'-'+Math.round(Math.max(0,Math.min(10,+nota||0))*10)+'-'+s:''}
 function decode(str){const m=/(ana|epi|bio|doc|antro)-(\d{1,3})-([0-9a-z]+)/.exec(String(str||'').toLowerCase());if(!m||m[3].length%3)return null;const k=m[1],T=Object.keys(TIT[k]||{}).sort(tsort),ids=[];for(let i=0;i<m[3].length;i+=3){const t=T[parseInt(m[3][i],36)];if(!t)return null;ids.push('q-'+k+'-'+t+'-'+String(parseInt(m[3].slice(i+1,i+3),36)).padStart(3,'0'))}return {k,nota:Math.min(100,+m[2])/10,ids,code:m[0]}}
-function partage(k,ids,nota,tema){const code=codeOf(k,ids,nota);if(!code)return null;const n=ids.length,m=MATS.find(x=>x.k===k);
+function partage(k,ids,nota,tema,c4){const m=MATS.find(x=>x.k===k),n=(ids||[]).length;c4=c4||fixeOf(k,ids);
+  if(c4)return {code:c4,text:`Examen blanc · ${m.nom} · code ${c4}\n${n} questions, ${tema?'cours '+tema:'tous les cours'}, ${dur(exMin(n))}. Mon score : ${num(+nota)}/10.\nSur le site, onglet ${m.nom}, tape ${c4} dans « Examen d'un pote » :\n${SITE}#${k}-${c4}`};
+  const code=codeOf(k,ids,nota);if(!code)return null;
   return {code,text:`Fais le même examen blanc que moi en ${m.nom} : ${n} questions${tema?' sur les cours '+tema:''}, ${dur(exMin(n))}.\n\nOuvre ce lien : ${SITE}#${code}\n\nSi l'examen ne s'ouvre pas tout seul, colle ce code sur le site, dans « Examen d'un pote » :\n${code}\n\nMon score : ${num(+nota)}/10. À toi !`}}
-function shareBox(){return S.share?`<div class="share"><b>Message à envoyer à tes potes</b><textarea id="sharetxt" readonly rows="8">${esc(S.share.text)}</textarea><div class="row2" style="margin-top:8px"><button class="btn main" data-copy>Copier le message</button><button class="btn quiet" data-unshare>Fermer</button></div><p class="note" id="copymsg" style="margin-top:6px">Tes potes font le même examen sur leur site, puis vous comparez vos notes.</p></div>`:''}
+function shareBox(){return S.share?`<div class="share"><b>Message à envoyer à tes potes</b><textarea id="sharetxt" readonly rows="8">${esc(S.share.text)}</textarea><div class="row2" style="margin-top:8px"><button class="btn main" data-copy>Copier le message</button><button class="btn quiet" data-unshare>Fermer</button></div><p class="note" id="copymsg" style="margin-top:6px">${/^\d{4}$/.test(S.share.code)?'Ou dis-leur juste le code : '+S.share.code+'.':'Pas de code à 4 chiffres pour cet examen (il date d’avant les codes, ou ta compilation saute des cours) : envoie tout le message.'}</p></div>`:''}
 function lancerCode(str){
+  const s=String(str||''),s0=s.replace(/\s/g,''),c=/^\d{4}$/.test(s0)?s0:((/code\s*:?\s*(\d{4})(?!\d)/i.exec(s)||[])[1]||'');
+  if(c){S.codeMsg='';S.view='home';const k=S.mat,b=S.banks[k];
+    if(!b||!b.length){S.code=c;S.codeMsg=b?`Cette matière n'a pas encore de questions ici.`:'Les questions chargent : réessaie dans un instant.';render();return}
+    const fx=(FIXES[k]||{})[c],ex={code4:c};let qs;
+    if(fx){const by={};for(const q of b)by[q.id]=q;qs=fx.ids.map(i=>by[i]).filter(Boolean);ex.pote=fx.nota;ex.manque=fx.ids.length-qs.length}
+    else{const d=code4Dec(k,c);if(!d){S.code=c;S.codeMsg=`Ce code ne correspond à aucun examen.`;render();return}qs=pickExam(k,d.sel,d.len,mulberry32(+c));ex.tema=d.sel.length===temas(k).length?'':selLab(k,d.sel)}
+    if(!qs.length){S.codeMsg=`Aucune question de ce code n'existe ici.`;render();return}
+    S.code='';start('exam',qs,ex);return}
   const d=decode(str);S.codeMsg='';S.view='home';
   if(!d){S.codeMsg=`Ce code ne marche pas : vérifie qu'il est complet.`;render();return}
   if(S.mat!==d.k){S.mat=d.k;S.tema='';const m=cur();loadBank(m);loadProg(m.k)}
@@ -225,7 +238,9 @@ function lancerCode(str){
   if(!qs.length){S.codeMsg=`Aucune question de ce code n'existe ici.`;render();return}
   S.code='';start('exam',qs,{pote:d.nota,manque:d.ids.length-qs.length});
 }
-function fromHash(){let h='';try{h=decodeURIComponent(location.hash||'')}catch(e){}const d=decode(h);if(d&&(!S.quiz||S.quiz.end||S.view!=='quiz')){S.code=d.code;S.codeMsg='';S.mat=d.k;S.view='home'}}
+function fromHash(){let h='';try{h=decodeURIComponent(location.hash||'')}catch(e){}if(S.quiz&&S.view==='quiz'&&!S.quiz.end)return;
+  const m4=/^#?(ana|epi|bio|doc|antro)-(\d{4})$/.exec(h.trim());if(m4){S.mat=m4[1];S.code=m4[2];S.codeMsg='';S.view='home';return}
+  const d=decode(h);if(d){S.code=d.code;S.codeMsg='';S.mat=d.k;S.view='home'}}
 function pickSerie(k,tema){
   const P=S.prog[k]||{},now=Date.now(),all=pool(k,tema);
   const due=shuffle(all.filter(q=>{const a=P[key(q.id)];return a&&a[5]&&a[5]<=now}));
@@ -237,17 +252,36 @@ function pickErr(k,tema){
   const P=S.prog[k]||{},now=Date.now(),all=pool(k,tema).filter(q=>{const a=P[key(q.id)];return a&&a[5]});
   return all.sort((p,r)=>P[key(p.id)][5]-P[key(r.id)][5]).filter((q,i)=>i<SERIE||P[key(q.id)][5]<=now).slice(0,SERIE);
 }
-function pickExam(k,sel){
-  const all=pool(k,sel),N=Math.min(S.exN,all.length),by={},out=[];
+function pickExam(k,sel,len,r){
+  r=r||Math.random;const all=pool(k,sel),N=Math.min(len||S.exN,all.length),by={},out=[];
   for(const q of all)(by[q.tema]||(by[q.tema]=[])).push(q);
-  for(const t in by){const share=Math.max(1,Math.round(N*by[t].length/all.length));out.push(...shuffle(by[t].slice()).slice(0,share))}
-  if(out.length<N){const used=new Set(out.map(q=>q.id));out.push(...shuffle(all.filter(q=>!used.has(q.id))).slice(0,N-out.length))}
-  return shuffle(out).slice(0,N);
+  for(const t of Object.keys(by).sort(tsort)){const share=Math.max(1,Math.round(N*by[t].length/all.length));out.push(...shuffleR(by[t].slice(),r).slice(0,share))}
+  if(out.length<N){const used=new Set(out.map(q=>q.id));out.push(...shuffleR(all.filter(q=>!used.has(q.id)),r).slice(0,N-out.length))}
+  return shuffleR(out,r).slice(0,N);
 }
+// Même code = même tirage sur les deux sites : mêmes questions, même ordre, mêmes lettres
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffleR(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function plages(k){const T=temas(k).map(g=>g.t),A=[],B=[];for(let i=0;i<T.length;i++)for(let j=i;j<T.length;j++)(i?B:A).push([i,j]);return {T,A,B}}
+function usedCodes(k){return new Set([...ls.get('qcm-c4',[]).filter(x=>x.startsWith(k+'-')).map(x=>x.slice(k.length+1)),...(S.ses[k]||[]).concat(localSes.filter(x=>x.mat===k)).map(x=>x.code4).filter(Boolean)])}
+function marque(k,c){const u=ls.get('qcm-c4',[]);if(!u.includes(k+'-'+c)){u.push(k+'-'+c);ls.set('qcm-c4',u.slice(-2000))}}
+function code4Of(k,sel,len,used){
+  const {T,A,B}=plages(k),li=LENS.indexOf(len),L3=LENS.length;if(li<0||!T.length)return '';let i=0,j=T.length-1;
+  if(sel.length){const ix=sel.map(t=>T.indexOf(t)).sort((a,b)=>a-b);if(ix[0]<0||ix.some((x,n)=>x!==ix[0]+n))return '';i=ix[0];j=ix[ix.length-1]}
+  const a=A.findIndex(p=>p[0]===i&&p[1]===j),b=B.findIndex(p=>p[0]===i&&p[1]===j);if(a<0&&b<0)return '';
+  const V=a>=0?VA:VB,base=a>=0?(a*L3+li)*VA:A.length*L3*VA+(b*L3+li)*VB,libres=[];
+  for(let v=0;v<V;v++){const c=String(base+v).padStart(4,'0');if(base+v<FIX0&&!used.has(c))libres.push(c)}
+  return libres.length?libres[Math.floor(Math.random()*libres.length)]:'';
+}
+function code4Dec(k,c){const {T,A,B}=plages(k),n=+c,L3=LENS.length,bA=A.length*L3*VA;let p=null,li=0;
+  if(n<bA){const g=Math.floor(n/VA);p=A[Math.floor(g/L3)];li=g%L3}else if(n<FIX0){const g=Math.floor((n-bA)/VB);p=B[Math.floor(g/L3)];li=g%L3}
+  return p?{sel:T.slice(p[0],p[1]+1),len:LENS[li]}:null}
+function fixeOf(k,ids){const F=FIXES[k]||{},s=(ids||[]).join();return Object.keys(F).find(c=>F[c].ids.join()===s)||''}
 function start(mode,list,extra){
-  const k=S.mat,sel=selOf(k),qs=list||(mode==='serie'?pickSerie(k,sel):mode==='exam'?pickExam(k,sel):pickErr(k,sel));
+  const k=S.mat,sel=selOf(k),c4=(extra&&extra.code4)||(!list&&mode==='exam'?code4Of(k,sel,S.exN,usedCodes(k)):''),rq=c4?mulberry32(+c4+7919):Math.random,qs=list||(mode==='serie'?pickSerie(k,sel):mode==='exam'?pickExam(k,sel,S.exN,c4?mulberry32(+c4):null):pickErr(k,sel));
+  if(c4)marque(k,c4);
   if(!qs.length)return;
-  S.quiz={mode,mat:k,tema:selLab(k,list&&mode==='exam'?[...new Set(qs.map(q=>q.tema))]:sel),items:qs.map(q=>({q,ord:shuffle([0,1,2,3]),pick:null,done:false})),i:0,t0:Date.now(),lim:mode==='exam'?Math.max(10,Math.round(qs.length*EXAM_MIN/EXAM))*6e4:0,end:0};if(extra)Object.assign(S.quiz,extra);
+  S.quiz={mode,mat:k,code4:c4,tema:selLab(k,list&&mode==='exam'?[...new Set(qs.map(q=>q.tema))]:sel),items:qs.map(q=>({q,ord:shuffleR([0,1,2,3],rq),pick:null,done:false})),i:0,t0:Date.now(),lim:mode==='exam'?Math.max(10,Math.round(qs.length*EXAM_MIN/EXAM))*6e4:0,end:0};if(extra)Object.assign(S.quiz,extra);
   S.view='quiz';S.ask=false;S.share=null;render();window.scrollTo(0,0);startTick();
 }
 function startTick(){clearInterval(timer.t);timer.t=setInterval(tick,1000);tick()}
@@ -273,7 +307,7 @@ function finish(){
   const r=Q.items.map(res),o=r.filter(c=>c==='o').length,x=r.filter(c=>c==='x').length,b=r.length-o-x;
   const nota=Math.max(0,o-x/3)/r.length*10;
   Q.sum={o,x,b,nota};
-  const ses={mat:Q.mat,modo:Q.mode,tema:Q.tema,n:r.length,ok:o,ko:x,bl:b,nota:Math.round(nota*10)/10,dur:Q.end-Q.t0,fin:Q.end,ids:Q.items.map(it=>it.q.id),r:r.join('')};
+  const ses={mat:Q.mat,modo:Q.mode,tema:Q.tema,code4:Q.code4||'',n:r.length,ok:o,ko:x,bl:b,nota:Math.round(nota*10)/10,dur:Q.end-Q.t0,fin:Q.end,ids:Q.items.map(it=>it.q.id),r:r.join('')};
   (S.ses[Q.mat]||(S.ses[Q.mat]=[])).unshift(ses);S.ses[Q.mat]=S.ses[Q.mat].slice(0,8);
   localSes.unshift(ses);ls.set('qcm-ses',localSes.slice(0,60));
   if(db)db.collection('sesiones').add(ses).catch(()=>{});
@@ -293,8 +327,8 @@ function home(){
   const chips=`<h3>Tes cours</h3><div class="chips" role="group" aria-label="Cours de la séance"><button class="chip q" data-selall aria-pressed="${!sel.length}">Tous</button>${vus.length&&vus.length<T.length?`<button class="chip q" data-selvus aria-pressed="${sel.join()===vus.join()}">Déjà vus (${vus.length})</button>`:''}${T.map(g=>`<button class="chip" data-tsel="${esc(g.t)}" aria-pressed="${sel.includes(g.t)}" title="${esc((TIT[k]||{})[g.t]||'')} · ${g.qs.length} questions">${esc(g.t)}</button>`).join('')}</div>
     <p class="note" style="margin-top:8px">${sel.length?`Ta compilation : ${esc(selLab(k,sel))} · ${num(pl.length,0)} questions. Série, examen blanc, erreurs et fiche ne prennent que ces cours.`:'Touche les cours à mettre dans ta compilation. Sans choix, tous les cours y passent.'}${m.hors?` Les cours ${m.hors.join(' et ')} sont retirés : pas à l'examen.`:''}</p>`;
   const ses=(S.ses[k]||localSes.filter(x=>x.mat===k)).slice(0,6);
-  const dc=S.code?decode(S.code):null;
-  return head+(dc?`<div class="confirm" style="margin:0 0 18px"><b>Un pote t'envoie son examen blanc :</b> ${dc.ids.length} questions, ${dur(exMin(dc.ids.length))}. Son score s'affichera à la fin.<div class="row2"><button class="btn main" data-code>Lancer l'examen</button><button class="btn quiet" data-nocode>Plus tard</button></div></div>`:'')+`<div class="grid"><section>
+  const dc=S.code?(/^\d{4}$/.test(S.code)?{c4:S.code}:decode(S.code)):null;
+  return head+(dc?`<div class="confirm" style="margin:0 0 18px"><b>Un pote t'envoie un examen blanc${dc.c4?' : code '+dc.c4:''}.</b> ${dc.c4?'Mêmes questions, même ordre, même chrono que lui.':`${dc.ids.length} questions, ${dur(exMin(dc.ids.length))}. Son score s'affichera à la fin.`}<div class="row2"><button class="btn main" data-code>Lancer l'examen</button><button class="btn quiet" data-nocode>Plus tard</button></div></div>`:'')+`<div class="grid"><section>
     ${chips}
     <div class="kpis"><div class="kpi"><b>${num(s.vu,0)}</b><span>vues sur ${num(s.n,0)}</span></div><div class="kpi"><b>${s.vu?sc+' %':'–'}</b><span>justes à la dernière réponse</span></div><div class="kpi"><b>${s.due}</b><span>erreurs à revoir</span></div></div>
     <div class="act">
@@ -304,13 +338,13 @@ function home(){
       <button class="go alt" data-fiche="pieges"><span><b>Ma fiche</b><br><span>${nP?nP+' piège'+(nP>1?'s':'')+' : tes':'Tes'} questions ratées, écrites comme le cours, et tout le cours tema par tema</span></span><span aria-hidden="true">→</span></button>
     </div>
     <label for="exn">Longueur de l'examen blanc</label><select id="exn">${[20,30,60].map(n=>`<option value="${n}"${n===S.exN?' selected':''}>${n} questions · ${dur(exMin(n))}</option>`).join('')}</select>
-    <label for="code">Examen d'un pote</label><form class="codebox" data-codeform><input id="code" value="${esc(S.code)}" placeholder="Colle son code ou tout son message" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Lancer</button></form>${S.codeMsg?`<p class="note" style="color:var(--ko)">${esc(S.codeMsg)}</p>`:''}
+    <label for="code">Examen d'un pote</label><form class="codebox" data-codeform><input id="code" value="${esc(S.code)}" placeholder="Son code à 4 chiffres" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Lancer</button></form>${S.codeMsg?`<p class="note" style="color:var(--ko)">${esc(S.codeMsg)}</p>`:''}
     <p class="note">Une question ratée ou laissée en blanc revient le lendemain, puis 3 et 7 jours plus tard tant que tu la réussis. Clavier : 1 à 4 pour répondre, 0 pour « je ne sais pas », Entrée pour la suivante.</p>
   </section><section>
     <h3>Par cours</h3>
     <div class="legend"><span><i style="background:var(--ok)"></i>juste</span><span><i style="background:var(--ko)"></i>faux</span><span><i style="background:var(--bl)"></i>blanc</span><span>(ta dernière réponse à chaque question)</span></div>
     <div class="rows">${T.map(g=>{const t=stats(k,g.qs);return `<div class="row${sel.includes(g.t)?' on':''}"><span class="t">${esc(g.t)} <small>${esc((TIT[k]||{})[g.t]||'')}</small></span><span class="n">${t.vu}/${t.n}${t.due?' · '+t.due+' à revoir':''}</span>${bars(t)}</div>`}).join('')}</div>
-    ${ses.length?`<h3 style="margin-top:26px">Dernières séances</h3><div class="tbl"><table class="ses"><tbody>${ses.map((x,i)=>`<tr><td>${esc(new Date(x.fin).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}</td><td>${x.modo==='exam'?'Examen blanc':x.modo==='err'?'Erreurs':'Série'}${x.tema?' · '+esc(x.tema):''}</td><td>${x.ok}/${x.n} justes</td><td><b>${num(+x.nota)}</b>/10</td><td>${x.modo==='exam'&&Array.isArray(x.ids)&&x.ids.length?`<button class="btn quiet sm" data-sharei="${i}">Envoyer</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:''}
+    ${ses.length?`<h3 style="margin-top:26px">Dernières séances</h3><div class="tbl"><table class="ses"><tbody>${ses.map((x,i)=>`<tr><td>${esc(new Date(x.fin).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}</td><td>${x.modo==='exam'?'Examen blanc':x.modo==='err'?'Erreurs':'Série'}${x.tema?' · '+esc(x.tema):''}${x.modo==='exam'&&(x.code4||fixeOf(k,x.ids))?' · code '+esc(x.code4||fixeOf(k,x.ids)):''}</td><td>${x.ok}/${x.n} justes</td><td><b>${num(+x.nota)}</b>/10</td><td>${x.modo==='exam'&&Array.isArray(x.ids)&&x.ids.length?`<button class="btn quiet sm" data-sharei="${i}">Envoyer</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:''}
     ${shareBox()}
   </section></div>`;
 }
@@ -333,10 +367,11 @@ function quiz(){
   return h+`<p class="keys">Clavier : 1 à 4 (ou A à D) pour répondre, 0 pour ${ex?'laisser en blanc':'« je ne sais pas »'}, Entrée pour la suivante.</p></div>`;
 }
 function fin(){
-  const Q=S.quiz,{o,x,b,nota}=Q.sum,k=Q.mat,miss=Q.items.filter(it=>res(it)!=='o');
+  const Q=S.quiz,{o,x,b,nota}=Q.sum,k=Q.mat,miss=Q.items.filter(it=>res(it)!=='o'),c4=Q.mode==='exam'?(Q.code4||fixeOf(k,Q.items.map(it=>it.q.id))):'';
   const byT={};if(Q.mode==='exam')for(const it of Q.items){const t=byT[it.q.tema]||(byT[it.q.tema]={n:0,o:0});t.n++;if(res(it)==='o')t.o++}
   return `<div class="q"><h2>${Q.mode==='exam'?'Examen blanc':Q.mode==='err'?'Mes erreurs':'Série'} terminé${Q.mode==='exam'?'':'e'}</h2>
   <div class="score"><span class="big">${num(nota)}<small style="font-size:.4em">/10</small></span><span>${o} juste${o>1?'s':''} · ${x} faux · ${b} blanc${b>1?'s':''}<br><span class="note">${num(o-x/3,2)} points sur ${Q.items.length} · ${clock(Q.end-Q.t0)} min</span></span></div>
+  ${c4?`<p class="confirm" style="margin:0 0 16px">Code de cet examen : <b style="font-size:1.3em;letter-spacing:.06em">${c4}</b>. Tes potes le tapent sur leur site, dans « Examen d'un pote ».</p>`:''}
   ${Q.pote!=null?`<p class="confirm" style="margin:0 0 16px">Ton pote avait <b>${num(Q.pote)}/10</b> sur le même examen${Q.manque?` (${Q.manque} question${Q.manque>1?'s':''} introuvable${Q.manque>1?'s':''} ici)`:''}.</p>`:''}
   ${x>b&&x>=3?`<p class="note" style="margin-bottom:14px">${x} réponses fausses t'ont coûté ${num(x/3,1)} point${x/3>=2?'s':''} : quand tu hésites entre plus de deux choix, le blanc rapporte plus.</p>`:''}
   ${Object.keys(byT).length?`<div class="tbl"><table class="ses"><tbody>${Object.keys(byT).sort(tsort).map(t=>`<tr><td>Tema ${esc(t)}</td><td>${byT[t].o}/${byT[t].n}</td></tr>`).join('')}</tbody></table></div>`:''}
@@ -370,7 +405,7 @@ function render(){document.body.classList.toggle('focus',S.view!=='home'&&S.view
 mats.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;if(S.view==='quiz'&&S.quiz&&!S.quiz.end)return;S.mat=b.dataset.mat;S.tema='';S.share=null;S.view='home';const m=cur();loadBank(m);loadProg(m.k);render()});
 app.addEventListener('change',e=>{if(e.target.id==='tema'){S.tema=e.target.value;render()}else if(e.target.id==='exn'){S.exN=+e.target.value;ls.set('qcm-exn',S.exN);render()}});
 app.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('[data-codeform]'))lancerCode((document.getElementById('code')||{}).value)});
-window.addEventListener('hashchange',()=>{fromHash();render()});
+window.addEventListener('hashchange',()=>{fromHash();paintMats();render()});
 app.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const Q=S.quiz,d=t.dataset;
   if(d.go)start(d.go);
@@ -389,8 +424,8 @@ app.addEventListener('click',e=>{
   else if('tsel' in d){const k=cur().k,s=new Set(selOf(k));s.has(d.tsel)?s.delete(d.tsel):s.add(d.tsel);S.sel[k]=[...s].sort(tsort);ls.set('qcm-sel',S.sel);render()}
   else if('selall' in d){S.sel[cur().k]=[];ls.set('qcm-sel',S.sel);render()}
   else if('selvus' in d){const k=cur().k,P=S.prog[k]||{};S.sel[k]=temas(k).filter(g=>g.qs.some(q=>P[key(q.id)])).map(g=>g.t);ls.set('qcm-sel',S.sel);render()}
-  else if('share' in d){S.share=partage(Q.mat,Q.items.map(it=>it.q.id),Q.sum.nota,Q.tema);render()}
-  else if('sharei' in d){const k=cur().k,x=(S.ses[k]||localSes.filter(x=>x.mat===k)).slice(0,6)[+d.sharei];S.share=x?partage(k,x.ids,x.nota,x.tema):null;render()}
+  else if('share' in d){S.share=partage(Q.mat,Q.items.map(it=>it.q.id),Q.sum.nota,Q.tema,Q.code4);render()}
+  else if('sharei' in d){const k=cur().k,x=(S.ses[k]||localSes.filter(x=>x.mat===k)).slice(0,6)[+d.sharei];S.share=x?partage(k,x.ids,x.nota,x.tema,x.code4):null;render()}
   else if('unshare' in d){S.share=null;render()}
   else if('copy' in d){const ta=document.getElementById('sharetxt'),msg=document.getElementById('copymsg'),ko=()=>{if(ta){ta.focus();ta.select()}if(msg)msg.textContent='Le message est sélectionné : copie-le à la main.'};try{navigator.clipboard.writeText(S.share.text).then(()=>{t.textContent='Copié';if(msg)msg.textContent='Colle-le dans ta conversation avec tes potes.'},ko)}catch(err){ko()}}
   else if('code' in d)lancerCode((document.getElementById('code')||{}).value||S.code);
