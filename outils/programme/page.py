@@ -86,9 +86,10 @@ h3{font-size:20px;margin:34px 0 8px}
 <ul class="rules">
 <li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, 40 min.</li>
 <li>Fin de chaque tema : 3 min de page blanche, de tête. Tu ne relis que ce que tu as raté.</li>
-<li>En retard ? Ce qui reste passe au B5, puis au B5 du lendemain. On ne refait jamais le plan.</li>
-<li>Journée finie en avance : commence le premier tema de demain.</li>
-<li>Rien après 23:00, lever à l'heure même après une mauvaise nuit, sieste 20 min max avant 15:00.</li>
+<li>En retard ? Chaque matière a sa liste de cours : tu la suis dans l'ordre, pas l'horloge. Le bloc suivant de la matière reprend où tu es. On ne refait jamais le plan.</li>
+<li>En avance : tu continues la liste de la matière.</li>
+<li>Les cartes d'un cours : importe son fichier, suspends ses detalle (tag:detalle -is:suspended, puis Cmd+A et Cmd+J), puis un paquet filtré « tag:anatomia-1 tag:tema-6.1 is:new ». Pour une autre matière : epidemiologia, biologia-celular, documentacion ou antropologia.</li>
+<li>De 07:30 à minuit, puis au lit. Lever à 06:45 même après une mauvaise nuit ; sieste 20 min max, avant 15:00.</li>
 <li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
 </ul>
 </div>
