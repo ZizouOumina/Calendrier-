@@ -17,6 +17,8 @@ RACINE = Path(__file__).resolve().parents[2]
 CARTES = RACINE / 'projets-claude/projet-dentaire/cartes/anatomia-1'
 DONNEES = RACINE / 'projets-claude/projet-dentaire/fiches/anat-tableaux.json'
 PAGE = RACINE / 'projets-claude/projet-dentaire/fiches/anat-en-tableaux.html'
+PIEGES = RACINE / 'projets-claude/projet-dentaire/fiches/anat-pieges.json'  # « Tes pièges » : écrit à la main d'après ses QCM
+HORS = {'14', '15'}  # pas à l'examen
 NOMS = {'1.1':'Homeostasis I','1.2':'Homeostasis II','2.1':'Fisiología de la sangre','2.2':'Hemostasia y coagulación',
         '2.3':'Grupos sanguíneos','3.1':'Histología y tejido epitelial','3.2':'Tejido conjuntivo','4':'Piel',
         '5':'Introducción a la anatomía','6.1':'Sistema esquelético I','6.2':'Sistema esquelético II',
@@ -70,7 +72,7 @@ GABARIT = '''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anat en tableaux</title>
-<meta name="claude:search" content="Fiches de révision d'anatomie et physiologie I en tableaux, du tema 1.1 au 15 : homéostasie, sang, tissus, peau, squelette, muscles, système nerveux, cavité buccale. On lit un tableau, on le cache et on le redessine de mémoire. Page sobre avec un onglet par cours ; aussi appelée fiche de synthèse ou aide-mémoire.">
+<meta name="claude:search" content="Fiches de révision d'anatomie et physiologie I en tableaux, cours par cours, avec en tête une section de pièges tirée des erreurs de QCM : origine embryonnaire des tissus, épithéliums et conjonctifs selon l'endroit, glandes, leucocytes, facteurs de coagulation. On lit un tableau, on le cache et on le redessine de mémoire. Page sobre avec un onglet par cours, comme un cahier de fiches.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -112,10 +114,10 @@ footer a{color:var(--acc)}
 <body>
 <header class="w">
   <h1>Anat en tableaux</h1>
-  <p class="lead">Le cours d'Anat en tableaux, cours par cours. Les listes et les comparaisons s'apprennent ici ; les faits seuls sont dans tes cartes Anki légères.</p>
+  <p class="lead">Le cours d'Anat en tableaux, cours par cours. Commence par « Tes pièges » : les comparaisons où tu perds des points dans tes QCM.</p>
   <div class="soir">
     <p><b>Méthode :</b> lis le tableau 3 min, cache-le, redessine-le de tête, corrige en rouge.</p>
-    <p><b>Après chaque cours :</b> ses tableaux, puis ses cartes (son sous-paquet Anki), puis ses QCM.</p>
+    <p><b>Après chaque cours :</b> ses tableaux, puis ses cartes Anki, puis ses QCM.</p>
     <p><b>Pour ne pas oublier :</b> redessine chaque tableau le lendemain, puis 3 jours après.</p>
   </div>
   <p class="stats">__STATS__</p>
@@ -123,10 +125,11 @@ footer a{color:var(--acc)}
 <nav aria-label="Cours"><div class="w" id="nav"></div></nav>
 <main class="w" id="m"><p>Chargement des tableaux…</p></main>
 <footer class="w">
-  <p>Tiré de tes cartes esencial d'Anat, sans rien ajouter. Le détail (detalle) n'y est pas.</p>
+  <p>Tiré de tes cartes d'Anat, sans rien ajouter. Les tableaux par cours ne prennent que les cartes esencial ; « Tes pièges » prend aussi le detalle quand tes QCM le demandent.</p>
   <p><a href="https://claude.ai/artifact/XPTzcvLK5pHJPna2ob93a2">Mes tableaux d'Anat (tes pièges)</a> · <a href="https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S">Page QCM</a> · <a href="https://claude.ai/artifact/5EPGPPsGK3z4bYjix6Vo99">Programme des examens</a></p>
 </footer>
 <script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="pieges">__PIEGES__</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
@@ -136,9 +139,12 @@ const tab = tb => `<h3>${esc(tb.titre)}</h3><div class="t"><table class="${tb.co
   tb.colonnes.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${
   tb.lignes.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(tb.colonnes[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${
   tb.note ? `<p class="note">${esc(tb.note)}</p>` : ''}`;
-document.getElementById('m').innerHTML = D.map(s => `<section id="${id(s.tema)}"><h2>${esc(s.tema)} · ${esc(s.nom)}<small>${
+const P = JSON.parse(document.getElementById('pieges').textContent);
+const pg = P.tableaux.length ? `<section id="pieges"><h2>Tes pièges<small>${P.tableaux.length} tableaux</small></h2><p class="lead">${esc(P.intro)}</p>${
+  P.tableaux.map(tb => tab(Object.assign({}, tb, {titre: tb.tema + ' · ' + tb.titre}))).join('')}</section>` : '';
+document.getElementById('m').innerHTML = pg + D.map(s => `<section id="${id(s.tema)}"><h2>${esc(s.tema)} · ${esc(s.nom)}<small>${
   s.tableaux.length} tableau${s.tableaux.length > 1 ? 'x' : ''}</small></h2>${s.tableaux.map(tab).join('')}</section>`).join('');
-document.getElementById('nav').innerHTML = D.map(s => `<a href="#${id(s.tema)}">${esc(s.tema)}</a>`).join('');
+document.getElementById('nav').innerHTML = (pg ? '<a href="#pieges">Pièges</a>' : '') + D.map(s => `<a href="#${id(s.tema)}">${esc(s.tema)}</a>`).join('');
 }
 </script>
 </body>
@@ -153,7 +159,7 @@ def main():
     DONNEES.write_text(json.dumps(D, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     ntab = sum(len(s['tableaux']) for s in D)
     stats = '%d tableaux sur %d cours.' % (ntab, len(D))
-    tous, faits = sorted(NOMS, key=ordre), {s['tema'] for s in D}
+    tous, faits = sorted((t for t in NOMS if t not in HORS), key=ordre), {s['tema'] for s in D}
     trous, run = [], []
     for t in tous + [None]:
         if t is not None and t not in faits:
@@ -163,7 +169,11 @@ def main():
     if trous:
         stats += ' Pas encore en tableaux : %s.' % ' et '.join(trous)
     data = json.dumps([{k: s[k] for k in ('tema', 'nom', 'tableaux')} for s in D], ensure_ascii=False).replace('<', '\\u003c')
-    PAGE.write_text(GABARIT.replace('__STATS__', html.escape(stats)).replace('__DATA__', data), encoding='utf-8')
+    P = json.loads(PIEGES.read_text(encoding='utf-8')) if PIEGES.exists() else {'intro': '', 'tableaux': []}
+    if P['tableaux']:
+        stats = '%d tableaux de pièges, puis ' % len(P['tableaux']) + stats
+    pieges = json.dumps(P, ensure_ascii=False).replace('<', '\\u003c')
+    PAGE.write_text(GABARIT.replace('__STATS__', html.escape(stats)).replace('__DATA__', data).replace('__PIEGES__', pieges), encoding='utf-8')
     for s in D:
         print('%-5s %2d tableaux · %3d cartes reprises' % (s['tema'], len(s['tableaux']), len(s['cartes'])))
     print(stats)

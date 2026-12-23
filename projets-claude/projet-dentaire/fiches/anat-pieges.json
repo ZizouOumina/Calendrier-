@@ -1,0 +1,548 @@
+{
+ "intro": "D'après tes QCM : 108 questions ratées sur 461, surtout en 3.1 (33) et en 3.2 (10 sur 21). Ce sont les comparaisons ci-dessous : origines embryonnaires, épithéliums et conjonctifs selon l'endroit, glandes, leucocytes, facteurs de coagulation. Le detalle y est quand tes QCM le demandent. Tes questions ratées une par une, avec la bonne réponse : page QCM, « Ma fiche ».",
+ "tableaux": [
+  {
+   "tema": "3.1",
+   "titre": "Origen embrionario: ¿de qué capa viene? (tabla de capas germinativas)",
+   "colonnes": [
+    "Sistema o zona",
+    "Ectodermo",
+    "Mesodermo",
+    "Endodermo"
+   ],
+   "lignes": [
+    [
+     "Sistema nervioso y meninges",
+     "Todo el tejido nervioso; neuroepitelio de los órganos sensoriales; aracnoides y piamadre",
+     "Duramadre",
+     "—"
+    ],
+    [
+     "Ojo",
+     "Cristalino, córnea y músculos intrínsecos del ojo",
+     "Túnicas fibrosa y vascular",
+     "—"
+    ],
+    [
+     "Oído",
+     "Oído interno y oído externo",
+     "—",
+     "Oído medio y trompa auditiva"
+    ],
+    [
+     "Piel y anejos",
+     "Epidermis; folículos pilosos, músculo erector del pelo, uñas; glándulas sebáceas, sudoríparas y mamarias; melanocitos",
+     "Dermis",
+     "—"
+    ],
+    [
+     "Boca, nariz y faringe",
+     "Epitelio de boca y nariz, senos paranasales, glándulas salivales",
+     "—",
+     "Faringe y amígdalas"
+    ],
+    [
+     "Tubo digestivo",
+     "Canal anal",
+     "—",
+     "Epitelio del tubo digestivo y sus glándulas; hígado, vesícula biliar, páncreas"
+    ],
+    [
+     "Vías respiratorias",
+     "—",
+     "—",
+     "Laringe, tráquea, bronquios y pulmones"
+    ],
+    [
+     "Glándulas endocrinas",
+     "Hipófisis, pineal y médula suprarrenal",
+     "Corteza suprarrenal",
+     "Tiroides, paratiroides y timo"
+    ],
+    [
+     "Aparato urinario",
+     "—",
+     "Riñones y uréteres",
+     "Vejiga y uretra"
+    ],
+    [
+     "Aparato genital",
+     "—",
+     "Gónadas y conductos genitales (salvo las células germinales)",
+     "Gametos; próstata, bulbouretrales (Cowper), vagina, vestíbulo y vestibulares (Bartolino)"
+    ],
+    [
+     "Músculo, esqueleto y sangre",
+     "Casi todo el esqueleto y el conectivo de la cabeza",
+     "Músculo cardíaco, esquelético y casi todo el liso; cartílago, hueso y otros conectivos; sangre, médula ósea roja, tejido linfático; vasos sanguíneos y linfáticos",
+     "—"
+    ],
+    [
+     "Epitelios (ejemplos del curso)",
+     "Piel, glándulas sudoríparas y mamarias",
+     "Endotelio y mesotelio (cavidades torácica, abdominal y pelviana)",
+     "Revestimiento digestivo y respiratorio"
+    ]
+   ],
+   "note": "Pares trampa: médula suprarrenal ecto, corteza meso · aracnoides y piamadre ecto, duramadre meso · oído interno y externo ecto, oído medio endo · boca y canal anal ecto, el resto del tubo endo · gónadas meso, gametos endo · epidermis ecto, dermis meso · mamarias ecto · tiroides endo. Disco bilaminar (~15 días): epiblasto + hipoblasto; trilaminar (~16 días): ectodermo, mesodermo y endodermo. El plegamiento (figura: 22 y 28 días) convierte el disco en un cilindro. En la clasificación de los epitelios, el curso pone además el revestimiento genitourinario en el mesodermo; su tabla pone vejiga y uretra en el endodermo."
+  },
+  {
+   "tema": "3.1",
+   "titre": "¿Qué epitelio hay en…?",
+   "colonnes": [
+    "Dónde",
+    "Epitelio",
+    "Para reconocerlo"
+   ],
+   "lignes": [
+    [
+     "Endotelio (vasos), mesotelio (serosas), alveolos, capa parietal del corpúsculo renal",
+     "Simple plano",
+     "Endotelio: el núcleo sobresale a la luz"
+    ],
+    [
+     "Pequeños conductos colectores renales, de glándulas salivales y del páncreas; tiroides; superficie del ovario; plexos coroideos",
+     "Simple cúbico",
+     "Células isodiamétricas, núcleo redondo central"
+    ],
+    [
+     "Estómago, intestino delgado y grueso, vesícula biliar, tracto reproductor femenino",
+     "Simple cilíndrico",
+     "Núcleo alargado basal; el esófago no: es estratificado plano"
+    ],
+    [
+     "Tráquea y vías respiratorias",
+     "Pseudoestratificado cilíndrico ciliado, con caliciformes",
+     "Todas tocan la membrana basal; los cilios llevan el moco hacia la faringe"
+    ],
+    [
+     "Piel (epidermis)",
+     "Estratificado plano queratinizado",
+     "Superficie: células planas, muertas, anucleadas, llenas de queratina"
+    ],
+    [
+     "Boca, esófago, faringe, vagina, cérvix (resumen: laringe, canal anal)",
+     "Estratificado plano no queratinizado",
+     "Basal, parabasal, intermedio, superficial; la boca puede queratinizarse por abrasión o desecación"
+    ],
+    [
+     "Conductos salivales y sudoríparos",
+     "Estratificado cúbico",
+     "2-3 capas; poco frecuente"
+    ],
+    [
+     "Unión anorrectal, conductos de algunas glándulas (resumen: conjuntiva)",
+     "Estratificado cilíndrico",
+     "Poco habitual"
+    ],
+    [
+     "Vejiga (resumen: también cálices renales y uréteres)",
+     "De transición (urotelio)",
+     "Intermedio entre estratificado cúbico y escamoso; vacía 4-5 capas, llena 2-3"
+    ]
+   ],
+   "note": "Forma de la célula superficial: plana (ancho = profundidad > altura), cúbica (ancho = profundidad = altura), cilíndrica (ancho = profundidad < altura). Un estratificado se nombra por sus células más superficiales."
+  },
+  {
+   "tema": "3.1",
+   "titre": "Glándulas exocrinas: forma → ejemplo del curso",
+   "colonnes": [
+    "Forma de la zona secretora",
+    "Simple (conducto sin ramificar)",
+    "Compuesta (conducto ramificado)"
+   ],
+   "lignes": [
+    [
+     "Tubular",
+     "Glándulas intestinales",
+     "Glándulas duodenales (intestino delgado)"
+    ],
+    [
+     "Tubular ramificada",
+     "Gástricas",
+     "—"
+    ],
+    [
+     "Alveolar",
+     "Sin ejemplo importante en humanos",
+     "Mamarias"
+    ],
+    [
+     "Alveolar ramificada",
+     "Sebáceas",
+     "—"
+    ],
+    [
+     "Tubuloalveolar",
+     "—",
+     "Salivales"
+    ]
+   ],
+   "note": "Unicelular: caliciformes. Secreción merocrina: exocitosis, la más común (las endocrinas, solo merocrina). Apocrina: se pierde la zona apical, suele dar lípidos (mamaria, sudorípara; la mamaria da los lípidos por apocrina y la caseína por merocrina). Holocrina: la célula se desintegra (sebáceas). Producto: serosa, acuosa con enzimas (parótida); mucosa, densa con mucinas (sublingual); seromucosa, mixta. Sin capilares entre las células epiteliales; las endocrinas no tienen conducto: la hormona va a la sangre."
+  },
+  {
+   "tema": "3.1",
+   "titre": "Superficie apical y uniones: lo que se confunde",
+   "colonnes": [
+    "Estructura",
+    "Qué es",
+    "Dónde"
+   ],
+   "lignes": [
+    [
+     "Cilios",
+     "Extensiones móviles (axonema de microtúbulos); su batida mueve el moco",
+     "Vías respiratorias, tracto reproductor femenino"
+    ],
+    [
+     "Flagelo",
+     "Uno, móvil",
+     "Espermatozoide"
+    ],
+    [
+     "Microvellosidades",
+     "Proyecciones en dedo, inmóviles; aumentan la absorción (borde en chapa)",
+     "Casi todas las columnares: intestino delgado, túbulo proximal renal"
+    ],
+    [
+     "Estereocilios",
+     "Microvellosidades muy largas e inmóviles, mecanosensoriales",
+     "Solo epidídimo y oído interno"
+    ],
+    [
+     "Uniones ocluyentes (estrechas)",
+     "Sellan el espacio intercelular; mantienen la polaridad",
+     "Justo bajo la superficie apical"
+    ],
+    [
+     "Uniones adherentes",
+     "Cinturón continuo; en sus placas, actina de la red terminal; cadherina",
+     "Por debajo de las estrechas"
+    ],
+    [
+     "Desmosomas",
+     "2 placas con filamentos intermedios (queratina); resisten la tensión",
+     "Superficie lateral"
+    ],
+    [
+     "Uniones gap (comunicantes)",
+     "Poros <2 nm (conexinas): iones positivos y moléculas pequeñas; acoplamiento eléctrico",
+     "Músculo visceral y cardíaco (contracción síncrona)"
+    ],
+    [
+     "Hemidesmosomas",
+     "Unen el epitelio a la membrana basal; citoqueratina en las placas, integrina",
+     "Dominio basal"
+    ],
+    [
+     "Uniones focales",
+     "Anclan la actina a la matriz extracelular",
+     "Dominio basal"
+    ]
+   ],
+   "note": "Orden lateral, de apical a basal: ocluyentes → adherentes → desmosomas → gap. Membrana basal = lámina basal (densa) + lámina reticular (difusa, rica en reticulina); colágeno IV, proteoglicanos y laminina. Polaridad: asimetría estructural y funcional de la mayoría de las células epiteliales."
+  },
+  {
+   "tema": "3.2",
+   "titre": "Los conjuntivos: cómo es cada uno y dónde está",
+   "colonnes": [
+    "Tipo",
+    "Cómo es",
+    "Dónde está",
+    "Ojo"
+   ],
+   "lignes": [
+    [
+     "Laxo areolar",
+     "Red laxa de fibras con células suspendidas; fibras, células y SFA equilibradas; bien vascularizado; fibroblastos y macrófagos",
+     "Bajo los epitelios (dermis); alrededor de músculos, vasos y nervios; lámina propia digestiva y respiratoria; serosas; glándulas",
+     "No en tendones ni ligamentos (son denso regular)"
+    ],
+    [
+     "Laxo reticular",
+     "Fibras reticulares (colágeno III, argirófilas), células reticulares, linfocitos y macrófagos; poca SFA",
+     "Estroma del hígado, del bazo y de los ganglios linfáticos; médula ósea; músculo (tabla: páncreas)",
+     "Filtra sangre y linfa"
+    ],
+    [
+     "Adiposo blanco",
+     "Unilocular: una gota de triglicéridos, núcleo en la periferia",
+     "Grasa subcutánea (panículo adiposo)",
+     "Es un laxo, no un denso"
+    ],
+    [
+     "Adiposo pardo",
+     "Plurilocular: muchas gotitas y mitocondrias, núcleo central; muy vascularizado",
+     "Recién nacidos y animales que hibernan; muy raro en el adulto",
+     "Regula la temperatura"
+    ],
+    [
+     "Denso regular",
+     "Haces paralelos de colágeno I «en cuerda»; fibroblastos en huso",
+     "Tendones, ligamentos, aponeurosis, estroma corneal",
+     "Transmite la fuerza del músculo"
+    ],
+    [
+     "Denso irregular",
+     "Colágeno «en tela»: resiste la tracción en todas direcciones",
+     "Capa reticular de la dermis, cápsulas de órganos, submucosa digestiva, periostio",
+     "No en los ligamentos vocales (son elástico)"
+    ],
+    [
+     "Denso elástico",
+     "Fibras elásticas en gruesos haces paralelos; pocos fibroblastos",
+     "Ligamentos vocales, arterias elásticas (aorta), pulmón, ligamento suspensorio del pene",
+     "Aorta: láminas elásticas (Verhoeff)"
+    ],
+    [
+     "Mesenquimático (embrionario)",
+     "Células indiferenciadas, pocas fibras",
+     "Embrión temprano",
+     "Da las células madre de los conjuntivos adultos"
+    ],
+    [
+     "Mucoso (embrionario)",
+     "Fibroblastos y colágeno en una matriz viscosa",
+     "Cordón umbilical",
+     "Amortigua los grandes vasos"
+    ]
+   ],
+   "note": "Clasificación del curso: laxo (areolar, reticular, adiposo blanco y pardo) y denso (regular, irregular, elástico); además cartílago, hueso y tejido hematopoyético. Los densos tienen menos SFA (sustancia fundamental amorfa) que el laxo. El conectivo viene del mesodermo (mesénquima) y está vascularizado e inervado; el epitelio es avascular."
+  },
+  {
+   "tema": "3.2",
+   "titre": "Células del conjuntivo: cómo reconocerlas",
+   "colonnes": [
+    "Célula",
+    "Cómo es",
+    "Qué hace",
+    "De dónde viene"
+   ],
+   "lignes": [
+    [
+     "Fibroblasto",
+     "Estrellado; mucho RER y Golgi; alta actividad mitótica",
+     "Fabrica y mantiene la matriz (colágeno, elastina, proteoglicanos)",
+     "Célula mesenquimatosa"
+    ],
+    [
+     "Fibrocito",
+     "Más pequeño, alargado, con menos orgánulos",
+     "Fibroblasto maduro, menos activo",
+     "Del fibroblasto"
+    ],
+    [
+     "Macrófago",
+     "10-80 µm; núcleo excéntrico e irregular; muchos lisosomas; pseudópodos",
+     "Fagocita microbios, partículas muertas y residuos",
+     "Monocitos de la sangre"
+    ],
+    [
+     "Mastocito",
+     "Grande y redondo (7-20 µm); núcleo central, redondo y pequeño; gránulos de histamina",
+     "Libera histamina: ↑ permeabilidad vascular, edema; hipersensibilidad, anafilaxia",
+     "Médula ósea («basófilo de los tejidos»)"
+    ],
+    [
+     "Plasmocito",
+     "Grande y ovoide; núcleo excéntrico «en carátula de reloj»; mucho RER",
+     "Produce los anticuerpos",
+     "Linfocitos B estimulados"
+    ],
+    [
+     "Adipocito",
+     "Blanco: una gota (unilocular); pardo: muchas gotitas (plurilocular)",
+     "Reserva de energía, calor, aislante; endocrino (leptina)",
+     "Célula mesenquimal → lipoblasto"
+    ],
+    [
+     "Leucocitos del conectivo",
+     "Linfocitos, neutrófilos, eosinófilos, basófilos, monocitos",
+     "Respuesta inmune; vida corta (horas a días)",
+     "Llegan por la sangre"
+    ]
+   ],
+   "note": "Residentes: fibroblastos y adipocitos. Móviles: macrófagos, mastocitos, plasmocitos y leucocitos. Fibras: colágeno (la más abundante; tipo I en los densos), reticulares (colágeno III), elásticas (se estiran hasta 15 veces)."
+  },
+  {
+   "tema": "3.1 y 3.2",
+   "titre": "Tinciones y micrografías del curso",
+   "colonnes": [
+    "Tinción o imagen",
+    "Qué se ve"
+   ],
+   "lignes": [
+    [
+     "Azán",
+     "Membrana basal como una línea azul (túbulo colector)"
+    ],
+    [
+     "Picrosiriohematoxilina (PSH)",
+     "Membrana basal en el riñón"
+    ],
+    [
+     "Verhoeff",
+     "Fibras elásticas formando láminas en la pared de la aorta (denso elástico)"
+    ],
+    [
+     "Fibras reticulares",
+     "Argirófilas (afinidad por la plata)"
+    ],
+    [
+     "HE, uretra de primate",
+     "Laxo bajo el epitelio de transición: fibroblastos, colágeno laxo, sustancia fundamental y vasos"
+    ],
+    [
+     "Tendón (denso regular)",
+     "Fibroblastos en huso, comprimidos y paralelos a los haces de colágeno"
+    ],
+    [
+     "Denso irregular (labio canino)",
+     "Fibroblastos con finas extensiones, comprimidos por los haces de colágeno"
+    ],
+    [
+     "Herida en la piel de ratón",
+     "Bajo la epidermis, laxo con muchos fibroblastos activos; la dermis intacta es denso irregular"
+    ],
+    [
+     "Membrana basal",
+     "Lámina basal densa anclada a una lámina reticular difusa, rica en reticulina"
+    ],
+    [
+     "Endotelio",
+     "El núcleo sobresale a la luz"
+    ],
+    [
+     "Urotelio",
+     "Superficiales grandes, poco teñidas, núcleo grande y redondo; algunas binucleadas"
+    ],
+    [
+     "Islote pancreático",
+     "Páncreas endocrino rodeado de páncreas exocrino"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "tema": "2.1",
+   "titre": "Leucocitos: cómo distinguirlos y qué significa si suben",
+   "colonnes": [
+    "Célula",
+    "Cómo se ve",
+    "% y vida",
+    "Qué hace · si sube"
+   ],
+   "lignes": [
+    [
+     "Neutrófilo",
+     "10-15 µm; núcleo de 2-5 lóbulos; gránulos finos",
+     "50-70 %; 4-8 h en la sangre",
+     "El primero contra las bacterias: fagocita. Sube: infección bacteriana, quemaduras, estrés, inflamación"
+    ],
+    [
+     "Eosinófilo",
+     "Núcleo de 2 lóbulos; gránulos grandes rojo-anaranjados",
+     "1-4 %; casi todos en los tejidos",
+     "Neutraliza la histamina; mata parásitos grandes liberando enzimas (fagocita poco). Sube: alergia, parásitos, autoinmunidad"
+    ],
+    [
+     "Basófilo",
+     "El granulocito más pequeño (8-10 µm); gránulos azul-morados (heparina, histamina)",
+     "0-1 %: el menos abundante",
+     "Libera heparina, histamina y serotonina. Sube: alergias, leucemias, hipotiroidismo"
+    ],
+    [
+     "Monocito",
+     "El más grande (10-18 µm); núcleo en riñón o herradura",
+     "2-10 %; 10-20 h en la sangre",
+     "En los tejidos da macrófagos (en 2-3 h; viven hasta 3 meses). Sube: infecciones virales o fúngicas, tuberculosis"
+    ],
+    [
+     "Linfocito",
+     "B y T, iguales al microscopio: se distinguen por sus antígenos",
+     "20-40 %; algunos viven años",
+     "B → plasmocitos (anticuerpos); T → inmunidad celular (maduran en el timo); NK → células infectadas o tumorales. Sube: infecciones virales, leucemias"
+    ],
+    [
+     "Plaqueta",
+     "Fragmento celular en disco, 2-4 µm, sin núcleo",
+     "150.000-400.000 por µL",
+     "Tapón plaquetario y coagulación"
+    ]
+   ],
+   "note": "Trampas: los gránulos grandes rojo-anaranjados son del eosinófilo, no del neutrófilo · quien neutraliza la histamina es el eosinófilo · el monocito da macrófagos, no plasmocitos (vienen de los B) · el estadio en banda (cayado) solo se ve en los neutrófilos · mastocito = «basófilo de los tejidos» · alergias: IgE. Abundancia: neutrófilos > linfocitos > monocitos > eosinófilos > basófilos."
+  },
+  {
+   "tema": "2.2",
+   "titre": "Factores de la coagulación: número, nombre y vía",
+   "colonnes": [
+    "Factor",
+    "Nombre",
+    "Vía"
+   ],
+   "lignes": [
+    [
+     "I",
+     "Fibrinógeno (hígado)",
+     "Final común"
+    ],
+    [
+     "II",
+     "Protrombina (hígado)",
+     "Final común"
+    ],
+    [
+     "III",
+     "Factor tisular o tromboplastina",
+     "Extrínseca"
+    ],
+    [
+     "IV",
+     "Calcio",
+     "Todas"
+    ],
+    [
+     "V",
+     "Proacelerina o factor lábil",
+     "Ambas"
+    ],
+    [
+     "VII",
+     "Proconvertina o factor estable",
+     "Extrínseca"
+    ],
+    [
+     "VIII",
+     "Antihemofílico A",
+     "Intrínseca"
+    ],
+    [
+     "IX",
+     "Christmas (antihemofílico B)",
+     "Intrínseca"
+    ],
+    [
+     "X",
+     "Stuart-Prower o trombocinasa",
+     "Ambas"
+    ],
+    [
+     "XI",
+     "Antecedente plasmático de la tromboplastina (antihemofílico C)",
+     "Intrínseca"
+    ],
+    [
+     "XII",
+     "Hageman o de contacto (antihemofílico D)",
+     "Intrínseca"
+    ],
+    [
+     "XIII",
+     "Estabilizador de la fibrina",
+     "Final común"
+    ]
+   ],
+   "note": "No hay factor VI. Protrombinasa = factor X activado (tabla: V y X activados). Cascada: XII → XI → IX → VIII → X → protrombinasa → trombina → fibrina."
+  }
+ ]
+}
