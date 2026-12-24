@@ -10,7 +10,7 @@ QTE = {'Anat': {'4':(31,20),'5':(40,44),'6.1':(44,44),'6.2':(26,16),'6.3':(60,42
  'Epi': {'1':(32,23),'2':(52,28),'3':(51,32),'4':(35,20),'5':(37,28),'6':(46,37),'7':(27,15),'8':(27,21),'9':(29,27),'10':(27,20),'11':(23,22),'12':(50,33),'13':(24,26),'14':(41,31),'15':(42,22),'16':(54,21),'17':(46,33),'19':(55,27),'20':(54,24),'21':(47,18)},
  'Bio': {'1':(61,46),'2':(98,78),'3':(53,35),'4':(44,32),'5':(64,44),'6':(29,21),'7':(42,33),'8':(49,41),'9':(54,38),'10':(46,29),'11':(36,27),'12':(31,28),'13':(56,42)},
  'Doc': {'1':(39,26),'2':(48,20),'3':(63,43),'4':(77,67),'5':(77,54),'6':(34,22),'7':(86,69),'8':(32,25)},
- 'Antro': {'1':(5,28),'2':(10,44),'3':(6,None),'4':(21,None),'5':(9,None),'6':(10,None),'7':(8,None),'8':(6,None),'9':(11,None),'10':(12,None)}}
+ 'Antro': {'1':(5,28),'2':(10,44),'3':(6,30),'4':(21,71),'5':(9,42),'6':(10,44),'7':(8,31),'8':(6,21),'9':(11,50),'10':(12,48)}}
 METHODE = ("But et heure de fin sur ta feuille, téléphone dans une autre pièce. Chaque idée redite en une phrase ; "
            "45 min, 5 min debout, 40 min. Après le cours : 3 min de page blanche, de tête. Cartes : « Bien » dès que tu as l'idée principale. Ce qui reste passe au B5.")
 QCM_OK = {'Anat'}  # matières dont la page QCM a déjà la banque
@@ -173,6 +173,8 @@ jour('2026-12-23', standard('salle', S('Anat 6.2 → 6.3', 'Anat 6.3 (fin)', 'Ep
 # (« QCM d'hier ») ; le 26 après-midi, la marge, puis un examen blanc 6.1 → 13.2 et sa correction. Epi et Bio du 27 au 30,
 # Doc le 30 et le 31, Antro le 31 et le 1er : tout est vu le 1er janvier. L'Anat garde un bloc de QCM chaque matin, puis
 # 5 à 7 blocs par jour du 1er au 6 ; ensuite, que des révisions, dans l'ordre des examens.
+# Vers 01:30 : les cartes d'Antro 3 à 10 sont faites (« Fais Antro 3 à 10 ») ; leurs cartes esencial comptent comme les autres
+# (30 s chacune). Le 1er janvier, l'Antro prend B5 et B6, et la marge passe en B8 (avant : tableaux d'Anat en B6, images en B8).
 METHODE_S = ("But et heure de fin sur ta feuille, téléphone dans une autre pièce. Environ 1 min par diapo : comprends, puis redis chaque idée en une phrase ; "
              "45 min, 5 min debout, 40 min. Fin de cours : 3 min de page blanche, de tête. Cartes : « Bien » dès que tu as l'idée "
              "principale. En retard : le bloc suivant de la matière reprend où tu es.")
@@ -317,8 +319,8 @@ jour('2026-12-28', sprint(['Anat : QCM 1.1 → 2.3', E, E, E, E, None, Bi, Bi], 
 jour('2026-12-29', sprint(['Anat : QCM 3.1 → 5', E, E, E, E + Bi, None, Bi, Bi], apres='courses'))
 jour('2026-12-30', sprint(['Anat : QCM 6.1 → 8', Bi, Bi, Bi, Bi + D, None, D, D], apres='salle'))
 jour('2026-12-31', sprint(['Anat : QCM 9.1 → 10.2', D, D, D, D + N, N, N, N]))
-jour('2027-01-01', sprint(['Anat : examen blanc', 'Anat : correction', N, N, 'Marge : finir les cours', 'Anat : tableaux',
-                           'Epi : page blanche 1 → 7', 'Anat : images + question écrite']))
+jour('2027-01-01', sprint(['Anat : examen blanc', 'Anat : correction', N, N, N, N,
+                           'Epi : page blanche 1 → 7', 'Marge : finir les cours']))
 jour('2027-01-02', sprint(['Anat : tes erreurs', 'Anat : QCM 1.1 → 2.3', 'Anat : QCM 3.1 → 5', 'Epi : page blanche 8 → 14',
                            'Anat : questions écrites', None, 'Bio : page blanche 1 → 5', 'Anat : QCM 6.1 → 8'], apres='salle'))
 jour('2027-01-03', sprint(['Anat : examen blanc', 'Anat : correction', 'Anat : QCM 9.1 → 10.2', 'Anat : QCM 11 → 13.2', 'Epi : page blanche 15 → 21',
