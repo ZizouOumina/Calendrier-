@@ -1,5 +1,55 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 26 décembre, 00:25 — « donc les plus important des objectifs sont ma peau, mon corps et mes etudes. »
+> **Ses mots** (vendredi 25, de 23:00 à 23:35) : « j'ai plein de boutons parce que je mange de la merde », « je mange tout le
+>   temps des bonbons des boissons sucrées du fast food », « donc les plus important des objectifs sont ma peau, mon corps
+>   et mes etudes. », puis « avant de mettre dans la batcave donnes moi juste ce que je fais rapidement ».
+> **Retenu** : trois priorités, dans cet ordre : la peau, le corps, les études. Le reste attend qu'il en reparle. Chaque liste
+>   de courses finit par « Ni bonbons ni sodas dans le panier : ce qui n'est pas chez toi, tu ne le manges pas. »
+> **Dit à 23:40** : sa journée en quelques lignes, puis « Si tu ne réponds pas, je le mets cette nuit, pour que ton agenda
+>   soit prêt à 5 h 30 ». Pas de réponse : c'est mis. Il était encore debout à 23:35 : la première nuit est courte, le
+>   lever de 05:30 ne bouge pas.
+> **La Batcave et l'agenda passent au rythme final, du samedi 26 décembre au mercredi 20 janvier** (`outils/programme/gen.py`,
+>   `PROGRAMME_EXAMENS`, `GCAL_RECONSTRUCTION_TACHES` 44 → 45 ; du 21 au 25 décembre, rien ne change) :
+>   - **Jour de séance** : 05:30 lever · 05:45 Anki · 06:35 prière et Coran · 06:50 séance · 08:20 douche · blocs 08:40, 10:20,
+>     12:00 · 13:30 déjeuner et marche · 14:20 · 15:50 shake · 16:10 · 17:40 pause · 18:05 · 19:15 dîner · 20:00 · 21:00 Anki du
+>     soir · 21:10 peau et étirements · 21:30 écrans éteints · 22:00 au lit. **Sans séance** : premier bloc à 06:50.
+>   - **Séances** : salle lundi et jeudi, parc mercredi et samedi, jambes et cou le dimanche ; aucune la veille ni le matin
+>     d'un examen. En pratique : 26, 27, 28, 30, 31 décembre, 2, 3, 4, 9, 14 et 16 janvier. Plancher les semaines du 4 et du
+>     11 janvier.
+>   - **Le vendredi**, la Jumu'ah revient dans la grille (13:15 trajet, 13:30) les 1er, 8 et 15 janvier : elle manquait dans le
+>     programme du 21 décembre. Déjeuner à 14:30.
+>   - **Le bloc manqué du 25 au soir** (Anat 12.2 et le début du 13.1) ouvre le 26. Courses le 26 à 13:50, puis le mardi à
+>     18:05 ; cuisine le dimanche midi et le mercredi soir.
+>   - **Jours d'examen** : trajet avec rappel cinq minutes avant, « téléphone éteint, au fond du sac », rien ne sonne pendant
+>     un examen.
+> **Ce que ça coûte** : du 26 décembre au 6 janvier, 7 845 → 7 065 min (13 h de moins : sept blocs de révision en moins, aucun
+>   cours sacrifié) ; du 7 au 20 janvier, 6 945 → 6 530 min. Anki : une demi-heure de moins par jour. Tous les cours sont vus le
+>   samedi 2 janvier à 15:50, avec un bloc de marge derrière (avant : le 1er à 19:15).
+> **Rappels** : au début des blocs d'étude, de l'Anki du matin, de la peau et des écrans éteints ; cinq minutes avant la séance
+>   et les trajets ; une demi-heure avant le coucher. Les repas ne sonnent pas. Les trois rappels posés hors de la Batcave
+>   ont suivi : dents du matin 05:35, dents après le déjeuner 13:50 (samedi et dimanche), tapis 14:15 (14:28 le 26, 14:45 les
+>   vendredis de Jumu'ah, 12:35 les 7 et 13 janvier). L'objectif du 26 : finir l'Anat (12.2, 13.1, 13.2), puis l'examen blanc.
+> **Le programme peau est dans la Batcave** : la pause du Skinoren finit le 25 décembre (`SKINOREN_REPRISE = '2026-12-26'`,
+>   sa décision). Le matin, Skinoren visage et dos, crème solaire ; le soir, rétinol, un soir sur deux les deux premières
+>   semaines ; ça gonfle : il arrête tout et fait examiner. Le 28 février reste un jour de photos : les douze semaines
+>   repartent du 26 décembre, donc jusqu'au 20 mars.
+> **« Ma journée »** suit le programme seul jusqu'au 20 janvier : plus de fausse alerte « la grille a changé », plus de vieilles
+>   notes ; le total du jour et les déclencheurs d'habitudes sont aux nouvelles heures. La page « Programme des examens »
+>   est au même rythme, et la page « Programme de l'année » donne les mêmes heures (douche 8 h 20, révisions 8 h 40, midi
+>   13 h 30, shake 15 h 50).
+> **Vérifié** : les 124 tests : 209 vérifications en échec avant cette nuit, 173 après, aucune nouvelle (le reste date du rythme décalé,
+>   dette connue). Tests recalés : la peau (101, 115, 118, 126, 132) et « Ma journée » (120) ; test118 dure 4 minutes au lieu
+>   de 45. Essai grandeur nature : un agenda rempli par l'ancienne Batcave, puis la nouvelle ouverte le 26 à 05:35 ; 30 jours
+>   sur 30 exacts, 726 appels, les cours de la fac, les tapis, les dents et l'objectif du jour intacts.
+> **En ligne à 00:25** : la Batcave (version 282, base de données et connecteurs inchangés), « Programme des examens » et
+>   « Programme de l'année ». **L'agenda se refait quand il ouvre la Batcave** : trois jours à la fois, en commençant par le
+>   jour même, 2 à 5 minutes ; s'il la ferme avant, ça reprend à l'ouverture suivante. Tant qu'il ne l'a pas ouverte, l'agenda
+>   du 26 montre l'ancienne grille.
+> **Pas fait** : l'onglet repas de la Batcave et `programme-alimentation.md` ont encore l'ancien plan (3 348 kcal) : ses repas
+>   sont ceux de la page de l'année. `programme-sport.md` et `paliers-physique.html` non plus. Après le 20 janvier, la Batcave
+>   garde l'ancien planning, y compris le vendredi 22, jour de son vol : à refaire après le dernier examen.
+
 > ### Vendredi 25 décembre, 22:32 — « Mets le programme peau avec le retinol »
 > **Ses mots** (après 22:00) : « Et douche combien de fois par jour sur les périodes de révision? », « Et mon
 >   dos », « Mais on a dit skinoren le matin et retinol le soir. Pour le dos et le visage. Je le lave pas avant de mettre la
