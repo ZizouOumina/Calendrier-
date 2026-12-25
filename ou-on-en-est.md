@@ -1,5 +1,41 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 25 décembre, 17:30 — « Je veux quelque chose de concret comme vendre un truc les supports etc pareil. Je veux un vrai business plan »
+> **Ses mots** : « J'ai un loyer à payer et plus d'argent pour le payer » ; « Même si ça me rapporte quelques centaines
+>   d'euros c'est déjà ça » ; et, écartés par lui : « La bourse c'est mort. Le message au proprio c'est mort. Pass c'est
+>   mort aussi. » Ne plus les proposer.
+> **Le plan** (doc « Plan argent avant le 22 janvier », https://claude.ai/artifact/7gz7TouTSj6Mbr9RzFsVjT), dans l'ordre :
+>   1. *L'argent peut-être déjà à lui* : Luxair offre 400 € par virement (ou un bon de 500 €) pour le retard du vol LG-0972
+>      du 25 septembre — mail du 5 octobre, transféré dans sa boîte le 4 novembre, à répondre depuis l'adresse qui l'a
+>      reçu, avec IBAN, BIC et titulaire ; aucune réponse partie de sa boîte. Le reste de son prêt étudiant, s'il en reste
+>      (derrière LuxTrust, bloqué depuis le 12 novembre ; un prêt avec intérêts : sa décision).
+>   2. *Un objet en main propre* : AirPods Max (facture du 5 août 2025, à un autre nom) — CeX rachète 143 € en espèces
+>      (USB-C, état B ; 126 € le modèle 2020) et revend 260 € ; entre particuliers 190 à 230 € (estimation).
+>   3. *Le kit examen pour sa promo* : la banque de QCM avec simulateur, sur une page nouvelle à codes personnels (menus
+>      en espagnol et en français), essai gratuit ; Anatomía 15 €, une autre matière 9 €, les cinq 29 € (25 € jusqu'au
+>      30 décembre), groupe de 3 : 20 €, licence promo 12 € dès 20 personnes ; paiement direct (Bizum si son Revolut
+>      l'affiche, Revolut, virement instantané), rien sur BoursoBank. Estimations : 50 € / 150 à 250 € / 450 à 520 €.
+>      Annonce le dimanche 27 vers 20:00, bilan le 31. Pas lancé : il doit dire oui.
+> **Jamais vendu** : fiches, tableaux, cartes (tirés des diapositives). Du kit sortent les 295 questions d'Anatomía qui
+>   citent le cours, une figure ou le professeur (1 301 restent sur 1 596) et toute question du simulacro.
+> **Les règles lues** : Normas de convivencia UEV 2026-2027 (publiées le 22 décembre 2026) — rien sur la vente ni la
+>   propriété intellectuelle ; clauses ouvertes sur l'image (15 h grave, 16 i légère), consigne d'un professeur (16 f),
+>   fraude et contenu d'examen (14 h, 14 l) ; l'écrit du professeur est présumé vrai (8.3). Le code éthique du groupe ne
+>   vise pas les étudiants ; la loi 3/2022 vise les universités publiques.
+> **Trouvé au passage** : Basic-Fit, solde insuffisant signalé le 21 décembre (et le 23 novembre) pour 29,99 € — QR bloqué
+>   tant que ce n'est pas payé, jusqu'à 15 € de frais (conditions, art. 5) ; Google One 100 Go, paiement refusé le 20,
+>   interruption annoncée vers le 5 janvier ; ACL 2027 résiliée par lui le 24 (accusé de réception) ; Snapchat+ annuel
+>   pris le 7 décembre (App Store). Son loyer : 700 € le 1er (chiffre d'octobre, à confirmer).
+> **Écarté par la recherche** : boutique de produits physiques (0 € attendu, ou une perte), plateformes de vente (premier
+>   paiement retenu 1 à 3 semaines), Wuolah, petits boulots, microcrédit, trading.
+> **Leçon** : deux grosses recherches à agents ont vidé son quota de 5 heures. Désormais : relire les résultats déjà
+>   enregistrés, vérifier soi-même, et au plus un petit lot de 2 agents.
+> **En attente de lui** : oui ou non pour le kit ; le loyer (montant, date) ; Luxair (passager ? déjà répondu ?) ; le
+>   prêt ; Bizum sur son Revolut ; la taille et la langue du groupe de promo ; qui a le lien « QCM entre potes » ; les
+>   objets à vendre.
+> **Calories** : 3 350 kcal datait du JJB ; sans JJB, 3 000 kcal et environ 130 g de protéines, +0,3 à +0,5 kg par
+>   semaine (à corriger dans la Batcave, tâche 148).
+
 > ### Vendredi 25 décembre, 03:54 — « Donc je veux faire que ça et les révisions. Garde ça en tête. Et mon protocole peau. On va faire ça toute l'année. »
 > **Sa règle pour l'année** : l'entraînement, les révisions et son protocole peau, rien d'autre (« des séances simples
 >   efficaces étaient top pour moi »). Ne plus lui proposer d'autres projets. Pour la Batcave (pas encore fait, tâche 148) :
