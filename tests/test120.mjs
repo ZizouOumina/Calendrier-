@@ -361,13 +361,22 @@ console.log('\n== 5) La grille a changé depuis l\'écriture : l\'onglet le dit 
   await ouvrirOnglet(fr);
   await fr.evaluate(() => window.__bcJournee.aller('2027-01-06'));
   await fr.waitForTimeout(150);
-  const a = await fr.evaluate(() => ({ alerte: (document.querySelector('.mj-alerte:not(.calme)') || {}).textContent || '' }));
-  ok(/La grille de ce jour a changé dans la Batcave/.test(a.alerte), 'l\'alerte : « La grille de ce jour a changé… »');
+  /* 26 décembre : le mercredi 6 janvier est un jour du programme des examens (21 décembre → 20 janvier) -- « Ma journée » n'y
+     montre que ce programme, sans alerte, sans bouton vers le vieux pas à pas et sans ses notes. L'alerte et le pas à pas
+     d'origine se lisent le samedi 19 décembre (le rythme décalé), avant le programme. */
+  const p = await fr.evaluate(() => ({ alerte: !!document.querySelector('.mj-alerte'), origine: !!document.querySelector('[data-mj-origine]'), sous: document.getElementById('mj-sous').textContent,
+    notes: [...document.querySelectorAll('#mj-notes li')].filter(li => /^Ce soir à|les courses de la semaine/.test(li.textContent)).length }));
   let l = await lignes(fr);
-  ok(l.includes('19:30 Temps libre') && !l.some(x => /Préparer/.test(x)), 'la grille vivante : 19:30 Temps libre, rien à préparer');
+  ok(!p.alerte && !p.origine && !p.notes && /Révisions : 10 h 10, en 7 blocs/.test(p.sous), 'le mercredi 6 janvier, jour du programme : ni alerte, ni vieux pas à pas, ni vieilles notes (' + p.sous + ')');
+  ok(/^05:30 Lever/.test(l[0]) && l.includes('20:00 Temps libre') && l.includes('22:00 Coucher') && !l.some(x => /Réveil|Préparer/.test(x)), 'sa journée : du lever de 05:30 au coucher de 22:00, le soir libre la veille de l\'examen (' + l.length + ' lignes)');
+  await fr.evaluate(() => window.__bcJournee.aller('2026-12-19'));
+  await fr.waitForTimeout(150);
+  const a = await fr.evaluate(() => ({ alerte: (document.querySelector('.mj-alerte:not(.calme)') || {}).textContent || '' }));
+  ok(/La grille de ce jour a changé dans la Batcave/.test(a.alerte), 'le samedi 19 décembre, l\'alerte : « La grille de ce jour a changé… »');
+  const vivante = (await lignes(fr)).join(' | ');
   await fr.evaluate(() => document.querySelector('[data-mj-origine]').click());
   l = await lignes(fr);
-  ok(l.includes('19:30 Préparer l’examen d’Anatomía I') && await fr.evaluate(() => /Tu regardes le pas à pas tel qu’il a été écrit/.test(document.querySelector('.mj-alerte').textContent)),
+  ok(l.length > 10 && l.join(' | ') !== vivante && await fr.evaluate(() => /Tu regardes le pas à pas tel qu’il a été écrit/.test(document.querySelector('.mj-alerte').textContent)),
      'le pas à pas écrit reste consultable, et le dit');
   await ctx.close();
 }

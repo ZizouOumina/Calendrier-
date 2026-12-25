@@ -349,7 +349,9 @@ console.log('\n== 2 undecies) 10 décembre, 13:38, le Skinoren en pause : une re
      traitement » (son visage avait gonflé le 9 après le Skinoren) : le Skinoren en pause (skinorenEnPause) -- la
      description des douches change jusqu'au 24 janvier. Une Batcave dont l'agenda a été reposé le 9 à 06:30 (taches: 8)
      relit chaque jour une fois à son ouverture du 10, à 14:00, du 10 décembre au 24 janvier (46 jours), et les douches
-     qu'elle pose disent « Pas de Skinoren ». */
+     qu'elle pose disent « Pas de Skinoren ».
+     26 décembre : il le reprend (SKINOREN_REPRISE) -- « Pas de Skinoren » jusqu'au vendredi 25 ; dès le samedi 26, le
+     Skinoren le matin et le rétinol dans la douche du soir. */
   const { ctx, fr, page } = await ouvrir('2026-12-10T14:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-09', quand:'2026-12-09T05:30:00.000Z', programme:'2026-12-02', taches:8, jours:47, du:'2026-12-09', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
   await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
@@ -359,7 +361,9 @@ console.log('\n== 2 undecies) 10 décembre, 13:38, le Skinoren en pause : une re
   const rec = await local(fr, 'batcave-gcal-reconstruction');
   ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-10' && rec.au === '2027-01-24' && rec.jours === 46, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const douches = (await appels(fr, 'create_event')).filter(a => /Douche/.test(a.input.summary) && String(a.input.startTime) >= '2026-12-11');
-  ok(douches.length >= 40 && douches.every(a => /Pas de Skinoren/.test(a.input.description) && !/couche fine|le Skinoren, comme le matin/.test(a.input.description)), 'les douches posées du 11 décembre au 24 janvier disent « Pas de Skinoren » (' + douches.length + ' douches)');
+  const enPause = douches.filter(a => String(a.input.startTime) < '2026-12-26'), reprises = douches.filter(a => String(a.input.startTime) >= '2026-12-26');
+  ok(enPause.length >= 12 && enPause.every(a => /Pas de Skinoren/.test(a.input.description) && !/couche fine|le Skinoren, comme le matin/.test(a.input.description)), 'les douches posées du 11 au 25 décembre disent « Pas de Skinoren » (' + enPause.length + ' douches)');
+  ok(reprises.length >= 30 && reprises.every(a => !/Pas de Skinoren/.test(a.input.description) && (/préparation/.test(a.input.summary) ? /Skinoren en couche fine/ : /rétinol sur peau sèche/).test(a.input.description)), 'du 26 décembre au 24 janvier : le Skinoren le matin, le rétinol le soir (' + reprises.length + ' douches)');
   await ctx.close();
 }
 

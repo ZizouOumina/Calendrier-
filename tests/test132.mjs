@@ -6,7 +6,11 @@
    2. Les courses du samedi 12 : le tube n'est plus dû (il l'était : quatre semaines après le 14 novembre) ; sa ligne
       garde sa place, dans le repli, et dit pourquoi. Le déodorant, lui, reste dû.
    3. Le dimanche 28 février : les photos peau vont au médecin (plus de « bilan des 12 semaines »).
-   4. « Ma journée » du jeudi 10 au soir le dit. */
+   4. « Ma journée » du jeudi 10 au soir le dit.
+   25 décembre, vers 22:30 : « Mon visage n'a rien c'est bon. Mets le programme peau avec le retinol » -- la pause finit le
+   samedi 26 (SKINOREN_REPRISE). Dès ce jour : le matin, le Skinoren, visage et dos, et la crème solaire ; le soir, le
+   rétinol (« Peau + étirements » à 21:10 jusqu'au 20 janvier, la douche du soir ensuite). Les douze semaines repartent
+   de là : le 28 février reste un jour de photos. */
 import { chromium } from 'playwright';
 import fs from 'fs';
 const URL = 'http://127.0.0.1:8199/host.html';
@@ -45,18 +49,28 @@ console.log('\n== 1) Les douches : le nettoyant reste, le Skinoren sort ==');
   ok(/Le Skinoren en couche fine sur la peau sèche/.test(avant) && /cinq minutes plus tard, le Skinoren, comme le matin/.test(avantSoir) && !/Pas de Skinoren/.test(avant + avantSoir), 'mardi 8, avant la pause : la routine d\'avant, inchangée');
   const r = await fr.evaluate(() => {
     const faux = [];
-    let n = 0;
+    let n = 0, matin = 0, soir = 0;
     for(let d = new Date('2026-12-10T12:00:00'); d <= new Date('2027-01-24T12:00:00'); d.setDate(d.getDate() + 1)){
       const iso = d.toISOString().slice(0, 10), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
-      g.filter(b => /Douche/.test(b[1])).forEach(b => {   /* « Douche », pas « ouche » : le Coucher n'est pas une douche */
-        n++;
+      g.filter(b => /Douche|^Peau /.test(b[1])).forEach(b => {   /* « Douche », pas « ouche » : le Coucher n'est pas une douche */
         const t = window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '';
-        if(!/nettoyant/.test(t) || !/Pas de Skinoren/.test(t) || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(t)) faux.push(iso + ' ' + b[0] + ' ' + b[1]);
+        if(iso < '2026-12-26'){
+          n++;
+          if(!/nettoyant/.test(t) || !/Pas de Skinoren/.test(t) || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(t)) faux.push(iso + ' ' + b[0] + ' ' + b[1]);
+          return;
+        }
+        const auMatin = b[1] === 'Douche + préparation';
+        if(auMatin) matin++; else soir++;
+        const creme = auMatin ? /Le Skinoren en couche fine sur la peau sèche, visage et dos/.test(t) && /Crème solaire/.test(t) && !/rétinol/.test(t)
+                              : /le rétinol sur peau sèche/.test(t) && /un soir sur deux/.test(t) && !/Skinoren/.test(t);
+        if(!/nettoyant/.test(t) || !creme || /Pas de Skinoren/.test(t) || !/a gonfle : tu arrêtes tout et tu fais examiner/.test(t)) faux.push(iso + ' ' + b[0] + ' ' + b[1]);
       });
     }
-    return {n, faux};
+    return {n, matin, soir, faux};
   });
-  ok(r.n > 80 && r.faux.length === 0, 'du 10 décembre au 24 janvier, Luxembourg compris : ' + r.n + ' douches, chacune avec le nettoyant et « Pas de Skinoren »' + (r.faux.length ? ' — fausses : ' + r.faux.slice(0, 5).join(', ') : ''));
+  /* du 19 au 25 décembre, une seule douche par jour (les 11, 15 et 18, aucune dans la grille) : 16 douches pendant la pause */
+  ok(r.n === 16 && r.faux.length === 0, 'du 10 au 25 décembre : ' + r.n + ' douches, chacune avec le nettoyant et « Pas de Skinoren »' + (r.faux.length ? ' — fausses : ' + r.faux.slice(0, 5).join(', ') : ''));
+  ok(r.matin === 30 && r.soir === 30 && r.faux.length === 0, 'du 26 décembre au 24 janvier : ' + r.matin + ' matins au Skinoren (visage, dos, crème solaire), ' + r.soir + ' soirs au rétinol, jamais les deux ensemble, et « ça gonfle : tu arrêtes tout »');
   await ctx.close();
 }
 
@@ -79,6 +93,7 @@ console.log('\n== 3) Le dimanche 28 février : les photos peau vont au médecin 
 {
   const { ctx, fr } = await ouvrir('2027-02-28T09:00:00+01:00');
   const plan = await fr.evaluate(() => document.getElementById('dash-plan').innerText);
+  /* 26 décembre : il l'a repris ce jour-là -- neuf semaines le 28 février, pas douze : les photos, pas encore le bilan */
   ok(/Photos peau du jour \(même lumière, même endroit\), comparées à ta première série : montre-les au médecin qui suit ta peau\./.test(plan) && !/Bilan peau des 12 semaines/.test(plan), 'le plan du jour : les photos, pour le médecin (plus de bilan des 12 semaines de Skinoren)');
   await ctx.close();
 }

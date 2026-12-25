@@ -490,6 +490,7 @@ def journee(iso, specs, courses=None, veille=None, anki=None, lever=None, seance
 PREPARER = ("Sac : carte d'étudiant, pièce d'identité, 2 stylos, de l'eau, une banane. Puis une seule lecture de ta feuille d'erreurs. "
             "Rien de nouveau.")
 PREPARER_APREM = "Sac : carte d'étudiant, pièce d'identité, 2 stylos, de l'eau. Rien de nouveau à lire."
+TEL_ETEINT = "Téléphone éteint, au fond du sac, avant d'entrer dans la salle."
 RETOUR = "En rentrant : ce qui est tombé, en deux lignes dans tes notes. Puis un appel ou un message à ta famille."
 SUJET = "Lis tout le sujet d'abord. −1/3 par erreur : si tu peux éliminer au moins une réponse, réponds ; sinon laisse vide."
 def matin_examen(a, m):
@@ -504,7 +505,7 @@ def examen_matin(iso, m, specs, veille=None, dernier=False):
     def a(h, l, c=None): g.append([h, l] + ([c] if c else []))
     matin_examen(a, m)
     a('07:10', 'Préparer · Examen · ' + EXAM[m], PREPARER)
-    a('07:50', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance.")
+    a('07:50', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance. " + TEL_ETEINT)
     a('08:30', 'Examen · ' + EXAM[m], SUJET); a('10:30', 'Trajet retour', RETOUR)
     if dernier:
         a('11:00', 'Temps libre', "Fini ! Tous les examens sont faits. Repos. Ta séance si tu en as envie.")
@@ -532,7 +533,7 @@ def examen_aprem(iso, m, fin_ex, b1, b2, b6, b7):
     a('11:30', 'Déjeuner', "Ta boîte, réchauffée jusqu'à ce que ça fume : 100 g de pâtes et 100 g de poulet (poids crus). Avec : " + SALADE + ".")
     a('12:00', 'Temps libre', "Tout est prêt. Calme, pas de révision.")
     a('12:45', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance. La prière de midi entre juste après ton arrivée : "
-      "fais-la avant d'entrer, si tu peux.")
+      "fais-la avant d'entrer, si tu peux. " + TEL_ETEINT)
     a('13:30', 'Examen · ' + EXAM[m], SUJET); a(fin_ex, 'Trajet retour', RETOUR)
     a(plus(fin_ex, 30), 'Shake', "La prière de midi d'abord, si tu n'as pas pu avant l'examen ; celle de l'après-midi dès qu'elle entre. "
       "Puis ton 2e shake, le même que ce matin.")

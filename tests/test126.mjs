@@ -8,7 +8,9 @@
    5. Le nettoyant dure deux fois moins : 5 semaines estimées, « matin et soir ».
    6. « Ta journée, pas à pas » dit la même chose.
    10 décembre : le Skinoren en pause depuis que son visage a gonflé le 9 (skinorenEnPause, test132) -- la routine
-   ci-dessus vaut jusqu'au mardi 8 ; dès le jeudi 10, chaque douche garde le nettoyant et dit « Pas de Skinoren ». */
+   ci-dessus vaut jusqu'au mardi 8 ; dès le jeudi 10, chaque douche garde le nettoyant et dit « Pas de Skinoren ».
+   26 décembre : il le reprend (SKINOREN_REPRISE, test132) -- le Skinoren le matin, le rétinol le soir, jamais les deux
+   ensemble. */
 import { chromium } from 'playwright';
 import fs from 'fs';
 const URL = 'http://127.0.0.1:8199/host.html';
@@ -58,14 +60,15 @@ console.log('\n== 2) Le soir : le nettoyant, le Skinoren, la règle d\'irritatio
 
 console.log('\n== 3) Les soirs où la douche et les dents vont ensemble ==');
 {
+  /* 26 décembre : le lundi 11 janvier est un jour du programme des examens (« Peau + étirements » à 21:10, les dents à
+     21:45) -- le bloc double se lit après, le mardi 26 janvier à 22:30, et porte le rétinol du soir (test132) */
   const r = await fr.evaluate(() => {
-    const iso = '2027-01-11', d = new Date(iso + 'T12:00:00'), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
+    const iso = '2027-01-26', d = new Date(iso + 'T12:00:00'), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
     const b = g.find(x => x[1] === 'Douche + brossage de dents');
     return {bloc: b || null, consigne: b ? window.__bcConsigne(b[1], d.getDay(), iso, b[0]) : null};
   });
-  ok(r.bloc && r.bloc[0] === '21:25', 'le lundi 11 janvier (Epidemiología le matin), la grille garde « Douche + brossage de dents » à 21:25');
-  /* 10 décembre : le Skinoren en pause -- le nettoyant, les dents, puis « Pas de Skinoren » */
-  ok(r.consigne && /le visage au nettoyant, à la main/.test(r.consigne) && /Les dents, deux minutes, et le fil dentaire\. Pas de Skinoren : il est en pause/.test(r.consigne) && !/puis le Skinoren, comme le matin/.test(r.consigne), 'et le bloc porte sa consigne : le nettoyant, puis « Pas de Skinoren » (la pause du 10 décembre) (' + (r.consigne || 'aucune').slice(-120) + ')');
+  ok(r.bloc && r.bloc[0] === '22:30', 'le mardi 26 janvier, la grille garde « Douche + brossage de dents » à 22:30');
+  ok(r.consigne && /le visage au nettoyant, à la main/.test(r.consigne) && /Les dents, deux minutes, et le fil dentaire : la peau a eu le temps de sécher, puis le rétinol sur peau sèche/.test(r.consigne) && !/puis le Skinoren, comme le matin|Pas de Skinoren/.test(r.consigne), 'et le bloc porte sa consigne : le nettoyant, les dents, puis le rétinol (la reprise du 26 décembre) (' + (r.consigne || 'aucune').slice(-120) + ')');
   ok(r.consigne && /La clôture du jour dans la Batcave/.test(r.consigne) && /Les dents, deux minutes, et le fil dentaire/.test(r.consigne), 'avec la clôture et les dents');
 }
 
@@ -78,7 +81,7 @@ console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour
       /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille du tout, donc ni douche ni Skinoren.
          11 décembre : encore malade (« si je commence demain ») -- le vendredi 11 non plus */
       if(!g.length){ vides.push(iso); continue; }
-      const txt = g.filter(b => /ouche/.test(b[1])).map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
+      const txt = g.filter(b => /ouche|^Peau /.test(b[1])).map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
       const sk = (txt.match(/Skinoren/g) || []).length, nett = (txt.match(/nettoyant/g) || []).length, pause = (txt.match(/Pas de Skinoren/g) || []).length;
       g.filter(b => /ouche/.test(b[1])).forEach(b => { vus[b[1]] = (vus[b[1]] || 0) + 1; });
       /* 10 décembre : avant la pause, deux Skinoren ; dès le jeudi 10, deux « Pas de Skinoren » et plus aucune crème */
@@ -92,13 +95,20 @@ console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour
          (REVEILS_DATES), sa douche de cinq minutes prise au lever, dans le premier bloc -- pas de « Douche + préparation »
          ce jour-là : le soir seul, à 22:25. */
       else if(iso === '2026-12-13' || iso === '2026-12-14' || iso === '2026-12-17'){ if(pause !== 1 || nett !== 1 || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(txt)) faux.push(iso + ' (' + pause + ' « Pas de Skinoren », ' + nett + ' nettoyant, le soir seul attendu)'); }
+      /* 18 décembre : le rythme décalé -- le vendredi 18 n'a pas de douche dans sa grille ; du 19 au 25, une seule par jour,
+         avec le nettoyant et « Pas de Skinoren » */
+      else if(iso === '2026-12-18'){ if(sk || nett) faux.push(iso + ' (' + sk + ' Skinoren, ' + nett + ' nettoyant, aucun attendu)'); }
+      else if(iso >= '2026-12-19' && iso <= '2026-12-25'){ if(pause !== 1 || nett !== 1 || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(txt)) faux.push(iso + ' (' + pause + ' « Pas de Skinoren », ' + nett + ' nettoyant, un seul attendu)'); }
+      /* 26 décembre : la reprise -- le Skinoren du matin (une fois), le rétinol du soir (une fois), deux nettoyants */
+      else if(iso >= '2026-12-26'){ const cr = (txt.match(/Le Skinoren en couche fine/g) || []).length, ret = (txt.match(/le rétinol sur peau sèche/gi) || []).length;
+        if(pause || cr !== 1 || ret !== 1 || nett < 2 || /le Skinoren, comme le matin/.test(txt)) faux.push(iso + ' (' + cr + ' Skinoren, ' + ret + ' rétinol, ' + nett + ' nettoyant)'); }
       else if(pause < 2 || nett < 2 || /couche fine|le Skinoren, comme le matin|S'il brûle/.test(txt)) faux.push(iso + ' (' + pause + ' « Pas de Skinoren », ' + nett + ' nettoyant)');
     }
     return {faux, vus, vides};
   });
   /* 15 décembre, 13:03 (« J'ai de la fièvre ») : le mardi 15, malade, sans grille lui aussi */
   ok(JSON.stringify(r.vides) === '["2026-12-09","2026-12-11","2026-12-15"]', 'trois jours sans grille sur la saison : le mercredi 9, le vendredi 11 et le mardi 15 décembre, malade (' + JSON.stringify(r.vides) + ')');
-  ok(r.faux.length === 0, 'les 189 autres jours : le nettoyant matin et soir ; le Skinoren matin et soir jusqu\'au 8 décembre, « Pas de Skinoren » matin et soir dès le 10 (la pause), le soir seul le dimanche 13 et le lundi 14 (les journées ouvertes au petit-déjeuner) et le jeudi 17 (levé à 13:30)' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
+  ok(r.faux.length === 0, 'les autres jours : le Skinoren matin et soir jusqu\'au 8 décembre, « Pas de Skinoren » du 10 au 25 (la pause), puis dès le 26 le Skinoren le matin et le rétinol le soir, avec le nettoyant à chaque fois' + (r.faux.length ? ' — manquent : ' + r.faux.slice(0, 6).join(', ') : ''));
   console.log('     blocs de douche vus : ' + JSON.stringify(r.vus));
 }
 
