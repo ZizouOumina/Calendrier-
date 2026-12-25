@@ -1,5 +1,23 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 25 décembre, 22:32 — « Mets le programme peau avec le retinol »
+> **Ses mots** (après 22:00) : « Et douche combien de fois par jour sur les périodes de révision? », « Et mon
+>   dos », « Mais on a dit skinoren le matin et retinol le soir. Pour le dos et le visage. Je le lave pas avant de mettre la
+>   crème le soir ? », puis « Mon visage n'a rien c'est bon. Mets le programme peau avec le retinol ».
+> **Ce que je lui avais d'abord répondu** : une seule douche par jour, après la séance, et « Skinoren toujours en pause »
+>   (c'est ce que dit encore la Batcave depuis le 9 décembre). Il m'a corrigé. Je n'avais aucune trace du rétinol, ni dans
+>   cette conversation ni dans la Batcave : je le lui ai dit, il a confirmé que son visage va bien et demandé de l'écrire.
+> **La routine écrite, à sa demande** (`programme-annee.html`, section « Ta peau ») : le matin après la douche (8 h 15 les
+>   jours de séance, au lever mardi et vendredi) : visage au nettoyant, dos au gel doux, Skinoren en couche fine sur visage
+>   et dos, crème solaire avant de sortir au soleil. Le soir vers 21 h 10 : visage au nettoyant, dos rincé (3 min), les
+>   étirements pendant que la peau sèche, puis le rétinol (un petit pois pour le visage, couche fine sur le dos), hydratant
+>   si ça tire. Règles : jamais les deux en même temps ; rétinol un soir sur deux les deux premières semaines ; ça brûle ou
+>   pèle, il espace ; ça gonfle, il arrête tout et fait examiner ; douche dès le retour de séance ; linge de son protocole.
+>   Donc deux passages sous l'eau par jour : la douche complète du matin et le rinçage du soir.
+> **Carte « Ta journée »** : 8 h 15 douche puis Skinoren ; 21 h 10 peau et étirements ; 21 h 30 écrans éteints ; 22 h au lit.
+> **Pas vérifié** : quel rétinol il a (produit, dosage) et depuis quand il a repris le Skinoren. **La Batcave affiche encore
+>   « Pas de Skinoren »** : la fin de la pause et le rétinol du soir sont ajoutés au travail de cette nuit (tâche 148).
+
 > ### Vendredi 25 décembre, 20:52 — « finis donne moi le progrmme final »
 > **Ses mots** : vers 20:15, « on verra pour le reste, mais pour l'instant je me concentre sur lecole a 100% et la salle, je
 >   veux etre en forme, je dors a 22h30 et je me lève a 5h30 » ; à 20:45, « finis donne moi le progrmme final. je vais
