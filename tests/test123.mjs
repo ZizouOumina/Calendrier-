@@ -59,7 +59,8 @@ console.log('\n== 1) L\'agenda ne sonne qu\'aux départs, à la clôture et au c
   ok(vendredi.includes('Trajet mosquée 5'), 'vendredi : la mosquée pour la Jumu’ah (' + vendredi.join(', ') + ')');
   /* 15 décembre, 13:03 : le mardi 15 malade n'a plus de grille -- le mardi lu est le 22, le dernier jour de cours */
   const tous = await fr.evaluate(() => window.__bcRappels('2026-12-22'));
-  ok(tous.every(b => b.rappelBase === b.rappel), 'la grille type et la grille du jour s\'accordent : le rappel peut aller sur la série');
+  /* 26 décembre : le rappel va sur l'événement du jour, plus sur sa série -- chaque bloc dit le sien (des minutes, ou null) */
+  ok(tous.length > 0 && tous.every(b => b.rappel === null || Number.isInteger(b.rappel)), 'chaque bloc du mardi 22 dit son propre rappel, ou aucun');
   await ctx.close();
 }
 

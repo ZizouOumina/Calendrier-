@@ -20762,7 +20762,7 @@
      18 décembre, 15:00 (« je vais juste réviser la nuit et dormir comme je fais mtn », « je ne vais plus en cours ») : du
      vendredi 18 au dimanche 27, lever 12:00, coucher 04:00, plus de cours (REVEILS_DATES) -- chaque journée change, et le
      plan avec elles (plan.py). La valeur passe à 31 : un relevé à 30 (ou avant) repart une fois. */
-  var GCAL_RECONSTRUCTION_TACHES = 45;   /* 25 décembre, dans la nuit (« je dors a 22h30 et je me lève a 5h30 », « demain matin faire mon sport tres tot. ensuite revisions a fond », « Mets le programme peau avec le retinol ») : du 26 décembre au 20 janvier, lever 05:30, séance à 06:50 (salle lundi et jeudi, parc mercredi et samedi, jambes et cou le dimanche ; rien la veille ni le matin d'un examen), blocs dès 08:40 (dès 06:50 sans séance), deux shakes et deux assiettes, Jumu'ah le vendredi, peau et étirements à 21:10, au lit à 22:00 ; le bloc de 21:45 du 25, pas fait, ouvre le 26 ; le Skinoren reprend le matin, le rétinol le soir (avant : 44). 24 décembre, vers 01:45 : les cartes d'Antro 3 à 10 sont faites, leur temps compte ; le 1er janvier, l'Antro prend B5 et B6, la marge passe en B8 (avant : 43). 24 décembre, vers 00:30 : de 07:30 à minuit tous les jours ; le 24 au matin les cours déjà faits, puis Anat 6.1 → 13.2 jusqu'au 26 ; Epi et Bio du 27 au 30, Doc et Antro du 30 au 1er, puis les révisions (avant : 42). 21 décembre, vers 22:25 : jusqu'à minuit, QCM du 4, du 3.2 et du 3.1 ; le 14 et le 15 retournent au 31 (avant : 41). 21 décembre, vers 20:20 : le 14 et le 15 ce soir, le 5 demain à 11:00, le 6.1 au B5 de demain (avant : 40). 21 décembre, vers 17:50 : les blocs du soir renvoient à la page « Mes tableaux d'Anat » (avant : 39). 21 décembre, vers 17:00 : les tableaux à 17:30, le 4 à 18:00 (avant : 38). 21 décembre, vers 16:55 : le dernier bloc du soir reprend tous les pièges de 1.1 à 3.2 (avant : 37). 21 décembre, vers 16:50 : pas de salle ce soir, révision de 17:30 à minuit (avant : 36). 21 décembre, vers 16:45 : Anat 4 et 5 ce soir, coucher à minuit, Epi 1 demain en B1, 2 séries de QCM à la fin de chaque cours d'Anat (avant : 35). 21 décembre, vers 09:15 : « Oui, bah oui » (des blocs en plus) -- un B5 les 24 et 25 décembre, le 1er, le 7 et le 11 janvier, et le B5 « Finir le jour » qui avance sur demain (avant : 34). 21 décembre, vers 09:00 : « Écoute, on va repartir de zéro … » -- l'agenda sur le programme des examens (PROGRAMME_EXAMENS), du 21 décembre au 20 janvier (avant : 33). 18 décembre, vers 18:40 : le retour vers le matin, du 28 au 3 janvier (avant : 32, la journée du 18 à 18:00) */
+  var GCAL_RECONSTRUCTION_TACHES = 46;   /* 26 décembre, vers 00:45 : chaque rappel se pose sur l'événement du jour, plus jamais sur sa série (alignerSurBloc) ; la 45, en ligne vingt minutes, réglait encore des séries entières. 25 décembre, dans la nuit (« je dors a 22h30 et je me lève a 5h30 », « demain matin faire mon sport tres tot. ensuite revisions a fond », « Mets le programme peau avec le retinol ») : du 26 décembre au 20 janvier, lever 05:30, séance à 06:50 (salle lundi et jeudi, parc mercredi et samedi, jambes et cou le dimanche ; rien la veille ni le matin d'un examen), blocs dès 08:40 (dès 06:50 sans séance), deux shakes et deux assiettes, Jumu'ah le vendredi, peau et étirements à 21:10, au lit à 22:00 ; le bloc de 21:45 du 25, pas fait, ouvre le 26 ; le Skinoren reprend le matin, le rétinol le soir (45 ; avant : 44). 24 décembre, vers 01:45 : les cartes d'Antro 3 à 10 sont faites, leur temps compte ; le 1er janvier, l'Antro prend B5 et B6, la marge passe en B8 (avant : 43). 24 décembre, vers 00:30 : de 07:30 à minuit tous les jours ; le 24 au matin les cours déjà faits, puis Anat 6.1 → 13.2 jusqu'au 26 ; Epi et Bio du 27 au 30, Doc et Antro du 30 au 1er, puis les révisions (avant : 42). 21 décembre, vers 22:25 : jusqu'à minuit, QCM du 4, du 3.2 et du 3.1 ; le 14 et le 15 retournent au 31 (avant : 41). 21 décembre, vers 20:20 : le 14 et le 15 ce soir, le 5 demain à 11:00, le 6.1 au B5 de demain (avant : 40). 21 décembre, vers 17:50 : les blocs du soir renvoient à la page « Mes tableaux d'Anat » (avant : 39). 21 décembre, vers 17:00 : les tableaux à 17:30, le 4 à 18:00 (avant : 38). 21 décembre, vers 16:55 : le dernier bloc du soir reprend tous les pièges de 1.1 à 3.2 (avant : 37). 21 décembre, vers 16:50 : pas de salle ce soir, révision de 17:30 à minuit (avant : 36). 21 décembre, vers 16:45 : Anat 4 et 5 ce soir, coucher à minuit, Epi 1 demain en B1, 2 séries de QCM à la fin de chaque cours d'Anat (avant : 35). 21 décembre, vers 09:15 : « Oui, bah oui » (des blocs en plus) -- un B5 les 24 et 25 décembre, le 1er, le 7 et le 11 janvier, et le B5 « Finir le jour » qui avance sur demain (avant : 34). 21 décembre, vers 09:00 : « Écoute, on va repartir de zéro … » -- l'agenda sur le programme des examens (PROGRAMME_EXAMENS), du 21 décembre au 20 janvier (avant : 33). 18 décembre, vers 18:40 : le retour vers le matin, du 28 au 3 janvier (avant : 32, la journée du 18 à 18:00) */
   function reconstructionAJour(){
     var r = load('batcave-gcal-reconstruction', null);
     if(!r || typeof r !== 'object') return false;
@@ -20782,7 +20782,7 @@
     var ouvrier = function(){
       var iso = file.shift();
       if(!iso) return Promise.resolve();
-      return pousserRappelsJour(mcp, iso).then(function(b){
+      return pousserRappelsJour(mcp, iso, true).then(function(b){
         Object.keys(t).forEach(function(k){ t[k] += (b && b[k]) || 0; });
       }, function(){ echecs++; }).then(function(){ faits++; majStatut(); return ouvrier(); });
     };
@@ -20804,7 +20804,7 @@
   /* Les series recurrentes de l'agenda portent une consigne apres « · » (« 🦇 Anki 1 · cartes
      dues dentaire ») : un evenement se reconnait a la partie avant le separateur. */
   function titreBaseGcal(s){ return String(s || '').split(' · ')[0].trim(); }
-  try{ window.__bcTitreBase = titreBaseGcal; window.__bcConsigne = consigneBloc; window.__bcInsights = buildInsights; window.__bcBlocs = blocsDuPlanning; window.__bcCle = cleJournee; window.__bcJours = joursSuivis; window.__bcInsightsVu = function(){ return insightsVu; }; window.__bcLogSession = logSession; window.__bcReporterTemps = reporterTemps; window.__bcPeriode = periodeGrille; window.__bcPhaseEspanol = phaseEspanol; window.__bcGrille = grilleDe; window.__bcHabitsDuJour = habitsDuJour; window.__bcMinutesEspanol = minutesEspanol; window.__bcCibleEspanol = cibleEspanolJour; window.__bcTypeBloc = typeBlocPlan; window.__bcTypeBlocJour = typeBlocJour; window.__bcPlanRotation = planRotation; window.__bcHabitJours = habitJours; window.__bcProgrammeDebut = PROGRAMME_DEBUT; window.__bcJournees = function(){ return journeesState; }; window.__bcJourneeDe = journeeDe; window.__bcPartiels = periodePartiels; window.__bcSessionsPartiels = sessionsPartiels; window.__bcBlocSansPomodoro = blocSansPomodoro; window.__bcRappels = blocsARappeler; window.__bcRappelBloc = rappelBloc; window.__bcJoursGcal = joursAPousser; window.__bcExamens = function(){ return examensState; }; window.__bcPrevu = minutesPrevuesJour; window.__bcCibleGrille = cibleDepuisGrille; window.__bcPartEcoulee = partEcoulee; window.__bcVacances = function(){ return vacancesState; }; window.__bcJourExclu = jourExclu; window.__bcObjectifs = function(){ return objectifsState.liste; }; window.__bcComparer = comparerObjectif; window.__bcSansPomodoro = blocsSansPomodoroDuJour; window.__bcTonPriorite = tonPriorite; window.__bcPrioHist = function(){ return insightsHist; }; window.__bcCloturerSaison = cloturerSaison; window.__bcPeriodesCloses = function(){ return periodesClosesState; }; window.__bcCloturerPeriodes = cloturerPeriodesEchues; window.__bcPeriodesObj = periodesObjectifs; window.__bcSaisons = function(){ return saisonsState; }; window.__bcTrimestres = function(){ return TRIMESTRES; }; window.__bcMois = moisListe; window.__bcAnki = function(){ return ankiState; }; window.__bcLireAnki = lireAnki; window.__bcBesoins = besoinsPartiels; window.__bcMatiereBloc = matierePourBloc; window.__bcPortes = etatPortes; window.__bcEpreuve = epreuvePassages; window.__bcEpreuveProj = epreuveProjection; window.__bcPortesEtat = function(){ return portesEtat; }; window.__bcConvertirPorte = convertirPorte; window.__bcNoterCours = noterCours; window.__bcGrilleBase = grilleBase; window.__bcSemestre = semestreDe; window.__bcSansCours = sansCoursLe; window.__bcCoucher = heureCoucher; window.__bcLever = heureLever; window.__bcSommeilCible = objectifSommeilPour; window.__bcSommeilReel = sommeilReelVise; window.__bcMarquerSansCours = marquerSansCours; window.__bcJoursSansCours = function(){ return joursSansCoursState; }; window.__bcSeuilRevision = seuilUrgenceRevision; window.__bcCibleJour = cibleJourMinutes; window.__bcPalier = palierCrescendo; window.__bcDebutCrescendo = debutCrescendo; window.__bcMinutesTravail = minutesTravail; window.__bcAccroche = accrocheDe; window.__bcLibelleCase = libelleCase; window.__bcDoseCourte = doseCourte; window.__bcCran = cranHabitude; window.__bcCasesAttente = casesEnAttente; window.__bcCasesDuJour = casesDuJour; window.__bcPlancherEs = plancherEspagnol; window.__bcPlancherEtude = plancherEtude; window.__bcReinitGarder = reinitGarder; window.__bcPassagesCourses = prochainsPassagesCourses;
+  try{ window.__bcTitreBase = titreBaseGcal; window.__bcConsigne = consigneBloc; window.__bcInsights = buildInsights; window.__bcBlocs = blocsDuPlanning; window.__bcCle = cleJournee; window.__bcJours = joursSuivis; window.__bcInsightsVu = function(){ return insightsVu; }; window.__bcLogSession = logSession; window.__bcReporterTemps = reporterTemps; window.__bcPeriode = periodeGrille; window.__bcPhaseEspanol = phaseEspanol; window.__bcGrille = grilleDe; window.__bcHabitsDuJour = habitsDuJour; window.__bcMinutesEspanol = minutesEspanol; window.__bcCibleEspanol = cibleEspanolJour; window.__bcTypeBloc = typeBlocPlan; window.__bcTypeBlocJour = typeBlocJour; window.__bcPlanRotation = planRotation; window.__bcHabitJours = habitJours; window.__bcProgrammeDebut = PROGRAMME_DEBUT; window.__bcJournees = function(){ return journeesState; }; window.__bcJourneeDe = journeeDe; window.__bcPartiels = periodePartiels; window.__bcSessionsPartiels = sessionsPartiels; window.__bcBlocSansPomodoro = blocSansPomodoro; window.__bcRappels = blocsARappeler; window.__bcEmpreinte = empreinteBloc; window.__bcRappelBloc = rappelBloc; window.__bcJoursGcal = joursAPousser; window.__bcExamens = function(){ return examensState; }; window.__bcPrevu = minutesPrevuesJour; window.__bcCibleGrille = cibleDepuisGrille; window.__bcPartEcoulee = partEcoulee; window.__bcVacances = function(){ return vacancesState; }; window.__bcJourExclu = jourExclu; window.__bcObjectifs = function(){ return objectifsState.liste; }; window.__bcComparer = comparerObjectif; window.__bcSansPomodoro = blocsSansPomodoroDuJour; window.__bcTonPriorite = tonPriorite; window.__bcPrioHist = function(){ return insightsHist; }; window.__bcCloturerSaison = cloturerSaison; window.__bcPeriodesCloses = function(){ return periodesClosesState; }; window.__bcCloturerPeriodes = cloturerPeriodesEchues; window.__bcPeriodesObj = periodesObjectifs; window.__bcSaisons = function(){ return saisonsState; }; window.__bcTrimestres = function(){ return TRIMESTRES; }; window.__bcMois = moisListe; window.__bcAnki = function(){ return ankiState; }; window.__bcLireAnki = lireAnki; window.__bcBesoins = besoinsPartiels; window.__bcMatiereBloc = matierePourBloc; window.__bcPortes = etatPortes; window.__bcEpreuve = epreuvePassages; window.__bcEpreuveProj = epreuveProjection; window.__bcPortesEtat = function(){ return portesEtat; }; window.__bcConvertirPorte = convertirPorte; window.__bcNoterCours = noterCours; window.__bcGrilleBase = grilleBase; window.__bcSemestre = semestreDe; window.__bcSansCours = sansCoursLe; window.__bcCoucher = heureCoucher; window.__bcLever = heureLever; window.__bcSommeilCible = objectifSommeilPour; window.__bcSommeilReel = sommeilReelVise; window.__bcMarquerSansCours = marquerSansCours; window.__bcJoursSansCours = function(){ return joursSansCoursState; }; window.__bcSeuilRevision = seuilUrgenceRevision; window.__bcCibleJour = cibleJourMinutes; window.__bcPalier = palierCrescendo; window.__bcDebutCrescendo = debutCrescendo; window.__bcMinutesTravail = minutesTravail; window.__bcAccroche = accrocheDe; window.__bcLibelleCase = libelleCase; window.__bcDoseCourte = doseCourte; window.__bcCran = cranHabitude; window.__bcCasesAttente = casesEnAttente; window.__bcCasesDuJour = casesDuJour; window.__bcPlancherEs = plancherEspagnol; window.__bcPlancherEtude = plancherEtude; window.__bcReinitGarder = reinitGarder; window.__bcPassagesCourses = prochainsPassagesCourses;
        window.__bcTypeSport = typeSportDe; window.__bcPremierJourSport = premierJourSport; window.__bcSemaineProgramme = semaineProgramme; window.__bcFacteurTours = facteurTours; window.__bcFacteurPortions = facteurPortions; window.__bcCibleProchaine = cibleProchaine; window.__bcSessionsSport = function(){ return SESSIONS; }; window.__bcPasCharge = pasChargeDe; window.__bcCardio = function(){ return cardioState; }; window.__bcSortiesCardio = sortiesCardio; window.__bcCibleCardio = cibleCardio; window.__bcNoterCardio = noterCardio; window.__bcCardioMinutes = cardioMinutesSur; window.__bcSerieCardio = serieCardio; window.__bcSommeilCible = objectifSommeilPour; window.__bcTestAnki = testAnkiDu; window.__bcRapport = function(){
          var mois = moisListe().filter(function(m){ return todayISO >= m.debut && todayISO <= m.fin; })[0];
          var objs = mois ? objectifsState.liste.filter(function(o){ return o.periode === 'mois' && o.pid === mois.id; }) : [];
@@ -20930,9 +20930,6 @@
       var d1 = i < plan.length - 1 ? timeToMinutes(plan[i+1][0]) : d0 + 15;
       if(d1 <= d0) d1 = d0 + 15;
       out.push({cle: 'p' + i, type: coucher ? 'coucher' : (libre ? 'libre' : 'bloc'), titre: '🦇 ' + l, titreBase: '🦇 ' + (memeStructure ? base[i][1] : l), debut: d0, fin: d1, rappel: rappelBloc(l),
-                /* le rappel du bloc de la grille type a sa place (la serie que l'agenda porte) ; une journee d'une
-                   autre structure adopte ses evenements par leur titre, et c'est son propre rappel qui compte */
-                rappelBase: rappelBloc(memeStructure ? base[i][1] : l),
                 libre: coucher || libre,
                 description: (typeBlocPlan(l) ? 'Lance le Pomodoro « ' + l + ' ». ' : '') + (consigneBloc(l, dowDe(iso), iso, b[0]) ? consigneBloc(l, dowDe(iso), iso, b[0]) + ' ' : '') + (coucher ? 'Écran off 30 min avant. Bloc du planning Batcave.' : 'Bloc du planning Batcave.')});
     });
@@ -20945,7 +20942,7 @@
       var jr = (iso === todayISO && typeof journalState !== 'undefined') ? journalState : load('batcave-journal-' + iso, null);
       if(!(jr && jr.cloture)){
         var hc = timeToMinutes(heureCoucher(cle, iso)) - 90;
-        out.push({cle:'cloture', type:'cloture', titre:'🦇 Clôture du jour', titreBase:'🦇 Clôture du jour', debut: hc, fin: hc + 5, rappel: 0, rappelBase: 0, libre: true,
+        out.push({cle:'cloture', type:'cloture', titre:'🦇 Clôture du jour', titreBase:'🦇 Clôture du jour', debut: hc, fin: hc + 5, rappel: 0, libre: true,
                   description:'Sommeil, poids, eau, humeur, habitudes, une note : 60 secondes dans la Batcave. Bloc du planning Batcave.'});
       }
     }
@@ -20988,13 +20985,12 @@
   }
   function rappelsPour(m){ return m === null || m === undefined ? {useDefaultReminders:false} : {overrideReminders:[{method:'popup', minutes: m}]}; }
   /* 17 novembre : ce qu'il faut envoyer pour qu'un événement de l'agenda dise exactement le bloc du jour (l'heure, le
-     titre, la consigne, le rappel), et rien de plus. Un événement déjà juste ne coûte aucun appel. Le rappel va sur la
-     SÉRIE quand le bloc du jour sonne comme le bloc de la grille type à sa place (une fois pour tous ses jours : Google le
-     reporte aussi sur les occurrences déjà modifiées, vérifié le 17 novembre sur « Anki matinal ») ; sur l'occurrence
-     seule sinon. Une occurrence n'est renommée que pour un bloc d'étude (phase Español, partiels), jamais pour un départ
-     ni pour le coucher : sa série a donc toujours la même règle de rappel que le bloc qui l'adopte. La page ne lit pas
-     les séries elles-mêmes (get_event n'est pas dans ses connecteurs déclarés). */
-  function alignerSurBloc(mcp, iso, b, ev){
+     titre, la consigne, le rappel), et rien de plus. Un événement déjà juste ne coûte aucun appel.
+     26 décembre : le rappel va TOUJOURS sur l'événement du jour, jamais sur sa série. Google reporte le rappel d'une
+     série sur toutes ses occurrences, même modifiées ; or, depuis le programme des examens, une même série porte « B1 »
+     un jour et « Pause » le lendemain : régler l'un déréglait l'autre. Relevé cette nuit-là dans son agenda, du 26
+     décembre au 24 janvier : 57 rappels faux (le lundi 28, B4 et B5 muets, et le déjeuner qui sonne). */
+  function ecartsAvecBloc(iso, b, ev){
     var debut = isoAvecHeure(iso, b.debut), fin = isoAvecHeure(iso, b.fin);
     var memeHeure = !!(ev.start && ev.start.dateTime && ev.end && ev.end.dateTime) &&
                     new Date(ev.start.dateTime).getTime() === new Date(debut).getTime() && new Date(ev.end.dateTime).getTime() === new Date(fin).getTime();
@@ -21004,22 +21000,24 @@
        pas : le telephone annoncait l'ancien plan. L'instance prend toujours la consigne du jour. */
     var memeDesc = String(ev.description || '') === String(b.description || '');
     var memeRappel = rappelDe(ev) === b.rappel;
-    var parSerie = !!ev.recurringEventId && b.rappelBase === b.rappel;
     var champs = {};
     if(!memeHeure){ champs.startTime = debut; champs.endTime = fin; champs.timeZone = 'Europe/Madrid'; }
     if(!memeTitre) champs.summary = b.titre;
     if(!memeTitre || !memeDesc) champs.description = b.description;
-    if(!memeRappel && !parSerie) Object.assign(champs, rappelsPour(b.rappel));
-    var envoi = Promise.resolve();
-    if(Object.keys(champs).length) envoi = envoi.then(function(){
+    if(!memeRappel) Object.assign(champs, rappelsPour(b.rappel));
+    return champs;
+  }
+  function alignerSurBloc(mcp, iso, b, ev){
+    var champs = ecartsAvecBloc(iso, b, ev), juste = !Object.keys(champs).length, envoi = Promise.resolve();
+    if(!juste) envoi = envoi.then(function(){
       return mcp.callTool('Google Calendar', 'update_event', Object.assign({calendarId: GCAL_CALENDRIER, eventId: ev.id, notificationLevel:'NONE'}, champs));
     });
-    if(!memeRappel && parSerie) envoi = envoi.then(function(){
-      return mcp.callTool('Google Calendar', 'update_event', Object.assign({calendarId: GCAL_CALENDRIER, eventId: ev.recurringEventId, notificationLevel:'NONE'}, rappelsPour(b.rappel)));
-    });
-    return {juste: memeHeure && memeTitre && memeDesc && memeRappel, envoi: envoi};
+    return {juste: juste, envoi: envoi};
   }
-  function pousserRappelsJour(mcp, iso){
+  /* auPropre (26 décembre) : la remise au propre relit en entier ce qu'elle croyait « déjà envoyé » (la fin, la consigne, le
+     rappel) -- un rappel réglé sur la série un autre jour avait changé sans que le relevé le sache. L'envoi de tous les
+     jours, lui, ne le relit pas : un rappel qu'il coupe à la main sur son téléphone reste coupé. */
+  function pousserRappelsJour(mcp, iso, auPropre){
     var releve = load(cleGcalJour(iso), null);
     if(!releve || typeof releve !== 'object' || Array.isArray(releve)) releve = {};
     var blocs = blocsARappeler(iso), nowMs = Date.now();
@@ -21080,7 +21078,7 @@
              doublon) ne compte plus. Sinon le bloc passait pour « déjà envoyé », et le nettoyage ci-dessous retirait
              la copie restante : plus aucun rappel. On repart du titre : la copie restante est adoptée, ou recréée. */
           if(connu && connu.id && !vivants[connu.id]){ delete releve[b.cle]; connu = null; }
-          if(connu && connu.id && connu.empreinte === emp && !pris[connu.id] && porte(vivants[connu.id], b)){ pris[connu.id] = true; bilan.deja++; return; }
+          if(connu && connu.id && connu.empreinte === emp && !pris[connu.id] && porte(vivants[connu.id], b) && (!auPropre || !Object.keys(ecartsAvecBloc(iso, b, vivants[connu.id])).length)){ pris[connu.id] = true; bilan.deja++; return; }
           aFaire.push(b);
         });
         aFaire.forEach(function(b){
@@ -21095,21 +21093,12 @@
                 /* adopte : jamais recree, jamais supprime par la Batcave (cree:false).
                    Si l'heure differe, l'instance est alignee ; si le titre differe (bloc renomme
                    par une phase Español, les partiels ou une journee exceptionnelle), l'instance
-                   du jour prend le titre et la consigne du bloc -- la serie, elle, ne change pas ;
-                   le rappel, lui, va sur la serie quand il vaut pour tous ses jours (alignerSurBloc). */
-                var aligne = alignerSurBloc(mcp, iso, b, existant), suite = aligne.envoi;
-                /* Le rappel du téléphone doit dire quoi lancer. Sur un bloc de travail dont la
-                   série ne le dit pas encore, on AJOUTE la phrase devant la description
-                   existante (jamais on ne la remplace : elle porte la consigne du bloc), une
-                   fois pour toutes, sur la série. */
-                var descSerie = String(existant.description || '');
-                if(!b.libre && typeBlocPlan(b.titre.replace('🦇 ', '')) && descSerie.indexOf('Lance le Pomodoro') < 0){
-                  suite = suite.then(function(){
-                    return mcp.callTool('Google Calendar', 'update_event', {calendarId: GCAL_CALENDRIER, eventId: existant.recurringEventId || existant.id,
-                      description: 'Lance le Pomodoro « ' + b.titre.replace('🦇 ', '') + ' ». ' + descSerie, notificationLevel:'NONE'});
-                  }).catch(function(){});
-                }
-                return suite.then(function(){ releve[b.cle] = {id: existant.id, empreinte: emp, cree: false}; if(aligne.juste) bilan.adoptes++; else bilan.majs++; });
+                   du jour prend le titre, la consigne et le rappel du bloc -- la serie, elle, ne change
+                   pas (alignerSurBloc). */
+                /* 26 décembre : plus d'ajout de « Lance le Pomodoro » sur la série -- l'événement du jour a déjà toute la
+                   consigne, et cet ajout y recollait l'ancienne par-dessus. */
+                var aligne = alignerSurBloc(mcp, iso, b, existant);
+                return aligne.envoi.then(function(){ releve[b.cle] = {id: existant.id, empreinte: emp, cree: false}; if(aligne.juste) bilan.adoptes++; else bilan.majs++; });
               }
               if(debutMs < nowMs - 60000){ bilan.passes++; return; }
               return mcp.callTool('Google Calendar', 'create_event', Object.assign({calendarId: GCAL_CALENDRIER, summary: b.titre, startTime: isoAvecHeure(iso, b.debut), endTime: isoAvecHeure(iso, b.fin), timeZone:'Europe/Madrid',

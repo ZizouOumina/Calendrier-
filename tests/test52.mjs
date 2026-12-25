@@ -340,8 +340,9 @@ console.log('\n== 172b) Ton agenda porte déjà le planning en événements réc
      15 décembre, 13:03 : le mardi 15 malade -- le mardi lu est le 22 : le « Lire » de 13:00, son dixième bloc (« p9 ») */
   ok(!crees.some(c => c.input.summary === '🦇 Lire' && c.input.startTime.startsWith('2026-12-22')), 'Lire de mardi, déjà là à la bonne heure : adopté, pas recréé');
   ok(!crees.some(c => c.input.summary === '🦇 Coucher' && c.input.startTime.startsWith('2026-12-22')) && maj.some(m => m.input.eventId === 'rec2_20260908' && m.input.startTime === '2026-12-22T21:35:00+01:00'), 'Coucher déjà là à 21:00 : l\'instance est alignée sur le planning (21:35), pas doublée');
-  ok(maj.some(m => m.input.eventId === 'rec1' && m.input.useDefaultReminders === false && !m.input.overrideReminders) && maj.some(m => m.input.eventId === 'rec2' && m.input.overrideReminders && m.input.overrideReminders[0].minutes === 30), 'les rappels sont posés sur la SÉRIE récurrente : aucun pour la révision, 30 min pour le coucher (17 novembre)');
-  ok(!maj.some(m => m.input.eventId === 'rec1_20260908' && ('overrideReminders' in m.input || 'useDefaultReminders' in m.input)), 'Lire : le rappel va à sa série, jamais à l\'occurrence (qui ne reçoit que la consigne du jour)');
+  /* 26 décembre : le rappel va sur l'événement du jour, jamais sur sa série (Google le reporterait sur tous ses autres jours) */
+  ok(maj.some(m => m.input.eventId === 'rec1_20260908' && m.input.useDefaultReminders === false && !m.input.overrideReminders) && maj.some(m => m.input.eventId === 'rec2_20260908' && m.input.overrideReminders && m.input.overrideReminders[0].minutes === 30), 'les rappels sont posés sur l\'événement du jour : aucun pour la révision, 30 min pour le coucher');
+  ok(!maj.some(m => /^rec\d$/.test(m.input.eventId)), 'la série récurrente n\'est jamais touchée');
   ok(crees.length === TOTAL - 3, (TOTAL - 3) + ' créations seulement (' + TOTAL + ' − 3 adoptés) — ' + crees.length);
   /* 31 octobre : la description d'une serie de septembre (« Réchauffage — repas préparés le dimanche. »)
      ne reste pas sur l'instance du jour : elle reprend la consigne du jour. */

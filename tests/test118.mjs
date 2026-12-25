@@ -1319,7 +1319,7 @@ console.log('\n== 2 quater) 17 novembre, « fais la 2 » : sa reconstruction (ta
   const p25x = await fr.evaluate(() => window.__bcRappels('2026-12-16')), p02 = await fr.evaluate(() => window.__bcRappels('2026-12-23')), p26 = await fr.evaluate(() => window.__bcRappels('2026-12-10'));
   const pris = (p, re) => p.find(b => re.test(b.titre));
   const a25x = pris(p25x, /Anki matinal/), a02 = pris(p02, /Anki matinal/), t25 = pris(p25x, /^🦇 Trajet cours$/), d26 = pris(p26, /^🦇 Déjeuner/), c25 = pris(p25x, /^🦇 Coucher/);
-  ok(!!(a25x && a02 && t25 && d26 && c25) && a25x.rappel === null && t25.rappel === 5 && c25.rappel === 30 && d26.rappel === null, 'la grille : Anki matinal et le déjeuner sans rappel, le trajet des cours 5 min, le coucher 30 min');
+  ok(!!(a25x && a02 && t25 && d26 && c25) && a25x.rappel === 0 && a02.rappel === 0 && t25.rappel === 5 && c25.rappel === 30 && d26.rappel === null, 'la grille : Anki matinal à l\'heure pile (depuis le programme du 21 décembre), le déjeuner sans rappel, le trajet des cours 5 min, le coucher 30 min');
   const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   const ev = (id, rec, iso, b, rappels) => Object.assign({id, summary: b.titre, description: b.description, start:{dateTime: iso + 'T' + hm(b.debut) + ':00+01:00'}, end:{dateTime: iso + 'T' + hm(b.fin) + ':00+01:00'}, status:'confirmed'}, rec ? {recurringEventId: rec} : {}, rappels);
   const cinq = {overrideReminders:[{method:'popup', minutes:5}], useDefaultReminders:false};
@@ -1335,17 +1335,54 @@ console.log('\n== 2 quater) 17 novembre, « fais la 2 » : sa reconstruction (ta
   ok(lus.length >= 54, 'elle repart une fois : chaque jour d\'aujourd\'hui au 24 janvier est relu (' + lus.length + ')');
   const maj = await appels(fr, 'update_event');
   const vers = id => maj.filter(m => m.input.eventId === id).map(m => m.input);
-  ok(vers('anki').some(i => i.useDefaultReminders === false && !i.overrideReminders), 'la série « Anki matinal » perd son rappel, une fois pour tous ses jours');
-  ok(vers('anki_20261216').length === 0 && vers('anki_20261223').length === 0,'ses occurrences, déjà à l\'heure et à la consigne du jour, ne reçoivent aucun appel');
+  /* 26 décembre : le rappel va sur l'événement du jour, jamais sur sa série -- Google reporte le rappel d'une série sur
+     tous ses autres jours, et la même série porte « B1 » un jour, « Pause » le lendemain. */
+  const seulRappel = i => !i.startTime && !i.endTime && !i.summary && !('description' in i);
+  ok(['anki', 'trajet', 'coucher'].every(id => vers(id).length === 0), 'aucune série entière n\'est touchée : le rappel d\'un jour ne change jamais celui des autres');
+  ok(['anki_20261216', 'anki_20261223'].every(id => { const a = vers(id); return a.length === 1 && a[0].overrideReminders && a[0].overrideReminders.length === 1 && a[0].overrideReminders[0].minutes === 0 && seulRappel(a[0]); }), 'chaque « Anki matinal », déjà à l\'heure et à la consigne du jour : seul son rappel part');
   const etat = await fr.evaluate(() => window.__gcalEvents.filter(e => /^anki_/.test(e.id)).map(e => ({id: e.id, o: e.overrideReminders || null, d: e.useDefaultReminders})));
-  ok(etat.length === 2 && etat.every(e => e.o === null && e.d === false), 'et toutes deux ne sonnent plus (' + JSON.stringify(etat) + ')');
+  ok(etat.length === 2 && etat.every(e => e.o && e.o.length === 1 && e.o[0].minutes === 0), 'et tous deux sonnent à l\'heure pile (' + JSON.stringify(etat) + ')');
   ok(vers('trajet').length === 0 && vers('trajet_20261216').length === 0,'le trajet des cours sonnait déjà 5 min avant : rien n\'est envoyé');
-  ok(vers('coucher').some(i => i.overrideReminders && i.overrideReminders[0].minutes === 30) && vers('coucher_20261216').length === 0,'le coucher : sa série passe à 30 min, l\'occurrence n\'est pas touchée');
+  const cc = vers('coucher_20261216');
+  ok(cc.length === 1 && cc[0].overrideReminders && cc[0].overrideReminders[0].minutes === 30 && seulRappel(cc[0]), 'le coucher de ce soir-là passe à 30 min, et rien d\'autre ne part (' + JSON.stringify(cc) + ')');
   const d = vers('dej10');
   ok(d.length === 1 && d[0].useDefaultReminders === false && !d[0].overrideReminders && !d[0].startTime && !('description' in d[0]) && !d[0].summary, 'le déjeuner du jeudi 10, un événement unique déjà juste : seul son rappel part, rien d\'autre (' + JSON.stringify(d) + ')');
   ok(!(await appels(fr, 'create_event')).some(a => /Anki matinal|Trajet cours|Coucher/.test(a.input.summary) && a.input.startTime.startsWith('2026-12-16')), 'aucun doublon le mercredi 16');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
   ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.au === '2027-01-24', 'faite une fois pour toutes, avec les rappels : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au}));
+  await ctx.close();
+}
+
+console.log('\n== 2 quinquies) 26 décembre : une même série porte deux blocs différents d\'un jour à l\'autre -- chacun garde son rappel, même celui que le relevé croit « déjà envoyé » ==');
+{
+  /* Relevé dans son agenda la nuit du 25 au 26 : ses séries de l'été servent au programme des examens, et une même série
+     porte « B1 » un jour et « Pause » le lendemain. Le rappel posé sur la série changeait tous les autres jours : 57
+     rappels faux du 26 décembre au 24 janvier. Ici, chaque bloc d'étude du dimanche 27 et chaque pause du lundi 28 (et
+     l'inverse) partagent une série ; un déjeuner sonne à tort alors que le relevé du jour le croit « déjà envoyé ». */
+  const { ctx, fr, page } = await ouvrir('2026-12-26T05:35:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-23', programme:'2026-12-02', taches: TACHES - 1, jours:33, du:'2026-12-23', au:'2027-01-24'}}));
+  const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const jours = {'2026-12-27': await fr.evaluate(() => window.__bcRappels('2026-12-27')), '2026-12-28': await fr.evaluate(() => window.__bcRappels('2026-12-28'))};
+  const sonne = j => jours[j].filter(b => b.rappel === 0 && b.type === 'bloc'), muet = j => jours[j].filter(b => b.rappel === null && b.type === 'bloc');
+  const liste = [], n = Math.min(sonne('2026-12-27').length, muet('2026-12-28').length, 4), m = Math.min(muet('2026-12-27').length, sonne('2026-12-28').length, 4);
+  const ev = (id, serie, iso, b, rappels) => Object.assign({id: id + '_' + iso.replace(/-/g, ''), recurringEventId: serie, summary: b.titre, description: b.description, start:{dateTime: iso + 'T' + hm(b.debut) + ':00+01:00'}, end:{dateTime: iso + 'T' + hm(b.fin) + ':00+01:00'}, status:'confirmed'}, rappels);
+  const muets = {useDefaultReminders:false}, zero = {overrideReminders:[{method:'popup', minutes:0}], useDefaultReminders:false};
+  for(let i = 0; i < n; i++) liste.push(ev('a' + i, 'a' + i, '2026-12-27', sonne('2026-12-27')[i], muets), ev('a' + i, 'a' + i, '2026-12-28', muet('2026-12-28')[i], zero));
+  for(let i = 0; i < m; i++) liste.push(ev('b' + i, 'b' + i, '2026-12-27', muet('2026-12-27')[i], zero), ev('b' + i, 'b' + i, '2026-12-28', sonne('2026-12-28')[i], muets));
+  ok(n >= 3 && m >= 3, 'le programme : ' + n + ' + ' + m + ' séries partagées entre un bloc qui sonne et un bloc muet');
+  const connu = muet('2026-12-28')[0], id0 = 'a0_20261228';   /* le relevé du 28 le croit déjà envoyé, avec la bonne empreinte */
+  const empreinte = await fr.evaluate(([iso, cle]) => window.__bcEmpreinte(iso, window.__bcRappels(iso).find(b => b.cle === cle)), ['2026-12-28', connu.cle]);
+  await fr.evaluate(([l, cle, emp, id]) => { window.__gcalEvents.push(...l); const r = {}; r[cle] = {id, empreinte: emp, cree: false}; localStorage.setItem('batcave-gcal-2026-12-28', JSON.stringify(r)); }, [liste, connu.cle, empreinte, id0]);
+  await page.clock.runFor(7000);
+  await fr.waitForFunction(k => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === k; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
+  await page.waitForTimeout(400);
+  const maj = await appels(fr, 'update_event');
+  ok(maj.length > 0 && !maj.some(u => /^[ab]\d$/.test(u.input.eventId)), 'aucun appel ne vise une série entière (' + maj.length + ' mises à jour)');
+  const faux = await fr.evaluate(() => { const hm2 = x => String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'), out = [];
+    ['2026-12-27', '2026-12-28'].forEach(iso => window.__bcRappels(iso).forEach(b => {
+      const e = window.__gcalEvents.find(x => x.status !== 'cancelled' && x.start.dateTime.startsWith(iso + 'T' + hm2(b.debut)) && (x.summary === b.titre || x.summary.split(' · ')[0] === b.titre.split(' · ')[0]));
+      const r = !e ? 'absent' : (e.overrideReminders && e.overrideReminders.length ? e.overrideReminders[0].minutes : null);
+      if(r !== b.rappel) out.push(iso + ' ' + hm2(b.debut) + ' ' + b.titre + ' : ' + r + ' au lieu de ' + b.rappel); })); return out; });
+  ok(faux.length === 0, 'le dimanche 27 et le lundi 28, chaque bloc sonne (ou se tait) comme prévu' + (faux.length ? ' : ' + faux.slice(0, 4).join(' | ') : ''));
   await ctx.close();
 }
 
