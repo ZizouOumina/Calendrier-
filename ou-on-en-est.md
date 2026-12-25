@@ -1,5 +1,29 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 25 décembre, 03:54 — « Donc je veux faire que ça et les révisions. Garde ça en tête. Et mon protocole peau. On va faire ça toute l'année. »
+> **Sa règle pour l'année** : l'entraînement, les révisions et son protocole peau, rien d'autre (« des séances simples
+>   efficaces étaient top pour moi »). Ne plus lui proposer d'autres projets. Pour la Batcave (pas encore fait, tâche 148) :
+>   la boutique, qui devait revenir après le 20 janvier, et l'espagnol (prévu au S2) ne reviennent pas ; ses séances A, B, C
+>   à l'agenda à la place des soirs de salle de janvier ; le protocole peau reste tel quel (`SKINOREN_PAUSE_TXT`).
+> **L'entraînement** (le haut du corps seulement : « m'en fiche du bas du corps ») : 5 séances par semaine, samedi A,
+>   dimanche B, mardi A, mercredi C, vendredi B, au milieu de la journée de révision. Aucune un jour d'examen (7, 11, 13, 18,
+>   20 janvier) ; le 13, C après l'examen ; semaine du 16 sans C, dernière séance B le jeudi 21 (il part au Luxembourg le
+>   vendredi 22). Jours fériés (1er et 6 janvier), salle fermée : séance bras au parc (tractions supination 4, dips 4, pompes
+>   diamant 3). Une séance ratée ne se rattrape pas. Pour l'année : mêmes exercices tant qu'il progresse.
+>   - A, pecs et dos : développé incliné haltères 3 × 6–10, tractions 3 × 6–10, dips 3 × 8–12, rowing haltère poitrine
+>     appuyée 3 × 8–12, élévations latérales 4 × 12–20, crunch à la poulie 2 × 10–15. Au parc de street : tractions 4,
+>     dips 4, rowing australien 3, pompes déclinées 3, relevés de genoux 2.
+>   - B, épaules et bras : développé militaire haltères assis 3 × 8–10, élévations latérales 4 × 12–20, oiseau 3 × 12–20,
+>     curl barre 3 × 8–12, extension triceps à la poulie au-dessus de la tête 3 × 10–15, curl marteau et extension triceps
+>     poulie haute enchaînés 2 × 10–15. B et C restent à la salle (élévations latérales).
+>   - C, épaules et bras, 40 min : élévations latérales à la poulie un bras 4 × 12–20, oiseau 3 × 15–20, curl incliné
+>     haltères 3 × 10–12, extension triceps poulie haute 3 × 10–15.
+>   - Règles : 1 ou 2 reps en réserve (échec sur la dernière série des élévations et des bras) ; le haut de la fourchette
+>     partout → plus lourd la fois suivante ; repos 2–3 min sur développés, tractions et rowings, 1 min ailleurs ; au parc,
+>     plus de 15 reps → version plus dure.
+> **Manger, dormir** : 3 350 kcal et 144 g de protéines (Batcave) ; +0,5 kg par semaine (64 → environ 66 kg le 22) ;
+>   créatine 5 g par jour ; 8 h de sommeil. Réveil de ce vendredi : 12:00.
+
 > ### Vendredi 18 décembre, 17:36 — « Je veux faire minimum 50 qcm par cours. Et je vais commencer à réviser à 18 h la »
 > **Ce soir** (`REVEILS_DATES['2026-12-18']`) : la journée part à 18:00 (avant : 15:20) -- 18:00 Anki matinal, 19:30 Anki 1,
 >   21:00 dîner, 21:30 Anki 2, 23:00 Question ouverte ou autre, 23:40 collation ; la nuit ne bouge pas (03:30 écran off,
