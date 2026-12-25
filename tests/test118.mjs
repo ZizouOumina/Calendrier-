@@ -2,7 +2,11 @@
    partent d'un coup, à l'ouverture de la Batcave, une seule fois, avant l'envoi du jour -- et un événement du
    relevé que l'agenda ne porte plus ne fait plus retirer la copie restante. */
 import { chromium } from 'playwright';
+import { readFileSync } from 'fs';
 const URL = 'http://127.0.0.1:8199/host.html';
+/* 26 décembre : le numéro de la reconstruction se lit dans la page servie. Écrit à la main (30), il restait en arrière à chaque
+   reconstruction, et chaque scénario attendait 90 secondes pour rien : 45 minutes à lui seul. */
+const TACHES = Number(/GCAL_RECONSTRUCTION_TACHES = (\d+)/.exec(readFileSync(new globalThis.URL('./batcave.html', import.meta.url), 'utf8'))[1]);
 let errs = 0;
 const ok = (c,m) => { if(c) console.log('  ok  '+m); else { errs++; console.log('  FAIL '+m); } };
 const browser = await chromium.launch();
@@ -202,7 +206,7 @@ console.log('\n== 2) Déjà fait : rien ne repart ==');
      17 décembre, 21:06 (« J'ai fait que le 1.1 pour l'instant ») : ni le 1.2 ni la lecture du soir -- le plan repart du
      vendredi 18 (le 1.2 à 05:45, après ses cartes dues), tout lu le dimanche 27 vers 12:15 ; le jeudi 17 n'a plus de tema
      -- la valeur passe à 30 ; un relevé à 29 repart une fois : 2 tricies */
-  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', programme:'2026-12-02', taches:30, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
+  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', programme:'2026-12-02', taches:TACHES, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
   await page.waitForTimeout(800);
   const sup = await appels(fr, 'delete_event');
@@ -213,7 +217,7 @@ console.log('\n== 2) Déjà fait : rien ne repart ==');
 }
 {
   /* Un relevé d'avant le champ « programme », mais déjà fait depuis le jour 1 (30 novembre : le mercredi 2 ; 26 novembre : le samedi 28 ; 23 novembre : le mardi 24) : il compte aussi. */
-  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', taches:30, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
+  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', taches:TACHES, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
   await page.waitForTimeout(800);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
@@ -227,12 +231,12 @@ console.log('\n== 2 quinquies) 4 décembre, « on va commencer tout samedi » : 
      bougé, mais la montée et le rattrapage repartent du samedi 5 : chaque consigne d'étude change jusqu'au 29. */
   const { ctx, fr, page } = await ouvrir('2026-12-04T10:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', quand:'2026-12-01T07:31:04.309Z', programme:'2026-12-02', taches:2, jours:54, du:'2026-12-02', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 52, 'elle repart une fois : chaque jour du vendredi 4 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-04' && rec.au === '2027-01-24' && rec.jours === 52, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-04' && rec.au === '2027-01-24' && rec.jours === 52, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -245,12 +249,12 @@ console.log('\n== 2 sexies) 5 décembre, les accroches : une reconstruction fait
      ouverte le 4 (taches: 3) relit chaque jour une fois, du samedi 5 au 24 janvier (51 jours). */
   const { ctx, fr, page } = await ouvrir('2026-12-05T16:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-04', quand:'2026-12-04T09:00:00.000Z', programme:'2026-12-02', taches:3, jours:52, du:'2026-12-04', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 51, 'elle repart une fois : chaque jour du samedi 5 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-05' && rec.au === '2027-01-24' && rec.jours === 51, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-05' && rec.au === '2027-01-24' && rec.jours === 51, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -263,12 +267,12 @@ console.log('\n== 2 septies) 8 décembre, « on commence tout demain » : une re
      24 janvier (48 jours). */
   const { ctx, fr, page } = await ouvrir('2026-12-08T21:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-05', quand:'2026-12-05T15:00:00.000Z', programme:'2026-12-02', taches:4, jours:51, du:'2026-12-05', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 48, 'elle repart une fois : chaque jour du mardi 8 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-08' && rec.au === '2027-01-24' && rec.jours === 48, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-08' && rec.au === '2027-01-24' && rec.jours === 48, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -281,12 +285,12 @@ console.log('\n== 2 octies) 8 décembre, 23:45, « on abandonne l\'espagnol, je 
      du 9 décembre au 24 janvier (47 jours). */
   const { ctx, fr, page } = await ouvrir('2026-12-09T05:20:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-08', quand:'2026-12-08T20:30:00.000Z', programme:'2026-12-02', taches:5, jours:48, du:'2026-12-08', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 47, 'elle repart une fois : chaque jour du mercredi 9 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -299,12 +303,12 @@ console.log('\n== 2 nonies) 9 décembre, 00:35, le sprint et le Luxembourg : une
      mercredi 9, à 05:20, du 9 décembre au 24 janvier (47 jours). */
   const { ctx, fr, page } = await ouvrir('2026-12-09T05:20:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-08', quand:'2026-12-08T22:45:00.000Z', programme:'2026-12-02', taches:6, jours:48, du:'2026-12-08', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 47, 'elle repart une fois : chaque jour du mercredi 9 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   ok(!(await appels(fr, 'delete_event')).some(a => /Brossage de dents du matin|Enlever les tapis/.test(JSON.stringify(a.input))), 'aucun rappel protégé n\'est retiré');
   await ctx.close();
 }
@@ -325,12 +329,12 @@ console.log('\n== 2 decies) 9 décembre, 05:30, malade : une reconstruction fait
     {id:'tapis_20261209', recurringEventId:'tapis', summary:'🦇 Enlever les tapis', start:{dateTime:'2026-12-09T14:52:00+01:00'}, end:{dateTime:'2026-12-09T14:55:00+01:00'}, status:'confirmed'},
     {id:'centro', summary:'📞 Appelle le centro de salud', start:{dateTime:'2026-12-09T12:00:00+01:00'}, end:{dateTime:'2026-12-09T12:10:00+01:00'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 47, 'elle repart une fois : chaque jour du mercredi 9 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-09' && rec.au === '2027-01-24' && rec.jours === 47, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   const ici = ['anki_20261209', 'trajet_club', 'pp1_20261209', 'tapis_20261209', 'centro'].filter(id => sup.includes(id));
   ok(sup.includes('trajet_club') && sup.includes('pp1_20261209'), 'le mercredi 9, malade : ses « 🦇 » à venir partent (' + ici.join(', ') + ')');
@@ -348,12 +352,12 @@ console.log('\n== 2 undecies) 10 décembre, 13:38, le Skinoren en pause : une re
      qu'elle pose disent « Pas de Skinoren ». */
   const { ctx, fr, page } = await ouvrir('2026-12-10T14:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-09', quand:'2026-12-09T05:30:00.000Z', programme:'2026-12-02', taches:8, jours:47, du:'2026-12-09', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 46, 'elle repart une fois : chaque jour du jeudi 10 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-10' && rec.au === '2027-01-24' && rec.jours === 46, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-10' && rec.au === '2027-01-24' && rec.jours === 46, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const douches = (await appels(fr, 'create_event')).filter(a => /Douche/.test(a.input.summary) && String(a.input.startTime) >= '2026-12-11');
   ok(douches.length >= 40 && douches.every(a => /Pas de Skinoren/.test(a.input.description) && !/couche fine|le Skinoren, comme le matin/.test(a.input.description)), 'les douches posées du 11 décembre au 24 janvier disent « Pas de Skinoren » (' + douches.length + ' douches)');
   await ctx.close();
@@ -375,12 +379,12 @@ console.log('\n== 2 duodecies) 11 décembre, 10:06, encore malade : une reconstr
     {id:'brossage_20261211', recurringEventId:'brossage', summary:'🦇 Brossage de dents après le déjeuner', start:{dateTime:'2026-12-11T13:15:00+01:00'}, end:{dateTime:'2026-12-11T13:20:00+01:00'}, status:'confirmed'},
     {id:'aulit', summary:'🛌 Au lit (malade : repos)', start:{dateTime:'2026-12-11T21:00:00+01:00'}, end:{dateTime:'2026-12-11T21:15:00+01:00'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 45, 'elle repart une fois : chaque jour du vendredi 11 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-11' && rec.au === '2027-01-24' && rec.jours === 45, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-11' && rec.au === '2027-01-24' && rec.jours === 45, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   const ici = ['avance_20261211', 'jumuah_20261211', 'coucher_20261211', 'brossage_20261211', 'aulit'].filter(id => sup.includes(id));
   ok(sup.includes('jumuah_20261211') && sup.includes('coucher_20261211'), 'le vendredi 11, malade : ses « 🦇 » à venir partent (' + ici.join(', ') + ')');
@@ -432,12 +436,12 @@ console.log('\n== 2 terdecies) 13 décembre, 03:46, rien de fait le samedi 12 : 
      le jeudi 24 à 08:50 -- « jour 1 sur 12 ». */
   const { ctx, fr, page } = await ouvrir('2026-12-13T04:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-11', quand:'2026-12-11T09:00:00.000Z', programme:'2026-12-02', taches:10, jours:45, du:'2026-12-11', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 43, 'elle repart une fois : chaque jour du dimanche 13 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const crees = await appels(fr, 'create_event');
   ok(!crees.some(a => String(a.input.startTime).startsWith('2026-12-12')), 'rien n\'est posé le samedi 12, passé');
   const s13 = crees.filter(a => String(a.input.startTime).startsWith('2026-12-13'));
@@ -480,12 +484,12 @@ console.log('\n== 2 quaterdecies) 13 décembre, 05:10 : une reconstruction faite
     {id:'trajetsalle_20261214', recurringEventId:'trajetsalle', summary:'🦇 Trajet salle', start:{dateTime:'2026-12-14T06:40:00+01:00'}, end:{dateTime:'2026-12-14T07:00:00+01:00'}, status:'confirmed'},
     {id:'sport_20261214', recurringEventId:'sport', summary:'🦇 Sport', start:{dateTime:'2026-12-14T07:00:00+01:00'}, end:{dateTime:'2026-12-14T07:55:00+01:00'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 43, 'elle repart une fois : chaque jour du dimanche 13 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(sup.includes('sport_20261214') && sup.includes('trajetsalle_20261214'), 'la salle en pause : le Sport et le trajet du lundi 14 partent');
   const crees = await appels(fr, 'create_event');
@@ -510,12 +514,12 @@ console.log('\n== 2 quindecies) 13 décembre, 08:30 : une reconstruction faite l
      mercredi 16 (aller 15:00, retour 19:30, papier 21:00). */
   const { ctx, fr, page } = await ouvrir('2026-12-13T08:30:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-13', quand:'2026-12-13T05:00:00.000Z', programme:'2026-12-02', taches:14, jours:43, du:'2026-12-13', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 43, 'elle repart une fois : chaque jour du dimanche 13 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-13' && rec.au === '2027-01-24' && rec.jours === 43, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const crees = await appels(fr, 'create_event');
   const a = h => crees.find(x => String(x.input.startTime).startsWith(h));
   const aller = a('2026-12-16T15:00'), retour = a('2026-12-16T19:30'), papier = a('2026-12-13T22:00'), papier16 = a('2026-12-16T21:00'), midi = a('2026-12-18T12:50');
@@ -567,12 +571,12 @@ console.log('\n== 2 sexdecies) 14 décembre, 05:30 : une reconstruction faite le
      vendredi 25 (jour 9) 7, le dimanche 27 (jour 11) le dernier, Antropología 10 ; le lundi 28, en famille. */
   const { ctx, fr, page } = await ouvrir('2026-12-14T05:30:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-13', quand:'2026-12-13T15:30:00.000Z', programme:'2026-12-02', taches:15, jours:43, du:'2026-12-13', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 42, 'elle repart une fois : chaque jour du lundi 14 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const crees = await appels(fr, 'create_event');
   /* 42 jours, plus de 22 blocs par jour : 42 × 22 = 924
      15 décembre, 05:55 : le mardi 15 perd son « Anki 1 » de 05:30 -- 924 posés : le plancher passe à 920 (presque 22 blocs
@@ -617,12 +621,12 @@ console.log('\n== 2 septdecies) 14 décembre, 12:20 : une reconstruction faite l
                    'batcave-examens-heures': {'Anatomía I':{debut:'13:30', fin:'15:30'}, 'Epidemiología':{debut:'08:30', fin:'10:30'}, 'Biología celular':{debut:'13:30', fin:'15:30'}, 'Documentación':{debut:'08:30', fin:'10:30'}, 'Antropología':{debut:'08:30', fin:'10:30'}}};
   const { ctx, fr, page } = await ouvrir('2026-12-14T12:20:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, EXAMENS, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-14', quand:'2026-12-14T04:30:00.000Z', programme:'2026-12-02', taches:16, jours:42, du:'2026-12-14', au:'2027-01-24'}}));
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 42, 'elle repart une fois : chaque jour du lundi 14 décembre au 24 janvier est relu (' + lus.length + ')');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'le relevé le dit : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const crees = await appels(fr, 'create_event');
   const salle = crees.filter(a => /Salle du soir/.test(a.input.summary || ''));
   const jours = salle.map(a => String(a.input.startTime).slice(0, 16)).sort();
@@ -656,10 +660,10 @@ console.log('\n== 2 octodecies) 14 décembre, 08:20 : une reconstruction faite l
     {id:'anki2_14', summary:'🦇 Anki 2', description:'Lance le Pomodoro « Anki 2 ». 📚 Anatomía 7 (fin) · Anatomía 8 — 07:20 → 07:35 : la fin d’Anatomía 7. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T07:20:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T09:00:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'},
     {id:'etude_20261214', recurringEventId:'etude', summary:'🦇 Étudier en avance', description:'Lance le Pomodoro « Étudier en avance ». 📚 Anatomía 8 (fin) · Anatomía 9.1 — la consigne d’avant. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T09:00:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T10:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const maj = (await appels(fr, 'update_event')).filter(m => m.input.eventId === 'anki2_14');
   const ev = await fr.evaluate(() => window.__gcalEvents.find(e => e.id === 'anki2_14'));
   ok(maj.length >= 1 && ev && String(ev.start.dateTime).slice(0, 16) === '2026-12-14T08:30' && String(ev.end.dateTime).slice(0, 16) === '2026-12-14T09:00', 'son « Anki 2 » de 07:20 est repris et passe à 08:30 → 09:00 (' + (ev && ev.start.dateTime + ' → ' + ev.end.dateTime) + ')');
@@ -694,10 +698,10 @@ console.log('\n== 2 novodecies) 14 décembre, vers 09:05, sa sieste : une recons
     {id:'etude_20261214', recurringEventId:'etude', summary:'🦇 😴 Micro-sieste', description:"Ta sieste, réveil à 10:15, le téléphone loin du lit. Au réveil : debout tout de suite, la lumière, de l'eau froide sur le visage, un grand verre d'eau. À 10:20 : Anatomía 7. Bloc du planning Batcave.", start:{dateTime:'2026-12-14T09:00:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T10:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'},
     {id:'lire_20261214', recurringEventId:'lire', summary:'🦇 Lire', description:'Lance le Pomodoro « Lire ». 📚 Anatomía 8 (fin) · Anatomía 9.1 — la consigne d’avant. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T10:20:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T11:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const lire = id => fr.evaluate(i => window.__gcalEvents.find(e => e.id === i), id);
   const s9 = await lire('etude_20261214'), s12 = await lire('sieste_20261214'), li = await lire('lire_20261214');
   ok(s9 && s9.status !== 'cancelled' && String(s9.start.dateTime).slice(0, 16) === '2026-12-14T09:00' && String(s9.end.dateTime).slice(0, 16) === '2026-12-14T10:20' && /réveil à 10:15/.test(s9.description || ''), 'sa sieste de 09:00 reste à 09:00 → 10:20, avec sa consigne (' + (s9 && s9.start.dateTime) + ')');
@@ -741,10 +745,10 @@ console.log('\n== 2 vicies) 14 décembre, 10:07, Anatomía dans l\'ordre et Docu
   await fr.evaluate(() => { window.__gcalEvents.push(
     {id:'reexp_20261214', recurringEventId:'reexp', summary:'🦇 Réexpliquer', description:'Lance le Pomodoro « Réexpliquer ». 📚 Anatomía 7 (fin) · Anatomía 8 — la consigne d’avant. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T11:20:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T12:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const re = await fr.evaluate(() => window.__gcalEvents.find(e => e.id === 'reexp_20261214'));
   ok(re && re.status !== 'cancelled' && String(re.start.dateTime).slice(0, 16) === '2026-12-14T11:20' && !/📚|Rattrapage, jour|Anatomía 7|la consigne d’avant/.test(re.description || ''), 'son Réexpliquer de 11:20 garde son heure et prend la consigne du jour, sans tema (' + String(re && re.description).slice(0, 90) + ')');
   const crees = await appels(fr, 'create_event');
@@ -788,10 +792,10 @@ console.log('\n== 2 unvicies) 14 décembre, vers 18:05, épuisé : une reconstru
   await fr.evaluate(() => { window.__gcalEvents.push(
     {id:'papier_20261214', recurringEventId:'papier', summary:'🦇 📖 Écran off — lecture papier', description:'Trente minutes sur papier, qui comptent dans ton étude du jour. Bloc du planning Batcave.', start:{dateTime:'2026-12-14T21:00:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-14T21:30:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-14' && rec.au === '2027-01-24' && rec.jours === 42, 'elle repart une fois, du lundi 14 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(sup.includes('papier_20261214'), 'le papier de 21:00 de l\'ancien soir est retiré');
   const crees = await appels(fr, 'create_event');
@@ -848,10 +852,10 @@ console.log('\n== 2 duovicies) 15 décembre, 05:55, éteint : une reconstruction
     {id:'pdj_20261215', recurringEventId:'pdj', summary:'🦇 Petit-déjeuner + Coran (1 page)', description:'Avant le shake. Bloc du planning Batcave.', start:{dateTime:'2026-12-15T06:45:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-15T07:20:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'},
     {id:'appro_20261215', recurringEventId:'appro', summary:'🦇 Approfondir', description:'Lance le Pomodoro « Approfondir ». 📚 Anatomía 1.1 (fin) · Epidemiología 1 — 07:20 → 08:05. Bloc du planning Batcave.', start:{dateTime:'2026-12-15T07:20:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-15T09:00:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}); });
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const majs = await appels(fr, 'update_event');
   const d = x => x ? String(x.input.description || '') : '';
   ok(!majs.some(a => /_20261215$/.test(a.input.eventId)), 'le mardi 15, malade : rien n\'est aligné, pas même la douche de 06:30 (' + majs.filter(a => /_20261215$/.test(a.input.eventId)).map(a => a.input.eventId).join(', ') + ')');
@@ -896,10 +900,10 @@ console.log('\n== 2 tervicies) 15 décembre, 12:18, levé : une reconstruction f
     ev('reexp', 'Réexpliquer', '14:00', '14:50', 'Lance le Pomodoro « Réexpliquer ». 📚 Antropología 2 (fin) — la consigne d’avant. Bloc du planning Batcave.')];
   await fr.evaluate(m => { window.__gcalEvents.push(...m); }, MATIN);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const majs = await appels(fr, 'update_event');
   const d = x => x ? String(x.input.description || '') : '';
   ok(!majs.some(a => /_20261215$/.test(a.input.eventId)), 'le mardi 15, malade : rien n\'est aligné ni réécrit, ni la douche, ni le déjeuner de 12:20 (' + majs.filter(a => /_20261215$/.test(a.input.eventId)).map(a => a.input.eventId).join(', ') + ')');
@@ -941,10 +945,10 @@ console.log('\n== 2 quatervicies) 15 décembre, 13:03, de la fièvre : une recon
     ev('cours', 'Biología celular (T11)', '15:30', '17:30'), ev('diner', '🦇 Dîner', '20:00', '20:25'), ev('coucher', '🦇 Coucher', '21:35', '21:40')];
   await fr.evaluate(m => { window.__gcalEvents.push(...m); }, APRES);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(['reexp', 'collation', 'trajet', 'diner', 'coucher'].every(k => sup.includes(k + '_20261215')), 'le mardi 15, malade : ses « 🦇 » à venir partent (' + sup.filter(id => /_20261215$/.test(id)).join(', ') + ')');
   ok(!['dej', 'lire', 'tapis', 'cours'].some(k => sup.includes(k + '_20261215')), 'restent : le déjeuner passé, le « Lire » commencé, les tapis (protégés) et le cours, sans « 🦇 »');
@@ -993,10 +997,10 @@ console.log('\n== 2 quinvicies) 15 décembre, 14:20, plus de boutique avant les 
     ev('pp5', '2026-12-30', 'Projets perso 5', '16:00', '17:00'), ev('pp5', '2027-01-05', 'Projets perso 5', '16:00', '17:00')];
   await fr.evaluate(m => { window.__gcalEvents.push(...m); }, AVANT);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(['pp3_20261220', 'pp3_20261223', 'ppm_20261223', 'pp5_20261228', 'pp5_20261230', 'pp5_20270105'].every(id => sup.includes(id)), 'les six blocs de projet à venir partent, du dimanche 20 au mardi 5 janvier (' + sup.filter(id => /^pp/.test(id)).join(', ') + ')');
   /* 17 décembre, 13:29 (« hier j'ai dormi à 22 h et je viens juste de me réveiller ») et 13:55 (« J'ai annulé mon voyage au
@@ -1042,10 +1046,10 @@ console.log('\n== 2 sexvicies) 15 décembre, 15:41, « pas le 30, c\'est trop ta
     ev('anki2', '2027-01-16', 'Anki 2', '07:20', '09:00', 'Lance le Pomodoro « Anki 2 ». Toutes tes cartes dues de dentaire. Bloc du planning Batcave.')];
   await fr.evaluate(m => { window.__gcalEvents.push(...m); }, AVANT);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(!['ankim_20261216', 'qo_20261221', 'etav_20261229', 'lire_20270113', 'anki2_20270116'].some(id => sup.includes(id)), 'les blocs restent : ils sont repris, pas recréés -- l\'« Étudier en avance » du mardi 29 aussi, à Alicante');
   const crees = await appels(fr, 'create_event');
@@ -1100,10 +1104,10 @@ console.log('\n== 2 septvicies) 15 décembre, 16:59, « 25 cartes par tema cest 
     ev('anki2', '2027-01-16', 'Anki 2', '07:20', '09:00', 'Lance le Pomodoro « Anki 2 ». 📚 Antropología 9 (fin) · Antropología 10. Bloc du planning Batcave.')];
   await fr.evaluate(m => { window.__gcalEvents.push(...m); }, AVANT);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-15' && rec.au === '2027-01-24' && rec.jours === 41, 'elle repart une fois, du mardi 15 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(!['ankim_20261216', 'qo_20261221', 'etav_20261229', 'reexp_20261231', 'anki2_20270116'].some(id => sup.includes(id)), 'les blocs restent : ils sont repris, pas recréés -- l\'« Étudier en avance » du mardi 29 aussi, à Alicante');
   const crees = await appels(fr, 'create_event');
@@ -1148,10 +1152,10 @@ console.log('\n== 2 octovicies) 16 décembre, 15:40, le rythme réel : une recon
     ev('etav', '2026-12-29', 'Étudier en avance', '10:00', '11:20', 'Lance le Pomodoro « Étudier en avance ». 📚 Biología 4 (fin) · Biología 5. Bloc du planning Batcave.')];
   await fr.evaluate(m => { window.__gcalEvents.push(...m); }, AVANT);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-17' && rec.au === '2027-01-24' && rec.jours === 39, 'elle repart une fois, du jeudi 17 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-17' && rec.au === '2027-01-24' && rec.jours === 39, 'elle repart une fois, du jeudi 17 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(sup.includes('anki1_20261217') && !['lire_20261217', 'qo_20261221', 'reexp_20261228', 'etav_20261229'].some(id => sup.includes(id)), 'l\'« Anki 1 » de 05:30 part (le jeudi 17 commence à 13:00) ; le « Lire » du 17, le bloc du lundi 21, le « Réexpliquer » du lundi 28 et l\'« Étudier en avance » du mardi 29 restent (' + sup.filter(id => /^(anki1|lire|qo|reexp|etav)_/.test(id)).join(', ') + ')');
   const crees = await appels(fr, 'create_event');
@@ -1200,10 +1204,10 @@ console.log('\n== 2 novovicies) 17 décembre, 13:55, le voyage au Luxembourg ann
     {id:'rdvfamille_20261229', summary:'Rendez-vous (posé par la famille)', start:{dateTime:'2026-12-29T08:00:00+01:00', timeZone:'Europe/Luxembourg'}, end:{dateTime:'2026-12-29T09:00:00+01:00', timeZone:'Europe/Luxembourg'}, status:'confirmed'}];
   await fr.evaluate(m => { window.__gcalEvents.push(...m); }, AVANT);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-17' && rec.au === '2027-01-24' && rec.jours === 39, 'elle repart une fois, du jeudi 17 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-17' && rec.au === '2027-01-24' && rec.jours === 39, 'elle repart une fois, du jeudi 17 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(['clore_20261217', 'voyage_20261224', 'famille_20261228', 'orl_20261229', 'retour_20261231'].every(id => sup.includes(id)) && !sup.includes('rdvfamille_20261229'), '« Clore le cours du jour », le voyage du 24, « En famille » le 28, le rendez-vous 🦇 du 29 et le retour du 31 partent ; le rendez-vous posé par la famille reste (' + sup.join(', ') + ')');
   const majs = await appels(fr, 'update_event');
@@ -1244,10 +1248,10 @@ console.log('\n== 2 tricies) 17 décembre, 21:06, seul le 1.1 est fait : une rec
     {id:'reveil_20261218', summary:'⏰ Réveil + rangement', description:'Levé à 04:20, puis tu ranges l\'appartement, une heure au plus.', start:{dateTime:'2026-12-18T04:20:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-18T05:25:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}];
   await fr.evaluate(m => { window.__gcalEvents.push(...m); }, AVANT);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.du === '2026-12-18' && rec.au === '2027-01-24' && rec.jours === 38, 'elle repart une fois, du vendredi 18 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
+  ok(rec && rec.taches === TACHES && rec.du === '2026-12-18' && rec.au === '2027-01-24' && rec.jours === 38, 'elle repart une fois, du vendredi 18 au 24 janvier : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au, jours: rec.jours}));
   const sup = (await appels(fr, 'delete_event')).map(a => a.input.eventId);
   ok(!['reveil_20261218', 'anki2_20261218', 'anki1_20261218'].some(id => sup.includes(id)), 'le réveil posé sans 🦇 reste, les deux blocs Anki du matin aussi (' + sup.length + ' suppressions)');
   const majs = await appels(fr, 'update_event');
@@ -1275,7 +1279,7 @@ console.log('\n== 2 ter) 16 novembre, plus de notifications de tâches : sa reco
     'batcave-gcal-2026-12-02': {'h1300': {id:'cl1', empreinte:'2026-12-02T13:00:00+01:00|2026-12-02T13:05:00+01:00|🦇 🔔 Coiffeur', cree:true}},
     'batcave-gcal-2026-12-03': {'h0521': {id:'cl2', empreinte:'x', cree:true}, 'h0524': {id:'cl3', empreinte:'x', cree:true}}
   };
-  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', programme:'2026-12-02', taches:30, jours:54, du:'2026-12-02', au:'2027-01-24'}}, releves));
+  const { ctx, fr, page } = await ouvrir('2026-12-02T06:00:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-01', programme:'2026-12-02', taches:TACHES, jours:54, du:'2026-12-02', au:'2027-01-24'}}, releves));
   await fr.evaluate(() => { window.__gcalEvents.push(
     {id:'cl1', summary:'🦇 🔔 Coiffeur', start:{dateTime:'2026-12-02T13:00:00+01:00'}, end:{dateTime:'2026-12-02T13:05:00+01:00'}, status:'confirmed'},
     {id:'cl2', summary:'🦇 🔔 Pesée à jeun + Photos', start:{dateTime:'2026-12-03T05:21:00+01:00'}, end:{dateTime:'2026-12-03T05:26:00+01:00'}, status:'confirmed'},
@@ -1321,7 +1325,7 @@ console.log('\n== 2 quater) 17 novembre, « fais la 2 » : sa reconstruction (ta
     ev('dej10', null, '2026-12-10', d26, cinq)]);
   await fr.evaluate(([cle]) => { const r = {}; r[cle] = {id:'dej10', empreinte:'ancienne', cree:true}; localStorage.setItem('batcave-gcal-2026-12-10', JSON.stringify(r)); }, [d26.cle]);
   await page.clock.runFor(7000);
-  await fr.waitForFunction(() => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === 30; }catch(e){ return false; } }, null, {timeout:90000}).catch(() => {});
+  await fr.waitForFunction(n => { try{ return (JSON.parse(localStorage.getItem('batcave-gcal-reconstruction')) || {}).taches === n; }catch(e){ return false; } }, TACHES, {timeout:90000}).catch(() => {});
   await page.waitForTimeout(500);
   const lus = (await appels(fr, 'list_events')).filter(a => a.input.orderBy !== 'startTime');
   ok(lus.length >= 54, 'elle repart une fois : chaque jour d\'aujourd\'hui au 24 janvier est relu (' + lus.length + ')');
@@ -1337,7 +1341,7 @@ console.log('\n== 2 quater) 17 novembre, « fais la 2 » : sa reconstruction (ta
   ok(d.length === 1 && d[0].useDefaultReminders === false && !d[0].overrideReminders && !d[0].startTime && !('description' in d[0]) && !d[0].summary, 'le déjeuner du jeudi 10, un événement unique déjà juste : seul son rappel part, rien d\'autre (' + JSON.stringify(d) + ')');
   ok(!(await appels(fr, 'create_event')).some(a => /Anki matinal|Trajet cours|Coucher/.test(a.input.summary) && a.input.startTime.startsWith('2026-12-16')), 'aucun doublon le mercredi 16');
   const rec = await local(fr, 'batcave-gcal-reconstruction');
-  ok(rec && rec.taches === 30 && rec.programme === '2026-12-02' && rec.au === '2027-01-24', 'faite une fois pour toutes, avec les rappels : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au}));
+  ok(rec && rec.taches === TACHES && rec.programme === '2026-12-02' && rec.au === '2027-01-24', 'faite une fois pour toutes, avec les rappels : ' + JSON.stringify(rec && {taches: rec.taches, du: rec.du, au: rec.au}));
   await ctx.close();
 }
 

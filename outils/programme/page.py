@@ -12,6 +12,18 @@ X = {  # consignes courtes des blocs que la Batcave remplit elle-même
  'Coucher': "Au lit. Si tu ne dors pas au bout de 20 min, lève-toi, lis 10 min sous une lumière faible, et reviens.",
  'Trajet retour': "Retour tranquille, sans réviser.",
 }
+# dès le 26 décembre (lever 05:30, séance à 06:50, au lit à 22:00) : la douche reprend le Skinoren, le vendredi reprend la mosquée
+X26 = {
+ 'Douche + préparation': "Fenêtres ouvertes 10 min. Le visage au nettoyant, le corps au gel doux, le shampoing. Sèche en tamponnant, puis le "
+   "Skinoren en couche fine, visage et dos ; les mains lavées après. Crème solaire sur le visage avant de sortir au soleil. Ça gonfle : tu "
+   "arrêtes tout et tu fais examiner.",
+ 'Trajet mosquée': "Avant de fermer : clés, portefeuille, téléphone.",
+ "Jumu'ah (khutba + prière ~14h)": "La khutba, puis la prière vers 14 h.",
+}
+for iso_, j_ in P.items():
+    if iso_ >= '2026-12-26':
+        for b in j_:
+            if len(b) == 2 and b[1] in X26: b.append(X26[b[1]])
 REGLAGES = ("Une seule fois : 1. Importe les 3 fichiers « -tri » avec « Mettre à jour ». 2. Suspends les detalle : cherche "
             "tag:detalle -is:suspended, puis Cmd+A et Cmd+J. 3. Options : 200 nouvelles par jour, 9999 révisions, les nouvelles "
             "après les révisions. 4. Paquet filtré : deck:Dentaire::01* tag:esencial (tag:tema-1.* OR tag:tema-2.* OR tag:tema-3.*), "
@@ -25,7 +37,7 @@ def typo(t):
 data = typo(json.dumps(P, ensure_ascii=False, separators=(',', ':'))).replace('<', '\\u003c')
 extra = typo(json.dumps(X, ensure_ascii=False, separators=(',', ':'))).replace('<', '\\u003c')
 html = r'''<title>Programme des examens</title>
-<meta name="claude:search" content="Un emploi du temps d'étude minute par minute, du 21 décembre au 20 janvier, avec la consigne de chaque bloc. En haut, le bloc en cours, le temps qui reste et le bloc suivant ; dessous, la journée entière, et une rangée de jours pour passer d'un jour à l'autre. Sobre : fond blanc, une couleur par matière, comme un planning de révisions.">
+<meta name="claude:search" content="Un emploi du temps minute par minute, du 21 décembre au 20 janvier : révisions, séances de sport, repas et sommeil, avec la consigne de chaque bloc. En haut, le bloc en cours, le temps qui reste et le bloc suivant ; dessous, la journée entière, et une rangée de jours pour passer d'un jour à l'autre. Sobre : fond blanc, une couleur par matière, comme un planning de révisions.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -84,12 +96,13 @@ h3{font-size:20px;margin:34px 0 8px}
 <ol id="liste"></ol>
 <h3>Les règles</h3>
 <ul class="rules">
-<li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, 40 min.</li>
+<li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, puis le reste du bloc.</li>
 <li>Fin de chaque tema : 3 min de page blanche, de tête. Tu ne relis que ce que tu as raté.</li>
 <li>En retard ? Chaque matière a sa liste de cours : tu la suis dans l'ordre, pas l'horloge. Le bloc suivant de la matière reprend où tu es. On ne refait jamais le plan.</li>
 <li>En avance : tu continues la liste de la matière.</li>
 <li>Les cartes d'un cours : importe son fichier, suspends ses detalle (tag:detalle -is:suspended, puis Cmd+A et Cmd+J), puis un paquet filtré « tag:anatomia-1 tag:tema-6.1 is:new ». Pour une autre matière : epidemiologia, biologia-celular, documentacion ou antropologia.</li>
-<li>De 07:30 à minuit, puis au lit. Lever à 06:45 même après une mauvaise nuit ; sieste 20 min max, avant 15:00.</li>
+<li>Lever à 05:30, même après une mauvaise nuit. Écrans éteints à 21:30, au lit à 22:00. Sieste : 20 min au plus, avant 15:00.</li>
+<li>La séance du matin : jamais la veille d'un examen, ni avant l'épreuve. Séance ratée : elle ne se rattrape pas.</li>
 <li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
 </ul>
 </div>
@@ -115,7 +128,7 @@ function courant(){
   const d = new Date(), t = d.getHours() * 60 + d.getMinutes(), auj = iso(d);
   if(P[auj]){ const b = blocs(auj); let k = -1; b.forEach((x, i) => { if(mn(x.h) <= t) k = i; }); if(k >= 0) return {j: auj, i: k, b, t}; }
   const y = new Date(d); y.setDate(y.getDate() - 1); const yj = iso(y);
-  if(P[yj]){ const b = blocs(yj); return {j: yj, i: b.length - 1, b, t: t + 1440}; }
+  if(P[yj] && (P[auj] || t < 360)){ const b = blocs(yj); return {j: yj, i: b.length - 1, b, t: t + 1440}; }
   return null;
 }
 let sel = null;
@@ -151,9 +164,9 @@ function rendJours(){
 function rendJour(cur){
   const d = dt(sel), b = blocs(sel);
   document.getElementById('titre').textContent = JL[d.getDay()][0].toUpperCase() + JL[d.getDay()].slice(1) + ' ' + d.getDate() + ' ' + ML[d.getMonth()];
-  const etudes = b.filter(x => /^B[1-5] · /.test(x.l)).map(x => x.l.replace(/^B\d · /, ''));
+  const etudes = b.filter(x => /^B\d · /.test(x.l)).map(x => x.l.replace(/^B\d · /, ''));
   const ex = examDe(sel);
-  document.getElementById('obj').textContent = (ex ? 'Examen de ' + ex[2] + ' à ' + ex[1] + '. ' : '') + (etudes.length ? 'Au programme : ' + etudes.join(' · ') : '');
+  document.getElementById('obj').textContent = (ex ? 'Examen ' + (/^[AE]/.test(ex[2]) ? "d'" : 'de ') + ex[2] + ' à ' + ex[1] + '. ' : '') + (etudes.length ? 'Au programme : ' + etudes.join(' · ') : '');
   const auj = iso(new Date());
   document.getElementById('liste').innerHTML = b.map((x, i) => {
     const ici = cur && cur.j === sel && cur.i === i, passe = sel < auj || (cur && cur.j === sel && i < cur.i);

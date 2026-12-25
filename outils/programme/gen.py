@@ -265,7 +265,7 @@ def bloc(n, spec, dur=None):
     segs, libre = remplir(spec, d)
     assert segs, ('file vide', spec, n)
     FAITS['auj'] += [t for m, t, p in segs if m == 'Anat' and p in ('entier', 'fin')]
-    c = ' Puis '.join(phrase(*s) for s in segs)
+    c = ' Puis '.join(phrase(*s) for s in segs).replace(' Puis Reprends ', ' Puis reprends ')
     if libre >= 15: c += ' Fini en avance ? ' + FINI[segs[-1][0]][0].upper() + FINI[segs[-1][0]][1:]
     return ('B%d · %s' % (n, etiquette(segs)), c + ' ' + (METHODE_S if dur is None else methode_s(d)))
 LEVER_S = "Debout tout de suite, même après une courte nuit. Prière, puis toutes les lumières allumées."
