@@ -1,5 +1,28 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 25 décembre, 20:52 — « finis donne moi le progrmme final »
+> **Ses mots** : vers 20:15, « on verra pour le reste, mais pour l'instant je me concentre sur lecole a 100% et la salle, je
+>   veux etre en forme, je dors a 22h30 et je me lève a 5h30 » ; à 20:45, « finis donne moi le progrmme final. je vais
+>   dormir a 22 h ajd et demain matin faire mon sport tres tot. ensuite revisions a fond ».
+> **Programme final, tel que donné** : lever 5 h 30 (lumière, eau, shake) · Anki 5 h 45 → 6 h 35 · **séance à 7 h** les
+>   lundi (salle), mercredi (parc), jeudi (salle), samedi (parc), dimanche (jambes + cou), mardi et vendredi un bloc de
+>   travail à la place · retour 8 h 15, douche · révisions dès 8 h 30 · assiette de midi vers 13 h 20 puis 10 min de marche
+>   au soleil · shake à 16 h · assiette du soir 19 h 15 (orange, créatine) · 21 h 30 écrans éteints et étirements · au lit à
+>   22 h (22 h 30 dernier délai). C'est son rythme d'octobre-novembre (`programme-sport.md` : salle à 07:00, à l'ouverture,
+>   à 15-20 min de chez lui), il le connaît déjà.
+> **Règles ajoutées** : le lever ne bouge pas, même après une mauvaise nuit ; café ou boisson énergisante avant 13 h ; pas
+>   endormi au bout de 20 min : se lever, lumière faible, une fiche sur papier ; sieste 20 min au plus, avant 15 h. Le
+>   matin, un peu moins fort les premières semaines, puis le corps s'habitue. L'hiver à 7 h il fait nuit jusque vers 7 h 45
+>   (calculé pour Alicante fin décembre : aube civile ≈ 07:48, lever du soleil ≈ 08:17) : parc pas éclairé, partir à 7 h 30.
+>   Le shake du réveil est bu 1 h 30 avant la séance ; s'il pèse : la moitié au réveil, le reste en rentrant.
+> **Ce soir et demain, dit dans le chat** : fin du bloc en cours à 21 h 15, sac prêt, étirements, écrans éteints 21 h 30,
+>   lit 22 h. Samedi 26 : PARC à 7 h (tractions et dips 4 séries, rows australiens et pompes pieds surélevés 3 séries,
+>   relevés de genoux 3 séries), puis révisions dès 8 h 30 en reprenant ses blocs dans l'ordre (le bloc de 21:45 de ce soir
+>   en premier).
+> **Où c'est** : `programme-annee.html`, nouvelle carte « Ta journée » en tête, artifact
+>   https://claude.ai/artifact/A5dvfwgcXU8BRe2NyezfeC mis à jour. **L'agenda et la Batcave sont encore sur l'ancienne
+>   grille** (lever 06:45, salle à 17:45, coucher 23:59) : tâche 148, programmée cette nuit à 22:45, séance le matin.
+
 > ### Vendredi 25 décembre, 20:08 — « je veux une autre seance pour les jambes et le cou, tu peux aussi rajouter des muscles qui sont rarement entrainé »
 > **Ses mots** : « donc je suis ca tout les jours des semaines, et je veux une autre seance pour les jambes et le cou, tu peux
 >   aussi rajouter des muscles qui sont rarement entrainé », « et donc je suis ca toute lanée cest ca ? », puis pendant le
