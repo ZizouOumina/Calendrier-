@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Programme de l'année</title>
+<meta name="claude:search" content="Un programme pour toute l'année sur une seule page : quoi manger chaque jour (deux shakes et deux assiettes, avec les grammes, les calories et les protéines), la liste de courses de la semaine à cocher, et quatre séances de musculation par semaine, deux au parc de street workout et deux à la salle, avec les séries, les répétitions et les règles pour progresser. Page sombre, ardoise et laiton, à ouvrir au supermarché ou pendant la séance. Plan alimentaire, prise de masse, fiche d'entraînement.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  /* Le programme de l'année : la palette de la Batcave (« ardoise et laiton »).
+     Le parc est en laiton, la salle en bleu. Tout le contenu est écrit ici, rien n'est chargé. */
+  :root{
+    color-scheme:dark;
+    --bg:#191b1e; --surface:#212428; --raised:#2a2e33; --line:#2d3137; --line-fort:#3a4048;
+    --ink:#ede7da; --dim:#b3ac9e; --laiton:#d9a84e; --laiton-fond:rgba(217,168,78,.14);
+    --salle:#64b5e8; --salle-fond:rgba(100,181,232,.13);
+    --f-titre:"Rajdhani","Barlow Semi Condensed","Arial Narrow",sans-serif;
+    --f-texte:"Barlow","Segoe UI",system-ui,sans-serif;
+    --f-chiffre:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      color-scheme:light;
+      --bg:#ece9e2; --surface:#ffffff; --raised:#f5f3ee; --line:#e2ded5; --line-fort:#cfc9bd;
+      --ink:#1f1d19; --dim:#57534b; --laiton:#8a5f12; --laiton-fond:rgba(138,95,18,.10);
+      --salle:#1d6aa0; --salle-fond:rgba(29,106,160,.10);
+    }
+  }
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --bg:#ece9e2; --surface:#ffffff; --raised:#f5f3ee; --line:#e2ded5; --line-fort:#cfc9bd;
+    --ink:#1f1d19; --dim:#57534b; --laiton:#8a5f12; --laiton-fond:rgba(138,95,18,.10);
+    --salle:#1d6aa0; --salle-fond:rgba(29,106,160,.10);
+  }
+  *{box-sizing:border-box; min-width:0}
+  html{scroll-padding-top:4.5rem}
+  body{background:var(--bg); color:var(--ink); font:16.5px/1.5 var(--f-texte); margin:0; overflow-x:clip;
+       padding-left:max(5vw,16px,env(safe-area-inset-left,0px)); padding-right:max(5vw,16px,env(safe-area-inset-right,0px));}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+  .col{max-width:46rem; margin:0 auto}
+  h1,h2,h3{font-family:var(--f-titre); font-weight:700; margin:0; line-height:1.05; text-wrap:balance}
+  h1{font-size:clamp(2.2rem,7vw,3.2rem)}
+  h2{font-size:2rem; padding-top:6px}
+  h3{font-size:1.4rem}
+  p{margin:0}
+  a{color:var(--laiton)}
+  button{font:inherit; color:inherit; cursor:pointer}
+  button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var(--laiton); outline-offset:2px}
+  .dim{color:var(--dim)}
+  .ch{font-family:var(--f-chiffre); font-weight:600; white-space:nowrap}
+
+  header{padding-block:28px 6px; display:grid; gap:10px}
+  .sous{color:var(--dim); font-size:1.08rem; max-width:58ch}
+
+  /* le haut de page : la journée et la semaine */
+  .haut{display:grid; gap:18px; padding-block:14px 6px}
+  .bloc{background:var(--surface); border:1px solid var(--line-fort); border-radius:14px; padding:14px; display:grid; gap:12px}
+  .bloc h2{font-size:1.5rem; padding:0}
+  .prises{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+  .prises li{background:var(--raised); border-radius:10px; padding:10px; display:grid; gap:2px; align-content:start; border-top:3px solid var(--laiton)}
+  .prises .q{color:var(--dim); font-size:.9rem}
+  .prises b{font:700 1.3rem/1.1 var(--f-titre)}
+  .prises .k{font:600 .84rem/1.35 var(--f-chiffre); color:var(--dim)}
+  .total{font-size:1.02rem}
+  .total b{font:700 1.7rem/1 var(--f-titre); color:var(--laiton)}
+  .semaine{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px}
+  .semaine li{border-radius:10px; padding:8px 2px; display:grid; gap:3px; justify-items:center; background:var(--raised); border:1px solid transparent}
+  .semaine .d{font-size:.85rem; color:var(--dim)}
+  .semaine b{font:700 1.02rem/1.1 var(--f-titre); color:var(--dim)}
+  .semaine .parc{background:var(--laiton-fond)} .semaine .parc b{color:var(--laiton)}
+  .semaine .salle{background:var(--salle-fond)} .semaine .salle b{color:var(--salle)}
+  .semaine .auj{border-color:var(--ink)} .semaine .auj .d{color:var(--ink); font-weight:700}
+
+  /* le sommaire */
+  .sommaire{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line); margin-top:10px}
+  .sommaire .col{display:flex; gap:8px; overflow-x:auto; padding-block:9px; scrollbar-width:thin}
+  .sommaire a{flex:none; min-height:2.75rem; display:grid; align-items:center; padding:0 14px; border:1px solid var(--line-fort); border-radius:999px; color:var(--ink); text-decoration:none; font-size:.95rem; background:var(--surface)}
+
+  main{padding-block:8px 28px; display:grid; gap:10px}
+  section{display:grid; gap:14px; padding-block:22px 6px}
+  .carte{background:var(--surface); border:1px solid var(--line-fort); border-radius:14px; padding:16px; display:grid; gap:10px}
+  .carte.parc{border-top:3px solid var(--laiton)} .carte.salle{border-top:3px solid var(--salle)}
+  .tete{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; justify-content:space-between}
+  .tete .ch{color:var(--dim); font-size:.9rem}
+  ul.l, ol.l{margin:0; padding-left:1.15rem; display:grid; gap:6px}
+  .lignes{list-style:none; margin:0; padding:0; display:grid}
+  .lignes li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; padding:9px 0; border-top:1px solid var(--line); align-items:baseline}
+  .lignes li:first-child{border-top:0; padding-top:2px}
+  .lignes b{font-weight:600}
+  .lignes .ch{font-size:.95rem}
+  .lignes small{grid-column:1/-1; color:var(--dim); font-size:.9rem}
+  .parc .lignes .ch{color:var(--laiton)} .salle .lignes .ch{color:var(--salle)}
+  .note{color:var(--dim); font-size:.95rem}
+  .regle{border-left:3px solid var(--laiton); padding:2px 0 2px 12px}
+
+  /* les courses à cocher */
+  .courses{list-style:none; margin:0; padding:0; display:grid}
+  .courses label{display:grid; grid-template-columns:1.6rem minmax(0,1fr) auto; gap:4px 10px; align-items:center; min-height:2.9rem; padding:5px 0; border-top:1px solid var(--line); cursor:pointer}
+  .courses li:first-child label{border-top:0}
+  .courses input{width:1.35rem; height:1.35rem; accent-color:var(--laiton); margin:0}
+  .courses .ch{font-size:.9rem; color:var(--dim)}
+  .courses input:checked ~ span{opacity:.45; text-decoration:line-through}
+  .pied{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between}
+  .pied button{min-height:2.75rem; padding:0 16px; border-radius:10px; border:1px solid var(--line-fort); background:var(--raised)}
+  footer{color:var(--dim); font-size:.9rem; padding-block:6px 34px}
+  @media (max-width:600px){
+    .prises{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .semaine b{font-size:.92rem}
+  }
+</style>
+</head>
+<body>
+<header class="col">
+  <p class="dim">Manger et s'entraîner · depuis le samedi 26 décembre 2026</p>
+  <h1>Programme de l'année</h1>
+  <p class="sous">Deux shakes et deux assiettes par jour. Quatre séances par semaine : deux au parc, deux à la salle. Tous les jours pareil, toute l'année.</p>
+</header>
+
+<div class="col haut">
+  <div class="bloc">
+    <h2>Chaque jour</h2>
+    <ol class="prises">
+      <li><span class="q">Au réveil</span><b>Shake</b><span class="k">858 kcal · 39 g</span></li>
+      <li><span class="q">Midi</span><b>Pâtes, poulet</b><span class="k">592 kcal · 37 g</span></li>
+      <li><span class="q">Vers 16 h</span><b>Shake</b><span class="k">858 kcal · 39 g</span></li>
+      <li><span class="q">Soir</span><b>Riz, poisson ou œufs</b><span class="k">≈ 660 kcal · 28 à 37 g</span></li>
+    </ol>
+    <p class="total"><b>3&nbsp;050&nbsp;kcal</b> et <b>147&nbsp;g</b> de protéines par jour, en moyenne.</p>
+  </div>
+  <div class="bloc">
+    <h2>Chaque semaine</h2>
+    <ol class="semaine">
+      <li data-j="lun" class="salle"><span class="d">Lun</span><b>Salle</b></li>
+      <li data-j="mar"><span class="d">Mar</span><b>·</b></li>
+      <li data-j="mer" class="parc"><span class="d">Mer</span><b>Parc</b></li>
+      <li data-j="jeu" class="salle"><span class="d">Jeu</span><b>Salle</b></li>
+      <li data-j="ven"><span class="d">Ven</span><b>·</b></li>
+      <li data-j="sam" class="parc"><span class="d">Sam</span><b>Parc</b></li>
+      <li data-j="dim"><span class="d">Dim</span><b>·</b></li>
+    </ol>
+    <p class="note">Deux règles : jamais la salle la veille du parc, jamais trois jours de suite.</p>
+  </div>
+</div>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <div class="col">
+    <a href="#shake">Shake</a>
+    <a href="#assiettes">Assiettes</a>
+    <a href="#courses">Courses</a>
+    <a href="#cuisine">Cuisine</a>
+    <a href="#balance">Balance</a>
+    <a href="#parc">Parc</a>
+    <a href="#salle">Salle</a>
+    <a href="#regles">Règles</a>
+    <a href="#ramadan">Ramadan</a>
+  </div>
+</nav>
+
+<main class="col">
+
+<section id="shake">
+  <h2>Manger</h2>
+  <div class="carte">
+    <div class="tete"><h3>Le shake, deux fois par jour</h3><span class="ch">858 kcal · 39 g</span></div>
+    <ul class="lignes">
+      <li><b>Boisson d'avoine au calcium</b><span class="ch">400 ml</span></li>
+      <li><b>Skyr nature</b><span class="ch">1 pot, 150 g</span></li>
+      <li><b>Flocons d'avoine</b><span class="ch">80 g</span></li>
+      <li><b>Banane</b><span class="ch">1</span></li>
+      <li><b>Amandes</b><span class="ch">30 g</span><small>Une poignée.</small></li>
+    </ul>
+    <p>Mixe et bois tout de suite : l'avoine épaissit vite.</p>
+    <p class="note">Pas de lait, c'est ta règle peau. Sur la brique, cherche : calcium 120&nbsp;mg pour 100&nbsp;ml, vitamines D et B12. Secoue-la avant de verser.</p>
+    <p class="note">Le 2<sup>e</sup> shake se boit vers 16&nbsp;h. Moins d'1&nbsp;h&nbsp;30 avant la séance, ou pas chez toi à cette heure-là : bois-le le soir.</p>
+    <p class="note">Il te cale trop ou te gonfle : 50&nbsp;g de flocons au lieu de 80 pendant deux semaines, puis remonte.</p>
+  </div>
+</section>
+
+<section id="assiettes">
+  <div class="carte">
+    <div class="tete"><h3>L'assiette de midi</h3><span class="ch">592 kcal · 37 g</span></div>
+    <ul class="lignes">
+      <li><b>Pâtes</b><span class="ch">100 g crues</span></li>
+      <li><b>Poulet</b><span class="ch">100 g cru</span></li>
+      <li><b>Salade</b><span class="ch">1 tomate, ¼ concombre</span><small>Avec un peu de carotte râpée si tu en as.</small></li>
+      <li><b>Huile d'olive</b><span class="ch">10 ml</span><small>Deux cuillères à café.</small></li>
+      <li><b>Sel iodé</b><span class="ch">sur l'assiette</span></li>
+    </ul>
+  </div>
+  <div class="carte">
+    <div class="tete"><h3>L'assiette du soir</h3><span class="ch">≈ 660 kcal · 28 à 37 g</span></div>
+    <ul class="lignes">
+      <li><b>Riz</b><span class="ch">100 g cru</span></li>
+      <li><b>Lundi, mercredi, vendredi</b><span class="ch">1 boîte</span><small>Sardines ou maquereau.</small></li>
+      <li><b>Mardi, jeudi, dimanche</b><span class="ch">3 œufs</span></li>
+      <li><b>Samedi</b><span class="ch">2 petites boîtes</span><small>Thon au naturel. Une seule fois par semaine : sur une année, plus que ça fait trop de mercure.</small></li>
+      <li><b>La même salade, l'huile, le sel</b><span class="ch">comme à midi</span></li>
+      <li><b>Pour finir</b><span class="ch">1 orange</span><small>Et la créatine, 5 g.</small></li>
+    </ul>
+  </div>
+  <div class="carte">
+    <h3>Trois cas</h3>
+    <ul class="l">
+      <li><b>Pas faim, journée ratée :</b> les deux shakes quoi qu'il arrive. À eux seuls, 1&nbsp;716&nbsp;kcal et 78&nbsp;g de protéines.</li>
+      <li><b>Marre du poulet :</b> dinde ou haut de cuisse désossé (contramuslo deshuesado), même poids. Épices, citron, tomate frito, harissa : libre. Dans le shake, cannelle ou cacao pur.</li>
+      <li><b>Faim au coucher :</b> un skyr ou une banane.</li>
+    </ul>
+    <p class="note">L'eau : à ta soif, 1,5 à 2&nbsp;litres, plus les jours de séance et l'été.</p>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="carte">
+    <div class="tete"><h3>Les courses de la semaine</h3><span class="ch">≈ 47 €</span></div>
+    <ul class="courses">
+      <li><label><input type="checkbox" id="c-avoine"><span>Boisson d'avoine au calcium</span><span class="ch">6 L</span></label></li>
+      <li><label><input type="checkbox" id="c-skyr"><span>Skyr nature</span><span class="ch">14 pots de 150 g</span></label></li>
+      <li><label><input type="checkbox" id="c-flocons"><span>Flocons d'avoine</span><span class="ch">1,2 kg</span></label></li>
+      <li><label><input type="checkbox" id="c-bananes"><span>Bananes</span><span class="ch">14</span></label></li>
+      <li><label><input type="checkbox" id="c-amandes"><span>Amandes nature</span><span class="ch">420 g</span></label></li>
+      <li><label><input type="checkbox" id="c-pates"><span>Pâtes</span><span class="ch">700 g</span></label></li>
+      <li><label><input type="checkbox" id="c-riz"><span>Riz</span><span class="ch">700 g</span></label></li>
+      <li><label><input type="checkbox" id="c-poulet"><span>Poulet, blanc ou haut de cuisse désossé</span><span class="ch">700 g</span></label></li>
+      <li><label><input type="checkbox" id="c-oeufs"><span>Œufs</span><span class="ch">9, une boîte de 12</span></label></li>
+      <li><label><input type="checkbox" id="c-sardines"><span>Sardines ou maquereau en boîte</span><span class="ch">3 boîtes</span></label></li>
+      <li><label><input type="checkbox" id="c-thon"><span>Thon au naturel</span><span class="ch">2 petites boîtes</span></label></li>
+      <li><label><input type="checkbox" id="c-tomates"><span>Tomates</span><span class="ch">14</span></label></li>
+      <li><label><input type="checkbox" id="c-concombres"><span>Concombres</span><span class="ch">4</span></label></li>
+      <li><label><input type="checkbox" id="c-carottes"><span>Carottes</span><span class="ch">3 ou 4</span></label></li>
+      <li><label><input type="checkbox" id="c-oranges"><span>Oranges</span><span class="ch">7</span></label></li>
+      <li><label><input type="checkbox" id="c-huile"><span>Huile d'olive</span><span class="ch">1 L pour 7 semaines</span></label></li>
+      <li><label><input type="checkbox" id="c-sel"><span>Sel iodé, créatine</span><span class="ch">s'il en manque</span></label></li>
+    </ul>
+    <div class="pied"><span id="reste" class="dim" role="status"></span><button type="button" id="vider">Tout décocher</button></div>
+    <p class="note">Environ 47&nbsp;€ la semaine, 205&nbsp;€ par mois. Les boîtes de poisson, les légumes et les oranges sont estimés ; le reste vient de tes relevés de prix.</p>
+    <p class="note">Budget serré : graines de tournesol décortiquées à la place des amandes (mêmes calories, à peu près moitié prix), skyr en grands pots si le prix au kilo est plus bas.</p>
+  </div>
+</section>
+
+<section id="cuisine">
+  <div class="carte">
+    <h3>La cuisine, deux fois par semaine</h3>
+    <ul class="lignes">
+      <li><b>Dimanche</b><span class="ch">400 g poulet, 400 g pâtes</span><small>Quatre boîtes : dimanche, lundi et mardi au frigo, mercredi au congélateur.</small></li>
+      <li><b>Mercredi soir</b><span class="ch">300 g poulet, 300 g pâtes</span><small>Trois boîtes : jeudi et vendredi au frigo, samedi au congélateur.</small></li>
+    </ul>
+    <ul class="l">
+      <li>Les boîtes vont au frigo dans l'heure et y restent deux jours au plus. Le reste part au congélateur.</li>
+      <li>La boîte du congélateur passe au frigo la veille au soir.</li>
+      <li>Réchauffe jusqu'à ce que ça fume.</li>
+      <li>Le riz : au rice cooker chaque soir, mangé tout de suite. La salade : coupée au moment.</li>
+      <li>Déjeuner à la fac : le frigo de la fac, ou un sac isotherme avec un pain de glace.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="balance">
+  <div class="carte">
+    <h3>La balance, une seule règle</h3>
+    <p>Pèse-toi chaque matin après les toilettes. Le dimanche, fais la moyenne de la semaine et compare-la à celle d'il y a deux semaines.</p>
+    <ul class="lignes">
+      <li><b>Entre +0,3 et +0,8 kg</b><span class="ch">ne change rien</span></li>
+      <li><b>Moins de +0,3 kg</b><span class="ch">+163 kcal</span><small>Ajoute 10&nbsp;ml d'huile d'olive dans chaque shake.</small></li>
+      <li><b>Plus de +0,8 kg</b><span class="ch">−194 kcal</span><small>Enlève 25&nbsp;g de flocons dans chaque shake.</small></li>
+    </ul>
+    <p class="note">Les trois premières semaines ne comptent pas : un ventre mieux rempli fait monter la balance, ce n'est pas du gras.</p>
+    <p class="regle">Rythme visé : environ 1&nbsp;kg par mois. À ce rythme, 72&nbsp;kg arrive vers l'automne 2027. À 72&nbsp;kg, enlève 40&nbsp;g de flocons par shake et tiens ton poids avec la même règle.</p>
+  </div>
+</section>
+
+<section id="parc">
+  <h2>S'entraîner</h2>
+  <div class="carte parc">
+    <div class="tete"><h3>Parc : pectoraux et dos</h3><span class="ch">mercredi, samedi · 45 min</span></div>
+    <ul class="lignes">
+      <li><b>Tractions</b><span class="ch">4 × 5–10</span><small>En alternance avec les dips : une série de l'un, 90 secondes, une série de l'autre.</small></li>
+      <li><b>Dips</b><span class="ch">4 × 6–12</span><small>Descends jusqu'à ce que l'épaule soit à la hauteur du coude, pas plus bas.</small></li>
+      <li><b>Rowing australien</b><span class="ch">3 × 8–15</span><small>À la barre basse, en alternance avec les pompes, 90 secondes entre deux séries.</small></li>
+      <li><b>Pompes, pieds surélevés</b><span class="ch">3 × 8–15</span></li>
+      <li><b>Relevés de genoux, suspendu</b><span class="ch">3 × 8–15</span><small>1 minute de repos.</small></li>
+    </ul>
+    <p class="note">Toutes les séries en haut de la fourchette : ajoute 2 à 3&nbsp;kg dans un sac à dos bien serré (1&nbsp;litre d'eau = 1&nbsp;kg) et repars du bas.</p>
+    <p class="note">Moins de 5 tractions : monte en sautant et redescends en 5 secondes.</p>
+  </div>
+</section>
+
+<section id="salle">
+  <div class="carte salle">
+    <div class="tete"><h3>Salle : épaules, dos, bras</h3><span class="ch">lundi, jeudi · 55 min</span></div>
+    <ul class="lignes">
+      <li><b>Élévations latérales, haltères</b><span class="ch">5 × 12–20</span><small>En premier : c'est la largeur d'épaules. 1 minute de repos.</small></li>
+      <li><b>Développé haltères, assis</b><span class="ch">3 × 6–12</span><small>2 à 3 minutes de repos.</small></li>
+      <li><b>Tirage vertical à la poulie</b><span class="ch">3 × 8–12</span><small>Ou rowing assis à la poulie si la machine est prise. 2 minutes.</small></li>
+      <li><b>Oiseau à la machine, ou face pull</b><span class="ch">3 × 12–20</span><small>1 minute.</small></li>
+      <li><b>Curl, barre EZ ou haltères</b><span class="ch">3 × 8–12</span><small>Pas la barre droite. 1 minute.</small></li>
+      <li><b>Extension triceps à la poulie, au-dessus de la tête</b><span class="ch">3 × 10–15</span><small>1 minute.</small></li>
+    </ul>
+    <p class="note">Toutes les séries en haut de la fourchette : le poids au-dessus, et repars du bas.</p>
+    <p class="note">Les jambes, en option, 10 minutes à la fin du jeudi : presse 3 × 8–12 et leg curl 2 × 10–15. Sans elles, une plus grande part du poids pris sera du gras.</p>
+  </div>
+</section>
+
+<section id="regles">
+  <div class="carte">
+    <h3>Les règles</h3>
+    <ul class="l">
+      <li><b>Échauffement :</b> 5 minutes, deux séries faciles des deux premiers exercices.</li>
+      <li><b>Effort :</b> arrête-toi 1 ou 2 répétitions avant l'échec. L'échec, seulement sur la dernière série des élévations latérales et du triceps.</li>
+      <li><b>Carnet :</b> note tes répétitions à chaque séance. C'est lui qui te dit quand monter.</li>
+      <li><b>Exercices :</b> les mêmes tant que tu progresses. Tu en changes un après trois semaines sans progrès.</li>
+      <li><b>Séance ratée :</b> elle ne se rattrape pas, tu continues.</li>
+      <li><b>L'hiver :</b> le parc de jour, s'il n'est pas éclairé le soir.</li>
+      <li><b>Pluie :</b> salle. <b>Salle fermée ou voyage :</b> parc, plus 4 séries d'élévations latérales avec deux bidons d'eau (5&nbsp;litres = 5&nbsp;kg).</li>
+    </ul>
+  </div>
+  <div class="carte">
+    <h3>La semaine plancher</h3>
+    <p>Examens, voyage, grosse fatigue : deux séances, un parc et une salle, à deux jours d'écart. Elle garde ton muscle, elle ne le fait pas grossir.</p>
+    <p class="note">Le jour d'un examen : rien avant l'examen. Après, si tu en as envie.</p>
+  </div>
+  <div class="carte">
+    <h3>Épaules et coudes</h3>
+    <ul class="l">
+      <li>Dips sans rebond. Une douleur devant l'épaule ou au sternum : pompes avec le sac à dos à la place, pendant deux semaines.</li>
+      <li>Le coude tire aux tractions : prise neutre, paumes face à face.</li>
+      <li>Une articulation qui fait mal deux séances de suite, ou des répétitions qui baissent deux séances de suite : une semaine plancher.</li>
+    </ul>
+  </div>
+  <div class="carte">
+    <h3>Plus tard</h3>
+    <ul class="l">
+      <li>Pompes à 3 × 15 : garde-en 2 séries, et à la salle remplace le développé assis par un développé incliné aux haltères, 3 × 8–12.</li>
+      <li>Sac à dos à plus de 15&nbsp;kg : une pause de 2 secondes en bas plutôt que plus de poids, ou une ceinture de lest.</li>
+      <li>L'été : le parc tôt le matin ou au coucher du soleil.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ramadan">
+  <div class="carte">
+    <div class="tete"><h3>Ramadan, si tu jeûnes</h3><span class="ch">vers le 8 février → 8 mars 2027</span></div>
+    <p>Le but du mois : garder ton poids et tes charges, pas en prendre.</p>
+    <ul class="lignes">
+      <li><b>À la rupture</b><span class="ch">dattes, eau, une assiette</span><small>La créatine avec l'assiette.</small></li>
+      <li><b>Vers 21 h 30</b><span class="ch">un shake</span><small>Après la prière ou après la séance.</small></li>
+      <li><b>Avant l'aube</b><span class="ch">un shake, 3 œufs</span></li>
+    </ul>
+    <p class="note">Environ 2&nbsp;700&nbsp;kcal et 135&nbsp;g de protéines. 2&nbsp;litres d'eau entre la rupture et l'aube. Pas de règle de la balance ce mois-là.</p>
+    <ul class="l">
+      <li><b>Séances :</b> trois par semaine, en alternant (parc, salle, parc, puis salle, parc, salle), ou la semaine plancher.</li>
+      <li><b>Quand :</b> dans l'heure avant la rupture, avec une série de moins par exercice et sans aller à l'échec ; ou après une rupture légère (dattes, eau, shake), le repas après la séance.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="col">Les calories et les protéines sont calculées avec les valeurs de ta Batcave.</footer>
+
+<script>
+{
+  const jours = ['dim','lun','mar','mer','jeu','ven','sam'];
+  const auj = document.querySelector('.semaine [data-j="' + jours[new Date().getDay()] + '"]');
+  if(auj) auj.classList.add('auj');
+
+  const CLE = 'programme-annee-courses';
+  let etat = {};
+  try{ etat = JSON.parse(localStorage.getItem(CLE) || '{}') || {}; }catch(e){ etat = {}; }
+  const cases = [...document.querySelectorAll('.courses input')];
+  const reste = document.getElementById('reste');
+  const sauver = () => { try{ localStorage.setItem(CLE, JSON.stringify(etat)); }catch(e){} };
+  const compter = () => {
+    const n = cases.filter(c => !c.checked).length;
+    reste.textContent = n === 0 ? 'Tout est pris.' : n + (n > 1 ? ' articles à prendre' : ' article à prendre');
+  };
+  cases.forEach(c => {
+    c.checked = !!etat[c.id];
+    c.addEventListener('change', () => { etat[c.id] = c.checked; sauver(); compter(); });
+  });
+  document.getElementById('vider').addEventListener('click', () => {
+    cases.forEach(c => { c.checked = false; });
+    etat = {}; sauver(); compter();
+  });
+  compter();
+}
+</script>
+</body>
+</html>

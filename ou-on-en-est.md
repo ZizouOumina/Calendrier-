@@ -1,5 +1,57 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 25 décembre, 19:04 — « je veux un programme d'alimentation simple que je peux tenir toute l'annee, et un programme mi street mi salle que je peux faire toute l'année aussi »
+> **Où c'est** : la page « Programme de l'année » (`programme-annee.html`, https://claude.ai/artifact/A5dvfwgcXU8BRe2NyezfeC),
+>   créée ce soir : sa fiche pour le parc, la salle et les courses (liste à cocher). **La Batcave et l'agenda portent encore
+>   l'ancien plan** (3 348 kcal, collation d'entraînement, « 💪 Salle ») : tâche 148, à faire sur son accord (question posée
+>   ce soir : « cette nuit ? »). `programme-alimentation.md`, `programme-sport.md` et `paliers-physique.html` décrivent
+>   l'ancien plan et seront réécrits avec elle.
+> **Manger**, tous les jours pareil (valeurs de la table `ALIMENTS`) : 2 shakes + 2 assiettes + 1 orange, **≈ 3 050 kcal et
+>   147 g de protéines** (2,3 g/kg ; 428 g de glucides, 82 g de lipides), de 2 988 à 3 079 kcal selon le soir.
+>   - Shake, au réveil puis vers 16 h (le soir s'il est à moins d'1 h 30 de la séance ou pas chez lui) : 400 ml de boisson
+>     d'avoine au calcium, 150 g de skyr, 80 g de flocons, 1 banane, 30 g d'amandes = 858 kcal, 39 g. Plus de fruits rouges
+>     ni de miel.
+>   - Midi : 100 g de pâtes et 100 g de poulet (poids crus), 1 tomate + ¼ de concombre (+ carotte râpée), 10 ml d'huile
+>     d'olive, sel iodé = 592 kcal, 37 g.
+>   - Soir : 100 g de riz (cru), la même salade, 10 ml d'huile, 1 orange, créatine 5 g, et : lundi-mercredi-vendredi 1 boîte
+>     de sardines ou de maquereau (663 kcal, 30 g) ; mardi-jeudi-dimanche 3 œufs (700, 28) ; samedi 2 petites boîtes de thon
+>     au naturel (609, 37).
+>   - Plus de collation d'entraînement (amandes, œufs, dattes). Jour sans faim : les 2 shakes (1 716 kcal, 78 g).
+>   - Balance : pesée chaque matin, la moyenne de la semaine comparée à celle d'il y a 2 semaines ; +0,3 à +0,8 kg → rien ;
+>     moins → +10 ml d'huile d'olive par shake (+163 kcal) ; plus → −25 g de flocons par shake (−194 kcal) ; les 3 premières
+>     semaines ne comptent pas. Environ 1 kg par mois, donc **72 kg vers l'automne 2027** (et non juin) ; à 72 kg, −40 g de
+>     flocons par shake.
+>   - Cuisine : dimanche 400 g de poulet + 400 g de pâtes (4 boîtes), mercredi soir 300 + 300 (3 boîtes) ; 2 jours au frigo
+>     au plus, la dernière boîte de chaque cuisson au congélateur ; riz au rice cooker chaque soir, mangé aussitôt.
+>   - Courses d'une semaine, ≈ 47 € (≈ 205 € par mois : 33,59 € à ses prix relevés, 13,68 € estimés pour les boîtes de
+>     poisson, les légumes et les oranges) : 6 L de boisson d'avoine, 14 skyr, 1,2 kg de flocons, 14 bananes, 420 g
+>     d'amandes, 700 g de pâtes, 700 g de riz, 700 g de poulet, 9 œufs, 3 boîtes de sardines ou maquereau, 2 petites boîtes
+>     de thon, 14 tomates, 4 concombres, carottes, 7 oranges.
+> **S'entraîner** : 4 séances, **lundi SALLE, mercredi PARC, jeudi SALLE, samedi PARC** (jamais la salle la veille du parc,
+>   jamais 3 jours de suite). Elles remplacent les A, B, C de la nuit dernière : plus de 5e séance, épaules et coudes
+>   travaillent déjà à chaque fois. Ces jours-là collent aux créneaux « 💪 » déjà à son agenda jusqu'au 4 janvier (samedi,
+>   lundi, mercredi à 17:45) ; il n'y manque que la salle du jeudi.
+>   - PARC, pectoraux et dos, 45 min : tractions 4 × 5–10 et dips 4 × 6–12 en alternance (90 s), rowing australien 3 × 8–15
+>     et pompes pieds surélevés 3 × 8–15 en alternance, relevés de genoux 3 × 8–15. Plus dur : un sac à dos, 1 L d'eau = 1 kg.
+>   - SALLE, épaules, dos et bras, 55 min : élévations latérales 5 × 12–20 en premier, développé haltères assis 3 × 6–12,
+>     tirage vertical à la poulie 3 × 8–12, oiseau ou face pull 3 × 12–20, curl EZ ou haltères 3 × 8–12, extension triceps à
+>     la poulie au-dessus de la tête 3 × 10–15. Jambes en option le jeudi (presse 3 × 8–12, leg curl 2 × 10–15).
+>   - Par semaine : dos 14 séries directes, pectoraux 14, deltoïde latéral 10 ; 74 séries en tout.
+>   - Semaine plancher (examens, voyage, fatigue, douleur) : 1 PARC + 1 SALLE. Jour d'examen : rien avant, après s'il en a
+>     envie. Sans salle : PARC + élévations latérales aux bidons d'eau. L'hiver, le parc de jour s'il n'est pas éclairé.
+> **Ramadan** (attendu du 8 février au 8 mars 2027, s'il jeûne) : garder le poids ; rupture = dattes, eau, une assiette ;
+>   vers 21 h 30 un shake ; avant l'aube un shake + 3 œufs (≈ 2 700 kcal, 135 g) ; 3 séances en alternance ou le plancher,
+>   dans l'heure avant la rupture ou après une rupture légère.
+> **Relu par deux relecteurs** (un petit lot de 2 ; tous les calculs justes, rien de dangereux). Corrections intégrées :
+>   thon 1 soir au lieu de 2 ; pas de salle la veille du parc ; un tirage à la salle à la place du dernier enchaînement de
+>   bras ; 5 séries d'élévations latérales ; 2e shake l'après-midi ; 2 jours au frigo ; pesée chaque matin ; plus de « 3 L
+>   d'eau ». Laissé à son choix : les jambes.
+> **Deux erreurs à moi, corrigées et dites** : le lait entier proposé le 19 et le 23 (sa règle peau : pas de lait →
+>   boisson d'avoine) ; les 3 repas de thon par semaine du 23 (≈ 127 % de la dose hebdomadaire tolérable de mercure à 64 kg,
+>   à la médiane d'une étude espagnole de 2013 sur le thon clair en boîte) → 1 seul (≈ 42 %).
+> **À savoir** : sa première SALLE est lundi 28 ; Basic-Fit a refusé le prélèvement de 29,99 € le 21, le QR peut bloquer.
+>   Non vérifiés : les prix des boîtes et des légumes ; l'étiquette de sa boisson d'avoine (calcium, vitamines D et B12).
+
 > ### Vendredi 25 décembre, 17:30 — « Je veux quelque chose de concret comme vendre un truc les supports etc pareil. Je veux un vrai business plan »
 > **Ses mots** : « J'ai un loyer à payer et plus d'argent pour le payer » ; « Même si ça me rapporte quelques centaines
 >   d'euros c'est déjà ça » ; et, écartés par lui : « La bourse c'est mort. Le message au proprio c'est mort. Pass c'est
