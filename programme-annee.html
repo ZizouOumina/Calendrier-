@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Programme de l'année</title>
-<meta name="claude:search" content="Un programme pour toute l'année sur une seule page : quoi manger chaque jour (deux shakes et deux assiettes, avec les grammes, les calories et les protéines), la liste de courses de la semaine à cocher, et quatre séances de musculation par semaine, deux au parc de street workout et deux à la salle, avec les séries, les répétitions et les règles pour progresser. Page sombre, ardoise et laiton, à ouvrir au supermarché ou pendant la séance. Plan alimentaire, prise de masse, fiche d'entraînement.">
+<meta name="claude:search" content="Un programme pour toute l'année sur une seule page : quoi manger chaque jour (deux shakes et deux assiettes, avec les grammes, les calories et les protéines), la liste de courses de la semaine à cocher, cinq séances de musculation par semaine (deux au parc de street workout, deux à la salle, une pour les jambes et le cou) avec les séries et les règles pour progresser, et dix minutes d'étirements de tout le corps chaque soir. Page sombre, ardoise et laiton. Plan alimentaire, prise de masse, fiche d'entraînement, routine de souplesse.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
   /* Le programme de l'année : la palette de la Batcave (« ardoise et laiton »).
-     Le parc est en laiton, la salle en bleu. Tout le contenu est écrit ici, rien n'est chargé. */
+     Le parc est en laiton, la salle en bleu, les jambes en cuivre. Tout le contenu est écrit ici, rien n'est chargé. */
   :root{
     color-scheme:dark;
     --bg:#191b1e; --surface:#212428; --raised:#2a2e33; --line:#2d3137; --line-fort:#3a4048;
     --ink:#ede7da; --dim:#b3ac9e; --laiton:#d9a84e; --laiton-fond:rgba(217,168,78,.14);
     --salle:#64b5e8; --salle-fond:rgba(100,181,232,.13);
+    --jambes:#e08a6c; --jambes-fond:rgba(224,138,108,.14);
     --f-titre:"Rajdhani","Barlow Semi Condensed","Arial Narrow",sans-serif;
     --f-texte:"Barlow","Segoe UI",system-ui,sans-serif;
     --f-chiffre:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -26,14 +27,14 @@
       color-scheme:light;
       --bg:#ece9e2; --surface:#ffffff; --raised:#f5f3ee; --line:#e2ded5; --line-fort:#cfc9bd;
       --ink:#1f1d19; --dim:#57534b; --laiton:#8a5f12; --laiton-fond:rgba(138,95,18,.10);
-      --salle:#1d6aa0; --salle-fond:rgba(29,106,160,.10);
+      --salle:#1d6aa0; --salle-fond:rgba(29,106,160,.10); --jambes:#a44a2b; --jambes-fond:rgba(164,74,43,.10);
     }
   }
   :root[data-theme="light"]{
     color-scheme:light;
     --bg:#ece9e2; --surface:#ffffff; --raised:#f5f3ee; --line:#e2ded5; --line-fort:#cfc9bd;
     --ink:#1f1d19; --dim:#57534b; --laiton:#8a5f12; --laiton-fond:rgba(138,95,18,.10);
-    --salle:#1d6aa0; --salle-fond:rgba(29,106,160,.10);
+    --salle:#1d6aa0; --salle-fond:rgba(29,106,160,.10); --jambes:#a44a2b; --jambes-fond:rgba(164,74,43,.10);
   }
   *{box-sizing:border-box; min-width:0}
   html{scroll-padding-top:4.5rem}
@@ -72,6 +73,7 @@
   .semaine b{font:700 1.02rem/1.1 var(--f-titre); color:var(--dim)}
   .semaine .parc{background:var(--laiton-fond)} .semaine .parc b{color:var(--laiton)}
   .semaine .salle{background:var(--salle-fond)} .semaine .salle b{color:var(--salle)}
+  .semaine .jambes{background:var(--jambes-fond)} .semaine .jambes b{color:var(--jambes)}
   .semaine .auj{border-color:var(--ink)} .semaine .auj .d{color:var(--ink); font-weight:700}
 
   /* le sommaire */
@@ -82,7 +84,7 @@
   main{padding-block:8px 28px; display:grid; gap:10px}
   section{display:grid; gap:14px; padding-block:22px 6px}
   .carte{background:var(--surface); border:1px solid var(--line-fort); border-radius:14px; padding:16px; display:grid; gap:10px}
-  .carte.parc{border-top:3px solid var(--laiton)} .carte.salle{border-top:3px solid var(--salle)}
+  .carte.parc{border-top:3px solid var(--laiton)} .carte.salle{border-top:3px solid var(--salle)} .carte.jambes{border-top:3px solid var(--jambes)}
   .tete{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; justify-content:space-between}
   .tete .ch{color:var(--dim); font-size:.9rem}
   ul.l, ol.l{margin:0; padding-left:1.15rem; display:grid; gap:6px}
@@ -92,7 +94,7 @@
   .lignes b{font-weight:600}
   .lignes .ch{font-size:.95rem}
   .lignes small{grid-column:1/-1; color:var(--dim); font-size:.9rem}
-  .parc .lignes .ch{color:var(--laiton)} .salle .lignes .ch{color:var(--salle)}
+  .parc .lignes .ch{color:var(--laiton)} .salle .lignes .ch{color:var(--salle)} .jambes .lignes .ch{color:var(--jambes)}
   .note{color:var(--dim); font-size:.95rem}
   .regle{border-left:3px solid var(--laiton); padding:2px 0 2px 12px}
 
@@ -108,15 +110,16 @@
   footer{color:var(--dim); font-size:.9rem; padding-block:6px 34px}
   @media (max-width:600px){
     .prises{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .semaine b{font-size:.92rem}
+    .semaine{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.5fr); gap:4px}
+    .semaine b{font-size:.88rem}
   }
 </style>
 </head>
 <body>
 <header class="col">
-  <p class="dim">Manger et s'entraîner · depuis le samedi 26 décembre 2026</p>
+  <p class="dim">Manger, s'entraîner, s'étirer · depuis le samedi 26 décembre 2026</p>
   <h1>Programme de l'année</h1>
-  <p class="sous">Deux shakes et deux assiettes par jour. Quatre séances par semaine : deux au parc, deux à la salle. Tous les jours pareil, toute l'année.</p>
+  <p class="sous">Deux shakes et deux assiettes par jour. Cinq séances par semaine : deux au parc, deux à la salle, une pour les jambes et le cou. Dix minutes d'étirements chaque soir, tout le corps. Pareil toute l'année.</p>
 </header>
 
 <div class="col haut">
@@ -129,6 +132,7 @@
       <li><span class="q">Soir</span><b>Riz, poisson ou œufs</b><span class="k">≈ 660 kcal · 28 à 37 g</span></li>
     </ol>
     <p class="total"><b>3&nbsp;050&nbsp;kcal</b> et <b>147&nbsp;g</b> de protéines par jour, en moyenne.</p>
+    <p class="note">Et chaque soir, avant de dormir : 10&nbsp;minutes d'étirements, tout le corps.</p>
   </div>
   <div class="bloc">
     <h2>Chaque semaine</h2>
@@ -139,9 +143,9 @@
       <li data-j="jeu" class="salle"><span class="d">Jeu</span><b>Salle</b></li>
       <li data-j="ven"><span class="d">Ven</span><b>·</b></li>
       <li data-j="sam" class="parc"><span class="d">Sam</span><b>Parc</b></li>
-      <li data-j="dim"><span class="d">Dim</span><b>·</b></li>
+      <li data-j="dim" class="jambes"><span class="d">Dim</span><b>Jambes</b></li>
     </ol>
-    <p class="note">Deux règles : jamais la salle la veille du parc, jamais trois jours de suite.</p>
+    <p class="note">Le dimanche : jambes et cou. Deux règles : jamais la salle la veille du parc ; mardi et vendredi, repos.</p>
   </div>
 </div>
 
@@ -154,7 +158,9 @@
     <a href="#balance">Balance</a>
     <a href="#parc">Parc</a>
     <a href="#salle">Salle</a>
+    <a href="#jambes">Jambes + cou</a>
     <a href="#regles">Règles</a>
+    <a href="#etirements">Étirements</a>
     <a href="#ramadan">Ramadan</a>
   </div>
 </nav>
@@ -299,7 +305,37 @@
       <li><b>Extension triceps à la poulie, au-dessus de la tête</b><span class="ch">3 × 10–15</span><small>1 minute.</small></li>
     </ul>
     <p class="note">Toutes les séries en haut de la fourchette : le poids au-dessus, et repars du bas.</p>
-    <p class="note">Les jambes, en option, 10 minutes à la fin du jeudi : presse 3 × 8–12 et leg curl 2 × 10–15. Sans elles, une plus grande part du poids pris sera du gras.</p>
+    <p class="note">Le jeudi, dès la 3<sup>e</sup> semaine : le cou pour finir, 2 séries de flexion et 2 d'extension.</p>
+  </div>
+</section>
+
+<section id="jambes">
+  <div class="carte jambes">
+    <div class="tete"><h3>Jambes et cou</h3><span class="ch">dimanche · 55 min</span></div>
+    <ul class="lignes">
+      <li><b>Presse à cuisses</b><span class="ch">3 × 8–12</span><small>Pieds au milieu du plateau. Descends tant que tes fesses restent collées au siège, sans verrouiller les genoux en haut. 2 à 3 minutes de repos.</small></li>
+      <li><b>Mollets, à la presse</b><span class="ch">3 × 10–15</span><small>Juste après, sur la même machine : pointes des pieds en bas du plateau, jambes tendues. Laisse les talons descendre, 2 secondes de pause en bas. Ou debout sur une marche, un haltère dans la main. 1 minute.</small></li>
+      <li><b>Leg curl assis</b><span class="ch">3 × 10–15</span><small>Allongé s'il n'y a pas de machine assise. 90 secondes.</small></li>
+      <li><b>Extension lombaire, au banc incliné</b><span class="ch">2 × 10–15</span><small>Monte jusqu'à être aligné, pas plus haut. Plus tard, un disque contre la poitrine. 90 secondes.</small></li>
+      <li><b>Cou : flexion, puis extension</b><span class="ch">3 × 12–20 chacune</span><small>Sur un banc plat, la tête dépasse du bord. Sur le dos, tu ramènes le menton vers la poitrine. Sur le ventre, tu relèves la tête jusqu'à l'horizontale. 2 secondes pour monter, 2 pour descendre. 1 minute.</small></li>
+      <li><b>Shrugs, haltères</b><span class="ch">3 × 10–15</span><small>Bras tendus, hausse les épaules vers les oreilles, 1 seconde en haut. Sans sangles : tes avant-bras travaillent avec. 90 secondes.</small></li>
+      <li><b>Pointes relevées, dos au mur</b><span class="ch">3 × 15–20</span><small>Entre deux séries de shrugs. Dos et fesses au mur, pieds à 30&nbsp;cm du mur, relève les pointes le plus haut possible. C'est le devant du tibia.</small></li>
+    </ul>
+    <p class="note">Toutes les séries en haut de la fourchette : le poids au-dessus, et repars du bas.</p>
+    <p class="note">Ce que cette séance travaille et que les autres ne touchent pas : le cou, les trapèzes, le bas du dos, les mollets, le devant du tibia, la poigne.</p>
+  </div>
+  <div class="carte">
+    <h3>Le cou, doucement</h3>
+    <ul class="l">
+      <li><b>Les deux premières semaines :</b> sans poids, 2 séries de 12 à 15, loin de l'échec. La tête pèse déjà près de 5&nbsp;kg.</li>
+      <li><b>Ensuite :</b> le plus petit disque (1,25 ou 2,5&nbsp;kg), tenu à deux mains sur le front pour la flexion, derrière la tête pour l'extension, une serviette entre le disque et toi.</li>
+      <li><b>Monter :</b> 3 séries de 20, propres : le disque au-dessus.</li>
+      <li><b>Jamais :</b> d'à-coups, d'échec, de pont sur la tête, de cercles avec la tête. Ne laisse pas la tête tomber plus bas que le banc.</li>
+      <li><b>Tu arrêtes tout de suite si :</b> fourmillements dans un bras ou une main, vertige, mal de tête, douleur vive. Si ça revient la fois suivante : plus de cou tant que tu ne t'es pas fait examiner.</li>
+      <li><b>Courbatures :</b> deux ou trois jours les premières fois, c'est normal.</li>
+      <li><b>Dès la 3<sup>e</sup> semaine :</b> une 2<sup>e</sup> fois, à la fin de la salle du jeudi, 2 séries de chaque (5&nbsp;minutes). Le cou progresse plus vite à deux fois par semaine qu'à une.</li>
+    </ul>
+    <p class="note">Le cou ne grossit avec aucun autre exercice : il lui faut ce travail direct. Compte trois mois pour voir la différence.</p>
   </div>
 </section>
 
@@ -308,7 +344,7 @@
     <h3>Les règles</h3>
     <ul class="l">
       <li><b>Échauffement :</b> 5 minutes, deux séries faciles des deux premiers exercices.</li>
-      <li><b>Effort :</b> arrête-toi 1 ou 2 répétitions avant l'échec. L'échec, seulement sur la dernière série des élévations latérales et du triceps.</li>
+      <li><b>Effort :</b> arrête-toi 1 ou 2 répétitions avant l'échec. L'échec, seulement sur la dernière série des élévations latérales et du triceps. Jamais sur le cou.</li>
       <li><b>Carnet :</b> note tes répétitions à chaque séance. C'est lui qui te dit quand monter.</li>
       <li><b>Exercices :</b> les mêmes tant que tu progresses. Tu en changes un après trois semaines sans progrès.</li>
       <li><b>Séance ratée :</b> elle ne se rattrape pas, tu continues.</li>
@@ -319,6 +355,7 @@
   <div class="carte">
     <h3>La semaine plancher</h3>
     <p>Examens, voyage, grosse fatigue : deux séances, un parc et une salle, à deux jours d'écart. Elle garde ton muscle, elle ne le fait pas grossir.</p>
+    <p class="note">Semaine seulement chargée : c'est la séance jambes et cou qui saute en premier.</p>
     <p class="note">Le jour d'un examen : rien avant l'examen. Après, si tu en as envie.</p>
   </div>
   <div class="carte">
@@ -334,8 +371,37 @@
     <ul class="l">
       <li>Pompes à 3 × 15 : garde-en 2 séries, et à la salle remplace le développé assis par un développé incliné aux haltères, 3 × 8–12.</li>
       <li>Sac à dos à plus de 15&nbsp;kg : une pause de 2 secondes en bas plutôt que plus de poids, ou une ceinture de lest.</li>
+      <li>Le cou, après deux mois : ajoute la flexion sur le côté, allongé sur le flanc, 2 séries de 12 à 20 par côté.</li>
       <li>L'été : le parc tôt le matin ou au coucher du soleil.</li>
     </ul>
+  </div>
+</section>
+
+<section id="etirements">
+  <h2>S'étirer</h2>
+  <div class="carte">
+    <div class="tete"><h3>Tous les soirs, tout le corps</h3><span class="ch">10 positions · 10 min</span></div>
+    <p>Une minute par position : 30 secondes de chaque côté quand il y a deux côtés. Dans l'ordre, tu commences debout et tu finis sur le dos, prêt à dormir.</p>
+    <ul class="lignes">
+      <li><b>Cou</b><span class="ch">30 s par côté</span><small>Debout, laisse l'oreille descendre vers l'épaule, l'autre épaule basse. Sans tirer avec la main.</small></li>
+      <li><b>Pectoraux et devant de l'épaule</b><span class="ch">30 s par côté</span><small>Avant-bras contre le montant d'une porte, coude à hauteur d'épaule, avance d'un pas.</small></li>
+      <li><b>Mollets</b><span class="ch">30 s par côté</span><small>Mains au mur, une jambe tendue loin derrière, talon au sol.</small></li>
+      <li><b>Hanches et chevilles : squat profond, tenu</b><span class="ch">1 min</span><small>Pieds à plat, largeur d'épaules, fesses le plus bas possible. Tiens-toi à un meuble si tu bascules en arrière.</small></li>
+      <li><b>Devant de la hanche et cuisse : fente basse</b><span class="ch">30 s par côté</span><small>Un genou au sol. Serre la fesse de ce côté et rentre le bassin, sans cambrer.</small></li>
+      <li><b>Dos et épaules : posture de l'enfant</b><span class="ch">1 min</span><small>À genoux, fesses vers les talons, bras tendus loin devant, front vers le sol.</small></li>
+      <li><b>Intérieur des cuisses : papillon</b><span class="ch">1 min</span><small>Assis, plantes des pieds l'une contre l'autre, dos droit, laisse les genoux descendre.</small></li>
+      <li><b>Fessiers : le 4, allongé</b><span class="ch">30 s par côté</span><small>Sur le dos, une cheville posée sur le genou d'en face, tire la cuisse vers toi.</small></li>
+      <li><b>Arrière des cuisses : jambe tendue vers le plafond</b><span class="ch">30 s par côté</span><small>Sur le dos, une serviette ou une ceinture autour du pied, l'autre jambe au sol.</small></li>
+      <li><b>Colonne et bas du dos : torsion allongée</b><span class="ch">30 s par côté</span><small>Sur le dos, bras en croix, les deux genoux pliés tombent d'un côté, la tête tourne de l'autre.</small></li>
+    </ul>
+    <ul class="l">
+      <li><b>Dosage :</b> une tension nette, jamais une douleur. Tu ne forces pas, tu ne rebondis pas, tu souffles longuement.</li>
+      <li><b>Quand :</b> le soir, après la douche ou juste avant le lit. Pas juste avant la séance : là, seulement l'échauffement.</li>
+      <li><b>Un endroit plus raide que les autres :</b> fais-le deux fois.</li>
+      <li><b>Un pincement dans l'articulation</b> au lieu d'un étirement dans le muscle : va moins loin, ne pousse pas dedans.</li>
+      <li><b>Dans la journée :</b> à chaque pause de révision, lève-toi et tiens le squat profond 30 secondes.</li>
+    </ul>
+    <p class="note">Raide après des mois assis, c'est normal. Compte trois à quatre semaines, tous les soirs, pour sentir la différence. Tes séances t'assouplissent aussi si tu descends bas : la presse, les dips, la suspension à la barre, la pause en bas aux mollets.</p>
   </div>
 </section>
 
@@ -350,7 +416,7 @@
     </ul>
     <p class="note">Environ 2&nbsp;700&nbsp;kcal et 135&nbsp;g de protéines. 2&nbsp;litres d'eau entre la rupture et l'aube. Pas de règle de la balance ce mois-là.</p>
     <ul class="l">
-      <li><b>Séances :</b> trois par semaine, en alternant (parc, salle, parc, puis salle, parc, salle), ou la semaine plancher.</li>
+      <li><b>Séances :</b> trois par semaine, en alternant (parc, salle, parc, puis salle, parc, salle), ou la semaine plancher. Jambes et cou : en plus, seulement si tu te sens bien.</li>
       <li><b>Quand :</b> dans l'heure avant la rupture, avec une série de moins par exercice et sans aller à l'échec ; ou après une rupture légère (dattes, eau, shake), le repas après la séance.</li>
     </ul>
   </div>

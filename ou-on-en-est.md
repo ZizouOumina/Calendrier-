@@ -1,5 +1,43 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 25 décembre, 20:08 — « je veux une autre seance pour les jambes et le cou, tu peux aussi rajouter des muscles qui sont rarement entrainé »
+> **Ses mots** : « donc je suis ca tout les jours des semaines, et je veux une autre seance pour les jambes et le cou, tu peux
+>   aussi rajouter des muscles qui sont rarement entrainé », « et donc je suis ca toute lanée cest ca ? », puis pendant le
+>   travail : « et des etirements, tout les jours, pour ouvrir mes articulations, je suis raide comme un clou. le bassin etc. »
+> **Réponse** : oui, les mêmes repas chaque jour et les mêmes séances chaque semaine, toute l'année ; seuls bougent les
+>   charges, la règle de la balance, les semaines d'examens (plancher) et le Ramadan.
+> **La semaine passe à 5 séances** : lundi SALLE, mercredi PARC, jeudi SALLE, samedi PARC, **dimanche JAMBES + COU** ; repos
+>   mardi et vendredi. Règles : jamais la salle la veille du parc ; deux jours de repos. Le dimanche, parce que mardi ou
+>   vendredi feraient 4 jours de suite et que cette séance ne charge ni les épaules ni les coudes.
+> **JAMBES + COU** (salle, 55 min) : presse à cuisses 3 × 8–12 ; mollets à la presse 3 × 10–15, 2 s de pause en bas ; leg curl
+>   assis 3 × 10–15 ; extension lombaire au banc incliné 2 × 10–15 ; cou, flexion puis extension, 3 × 12–20 chacune ; shrugs
+>   haltères 3 × 10–15, sans sangles ; pointes relevées dos au mur (tibial antérieur) 3 × 15–20 entre les séries de shrugs.
+>   L'option « jambes 10 min le jeudi » disparaît. Muscles ajoutés : cou, trapèzes, bas du dos, mollets, devant du tibia,
+>   poigne.
+> **Le cou** : 2 premières semaines sans poids, 2 séries de 12–15 ; puis le plus petit disque (1,25 ou 2,5 kg) tenu à deux
+>   mains, une serviette ; le disque au-dessus à 3 × 20 ; jamais d'à-coups, d'échec, de pont, de cercles, ni la tête plus
+>   bas que le banc ; arrêt si fourmillements dans un bras, vertige, mal de tête, douleur vive. Dès la 3e semaine, une 2e
+>   fois à la fin de la SALLE du jeudi (2 + 2 séries). Flexion latérale après 2 mois. Lu ce soir : Conley 1997 (12 semaines,
+>   extension de la tête 3 × 10, 3 fois par semaine : surface des muscles du cou de 19,5 à 22,0 cm², soit +13 % ; rien sans
+>   exercice direct) ; Pollock 1993 (extension cervicale : 2 fois par semaine fait plus progresser qu'une).
+> **Étirements, tous les soirs avant de dormir, 10 min, tout le corps** (il a corrigé ma première version, centrée sur les
+>   hanches : « pas surtout le bassin, tout le corps ») : 10 positions, 1 minute chacune, 30 s par côté, debout puis au sol :
+>   cou (oreille vers l'épaule, sans tirer) ; pectoraux à l'encadrement de la porte ; mollets au mur ; squat profond tenu ;
+>   fente basse genou au sol ; posture de l'enfant ; papillon ; le 4 allongé ; jambe tendue vers le plafond ; torsion
+>   allongée. Tension nette, jamais de douleur ; pas juste avant la séance ; un endroit plus raide : deux fois ; squat
+>   profond 30 s à chaque pause de révision. Dit : 3 à 4 semaines pour sentir la différence.
+> **Semaine chargée** : JAMBES + COU saute en premier ; la semaine plancher reste 1 PARC + 1 SALLE. Ramadan : inchangé,
+>   jambes et cou en plus seulement s'il se sent bien. Rien ne change dans l'assiette.
+> **Relecture : pas faite.** Les deux relecteurs (lot `wf_d5530376-803`) ont été coupés au bout de 6 minutes par ce message
+>   du système : « Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past
+>   due ». La séance est donc de moi seul ; je le lui ai dit, avec le conseil de vérifier sa page de facturation Claude.
+>   Leurs recherches en cours allaient dans le même sens : leg curl assis +14 % contre +9 % allongé (Maeo 2021), mollets :
+>   la partie basse du mouvement (Kassiano 2023), Basic-Fit a la presse assise et le leg curl assis. Non vérifiés : petits
+>   disques de 1,25 kg et banc à lombaires dans sa salle ; aucune blessure au cou (demandé).
+> **Où c'est** : `programme-annee.html` (« Jambes et cou », « Le cou, doucement », « S'étirer »), artifact
+>   https://claude.ai/artifact/A5dvfwgcXU8BRe2NyezfeC mis à jour. **La Batcave et l'agenda sont toujours sur l'ancien plan**
+>   (tâche 148) : pas lancé tant que l'abonnement n'est pas sûr, pour ne pas être coupé au milieu.
+
 > ### Vendredi 25 décembre, 19:04 — « je veux un programme d'alimentation simple que je peux tenir toute l'annee, et un programme mi street mi salle que je peux faire toute l'année aussi »
 > **Où c'est** : la page « Programme de l'année » (`programme-annee.html`, https://claude.ai/artifact/A5dvfwgcXU8BRe2NyezfeC),
 >   créée ce soir : sa fiche pour le parc, la salle et les courses (liste à cocher). **La Batcave et l'agenda portent encore
