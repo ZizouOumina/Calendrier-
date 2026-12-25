@@ -1,6 +1,6 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
-> ### Samedi 26 décembre, 00:25 — « donc les plus important des objectifs sont ma peau, mon corps et mes etudes. »
+> ### Samedi 26 décembre, 01:00 — « donc les plus important des objectifs sont ma peau, mon corps et mes etudes. »
 > **Ses mots** (vendredi 25, de 23:00 à 23:35) : « j'ai plein de boutons parce que je mange de la merde », « je mange tout le
 >   temps des bonbons des boissons sucrées du fast food », « donc les plus important des objectifs sont ma peau, mon corps
 >   et mes etudes. », puis « avant de mettre dans la batcave donnes moi juste ce que je fais rapidement ».
@@ -10,7 +10,7 @@
 >   soit prêt à 5 h 30 ». Pas de réponse : c'est mis. Il était encore debout à 23:35 : la première nuit est courte, le
 >   lever de 05:30 ne bouge pas.
 > **La Batcave et l'agenda passent au rythme final, du samedi 26 décembre au mercredi 20 janvier** (`outils/programme/gen.py`,
->   `PROGRAMME_EXAMENS`, `GCAL_RECONSTRUCTION_TACHES` 44 → 45 ; du 21 au 25 décembre, rien ne change) :
+>   `PROGRAMME_EXAMENS`, `GCAL_RECONSTRUCTION_TACHES` 44 → 46 ; du 21 au 25 décembre, rien ne change) :
 >   - **Jour de séance** : 05:30 lever · 05:45 Anki · 06:35 prière et Coran · 06:50 séance · 08:20 douche · blocs 08:40, 10:20,
 >     12:00 · 13:30 déjeuner et marche · 14:20 · 15:50 shake · 16:10 · 17:40 pause · 18:05 · 19:15 dîner · 20:00 · 21:00 Anki du
 >     soir · 21:10 peau et étirements · 21:30 écrans éteints · 22:00 au lit. **Sans séance** : premier bloc à 06:50.
@@ -38,14 +38,25 @@
 >   notes ; le total du jour et les déclencheurs d'habitudes sont aux nouvelles heures. La page « Programme des examens »
 >   est au même rythme, et la page « Programme de l'année » donne les mêmes heures (douche 8 h 20, révisions 8 h 40, midi
 >   13 h 30, shake 15 h 50).
-> **Vérifié** : les 124 tests : 209 vérifications en échec avant cette nuit, 173 après, aucune nouvelle (le reste date du rythme décalé,
->   dette connue). Tests recalés : la peau (101, 115, 118, 126, 132) et « Ma journée » (120) ; test118 dure 4 minutes au lieu
->   de 45. Essai grandeur nature : un agenda rempli par l'ancienne Batcave, puis la nouvelle ouverte le 26 à 05:35 ; 30 jours
->   sur 30 exacts, 726 appels, les cours de la fac, les tapis, les dents et l'objectif du jour intacts.
-> **En ligne à 00:25** : la Batcave (version 282, base de données et connecteurs inchangés), « Programme des examens » et
->   « Programme de l'année ». **L'agenda se refait quand il ouvre la Batcave** : trois jours à la fois, en commençant par le
->   jour même, 2 à 5 minutes ; s'il la ferme avant, ça reprend à l'ouverture suivante. Tant qu'il ne l'a pas ouverte, l'agenda
->   du 26 montre l'ancienne grille.
+> **Un défaut trouvé avec son vrai agenda, corrigé** : ses séries de l'été portent les blocs du programme, et une même série est
+>   « B1 » un jour, « Pause » le lendemain. La Batcave réglait le rappel sur toute la série, donc sur tous les autres jours : 57
+>   rappels faux du 26 décembre au 24 janvier (le lundi 28, B4 et B5 muets, le déjeuner qui sonne), et 144 avec la version
+>   mise en ligne à 00:25. Désormais chaque rappel se pose sur l'événement du jour, jamais sur sa série (`ecartsAvecBloc`,
+>   `alignerSurBloc`), et la remise au propre relit aussi ce qu'elle croyait déjà envoyé (`auPropre`). Le premier essai, sur un
+>   agenda inventé sans séries, ne pouvait pas le voir : les essais se font maintenant sur une copie de son agenda.
+> **Le samedi 26 est posé à la main dans son agenda** (00:41) : 24 événements corrigés, le coucher créé, puis relus : 25 blocs
+>   sur 25 exacts (heures, titres, consignes, rappels). Aucune série touchée, aucun autre jour.
+> **Les autres jours se refont quand il ouvre la Batcave** : le jour même d'abord, trois à la fois, quelques minutes. Le compte
+>   des jours reste à l'écran jusqu'au bout. S'il la ferme avant, ça reprend à l'ouverture suivante. **Si Google Agenda ne
+>   répond pas** (l'envoi du vendredi 25 à 19:59 avait échoué : `server_unavailable`), elle s'arrête, le dit en clair et
+>   reprend à l'ouverture suivante ; avant, elle annonçait quand même « Agenda remis au propre ».
+> **Vérifié** : sur une copie de son agenda (880 événements), 0 écart sur 30 jours, 0 appel sur une série, ses 125 événements
+>   hors programme intacts ; même résultat après une fermeture en route, une panne totale, et une réponse perdue sur cinq.
+>   Tests : 209 vérifications en échec avant cette nuit, 173 après le nouveau rythme ; puis, sur les 26 tests qui touchent
+>   l'agenda et ses messages, 108 → 78, aucune nouvelle (le reste date du rythme décalé, dette connue). test52 est tout vert, et
+>   test118 a deux scénarios de plus : la série partagée (rouge sur l'ancienne version) et la panne du 25.
+> **En ligne à 00:55** : la Batcave (version 284, base de données et connecteurs inchangés), « Programme des examens » et
+>   « Programme de l'année ».
 > **Pas fait** : l'onglet repas de la Batcave et `programme-alimentation.md` ont encore l'ancien plan (3 348 kcal) : ses repas
 >   sont ceux de la page de l'année. `programme-sport.md` et `paliers-physique.html` non plus. Après le 20 janvier, la Batcave
 >   garde l'ancien planning, y compris le vendredi 22, jour de son vol : à refaire après le dernier examen.
