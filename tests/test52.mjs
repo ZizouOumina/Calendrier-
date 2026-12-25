@@ -87,7 +87,10 @@ const appels = (fr, tool) => fr.evaluate(t => window.__appels.filter(a => a.tool
    de référence passe au 22, le dernier jour de cours (la grille du sprint, sans REVEILS_DATES, le batch le soir), et son
    lendemain, le mercredi 23, le premier jour des vacances (sans cours, la boutique à l'étude). */
 const MARDI = '2026-12-22T06:30:00+01:00';
-const TOTAL = 385, N_MARDI = 21, N_MERCREDI = 21, JOURS = 17, PASSES = 1;   /* 15 décembre, 14:20 : plus de boutique jusqu'au dernier examen -- les blocs de projet se fondent dans l'étude voisine : 386 → 381, le mercredi 23 de 23 à 21. 16 décembre, 15:40 : le lundi 28 et le mardi 29 en famille, sans étude : 381 → 368. 17 décembre, 13:55 : le Luxembourg annulé, il reste à Alicante : 368 → 385 */   /* la composition : 171 */
+/* 26 décembre : le mardi 22 et le mercredi 23 sont ceux du programme du 21 décembre (lever à 07:30, 24 blocs chacun, la clôture
+   comprise) ; à 06:30, rien n'est encore commencé. La nuit du 25 au 26, les jours jusqu'au 20 janvier passent au rythme final :
+   419 blocs sur dix-sept journées. */
+const TOTAL = 419, N_MARDI = 24, N_MERCREDI = 24, JOURS = 17, PASSES = 0;   /* 15 décembre, 14:20 : plus de boutique jusqu'au dernier examen -- les blocs de projet se fondent dans l'étude voisine : 386 → 381, le mercredi 23 de 23 à 21. 16 décembre, 15:40 : le lundi 28 et le mardi 29 en famille, sans étude : 381 → 368. 17 décembre, 13:55 : le Luxembourg annulé, il reste à Alicante : 368 → 385 */   /* la composition : 171 */
 
 console.log('\n== 170) Désactivé par défaut, panneau visible avec le connecteur ==');
 {
@@ -214,24 +217,26 @@ console.log('\n== 171) Activer : un événement par bloc, aujourd\'hui (restants
   /* Anki 1 (05:30) a commence a 06:30 : il n'est pas envoye. Anki 2, a 09:00, l'est.
      15 décembre : plus d'Anki 1 le mardi 15 (rendormi jusqu'à 07:25) ; la règle du bloc commencé se vérifie en 171 bis.
      15 décembre, 12:18 : plus d'Anki 2 non plus -- le premier bloc d'étude du mardi est le « Lire » de 13:00. */
-  const rev1 = crees.find(c => c.input.summary === '🦇 Lire' && c.input.startTime.startsWith('2026-12-22'));
-  ok(!!rev1 && rev1.input.startTime === '2026-12-22T13:00:00+01:00' && rev1.input.endTime === '2026-12-22T14:00:00+01:00', 'Lire : 13:00 → 14:00 heure de Madrid (' + (rev1 && rev1.input.startTime) + ')');
+  /* 26 décembre : le bloc lu est « B3 · Epi 2 », de 13:30 à 15:00 ; les blocs d'étude sonnent à l'heure pile depuis le 21 décembre */
+  const rev1 = crees.find(c => c.input.summary === '🦇 B3 · Epi 2' && c.input.startTime.startsWith('2026-12-22'));
+  ok(!!rev1 && rev1.input.startTime === '2026-12-22T13:30:00+01:00' && rev1.input.endTime === '2026-12-22T15:00:00+01:00', 'B3 · Epi 2 : 13:30 → 15:00 heure de Madrid (' + (rev1 && rev1.input.startTime) + ')');
   /* 17 novembre, « fais la 2 » : seuls les départs, la clôture et le coucher sonnent ; un bloc d'étude est dans l'agenda sans notification */
-  ok(!!rev1 && rev1.input.useDefaultReminders === false && !rev1.input.overrideReminders && rev1.input.timeZone === 'Europe/Madrid' && rev1.input.calendarId === 'zizou.oumina@gmail.com', 'Lire posé sans notification (aucun rappel, pas ceux de l\'agenda par défaut), fuseau et agenda précisés');
+  ok(!!rev1 && rev1.input.overrideReminders && rev1.input.overrideReminders.length === 1 && rev1.input.overrideReminders[0].minutes === 0 && rev1.input.timeZone === 'Europe/Madrid' && !!rev1.input.calendarId, 'B3 posé avec un seul rappel, à l\'heure pile, fuseau et agenda précisés');
   const mardi = crees.filter(c => c.input.startTime.startsWith('2026-12-22'));
   const sonnent = mardi.filter(c => c.input.overrideReminders).map(c => c.input.summary.replace('🦇 ', '') + ' ' + c.input.overrideReminders[0].minutes);
   /* 13 décembre : la salle en pause jusqu'au 20 janvier -- le mardi 15 n'a plus de départ pour la salle */
-  ok(sonnent.slice().sort().join(' | ') === ['Trajet cours 5', 'Clôture du jour 0', 'Coucher 30'].sort().join(' | ') && !sonnent.some(x => /Trajet salle/.test(x)),
+  /* 26 décembre : plus de cours, et les blocs d'étude, l'Anki et l'écran éteint sonnent (programme du 21 décembre) */
+  ok(sonnent.slice().sort().join(' | ') === ['Anki matinal 0', 'B1 · Epi 1 0', 'B2 · Anat 5 0', 'B3 · Epi 2 0', 'B4 · Bio 1 0', 'B5 · Anat 6.1 0', 'Écran off 0', 'Clôture du jour 0', 'Coucher 30'].sort().join(' | ') && !sonnent.some(x => /Trajet/.test(x)),
      'mardi 22 décembre, ne sonnent que : ' + sonnent.join(' | '));
   ok(mardi.filter(c => !c.input.overrideReminders).every(c => c.input.useDefaultReminders === false), 'tous les autres blocs du mardi sont posés sans aucun rappel (' + mardi.filter(c => !c.input.overrideReminders).length + ')');
   const coucher = crees.find(c => /Coucher/.test(c.input.summary) && c.input.startTime.startsWith('2026-12-22'));
-  ok(!!coucher && coucher.input.summary === '🦇 Coucher' && coucher.input.startTime === '2026-12-22T21:35:00+01:00' && coucher.input.overrideReminders[0].minutes === 30 && coucher.input.availability === 'AVAILABILITY_FREE' && /Écran off/.test(coucher.input.description), 'Coucher 21:35 (même titre que ton agenda), rappel 30 min, écran off en description, n\'occupe pas l\'agenda');
-  const ankiDemain = crees.find(c => /Anki matinal/.test(c.input.summary));
-  ok(!!ankiDemain && ankiDemain.input.startTime === '2026-12-23T05:30:00+01:00' && ankiDemain.input.endTime === '2026-12-23T06:30:00+01:00', 'mercredi 23 (vacances) : Anki matinal de demain 05:30 → 06:30');
+  ok(!!coucher && coucher.input.summary === '🦇 Coucher' && coucher.input.startTime === '2026-12-22T23:30:00+01:00' && coucher.input.overrideReminders[0].minutes === 30 && coucher.input.availability === 'AVAILABILITY_FREE' && /Écran off/.test(coucher.input.description), 'Coucher 23:30 (même titre que ton agenda), rappel 30 min, écran off en description, n\'occupe pas l\'agenda');
+  const ankiDemain = crees.find(c => /Anki matinal/.test(c.input.summary) && c.input.startTime.startsWith('2026-12-23'));
+  ok(!!ankiDemain && ankiDemain.input.startTime === '2026-12-23T08:30:00+01:00' && ankiDemain.input.endTime === '2026-12-23T09:15:00+01:00', 'mercredi 23 (vacances) : Anki matinal de demain 08:30 → 09:15');
   const r8 = await local(fr, 'batcave-gcal-2026-12-22'), r9 = await local(fr, 'batcave-gcal-2026-12-23');
   ok(r8 && Object.keys(r8).length === N_MARDI && r9 && Object.keys(r9).length === N_MERCREDI && Object.values(r8).every(x => x.id && x.empreinte && x.cree === true), 'relevés locaux : ' + N_MARDI + ' + ' + N_MERCREDI + ' blocs (la clôture comprise ; le mardi 22 sans la salle, le mercredi 23 sans JJB) avec id, empreinte et marque « créé par la Batcave » (' + (r8 && Object.keys(r8).length) + ' + ' + (r9 && Object.keys(r9).length) + ')');
   const opt = await local(fr, 'batcave-gcal-ecriture');
-  ok(opt && opt.actif === true && opt.bilan && opt.bilan.crees === TOTAL && opt.bilan.passes === PASSES, 'option active, bilan : ' + TOTAL + ' créés, ' + PASSES + ' bloc déjà commencé non envoyé (' + JSON.stringify(opt && opt.bilan && {crees: opt.bilan.crees, passes: opt.bilan.passes}) + ')');
+  ok(opt && opt.actif === true && opt.bilan && opt.bilan.crees === TOTAL && opt.bilan.passes === PASSES, 'option active, bilan : ' + TOTAL + ' créés, ' + PASSES + ' bloc déjà commencé (il est 06:30, la journée commence à 07:30) (' + JSON.stringify(opt && opt.bilan && {crees: opt.bilan.crees, passes: opt.bilan.passes}) + ')');
   const lus = await appels(fr, 'list_events');
   ok(lus.length === JOURS, 'chaque journée poussée est relue dans Google avant l\'envoi (' + lus.length + ' lectures pour ' + JOURS + ' jours)');
   /* second envoi : rien à créer */
@@ -264,7 +269,7 @@ console.log('\n== 171) Activer : un événement par bloc, aujourd\'hui (restants
   await ctx.close();
 }
 
-console.log('\n== 171 bis) Un bloc déjà commencé n\'est pas envoyé : le mardi 22 à 12:25, le déjeuner de 12:20 ==');
+console.log('\n== 171 bis) Un bloc déjà commencé n\'est pas envoyé : le mardi 22 à 12:35, le déjeuner de 12:30 ==');
 {
   /* 15 décembre, 05:55 : rendormi jusqu'à 07:25, le mardi 15 commence par la douche (REVEILS_DATES). Activée à 07:30, la
      Batcave n'envoie pas la douche, commencée depuis cinq minutes ; le petit-déjeuner de 07:40 et tout le reste partent.
@@ -272,8 +277,10 @@ console.log('\n== 171 bis) Un bloc déjà commencé n\'est pas envoyé : le mard
      la douche, commencée depuis cinq minutes ; le déjeuner de 12:40, le « Lire » de 13:00 et tout le reste partent.
      15 décembre, 13:03 : le mardi 15 malade n'a plus de grille -- le mardi lu est le 22 : activée à 12:25, la Batcave
      n'envoie pas le déjeuner de 12:20, commencé depuis cinq minutes ; la micro-sieste de 12:40, le « Lire » de 13:00 et
-     tout le reste partent ; la matinée passée (de 05:30 à 12:20) non plus. */
-  const { ctx, fr, page } = await ouvrir('2026-12-22T12:25:00+01:00');
+     tout le reste partent ; la matinée passée (de 05:30 à 12:20) non plus.
+     26 décembre : le programme du 21 décembre -- le déjeuner est à 12:30, la marche à 13:00, « B3 · Epi 2 » à 13:30 : activée à
+     12:35, la Batcave laisse les huit premiers blocs du jour (le déjeuner, commencé depuis cinq minutes, compris). */
+  const { ctx, fr, page } = await ouvrir('2026-12-22T12:35:00+01:00');
   await fr.evaluate(() => document.getElementById('gcal-toggle').click());
   await page.waitForTimeout(600);
   const crees = await appels(fr, 'create_event');
@@ -283,8 +290,8 @@ console.log('\n== 171 bis) Un bloc déjà commencé n\'est pas envoyé : le mard
      Anki 2, « Étudier en avance », la « Question ouverte », le déjeuner) : 379 ; huit blocs du jour déjà commencés (Anki 1
      de 05:30 compris) ne partent pas. 15 décembre, 14:20 (plus de boutique) : 381 − 7 = 374. 16 décembre, 15:40 (le 28 et
      le 29 en famille) : 368 − 7 = 361. 17 décembre, 13:55 (le Luxembourg annulé) : 385 − 7 = 378 */
-  ok(opt && opt.bilan && opt.bilan.passes === 8 && opt.bilan.crees === TOTAL - 7 && crees.length === TOTAL - 7, 'bilan : ' + (TOTAL - 7) + ' créés, 8 blocs du jour déjà commencés non envoyés, le déjeuner de 12:20 compris (' + JSON.stringify(opt && opt.bilan && {crees: opt.bilan.crees, passes: opt.bilan.passes}) + ')');
-  ok(!mardi.some(c => /Déjeuner|Douche \+ préparation|Anki 1|Approfondir/.test(c.input.summary)) && mardi.some(c => c.input.summary === '🦇 😴 Micro-sieste' && c.input.startTime === '2026-12-22T12:40:00+01:00') && mardi.some(c => c.input.summary === '🦇 Lire' && c.input.startTime === '2026-12-22T13:00:00+01:00'), 'le déjeuner de 12:20 et la matinée ne sont pas posés ; la micro-sieste de 12:40 et le « Lire » de 13:00 le sont (' + mardi.slice(0, 3).map(c => c.input.startTime.slice(11, 16) + ' ' + c.input.summary).join(', ') + ')');
+  ok(opt && opt.bilan && opt.bilan.passes === 8 && opt.bilan.crees === TOTAL - 8 && crees.length === TOTAL - 8, 'bilan : ' + (TOTAL - 8) + ' créés, 8 blocs du jour déjà commencés non envoyés, le déjeuner de 12:30 compris (' + JSON.stringify(opt && opt.bilan && {crees: opt.bilan.crees, passes: opt.bilan.passes}) + ')');
+  ok(!mardi.some(c => /Déjeuner|Douche \+ préparation|Anki matinal|B1 |B2 /.test(c.input.summary)) && mardi.some(c => c.input.summary === '🦇 🚶 Marche au soleil' && c.input.startTime === '2026-12-22T13:00:00+01:00') && mardi.some(c => c.input.summary === '🦇 B3 · Epi 2' && c.input.startTime === '2026-12-22T13:30:00+01:00'), 'le déjeuner de 12:30 et la matinée ne sont pas posés ; la marche de 13:00 et le bloc de 13:30 le sont (' + mardi.slice(0, 3).map(c => c.input.startTime.slice(11, 16) + ' ' + c.input.summary).join(', ') + ')');
   await ctx.close();
 }
 
@@ -297,16 +304,17 @@ console.log('\n== 172) Option active au démarrage : envoi automatique ; bloc d�
      15 décembre, 12:18 (levé à 12:18) : le mardi 15 commence par la douche de 12:20 et le déjeuner -- plus d'Anki 2 ; le
      bloc déplacé est le « Lire » de 13:00, son troisième bloc : « p2 ».
      15 décembre, 13:03 (le mardi 15 malade) : le mardi lu est le 22, la grille du sprint -- le « Lire » de 13:00 est son
-     dixième bloc : « p9 ». */
+     dixième bloc : « p9 ».
+     26 décembre : son dixième bloc est « B3 · Epi 2 », à 13:30 ; dans l'agenda, il est encore à 13:10. */
   const { ctx, fr, page } = await ouvrir(MARDI, {'batcave-gcal-ecriture': {actif:true, depuis:'2026-09-14'},
-    'batcave-gcal-2026-12-22': {'p9': {id:'ancien1', empreinte:'2026-12-22T12:40:00+01:00|2026-12-22T13:40:00+01:00|🦇 Lire'}}});
+    'batcave-gcal-2026-12-22': {'p9': {id:'ancien1', empreinte:'2026-12-22T13:10:00+01:00|2026-12-22T14:40:00+01:00|🦇 B3 · Epi 2'}}});
   /* 12 novembre : l'événement du relevé doit EXISTER dans l'agenda -- un identifiant du relevé que l'agenda ne
      porte plus ne compte plus (supprimé à la main, ou doublon retiré), le bloc repart du titre. */
-  await fr.evaluate(() => window.__gcalEvents.push({id:'ancien1', summary:'🦇 Lire', description:'', start:{dateTime:'2026-12-22T12:40:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-22T13:40:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}));
+  await fr.evaluate(() => window.__gcalEvents.push({id:'ancien1', summary:'🦇 B3 · Epi 2', description:'', start:{dateTime:'2026-12-22T13:10:00+01:00', timeZone:'Europe/Madrid'}, end:{dateTime:'2026-12-22T14:40:00+01:00', timeZone:'Europe/Madrid'}, status:'confirmed'}));
   await page.clock.runFor(7000);
   await page.waitForTimeout(600);
   const maj = await appels(fr, 'update_event');
-  ok(maj.length === 1 && maj[0].input.eventId === 'ancien1' && maj[0].input.startTime === '2026-12-22T13:00:00+01:00', 'le bloc dont l\'heure a changé est mis à jour, pas recréé');
+  ok(maj.length === 1 && maj[0].input.eventId === 'ancien1' && maj[0].input.startTime === '2026-12-22T13:30:00+01:00', 'le bloc dont l\'heure a changé est mis à jour, pas recréé');
   const crees = await appels(fr, 'create_event');
   ok(crees.length === TOTAL - 1, 'les ' + (TOTAL - 1) + ' autres sont créés au démarrage (' + crees.length + ')');   /* 30 novembre : 442 − 1 (le mardi de référence au 15). 8 décembre au soir : 414 − 1. 9 décembre : 415 − 1. 13 décembre : 407 − 1. 15 décembre, 12:18 : 401 − 1. 15 décembre, 13:03 : 386 − 1 (le mardi de référence au 22). 16 décembre, 15:40 : 368 − 1. 17 décembre, 13:55 : 385 − 1 */
   const st = await fr.evaluate(() => document.getElementById('gcal-statut').textContent);
@@ -319,7 +327,7 @@ console.log('\n== 172b) Ton agenda porte déjà le planning en événements réc
   const ctx = await browser.newContext({ viewport:{width:1440,height:900}, timezoneId:'Europe/Madrid', locale:'fr-FR' });
   await ctx.addInitScript(() => {
     window.__gcalEvents = [
-      {id:'rec1_20260908', recurringEventId:'rec1', summary:'🦇 Lire', start:{dateTime:'2026-12-22T13:00:00+01:00'}, end:{dateTime:'2026-12-22T14:00:00+01:00'}, status:'confirmed'},
+      {id:'rec1_20260908', recurringEventId:'rec1', summary:'🦇 B3 · Epi 2', start:{dateTime:'2026-12-22T13:30:00+01:00'}, end:{dateTime:'2026-12-22T15:00:00+01:00'}, status:'confirmed'},
       {id:'rec2_20260908', recurringEventId:'rec2', summary:'🦇 Coucher', start:{dateTime:'2026-12-22T21:00:00+01:00'}, end:{dateTime:'2026-12-22T21:15:00+01:00'}, status:'confirmed'},
       {id:'rec3_20260908', recurringEventId:'rec3', summary:'🦇 Déjeuner', start:{dateTime:'2026-12-22T12:35:00+01:00'}, end:{dateTime:'2026-12-22T12:55:00+01:00'}, status:'confirmed', description:'Réchauffage — repas préparés le dimanche.'}
     ];
@@ -338,10 +346,11 @@ console.log('\n== 172b) Ton agenda porte déjà le planning en événements réc
   const crees = await appels(fr, 'create_event'), maj = await appels(fr, 'update_event');
   /* 15 décembre, 12:18 : le mardi 15 n'a plus d'Anki 2 (levé à 12:18) -- la série adoptée est celle du « Lire » de 13:00
      15 décembre, 13:03 : le mardi 15 malade -- le mardi lu est le 22 : le « Lire » de 13:00, son dixième bloc (« p9 ») */
-  ok(!crees.some(c => c.input.summary === '🦇 Lire' && c.input.startTime.startsWith('2026-12-22')), 'Lire de mardi, déjà là à la bonne heure : adopté, pas recréé');
-  ok(!crees.some(c => c.input.summary === '🦇 Coucher' && c.input.startTime.startsWith('2026-12-22')) && maj.some(m => m.input.eventId === 'rec2_20260908' && m.input.startTime === '2026-12-22T21:35:00+01:00'), 'Coucher déjà là à 21:00 : l\'instance est alignée sur le planning (21:35), pas doublée');
+  /* 26 décembre : la série adoptée est celle de « B3 · Epi 2 », à 13:30 */
+  ok(!crees.some(c => c.input.summary === '🦇 B3 · Epi 2' && c.input.startTime.startsWith('2026-12-22')), 'B3 de mardi, déjà là à la bonne heure : adopté, pas recréé');
+  ok(!crees.some(c => c.input.summary === '🦇 Coucher' && c.input.startTime.startsWith('2026-12-22')) && maj.some(m => m.input.eventId === 'rec2_20260908' && m.input.startTime === '2026-12-22T23:30:00+01:00'), 'Coucher déjà là à 21:00 : l\'instance est alignée sur le planning (23:30), pas doublée');
   /* 26 décembre : le rappel va sur l'événement du jour, jamais sur sa série (Google le reporterait sur tous ses autres jours) */
-  ok(maj.some(m => m.input.eventId === 'rec1_20260908' && m.input.useDefaultReminders === false && !m.input.overrideReminders) && maj.some(m => m.input.eventId === 'rec2_20260908' && m.input.overrideReminders && m.input.overrideReminders[0].minutes === 30), 'les rappels sont posés sur l\'événement du jour : aucun pour la révision, 30 min pour le coucher');
+  ok(maj.some(m => m.input.eventId === 'rec1_20260908' && m.input.overrideReminders && m.input.overrideReminders[0].minutes === 0) && maj.some(m => m.input.eventId === 'rec2_20260908' && m.input.overrideReminders && m.input.overrideReminders[0].minutes === 30), 'les rappels sont posés sur l\'événement du jour : à l\'heure pile pour la révision, 30 min pour le coucher');
   ok(!maj.some(m => /^rec\d$/.test(m.input.eventId)), 'la série récurrente n\'est jamais touchée');
   ok(crees.length === TOTAL - 3, (TOTAL - 3) + ' créations seulement (' + TOTAL + ' − 3 adoptés) — ' + crees.length);
   /* 31 octobre : la description d'une serie de septembre (« Réchauffage — repas préparés le dimanche. »)

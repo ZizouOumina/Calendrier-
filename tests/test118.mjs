@@ -19,6 +19,9 @@ const MOCK = () => {
     callTool(server, tool, input){
       window.__appels.push({server, tool, input});
       if(server !== 'Google Calendar') return Promise.resolve({content:[], payload:{}});
+      /* 26 décembre : une panne du connecteur (__panne), ou un connecteur lent (__lent, en millisecondes) */
+      if(window.__panne) return Promise.reject({code:'server_unavailable', retryable:true, message:'indisponible'});
+      if(window.__lent && !input.__attendu) return new Promise(r => setTimeout(r, window.__lent)).then(() => { const p = mcp.callTool(server, tool, Object.assign({__attendu:true}, input)); window.__appels.pop(); return p; });
       if(tool === 'list_events'){
         const a = new Date(input.startTime).getTime(), z = new Date(input.endTime).getTime();
         return Promise.resolve({content:[], payload:{events: window.__gcalEvents.filter(e => { const t = new Date(e.start.dateTime).getTime(); return t >= a && t <= z && e.status !== 'cancelled'; })}});
@@ -1383,6 +1386,41 @@ console.log('\n== 2 quinquies) 26 décembre : une même série porte deux blocs 
       const r = !e ? 'absent' : (e.overrideReminders && e.overrideReminders.length ? e.overrideReminders[0].minutes : null);
       if(r !== b.rappel) out.push(iso + ' ' + hm2(b.debut) + ' ' + b.titre + ' : ' + r + ' au lieu de ' + b.rappel); })); return out; });
   ok(faux.length === 0, 'le dimanche 27 et le lundi 28, chaque bloc sonne (ou se tait) comme prévu' + (faux.length ? ' : ' + faux.slice(0, 4).join(' | ') : ''));
+  await ctx.close();
+}
+
+console.log('\n== 2 sexagies) 26 décembre, 05:35 : l\'agenda ne répond pas (comme le vendredi 25 à 19:59) -- la page le dit, n\'insiste pas, et refait tout à l\'ouverture suivante ==');
+{
+  /* Avant, une panne complète finissait sur « Agenda remis au propre jusqu'au 24 janvier », et le message « laisse la Batcave
+     ouverte quelques minutes » partait au bout de trois secondes. */
+  const { ctx, fr, page } = await ouvrir('2026-12-26T05:35:00+01:00', Object.assign({}, ACTIF, RELEVE_JANVIER, {'batcave-gcal-nettoyage-janvier': {date:'2026-11-12', retires:124}, 'batcave-gcal-reconstruction': {date:'2026-12-23', programme:'2026-12-02', taches: TACHES - 1, jours:33, du:'2026-12-23', au:'2027-01-24'}}));
+  const message = f => f.evaluate(() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent; });
+  await fr.evaluate(() => { window.__panne = true; });
+  await page.clock.runFor(7000); await page.clock.runFor(5000);
+  await page.waitForTimeout(400);
+  const lus = await appels(fr, 'list_events');
+  const parJour = {}; lus.forEach(x => { const j = x.input.startTime.slice(0, 10); parJour[j] = (parJour[j] || 0) + 1; });
+  ok(Object.keys(parJour).length <= 5 && Object.values(parJour).every(x => x <= 2), 'cinq jours essayés au plus, une seule nouvelle tentative chacun, puis plus rien (' + JSON.stringify(parJour) + ')');
+  ok(!(await appels(fr, 'create_event')).length && !(await appels(fr, 'update_event')).length && !(await appels(fr, 'delete_event')).length, 'aucune écriture');
+  const dit = await message(fr);
+  ok(/Ton agenda n’a pas bougé/.test(dit) && /rouvre la Batcave dans quelques minutes/.test(dit) && !/remis au propre/.test(dit), 'le message dit la panne : ' + dit);
+  const detail = await fr.evaluate(() => document.getElementById('gcal-detail').textContent);
+  ok(/Google Agenda ne répond pas/.test(detail) && !/Connecteurs/.test(detail), 'le panneau aussi : ' + detail);
+  ok((await local(fr, 'batcave-gcal-reconstruction')).taches === TACHES - 1, 'la remise au propre reste à faire');
+  /* l'ouverture suivante : l'agenda répond, lentement */
+  await page.goto(URL, {timeout:20000}).catch(() => {});
+  await page.frameLocator('#f').locator('#dash-temps').waitFor({ state:'attached', timeout:15000 });
+  const f2 = page.frames().find(x => x.url().includes('batcave.html'));
+  await f2.evaluate(() => { window.__lent = 250; });
+  await page.clock.runFor(7000); await page.clock.runFor(9000);
+  const pendant = await message(f2), fait = /(\d+) jours? sur 30/.exec(pendant);
+  ok(fait && Number(fait[1]) >= 1 && Number(fait[1]) < 30 && /Laisse la Batcave ouverte/.test(pendant), 'le compte des jours reste à l\'écran pendant le travail : ' + pendant);
+  for(let i = 0; i < 40 && (await local(f2, 'batcave-gcal-reconstruction')).taches !== TACHES; i++) await page.clock.runFor(5000);
+  const fin = await message(f2);
+  ok((await local(f2, 'batcave-gcal-reconstruction')).taches === TACHES && /Agenda remis au propre jusqu’au 24 janvier/.test(fin), 'puis tout est fait : ' + fin.slice(0, 110));
+  ok(!(await local(f2, 'batcave-gcal-ecriture')).erreur, 'la panne est oubliée');
+  await page.clock.runFor(13000);
+  ok((await message(f2)) === '', 'et le message s\'en va');
   await ctx.close();
 }
 

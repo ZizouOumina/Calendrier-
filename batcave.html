@@ -4534,7 +4534,8 @@
     }
     t.hidden = false;
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(function(){ t.hidden = true; }, opts && opts.annuler ? 6000 : 2800);
+    if(opts && opts.reste) return;   /* il reste jusqu'au message suivant (la remise au propre de l'agenda) */
+    showToast._t = setTimeout(function(){ t.hidden = true; }, (opts && opts.duree) || (opts && opts.annuler ? 6000 : 2800));
   }
   (function(){
     var flag; try{ flag = sessionStorage.getItem('batcave-undo-toast'); }catch(e){}
@@ -4888,7 +4889,8 @@
       /* rappels Google Calendar : le panneau apparait, et si l'option est active les blocs
          d'aujourd'hui et de demain partent quelques secondes apres l'ouverture */
       try{ renderGcalPanel(); }catch(e){}
-      setTimeout(function(){ try{ if(gcalActif()) nettoyerAgendaJanvier(mcp).catch(function(){}).then(function(){ return reconstruireAgenda(mcp); }).catch(function(){ gcalEnCours = false; }).then(function(){ return pousserRappels(mcp); }).then(function(){ if(!gcalControle || gcalControle.date !== todayISO) return controlerSeriesGcal(mcp); }).catch(function(){}); }catch(e){} }, 6000);
+      setTimeout(function(){ try{ if(gcalActif()) nettoyerAgendaJanvier(mcp).catch(function(){}).then(function(){ return reconstruireAgenda(mcp); }).catch(function(){ gcalEnCours = false; }).then(function(r){ if(r && r.arret) return;   /* l'agenda ne répond pas : on n'insiste pas */
+        return pousserRappels(mcp).then(function(){ if(!gcalControle || gcalControle.date !== todayISO) return controlerSeriesGcal(mcp); }); }).catch(function(){}); }catch(e){} }, 6000);
       /* controle des series 🦇 : une fois par jour, apres l'envoi des rappels -- rappels actifs, il suit l'envoi (et la
          reconstruction du 12 novembre, qui dure quelques minutes : lu pendant, il aurait signale des ecarts deja corriges) */
       setTimeout(function(){ try{ if(!gcalActif() && (!gcalControle || gcalControle.date !== todayISO)) controlerSeriesGcal(mcp); }catch(e){} }, 9000);
@@ -20770,30 +20772,53 @@
     if(r.programme) return r.programme === PROGRAMME_DEBUT;
     return !r.du || r.du >= PROGRAMME_DEBUT;
   }
+  /* 26 décembre : la panne dit quoi faire. Le vendredi 25 à 19:59, « server_unavailable » : rien à réparer chez lui, juste
+     attendre -- l'ancien message l'envoyait vérifier ses connecteurs pour rien. */
+  function panneAgenda(code){
+    if(code === 'needs_reauth') return 'reconnecte Google Calendar dans Réglages → Connecteurs, puis rouvre la Batcave';
+    if(code === 'server_not_connected') return 'ajoute Google Calendar dans Réglages → Connecteurs, puis rouvre la Batcave';
+    if(code === 'selection_required') return 'choisis ton compte Google Calendar quand la Batcave le demande';
+    return 'Google Agenda ne répond pas, rouvre la Batcave dans quelques minutes';
+  }
+  /* 26 décembre : le compte des jours reste à l'écran jusqu'au bout (le message partait au bout de trois secondes, pour
+     quelques minutes de travail). Trois jours de suite que l'agenda ne laisse même pas lire : on arrête là, et on le dit
+     -- avant, une panne complète finissait sur « Agenda remis au propre ». La suite se fait à l'ouverture suivante. */
   function reconstruireAgenda(mcp){
     if(!mcp || !gcalActif() || gcalEnCours || reconstructionAJour() || !agendaADejaJanvier()) return Promise.resolve(null);
     var jours = joursAReconstruire();
     if(!jours.length) return Promise.resolve(null);
     gcalEnCours = true;
-    var t = {crees:0, majs:0, adoptes:0, retires:0, deja:0, passes:0}, faits = 0, echecs = 0, file = jours.slice();
-    var majStatut = function(){ var st = document.getElementById('gcal-statut'); if(st) st.textContent = 'agenda en reconstruction : ' + faits + ' / ' + jours.length + ' jours\u2026'; };
+    var t = {crees:0, majs:0, adoptes:0, retires:0, deja:0, passes:0}, faits = 0, muets = 0, panne = null, arret = false, file = jours.slice();
+    var majStatut = function(){
+      var st = document.getElementById('gcal-statut'); if(st) st.textContent = 'agenda en reconstruction : ' + faits + ' / ' + jours.length + ' jours\u2026';
+      try{ showToast('📲 Je remets ton agenda au propre : ' + faits + ' jour' + (faits > 1 ? 's' : '') + ' sur ' + jours.length + '. Laisse la Batcave ouverte.', {reste:true}); }catch(e){}
+    };
     majStatut();
-    try{ showToast('\ud83d\udcf2 Je remets ton agenda au propre, jour par jour jusqu\u2019au 24 janvier \u2014 laisse la Batcave ouverte quelques minutes.'); }catch(e){}
     var ouvrier = function(){
-      var iso = file.shift();
+      var iso = arret ? null : file.shift();
       if(!iso) return Promise.resolve();
       return pousserRappelsJour(mcp, iso, true).then(function(b){
+        faits++; muets = 0;
         Object.keys(t).forEach(function(k){ t[k] += (b && b[k]) || 0; });
-      }, function(){ echecs++; }).then(function(){ faits++; majStatut(); return ouvrier(); });
+      }, function(e){
+        panne = (e && e.code) || 'erreur';
+        if(e && e.lecture){ if(++muets >= 3) arret = true; } else muets = 0;
+      }).then(function(){ if(!arret) majStatut(); return ouvrier(); });
     };
     return Promise.all([ouvrier(), ouvrier(), ouvrier()]).then(function(){
       gcalEnCours = false;
-      if(!echecs) save('batcave-gcal-reconstruction', {date: todayISO, quand: new Date().toISOString(), programme: PROGRAMME_DEBUT, taches: GCAL_RECONSTRUCTION_TACHES, jours: jours.length, du: jours[0], au: jours[jours.length - 1], bilan: t});
-      gcalEcriture.dernier = new Date().toISOString(); gcalEcriture.bilan = t; delete gcalEcriture.erreur;
+      var reste = jours.length - faits;
+      if(!reste) save('batcave-gcal-reconstruction', {date: todayISO, quand: new Date().toISOString(), programme: PROGRAMME_DEBUT, taches: GCAL_RECONSTRUCTION_TACHES, jours: jours.length, du: jours[0], au: jours[jours.length - 1], bilan: t});
+      if(faits){ gcalEcriture.dernier = new Date().toISOString(); gcalEcriture.bilan = t; }
+      if(reste) gcalEcriture.erreur = panne; else delete gcalEcriture.erreur;
       save('batcave-gcal-ecriture', gcalEcriture);
       try{ renderGcalPanel(); }catch(e){}
-      try{ showToast('\ud83d\udcf2 Agenda remis au propre jusqu\u2019au 24 janvier : ' + t.crees + ' cr\u00e9\u00e9s, ' + t.majs + ' mis \u00e0 jour, ' + t.adoptes + ' d\u00e9j\u00e0 justes, ' + t.retires + ' retir\u00e9s' + (echecs ? ' \u2014 ' + echecs + ' jour' + (echecs > 1 ? 's' : '') + ' \u00e0 reprendre \u00e0 la prochaine ouverture' : '') + '.'); }catch(e){}
-      return t;
+      try{
+        showToast(!reste ? '📲 Agenda remis au propre jusqu’au 24 janvier : ' + t.crees + ' créés, ' + t.majs + ' mis à jour, ' + t.adoptes + ' déjà justes, ' + t.retires + ' retirés.'
+          : faits ? '📲 Agenda : ' + faits + ' jour' + (faits > 1 ? 's' : '') + ' sur ' + jours.length + ' au propre. Rouvre la Batcave plus tard, elle fera le reste.'
+          : '📲 Ton agenda n’a pas bougé : ' + panneAgenda(panne) + '.', {duree: 12000});
+      }catch(e){}
+      return {bilan: t, arret: arret};
     });
   }
   try{ window.__bcJoursAReconstruire = joursAReconstruire; }catch(e){}
@@ -21017,12 +21042,21 @@
   /* auPropre (26 décembre) : la remise au propre relit en entier ce qu'elle croyait « déjà envoyé » (la fin, la consigne, le
      rappel) -- un rappel réglé sur la série un autre jour avait changé sans que le relevé le sache. L'envoi de tous les
      jours, lui, ne le relit pas : un rappel qu'il coupe à la main sur son téléphone reste coupé. */
+  /* 26 décembre : une lecture refusée par une panne passagère se retente UNE fois, après une courte pause. Jamais une
+     écriture : un refus ne prouve pas qu'elle n'est pas passée -- la lecture de l'ouverture suivante le dira. */
+  function lireJourAgenda(mcp, args){
+    var lire = function(){ return mcp.callTool('Google Calendar', 'list_events', args); };
+    return lire().catch(function(e){
+      if(!e || e.retryable !== true) throw e;
+      return new Promise(function(r){ setTimeout(r, e.retryAfterMs || 1500 + Math.random() * 2000); }).then(lire);
+    }).catch(function(e){ throw {code: (e && e.code) || 'erreur', message: (e && e.message) || '', lecture: true}; });
+  }
   function pousserRappelsJour(mcp, iso, auPropre){
     var releve = load(cleGcalJour(iso), null);
     if(!releve || typeof releve !== 'object' || Array.isArray(releve)) releve = {};
     var blocs = blocsARappeler(iso), nowMs = Date.now();
     var bilan = {crees:0, majs:0, adoptes:0, retires:0, deja:0, passes:0};
-    return mcp.callTool('Google Calendar', 'list_events', {calendarId: GCAL_CALENDRIER, startTime: iso + 'T00:00:00' + decalageMadrid(iso), endTime: iso + 'T23:59:59' + decalageMadrid(iso), timeZone:'Europe/Madrid', pageSize: 250})
+    return lireJourAgenda(mcp, {calendarId: GCAL_CALENDRIER, startTime: iso + 'T00:00:00' + decalageMadrid(iso), endTime: iso + 'T23:59:59' + decalageMadrid(iso), timeZone:'Europe/Madrid', pageSize: 250})
       .then(function(res){
         /* Un evenement Batcave deja present ce jour-la se reconnait a son TITRE : l'agenda
            porte deja le planning en evenements recurrents « 🦇 … », crees avant cette option.
@@ -21225,7 +21259,7 @@
     if(st) st.textContent = gcalEnCours ? 'envoi en cours…' : (actif && todayISO < PROGRAMME_DEBUT ? 'actif · premiers rappels le ' + fmtDate(PROGRAMME_DEBUT) : actif ? 'actif' + (gcalEcriture.dernier ? ' · dernier envoi ' + new Date(gcalEcriture.dernier).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '') : 'désactivé');
     if(det){
       var b = gcalEcriture.bilan;
-      det.textContent = gcalEcriture.erreur ? 'Dernier envoi en échec (' + gcalEcriture.erreur + ') — vérifie le connecteur Google Calendar dans Réglages → Connecteurs.'
+      det.textContent = gcalEcriture.erreur ? 'Dernier envoi en échec : ' + panneAgenda(gcalEcriture.erreur) + ' (' + gcalEcriture.erreur + ').'
         : (actif && b ? 'Dernier envoi : ' + b.crees + ' créé' + (b.crees > 1 ? 's' : '') + ' · ' + b.majs + ' mis à jour · ' + b.adoptes + ' déjà présent' + (b.adoptes > 1 ? 's' : '') + ' reconnu' + (b.adoptes > 1 ? 's' : '') + ' · ' + b.deja + ' inchangé' + (b.deja > 1 ? 's' : '') + ' · ' + b.retires + ' retiré' + (b.retires > 1 ? 's' : '') + (b.passes ? ' · ' + b.passes + ' déjà commencé' + (b.passes > 1 ? 's' : '') + ' (non envoyé' + (b.passes > 1 ? 's' : '') + ')' : '') + '.' : '');
     }
   }
