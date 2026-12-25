@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """PROGRAMME_EXAMENS (21 déc → 20 janv) pour batcave.html. Sortie : programme.js"""
-import json, datetime, sys
+import json, datetime, sys, copy
 NOMS = {'Anat': {'1.1':'Homeostasis I','1.2':'Homeostasis II','2.1':'Fisiología de la sangre','2.2':'Hemostasia y coagulación','2.3':'Grupos sanguíneos','3.1':'Histología y tejido epitelial','3.2':'Tejido conjuntivo','4':'Piel','5':'Introducción a la anatomía','6.1':'Sistema esquelético I','6.2':'Sistema esquelético II','6.3':'Tejido óseo y cartilaginoso','7':'Sistema muscular','8':'Tejido muscular','9.1':'Fisiología del músculo esquelético','9.2':'Músculo cardíaco y liso','10.1':'Sistema nervioso I','10.2':'Sistema nervioso II','11':'Tejido nervioso','12.1':'Potencial de acción','12.2':'Transmisión sináptica','13.1':'Sistema somatosensorial','13.2':'Sistema nervioso autónomo','14':'Mucosa oral','15':'Labios, lengua, paladar'},
  'Epi': {'1':'Salud y determinantes','2':'Demografía estática','3':'Demografía dinámica','4':'Sistemas de información sanitaria','5':'Introducción a la estadística','6':'Medidas de asociación y contraste de hipótesis','7':'Epidemiología descriptiva','8':'Casos y controles','9':'Morbilidad y mortalidad','10':'Cohortes','11':'Ensayos clínicos','12':'Inmunización','13':'Enfermedades transmisibles','14':'Transmisión intestinal','15':'VIH','16':'Hepatitis','17':'Tuberculosis y gripe','19':'Cáncer','20':'Diabetes y obesidad','21':'Cardiovasculares y neurodegenerativas'},
  'Bio': {'1':'Introducción','2':'Membrana plasmática','3':'Citoesqueleto','4':'Síntesis y degradación de proteínas','5':'Endomembranas','6':'Mitocondria','7':'Núcleo interfásico','8':'Mitosis','9':'Meiosis','10':'Genética humana','11':'Herencia mendeliana','12':'Transmisión mendeliana','13':'Polimorfismos'},
@@ -243,22 +243,31 @@ def phrase(m, t, p):
     return s if p == 'entier' else s[:-1] + " ; tu t'arrêtes où tu es à la fin du bloc."
 DUR = [90, 90, 90, 90, 90, 75, 90, 90]
 FAITS = {'auj': [], 'hier': []}   # cours d'Anat finis la veille, pour le bloc « QCM d'hier »
-def bloc(n, spec):
+SNAP = {}   # les files et les cours finis à l'entrée de chaque bloc de file : pour rendre à la file un bloc qui n'a pas été fait
+DEMI = {80: (40, 35), 75: (40, 30), 70: (35, 30), 60: (30, 25)}
+def methode_s(d):
+    return METHODE_S if d not in DEMI else METHODE_S.replace('45 min, 5 min debout, 40 min', '%d min, 5 min debout, %d min' % DEMI[d])
+def bloc(n, spec, dur=None):
+    """dur : la durée du bloc en minutes (dès le 26 décembre) ; sans elle, DUR (les journées de 07:30 à minuit)."""
     if spec is None: return None
     if spec == 'QCM_HIER':
         h = FAITS['hier']; assert h
+        court = dur is not None and 10 * len(h) > dur
         return ('B%d · Anat : QCM d\'hier (%s)' % (n, h[0] + (' → ' + h[-1] if len(h) > 1 else '')),
                 "Les cours d'hier, à froid, sans relire avant : page QCM, une série de 10 par cours (%s). Objectif 8/10 ; "
                 "chaque erreur sur ta feuille, en rouge, avec la bonne réponse. Un cours d'hier pas fini ? Saute-le : "
-                "sa série viendra avec lui." % ', '.join(h))
+                "sa série viendra avec lui." % ', '.join(h)
+                + (" Tu t'arrêtes à la fin du bloc : les séries qui restent passent à demain." if court else ""))
     if isinstance(spec, tuple): return ('B%d · %s' % (n, spec[0]), spec[1])
     if isinstance(spec, str): return B(n, spec)
-    segs, libre = remplir(spec, DUR[n - 1])
+    SNAP[n] = (copy.deepcopy(FILES), list(FAITS['auj']))
+    d = dur or DUR[n - 1]
+    segs, libre = remplir(spec, d)
     assert segs, ('file vide', spec, n)
     FAITS['auj'] += [t for m, t, p in segs if m == 'Anat' and p in ('entier', 'fin')]
     c = ' Puis '.join(phrase(*s) for s in segs)
     if libre >= 15: c += ' Fini en avance ? ' + FINI[segs[-1][0]][0].upper() + FINI[segs[-1][0]][1:]
-    return ('B%d · %s' % (n, etiquette(segs)), c + ' ' + METHODE_S)
+    return ('B%d · %s' % (n, etiquette(segs)), c + ' ' + (METHODE_S if dur is None else methode_s(d)))
 LEVER_S = "Debout tout de suite, même après une courte nuit. Prière, puis toutes les lumières allumées."
 ANKI_M = "Les cartes dues d'abord, toutes (les rouges, puis les révisions). Puis des nouvelles jusqu'à 08:00."
 ANKI_A = "Les cartes dues, puis des nouvelles jusqu'à 17:45."
@@ -312,85 +321,286 @@ P3 = ('Anat : détails relous 1.2, 4, 2.2, 1.1', "Les détails relous qui resten
       "du 3.1 et du 3.2. Même méthode. À 13:00, tes cours d'avant sont au propre : place aux nouveaux.")
 jour('2026-12-24', sprint([P1, P2, P3, A, A, A, A, A], anki="Les 17 cartes rouges d'abord, puis les révisions dues. Puis des nouvelles jusqu'à 08:00."))
 jour('2026-12-25', sprint(['QCM_HIER'] + [A] * 7))
-jour('2026-12-26', sprint(['QCM_HIER', A, A, 'Anat : marge du sprint', 'Anat : examen blanc 6.1 → 13.2', None, 'Anat : correction',
-                           'Anat : tableaux'], apres='salle'))
-jour('2026-12-27', sprint(['Anat : QCM 11 → 13.2', E, E, E, E, Bi, Bi, Bi], dim=True))
-jour('2026-12-28', sprint(['Anat : QCM 1.1 → 2.3', E, E, E, E, None, Bi, Bi], apres='salle'))
-jour('2026-12-29', sprint(['Anat : QCM 3.1 → 5', E, E, E, E + Bi, None, Bi, Bi], apres='courses'))
-jour('2026-12-30', sprint(['Anat : QCM 6.1 → 8', Bi, Bi, Bi, Bi + D, None, D, D], apres='salle'))
-jour('2026-12-31', sprint(['Anat : QCM 9.1 → 10.2', D, D, D, D + N, N, N, N]))
-jour('2027-01-01', sprint(['Anat : examen blanc', 'Anat : correction', N, N, N, N,
-                           'Epi : page blanche 1 → 7', 'Marge : finir les cours']))
-jour('2027-01-02', sprint(['Anat : tes erreurs', 'Anat : QCM 1.1 → 2.3', 'Anat : QCM 3.1 → 5', 'Epi : page blanche 8 → 14',
-                           'Anat : questions écrites', None, 'Bio : page blanche 1 → 5', 'Anat : QCM 6.1 → 8'], apres='salle'))
-jour('2027-01-03', sprint(['Anat : examen blanc', 'Anat : correction', 'Anat : QCM 9.1 → 10.2', 'Anat : QCM 11 → 13.2', 'Epi : page blanche 15 → 21',
-                           'Anat : images', 'Bio : page blanche 6 → 9', 'Anat : tableaux'], dim=True))
-jour('2027-01-04', sprint(['Anat : examen blanc', 'Anat : correction', 'Anat : tes erreurs', 'Anat : questions écrites', 'Epi : calculs',
-                           None, 'Bio : page blanche 10 → 13', 'Anat : QCM 1.1 → 2.3'], apres='salle'))
-jour('2027-01-05', sprint(['Anat : examen blanc complet', 'Anat : correction', 'Anat : images', 'Anat : QCM 3.1 → 5', 'Bio : génétique',
-                           None, 'Epi : formules', 'Anat : tes erreurs'], apres='courses'))
-jour('2027-01-06', sprint(['Anat : tes erreurs', 'Anat : 30 QCM chrono', 'Anat : images', 'Anat : questions écrites', 'Anat : tableaux',
-                           'Anat : QCM 6.1 → 8', 'Anat : dernier tour', None], soir='23:00'))
-for m, q in FILES.items(): assert not q['q'], ('pas fini', m, q['q'])
+# Le B8 du 25 (21:45 : Anat 12.2 et le début du 13.1) n'a pas été fait : couché à 22 h. Sa part de la file revient au 26,
+# en premier (« en reprenant ses blocs dans l'ordre, le bloc de 21:45 de ce soir en premier », dit à 20:52).
+FILES['Anat']['q'] = SNAP[8][0]['Anat']['q']; FAITS['auj'] = SNAP[8][1]
 
-def matin_examen_aprem(m, fin_ex, b1):
-    return [['07:30', 'Lever, prière, lumière', C['Lever, prière, lumière']], ['07:40', 'Douche + préparation'], ['08:00', 'Petit-déjeuner + Coran (1 page)'],
-            ['08:30', 'Anki matinal', "Tes révisions Anki du jour, sans forcer."], ['09:15'] + list(B(1, b1)), ['10:45', 'Pause', C['Pause']],
-            ['11:00', 'Préparer · Examen · ' + EXAM[m], "Sac : carte d'étudiant, pièce d'identité, 2 stylos, de l'eau. Rien de nouveau à lire."],
-            ['11:30', 'Déjeuner'], ['12:00', 'Temps libre', "Tout est prêt. Calme, pas de révision."],
-            ['12:45', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance."],
-            ['13:30', 'Examen · ' + EXAM[m], "Lis tout le sujet d'abord. −1/3 par erreur : si tu peux éliminer au moins une réponse, réponds ; sinon laisse vide."],
-            [fin_ex, 'Trajet retour']]
-def matin_examen_830(m):
-    return [['06:30', 'Lever, prière, lumière', C['Lever, prière, lumière']], ['06:40', 'Douche + préparation'], ['07:00', 'Petit-déjeuner + Coran (1 page)'],
-            ['07:25', 'Préparer · Examen · ' + EXAM[m], "Sac : carte d'étudiant, pièce d'identité, 2 stylos, de l'eau. Rien de nouveau à lire."],
-            ['07:50', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance."],
-            ['08:30', 'Examen · ' + EXAM[m], "Lis tout le sujet d'abord. −1/3 par erreur : si tu peux éliminer au moins une réponse, réponds ; sinon laisse vide."],
-            ['10:30', 'Trajet retour']]
-def soir_std():
-    a2 = []; soiree(lambda h, l, c=None: a2.append([h, l] + ([c] if c else [])), '23:30'); return a2
+# ── Dès le samedi 26 : lever 05:30, séance à 7 h, au lit à 22:00 ─────────────────────────────────────────────────────────────
+# 25 décembre, vers 20:15 : « je me concentre sur l'école à 100 % et la salle, je veux être en forme, je dors à 22h30 et je
+# me lève à 5h30 » ; à 20:45 : « je vais dormir à 22 h ajd et demain matin faire mon sport très tôt. ensuite révisions à
+# fond » ; vers 22:30 : « Mets le programme peau avec le rétinol » ; vers 23:10 : « les plus importants des objectifs sont
+# ma peau, mon corps et mes études ».
+# La journée (programme-annee.html, « Ta journée ») : 05:30 lever et shake · 05:45 Anki · 06:35 Coran et prière de l'aube ·
+# 06:50 départ pour la séance (lundi et jeudi SALLE, mercredi et samedi PARC, dimanche JAMBES + COU) · 08:20 douche (la
+# Batcave y écrit le Skinoren) · 7 blocs : 08:40, 10:20, 12:00, 14:20, 16:10 (90 min), 18:05 (70 min), 20:00 (60 min) ·
+# 13:30 déjeuner, 14:00 marche · 15:50 shake · 19:15 dîner · 21:00 Anki du soir · 21:10 peau et étirements (rétinol) ·
+# 21:30 écrans éteints · 22:00 au lit.
+# Mardi et vendredi, et la veille d'un examen : pas de séance ; la douche au lever et un bloc de plus, de 06:50 à 08:20
+# (8 blocs). Le vendredi, Jumu'ah revient dans la grille, comme dans sa semaine normale (13:15 le trajet, 13:30 la
+# prière, 14:30 le déjeuner) : le bloc de midi finit à 13:15, celui de l'après-midi va de 14:50 à 15:50.
+# Jour d'examen : rien avant ; après, s'il en a envie. Du 4 au 20 janvier, c'est la semaine plancher de sa page : une
+# salle et un parc (lundi 4 et samedi 9, jeudi 14 et samedi 16).
+# Les courses : samedi 26 à la pause de midi (4 jours), puis le mardi à 18:05, à la place du bloc. La cuisine : dimanche
+# au déjeuner (4 boîtes), mercredi au dîner (3 boîtes). Plus de collation d'entraînement, de collation du soir, ni de
+# salle à 17:45.
+# Ce que la journée plus courte coûte (9 h 40 de blocs les jours de séance ; sans séance, 10 h le mardi des courses,
+# 10 h 25 le vendredi, 10 h 10 la veille d'un examen ; contre 11 h 45 ; l'Anki, 50 à 60 min par jour au lieu de 85) :
+# aucun cours. Tout est vu le samedi 2 janvier à 15:50, avec un bloc de marge derrière (avant : le 1er à 19:15). Du
+# 26 décembre au 6 janvier, 7 065 min de blocs au lieu de 7 845, et sept blocs de révision en moins : les tableaux du 26,
+# un 3e passage des QCM 1.1 → 2.3, 3.1 → 5 et 6.1 → 8 (chaque groupe de cours garde ses deux passages), une séance
+# d'images sur trois, un « tes erreurs » sur quatre, les formules d'Epi du 5 (elles reviennent le 10). Du 7 au
+# 20 janvier, 6 530 min au lieu de 6 945 : la 3e page blanche d'Epi 15 → 21 et un examen blanc d'Antro sur cinq sortent ;
+# les matins d'examen de 13:30 gagnent un 2e bloc, à la lecture.
+LEVER_5 = ("Debout tout de suite, même après une courte nuit : ton lever ne bouge pas. Toutes les lumières allumées, les toilettes, "
+           "la balance, les dents, un grand verre d'eau. Puis ton shake : 400 ml de boisson d'avoine au calcium, 150 g de skyr, 80 g de flocons "
+           "d'avoine, 1 banane, 30 g d'amandes.")
+LEVER_SEANCE = LEVER_5 + " S'il te pèse pendant la séance : la moitié maintenant, le reste en rentrant."
+LEVER_REPOS = LEVER_5 + " Pas de séance aujourd'hui : la douche juste après."
+LEVER_EXAMEN = LEVER_5 + " Le shake en entier : pas de séance avant l'examen."
+LEVER_26 = LEVER_SEANCE + " Il te manque des ingrédients ? Fais avec ce que tu as : les courses sont à 13:50."
+ANKI_5 = "Les cartes dues d'abord, toutes (les rouges, puis les révisions). Puis des nouvelles jusqu'à 06:35."
+CORAN_SEANCE = "Ta page de Coran, puis la prière de l'aube dès qu'elle entre. Ton sac est prêt depuis hier soir : de l'eau, ta serviette, ton carnet."
+CORAN_REPOS = "Ta page de Coran, puis la prière de l'aube dès qu'elle entre."
+def seance_salle(iso):
+    jeudi_cou = datetime.date.fromisoformat(iso).weekday() == 3 and iso >= '2027-01-10'   # « le jeudi, dès la 3e semaine »
+    return ('💪 Salle', "Pars maintenant : la salle ouvre à 07:00. Échauffement 5 min, puis 55 min, en t'arrêtant 1 ou 2 répétitions avant l'échec : "
+            "élévations latérales aux haltères 5 × 12–20 ; développé haltères assis 3 × 6–12 ; tirage vertical à la poulie 3 × 8–12 ; "
+            "oiseau à la machine ou face pull 3 × 12–20 ; curl 3 × 8–12 ; extension triceps à la poulie, au-dessus de la tête, 3 × 10–15."
+            + (" Pour finir, le cou, sans poids : 2 séries de flexion et 2 d'extension, 12 à 15 répétitions, sans à-coups." if jeudi_cou else "")
+            + " Tes répétitions dans ton carnet. Retour pour 08:20.")
+def seance_parc(iso):
+    return ('🤸 Parc', "Pars maintenant. Échauffement 5 min (10 s'il fait froid), puis 45 min : tractions 4 × 5–10 en alternance avec les dips "
+            "4 × 6–12, 90 s entre les deux ; rowing australien 3 × 8–15 en alternance avec les pompes pieds surélevés 3 × 8–15 ; "
+            "relevés de genoux, suspendu, 3 × 8–15. Il fait nuit jusque vers 07:45 : parc pas éclairé ? Reste sur tes cartes et pars "
+            "à 07:30 ; le B1 commence à ton retour et finit à 10:10 quand même. Pluie : la salle. Tes répétitions dans ton carnet. "
+            "Retour pour 08:20.")
+def seance_jambes(iso):
+    return ('🦵 Jambes + cou', "Pars maintenant : c'est à la salle, elle ouvre à 07:00. Échauffement 5 min, puis 55 min : presse à cuisses 3 × 8–12 ; "
+            "mollets à la presse 3 × 10–15, 2 s de pause en bas ; leg curl assis 3 × 10–15 ; extension lombaire au banc incliné "
+            "2 × 10–15 ; cou, flexion puis extension, sans poids, 2 séries de 12 à 15 chacune, loin de l'échec, sans à-coups ; shrugs "
+            "aux haltères 3 × 10–15 ; entre les séries de shrugs, pointes relevées dos au mur 3 × 15–20. Tu arrêtes le cou tout de "
+            "suite si : fourmillements dans un bras ou une main, vertige, mal de tête, douleur vive. En retard sur tes cours ? C'est la séance "
+            "qui saute en premier : tu restes, douche, et le B1 commence dès 07:10. Retour pour 08:20.")
+SEANCES = {'salle': seance_salle, 'parc': seance_parc, 'jambes': seance_jambes}
+JOUR_SEANCE = {0: 'salle', 2: 'parc', 3: 'salle', 5: 'parc', 6: 'jambes'}   # weekday() : lundi = 0
+PAUSE_10 = "10 min debout : de l'eau, de l'air, ton squat profond 30 s."
+PAUSE_20 = "20 min loin des écrans : debout, de l'eau, de l'air, ton squat profond 30 s."
+PAUSE_SOLEIL = ("25 min loin des écrans : debout, de l'eau, de l'air. La prière du coucher du soleil dès qu'elle entre ; si elle n'est pas "
+                "entrée à 18:05, tu la fais au début du bloc suivant.")
+SALADE = "1 tomate et ¼ de concombre coupés au moment, 10 ml d'huile d'olive (deux cuillères à café), sel iodé"
+DEJ_5 = "Prière de midi, puis ta boîte, réchauffée jusqu'à ce que ça fume : 100 g de pâtes et 100 g de poulet (poids crus). Avec : " + SALADE + "."
+DEJ_VENDREDI = ("En rentrant, ta boîte, réchauffée jusqu'à ce que ça fume : 100 g de pâtes et 100 g de poulet (poids crus). Avec : " + SALADE
+                + ". 20 min : le bloc reprend à 14:50.")
+DEJ_DIMANCHE = ("Prière de midi, puis la cuisine de la semaine : 400 g de poulet et 400 g de pâtes, quatre boîtes (aujourd'hui, lundi et mardi "
+                "au frigo, mercredi au congélateur). Tu manges la première, avec : " + SALADE + ". Les boîtes au frigo dans l'heure.")
+DEJ_26 = ("Prière de midi, puis ton assiette avec ce que tu as chez toi : des pâtes (100 g crus), du poulet, du thon ou 3 œufs, une tomate, "
+          "10 ml d'huile d'olive. 20 min, puis les courses.")
+MARCHE_5 = "10 min dehors, au soleil, sans écouteurs si tu peux. Retour au bureau pour 14:20."
+SHAKE_2 = ("Prière de l'après-midi dès qu'elle entre, puis ton 2e shake, le même que ce matin : 400 ml de boisson d'avoine au calcium, "
+           "150 g de skyr, 80 g de flocons d'avoine, 1 banane, 30 g d'amandes.")
+PANIER = " Ni bonbons ni sodas dans le panier : ce qui n'est pas chez toi, tu ne le manges pas."
+COURSES_26 = ("Pour 4 jours, jusqu'à mardi soir. Regarde d'abord ce que tu as déjà. 3 L de boisson d'avoine au calcium, 7 skyr nature, "
+              "1 kg de flocons d'avoine, 7 bananes, 250 g d'amandes nature, 500 g de pâtes, du riz, 400 g de poulet (la cuisine de "
+              "demain), 6 œufs, 1 boîte de sardines ou de maquereau, 2 petites boîtes de thon au naturel, 8 tomates, 2 concombres, "
+              "4 oranges ; huile d'olive, sel iodé, créatine s'il en manque." + PANIER + " Retour pour 14:30.")
+COURSES_SEMAINE = ("Les courses de la semaine : ta liste à cocher est dans « Programme de l'année ». Regarde d'abord ce que tu as déjà. "
+                   "6 L de boisson d'avoine au calcium, 14 skyr nature, 1,2 kg de flocons d'avoine, 14 bananes, 420 g d'amandes nature, "
+                   "700 g de pâtes, 700 g de riz, 700 g de poulet, 9 œufs, 3 boîtes de sardines ou de maquereau, 2 petites boîtes de thon "
+                   "au naturel, 14 tomates, 4 concombres, 3 ou 4 carottes, 7 oranges ; huile d'olive, sel iodé, créatine s'il en manque."
+                   + PANIER + " Au retour : 400 g de poulet au congélateur pour dimanche, 300 g au frigo pour la cuisine de demain soir. "
+                   "Retour pour 19:15.")
+COURSES_DEPART = ("Petites courses, seulement de quoi tenir jusqu'à ton départ de vendredi : 2 L de boisson d'avoine au calcium, 5 skyr, "
+                  "5 bananes, 200 g de poulet, 3 œufs, 1 boîte de sardines ou de maquereau, 5 tomates, 1 concombre, 2 oranges. Le reste, "
+                  "regarde ce que tu as déjà." + PANIER + " Retour pour 19:15.")
+PROTEINE_SOIR = {0: "1 boîte de sardines ou de maquereau", 1: "3 œufs", 2: "1 boîte de sardines ou de maquereau", 3: "3 œufs",
+                 4: "1 boîte de sardines ou de maquereau", 5: "2 petites boîtes de thon au naturel", 6: "3 œufs"}
+def diner(iso):
+    dow = datetime.date.fromisoformat(iso).weekday()
+    c = ("La prière de la nuit dès qu'elle entre. Riz 100 g (cru) au rice cooker, %s, 1 tomate et ¼ de concombre, 10 ml d'huile "
+         "d'olive, sel iodé. Puis 1 orange et la créatine, 5 g." % PROTEINE_SOIR[dow])
+    if iso == '2027-01-20':
+        c += (" Pendant que le riz cuit, la dernière cuisine avant ton départ de vendredi : 200 g de poulet et 200 g de pâtes, deux "
+              "boîtes (jeudi, et vendredi si tu manges avant de partir).")
+    elif dow == 2:
+        c += (" Pendant que le riz cuit, la cuisine du mercredi : 300 g de poulet et 300 g de pâtes, trois boîtes (jeudi et vendredi "
+              "au frigo, samedi au congélateur).")
+    if dow in (1, 4): c += " La boîte de demain midi passe du congélateur au frigo."
+    if dow == 5 and iso >= '2027-01-02': c += " Le poulet de demain passe du congélateur au frigo."
+    return c
+ANKI_SOIR = "Les cartes encore dues, 10 min au plus. Puis deux lignes sur ta feuille : où tu en es dans chaque matière, ce qui passe à demain."
+ANKI_VEILLE = "Les cartes dues seulement, 10 min au plus."
+PEAU = ("Visage au nettoyant, dos rincé à l'eau tiède (3 min), séché en tamponnant. Tes étirements pendant que la peau sèche : "
+        "10 positions, 1 min chacune, de debout à allongé (cou, pectoraux à la porte, mollets au mur, squat profond, fente basse, "
+        "posture de l'enfant, papillon, le 4 allongé, jambe tendue vers le plafond, torsion allongée). Puis le rétinol sur peau "
+        "sèche : un petit pois pour tout le visage, une couche fine sur le dos, pas au coin des yeux, des narines ni des lèvres ; "
+        "les mains lavées après. Les deux premières semaines : un soir sur deux ; ensuite tous les soirs, si ta peau le supporte. "
+        "Ça brûle ou ça pèle : un soir sur trois. Ça gonfle : tu arrêtes tout et tu fais examiner. Hydratant si ça tire.")
+ECRAN_5 = "Écrans éteints, téléphone qui charge hors de la chambre. Ton sac et tes habits de demain prêts. Lumière douce."
+INSOMNIE = "Pas endormi au bout de 20 min : lève-toi, lumière faible, une fiche sur papier, et reviens quand tes yeux se ferment."
+def coucher(veille=None, dernier=False):
+    if dernier: return "Au lit. Les examens sont finis : dors."
+    if veille == '08:30': return "Au lit. Demain, l'examen à 08:30 : lever à 05:30 comme d'habitude, départ à 07:50. " + INSOMNIE
+    if veille == '13:30': return "Au lit. Demain, l'examen à 13:30 : lever à 05:30 comme d'habitude. " + INSOMNIE
+    return "Au lit, 22:30 dernier délai. " + INSOMNIE + " Demain, lever à 05:30."
+LIBRE_VEILLE = "Détente, pas de révision : demain c'est l'examen."
+def soiree_5(a, iso, b7=None, veille=None, dernier=False):
+    """Du dîner au coucher. b7 : le bloc de 20:00, ou None (soirée libre : veille d'examen, ou examens finis)."""
+    a('19:15', 'Dîner', diner(iso))
+    if b7: a('20:00', *b7)
+    else: a('20:00', 'Temps libre', "Repos." if dernier else LIBRE_VEILLE)
+    if not dernier: a('21:00', 'Anki du soir + bilan', ANKI_VEILLE if (veille or not b7) else ANKI_SOIR)
+    a('21:10', 'Peau + étirements', PEAU); a('21:30', 'Écran off', ECRAN_5); a('21:45', 'Brossage de dents')
+    a('22:00', 'Coucher', coucher(veille, dernier))
+def journee(iso, specs, courses=None, veille=None, anki=None, lever=None, seance='auto'):
+    """Journée de 05:30 à 22:00. La séance vient du jour de la semaine (JOUR_SEANCE), sauf la veille d'un examen (veille :
+    l'heure de l'examen du lendemain). Avec séance : 7 blocs dès 08:40 ; sans : 8 blocs dès 06:50. specs : une liste de
+    matières (la file), une clé de R, (label, consigne), 'QCM_HIER' ou None. courses : 'midi' (le 26, 13:50 → 14:30) ou
+    'soir' (le mardi, à la place du bloc de 18:05)."""
+    FAITS['hier'], FAITS['auj'] = FAITS['auj'], []
+    dow = datetime.date.fromisoformat(iso).weekday()
+    if seance == 'auto': seance = None if veille else JOUR_SEANCE.get(dow)
+    cr = [('08:40', 90), ('10:20', 90), ('12:00', 90), ('14:20', 90), ('16:10', 90), ('18:05', 70), ('20:00', 60)]
+    if not seance: cr = [('06:50', 90)] + cr
+    if courses == 'midi': cr[-4] = ('14:30', 80)
+    if dow == 4: assert not seance and courses is None, iso; cr[-5] = ('12:00', 75); cr[-4] = ('14:50', 60)   # Jumu'ah
+    assert len(specs) == len(cr), (iso, len(specs), len(cr))
+    if courses == 'soir': assert specs[-2] is None, iso
+    if veille: assert specs[-1] is None, iso
+    bl = [bloc(i + 1, s, cr[i][1]) for i, s in enumerate(specs)]
+    g = []
+    def a(h, l, c=None): g.append([h, l] + ([c] if c else []))
+    a('05:30', 'Lever, lumière, shake', lever or (LEVER_SEANCE if seance else LEVER_REPOS))
+    if seance:
+        a('05:45', 'Anki matinal', anki or ANKI_5); a('06:35', 'Prière + Coran (1 page)', CORAN_SEANCE)
+        a('06:50', *SEANCES[seance](iso)); a('08:20', 'Douche + préparation')
+    else:
+        a('05:40', 'Douche + préparation'); a('05:55', 'Anki matinal', anki or ANKI_5)
+        a('06:35', 'Prière + Coran (1 page)', CORAN_REPOS); a('08:20', 'Pause', PAUSE_20)
+    for (h, _), b in zip(cr[:-1], bl[:-1]):
+        if b: a(h, *b)
+    a('10:10', 'Pause', PAUSE_10); a('11:50', 'Pause', PAUSE_10)
+    if courses == 'midi': a('13:30', 'Déjeuner', DEJ_26); a('13:50', '🛒 Courses', COURSES_26)
+    elif dow == 6: a('13:30', 'Déjeuner', DEJ_DIMANCHE)
+    elif dow == 4: a('13:15', 'Trajet mosquée'); a('13:30', "Jumu'ah (khutba + prière ~14h)"); a('14:30', 'Déjeuner', DEJ_VENDREDI)
+    else: a('13:30', 'Déjeuner', DEJ_5); a('14:00', '🚶 Marche au soleil', MARCHE_5)
+    a('15:50', 'Shake', SHAKE_2); a('17:40', 'Pause', PAUSE_SOLEIL)
+    if courses == 'soir': a('18:05', '🛒 Courses', COURSES_DEPART if iso == '2027-01-19' else COURSES_SEMAINE)
+    soiree_5(a, iso, bl[-1], veille)
+    return g
+PREPARER = ("Sac : carte d'étudiant, pièce d'identité, 2 stylos, de l'eau, une banane. Puis une seule lecture de ta feuille d'erreurs. "
+            "Rien de nouveau.")
+PREPARER_APREM = "Sac : carte d'étudiant, pièce d'identité, 2 stylos, de l'eau. Rien de nouveau à lire."
+RETOUR = "En rentrant : ce qui est tombé, en deux lignes dans tes notes. Puis un appel ou un message à ta famille."
+SUJET = "Lis tout le sujet d'abord. −1/3 par erreur : si tu peux éliminer au moins une réponse, réponds ; sinon laisse vide."
+def matin_examen(a, m):
+    a('05:30', 'Lever, lumière, shake', LEVER_EXAMEN)
+    a('05:45', 'Anki matinal', "Tes cartes dues, %s d'abord, sans forcer. Rien de nouveau." % m)
+    a('06:35', 'Prière + Coran (1 page)', CORAN_REPOS); a('06:50', 'Douche + préparation')
+def examen_matin(iso, m, specs, veille=None, dernier=False):
+    """Examen à 08:30. specs : les blocs de 14:20, 16:10, 18:05 et 20:00 (B4 à B7), ou rien après le dernier examen."""
+    FAITS['hier'], FAITS['auj'] = FAITS['auj'], []
+    dow = datetime.date.fromisoformat(iso).weekday()
+    g = []
+    def a(h, l, c=None): g.append([h, l] + ([c] if c else []))
+    matin_examen(a, m)
+    a('07:10', 'Préparer · Examen · ' + EXAM[m], PREPARER)
+    a('07:50', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance.")
+    a('08:30', 'Examen · ' + EXAM[m], SUJET); a('10:30', 'Trajet retour', RETOUR)
+    if dernier:
+        a('11:00', 'Temps libre', "Fini ! Tous les examens sont faits. Repos. Ta séance si tu en as envie.")
+        a('13:30', 'Déjeuner', DEJ_5); a('14:00', 'Temps libre', "Repos.")
+        a('15:50', 'Shake', SHAKE_2); a('16:10', 'Temps libre', "Repos.")
+        soiree_5(a, iso, None, None, dernier=True)
+        return g
+    a('11:00', 'Temps libre', "C'est fait. Souffle, sans révision. Ta séance si tu en as envie : retour pour 13:30.")
+    assert dow != 4, iso
+    a('13:30', 'Déjeuner', DEJ_5); a('14:00', '🚶 Marche au soleil', MARCHE_5)
+    durs = [90, 90, 70, 60]; bl = [bloc(i + 4, s, durs[i]) for i, s in enumerate(specs)]
+    a('14:20', *bl[0]); a('15:50', 'Shake', SHAKE_2); a('16:10', *bl[1]); a('17:40', 'Pause', PAUSE_SOLEIL); a('18:05', *bl[2])
+    soiree_5(a, iso, bl[3], veille)
+    return g
+def examen_aprem(iso, m, fin_ex, b1, b2, b6, b7):
+    """Examen à 13:30. Deux blocs légers le matin (07:10 et 09:00), puis ceux de 18:05 et de 20:00."""
+    FAITS['hier'], FAITS['auj'] = FAITS['auj'], []
+    g = []
+    def a(h, l, c=None): g.append([h, l] + ([c] if c else []))
+    def plus(h, mn): t = int(h[:2]) * 60 + int(h[3:]) + mn; return '%02d:%02d' % (t // 60, t % 60)
+    matin_examen(a, m)
+    a('07:10', *bloc(1, b1, 90)); a('08:40', 'Pause', PAUSE_20); a('09:00', *bloc(2, b2, 90))
+    a('10:30', '🚶 Marche au soleil', "30 min dehors, sans téléphone si tu peux. Tu sais ce que tu sais.")
+    a('11:00', 'Préparer · Examen · ' + EXAM[m], PREPARER_APREM)
+    a('11:30', 'Déjeuner', "Ta boîte, réchauffée jusqu'à ce que ça fume : 100 g de pâtes et 100 g de poulet (poids crus). Avec : " + SALADE + ".")
+    a('12:00', 'Temps libre', "Tout est prêt. Calme, pas de révision.")
+    a('12:45', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance. La prière de midi entre juste après ton arrivée : "
+      "fais-la avant d'entrer, si tu peux.")
+    a('13:30', 'Examen · ' + EXAM[m], SUJET); a(fin_ex, 'Trajet retour', RETOUR)
+    a(plus(fin_ex, 30), 'Shake', "La prière de midi d'abord, si tu n'as pas pu avant l'examen ; celle de l'après-midi dès qu'elle entre. "
+      "Puis ton 2e shake, le même que ce matin.")
+    a(plus(fin_ex, 50), 'Temps libre', "C'est fait. Repos, sans révision. Ta séance si tu en as envie : retour pour 17:40.")
+    a('17:40', 'Pause', PAUSE_SOLEIL); a('18:05', *bloc(6, b6, 70))
+    soiree_5(a, iso, bloc(7, b7, 60))
+    return g
 
-
+for k in ('Epi : formules', 'Antro : dernier tour', 'Doc : dernier tour'): R[k] = R[k].replace(' Coucher 22:30.', '')
 R['Doc : tes erreurs'] = "Ta feuille d'erreurs : refais chaque question ratée sans regarder."
+R.update({
+ 'Anat : tableaux, à la lecture': "« Anat en tableaux » : tes pièges, puis les tableaux des cours où tu hésites encore. Tu lis, tu caches, tu redis. Rien de nouveau, pas de chrono, pas de QCM.",
+ 'Bio : génétique, à la lecture': "Tes problèmes de génétique déjà faits : relis un exemple de chaque type (arbre, croisement, probabilité). Rien de nouveau, pas de chrono.",
+})
 AE, AB = "Les cartes dues, toutes, Epi d'abord.", "Les cartes dues, toutes, Bio d'abord."
 DA, AN = "Les cartes dues, toutes, Doc et Antro d'abord.", "Les cartes dues, toutes, Antro d'abord."
-def apres_830(anki):
-    return [['11:00', 'Anki matinal', anki], ['11:45', 'Temps libre', "C'est fait. Souffle."],
-            ['13:00', '🚶 Marche au soleil', C['🚶 Marche au soleil']], ['13:30', 'Déjeuner']]
-def apres_aprem(m, fin_ex, b1, apres, b6, b7, b8):
-    g = matin_examen_aprem(m, fin_ex, b1) + [[('%02d:%s' % (int(fin_ex[:2]) + (1 if fin_ex[3:] == '30' else 0), '00' if fin_ex[3:] == '30' else '30')),
-                                               'Temps libre', "C'est fait. Repos, sans révision."],
-                                              ['16:45', 'Collation entraînement', C['Collation entraînement']]]
-    soiree_s(lambda h, l, c=None: g.append([h, l] + ([c] if c else [])), [None] * 5 + [bloc(6, b6), bloc(7, b7), bloc(8, b8)], apres, 'minuit')
-    return g
+J = lambda iso, *x, **k: jour(iso, journee(iso, *x, **k))
+# samedi 26 (PARC) : le bloc de 21:45 d'hier d'abord, la fin de l'Anat, la marge, l'examen blanc et sa correction ; les QCM
+# d'hier le soir. Les tableaux du 26 sortent.
+MARGE_26 = ('Anat : marge du sprint', R['Anat : marge du sprint'] + " Les courses ont débordé ? Le bloc commence à ton retour et finit à 15:50 quand même.")
+J('2026-12-26', [A, A, A, MARGE_26, 'Anat : examen blanc 6.1 → 13.2', 'Anat : correction', 'QCM_HIER'], courses='midi', lever=LEVER_26)
+J('2026-12-27', ['Anat : QCM 11 → 13.2', E, E, E, E, Bi, Bi])
+J('2026-12-28', ['Anat : QCM 1.1 → 2.3', E, E, E, E, Bi, Bi])
+J('2026-12-29', ['Anat : QCM 3.1 → 5', E, E, E, E + Bi, Bi, None, Bi], courses='soir')
+J('2026-12-30', ['Anat : QCM 6.1 → 8', Bi, Bi, Bi, Bi, Bi, Bi + D])
+J('2026-12-31', ['Anat : QCM 9.1 → 10.2', D, D, D, D, D, D + N])
+J('2027-01-01', ['Anat : examen blanc', 'Anat : correction', D, D + N, N, N, N, N])
+J('2027-01-02', ['Anat : tes erreurs', N, N, N, 'Marge : finir les cours', 'Epi : page blanche 1 → 7', 'Bio : page blanche 1 → 5'])
+for m, q in FILES.items(): assert not q['q'], ('pas fini', m, q['q'])
+J('2027-01-03', ['Anat : examen blanc', 'Anat : correction', 'Anat : QCM 3.1 → 5', 'Anat : QCM 6.1 → 8', 'Anat : questions écrites',
+                 'Epi : page blanche 8 → 14', 'Bio : page blanche 6 → 9'])
+J('2027-01-04', ['Anat : examen blanc', 'Anat : correction', 'Anat : QCM 9.1 → 10.2', 'Anat : QCM 11 → 13.2', 'Anat : images',
+                 'Epi : page blanche 15 → 21', 'Bio : page blanche 10 → 13'])
+J('2027-01-05', ['Anat : tes erreurs', 'Anat : examen blanc complet', 'Anat : correction', 'Anat : tableaux', 'Anat : questions écrites',
+                 'Epi : calculs', None, 'Bio : génétique'], courses='soir')
+# mercredi 6, veille de l'Anat : pas de parc, la journée entière, soirée libre dès 20:00
+J('2027-01-06', ['Anat : tes erreurs', 'Anat : 30 QCM chrono', 'Anat : images', 'Anat : questions écrites', 'Anat : tableaux',
+                 'Anat : QCM 1.1 → 2.3', 'Anat : dernier tour', None], veille='13:30')
 # jeudi 7 : Anat à 13:30 ; le soir, l'Epi revient (page blanche)
-jour('2027-01-07', apres_aprem('Anat', '15:00', 'Anat : dernier tour', None, 'Epi : page blanche 1 → 7', 'Epi : page blanche 8 → 14', 'Epi : page blanche 15 → 21'))
-jour('2027-01-08', sprint(['Epi : QCM 1 → 10', 'Epi : QCM 11 → 21', 'Epi : calculs', 'Epi : page blanche 15 → 21', 'Bio : page blanche 1 → 5',
-                           None, 'Epi : examen blanc', 'Epi : correction + erreurs'], apres='salle', anki=AE))
-jour('2027-01-09', sprint(['Epi : examen blanc', 'Epi : correction + erreurs', 'Epi : calculs', 'Epi : page blanche 1 → 7', 'Bio : page blanche 6 → 9',
-                           None, 'Epi : page blanche 8 → 14', 'Epi : tes erreurs'], apres='salle', anki=AE))
-jour('2027-01-10', sprint(['Epi : examen blanc complet', 'Epi : correction', 'Epi : calculs', 'Epi : tes erreurs', 'Bio : page blanche 10 → 13',
-                           'Bio : génétique', 'Epi : formules', None], dim=True, soir='22:30', anki=AE))
-jour('2027-01-11', sprint([None, None, None, 'Bio : QCM 1 → 7', 'Bio : QCM 8 → 13', None, 'Bio : tes erreurs', 'Bio : génétique'],
-                          apres='salle', matin=matin_examen_830('Epi') + apres_830(AB)))
-jour('2027-01-12', sprint(['Bio : examen blanc', 'Bio : tes erreurs', 'Bio : génétique', 'Bio : page blanche 1 → 5', 'Bio : page blanche 6 → 9',
-                           None, 'Bio : page blanche 10 → 13', None], apres='courses', soir='23:00', anki=AB))
+jour('2027-01-07', examen_aprem('2027-01-07', 'Anat', '15:00', 'Anat : dernier tour', 'Anat : tableaux, à la lecture',
+                                'Epi : page blanche 1 → 7', 'Epi : page blanche 8 → 14'))
+J('2027-01-08', ['Epi : QCM 1 → 10', 'Epi : QCM 11 → 21', 'Epi : calculs', 'Epi : page blanche 15 → 21', 'Bio : page blanche 1 → 5',
+                 'Epi : examen blanc', 'Epi : correction + erreurs', 'Epi : tes erreurs'], anki=AE)
+J('2027-01-09', ['Epi : examen blanc', 'Epi : correction + erreurs', 'Epi : calculs', 'Epi : page blanche 1 → 7', 'Bio : page blanche 6 → 9',
+                 'Epi : page blanche 8 → 14', 'Epi : tes erreurs'], anki=AE)
+# dimanche 10, veille de l'Epi : pas de jambes + cou
+J('2027-01-10', ['Epi : examen blanc complet', 'Epi : correction', 'Epi : calculs', 'Epi : tes erreurs', 'Bio : page blanche 10 → 13',
+                 'Bio : génétique', 'Epi : formules', None], veille='08:30', anki=AE)
+jour('2027-01-11', examen_matin('2027-01-11', 'Epi', ['Bio : QCM 1 → 7', 'Bio : QCM 8 → 13', 'Bio : tes erreurs', 'Bio : génétique']))
+J('2027-01-12', ['Bio : examen blanc', 'Bio : tes erreurs', 'Bio : génétique', 'Bio : page blanche 1 → 5', 'Bio : page blanche 6 → 9',
+                 'Bio : page blanche 10 → 13', None, None], courses='soir', veille='13:30', anki=AB)
 # mercredi 13 : Bio à 13:30 ; le soir, la Doc revient (page blanche)
-jour('2027-01-13', apres_aprem('Bio', '15:30', 'Bio : dernier tour', 'salle', None, 'Doc : page blanche 1 → 4', 'Doc : page blanche 5 → 8'))
-jour('2027-01-14', sprint(['Doc : examen blanc', 'Doc : tes erreurs', 'Doc : Vancouver + PICO', "Doc : l'article", 'Antro 1 → 5 : page blanche',
-                           'Antro 6 → 10 : page blanche', 'Doc : page blanche 1 → 4', 'Doc : page blanche 5 → 8'], anki=DA))
-jour('2027-01-15', sprint(['Doc : examen blanc', 'Doc : tes erreurs', 'Antro : examen blanc', 'Antro : tes erreurs', 'Doc : Vancouver + PICO',
-                           None, "Doc : l'article", 'Antro 1 → 5 : page blanche'], apres='salle', anki=DA))
-jour('2027-01-16', sprint(['Doc : examen blanc', 'Doc : tes erreurs', 'Doc : page blanche 1 → 4', 'Doc : page blanche 5 → 8', 'Antro 6 → 10 : page blanche',
-                           None, 'Antro : examen blanc', 'Antro : tes erreurs'], apres='salle', anki=DA))
-jour('2027-01-17', sprint(['Doc : examen blanc', 'Doc : tes erreurs', 'Doc : Vancouver + PICO', "Doc : l'article", 'Doc : page blanche 1 → 4',
-                           'Doc : page blanche 5 → 8', 'Doc : dernier tour', None], dim=True, soir='22:30', anki=DA))
-jour('2027-01-18', sprint([None, None, None, 'Antro : examen blanc', 'Antro : tes erreurs', 'Antro 1 → 5 : page blanche', 'Antro 6 → 10 : page blanche',
-                           'Antro : examen blanc'], matin=matin_examen_830('Doc') + apres_830(AN)))
-jour('2027-01-19', sprint(['Antro : examen blanc', 'Antro : tes erreurs', 'Antro 1 → 5 : page blanche', 'Antro 6 → 10 : page blanche', 'Antro : tes erreurs',
-                           None, 'Antro : dernier tour', None], apres='courses', soir='22:30', anki=AN))
-g = matin_examen_830('Antro') + [['11:00', 'Temps libre', "Fini ! Tous les examens sont faits. Repos."], ['12:30', 'Déjeuner'], ['13:00', 'Temps libre', "Repos."]] + [x if x[1] != 'Anki du soir + bilan' else [x[0], 'Temps libre', "Repos."] for x in soir_std()]
-jour('2027-01-20', g)
+jour('2027-01-13', examen_aprem('2027-01-13', 'Bio', '15:30', 'Bio : dernier tour', 'Bio : génétique, à la lecture',
+                                'Doc : page blanche 1 → 4', 'Doc : page blanche 5 → 8'))
+J('2027-01-14', ['Doc : examen blanc', 'Doc : tes erreurs', 'Doc : Vancouver + PICO', "Doc : l'article", 'Antro 1 → 5 : page blanche',
+                 'Antro 6 → 10 : page blanche', 'Doc : page blanche 5 → 8'], anki=DA)
+J('2027-01-15', ['Doc : examen blanc', 'Doc : tes erreurs', 'Antro : examen blanc', 'Antro : tes erreurs', 'Doc : Vancouver + PICO',
+                 "Doc : l'article", 'Antro 1 → 5 : page blanche', 'Doc : page blanche 1 → 4'], anki=DA)
+J('2027-01-16', ['Doc : examen blanc', 'Doc : tes erreurs', 'Doc : page blanche 1 → 4', 'Doc : page blanche 5 → 8', 'Antro 6 → 10 : page blanche',
+                 'Antro : examen blanc', 'Antro : tes erreurs'], anki=DA)
+# dimanche 17, veille de la Doc : pas de jambes + cou
+J('2027-01-17', ['Doc : examen blanc', 'Doc : tes erreurs', 'Doc : Vancouver + PICO', "Doc : l'article", 'Doc : page blanche 1 → 4',
+                 'Doc : page blanche 5 → 8', 'Doc : dernier tour', None], veille='08:30', anki=DA)
+jour('2027-01-18', examen_matin('2027-01-18', 'Doc', ['Antro : examen blanc', 'Antro : tes erreurs', 'Antro 1 → 5 : page blanche',
+                                                      'Antro 6 → 10 : page blanche']))
+J('2027-01-19', ['Antro : examen blanc', 'Antro : tes erreurs', 'Antro 1 → 5 : page blanche', 'Antro 6 → 10 : page blanche', 'Antro : tes erreurs',
+                 'Antro : dernier tour', None, None], courses='soir', veille='08:30', anki=AN)
+jour('2027-01-20', examen_matin('2027-01-20', 'Antro', [], dernier=True))
 
 # contrôles
 d = datetime.date(2026, 12, 21)
