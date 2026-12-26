@@ -237,7 +237,16 @@ def etiquette(segs):
         if out and out[-1][0] == m: out[-1][1].append(s)
         else: out.append([m, [s]])
     return ' · '.join('%s %s' % (m, ', '.join(xs)) for m, xs in out)
+PAGES_FICHE = {}   # pages de la fiche de révision de chaque cours (Epi, Bio) ; vide jusqu'aux blocs du 28 décembre
+A_LA_MAIN = {'Epi': ('2', '3', '5', '6', '8', '9', '10'), 'Bio': ()}   # les cours où il y a des calculs à refaire
+def phrase_fiche(m, t, p):
+    de = ("d'" if m[0] in 'AEIOU' else 'de ') + m + ' ' + t
+    if p == 'fin': return "Reprends la fiche %s où tu t'es arrêté, jusqu'au bout, puis ses 10 QCM." % de
+    if p == 'suite': return "Reprends la fiche %s où tu t'es arrêté ; tu t'arrêtes où tu es à la fin du bloc." % de
+    s = '%s : ta fiche de %d pages%s, puis 10 QCM du tema.' % (tema(m, t), PAGES_FICHE[m][t], ', chaque calcul refait à la main' if t in A_LA_MAIN[m] else '')
+    return s if p == 'entier' else s[:-1] + " ; tu t'arrêtes où tu es à la fin du bloc."
 def phrase(m, t, p):
+    if m in PAGES_FICHE: return phrase_fiche(m, t, p)
     if p == 'fin': return "Reprends %s %s où tu t'es arrêté, jusqu'au bout." % (m, t)
     if p == 'suite': return "Reprends %s %s où tu t'es arrêté ; tu t'arrêtes où tu es à la fin du bloc." % (m, t)
     s = '%s : %s.' % (tema(m, t), quoi_s(m, t, FILES[m]['series']))
@@ -246,8 +255,12 @@ DUR = [90, 90, 90, 90, 90, 75, 90, 90]
 FAITS = {'auj': [], 'hier': []}   # cours d'Anat finis la veille, pour le bloc « QCM d'hier »
 SNAP = {}   # les files et les cours finis à l'entrée de chaque bloc de file : pour rendre à la file un bloc qui n'a pas été fait
 DEMI = {80: (40, 35), 75: (40, 30), 70: (35, 30), 65: (30, 30), 60: (30, 25), 50: (25, 20)}
-def methode_s(d):
-    return METHODE_S if d not in DEMI else METHODE_S.replace('45 min, 5 min debout, 40 min', '%d min, 5 min debout, %d min' % DEMI[d])
+METHODE_FICHE = ("Téléphone dans une autre pièce. La fiche, une partie à la fois : tu lis, tu caches, tu redis à voix haute ; les diapos ouvertes à "
+                 "côté, pour les figures. Les 10 QCM sont sur la page QCM ; les ratés reviennent tout seuls dans « Mes erreurs ». Pas les cartes : elles "
+                 "viennent à l'Anki. 45 min, 5 min debout, 40 min. En retard : le bloc suivant de la matière reprend où tu es.")
+def methode_s(d, fiche=False):
+    texte = METHODE_FICHE if fiche else METHODE_S
+    return texte if d not in DEMI else texte.replace('45 min, 5 min debout, 40 min', '%d min, 5 min debout, %d min' % DEMI[d])
 def bloc(n, spec, dur=None):
     """dur : la durée du bloc en minutes (dès le 26 décembre) ; sans elle, DUR (les journées de 07:30 à minuit)."""
     if spec is None: return None
@@ -268,7 +281,7 @@ def bloc(n, spec, dur=None):
     FAITS['auj'] += [t for m, t, p in segs if m == 'Anat' and p in ('entier', 'fin')]
     c = ' Puis '.join(phrase(*s) for s in segs).replace(' Puis Reprends ', ' Puis reprends ')
     if libre >= 15: c += ' Fini en avance ? ' + FINI[segs[-1][0]][0].upper() + FINI[segs[-1][0]][1:]
-    return ('B%d · %s' % (n, etiquette(segs)), c + ' ' + (METHODE_S if dur is None else methode_s(d)))
+    return ('B%d · %s' % (n, etiquette(segs)), c + ' ' + (METHODE_S if dur is None else methode_s(d, all(m in PAGES_FICHE for m, t, p in segs))))
 LEVER_S = "Debout tout de suite, même après une courte nuit. Prière, puis toutes les lumières allumées."
 ANKI_M = "Les cartes dues d'abord, toutes (les rouges, puis les révisions). Puis des nouvelles jusqu'à 08:00."
 ANKI_A = "Les cartes dues, puis des nouvelles jusqu'à 17:45."
@@ -663,6 +676,33 @@ compose('2026-12-27', [
     ('22:45', 65, cours_fiche('13.2', '23:50', retard="Le dernier de l'Anat. Pas fini à %s ? Tu finis d'abord, l'Anki attend.")),
     ('23:50', 'Pause', PAUSE_10)],
   nuit=soir('00:00', '00:10', '00:30', '00:45', '01:00', '09:00', texte_peau=PEAU_ACHAT))
+# ── Samedi 26, 14:50 : « Lance les fiches des cours de biocell et de épi. Et les qcm » ───────────────────────────────────────
+# Un bloc d'Epi ou de Bio se fait donc comme un bloc d'Anat : la fiche, puis 10 QCM du tema ; les cartes passent à l'Anki. Les durées ne
+# bougent pas (1 min par diapo et 30 s par carte esencial, soit 8 min par page de fiche et 10 min de QCM) : les blocs non plus.
+# En janvier, les blocs de révision d'Epi et de Bio se font sur la page QCM et avec les fiches.
+PAGES_FICHE.update({
+ 'Epi': {'1': 5, '2': 5, '3': 6, '4': 4, '5': 5, '6': 6, '7': 4, '8': 4, '9': 5, '10': 4, '11': 5, '12': 7, '13': 5, '14': 7, '15': 5, '16': 5, '17': 6,
+         '19': 6, '20': 7, '21': 5},
+ 'Bio': {'1': 7, '2': 10, '3': 5, '4': 4, '5': 6, '6': 3, '7': 6, '8': 5, '9': 6, '10': 6, '11': 5, '12': 5, '13': 7}})
+FINI['Epi'] = "l'Epi est finie : page QCM, « Mes erreurs » d'Epi."
+FINI['Bio'] = "la Bio est finie : page QCM, « Mes erreurs » de Bio."
+SERIES = "Page QCM, %s : une série de 10 par tema, de %s à %s%s. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge."
+BLANC = "Page QCM, %s : examen blanc de 60 questions sur tous les cours, chrono, −1/3, sans notes, téléphone ailleurs. Ta note sur ta feuille."
+CORRIGE = "Corrige l'examen blanc : pour chaque erreur, pourquoi, et relis le passage sur ta fiche."
+ERREURS = "Page QCM, %s : « Mes erreurs », jusqu'à la dernière. Puis ta feuille d'erreurs, sans regarder."
+R.update({
+ 'Epi : QCM 1 → 10': SERIES % ('Epidemiología', '1', '10', ''), 'Epi : QCM 11 → 21': SERIES % ('Epidemiología', '11', '21', ' (sans le 18)'),
+ 'Epi : examen blanc': BLANC % 'Epidemiología', 'Epi : examen blanc complet': BLANC.replace('Page QCM, %s :', 'Comme le vrai, page QCM, %s :') % 'Epidemiología',
+ 'Epi : correction': CORRIGE + " Puis page QCM, « Mes erreurs ».", 'Epi : correction + erreurs': CORRIGE + " Puis page QCM, « Mes erreurs », jusqu'à la dernière.",
+ 'Epi : tes erreurs': ERREURS % 'Epidemiología',
+ 'Epi : calculs': "À la main, sans regarder : les exemples de tes fiches 2, 3, 5, 6, 8, 9 et 10 (tasas, RR, OR, contraste de hipótesis). Refais chaque type "
+                  "jusqu'à le réussir du premier coup.",
+ 'Bio : QCM 1 → 7': SERIES % ('Biología celular', '1', '7', ''), 'Bio : QCM 8 → 13': SERIES % ('Biología celular', '8', '13', ''),
+ 'Bio : examen blanc': BLANC % 'Biología celular', 'Bio : tes erreurs': ERREURS % 'Biología celular',
+})
+for k in R:
+    if k.startswith(('Epi : page blanche', 'Bio : page blanche')):
+        R[k] = R[k].replace('vérifie dans le cours', 'vérifie avec ta fiche').replace('relis la diapo, redis-la', 'relis-le sur ta fiche, redis-le')
 QCM_28 = ("Anat : QCM d'hier (6.3 → 13.2)", "Samedi et dimanche, à froid, sans relire avant : page QCM, touche les douze cours du 6.3 au 13.2 dans « Tes cours », "
           "puis un examen blanc de 60 questions. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge, avec la bonne réponse. Puis « Images "
           "d'Anat » : 10 images du 11 et 4 planches de muscles. Un cours d'hier pas fini ? Tu le fais d'abord, les QCM après.")
