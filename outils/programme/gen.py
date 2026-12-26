@@ -557,7 +557,7 @@ J = lambda iso, *x, **k: jour(iso, journee(iso, *x, **k))
 # Où il en est (sa page QCM) : 1.1 → 6.2 vus, 7,7/10 à l'examen blanc de 60 questions dans la nuit du 24 au 25, points
 # négatifs compris. Rien des blocs du 25 n'a été fait. Il reste 12 cours : 6.3, 7, 8, 9.1, 9.2, 10.1, 10.2, 11, 12.1, 12.2,
 # 13.1 et 13.2 (598 diapos : 14 h à 1 min 12 par diapo avec une série de QCM par cours, sans les cartes).
-# Un cours par bloc, avec sa fiche : six aujourd'hui dès 11:00, six demain. Les cartes de ces cours passent à l'Anki, à
+# Un cours par bloc, avec sa fiche : six aujourd'hui dès 12:00 (à 10:50 : « je mange là donc je commence à réviser à 12 »), six demain. Les cartes de ces cours passent à l'Anki, à
 # partir de demain matin. La séance de ce matin saute, celle de demain aussi (« en retard sur tes cours ? c'est la séance
 # qui saute en premier », sa page de l'année) : lever à 07:00, premier bloc à 08:40 ; la salle reprend lundi, lever 05:30.
 # Le reste glisse d'un jour : Epi, Bio et Doc du 28 décembre au 2 janvier ; l'Antro (98 pages, examen le 20) passe après
@@ -570,32 +570,37 @@ def cours_fiche(t, fin, note=''):
     return ('Anat ' + t, tema('Anat', t) + '. ' + (COMMENT_FICHE.get(t) or "Ta fiche, une partie à la fois : tu lis, tu caches, tu redis à voix haute. "
             "Les %d diapos ouvertes à côté, pour les images." % d) + " Puis une série de 10 QCM du tema (erreurs dans « Ma fiche »). Pas les cartes : "
             "elles viennent à l'Anki." + note + " Téléphone dans une autre pièce. Pas fini à %s ? Tu finis d'abord, le cours suivant se décale." % fin)
-LEVER_26 = ("Debout, toutes les lumières allumées, un grand verre d'eau, puis ton shake avec ce que tu as : de la boisson d'avoine, du skyr, des "
-            "flocons d'avoine, une banane, des amandes. Il manque des choses ? Les courses sont à 13:50.")
+LEVER_26 = ("Debout, toutes les lumières allumées, un grand verre d'eau, et tu manges tranquille : ton shake avec ce que tu as (de la boisson "
+            "d'avoine, du skyr, des flocons d'avoine, une banane, des amandes). Il manque des choses ? Les courses sont à 14:50.")
 CORAN_26 = "La prière de l'aube, rattrapée tout de suite. Ta page de Coran."
 LEVER_27 = LEVER_5.replace(" : ton lever ne bouge pas", "") + " Pas de séance ce matin : tu finis l'Anat. La salle reprend demain, lever à 05:30."
 CORAN_27 = "La prière de l'aube, avant le lever du soleil. Ta page de Coran."
 ANKI_27 = "Les cartes dues d'abord, toutes. Puis des nouvelles, celles du 6.3 et du 8 en premier, jusqu'à 08:20."
-ANKI_26 = ("Les cartes dues, toutes : tu n'as pas fait ton Anki ce matin. Pas de nouvelles. Puis deux lignes sur ta feuille : où tu en es, ce qui "
-           "passe à demain.")
+ANKI_26 = ("Les cartes dues, jusqu'à 21:50 ; celles qui restent, demain à 07:30. Pas de nouvelles. Puis deux lignes sur ta feuille : où tu en "
+           "es, ce qui passe à demain.")
+PAUSE_26 = ("20 min loin des écrans : debout, de l'eau, de l'air. La prière du coucher du soleil. Lance ton riz au rice cooker : il sera prêt "
+            "au dîner.")
 def samedi_26():
     g = []
     def a(h, l, c=None): g.append([h, l] + ([c] if c else []))
-    a('10:30', 'Lever, lumière, shake', LEVER_26); a('10:40', 'Douche + préparation'); a('10:50', 'Prière + Coran (1 page)', CORAN_26)
-    a('11:00', *bloc(1, cours_fiche('6.3', '12:10', " Tu l'as déjà commencé : reprends où tu es."), 70)); a('12:10', 'Pause', PAUSE_10)
-    a('12:20', *bloc(2, cours_fiche('8', '13:30'), 70)); a('13:30', 'Déjeuner', DEJ_26); a('13:50', '🛒 Courses', COURSES_26)
-    a('14:30', *bloc(3, cours_fiche('9.1', '15:50'), 80)); a('15:50', 'Shake', SHAKE_2)
-    a('16:10', *bloc(4, cours_fiche('9.2', '17:40', " Fini en avance ? Tu commences le 10.1."), 90)); a('17:40', 'Pause', PAUSE_SOLEIL)
-    a('18:05', *bloc(5, cours_fiche('10.1', '19:15'), 70)); a('19:15', 'Dîner', diner('2026-12-26'))
-    a('20:00', *bloc(6, cours_fiche('10.2', '21:00', " Le plus court de la journée."), 60))
-    a('21:00', 'Anki du soir + bilan', ANKI_26); a('21:40', 'Peau + étirements', PEAU); a('22:00', 'Écran off', ECRAN_5)
-    a('22:15', 'Brossage de dents'); a('22:30', 'Coucher', "Au lit. " + INSOMNIE + " Demain, lever à 07:00.")
+    a('10:30', 'Lever, lumière, shake', LEVER_26); a('11:20', 'Douche + préparation'); a('11:40', 'Prière + Coran (1 page)', CORAN_26)
+    a('12:00', *bloc(1, cours_fiche('6.3', '13:20', " Tu l'as déjà commencé : reprends où tu es."), 80)); a('13:20', 'Pause', PAUSE_10)
+    a('13:30', *bloc(2, cours_fiche('8', '14:30'), 60)); a('14:30', 'Déjeuner', DEJ_26)
+    a('14:50', '🛒 Courses', COURSES_26.replace('Retour pour 14:30.', 'Retour pour 15:30.'))
+    a('15:30', *bloc(3, cours_fiche('9.1', '17:00'), 90)); a('17:00', 'Shake', SHAKE_2)
+    a('17:15', *bloc(4, cours_fiche('9.2', '18:25', " Fini en avance ? Tu commences le 10.1."), 70)); a('18:25', 'Pause', PAUSE_26)
+    a('18:45', *bloc(5, cours_fiche('10.1', '19:55'), 70)); a('19:55', 'Dîner', diner('2026-12-26'))
+    a('20:30', *bloc(6, cours_fiche('10.2', '21:20', " Le plus court de la journée. En retard ? Il passe à demain, 20:00, avant les QCM d'hier."), 50))
+    a('21:20', 'Anki du soir + bilan', ANKI_26); a('21:50', 'Peau + étirements', PEAU); a('22:10', 'Écran off', ECRAN_5)
+    a('22:20', 'Brossage de dents'); a('22:30', 'Coucher', "Au lit. " + INSOMNIE + " Demain, lever à 07:00.")
     return g
 jour('2026-12-26', samedi_26()); FAITS['auj'] = ['6.3', '8', '9.1', '9.2', '10.1', '10.2']
 J('2026-12-27', [cours_fiche('7', '10:10'), cours_fiche('11', '11:50'), cours_fiche('12.1', '13:30'),
                  cours_fiche('12.2', '15:50', " Fini en avance ? Tu commences le 13.1."), cours_fiche('13.1', '17:40'), cours_fiche('13.2', '19:15'),
                  'QCM_HIER'], tard=True)
 FAITS['auj'] = ['7', '11', '12.1', '12.2', '13.1', '13.2']
+_h = [b for b in P['2026-12-27'] if "QCM d'hier" in b[1]]; assert len(_h) == 1 and 'Saute-le : sa série viendra avec lui.' in _h[0][2]
+_h[0][2] = _h[0][2].replace('Saute-le : sa série viendra avec lui.', "Tu le fais d'abord, les QCM après.")
 J('2026-12-28', ['QCM_HIER', E, E, E, E, Bi, Bi])
 J('2026-12-29', ['Anat : QCM 1.1 → 2.3', E, E, E, E, Bi, None, Bi], courses='soir')
 J('2026-12-30', ['Anat : QCM 3.1 → 5', E, E, E, E + Bi, Bi, Bi])

@@ -10,7 +10,9 @@
 >   dimanche soir, dix jours avant l'examen. Et le tableau des autres matières.
 > **Le nouveau programme** (`outils/programme/gen.py`, « Samedi 26, 10:31 ») : un cours par bloc, la fiche, puis 10 QCM ; pas les
 >   cartes, elles viennent à l'Anki.
->   - **Samedi 26**, dès 11:00 : 6.3 · 8 · 9.1 · 9.2 · 10.1 · 10.2 ; courses à 13:50 ; au lit à 22:30. Pas de parc.
+>   - **Samedi 26**, dès 12:00 (à 10:50 : « Ok attends je mange la donc je commence à réviser à 12 » ; c'était 11:00) : 6.3 à 12:00 ·
+>     8 à 13:30 · 9.1 à 15:30 · 9.2 à 17:15 · 10.1 à 18:45 · 10.2 à 20:30 ; courses à 14:50 ; Anki de 21:20 à 21:50 ; au lit à
+>     22:30. Pas de parc. En retard ? Le 10.2 passe à dimanche, 20:00, avant les QCM d'hier.
 >   - **Dimanche 27** : lever à 07:00, pas de séance ; 7 · 11 · 12.1 · 12.2 · 13.1 · 13.2, puis les QCM de la veille.
 >   - **Lundi 28** : lever à 05:30, la salle reprend. Epi du 28 au 30, Bio du 28 au 31, Doc les 1er et 2 janvier, avec un bloc de
 >     QCM d'Anat chaque matin. Antro (98 pages, examen le 20) les 14 et 15 janvier, après l'examen de Bio.
@@ -20,12 +22,12 @@
 >   y changer. Trois événements « toute la journée » remis d'accord avec le plan (l'objectif du 26, celui du 27, « le plan
 >   jusqu'aux examens » du 28) ; « images + 1 question écrite » devient « s'il te reste 10 min » du 28 décembre au 2 janvier,
 >   parce que ces blocs sont pleins et que les images et les questions écrites ont les leurs du 3 au 6. Batcave en ligne
->   (`GCAL_RECONSTRUCTION_TACHES` 46 → 47) : les jours suivants se remettent au propre à sa prochaine ouverture. Page
+>   (`GCAL_RECONSTRUCTION_TACHES` 46 → 48) : les jours suivants se remettent au propre à sa prochaine ouverture. Page
 >   « Programme des examens » refaite.
 > **Vérifié** : la Batcave rejouée sur une copie de son agenda (fermée en cours de route, connecteur qui lâche une fois sur six,
 >   puis tout va bien) : 0 écart à la fin, 0 événement hors Batcave touché, 0 écriture sur une série. 26 tests relancés : aucun
 >   échec nouveau (76 lignes en échec, toutes déjà là cette nuit, dont 60 de la dette du rythme décalé).
-> **Reste** : il n'a pas encore ouvert la Batcave depuis cette nuit ; contrôle prévu à 12:10.
+> **Reste** : il n'a pas encore ouvert la Batcave depuis cette nuit ; contrôle prévu à 13:22, pendant sa pause.
 > ### Samedi 26 décembre, 01:00 — « donc les plus important des objectifs sont ma peau, mon corps et mes etudes. »
 > **Ses mots** (vendredi 25, de 23:00 à 23:35) : « j'ai plein de boutons parce que je mange de la merde », « je mange tout le
 >   temps des bonbons des boissons sucrées du fast food », « donc les plus important des objectifs sont ma peau, mon corps
