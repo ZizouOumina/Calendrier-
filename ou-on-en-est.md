@@ -3,16 +3,18 @@
 > ### Samedi 26 décembre, 16:30 — « Lance les fiches des cours de biocell et de épi. Et les qcm » (suite)
 > **Les fiches** : les 33 sont finies (Epi 1 à 17, 19 à 21 ; Bio 1 à 13), de 3 à 10 pages, relues en entier, comparées à ses cartes et envoyées en PDF.
 >   Quand le cours se contredit, la fiche le dit au bon endroit. Epi 18 et Bio 14 n'ont pas de PDF : pas de fiche.
-> **Les QCM** : Epi 1 à 6 en ligne (542 questions), une sur quatre relue, tous les calculs refaits. Bio 1 à 3 et Epi 7 à 9 en cours, puis la suite,
->   lot par lot (Epi 10 à 21, Bio 4 à 13).
+> **Les QCM** : Epi 1 à 6 en ligne (542 questions), une sur quatre relue, tous les calculs refaits. Bio 1 à 3 en ligne à 16:37 (276 questions,
+>   les 172 cartes utilisées, une question sur quatre relue pour le cours 1, une sur deux pour les cours 2 et 3). Epi 7 à 12 en cours, puis la
+>   suite, lot par lot (Epi 13 à 21, Bio 4 à 13).
 > **Les textes du programme** : à partir de lundi, les blocs d'Epi et de Bio disent « ta fiche de X pages, puis 10 QCM du tema » au lieu de « X diapos,
 >   puis ses cartes ». Les cartes restent pour l'Anki. 60 textes changés, aucune heure, aucun cours déplacé (`outils/programme/gen.py`, `PAGES_FICHE`,
 >   `METHODE_FICHE`). La Doc et l'Antro gardent l'ancienne consigne.
 > **La clôture du jour** : son rappel sonnait chaque soir au milieu du dernier bloc de travail ; il attend maintenant la fin du bloc
 >   (`batcave.html`, `blocsARappeler`), jamais plus tard que minuit moins cinq. L'heure où la clôture s'ouvre dans la Batcave ne change pas.
 > **Fait** : Batcave en ligne (`GCAL_RECONSTRUCTION_TACHES` 51 → 52), page du programme refaite. Dans l'agenda, à la main : la clôture de samedi (23:05)
->   et de dimanche (23:50), tout le lundi 28 (24 blocs, lever 09:00), et les deux rappels de brossage de dents du 28 au 31. Contrôle de dimanche
->   19:20 mis à jour : il regarde le mardi 29.
+>   et de dimanche (23:50), tout le lundi 28 (24 blocs, lever 09:00), et les deux rappels de brossage de dents du 28 au 31. En janvier, celui
+>   d'après le déjeuner suit le repas : 14:00 du lundi au jeudi (4, 5, 6, 11, 12, 14, 18, 19 et 20), 14:50 les vendredis 1, 8 et 15. Contrôle
+>   de dimanche 19:20 mis à jour : il regarde le mardi 29.
 > **Vérifié** : la Batcave rejouée : mêmes 95 blocs du 26 au 29, seuls les textes d'Epi et de Bio et l'heure de la clôture changent ; la page
 >   regardée à dix moments ; 30 tests relancés sur la version finale, mêmes échecs connus qu'avant.
 > **Reste** : l'agenda du 29 décembre au 24 janvier se remet au propre à la prochaine ouverture de la Batcave, sinon mardi à la main dimanche soir.
