@@ -449,6 +449,14 @@ PEAU = ("Visage au nettoyant, dos rincé à l'eau tiède (3 min), séché en tam
         "sèche : un petit pois pour tout le visage, une couche fine sur le dos, pas au coin des yeux, des narines ni des lèvres ; "
         "les mains lavées après. Les deux premières semaines : un soir sur deux ; ensuite tous les soirs, si ta peau le supporte. "
         "Ça brûle ou ça pèle : un soir sur trois. Ça gonfle : tu arrêtes tout et tu fais examiner. Hydratant si ça tire.")
+# 26 décembre, 17:52, « Mets le Benzac » : dès le mercredi 30, le dos se lave au Benzac Wash le matin, sous la douche (acheté le mardi 29 à la
+# pharmacie) ; la notice déconseille un exfoliant sur la même zone, donc ni rétinol ni Skinoren sur le dos.
+BENZAC_DES = '2026-12-30'
+PEAU_BENZAC = PEAU.replace("un petit pois pour tout le visage, une couche fine sur le dos, pas au coin des yeux, des narines ni des lèvres ; les mains "
+                           "lavées après.", "un petit pois pour tout le visage, pas au coin des yeux, des narines ni des lèvres ; les mains lavées après. "
+                           "Sur le dos, rien : le Benzac Wash s'en occupe le matin.")
+assert PEAU_BENZAC != PEAU
+def peau(iso): return PEAU_BENZAC if iso >= BENZAC_DES else PEAU
 ECRAN_5 = "Écrans éteints, téléphone qui charge hors de la chambre. Ton sac et tes habits de demain prêts. Lumière douce."
 INSOMNIE = "Pas endormi au bout de 20 min : lève-toi, lumière faible, une fiche sur papier, et reviens quand tes yeux se ferment."
 def coucher(veille=None, dernier=False, lever=None):
@@ -464,7 +472,7 @@ def soiree_5(a, iso, b7=None, veille=None, dernier=False):
     if b7: a('20:00', *b7)
     else: a('20:00', 'Temps libre', "Repos." if dernier else LIBRE_VEILLE)
     if not dernier: a('21:00', 'Anki du soir + bilan', ANKI_VEILLE if (veille or not b7) else ANKI_SOIR)
-    a('21:10', 'Peau + étirements', PEAU); a('21:30', 'Écran off', ECRAN_5); a('21:45', 'Brossage de dents')
+    a('21:10', 'Peau + étirements', peau(iso)); a('21:30', 'Écran off', ECRAN_5); a('21:45', 'Brossage de dents')
     a('22:00', 'Coucher', coucher(veille, dernier))
 def journee(iso, specs, courses=None, veille=None, anki=None, lever=None, seance='auto'):
     """Journée de 05:30 à 22:00. La séance vient du jour de la semaine (JOUR_SEANCE), sauf la veille d'un examen (veille :
@@ -688,7 +696,10 @@ QCM_30 = ("Anat : QCM 1.1 → 5", "Les cours d'avant : tu ne les relis pas, tu r
           "plus. Puis « Images d'Anat » : 10 images de 3.1, 3.2 et 4. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.")
 QCM_31 = ("Anat : QCM 6.1 → 8", "D'abord tes questions ratées : page QCM, touche 6.1 à 8 dans « Tes cours », puis « Mes erreurs », jusqu'à la dernière (une "
           "trentaine, 15 min). " + R['Anat : QCM 6.1 → 8'].replace("Page QCM, une série", "Puis une série"))
-COURSES_29 = COURSES_SEMAINE.replace(' Retour pour 19:15.', " Pas encore pris ? Druni ou Primor : " + RETINOL + ". Retour pour 19:15."); assert COURSES_29 != COURSES_SEMAINE
+BENZAC = ("À la pharmacie : le Benzac Wash (gel lavant, sans ordonnance), pour ton dos dès demain matin ; il décolore le linge, il te faut une "
+          "serviette blanche.")
+COURSES_29 = COURSES_SEMAINE.replace(' Retour pour 19:15.', " " + BENZAC + " Pas encore pris ? Druni ou Primor : " + RETINOL + ". Retour pour 19:15.")
+assert COURSES_29 != COURSES_SEMAINE
 J('2026-12-28', [cours_fiche('12.1', '10:10'), cours_fiche('12.2', '11:50', AVANCE), cours_fiche('13.1', '13:30'),
                  cours_fiche('13.2', '15:50', AVANCE, retard="Le dernier de l'Anat. Pas fini à %s ? Tu finis d'abord, l'Epi attend."), E, E, E])
 retouche('2026-12-28', 'Peau + étirements', PEAU_ACHAT)

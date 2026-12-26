@@ -61,8 +61,12 @@ console.log('\n== 1) Les douches : le nettoyant reste, le Skinoren sort ==');
         }
         const auMatin = b[1] === 'Douche + préparation';
         if(auMatin) matin++; else soir++;
-        const creme = auMatin ? /Le Skinoren en couche fine sur la peau sèche, visage et dos/.test(t) && /Crème solaire/.test(t) && !/rétinol/.test(t)
-                              : /le rétinol sur peau sèche/.test(t) && /un soir sur deux/.test(t) && !/Skinoren/.test(t);
+        /* 26 décembre, « Mets le Benzac » : dès le mercredi 30, le dos au Benzac Wash le matin sous la douche ; les deux crèmes, sur le visage seulement */
+        const benzac = iso >= '2026-12-30';
+        const creme = auMatin ? (benzac ? /Le Skinoren en couche fine sur la peau sèche, sur le visage seulement/.test(t) && /le dos et les épaules au Benzac Wash : .*1 à 5 minutes/.test(t) && /serviette blanche/.test(t) && !/visage et dos/.test(t)
+                                        : /Le Skinoren en couche fine sur la peau sèche, visage et dos/.test(t) && !/Benzac/.test(t)) && /Crème solaire/.test(t) && !/rétinol/.test(t)
+                              : /le rétinol sur peau sèche/.test(t) && /un soir sur deux/.test(t) && !/Skinoren/.test(t)
+                                && (benzac ? /Sur le dos, rien : le Benzac Wash s'en occupe le matin/.test(t) && !/couche fine sur le dos/.test(t) : /une couche fine sur le dos/.test(t) && !/Benzac/.test(t));
         if(!/nettoyant/.test(t) || !creme || /Pas de Skinoren/.test(t) || !/a gonfle : tu arrêtes tout et tu fais examiner/.test(t)) faux.push(iso + ' ' + b[0] + ' ' + b[1]);
       });
     }
@@ -70,7 +74,7 @@ console.log('\n== 1) Les douches : le nettoyant reste, le Skinoren sort ==');
   });
   /* du 19 au 25 décembre, une seule douche par jour (les 11, 15 et 18, aucune dans la grille) : 16 douches pendant la pause */
   ok(r.n === 16 && r.faux.length === 0, 'du 10 au 25 décembre : ' + r.n + ' douches, chacune avec le nettoyant et « Pas de Skinoren »' + (r.faux.length ? ' — fausses : ' + r.faux.slice(0, 5).join(', ') : ''));
-  ok(r.matin === 30 && r.soir === 30 && r.faux.length === 0, 'du 26 décembre au 24 janvier : ' + r.matin + ' matins au Skinoren (visage, dos, crème solaire), ' + r.soir + ' soirs au rétinol, jamais les deux ensemble, et « ça gonfle : tu arrêtes tout »');
+  ok(r.matin === 30 && r.soir === 30 && r.faux.length === 0, 'du 26 décembre au 24 janvier : ' + r.matin + ' matins au Skinoren (crème solaire ; le dos au Benzac Wash dès le 30), ' + r.soir + ' soirs au rétinol (le visage seul dès le 30), jamais les deux ensemble, et « ça gonfle : tu arrêtes tout »');
   await ctx.close();
 }
 

@@ -21,10 +21,18 @@ X26 = {
  'Trajet mosquée': "Avant de fermer : clés, portefeuille, téléphone.",
  "Jumu'ah (khutba + prière ~14h)": "La khutba, puis la prière vers 14 h.",
 }
+# dès le mercredi 30 décembre (« Mets le Benzac ») : le dos au Benzac Wash sous la douche, le Skinoren sur le visage seulement
+X30 = {
+ 'Douche + préparation': "Fenêtres ouvertes 10 min. Le visage au nettoyant, le corps au gel doux, le shampoing, puis le dos et les épaules au Benzac "
+   "Wash : peau mouillée, sans frotter, 1 à 5 minutes, et tu rinces bien. Sèche en tamponnant, le dos avec une serviette blanche (il décolore le "
+   "linge). Puis le Skinoren en couche fine, sur le visage seulement ; les mains lavées après. Crème solaire sur le visage avant de sortir au "
+   "soleil. Ça gonfle : tu arrêtes tout et tu fais examiner.",
+}
 for iso_, j_ in P.items():
     if iso_ >= '2026-12-26':
         for b in j_:
-            if len(b) == 2 and b[1] in X26: b.append(X26[b[1]])
+            x_ = X30 if iso_ >= '2026-12-30' and b[1] in X30 else X26
+            if len(b) == 2 and b[1] in x_: b.append(x_[b[1]])
 REGLAGES = ("Une seule fois : 1. Importe les 3 fichiers « -tri » avec « Mettre à jour ». 2. Suspends les detalle : cherche "
             "tag:detalle -is:suspended, puis Cmd+A et Cmd+J. 3. Options : 200 nouvelles par jour, 9999 révisions, les nouvelles "
             "après les révisions. 4. Paquet filtré : deck:Dentaire::01* tag:esencial (tag:tema-1.* OR tag:tema-2.* OR tag:tema-3.*), "

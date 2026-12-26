@@ -64,7 +64,8 @@ console.log('\n== 180) Sans ajustement : plan de base, liste = plan × 7 ==');
   /* 12 novembre : le gratte-langue rejoint le soin -- 28 produits */
   /* 15 novembre, tard le soir : le vinaigre blanc (le frigo et le detartrage) -- 29 produits de soin et de menage */
   /* 1er décembre : le dîner au blanc de poulet -- la viande hachée sort de la liste : 18 articles de nourriture, 47 en tout */
-  ok(c.n === 47 && alim === 18 && soinMaison === 29, '47 articles au total : 18 de nourriture et 29 de soin et de menage (' + alim + ' + ' + soinMaison + ') ; la nourriture : 18 articles (plus de viande hachée depuis le 1er décembre), tous rythmes confondus — plus de pain, de fruits ni de pâtes depuis le 23 octobre, les dattes entrent, le fromage sort le 26, le cottage cheese entre le 27 et sort le 8 novembre, les pâtes du midi entrent le 9, le Nutella le même soir (' + c.n + ')');
+  /* 26 décembre : « Mets le Benzac » -- le Benzac Wash en dernier du rayon soin : 30 produits de soin et de menage, 48 en tout */
+  ok(c.n === 48 && alim === 18 && soinMaison === 30, '48 articles au total : 18 de nourriture et 30 de soin et de menage (' + alim + ' + ' + soinMaison + ') ; la nourriture : 18 articles (plus de viande hachée depuis le 1er décembre), tous rythmes confondus — plus de pain, de fruits ni de pâtes depuis le 23 octobre, les dattes entrent, le fromage sort le 26, le cottage cheese entre le 27 et sort le 8 novembre, les pâtes du midi entrent le 9, le Nutella le même soir (' + c.n + ')');
   /* Deux chiffres par ligne, et il faut les deux : ce qu'on ACHETE (un multiple du
      conditionnement) et ce que le PLAN demande (la somme des 7 jours de repas). Riz
      135 g/jour -> 945/semaine -> 3 780 sur 4 semaines, donc 4 paquets de 1 kg ;
