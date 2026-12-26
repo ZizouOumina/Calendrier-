@@ -8,6 +8,8 @@
 > **Les shakes** : le lait remplace la boisson d'avoine, sa décision (il n'a pas trouvé de bonne alternative). Même dose, 400 ml. Agenda fait pour le 27
 >   et le 28 décembre. **Reste** : l'agenda du 29 décembre au 19 janvier, les courses, `outils/programme/gen.py`, la page « Programme de l'année »
 >   (liste, calories, « Pas de lait ») ; la Batcave après les examens.
+> **La créatine** : charge de cinq jours, sa décision : 5 g à chacun des quatre repas du 27 au 31 décembre, puis 5 g au dîner comme avant. Un
+>   événement « toute la journée » le rappelle dans l'agenda, les textes des repas ne changent pas.
 
 > ### Samedi 26 décembre, 18:50 — « et pour la batcave on commencere a lutisiler apres les exams »
 > **Sa décision** : la Batcave reprend après le 20 janvier. D'ici là, il suit l'agenda Google, la page « Programme des examens » et la page QCM ;
