@@ -1,5 +1,32 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 26 décembre, 11:30 — « Je dois pouvoir reconnaître les images, donc faut que je m'entraîne là-dessus et j'ai des laminas aussi »
+> **Ses mots** : « je dois pouvoir, faire plutôt un histo, mais c'est la même matière. Je dois pouvoir reconnaître les images, donc
+>   faut que je m'entraîne là-dessus et j'ai des laminas aussi. », puis « J'ai des lames aussi comme le 1er que je t'ai envoyé »
+>   (il en a deux autres : musculaire et nerveux).
+> **Ce que ça vaut** : 2,5 points sur 10 à l'examen d'Anatomía, écrits de tête en espagnol, sans choix : 10 structures numérotées sur
+>   4 planches (1 point) et 8 photos d'histologie (1,5 point). Il faut 30 % dans chaque partie.
+> **La page « Images d'Anat »** (privée, gabarit `projets-claude/projet-dentaire/images/images-anat.html`, données et fabrication dans
+>   `outils/images`, à lire d'abord : son LISEZMOI) :
+>   - **135 photos d'histologie** (281 questions) des cours 2.1, 3.1, 3.2, 4, 6.3, 8, 9.2 et 11, et **92 planches** (près de 1 400 noms à
+>     retrouver) : crâne, colonne et thorax, os des membres, muscles, encéphale, moelle et nerfs. Tout vient de ses diapos,
+>     noms effacés, et du simulacro : la mandibule et la tête de profil du simulacro sont les dessins mêmes de ses diapos.
+>   - « 4 choix » pour commencer, « De tête » ensuite (il tape le nom, une faute de frappe passe) ; ce qu'il rate revient ;
+>     « Regarder d'abord » ; « Comme à l'examen » (noté sur 2,5) ; « Les images du simulacro ».
+>   - Les images des diapos restent dans la page privée, jamais dans le dépôt ni dans une page partagée.
+> **Reliée au programme** (`IMAGES_COURS` dans `outils/programme/gen.py`) : 10 images ou 4 planches à la fin de chaque cours qui en a
+>   (6.3, 7, 8, 9.2, 10.1, 10.2, 11), moins de 10 min ; une série dans les blocs de QCM du matin ; les deux blocs « images » du
+>   4 et du 6 janvier ; l'examen blanc complet du 5 comme le vrai, 45 min de test et 45 min d'écrit.
+> **Un lien au lieu d'une recherche** : une consigne qui nomme la page QCM, « Images d'Anat » ou « Anat en tableaux » en porte le lien,
+>   en bas de l'événement de l'agenda (`avecLiensPages`, Batcave) et sous le bloc dans « Programme des examens ».
+> **Fait** : le 26, le 27 et les six rappels « s'il te reste 10 min » mis à jour à la main dans l'agenda. Batcave en ligne
+>   (`GCAL_RECONSTRUCTION_TACHES` 48 → 49), page du programme refaite ; elle s'ouvrait descendue sur téléphone, corrigé.
+> **Vérifié** : les 92 planches regardées une par une ; la page d'images testée sur téléphone, sur ordinateur et en mode nuit ; la
+>   Batcave rejouée sur l'agenda réel des 26 et 27 : plus rien à écrire. 28 tests relancés : aucun échec nouveau
+>   (les deux du 115 étaient déjà là avant ce changement).
+> **Reste** : ses trois láminas à compléter (squelette, nerveux, muscles : 2 % de la note chacune), quand il les envoie. Il n'a pas
+>   ouvert la Batcave depuis le 23 : l'agenda du lundi 28 et la suite sont encore à l'ancien plan. S'il ne l'ouvre pas d'ici
+>   dimanche soir, poser le lundi à la main.
 > ### Samedi 26 décembre, 10:31 — « Je panique j'ai rien faits je suis encore au cours 6,3 »
 > **Ses mots** : « Putain je viens de me réveiller. Je panique j'ai rien faits je suis encore au cours 6,3 », puis « Et les
 >   autres matières aussi ».

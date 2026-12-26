@@ -37,7 +37,7 @@ def typo(t):
 data = typo(json.dumps(P, ensure_ascii=False, separators=(',', ':'))).replace('<', '\\u003c')
 extra = typo(json.dumps(X, ensure_ascii=False, separators=(',', ':'))).replace('<', '\\u003c')
 html = r'''<title>Programme des examens</title>
-<meta name="claude:search" content="Un emploi du temps minute par minute, du 21 décembre au 20 janvier : révisions, séances de sport, repas et sommeil, avec la consigne de chaque bloc. En haut, le bloc en cours, le temps qui reste et le bloc suivant ; dessous, la journée entière, et une rangée de jours pour passer d'un jour à l'autre. Sobre : fond blanc, une couleur par matière, comme un planning de révisions.">
+<meta name="claude:search" content="Un emploi du temps minute par minute, du 21 décembre au 20 janvier : révisions, séances de sport, repas et sommeil, avec la consigne de chaque bloc. En haut, le bloc en cours, le temps qui reste et le bloc suivant ; dessous, la journée entière, et une rangée de jours pour passer d'un jour à l'autre. Chaque bloc de révision ouvre directement la page qu'il demande (images, QCM, tableaux). Sobre : fond blanc, une couleur par matière, comme un planning de révisions.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,6 +57,13 @@ h1{font-size:clamp(32px,6.5vw,46px);line-height:1.05;margin:0;letter-spacing:-.0
 .now .c{font-size:17px;margin:12px 0 0;line-height:1.5}
 .bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--on) 25%,transparent);margin-top:14px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--on);border-radius:6px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);color:var(--acc);font-size:15px;font-weight:600;text-decoration:none}
+.go a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.now .go a{color:var(--acc);background:var(--on);border-color:transparent}
+.now .go a:focus-visible{outline-color:var(--on)}
+.pages{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 2px;font-size:14px;color:var(--mute)}
+.pages .go{margin:0}
 .next{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--on) 25%,transparent);font-size:15px}
 .exams{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 6px;font-size:14px;color:var(--mute)}
 .exams b{color:var(--ink);font-weight:600}
@@ -90,6 +97,7 @@ h3{font-size:20px;margin:34px 0 8px}
 <p class="sub">Du lundi 21 décembre au mercredi 20 janvier, minute par minute. La page suit l'heure : en haut, ce que tu fais maintenant.</p>
 <section class="now" id="now" aria-live="polite"><div class="k">Maintenant</div><div class="t">Chargement…</div></section>
 <div class="exams" id="exams"></div>
+<div class="pages"><span>Tes pages</span><div class="go" id="pages"></div></div>
 <div class="days" id="days" role="toolbar" aria-label="Jours"></div>
 <div class="nav"><button id="prev" aria-label="Jour précédent">‹</button><h2 id="titre"></h2><button id="suiv" aria-label="Jour suivant">›</button></div>
 <p class="obj" id="obj"></p>
@@ -121,6 +129,9 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const mn = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAGES = [['Images d\'Anat', /Images d'Anat/, 'https://claude.ai/artifact/Bz6siCG6usUVbVeTZ4VGfT'], ['QCM', /page QCM|\d QCM/i, 'https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S'], ['Anat en tableaux', /Anat en tableaux/, 'https://claude.ai/artifact/S7zBvxqHP971V8oQm8Uakt']];
+const lien = p => '<a href="' + p[2] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>';
+const liens = t => { const l = PAGES.filter(p => p[1].test(t || '')); return l.length ? '<div class="go">' + l.map(lien).join('') + '</div>' : ''; };
 const mat = l => /Examen/.test(l) ? 'exam' : /Anat|Consolidation|QCM 1\.1/.test(l) ? 'anat' : /\bEpi\b/.test(l) ? 'epi' : /\bBio\b/.test(l) ? 'bio' : /\bDoc\b/.test(l) ? 'doc' : /Antro/.test(l) ? 'antro' : /^Examen/.test(l) ? 'exam' : '';
 const blocs = j => { const b = P[j] || []; const n = P[JOURS[JOURS.indexOf(j) + 1]];
   return b.map((x, i) => ({h: x[0], l: x[1], c: x[2] || X[x[1]] || '', fin: i + 1 < b.length ? b[i + 1][0] : (n ? n[0][0] : null), demain: i + 1 >= b.length})); };
@@ -146,7 +157,7 @@ function rendNow(cur){
   el.innerHTML = '<div class="k">Maintenant' + (reste !== null ? ' · encore ' + dur(reste) : '') + '</div>'
     + '<div class="t">' + esc(dort ? 'Dors' : x.l) + '</div>'
     + '<div class="h">' + esc(x.h) + (x.fin ? ' → ' + esc(x.fin) : '') + '</div>'
-    + (x.c ? '<p class="c">' + esc(x.c) + '</p>' : '')
+    + (x.c ? '<p class="c">' + esc(x.c) + '</p>' : '') + liens(x.c)
     + (tot ? '<div class="bar"><i style="width:' + Math.min(100, Math.round(100 * (cur.t - deb) / tot)) + '%"></i></div>' : '')
     + (nxt ? '<div class="next">Ensuite, à ' + esc(nxt.h) + '\u00a0: <b>' + esc(nxt.l) + '</b></div>' : '');
 }
@@ -160,7 +171,7 @@ function rendJours(){
   document.getElementById('days').innerHTML = JOURS.map(j => { const d = dt(j);
     return '<button type="button" data-j="' + j + '" aria-pressed="' + (j === sel) + '"' + (examDe(j) ? ' class="ex"' : '') + '>' + J[d.getDay()] + ' ' + d.getDate()
       + '<small>' + (j === auj ? "aujourd'hui" : examDe(j) ? 'examen' : M[d.getMonth()]) + '</small></button>'; }).join('');
-  const b = document.querySelector('#days [aria-pressed=true]'); if(b) b.scrollIntoView({block: 'nearest', inline: 'center'});
+  const r = document.getElementById('days'), b = r.querySelector('[aria-pressed=true]'); if(b) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2;
 }
 function rendJour(cur){
   const d = dt(sel), b = blocs(sel);
@@ -173,7 +184,7 @@ function rendJour(cur){
     const ici = cur && cur.j === sel && cur.i === i, passe = sel < auj || (cur && cur.j === sel && i < cur.i);
     const m = mat(x.l);
     return '<li class="' + (ici ? 'ici' : passe ? 'passe' : '') + '"><div class="hh">' + esc(x.h) + (x.fin && !x.demain ? '<small>→ ' + esc(x.fin) + '</small>' : '') + '</div>'
-      + '<div class="l' + (m ? ' m-' + m : '') + '"><i></i>' + esc(x.l) + '</div>' + (x.c ? '<div class="c">' + esc(x.c) + '</div>' : '') + '</li>'; }).join('');
+      + '<div class="l' + (m ? ' m-' + m : '') + '"><i></i>' + esc(x.l) + '</div>' + (x.c ? '<div class="c">' + esc(x.c) + liens(x.c) + '</div>' : '') + '</li>'; }).join('');
 }
 function tout(){
   const cur = courant();
@@ -185,6 +196,7 @@ const pas = n => { const k = JOURS.indexOf(sel) + n; if(k >= 0 && k < JOURS.leng
 document.getElementById('prev').addEventListener('click', () => pas(-1));
 document.getElementById('suiv').addEventListener('click', () => pas(1));
 document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') pas(-1); if(e.key === 'ArrowRight') pas(1); });
+document.getElementById('pages').innerHTML = PAGES.map(lien).join('');
 tout();
 setInterval(() => { const cur = courant(); rendNow(cur); rendJour(cur); }, 30000);
 }

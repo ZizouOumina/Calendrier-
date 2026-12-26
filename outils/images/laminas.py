@@ -109,7 +109,7 @@ SIN = {
     'Oblicuo externo': ['oblicuo mayor', 'oblicuo externo del abdomen'], 'Oblicuo interno': ['oblicuo menor', 'oblicuo interno del abdomen'], 'Transverso del abdomen': ['transverso', 'transverso abdominal'],
     'Recto del abdomen': ['recto abdominal', 'recto anterior del abdomen', 'recto mayor del abdomen'], 'Dorsal ancho': ['gran dorsal', 'latissimus dorsi'], 'Serrato anterior': ['serrato mayor'],
     'Tendón central': ['centro tendinoso', 'centro frénico', 'tendón central del diafragma'], 'Fascia toracolumbar': ['aponeurosis toracolumbar', 'fascia dorsolumbar', 'fascia tóracolumbar'],
-    'Costillas': ['costilla'], 'Línea alba': ['línea blanca'], 'Sínfisis del pubis': ['sínfisis púbica'], 'Espina púbica': ['tubérculo púbico', 'espina del pubis'],
+    'Costillas': ['costilla'], 'Línea alba': ['línea blanca'], 'Sínfisis del pubis': ['sínfisis púbica', 'sínfisis pubiana'], 'Espina púbica': ['tubérculo púbico', 'espina del pubis'],
     'Cordón espermático': ['funículo espermático'], 'Espina ilíaca anterosuperior': ['espina ilíaca antero superior', 'EIAS'], 'Vena ácigos': ['ácigos'], 'Vena cava inferior': ['cava inferior'],
     'Redondo mayor': ['teres mayor'], 'Redondo menor': ['teres menor'], 'Romboides mayor': ['romboideo mayor'], 'Romboides menor': ['romboideo menor'],
     'Espina de la escápula': ['espina escapular', 'espina'], 'Subclavio': ['músculo subclavio'], 'Apófisis coracoides': ['coracoides'], 'Apófisis xifoides': ['xifoides', 'apéndice xifoides'],
@@ -185,7 +185,7 @@ SIN = {
     'Tuberosidad del cúbito': ['tuberosidad cubital'], 'Apófisis coronoides del cúbito': ['apófisis coronoides', 'coronoides'], 'Huesos carpianos': ['carpo', 'huesos del carpo'],
     'Metacarpianos': ['huesos metacarpianos', 'metacarpo'], 'Hueso grande': ['capitado'], 'Hueso ganchoso': ['hamate'], 'Falange media': ['falangina', 'segunda falange', 'falange intermedia'],
     'Falange proximal': ['primera falange'], 'Falange distal': ['tercera falange', 'falangeta'], 'Cabeza del húmero': ['cabeza', 'cabeza humeral'], 'Cabeza del fémur': ['cabeza', 'cabeza femoral'], 'Cuello del fémur': ['cuello', 'cuello femoral'],
-    'Sínfisis pubiana': ['sínfisis del pubis'], 'Foramen obturador': ['foramen obturado'], 'Acetábulo': ['cavidad cotiloidea', 'cótilo', 'cotilo'], 'Estrecho superior de la pelvis': ['estrecho superior'],
+    'Foramen obturador': ['foramen obturado'], 'Acetábulo': ['cavidad cotiloidea', 'cótilo', 'cotilo'], 'Estrecho superior de la pelvis': ['estrecho superior'],
     'Ilion': ['hueso ilion', 'ala ilíaca'], 'Isquion': ['hueso isquion'], 'Pubis': ['hueso pubis'], 'Fosa intercondílea': ['escotadura intercondílea', 'fosa intercondilar'],
     'Eminencia intercondílea': ['espina tibial', 'eminencia intercondilar'], 'Tuberosidad tibial': ['tuberosidad de la tibia', 'tuberosidad anterior de la tibia'], 'Borde (cresta) anterior': ['cresta tibial', 'borde anterior de la tibia'],
     'Maléolo lateral': ['maléolo externo', 'maléolo peroneo'], 'Maléolo medial': ['maléolo interno', 'maléolo tibial'], 'Maléolo lateral del peroné': ['maléolo lateral', 'maléolo externo'],
@@ -193,13 +193,16 @@ SIN = {
     'Hueso cuneiforme medial': ['primer cuneiforme', 'primera cuña', 'cuña medial'], 'Hueso cuneiforme intermedio': ['segundo cuneiforme', 'segunda cuña', 'cuña intermedia'],
     'Hueso cuneiforme lateral': ['tercer cuneiforme', 'tercera cuña', 'cuña lateral'], 'Huesos cuneiformes': ['cuñas'], 'Huesos del tarso': ['tarso', 'huesos tarsianos'], 'Metatarsianos': ['huesos metatarsianos', 'metatarso'],
     'Dedo gordo (hallux)': ['dedo gordo del pie', 'primer dedo'], 'Arco transverso': ['arco transversal'], 'Parte medial del arco longitudinal': ['arco longitudinal medial', 'arco medial'],
-    'Parte lateral del arco longitudinal': ['arco longitudinal lateral', 'arco lateral'], 'Base del metatarsiano': ['base'], 'Base del metacarpiano': ['base'], 'Base de la falange': ['base'],
+    'Parte lateral del arco longitudinal': ['arco longitudinal lateral', 'arco lateral'], 'Base del metatarsiano': ['base'], 'Base del metacarpiano': ['base'], 'Base de la falange': ['base', 'base de la falange proximal'],
+    'Cuerpo del metacarpiano': ['cuerpo', 'diáfisis', 'diáfisis del metacarpiano'], 'Cabeza del metacarpiano': ['cabeza'],
+    'Cuerpo del metatarsiano': ['cuerpo', 'diáfisis', 'diáfisis del metatarsiano'], 'Cabeza del metatarsiano': ['cabeza'],
+    'Cuerpo del húmero (diáfisis)': ['cuerpo', 'cuerpo del húmero', 'diáfisis del húmero'], 'Cuerpo del fémur (diáfisis)': ['cuerpo', 'cuerpo del fémur', 'diáfisis del fémur'],
 }
 # le mot du dessin ne suffit pas tout seul : (planche, nom) → nom complet
 NOM = {('mandib', 'Cuerpo'): 'Cuerpo de la mandíbula', ('mandib', 'Rama'): 'Rama de la mandíbula', ('mandib', 'Ángulo'): 'Ángulo de la mandíbula',
        ('hioides', 'Cuerpo'): 'Cuerpo del hueso hioides', ('esfen', 'Cuerpo'): 'Cuerpo del esfenoides', ('torax', 'Cuerpo'): 'Cuerpo del esternón',
        ('esternon', 'Cuerpo'): 'Cuerpo del esternón', ('escap-post', 'Espina'): 'Espina de la escápula', ('humero', 'Cabeza'): 'Cabeza del húmero',
-       ('femur', 'Cabeza'): 'Cabeza del fémur', ('femur', 'Cuello'): 'Cuello del fémur', ('lengua', 'Hipogloso'): 'Hiogloso',
+       ('femur', 'Cabeza'): 'Cabeza del fémur', ('humero', 'Cuerpo (diáfisis)'): 'Cuerpo del húmero (diáfisis)', ('femur', 'Cuerpo (diáfisis)'): 'Cuerpo del fémur (diáfisis)', ('femur', 'Cuello'): 'Cuello del fémur', ('lengua', 'Hipogloso'): 'Hiogloso',
        ('cubito', 'Apófisis coronoides'): 'Apófisis coronoides del cúbito', ('codo', 'Apófisis coronoides'): 'Apófisis coronoides del cúbito',
        ('humero', 'Apófisis coronoides'): 'Apófisis coronoides del cúbito', ('antebr', 'Apófisis coronoides'): 'Apófisis coronoides del cúbito'}
 # textes du dessin qui ne sont pas des structures à nommer

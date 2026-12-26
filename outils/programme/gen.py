@@ -179,11 +179,11 @@ METHODE_S = ("But et heure de fin sur ta feuille, téléphone dans une autre pi�
              "45 min, 5 min debout, 40 min. Fin de cours : 3 min de page blanche, de tête. Cartes : « Bien » dès que tu as l'idée "
              "principale. En retard : le bloc suivant de la matière reprend où tu es.")
 R.update({
- 'Anat : QCM 6.1 → 8': "Page QCM, une série de 10 par tema : 6.1, 6.2, 6.3, 7, 8. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
- 'Anat : QCM 9.1 → 10.2': "Page QCM, une série de 10 par tema : 9.1, 9.2, 10.1, 10.2. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
- 'Anat : QCM 11 → 13.2': "Page QCM, une série de 10 par tema : 11, 12.1, 12.2, 13.1, 13.2. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
- 'Anat : QCM 1.1 → 2.3': "Page QCM, une série de 10 par tema : 1.1, 1.2, 2.1, 2.2, 2.3. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
- 'Anat : QCM 3.1 → 5': "Page QCM, une série de 10 par tema : 3.1, 3.2, 4, 5 ; puis une série « Erreurs ». Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
+ 'Anat : QCM 6.1 → 8': "Page QCM, une série de 10 par tema : 6.1, 6.2, 6.3, 7, 8. Puis « Images d'Anat » : 10 images de 6.3 et 8, et 4 planches du squelette. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
+ 'Anat : QCM 9.1 → 10.2': "Page QCM, une série de 10 par tema : 9.1, 9.2, 10.1, 10.2. Puis « Images d'Anat » : 4 planches de l'encéphale, 4 de la moelle et des nerfs. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
+ 'Anat : QCM 11 → 13.2': "Page QCM, une série de 10 par tema : 11, 12.1, 12.2, 13.1, 13.2. Puis « Images d'Anat » : 10 images du 11. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
+ 'Anat : QCM 1.1 → 2.3': "Page QCM, une série de 10 par tema : 1.1, 1.2, 2.1, 2.2, 2.3. Puis « Images d'Anat » : les photos du sang (2.1). Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
+ 'Anat : QCM 3.1 → 5': "Page QCM, une série de 10 par tema : 3.1, 3.2, 4, 5 ; puis une série « Erreurs ». Puis « Images d'Anat » : 2 fois 10 images de 3.1, 3.2 et 4, les tissus où tu perds des points. Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.",
  'Anat : marge du sprint': "Pas encore au bout du 13.2 ? Finis les cours qui restent, dans l'ordre : cours, série de QCM, cartes. Tout est fini ? Les images de 6.1 → 13.2 : cache les noms, dis-les, vérifie ; insiste sur celles que tu rates.",
  'Marge : finir les cours': "Pas encore tout vu ? Finis ce qui reste, dans l'ordre : Epi, Bio, Doc, puis Antro. Tout est vu ? Page QCM d'Anat, « Mes erreurs ».",
  'Anat : examen blanc 6.1 → 13.2': "Page QCM, « Ma compilation » : coche 6.1 → 13.2, puis examen blanc de 60 questions, chrono, −1/3, sans notes, téléphone ailleurs. Ta note sur ta feuille.",
@@ -564,11 +564,23 @@ J = lambda iso, *x, **k: jour(iso, journee(iso, *x, **k))
 # l'examen de Bio, les 14 et 15 janvier. Les quatre jours pleins d'Anat (3 → 6 janvier) ne bougent pas.
 FILES['Anat']['q'] = []
 COMMENT_FICHE = {'7': "Ta fiche et ton appli d'anatomie : région par région, tu regardes le muscle, tu caches, tu dis son nom, où il s'attache et ce qu'il fait."}
+# 26 décembre, 11:30 : « je dois pouvoir reconnaître les images, donc faut que je m'entraîne là-dessus et j'ai des laminas aussi ». À l'examen, 2,5 points
+# sur 10 sont des images (10 structures sur 4 planches, 8 photos d'histologie). La page « Images d'Anat » (outils/images) : à la fin de chaque
+# cours qui a des images, dans les blocs de QCM du matin, et dans les blocs « images » du 4 et du 6 janvier.
+IMAGES_COURS = {'6.3': '10 images du cours', '8': '10 images du cours', '9.2': '10 images du cours', '11': '10 images du cours', '7': '4 planches de muscles',
+                '10.1': "4 planches de l'encéphale", '10.2': '4 planches de la moelle et des nerfs'}
+R.update({
+ 'Anat : images': "« Images d'Anat » : « Comme à l'examen » avec tous les cours cochés (2,5 points), puis « Mes ratées » en « De tête », jusqu'à la dernière. Puis tes 3 láminas de tête : squelette, nerveux, muscles.",
+ 'Anat : examen blanc complet': "Comme le vrai : 90 min chrono, sans notes, téléphone ailleurs. 45 min : page QCM, examen blanc de 30 questions. Puis 45 min : « Images d'Anat », « Comme à l'examen » (2,5 points), et 3 questions de physio écrites à la main (2,5 points).",
+ 'Anat : tes erreurs': R['Anat : tes erreurs'] + " Puis « Mes ratées » dans « Images d'Anat ».",
+ 'Anat : dernier tour': "Léger : ta feuille d'erreurs, puis « Mes ratées » dans « Images d'Anat ». Rien de nouveau, pas de chrono.",
+})
 def cours_fiche(t, fin, note=''):
     """Un cours d'Anat dans un bloc, avec sa fiche ; ses cartes viennent à l'Anki."""
     d, c = QTE['Anat'][t]
     return ('Anat ' + t, tema('Anat', t) + '. ' + (COMMENT_FICHE.get(t) or "Ta fiche, une partie à la fois : tu lis, tu caches, tu redis à voix haute. "
-            "Les %d diapos ouvertes à côté, pour les images." % d) + " Puis une série de 10 QCM du tema (erreurs dans « Ma fiche »). Pas les cartes : "
+            "Les %d diapos ouvertes à côté, pour les images." % d) + " Puis une série de 10 QCM du tema (erreurs dans « Ma fiche »)"
+            + (" et, dans « Images d'Anat », " + IMAGES_COURS[t] + " (moins de 10 min)" if t in IMAGES_COURS else '') + ". Pas les cartes : "
             "elles viennent à l'Anki." + note + " Téléphone dans une autre pièce. Pas fini à %s ? Tu finis d'abord, le cours suivant se décale." % fin)
 LEVER_26 = ("Debout, toutes les lumières allumées, un grand verre d'eau, et tu manges tranquille : ton shake avec ce que tu as (de la boisson "
             "d'avoine, du skyr, des flocons d'avoine, une banane, des amandes). Il manque des choses ? Les courses sont à 14:50.")
@@ -602,6 +614,8 @@ FAITS['auj'] = ['7', '11', '12.1', '12.2', '13.1', '13.2']
 _h = [b for b in P['2026-12-27'] if "QCM d'hier" in b[1]]; assert len(_h) == 1 and 'Saute-le : sa série viendra avec lui.' in _h[0][2]
 _h[0][2] = _h[0][2].replace('Saute-le : sa série viendra avec lui.', "Tu le fais d'abord, les QCM après.")
 J('2026-12-28', ['QCM_HIER', E, E, E, E, Bi, Bi])
+_h = [b for b in P['2026-12-28'] if "QCM d'hier" in b[1]]; assert len(_h) == 1 and '. Objectif 8/10' in _h[0][2]
+_h[0][2] = _h[0][2].replace('. Objectif 8/10', ". Puis « Images d'Anat » : 10 images du 11 et 4 planches de muscles. Objectif 8/10", 1)
 J('2026-12-29', ['Anat : QCM 1.1 → 2.3', E, E, E, E, Bi, None, Bi], courses='soir')
 J('2026-12-30', ['Anat : QCM 3.1 → 5', E, E, E, E + Bi, Bi, Bi])
 J('2026-12-31', ['Anat : QCM 6.1 → 8', Bi, Bi, Bi, Bi, Bi, Bi])
