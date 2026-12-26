@@ -3,9 +3,9 @@
 > ### Samedi 26 décembre, 16:30 — « Lance les fiches des cours de biocell et de épi. Et les qcm » (suite)
 > **Les fiches** : les 33 sont finies (Epi 1 à 17, 19 à 21 ; Bio 1 à 13), de 3 à 10 pages, relues en entier, comparées à ses cartes et envoyées en PDF.
 >   Quand le cours se contredit, la fiche le dit au bon endroit. Epi 18 et Bio 14 n'ont pas de PDF : pas de fiche.
-> **Les QCM** : Epi 1 à 6 en ligne (542 questions), une sur quatre relue, tous les calculs refaits. Bio 1 à 3 en ligne à 16:37 (276 questions,
->   les 172 cartes utilisées, une question sur quatre relue pour le cours 1, une sur deux pour les cours 2 et 3). Epi 7 à 12 en cours, puis la
->   suite, lot par lot (Epi 13 à 21, Bio 4 à 13).
+> **Les QCM** : Epi 1 à 9 en ligne (757 questions), une sur quatre relue, tous les calculs refaits. Bio 1 à 3 en ligne (276 questions, les
+>   172 cartes utilisées, une question sur quatre relue pour le cours 1, une sur deux pour les cours 2 et 3). Epi 10 à 15 en cours, puis la
+>   suite, lot par lot (Epi 16 à 21, Bio 4 à 13).
 > **Les textes du programme** : à partir de lundi, les blocs d'Epi et de Bio disent « ta fiche de X pages, puis 10 QCM du tema » au lieu de « X diapos,
 >   puis ses cartes ». Les cartes restent pour l'Anki. 60 textes changés, aucune heure, aucun cours déplacé (`outils/programme/gen.py`, `PAGES_FICHE`,
 >   `METHODE_FICHE`). La Doc et l'Antro gardent l'ancienne consigne.
