@@ -77,11 +77,18 @@ console.log('\n== 4) Toute la saison : deux Skinoren et deux nettoyages par jour
   const r = await fr.evaluate(() => {
     const faux = [], vus = {}, vides = [];
     for(let d = new Date('2026-11-28T12:00:00'); d <= new Date('2027-06-06T12:00:00'); d.setDate(d.getDate() + 1)){
-      const iso = d.toISOString().slice(0, 10), g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
+      const iso = d.toISOString().slice(0, 10); let g = window.__bcGrille(window.__bcCle(d.getDay()), iso);
+      /* 26 décembre, 14:55 (« Je vais réviser dans la nuit ») : les soirées du 26 et du 27 finissent après minuit, en tête du
+         jour suivant -- la peau se compte sur la journée vécue, du lever au coucher */
+      if(iso >= '2026-12-26' && iso <= '2026-12-28'){
+        const lever = j => Math.max(0, j.findIndex(b => /^Lever/.test(b[1]))), e = new Date(d); e.setDate(e.getDate() + 1);
+        const demain = e.toISOString().slice(0, 10), n = window.__bcGrille(window.__bcCle(e.getDay()), demain);
+        g = g.slice(lever(g)).concat(n.slice(0, lever(n)).map(b => Object.assign(b.slice(), {jour: demain})));
+      }
       /* 9 décembre, 05:30 : malade (« on commence tout jeudi ») -- le mercredi 9 n'a plus de grille du tout, donc ni douche ni Skinoren.
          11 décembre : encore malade (« si je commence demain ») -- le vendredi 11 non plus */
       if(!g.length){ vides.push(iso); continue; }
-      const txt = g.filter(b => /ouche|^Peau /.test(b[1])).map(b => window.__bcConsigne(b[1], d.getDay(), iso, b[0]) || '').join(' ');
+      const txt = g.filter(b => /ouche|^Peau /.test(b[1])).map(b => { const j = b.jour || iso; return window.__bcConsigne(b[1], new Date(j + 'T12:00:00').getDay(), j, b[0]) || ''; }).join(' ');
       const sk = (txt.match(/Skinoren/g) || []).length, nett = (txt.match(/nettoyant/g) || []).length, pause = (txt.match(/Pas de Skinoren/g) || []).length;
       g.filter(b => /ouche/.test(b[1])).forEach(b => { vus[b[1]] = (vus[b[1]] || 0) + 1; });
       /* 10 décembre : avant la pause, deux Skinoren ; dès le jeudi 10, deux « Pas de Skinoren » et plus aucune crème */

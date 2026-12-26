@@ -89,8 +89,10 @@ const appels = (fr, tool) => fr.evaluate(t => window.__appels.filter(a => a.tool
 const MARDI = '2026-12-22T06:30:00+01:00';
 /* 26 décembre : le mardi 22 et le mercredi 23 sont ceux du programme du 21 décembre (lever à 07:30, 24 blocs chacun, la clôture
    comprise) ; à 06:30, rien n'est encore commencé. La nuit du 25 au 26, les jours jusqu'au 20 janvier passent au rythme final :
-   419 blocs sur dix-sept journées. */
-const TOTAL = 419, N_MARDI = 24, N_MERCREDI = 24, JOURS = 17, PASSES = 0;   /* 15 décembre, 14:20 : plus de boutique jusqu'au dernier examen -- les blocs de projet se fondent dans l'étude voisine : 386 → 381, le mercredi 23 de 23 à 21. 16 décembre, 15:40 : le lundi 28 et le mardi 29 en famille, sans étude : 381 → 368. 17 décembre, 13:55 : le Luxembourg annulé, il reste à Alicante : 368 → 385 */   /* la composition : 171 */
+   419 blocs sur dix-sept journées.
+   26 décembre, 14:55 (« Je vais réviser dans la nuit ») : la soirée du dimanche 27 finit le lundi 28 à 01:00 -- trois événements
+   de plus le 28, un de moins le mercredi 30 : 421. */
+const TOTAL = 421, N_MARDI = 24, N_MERCREDI = 24, JOURS = 17, PASSES = 0;   /* 15 décembre, 14:20 : plus de boutique jusqu'au dernier examen -- les blocs de projet se fondent dans l'étude voisine : 386 → 381, le mercredi 23 de 23 à 21. 16 décembre, 15:40 : le lundi 28 et le mardi 29 en famille, sans étude : 381 → 368. 17 décembre, 13:55 : le Luxembourg annulé, il reste à Alicante : 368 → 385 */   /* la composition : 171 */
 
 console.log('\n== 170) Désactivé par défaut, panneau visible avec le connecteur ==');
 {

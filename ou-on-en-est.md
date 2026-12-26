@@ -1,5 +1,28 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 26 décembre, 14:55 — « Je vais réviser dans la nuit. Annulé le sommeil à 22h30 »
+> **Ses mots** : « Je commence maintenant les révisions. J'éteins mon téléphone. Lance les fiches des cours de biocell et de épi.
+>   Et les qcm » (14:50), « Dcp dis moi je fais quoi. Je dois revoir les cours d'avant aussi. » (14:52), puis « Je vais réviser dans la
+>   nuit. Annulé le sommeil à 22h30 » (14:55).
+> **Ce soir** : 6.3 à 15:00 · 8 à 16:50 · 9.1 à 18:05 · courses à 19:35 · 9.2 à 20:45 · « Anat : tes erreurs (1.1 → 6.2) » à 22:05 ·
+>   10.1 à 23:25 · 10.2 à 00:45 · Anki à 01:35 · au lit à 02:30, lever à 10:30.
+> **Les cours d'avant** : il ne les relit pas (7,7/10 à l'examen blanc). Il refait ses 112 questions ratées sur la page QCM, « Mes erreurs »,
+>   surtout le 3.1 (30), le 2.1 (18) et le 6.1 (18).
+> **Dimanche 27** : 7 · 11 · 12.1 · 12.2 · 13.1 · 13.2, de 12:10 à 22:50, puis les QCM de la veille ; au lit à 01:00.
+> **Le retour vers le matin** : lever à 9:00 lundi, 8:00 mardi, 7:00 mercredi, 6:00 jeudi, 5:30 le 1er janvier. Salle le lundi à 09:30 et
+>   le jeudi à 06:50, parc le mercredi à 07:30. Tout reste vu à temps : l'Epi, la Bio et la Doc finies le 2 janvier. Les blocs
+>   « page blanche » du 2 janvier sortent : l'Epi 1 → 7 revient le 7 janvier, la Bio 1 → 5 le 8.
+> **Une nuit après minuit** (`outils/programme/gen.py`, `NUIT` ; Batcave, `nuitExamens`, `journeeExamens`, `finDeJournee`) : les blocs d'après
+>   minuit sont écrits en tête du jour suivant. La Batcave et la page « Programme des examens » montrent la journée vécue, du lever au
+>   coucher : à 01:00 on est encore samedi soir.
+> **Trouvé en vérifiant** : les blocs B6 et B7 ne comptaient ni dans la cible de révision du jour ni pour le minuteur (le motif s'arrêtait à B5).
+>   Corrigé jusqu'à B8.
+> **Fait** : l'agenda posé à la main jusqu'à lundi 01:00, événement par événement, jamais sur une série. Batcave en ligne
+>   (`GCAL_RECONSTRUCTION_TACHES` 49 → 50), page du programme refaite.
+> **Vérifié** : la Batcave rejouée sur l'agenda réel des 26 et 27 ; la page regardée à sept moments, dont 00:10, 01:00 et 03:00 ; 28 tests
+>   relancés, aucun échec nouveau. Le 52 (nombre d'événements) et le 126 (la peau se compte sur la journée vécue) sont recalés.
+> **Reste** : du 28 au 31, l'agenda se remet au propre à la prochaine ouverture de la Batcave, sinon à la main dimanche soir. Les textes
+>   d'Epi et de Bio (« X diapos, puis ses cartes ») passeront à « ta fiche, puis 10 QCM » quand les fiches et les questions seront prêtes.
 > ### Samedi 26 décembre, 11:30 — « Je dois pouvoir reconnaître les images, donc faut que je m'entraîne là-dessus et j'ai des laminas aussi »
 > **Ses mots** : « je dois pouvoir, faire plutôt un histo, mais c'est la même matière. Je dois pouvoir reconnaître les images, donc
 >   faut que je m'entraîne là-dessus et j'ai des laminas aussi. », puis « J'ai des lames aussi comme le 1er que je t'ai envoyé »

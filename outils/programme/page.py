@@ -12,7 +12,8 @@ X = {  # consignes courtes des blocs que la Batcave remplit elle-même
  'Coucher': "Au lit. Si tu ne dors pas au bout de 20 min, lève-toi, lis 10 min sous une lumière faible, et reviens.",
  'Trajet retour': "Retour tranquille, sans réviser.",
 }
-# dès le 26 décembre (lever 05:30, séance à 06:50, au lit à 22:00) : la douche reprend le Skinoren, le vendredi reprend la mosquée
+# dès le 26 décembre (nuit de travail du 26 au 27, puis une heure plus tôt chaque jour ; lever 05:30 et au lit à 22:00 dès le
+# 1er janvier) : la douche reprend le Skinoren, le vendredi reprend la mosquée
 X26 = {
  'Douche + préparation': "Fenêtres ouvertes 10 min. Le visage au nettoyant, le corps au gel doux, le shampoing. Sèche en tamponnant, puis le "
    "Skinoren en couche fine, visage et dos ; les mains lavées après. Crème solaire sur le visage avant de sortir au soleil. Ça gonfle : tu "
@@ -110,7 +111,7 @@ h3{font-size:20px;margin:34px 0 8px}
 <li>Toujours en retard le 2 janvier ? C'est la Doc qui passe après le 13 janvier, avec l'Antro : l'Anat, l'Epi et la Bio d'abord.</li>
 <li>En avance : tu continues la liste de la matière.</li>
 <li>Les cartes d'un cours : importe son fichier, suspends ses detalle (tag:detalle -is:suspended, puis Cmd+A et Cmd+J), puis un paquet filtré « tag:anatomia-1 tag:tema-6.1 is:new ». Pour une autre matière : epidemiologia, biologia-celular, documentacion ou antropologia.</li>
-<li>Lever à 05:30, même après une mauvaise nuit (07:00 le dimanche 27 décembre). Écrans éteints à 21:30, au lit à 22:00. Sieste : 20 min au plus, avant 15:00.</li>
+<li>Lever à 10:30 le dimanche 27 décembre, puis une heure plus tôt chaque jour : 9:00, 8:00, 7:00, 6:00, et 5:30 dès le 1er janvier. À l'heure, même après une mauvaise nuit. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
 <li>La séance du matin : jamais la veille d'un examen, ni avant l'épreuve. Séance ratée : elle ne se rattrape pas.</li>
 <li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
 </ul>
@@ -135,6 +136,11 @@ const liens = t => { const l = PAGES.filter(p => p[1].test(t || '')); return l.l
 const mat = l => /Examen/.test(l) ? 'exam' : /Anat|Consolidation|QCM 1\.1/.test(l) ? 'anat' : /\bEpi\b/.test(l) ? 'epi' : /\bBio\b/.test(l) ? 'bio' : /\bDoc\b/.test(l) ? 'doc' : /Antro/.test(l) ? 'antro' : /^Examen/.test(l) ? 'exam' : '';
 const blocs = j => { const b = P[j] || []; const n = P[JOURS[JOURS.indexOf(j) + 1]];
   return b.map((x, i) => ({h: x[0], l: x[1], c: x[2] || X[x[1]] || '', fin: i + 1 < b.length ? b[i + 1][0] : (n ? n[0][0] : null), demain: i + 1 >= b.length})); };
+/* la journée vécue : du lever jusqu'au coucher, même passé minuit (la fin de la nuit est écrite en tête du jour suivant) */
+const rangLever = b => Math.max(0, b.findIndex(x => /^Lever/.test(x.l)));
+const dates = j => blocs(j).map((x, i) => ({...x, j, i}));
+const vecue = j => { const b = dates(j), n = JOURS[JOURS.indexOf(j) + 1], t = n ? dates(n) : []; return b.slice(rangLever(b)).concat(t.slice(0, rangLever(t))); };
+const jourVecu = c => c.i < rangLever(c.b) && JOURS.indexOf(c.j) > 0 ? JOURS[JOURS.indexOf(c.j) - 1] : c.j;
 const examDe = j => EX.find(e => e[0] === j);
 function courant(){
   const d = new Date(), t = d.getHours() * 60 + d.getMinutes(), auj = iso(d);
@@ -174,21 +180,21 @@ function rendJours(){
   const r = document.getElementById('days'), b = r.querySelector('[aria-pressed=true]'); if(b) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2;
 }
 function rendJour(cur){
-  const d = dt(sel), b = blocs(sel);
+  const d = dt(sel), b = vecue(sel);
   document.getElementById('titre').textContent = JL[d.getDay()][0].toUpperCase() + JL[d.getDay()].slice(1) + ' ' + d.getDate() + ' ' + ML[d.getMonth()];
   const etudes = b.filter(x => /^B\d · /.test(x.l)).map(x => x.l.replace(/^B\d · /, ''));
   const ex = examDe(sel);
   document.getElementById('obj').textContent = (ex ? 'Examen ' + (/^[AE]/.test(ex[2]) ? "d'" : 'de ') + ex[2] + ' à ' + ex[1] + '. ' : '') + (etudes.length ? 'Au programme : ' + etudes.join(' · ') : '');
   const auj = iso(new Date());
   document.getElementById('liste').innerHTML = b.map((x, i) => {
-    const ici = cur && cur.j === sel && cur.i === i, passe = sel < auj || (cur && cur.j === sel && i < cur.i);
+    const ici = cur && cur.j === x.j && cur.i === x.i, passe = cur ? x.j < cur.j || (x.j === cur.j && x.i < cur.i) : x.j < auj;
     const m = mat(x.l);
-    return '<li class="' + (ici ? 'ici' : passe ? 'passe' : '') + '"><div class="hh">' + esc(x.h) + (x.fin && !x.demain ? '<small>→ ' + esc(x.fin) + '</small>' : '') + '</div>'
+    return '<li class="' + (ici ? 'ici' : passe ? 'passe' : '') + '"><div class="hh">' + esc(x.h) + (x.fin && i + 1 < b.length ? '<small>→ ' + esc(x.fin) + '</small>' : '') + '</div>'
       + '<div class="l' + (m ? ' m-' + m : '') + '"><i></i>' + esc(x.l) + '</div>' + (x.c ? '<div class="c">' + esc(x.c) + liens(x.c) + '</div>' : '') + '</li>'; }).join('');
 }
 function tout(){
   const cur = courant();
-  if(!sel){ const auj = iso(new Date()); sel = P[auj] ? auj : (auj < JOURS[0] ? JOURS[0] : JOURS[JOURS.length - 1]); if(cur) sel = cur.j; }
+  if(!sel){ const auj = iso(new Date()); sel = P[auj] ? auj : (auj < JOURS[0] ? JOURS[0] : JOURS[JOURS.length - 1]); if(cur) sel = jourVecu(cur); }
   rendNow(cur); rendExams(); rendJours(); rendJour(cur);
 }
 document.getElementById('days').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; sel = b.dataset.j; tout(); });
