@@ -1,5 +1,20 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 26 décembre, 15:55 — « Je commence à 17 h la je fais les courses »
+> **Ce soir** : courses à 15:30 · déjeuner à 16:30 · 6.3 à 17:00 · 8 à 18:35 · dîner à 19:35 · 9.1 à 20:15 · 9.2 à 21:55 · 10.1 à 23:25 ·
+>   « Anat : tes erreurs (1.1 → 6.2) » à 00:45 · Anki à 01:35 · au lit à 02:30, lever à 10:30. À partir de 23:05, rien n'a bougé.
+> **Ce qui passe à demain** : le 10.2 seulement (50 min), dimanche à 21:45, juste avant le 13.2. Les QCM de samedi et de dimanche (6.3 → 13.2)
+>   se font ensemble, lundi à 12:10, en un examen blanc de 60 questions.
+> **Les fiches d'Epi et de Bio** : 18 sur 33 écrites, comparées à ses cartes (chaque fait, chaque chiffre) et relues en entier : Epi 1 à 15,
+>   Bio 1 à 3 (`projets-claude/projet-dentaire/fiches/revision/`). Dans les PDF, un petit tableau ne se coupe plus entre deux pages
+>   (`outils/fiches/fiches.py`).
+> **Les QCM d'Epi** : 238 questions sur les cours 1 à 3, en ligne sur sa page QCM. Une question sur quatre relue, validateur bon, une série
+>   de 10 jouée en entier. La suite arrive lot par lot.
+> **Fait** : l'agenda à la main, événement par événement ; Batcave en ligne (`GCAL_RECONSTRUCTION_TACHES` 50 → 51) ; page du programme refaite.
+> **Vérifié** : la Batcave rejouée à 15:55 veut exactement ce que l'agenda contient (42 blocs) ; la page regardée à sept moments ; 28 tests
+>   relancés, aucun échec nouveau.
+> **Reste** : Epi 16 à 21 et Bio 4 à 13 en fiches ; les QCM à partir d'Epi 4 ; puis les textes des blocs d'Epi et de Bio (« ta fiche, puis
+>   10 QCM »), avant lundi.
 > ### Samedi 26 décembre, 14:55 — « Je vais réviser dans la nuit. Annulé le sommeil à 22h30 »
 > **Ses mots** : « Je commence maintenant les révisions. J'éteins mon téléphone. Lance les fiches des cours de biocell et de épi.
 >   Et les qcm » (14:50), « Dcp dis moi je fais quoi. Je dois revoir les cours d'avant aussi. » (14:52), puis « Je vais réviser dans la

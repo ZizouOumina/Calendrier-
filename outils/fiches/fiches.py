@@ -22,6 +22,7 @@ table{border-collapse:collapse;width:100%;margin:4pt 0 9pt;font-size:9.5pt}
 th,td{border:1px solid #c5d1d4;padding:3pt 5pt;vertical-align:top;text-align:left}
 th{background:#e3eef0}
 tr{break-inside:avoid}
+.court{break-inside:avoid}
 td:first-child{font-weight:600;background:#f5f9f9}
 .d{color:#5f686d;font-size:9.5pt}
 .d strong{color:#3c4448}
@@ -34,6 +35,8 @@ def rendre(mds, titre, out):
         h = markdown.markdown(open(p, encoding='utf-8').read(), extensions=['tables', 'sane_lists'])
         h = re.sub(r'<li>\(d\)\s*', '<li class="d"><span class="tag">detalle</span> ', h)
         h = re.sub(r'<p>\(d\)\s*', '<p class="d"><span class="tag">detalle</span> ', h)
+        # un petit tableau (une table 2×2 surtout) reste entier sur sa page
+        h = re.sub(r'<table>.*?</table>', lambda m: m.group(0).replace('<table>', '<table class="court">', 1) if m.group(0).count('<tr>') <= 7 else m.group(0), h, flags=re.S)
         parts.append('<section class="fiche">%s</section>' % h)
     doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s</body></html>'
            % (html.escape(titre), CSS, ''.join(parts)))
