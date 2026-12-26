@@ -1,5 +1,14 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 26 décembre, 19:40 — « Le linge » supprimé, la cuisine de la semaine dès ce soir, le lait dans les shakes
+> **« Le linge »** : supprimé à sa demande (« il sert à rien en vrai sayez je connais les températures »). Copie du texte : `archives/le-linge.md`.
+>   Ses habits se lavent au fur et à mesure ; draps et serviettes, toujours le dimanche.
+> **La cuisine de la semaine** : il la fait ce soir au lieu de dimanche midi. 400 g de poulet et 400 g de pâtes, quatre boîtes : dimanche et lundi
+>   au frigo, mardi et mercredi au congélateur (deux jours au plus au frigo). Le déjeuner du 27 et le dîner du 28 le disent dans l'agenda.
+> **Les shakes** : le lait remplace la boisson d'avoine, sa décision (il n'a pas trouvé de bonne alternative). Même dose, 400 ml. Agenda fait pour le 27
+>   et le 28 décembre. **Reste** : l'agenda du 29 décembre au 19 janvier, les courses, `outils/programme/gen.py`, la page « Programme de l'année »
+>   (liste, calories, « Pas de lait ») ; la Batcave après les examens.
+
 > ### Samedi 26 décembre, 18:50 — « et pour la batcave on commencere a lutisiler apres les exams »
 > **Sa décision** : la Batcave reprend après le 20 janvier. D'ici là, il suit l'agenda Google, la page « Programme des examens » et la page QCM ;
 >   l'agenda se tient à la main, il n'a rien à ouvrir.
