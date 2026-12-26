@@ -1,0 +1,110 @@
+[
+{
+"id": "sP1",
+"t": "sim",
+"pl": 1,
+"ti": "Cráneo, vista anterior",
+"w": 845,
+"h": 608,
+"nu": [
+1,
+2
+],
+"pts": [
+[
+65.0,
+57.9,
+"Hueso cigomático"
+],
+[
+45.6,
+61.6,
+"Cornete nasal inferior"
+]
+]
+},
+{
+"id": "sP2",
+"t": "sim",
+"pl": 1,
+"ti": "Mandíbula",
+"w": 829,
+"h": 592,
+"nu": [
+3,
+4
+],
+"pts": [
+[
+71.8,
+17.3,
+"Apófisis coronoides"
+],
+[
+31.3,
+79.5,
+"Ángulo de la mandíbula"
+]
+]
+},
+{
+"id": "sP3",
+"t": "sim",
+"pl": 1,
+"ti": "Músculos de la cabeza, vista lateral",
+"w": 845,
+"h": 888,
+"nu": [
+5,
+6,
+7
+],
+"pts": [
+[
+42.8,
+24.1,
+"Temporal"
+],
+[
+55.7,
+56.6,
+"Masetero"
+],
+[
+41.5,
+63.8,
+"Esternocleidomastoideo"
+]
+]
+},
+{
+"id": "sP4",
+"t": "sim",
+"pl": 1,
+"ti": "Médula espinal, corte transversal",
+"w": 842,
+"h": 552,
+"nu": [
+8,
+9,
+10
+],
+"pts": [
+[
+40.5,
+30.4,
+"Asta gris posterior"
+],
+[
+83.7,
+42.9,
+"Ganglio de la raíz dorsal"
+],
+[
+73.4,
+69.9,
+"Raíz ventral (anterior)"
+]
+]
+}
+]
