@@ -1,5 +1,18 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 26 décembre, 18:50 — « et pour la batcave on commencere a lutisiler apres les exams »
+> **Sa décision** : la Batcave reprend après le 20 janvier. D'ici là, il suit l'agenda Google, la page « Programme des examens » et la page QCM ;
+>   l'agenda se tient à la main, il n'a rien à ouvrir.
+> **L'agenda** : au propre jusqu'au 24 janvier (la Batcave, encore ouverte, l'a reconstruit en version 54 à 18:20). Les 24 rappels « Clôture du
+>   jour » du 27 décembre au 19 janvier sont enlevés : ils l'envoyaient dans la Batcave. Contrôle du dimanche 19:20 réécrit dans ce sens.
+> **Le tri des artefacts** (« Supprime tout », sur la liste montrée avant) : dix vieilles pages supprimées pour de bon : Calendrier heure par heure ·
+>   Ta semaine, jour par jour · Ta semaine type · Ta journée, pas à pas · Le plan machine · Mes routines · Le semestre · Paliers de physique · Cinq
+>   minutes d'étirements · À quoi sert la Batcave. Neuf ont encore leur source ici ; « Mes routines » n'existe plus. Leurs liens ne servent plus
+>   que dans de vieilles pages du dépôt (`ordre-de-marche.html`, `plan-machine.html`, `prise-en-main.html`, `archives/`).
+> **Les QCM** : l'Epi est finie (1 599 questions : 1 à 17, 19 à 21) ; Bio 1 à 9 en ligne (716). Une question sur quatre relue, tous les calculs
+>   refaits, les anciennes questions inchangées. Bio 10 à 13 en cours.
+> **Reste, après les examens** : un mode d'emploi neuf de la Batcave quand il s'y met ; le nettoyage automatique des sauvegardes (`batcave.html`,
+>   `planRotation` et `tournerSauvegardes`), qui ne lit que la première page de résultats et laisse des doublons ; #133, #140, #142.
 > ### Samedi 26 décembre, 18:20 — la routine du matin et du soir change dès le mercredi 30 (sa décision)
 > **Ce qui change** : sa routine peau à partir du mercredi 30 décembre, et une ligne de plus dans les courses du mardi 29. Aucune heure, aucun
 >   cours déplacé.
