@@ -13,8 +13,9 @@
 >   (`batcave.html`, `blocsARappeler`), jamais plus tard que minuit moins cinq. L'heure où la clôture s'ouvre dans la Batcave ne change pas.
 > **Fait** : Batcave en ligne (`GCAL_RECONSTRUCTION_TACHES` 51 → 52), page du programme refaite. Dans l'agenda, à la main : la clôture de samedi (23:05)
 >   et de dimanche (23:50), tout le lundi 28 (24 blocs, lever 09:00), et les deux rappels de brossage de dents du 28 au 31. En janvier, celui
->   d'après le déjeuner suit le repas : 14:00 du lundi au jeudi (4, 5, 6, 11, 12, 14, 18, 19 et 20), 14:50 les vendredis 1, 8 et 15. Contrôle
->   de dimanche 19:20 mis à jour : il regarde le mardi 29.
+>   d'après le déjeuner suit le repas : 14:00 du lundi au jeudi (4, 5, 6, 11, 12, 14, 18, 19 et 20), 14:50 les vendredis 1, 8 et 15, 12:00 les
+>   jours d'examen de l'après-midi (7 et 13 : ils disaient encore « déjeuner à 16:00 »). Contrôle de dimanche 19:20 mis à jour : il regarde le
+>   mardi 29.
 > **Vérifié** : la Batcave rejouée : mêmes 95 blocs du 26 au 29, seuls les textes d'Epi et de Bio et l'heure de la clôture changent ; la page
 >   regardée à dix moments ; 30 tests relancés sur la version finale, mêmes échecs connus qu'avant.
 > **Reste** : l'agenda du 29 décembre au 24 janvier se remet au propre à la prochaine ouverture de la Batcave, sinon mardi à la main dimanche soir.
