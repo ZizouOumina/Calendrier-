@@ -98,10 +98,11 @@ h3{font-size:20px;margin:34px 0 8px}
 <ul class="rules">
 <li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, puis le reste du bloc.</li>
 <li>Fin de chaque tema : 3 min de page blanche, de tête. Tu ne relis que ce que tu as raté.</li>
-<li>En retard ? Chaque matière a sa liste de cours : tu la suis dans l'ordre, pas l'horloge. Le bloc suivant de la matière reprend où tu es. On ne refait jamais le plan.</li>
+<li>En retard ? Chaque matière a sa liste de cours : tu la suis dans l'ordre, pas l'horloge. Le bloc suivant de la matière reprend où tu es.</li>
+<li>Toujours en retard le 2 janvier ? C'est la Doc qui passe après le 13 janvier, avec l'Antro : l'Anat, l'Epi et la Bio d'abord.</li>
 <li>En avance : tu continues la liste de la matière.</li>
 <li>Les cartes d'un cours : importe son fichier, suspends ses detalle (tag:detalle -is:suspended, puis Cmd+A et Cmd+J), puis un paquet filtré « tag:anatomia-1 tag:tema-6.1 is:new ». Pour une autre matière : epidemiologia, biologia-celular, documentacion ou antropologia.</li>
-<li>Lever à 05:30, même après une mauvaise nuit. Écrans éteints à 21:30, au lit à 22:00. Sieste : 20 min au plus, avant 15:00.</li>
+<li>Lever à 05:30, même après une mauvaise nuit (07:00 le dimanche 27 décembre). Écrans éteints à 21:30, au lit à 22:00. Sieste : 20 min au plus, avant 15:00.</li>
 <li>La séance du matin : jamais la veille d'un examen, ni avant l'épreuve. Séance ratée : elle ne se rattrape pas.</li>
 <li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
 </ul>
