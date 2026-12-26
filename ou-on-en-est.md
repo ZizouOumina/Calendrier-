@@ -1,11 +1,24 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Samedi 26 décembre, 17:30 — « je commence demain a 5h30 […] ce soir dodo super tot et demain matin revisions a fond »
+> **Ce soir** : aucune révision. Laverie et rangement · dîner à 19:20 · écrans éteints à 20:30 · au lit à 21:30. La nuit de travail (17:00 → 02:30)
+>   est annulée.
+> **Dès dimanche, lever à 05:30 tous les jours, coucher à 22:00** : la grille de janvier commence tout de suite, au lieu du retour d'une heure par jour.
+>   - Dimanche 27, huit cours d'Anat, 10 h : 6.3 (06:50) · 8 (08:30) · 9.1 (09:40) · 9.2 (11:30) · 10.1 (13:30) · 10.2 (14:50) · 7 (16:00) · 11 (18:00).
+>   - Lundi 28 : salle à 06:50 · 12.1 (08:40) · 12.2 (10:20) · 13.1 (12:00) · 13.2 (14:20) : l'Anat est finie à 15:50, puis l'Epi 1 à 4.
+>   - Mardi 29 : examen blanc de 60 questions sur le 6.3 → 13.2, puis l'Epi. Mercredi et jeudi matin : les questions ratées de 1.1 → 6.2.
+>   - L'Epi, la Bio et la Doc se finissent toujours le 2 janvier. À partir du 3 janvier, rien n'a changé.
+> **Fait** : `outils/programme/gen.py`, la page du programme, la Batcave (`GCAL_RECONSTRUCTION_TACHES` 52 → 53) en ligne ; dans l'agenda, à la main, le
+>   soir du 26, le dimanche 27 et le lundi 28, relus : 56 événements sur 56 identiques à ce que la Batcave veut. Contrôle du dimanche 19:20 mis à jour.
+> **Vérifié** : la page regardée à neuf moments ; 31 tests : mêmes échecs connus, et test52 recalé (421 → 419 : plus de nuit). Deux échecs de test48
+>   existaient déjà avant ce changement (heures de décembre) : à recaler avec le reste (118, 120).
+> **Reste** : du mardi 29 décembre au 24 janvier, l'agenda se remet au propre à la prochaine ouverture de la Batcave, sinon mardi à la main dimanche soir.
 > ### Samedi 26 décembre, 16:30 — « Lance les fiches des cours de biocell et de épi. Et les qcm » (suite)
 > **Les fiches** : les 33 sont finies (Epi 1 à 17, 19 à 21 ; Bio 1 à 13), de 3 à 10 pages, relues en entier, comparées à ses cartes et envoyées en PDF.
 >   Quand le cours se contredit, la fiche le dit au bon endroit. Epi 18 et Bio 14 n'ont pas de PDF : pas de fiche.
-> **Les QCM** : Epi 1 à 12 en ligne (985 questions), une sur quatre relue, tous les calculs refaits. Bio 1 à 3 en ligne (276 questions, les
->   172 cartes utilisées, une question sur quatre relue pour le cours 1, une sur deux pour les cours 2 et 3). Epi 13 à 19 en cours, puis la
->   suite, lot par lot (Epi 20 et 21, Bio 4 à 13).
+> **Les QCM** : Epi 1 à 15 en ligne (1 215 questions), une sur quatre relue, tous les calculs refaits. Bio 1 à 3 en ligne (276 questions, les
+>   172 cartes utilisées, une question sur quatre relue pour le cours 1, une sur deux pour les cours 2 et 3). Epi 16, 17 et 19 et Bio 4 à 6
+>   en cours, puis la suite, lot par lot (Epi 20 et 21, Bio 7 à 13).
 > **Les textes du programme** : à partir de lundi, les blocs d'Epi et de Bio disent « ta fiche de X pages, puis 10 QCM du tema » au lieu de « X diapos,
 >   puis ses cartes ». Les cartes restent pour l'Anki. 60 textes changés, aucune heure, aucun cours déplacé (`outils/programme/gen.py`, `PAGES_FICHE`,
 >   `METHODE_FICHE`). La Doc et l'Antro gardent l'ancienne consigne.
