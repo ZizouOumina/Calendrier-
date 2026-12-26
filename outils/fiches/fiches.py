@@ -36,7 +36,7 @@ def rendre(mds, titre, out):
         h = re.sub(r'<li>\(d\)\s*', '<li class="d"><span class="tag">detalle</span> ', h)
         h = re.sub(r'<p>\(d\)\s*', '<p class="d"><span class="tag">detalle</span> ', h)
         # un petit tableau (une table 2×2 surtout) reste entier sur sa page
-        h = re.sub(r'<table>.*?</table>', lambda m: m.group(0).replace('<table>', '<table class="court">', 1) if m.group(0).count('<tr>') <= 7 else m.group(0), h, flags=re.S)
+        h = re.sub(r'<table>.*?</table>', lambda m: m.group(0).replace('<table>', '<table class="court">', 1) if m.group(0).count('<tr>') <= 10 else m.group(0), h, flags=re.S)
         parts.append('<section class="fiche">%s</section>' % h)
     doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s</body></html>'
            % (html.escape(titre), CSS, ''.join(parts)))
