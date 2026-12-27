@@ -20672,6 +20672,13 @@
      restent. Ensuite, l'envoi habituel (aujourd'hui, demain, les jours sans cours) entretient le tout. Trois jours à la
      fois ; une coupure reprend à l'ouverture suivante, et les jours déjà faits ne coûtent qu'une lecture. */
   var GCAL_RECONSTRUCTION_JUSQUAU = '2027-01-24';
+  /* 27 décembre, 15:34 (la veille : « pour la batcave on commencera à l'utiliser après les exams ») : rouverte, la Batcave a remis
+     ses anciennes heures sur le 27 et le 28, et une clôture chaque soir jusqu'au 19 janvier, par-dessus un agenda refait à la
+     main une heure plus tôt. Jusqu'au dernier examen, son agenda se tient à la main : pour ces jours-là, la Batcave n'y écrit
+     plus rien -- ni création, ni mise à jour, ni retrait. Dès le 21 janvier, l'envoi habituel reprend tout seul. */
+  var GCAL_A_LA_MAIN = {du: '2026-12-27', au: '2027-01-20'};
+  function agendaALaMain(iso){ return iso >= GCAL_A_LA_MAIN.du && iso <= GCAL_A_LA_MAIN.au; }
+  try{ window.__bcAgendaALaMain = GCAL_A_LA_MAIN; }catch(e){}
   function joursAReconstruire(){
     var out = [], d = todayISO < PROGRAMME_DEBUT ? PROGRAMME_DEBUT : todayISO;
     for(; d <= GCAL_RECONSTRUCTION_JUSQUAU && d <= finProgramme(); d = isoDecale(d, 1)) out.push(d);
@@ -21016,6 +21023,7 @@
     return out;
   }
   function retirerRappelCloture(){
+    if(agendaALaMain(todayISO)) return;
     var releve = load(cleGcalJour(todayISO), null), r = releve && releve.cloture;
     if(!r || !r.id || !r.cree || !mcpHandle || !gcalActif()) return;
     mcpHandle.callTool('Google Calendar', 'delete_event', {calendarId: GCAL_CALENDRIER, eventId: r.id, notificationLevel:'NONE'})
@@ -21097,6 +21105,7 @@
     }).catch(function(e){ throw {code: (e && e.code) || 'erreur', message: (e && e.message) || '', lecture: true}; });
   }
   function pousserRappelsJour(mcp, iso, auPropre){
+    if(agendaALaMain(iso)) return Promise.resolve({crees:0, majs:0, adoptes:0, retires:0, deja:0, passes:0});
     var releve = load(cleGcalJour(iso), null);
     if(!releve || typeof releve !== 'object' || Array.isArray(releve)) releve = {};
     var blocs = blocsARappeler(iso), nowMs = Date.now();
@@ -21297,11 +21306,11 @@
     var panel = document.getElementById('gcal-panel'), t = document.getElementById('gcal-toggle'), p = document.getElementById('gcal-pousser'), st = document.getElementById('gcal-statut'), det = document.getElementById('gcal-detail');
     if(!panel) return;
     panel.hidden = !mcpHandle;
-    var actif = gcalActif();
+    var actif = gcalActif(), aLaMain = actif && agendaALaMain(todayISO);
     if(t) t.textContent = actif ? 'Désactiver les rappels' : 'Activer les rappels';
     if(t) t.className = 'btn' + (actif ? '' : ' btn-primary');
-    if(p) p.hidden = !actif;
-    if(st) st.textContent = gcalEnCours ? 'envoi en cours…' : (actif && todayISO < PROGRAMME_DEBUT ? 'actif · premiers rappels le ' + fmtDate(PROGRAMME_DEBUT) : actif ? 'actif' + (gcalEcriture.dernier ? ' · dernier envoi ' + new Date(gcalEcriture.dernier).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '') : 'désactivé');
+    if(p) p.hidden = !actif || aLaMain;
+    if(st) st.textContent = gcalEnCours ? 'envoi en cours…' : aLaMain ? 'en pause · ton agenda est tenu à la main jusqu’au ' + fmtDate(GCAL_A_LA_MAIN.au) : (actif && todayISO < PROGRAMME_DEBUT ? 'actif · premiers rappels le ' + fmtDate(PROGRAMME_DEBUT) : actif ? 'actif' + (gcalEcriture.dernier ? ' · dernier envoi ' + new Date(gcalEcriture.dernier).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '') : 'désactivé');
     if(det){
       var b = gcalEcriture.bilan;
       det.textContent = gcalEcriture.erreur ? 'Dernier envoi en échec : ' + panneAgenda(gcalEcriture.erreur) + ' (' + gcalEcriture.erreur + ').'

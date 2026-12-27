@@ -14,6 +14,9 @@ const browser = await chromium.launch();
 
 /* le connecteur simulé de test52 : create/update/delete renvoient l'événement */
 const MOCK = () => {
+  /* 27 décembre : du 27 décembre au 20 janvier, son agenda se tient à la main (GCAL_A_LA_MAIN) et la Batcave n'y écrit plus. Ces
+     essais-ci testent l'envoi lui-même : la garde est levée, sauf là où __garderALaMain la redemande (test127, dernier bloc). */
+  Object.defineProperty(window, '__bcAgendaALaMain', {configurable:true, set(v){ if(!window.__garderALaMain) v.du = '9999-12-31'; window.__garde = v; }, get(){ return window.__garde; }});
   window.__appels = [];
   window.__gcalEvents = window.__gcalEvents || [];
   let n = 0;
@@ -49,9 +52,10 @@ const MOCK = () => {
   window.claude = { use(n){ return Promise.resolve(n === 'mcp' ? mcp : null); } };
 };
 
-async function ouvrir(quand){
+async function ouvrir(quand, garde){
   const ctx = await browser.newContext({ viewport:{width:1440, height:900}, timezoneId:'Europe/Madrid', locale:'fr-FR' });
   await ctx.addInitScript(MOCK);
+  if(garde) await ctx.addInitScript(() => { window.__garderALaMain = true; });
   const page = await ctx.newPage();
   page.on('pageerror', e => { errs++; console.log('  PAGEERROR: ' + e.message); });
   await page.clock.install({ time: new Date(quand) });
@@ -112,6 +116,39 @@ for(const [titre, autre] of [['1) La douche, « déjà envoyée », visait l\'é
   const encore = await etat(fr), majs = await fr.evaluate(j => window.__appels.slice(-60).filter(a => (a.tool === 'update_event' || a.tool === 'create_event' || a.tool === 'delete_event') && String((a.input.startTime || '')).slice(0, 10) === j).length, JOUR);
   ok(encore.n === apres.n && encore.faux.length === 0 && encore.dupIds.length === 0, 'un envoi de plus ne change rien (' + encore.n + ' événements, ' + majs + ' écriture datée du jour)');
   await ctx.close();
+}
+
+console.log('\n== 27 décembre, 15:34 : du 27 décembre au 20 janvier, son agenda se tient à la main -- la Batcave rouverte n\'y écrit plus rien ==');
+{
+  const ecritures = async fr => (await fr.evaluate(() => window.__appels.filter(a => ['create_event', 'update_event', 'delete_event'].includes(a.tool)).map(a => ({tool: a.tool, jour: String(a.input.startTime || '').slice(0, 10), id: a.input.eventId || ''}))));
+  /* le dimanche 27 : un jour refait à la main, que la grille ne connaît pas (le 8 à 16:30, « Peau » à 23:50) */
+  const { ctx, page, fr } = await ouvrir('2026-12-27T15:34:00+01:00', true);
+  await fr.evaluate(() => { window.__gcalEvents.push(
+    {id:'main1', summary:'\ud83e\udd87 B1 · Anat 8', description:'à la main', start:{dateTime:'2026-12-27T16:30:00+01:00'}, end:{dateTime:'2026-12-27T17:30:00+01:00'}, status:'confirmed'},
+    {id:'main2', summary:'\ud83e\udd87 Peau + étirements', description:'à la main', start:{dateTime:'2026-12-27T23:50:00+01:00'}, end:{dateTime:'2026-12-28T00:10:00+01:00'}, status:'confirmed'},
+    {id:'main3', summary:'\ud83e\udd87 Lever, lumière, shake', description:'à la main', start:{dateTime:'2026-12-28T07:45:00+01:00'}, end:{dateTime:'2026-12-28T08:00:00+01:00'}, status:'confirmed'}); });
+  const avant = await fr.evaluate(() => JSON.stringify(window.__gcalEvents));
+  await fr.evaluate(() => document.getElementById('gcal-toggle').click());
+  await page.waitForTimeout(1500);
+  const e1 = await ecritures(fr);
+  ok(!e1.some(x => x.id.startsWith('main')) && !e1.some(x => x.jour && x.jour <= '2027-01-20'), 'activée le 27 : rien d\'écrit avant le 21 janvier (' + e1.length + ' écritures, toutes après)');
+  ok(await fr.evaluate(a => JSON.stringify(window.__gcalEvents.filter(e => String(e.id).startsWith('main'))) === a, avant), 'les trois événements refaits à la main n\'ont pas bougé');
+  const panneau = await fr.evaluate(() => ({st: document.getElementById('gcal-statut').textContent, bouton: document.getElementById('gcal-pousser').hidden}));
+  ok(/en pause · ton agenda est tenu à la main jusqu’au 20 janv/.test(panneau.st) && panneau.bouton, 'le panneau le dit, sans bouton « Pousser maintenant » : ' + panneau.st);
+  await ctx.close();
+  /* le mercredi 20, après le dernier examen : le lendemain part de nouveau, le 20 reste à lui */
+  const b = await ouvrir('2027-01-20T18:00:00+01:00', true);
+  await b.fr.evaluate(() => document.getElementById('gcal-toggle').click());
+  await b.page.waitForTimeout(1500);
+  const e2 = await ecritures(b.fr);
+  ok(e2.some(x => x.jour === '2027-01-21') && !e2.some(x => x.jour && x.jour <= '2027-01-20'), 'le 20 au soir : le jeudi 21 part, pas le 20 (' + e2.filter(x => x.jour === '2027-01-21').length + ' blocs le 21)');
+  await b.ctx.close();
+  const c = await ouvrir('2027-01-21T07:00:00+01:00', true);
+  await c.fr.evaluate(() => document.getElementById('gcal-toggle').click());
+  await c.page.waitForTimeout(1500);
+  const e3 = await ecritures(c.fr), p3 = await c.fr.evaluate(() => ({st: document.getElementById('gcal-statut').textContent, bouton: document.getElementById('gcal-pousser').hidden}));
+  ok(e3.some(x => x.jour === '2027-01-21') && /^actif/.test(p3.st) && !p3.bouton, 'dès le 21 : l\'envoi habituel a repris (' + p3.st + ')');
+  await c.ctx.close();
 }
 
 await browser.close();

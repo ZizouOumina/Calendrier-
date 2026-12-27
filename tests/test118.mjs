@@ -12,6 +12,9 @@ const ok = (c,m) => { if(c) console.log('  ok  '+m); else { errs++; console.log(
 const browser = await chromium.launch();
 
 const MOCK = () => {
+  /* 27 décembre : du 27 décembre au 20 janvier, son agenda se tient à la main (GCAL_A_LA_MAIN) et la Batcave n'y écrit plus. Ces
+     essais-ci testent l'envoi lui-même : la garde est levée, sauf là où __garderALaMain la redemande (test127, dernier bloc). */
+  Object.defineProperty(window, '__bcAgendaALaMain', {configurable:true, set(v){ if(!window.__garderALaMain) v.du = '9999-12-31'; window.__garde = v; }, get(){ return window.__garde; }});
   window.__appels = [];
   window.__gcalEvents = window.__gcalEvents || [];
   let n = 0;

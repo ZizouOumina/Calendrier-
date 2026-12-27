@@ -1,5 +1,16 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 27 décembre, 16:00 — la journée part de 16:30, et la Batcave ne touche plus à l'agenda avant le 21 janvier
+> **Où il en est** : le 6.3 est fini (12 cours d'Anat sur 23). La journée commence à 16:30 : 8, 9.1, 9.2, 10.1 et 10.2 ce
+>   soir (arrêt à 23:50, coucher à 00:20), donc 17 sur 23. Lundi : lever 07:45, 11, 12.1, 12.2, 13.1, 13.2, Epi 1, salle à
+>   18:10, puis le 7 à 20:20 : l'Anat est vue en entier lundi soir. Mardi : lever 06:30 ; mercredi et après : 05:30.
+> **L'agenda** : le dimanche et le lundi sont refaits à la main, bloc par bloc. Ce qui a glissé (Epi 2, 3 et 4, environ
+>   2 h 50) se recale dimanche soir, à partir du mardi 29 ; `gen.py` et les pages suivront.
+> **La Batcave** : ouverte à 15:34, elle a remis ses anciennes heures sur le 27 et le 28 et une clôture chaque soir
+>   jusqu'au 19 janvier. Tout est réparé, et elle n'écrit plus rien dans l'agenda du 27 décembre au 20 janvier
+>   (`GCAL_A_LA_MAIN`) ; l'envoi reprend tout seul le 21. Testé dans test127 ; les tests 52 et 118 lèvent la garde pour
+>   tester l'envoi lui-même (118 : les mêmes 49 échecs connus qu'avant).
+
 > ### Samedi 26 décembre, 19:40 — « Le linge » supprimé, la cuisine de la semaine dès ce soir, le lait dans les shakes
 > **« Le linge »** : supprimé à sa demande (« il sert à rien en vrai sayez je connais les températures »). Copie du texte : `archives/le-linge.md`.
 >   Ses habits se lavent au fur et à mesure ; draps et serviettes, toujours le dimanche.
