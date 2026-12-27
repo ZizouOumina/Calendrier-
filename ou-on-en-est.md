@@ -1,5 +1,16 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 27 décembre, 17:00 — la séance de lundi passe à ce soir, et les avant-bras entrent au programme
+> **Ce soir** : il voulait aller à la salle. La séance de lundi se fait donc aujourd'hui (17:00 → 18:20), puis 19:00 le 8,
+>   20:05 le 9.1, 21:35 dîner, 22:15 le 9.2, stop à 23:25, au lit à 00:05.
+> **Lundi** : plus de séance. 17:05 le 10.1, 18:30 le 10.2, 20:20 le 7 : les 23 cours d'Anat vus à 21:50. C'est huit
+>   cours ; ce qui ne passe pas va au premier bloc de mardi. L'Epi 1 rejoint l'Epi 2, 3 et 4 mardi : la suite se
+>   recale ce soir (rappel déplacé à 21:30).
+> **Avant-bras** : à la salle, flexion puis extension des poignets, 3 × 15–20, et la dernière série de curl en marteau ;
+>   curl et triceps enchaînés, la séance reste à 55 min. Changé dans l'agenda (31 décembre, 4 et 14 janvier), gen.py et
+>   « Programme de l'année ». « Programme des examens » reste à régénérer, avec la suite de la semaine.
+> **Basic-Fit** : ferme à 15:00 le 31 décembre et le 5 janvier, fermé le 1er et le 6 janvier. Aucune séance ne tombe dessus.
+
 > ### Dimanche 27 décembre, 16:00 — la journée part de 16:30, et la Batcave ne touche plus à l'agenda avant le 21 janvier
 > **Où il en est** : le 6.3 est fini (12 cours d'Anat sur 23). La journée commence à 16:30 : 8, 9.1, 9.2, 10.1 et 10.2 ce
 >   soir (arrêt à 23:50, coucher à 00:20), donc 17 sur 23. Lundi : lever 07:45, 11, 12.1, 12.2, 13.1, 13.2, Epi 1, salle à

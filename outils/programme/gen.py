@@ -379,7 +379,9 @@ def seance_salle(iso):
     jeudi_cou = datetime.date.fromisoformat(iso).weekday() == 3 and iso >= '2027-01-10'   # « le jeudi, dès la 3e semaine »
     return ('💪 Salle', "Pars maintenant : la salle ouvre à 07:00. Échauffement 5 min, puis 55 min, en t'arrêtant 1 ou 2 répétitions avant l'échec : "
             "élévations latérales aux haltères 5 × 12–20 ; développé haltères assis 3 × 6–12 ; tirage vertical à la poulie 3 × 8–12 ; "
-            "oiseau à la machine ou face pull 3 × 12–20 ; curl 3 × 8–12 ; extension triceps à la poulie, au-dessus de la tête, 3 × 10–15."
+            "oiseau à la machine ou face pull 3 × 12–20 ; curl 3 × 8–12 (la dernière série en marteau, pouces vers le haut) en alternance avec "
+            "l'extension triceps à la poulie, au-dessus de la tête, 3 × 10–15 ; avant-bras, haltères légers, posés sur les cuisses : "
+            "flexion des poignets 3 × 15–20 en alternance avec l'extension 3 × 15–20."
             + (" Pour finir, le cou, sans poids : 2 séries de flexion et 2 d'extension, 12 à 15 répétitions, sans à-coups." if jeudi_cou else "")
             + " Tes répétitions dans ton carnet. Retour pour 08:20.")
 def seance_parc(iso):
