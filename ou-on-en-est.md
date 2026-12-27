@@ -1,5 +1,17 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 27 décembre, 19:15 — il révise jusqu'à 02:00 ; ce soir, lundi et mardi refaits
+> **Ce soir** : rentré plus tard de la salle. 20:00 le 8, 21:05 le 9.1, 22:35 dîner léger, 23:10 le 9.2, 00:30 le 10.1,
+>   stop à 02:00. Les heures de l'entrée de 17:00 ne valent plus.
+> **Lundi** : lever 09:30, 10:30 le 11, puis 12.1, 12.2, 13.1 et 13.2, le 7 à 19:00, le 10.2 à 21:15 : les 23 cours d'Anat
+>   vus à 22:05. Pas de séance.
+> **Mardi** : lever 07:30, 07:55 jambes + cou (« on a dit 5 séances par semaine de salle » : hors semaines d'examen, toujours
+>   cinq), 10:00 les QCM du 6.3 au 13.2, puis l'Epi 1 à 7, les courses à 17:30. L'Epi 8 et la suite se recalent ce soir
+>   (rappel à 21:45).
+> **Shakes** : jamais avec un repas (sa demande) ; un par jour cette semaine, coupé en deux moitiés, puis deux dès le lundi 4
+>   si ça passe bien (à lui confirmer) ; lait entier sans lactose ; créatine 5 g par jour au dîner, plus de charge. Fait
+>   dans l'agenda jusqu'à mardi ; gen.py et les deux pages de programme suivent lundi dans la nuit.
+
 > ### Dimanche 27 décembre, 17:00 — la séance de lundi passe à ce soir, et les avant-bras entrent au programme
 > **Ce soir** : il voulait aller à la salle. La séance de lundi se fait donc aujourd'hui (17:00 → 18:20), puis 19:00 le 8,
 >   20:05 le 9.1, 21:35 dîner, 22:15 le 9.2, stop à 23:25, au lit à 00:05.
