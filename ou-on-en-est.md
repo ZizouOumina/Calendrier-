@@ -8,9 +8,10 @@
 > **Mardi** : lever 07:30, 07:55 jambes + cou (« on a dit 5 séances par semaine de salle » : hors semaines d'examen, toujours
 >   cinq), 10:00 les QCM du 6.3 au 13.2, puis l'Epi 1 à 7, les courses à 17:30. L'Epi 8 et la suite se recalent ce soir
 >   (rappel à 21:45).
-> **Shakes** : jamais avec un repas (sa demande) ; un par jour cette semaine, coupé en deux moitiés, puis deux dès le lundi 4
->   si ça passe bien (à lui confirmer) ; lait entier sans lactose ; créatine 5 g par jour au dîner, plus de charge. Fait
->   dans l'agenda jusqu'à mardi ; gen.py et les deux pages de programme suivent lundi dans la nuit.
+> **Shakes** : toujours deux par jour (sa décision), jamais avec un repas, chacun coupé en deux moitiés : au lever ou au
+>   retour de la séance, puis 1 h 30 plus tard, puis vers 15:30 et 17:15. Lait entier sans lactose ; créatine 5 g par jour
+>   au dîner, plus de charge. Fait dans l'agenda jusqu'à mardi ; gen.py et les deux pages de programme suivent lundi dans
+>   la nuit.
 
 > ### Dimanche 27 décembre, 17:00 — la séance de lundi passe à ce soir, et les avant-bras entrent au programme
 > **Ce soir** : il voulait aller à la salle. La séance de lundi se fait donc aujourd'hui (17:00 → 18:20), puis 19:00 le 8,
