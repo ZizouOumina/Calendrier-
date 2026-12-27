@@ -1,5 +1,15 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 27 décembre, 21:45 — les abdos ajoutés à la salle, lundi plus léger, objectif 75 à 78 kg
+> **Ce qu'il veut** : « Je veux un corps comme ça » (sec, épaules larges, dos en V, abdos visibles). Visé : 72 kg vers l'automne 2027,
+>   puis 75 à 78 kg, environ deux ans en tout.
+> **La salle « épaules + bras »** (29 décembre, 2, 4, 9, 14 et 18 janvier) : 1 h au lieu de 55 min, avec les relevés de genoux à la fin,
+>   3 × 10–15, 1 min de repos. Ils avaient disparu quand la séance du parc est devenue l'EMOM.
+> **Lundi 28** : une marche de 20 min à la place de l'EMOM, qui commence mardi 29. Les repas et les shakes seulement s'il a faim.
+>   Les heures des cours n'ont pas bougé.
+> **Les shakes** : 50 g de flocons jusqu'au 10 janvier, puis 80 g dès le lundi 11.
+> **Mis à jour** : l'agenda (23 événements), `outils/programme/gen.py`, « Programme des examens », « Programme de l'année ».
+
 > ### Dimanche 27 décembre, 21:15 — rien fait ce soir ; nouveau programme du 28 décembre au 20 janvier
 > **Sa demande** : l'Anat finie le 29, tous les anciens cours revus, tous les tableaux et tous les QCM ; « ce soir c'est la dernière
 >   fois où je repousse les révisions ». Et deux séances par jour, sa décision : l'EMOM au parc le matin (100 tractions,

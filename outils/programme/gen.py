@@ -389,7 +389,7 @@ def emom(iso, note=''):
             "100 jour après jour. Douleur vive au coude ou à l'épaule : tu arrêtes cet exercice." + note + " Il fait jour vers 07:45. "
             + pluie + " Retour pour 08:20.")
 def salle(iso, quoi):
-    debut = "La prière du coucher du soleil d'abord, dès qu'elle entre ; ton riz lancé, et tu pars. Échauffement 5 min, puis 55 min : "
+    debut = "La prière du coucher du soleil d'abord, dès qu'elle entre ; ton riz lancé, et tu pars. Échauffement 5 min, puis %s : " % ('55 min' if quoi == 'jambes' else '1 h')
     if quoi == 'jambes':
         return ('🦵 Salle : jambes + cou', debut + "presse à cuisses 3 × 8–12, 2 min de repos ; mollets à la presse 3 × 10–15, 2 s de pause en "
                 "bas ; leg curl assis 3 × 10–15 ; extension lombaire au banc incliné 2 × 10–15 ; cou, flexion puis extension, sans poids, 2 "
@@ -401,7 +401,8 @@ def salle(iso, quoi):
     return ('💪 Salle : épaules + bras', debut + "élévations latérales aux haltères 5 × 12–20, 1 min de repos ; développé haltères assis "
             "3 × 6–12, 2 à 3 min ; oiseau à la machine ou face pull 3 × 12–20, 1 min ; curl 3 × 8–12 (la dernière en marteau) et, juste après "
             "chaque série, extension triceps à la poulie au-dessus de la tête 3 × 10–15, puis 1 min ; avant-bras : flexion et extension des "
-            "poignets à la suite, 3 × 15–20 chacune, puis 1 min. Tu t'arrêtes 1 ou 2 répétitions avant l'échec. " + tirage
+            "poignets à la suite, 3 × 15–20 chacune, puis 1 min ; et les abdos : relevés de genoux à la chaise romaine ou suspendu à la barre, 3 × 10–15, "
+            "sans balancer, 1 min. Tu t'arrêtes 1 ou 2 répétitions avant l'échec. " + tirage
             + " Tes répétitions dans ton carnet. Retour pour 19:30.")
 PAUSE_10 = "10 min debout : de l'eau, de l'air, ton squat profond 30 s."
 PAUSE_20 = "20 min loin des écrans : debout, de l'eau, de l'air, ton squat profond 30 s."
@@ -729,29 +730,35 @@ R.update({
 })
 MATIN = 'La prière de l\'aube, puis ta page de Coran.'
 # lundi 28 et mardi 29 : les onze derniers cours d'Anat, un par bloc (835 min), et 275 min d'anciens cours, l'après-midi et le soir
+# (lundi, à sa demande du dimanche soir : une marche à la place de l'EMOM, qui commence mardi ; les shakes seulement s'il a faim)
+FAIM = "Si tu as faim : "
 compose('2026-12-28', [
-    ('05:30', 'Lever, lumière, petit-déj', LEVER_5.replace("la moitié de shake qui t'attend au frigo depuis hier, doucement.", "la moitié d'un shake, sans "
-     "mixeur (il est tôt) : dans un bol, un demi-pot de skyr, 40 g de flocons d'avoine, une demi-banane, 15 g d'amandes, 200 ml de lait.")),
+    ('05:30', 'Lever, lumière, petit-déj', LEVER_5.replace("Puis la moitié de shake qui t'attend au frigo depuis hier, doucement.",
+     "Puis, si tu as faim, une banane ou un peu de riz blanc.").replace("un grand verre d'eau", "un verre d'eau par petites gorgées")),
     ('05:45', 60, cours_fiche('8', '06:45')), ('06:45', 'Prière + Coran (1 page)', MATIN),
     ('07:00', 'Anki matinal', "Les cartes dues, les rouges d'abord. Stop à 07:30, même s'il en reste : la suite ce soir à 21:00."),
-    ('07:30', *emom('2026-12-28', " Pas en forme ce matin ? 20 min de marche dehors à la place, l'EMOM commence demain.")),
-    ('08:20', 'Demi-shake + douche', MIXER_1 % '10:10' + " Puis la douche. " + douche('2026-12-28')),
-    ('08:40', 90, cours_fiche('9.1', '10:10')), ('10:10', 'Pause + demi-shake', MOITIE), ('10:20', 70, cours_fiche('9.2', '11:30')),
+    ('07:30', '🚶 Marche au parc, puis petit-déj au calme', "20 min de marche, tranquille. En rentrant : de l'eau par petites gorgées, puis une banane ou du riz "
+     "blanc si tu as faim. L'EMOM commence demain. Retour pour 08:20."),
+    ('08:20', 'Douche (demi-shake si tu as faim)', FAIM + MIXER_1[0].lower() + MIXER_1[1:] % '10:10' + " Pas faim ? Rien. Puis la douche. " + douche('2026-12-28')),
+    ('08:40', 90, cours_fiche('9.1', '10:10')), ('10:10', 'Pause', PAUSE_10 + " Si tu as faim : l'autre moitié de ton shake, ou une banane."), ('10:20', 70, cours_fiche('9.2', '11:30')),
     ('11:30', 'Pause', PAUSE_10), ('11:40', 70, cours_fiche('10.1', '12:50', retard="Pas fini à %s ? Tu finis d'abord, puis tu manges.")),
-    ('12:50', 'Déjeuner', BOITE[0].upper() + BOITE[1:] + " La prière de midi entre vers 13:05."),
+    ('12:50', 'Déjeuner', BOITE[0].upper() + BOITE[1:] + " Commence par la moitié, le reste si tu as encore faim. La prière de midi entre vers 13:05."),
     ('13:25', '🚶 Marche au soleil', MARCHE_5.replace('14:20', '13:40')),
     ('13:40', 50, cours_fiche('10.2', '14:30', " La suite du 10.1, et le plus court de la journée.")), ('14:30', 'Pause', PAUSE_10),
-    ('14:40', 90, cours_fiche('11', '16:10', " Le dernier cours nouveau de la journée.")), ('16:10', 'Prière + demi-shake', SHAKE_2),
+    ('14:40', 90, cours_fiche('11', '16:10', " Le dernier cours nouveau de la journée.")),
+    ('16:10', 'Prière + demi-shake', "La prière de l'après-midi. Puis, si tu as faim, m" + MIXER_2[1:] + " Pas faim ? Une banane."),
     ('16:30', 70, ('Revoir 1.1, 1.2, 2.2, 2.3 : tableaux + QCM', "« Anat en tableaux » : les 17 tableaux de 1.1, 1.2, 2.2 et 2.3 (pièges et détails). Puis "
      "page QCM : touche ces 4 cours dans « Tes cours », puis « Mes erreurs », jusqu'à la dernière (une vingtaine). " + METHODE_REVOIR
      + " Un cours d'aujourd'hui pas fini ? Tu le finis d'abord ici.")),
-    ('17:40', 'Pause', PAUSE_SOLEIL), ('18:05', 70, revoir('2.1')), ('19:15', 'Dîner', diner('2026-12-28')),
+    ('17:40', 'Pause', PAUSE_SOLEIL), ('18:05', 70, revoir('2.1')), ('19:15', 'Dîner', diner('2026-12-28').replace("Après, 1 orange et la créatine, 5 g.", "Commence par la moitié, le reste si tu as encore "
+     "faim. Après, 1 orange. Pas de créatine ce soir.")),
     ('20:00', 60, revoir('3.1', note=" Stop à 21:00, même s'il en reste. Un cours d'aujourd'hui pas fini ? Tu le finis ici, et le 3.1 passe à mercredi.")),
     ('21:00', 'Anki du soir + bilan', ANKI_SOIR), ('21:10', 'Peau + étirements', PEAU_ACHAT), ('21:30', 'Écran off', ECRAN_5),
     ('21:45', 'Brossage de dents'), ('22:00', 'Coucher', coucher())])
 compose('2026-12-29', [
-    ('05:30', 'Lever, lumière, demi-shake', LEVER_5), ('05:45', 90, cours_fiche('12.1', '07:15')), ('07:15', 'Prière + Coran (1 page)', MATIN),
-    ('07:30', *emom('2026-12-29')), ('08:20', 'Demi-shake + douche', MIXER_1 % '09:50' + " Puis la douche. " + douche('2026-12-29')),
+    ('05:30', 'Lever, lumière, demi-shake', LEVER_5 + " Pas de shake au frigo ? Une banane et un skyr."), ('05:45', 90, cours_fiche('12.1', '07:15')), ('07:15', 'Prière + Coran (1 page)', MATIN),
+    ('07:30', *emom('2026-12-29', " Presque rien mangé hier, ou pas en forme ? 20 min de marche à la place, l'EMOM commence demain.")),
+    ('08:20', 'Demi-shake + douche', MIXER_1 % '09:50' + " Puis la douche. " + douche('2026-12-29')),
     ('08:40', 70, cours_fiche('12.2', '09:50')), ('09:50', 'Pause + demi-shake', MOITIE), ('10:00', 90, cours_fiche('13.1', '11:30')),
     ('11:30', 'Pause', PAUSE_10), ('11:40', 65, cours_fiche('13.2', '12:45', retard="Pas fini à %s ? Tu finis d'abord, puis tu manges.")),
     ('12:45', 'Déjeuner', BOITE[0].upper() + BOITE[1:] + " La prière de midi entre vers 13:05."),
@@ -809,6 +816,12 @@ jour('2027-01-18', examen_matin('2027-01-18', 'Doc', ['Antro : examen blanc', 'A
 J('2027-01-19', ['Antro : tes erreurs', 'Antro : examen blanc', 'Antro : tes erreurs', 'Antro 1 → 5 : page blanche', 'Antro 6 → 10 : page blanche',
                  'Antro : dernier tour', None, None], courses='soir', veille='08:30', anki=AN)
 jour('2027-01-20', examen_matin('2027-01-20', 'Antro', [], dernier=True))
+
+# Les flocons : 50 g par shake pendant deux semaines (80 g : trop lourd pour commencer), puis 80 g dès le lundi 11 janvier.
+for iso in P:
+    if '2026-12-28' <= iso < '2027-01-11':
+        for b in P[iso]:
+            if len(b) > 2: b[2] = b[2].replace("80 g de flocons d'avoine", "50 g de flocons d'avoine")
 
 # contrôles
 d = datetime.date(2026, 12, 21)
