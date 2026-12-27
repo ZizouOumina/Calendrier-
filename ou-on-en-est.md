@@ -1,5 +1,26 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Dimanche 27 décembre, 21:15 — rien fait ce soir ; nouveau programme du 28 décembre au 20 janvier
+> **Sa demande** : l'Anat finie le 29, tous les anciens cours revus, tous les tableaux et tous les QCM ; « ce soir c'est la dernière
+>   fois où je repousse les révisions ». Et deux séances par jour, sa décision : l'EMOM au parc le matin (100 tractions,
+>   100 pompes, 100 dips), la salle le soir. Rien d'autre que la salle, la peau et les études jusqu'au 20 janvier.
+> **Ce soir** : tout supprimé, au lit à 20:15, trois réveils à 05:30.
+> **Lundi 28** : 05:45 le 8, 07:30 EMOM, 08:40 le 9.1, 10:20 le 9.2, 11:40 le 10.1, 13:40 le 10.2, 14:40 le 11, puis les anciens
+>   cours : 1.1 à 2.3 et 3.1.
+> **Mardi 29** : 05:45 le 12.1, 08:40 le 12.2, 10:00 le 13.1, 11:40 le 13.2, 13:40 le 7 : les 23 cours d'Anat vus à 15:10. Courses à
+>   16:45, première salle du soir à 18:00.
+> **La suite** : anciens cours finis jeudi 31 au soir ; Epi du 30 au 1er, Bio du 1er au 3 ; tous les tableaux et QCM d'Anat finis le
+>   mardi 5 à 10:10 ; examens blancs les 3, 4 et 5 ; la Doc et l'Antro après l'examen de Bio, dès le 13 au soir.
+> **La grille dès mercredi 30** : 05:30 lever, 05:45 Anki, 06:50 étude, 07:30 EMOM, 08:20 douche, 08:40 à 17:40 étude, 18:00 salle,
+>   21:00 Anki et bilan, 22:00 au lit. Vendredi sans séance. Pas de salle la veille d'un examen ni quand elle est fermée.
+> **Les shakes** : le 1er mixé à 08:20 (l'autre moitié à 10:10), le 2e à 15:50 (l'autre moitié au réveil). Courses du 5 janvier à 16:10 :
+>   la veille des Rois, les magasins ferment plus tôt.
+> **Règle** : en retard, les nouveaux cours d'abord ; c'est la révision du soir qui saute.
+> **Fait** : `outils/programme/gen.py` et `page.py`, l'agenda du 28 décembre au 20 janvier écrit et relu contre le programme (neuf séries
+>   neuves pour la grille), les pages « Programme des examens » et « Programme de l'année ».
+> **Reste** : une page de questions écrites de physio avec réponses modèles (avant le dimanche 3 janvier, 16:10), les QCM de Doc et
+>   d'Antro (avant le 13 et le 15 janvier).
+
 > ### Dimanche 27 décembre, 19:15 — il révise jusqu'à 02:00 ; ce soir, lundi et mardi refaits
 > **Ce soir** : rentré plus tard de la salle. 20:00 le 8, 21:05 le 9.1, 22:35 dîner léger, 23:10 le 9.2, 00:30 le 10.1,
 >   stop à 02:00. Les heures de l'entrée de 17:00 ne valent plus.

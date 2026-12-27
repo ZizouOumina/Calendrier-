@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Programme de l'année</title>
-<meta name="claude:search" content="Un programme pour toute l'année sur une seule page : la journée type (lever 5 h 30, séance à 7 h, au lit à 22 h), quoi manger chaque jour (deux shakes et deux assiettes, avec les grammes, les calories et les protéines), la liste de courses à cocher, cinq séances de musculation par semaine (deux au parc de street workout, deux à la salle, une pour les jambes et le cou) avec les séries et les règles, dix minutes d'étirements chaque soir et la routine de soin de la peau, matin et soir. Page sombre, ardoise et laiton. Plan alimentaire, prise de masse, fiche d'entraînement.">
+<meta name="claude:search" content="Un programme pour toute l'année sur une seule page : la journée type (lever 5 h 30, parc à 7 h 30, salle à 18 h, au lit à 22 h), quoi manger chaque jour (deux shakes et deux assiettes, avec les grammes, les calories et les protéines), la liste de courses à cocher, deux séances par jour sauf le vendredi (le matin au parc, 100 tractions, 100 pompes et 100 dips au chrono ; le soir à la salle, épaules et bras ou jambes et cou) avec les séries et les règles, dix minutes d'étirements chaque soir et la routine de soin de la peau, matin et soir. Page sombre, ardoise et laiton. Plan alimentaire, prise de masse, fiche d'entraînement.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,13 +67,12 @@
   .prises .k{font:600 .84rem/1.35 var(--f-chiffre); color:var(--dim)}
   .total{font-size:1.02rem}
   .total b{font:700 1.7rem/1 var(--f-titre); color:var(--laiton)}
-  .semaine{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px}
+  .semaine{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1.45fr 1fr 1.45fr .65fr 1fr .85fr; gap:5px}
   .semaine li{border-radius:10px; padding:8px 2px; display:grid; gap:3px; justify-items:center; background:var(--raised); border:1px solid transparent}
   .semaine .d{font-size:.85rem; color:var(--dim)}
   .semaine b{font:700 1.02rem/1.1 var(--f-titre); color:var(--dim)}
-  .semaine .parc{background:var(--laiton-fond)} .semaine .parc b{color:var(--laiton)}
-  .semaine .salle{background:var(--salle-fond)} .semaine .salle b{color:var(--salle)}
-  .semaine .jambes{background:var(--jambes-fond)} .semaine .jambes b{color:var(--jambes)}
+  .semaine b{width:100%; text-align:center; padding:7px 0; border-radius:7px}
+  .semaine .parc{background:var(--laiton-fond); color:var(--laiton)} .semaine .salle{background:var(--salle-fond); color:var(--salle)} .semaine .jambes{background:var(--jambes-fond); color:var(--jambes)}
   .semaine .auj{border-color:var(--ink)} .semaine .auj .d{color:var(--ink); font-weight:700}
 
   /* le sommaire */
@@ -111,8 +110,9 @@
   footer{color:var(--dim); font-size:.9rem; padding-block:6px 34px}
   @media (max-width:600px){
     .prises{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .semaine{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.5fr); gap:4px}
-    .semaine b{font-size:.88rem}
+    .semaine{gap:4px}
+    .semaine li{padding:8px 1px}
+    .semaine b{font-size:.82rem; letter-spacing:-.02em}
   }
 </style>
 </head>
@@ -120,33 +120,33 @@
 <header class="col">
   <p class="dim">Manger, s'entraîner, s'étirer, dormir · depuis le samedi 26 décembre 2026</p>
   <h1>Programme de l'année</h1>
-  <p class="sous">Deux shakes et deux assiettes par jour. Cinq séances par semaine, à 7&nbsp;h du matin : deux au parc, deux à la salle, une pour les jambes et le cou. Dix minutes d'étirements chaque soir, tout le corps. Ta peau, matin et soir. Debout à 5&nbsp;h&nbsp;30, au lit à 22&nbsp;h. Pareil toute l'année.</p>
+  <p class="sous">Deux shakes et deux assiettes par jour. Deux séances par jour, sauf le vendredi&nbsp;: 100&nbsp;tractions, 100&nbsp;pompes et 100&nbsp;dips au parc le matin, la salle le soir. Dix minutes d'étirements chaque soir, tout le corps. Ta peau, matin et soir. Debout à 5&nbsp;h&nbsp;30, au lit à 22&nbsp;h. Pareil toute l'année.</p>
 </header>
 
 <div class="col haut">
   <div class="bloc">
     <h2>Chaque jour</h2>
     <ol class="prises">
-      <li><span class="q">Au réveil</span><b>Shake</b><span class="k">858 kcal · 39 g</span></li>
+      <li><span class="q">Matin, en 2 moitiés</span><b>Shake</b><span class="k">934 kcal · 48 g</span></li>
       <li><span class="q">Midi</span><b>Pâtes, poulet</b><span class="k">592 kcal · 37 g</span></li>
-      <li><span class="q">Vers 16 h</span><b>Shake</b><span class="k">858 kcal · 39 g</span></li>
+      <li><span class="q">Vers 16 h, en 2 moitiés</span><b>Shake</b><span class="k">934 kcal · 48 g</span></li>
       <li><span class="q">Soir</span><b>Riz, poisson ou œufs</b><span class="k">≈ 660 kcal · 28 à 37 g</span></li>
     </ol>
-    <p class="total"><b>3&nbsp;050&nbsp;kcal</b> et <b>147&nbsp;g</b> de protéines par jour, en moyenne.</p>
+    <p class="total"><b>3&nbsp;200&nbsp;kcal</b> et <b>165&nbsp;g</b> de protéines par jour, en moyenne.</p>
     <p class="note">Et chaque soir, avant de dormir : 10&nbsp;minutes d'étirements, tout le corps.</p>
   </div>
   <div class="bloc">
     <h2>Chaque semaine</h2>
     <ol class="semaine">
-      <li data-j="lun" class="salle"><span class="d">Lun</span><b>Salle</b></li>
-      <li data-j="mar"><span class="d">Mar</span><b>·</b></li>
-      <li data-j="mer" class="parc"><span class="d">Mer</span><b>Parc</b></li>
-      <li data-j="jeu" class="salle"><span class="d">Jeu</span><b>Salle</b></li>
-      <li data-j="ven"><span class="d">Ven</span><b>·</b></li>
-      <li data-j="sam" class="parc"><span class="d">Sam</span><b>Parc</b></li>
-      <li data-j="dim" class="jambes"><span class="d">Dim</span><b>Jambes</b></li>
+      <li data-j="lun" aria-label="Lundi : parc le matin, salle le soir, épaules et bras"><span class="d">Lun</span><b class="parc">Parc</b><b class="salle">Salle</b></li>
+      <li data-j="mar" aria-label="Mardi : parc le matin, salle le soir, jambes et cou"><span class="d">Mar</span><b class="parc">Parc</b><b class="jambes">Jambes</b></li>
+      <li data-j="mer" aria-label="Mercredi : parc le matin, salle le soir, épaules et bras"><span class="d">Mer</span><b class="parc">Parc</b><b class="salle">Salle</b></li>
+      <li data-j="jeu" aria-label="Jeudi : parc le matin, salle le soir, jambes et cou"><span class="d">Jeu</span><b class="parc">Parc</b><b class="jambes">Jambes</b></li>
+      <li data-j="ven" aria-label="Vendredi : repos"><span class="d">Ven</span><b>·</b><b>·</b></li>
+      <li data-j="sam" aria-label="Samedi : parc le matin, salle le soir, épaules et bras"><span class="d">Sam</span><b class="parc">Parc</b><b class="salle">Salle</b></li>
+      <li data-j="dim" aria-label="Dimanche : parc le matin"><span class="d">Dim</span><b class="parc">Parc</b><b>·</b></li>
     </ol>
-    <p class="note">Séance à 7&nbsp;h, avant de travailler. Le dimanche : jambes et cou. Mardi et vendredi, repos. Jamais la salle la veille du parc.</p>
+    <p class="note">En haut le matin, le parc à 7&nbsp;h&nbsp;30. En bas le soir, la salle à 18&nbsp;h. Vendredi, repos. Jusqu'au 20&nbsp;janvier, c'est ton agenda qui décide des soirs : pas de salle la veille d'un examen.</p>
   </div>
 </div>
 
@@ -175,17 +175,18 @@
   <div class="carte">
     <div class="tete"><h3>Du lever au coucher</h3><span class="ch">5 h 30 → 22 h</span></div>
     <ul class="lignes heures">
-      <li><span class="ch">5&nbsp;h&nbsp;30</span><b>Lever</b><small>Lumière allumée, un grand verre d'eau, le shake.</small></li>
-      <li><span class="ch">5&nbsp;h&nbsp;45</span><b>Anki</b><small>50 minutes, le temps que le shake descende.</small></li>
-      <li><span class="ch">7&nbsp;h</span><b>Séance</b><small>Lundi, mercredi, jeudi, samedi, dimanche. La salle ouvre à 7&nbsp;h. Mardi et vendredi, tu travailles à la place.</small></li>
-      <li><span class="ch">8&nbsp;h&nbsp;20</span><b>Retour, douche</b><small>Le dos au Benzac Wash. Peau sèche, puis le Skinoren sur le visage.</small></li>
-      <li><span class="ch">8&nbsp;h&nbsp;40</span><b>Révisions ou cours</b></li>
+      <li><span class="ch">5&nbsp;h&nbsp;30</span><b>Lever</b><small>Lumière allumée, un grand verre d'eau, la moitié de shake qui t'attend au frigo.</small></li>
+      <li><span class="ch">5&nbsp;h&nbsp;45</span><b>Anki</b><small>50 minutes, puis 40 minutes de cours à 6&nbsp;h&nbsp;50.</small></li>
+      <li><span class="ch">7&nbsp;h&nbsp;30</span><b>Parc</b><small>L'EMOM : 100 tractions, 100 pompes, 100 dips. Tous les matins sauf le vendredi.</small></li>
+      <li><span class="ch">8&nbsp;h&nbsp;20</span><b>Demi-shake, douche</b><small>Tu mixes le 1<sup>er</sup> shake. Le dos au Benzac Wash. Peau sèche, puis le Skinoren sur le visage.</small></li>
+      <li><span class="ch">8&nbsp;h&nbsp;40</span><b>Révisions ou cours</b><small>L'autre moitié du shake à la pause de 10&nbsp;h&nbsp;10.</small></li>
       <li><span class="ch">13&nbsp;h&nbsp;30</span><b>Assiette de midi</b><small>Puis 10 minutes de marche dehors, au soleil.</small></li>
-      <li><span class="ch">15&nbsp;h&nbsp;50</span><b>Shake</b></li>
-      <li><span class="ch">19&nbsp;h&nbsp;15</span><b>Assiette du soir</b><small>L'orange et la créatine.</small></li>
+      <li><span class="ch">15&nbsp;h&nbsp;50</span><b>Demi-shake</b><small>Tu mixes le 2<sup>e</sup>. L'autre moitié au frigo : c'est ton petit-déj de demain.</small></li>
+      <li><span class="ch">18&nbsp;h</span><b>Salle</b><small>Lundi, mercredi, samedi : épaules et bras. Mardi, jeudi : jambes et cou.</small></li>
+      <li><span class="ch">19&nbsp;h&nbsp;30</span><b>Assiette du soir</b><small>L'orange et la créatine.</small></li>
       <li><span class="ch">21&nbsp;h&nbsp;10</span><b>Peau, étirements</b><small>Visage et dos rincés, tes étirements, puis le rétinol sur le visage.</small></li>
       <li><span class="ch">21&nbsp;h&nbsp;30</span><b>Écrans éteints</b><small>Sac et habits du lendemain prêts.</small></li>
-      <li><span class="ch">22&nbsp;h</span><b>Au lit</b><small>22&nbsp;h&nbsp;30 dernier délai.</small></li>
+      <li><span class="ch">22&nbsp;h</span><b>Au lit</b><small>Le téléphone loin du lit, trois réveils.</small></li>
     </ul>
     <ul class="l">
       <li><b>Le lever ne bouge pas,</b> même après une mauvaise nuit : c'est lui qui recale ton sommeil.</li>
@@ -199,17 +200,17 @@
 <section id="shake">
   <h2>Manger</h2>
   <div class="carte">
-    <div class="tete"><h3>Le shake, deux fois par jour</h3><span class="ch">858 kcal · 39 g</span></div>
+    <div class="tete"><h3>Le shake, deux fois par jour</h3><span class="ch">934 kcal · 48 g</span></div>
     <ul class="lignes">
-      <li><b>Boisson d'avoine au calcium</b><span class="ch">400 ml</span></li>
+      <li><b>Lait entier sans lactose</b><span class="ch">400 ml</span><small>« Entera sin lactosa » sur la brique.</small></li>
       <li><b>Skyr nature</b><span class="ch">1 pot, 150 g</span></li>
       <li><b>Flocons d'avoine</b><span class="ch">80 g</span></li>
       <li><b>Banane</b><span class="ch">1</span></li>
       <li><b>Amandes</b><span class="ch">30 g</span><small>Une poignée.</small></li>
     </ul>
-    <p>Mixe et bois tout de suite : l'avoine épaissit vite.</p>
-    <p class="note">Pas de lait, c'est ta règle peau. Sur la brique, cherche : calcium 120&nbsp;mg pour 100&nbsp;ml, vitamines D et B12. Secoue-la avant de verser.</p>
-    <p class="note">Le 1<sup>er</sup> au réveil, 1&nbsp;h&nbsp;30 avant la séance de 7&nbsp;h. S'il te pèse pendant la séance : la moitié au réveil, le reste en rentrant. Le 2<sup>e</sup> vers 16&nbsp;h ; pas chez toi à cette heure-là : bois-le le soir.</p>
+    <p>Chaque shake se boit en deux moitiés, à 1 ou 2&nbsp;heures d'écart. Toujours seul, jamais avec un repas.</p>
+    <p class="note">Le 1<sup>er</sup>, tu le mixes à 8&nbsp;h&nbsp;20 en rentrant du parc : la moitié tout de suite, l'autre à 10&nbsp;h&nbsp;10. Le 2<sup>e</sup>, vers 15&nbsp;h&nbsp;50 : la moitié tout de suite, l'autre passe la nuit au frigo et t'attend au réveil.</p>
+    <p class="note">La moitié au frigo épaissit : un peu d'eau ou de lait, tu secoues. Trop plein ? Tu en laisses, sans forcer.</p>
     <p class="note">Il te cale trop ou te gonfle : 50&nbsp;g de flocons au lieu de 80 pendant deux semaines, puis remonte.</p>
   </div>
 </section>
@@ -221,7 +222,7 @@
       <li><b>Pâtes</b><span class="ch">100 g crues</span></li>
       <li><b>Poulet</b><span class="ch">100 g cru</span></li>
       <li><b>Salade</b><span class="ch">1 tomate, ¼ concombre</span><small>Avec un peu de carotte râpée si tu en as.</small></li>
-      <li><b>Huile d'olive</b><span class="ch">10 ml</span><small>Deux cuillères à café.</small></li>
+      <li><b>Huile d'olive</b><span class="ch">10 ml</span><small>Deux cuillères à café. Ou une cuillère à soupe de mayo.</small></li>
       <li><b>Sel iodé</b><span class="ch">sur l'assiette</span></li>
     </ul>
   </div>
@@ -239,11 +240,11 @@
   <div class="carte">
     <h3>Trois cas</h3>
     <ul class="l">
-      <li><b>Pas faim, journée ratée :</b> les deux shakes quoi qu'il arrive. À eux seuls, 1&nbsp;716&nbsp;kcal et 78&nbsp;g de protéines.</li>
+      <li><b>Pas faim, journée ratée :</b> les deux shakes quoi qu'il arrive. À eux seuls, 1&nbsp;868&nbsp;kcal et 95&nbsp;g de protéines.</li>
       <li><b>Marre du poulet :</b> dinde ou haut de cuisse désossé (contramuslo deshuesado), même poids. Épices, citron, tomate frito, harissa : libre. Dans le shake, cannelle ou cacao pur.</li>
       <li><b>Faim au coucher :</b> un skyr ou une banane.</li>
     </ul>
-    <p class="note">L'eau : à ta soif, 1,5 à 2&nbsp;litres, plus les jours de séance et l'été.</p>
+    <p class="note">L'eau : 2 à 2,5&nbsp;litres par jour, plus l'été.</p>
   </div>
 </section>
 
@@ -251,7 +252,7 @@
   <div class="carte">
     <div class="tete"><h3>Les courses de la semaine</h3><span class="ch">≈ 47 €</span></div>
     <ul class="courses">
-      <li><label><input type="checkbox" id="c-avoine"><span>Boisson d'avoine au calcium</span><span class="ch">6 L</span></label></li>
+      <li><label><input type="checkbox" id="c-lait"><span>Lait entier sans lactose (entera sin lactosa)</span><span class="ch">6 L</span></label></li>
       <li><label><input type="checkbox" id="c-skyr"><span>Skyr nature</span><span class="ch">14 pots de 150 g</span></label></li>
       <li><label><input type="checkbox" id="c-flocons"><span>Flocons d'avoine</span><span class="ch">1,2 kg</span></label></li>
       <li><label><input type="checkbox" id="c-bananes"><span>Bananes</span><span class="ch">14</span></label></li>
@@ -309,39 +310,42 @@
 <section id="parc">
   <h2>S'entraîner</h2>
   <div class="carte parc">
-    <div class="tete"><h3>Parc : pectoraux et dos</h3><span class="ch">mercredi, samedi · 45 min</span></div>
+    <div class="tete"><h3>Le matin : l'EMOM au parc</h3><span class="ch">7 h 30 · sauf vendredi</span></div>
+    <p>30 minutes de chrono, un exercice par minute. Tu fais tes répétitions, tu souffles jusqu'à la fin de la minute, tu passes au suivant.</p>
     <ul class="lignes">
-      <li><b>Tractions</b><span class="ch">4 × 5–10</span><small>En alternance avec les dips : une série de l'un, 90 secondes, une série de l'autre.</small></li>
-      <li><b>Dips</b><span class="ch">4 × 6–12</span><small>Descends jusqu'à ce que l'épaule soit à la hauteur du coude, pas plus bas.</small></li>
-      <li><b>Rowing australien</b><span class="ch">3 × 8–15</span><small>À la barre basse, en alternance avec les pompes, 90 secondes entre deux séries.</small></li>
-      <li><b>Pompes, pieds surélevés</b><span class="ch">3 × 8–15</span></li>
-      <li><b>Relevés de genoux, suspendu</b><span class="ch">3 × 8–15</span><small>1 minute de repos.</small></li>
+      <li><b>Minute 1 : tractions</b><span class="ch">10</span></li>
+      <li><b>Minute 2 : pompes</b><span class="ch">10</span></li>
+      <li><b>Minute 3 : dips</b><span class="ch">10</span><small>Descends jusqu'à ce que l'épaule soit à la hauteur du coude, pas plus bas.</small></li>
+      <li><b>Et tu recommences</b><span class="ch">10 tours</span><small>100 tractions, 100 pompes, 100 dips.</small></li>
     </ul>
-    <p class="note">Toutes les séries en haut de la fourchette : ajoute 2 à 3&nbsp;kg dans un sac à dos bien serré (1&nbsp;litre d'eau = 1&nbsp;kg) et repars du bas.</p>
-    <p class="note">Moins de 5 tractions : monte en sautant et redescends en 5 secondes.</p>
+    <ul class="l">
+      <li><b>Échauffement, 5 minutes :</b> épaules, coudes, poignets, quelques tractions faciles.</li>
+      <li><b>Plus moyen d'en faire 10 propres :</b> passe à 5 par minute et note ton total. Tu montes vers 100 jour après jour.</li>
+      <li><b>100, 100 et 100 propres, trois matins de suite :</b> 2&nbsp;kg dans un sac à dos bien serré (2&nbsp;litres d'eau), un matin sur deux.</li>
+      <li><b>Douleur vive au coude ou à l'épaule :</b> tu arrêtes cet exercice, tu gardes les deux autres.</li>
+    </ul>
   </div>
 </section>
 
 <section id="salle">
   <div class="carte salle">
-    <div class="tete"><h3>Salle : épaules, dos, bras</h3><span class="ch">lundi, jeudi · 55 min</span></div>
+    <div class="tete"><h3>Le soir : épaules et bras</h3><span class="ch">lundi, mercredi, samedi · 55 min</span></div>
     <ul class="lignes">
       <li><b>Élévations latérales, haltères</b><span class="ch">5 × 12–20</span><small>En premier : c'est la largeur d'épaules. 1 minute de repos.</small></li>
       <li><b>Développé haltères, assis</b><span class="ch">3 × 6–12</span><small>2 à 3 minutes de repos.</small></li>
-      <li><b>Tirage vertical à la poulie</b><span class="ch">3 × 8–12</span><small>Ou rowing assis à la poulie si la machine est prise. 2 minutes.</small></li>
       <li><b>Oiseau à la machine, ou face pull</b><span class="ch">3 × 12–20</span><small>1 minute.</small></li>
       <li><b>Curl, barre EZ ou haltères</b><span class="ch">3 × 8–12</span><small>Pas la barre droite. La dernière série en marteau, pouces vers le haut. Tu enchaînes sans pause avec le triceps.</small></li>
       <li><b>Extension triceps à la poulie, au-dessus de la tête</b><span class="ch">3 × 10–15</span><small>1 minute de repos, puis tu reprends au curl.</small></li>
       <li><b>Avant-bras : flexion, puis extension des poignets</b><span class="ch">3 × 15–20</span><small>Haltères légers, avant-bras posés sur les cuisses : une série paumes vers le haut, une série paumes vers le bas, trois fois de suite.</small></li>
     </ul>
     <p class="note">Toutes les séries en haut de la fourchette : le poids au-dessus, et repars du bas.</p>
-    <p class="note">Le jeudi, dès la 3<sup>e</sup> semaine : le cou pour finir, 2 séries de flexion et 2 d'extension.</p>
+    <p class="note">Ni tirage ni dips : c'est fait le matin. Pas d'EMOM ce matin-là ? Finis par le tirage vertical à la poulie, 3 × 8–12.</p>
   </div>
 </section>
 
 <section id="jambes">
   <div class="carte jambes">
-    <div class="tete"><h3>Jambes et cou</h3><span class="ch">dimanche · 55 min</span></div>
+    <div class="tete"><h3>Le soir : jambes et cou</h3><span class="ch">mardi, jeudi · 55 min</span></div>
     <ul class="lignes">
       <li><b>Presse à cuisses</b><span class="ch">3 × 8–12</span><small>Pieds au milieu du plateau. Descends tant que tes fesses restent collées au siège, sans verrouiller les genoux en haut. 2 à 3 minutes de repos.</small></li>
       <li><b>Mollets, à la presse</b><span class="ch">3 × 10–15</span><small>Juste après, sur la même machine : pointes des pieds en bas du plateau, jambes tendues. Laisse les talons descendre, 2 secondes de pause en bas. Ou debout sur une marche, un haltère dans la main. 1 minute.</small></li>
@@ -363,7 +367,7 @@
       <li><b>Jamais :</b> d'à-coups, d'échec, de pont sur la tête, de cercles avec la tête. Ne laisse pas la tête tomber plus bas que le banc.</li>
       <li><b>Tu arrêtes tout de suite si :</b> fourmillements dans un bras ou une main, vertige, mal de tête, douleur vive. Si ça revient la fois suivante : plus de cou tant que tu ne t'es pas fait examiner.</li>
       <li><b>Courbatures :</b> deux ou trois jours les premières fois, c'est normal.</li>
-      <li><b>Dès la 3<sup>e</sup> semaine :</b> une 2<sup>e</sup> fois, à la fin de la salle du jeudi, 2 séries de chaque (5&nbsp;minutes). Le cou progresse plus vite à deux fois par semaine qu'à une.</li>
+      <li><b>Deux fois par semaine :</b> le mardi et le jeudi, avec les jambes. Il progresse plus vite qu'à une seule.</li>
     </ul>
     <p class="note">Le cou ne grossit avec aucun autre exercice : il lui faut ce travail direct. Compte trois mois pour voir la différence.</p>
   </div>
@@ -379,15 +383,15 @@
       <li><b>Exercices :</b> les mêmes tant que tu progresses. Tu en changes un après trois semaines sans progrès.</li>
       <li><b>Séance ratée :</b> elle ne se rattrape pas, tu continues.</li>
       <li><b>Le matin :</b> les premières semaines, tu peux être un peu moins fort qu'en fin de journée. Le corps s'habitue à l'heure, et le muscle pousse pareil.</li>
-      <li><b>L'hiver :</b> à 7&nbsp;h il fait encore nuit, le jour se lève vers 7&nbsp;h&nbsp;45. Parc pas éclairé : pars à 7&nbsp;h&nbsp;30. Par temps froid, 10&nbsp;minutes d'échauffement au lieu de 5.</li>
-      <li><b>Pluie :</b> salle. <b>Salle fermée ou voyage :</b> parc, plus 4 séries d'élévations latérales avec deux bidons d'eau (5&nbsp;litres = 5&nbsp;kg).</li>
+      <li><b>L'hiver :</b> le jour se lève vers 7&nbsp;h&nbsp;45, juste après ton échauffement. Par temps froid, 10&nbsp;minutes d'échauffement au lieu de 5.</li>
+      <li><b>Pluie :</b> l'EMOM à la salle, elle ouvre à 6&nbsp;h. <b>Salle fermée ou voyage :</b> le parc, plus 4 séries d'élévations latérales avec deux bidons d'eau (5&nbsp;litres = 5&nbsp;kg).</li>
     </ul>
   </div>
   <div class="carte">
     <h3>La semaine plancher</h3>
-    <p>Examens, voyage, grosse fatigue : deux séances, un parc et une salle, à deux jours d'écart. Elle garde ton muscle, elle ne le fait pas grossir.</p>
-    <p class="note">Semaine seulement chargée : c'est la séance jambes et cou qui saute en premier.</p>
-    <p class="note">Le jour d'un examen : rien avant l'examen. Après, si tu en as envie.</p>
+    <p>Voyage, grosse fatigue : deux séances, un parc et une salle, à deux jours d'écart. Elle garde ton muscle, elle ne le fait pas grossir.</p>
+    <p class="note">Semaine seulement chargée : c'est une séance jambes et cou qui saute en premier.</p>
+    <p class="note">Les examens : pas de salle la veille, rien avant l'épreuve. Après, si tu en as envie.</p>
   </div>
   <div class="carte">
     <h3>Épaules et coudes</h3>
@@ -400,10 +404,10 @@
   <div class="carte">
     <h3>Plus tard</h3>
     <ul class="l">
-      <li>Pompes à 3 × 15 : garde-en 2 séries, et à la salle remplace le développé assis par un développé incliné aux haltères, 3 × 8–12.</li>
+      <li>Les pompes deviennent faciles : pieds surélevés, sur un banc.</li>
       <li>Sac à dos à plus de 15&nbsp;kg : une pause de 2 secondes en bas plutôt que plus de poids, ou une ceinture de lest.</li>
       <li>Le cou, après deux mois : ajoute la flexion sur le côté, allongé sur le flanc, 2 séries de 12 à 20 par côté.</li>
-      <li>L'été : le parc tôt le matin ou au coucher du soleil.</li>
+      <li>L'été : le parc plus tôt, avant la chaleur.</li>
     </ul>
   </div>
 </section>
@@ -446,7 +450,7 @@
       <li><b>Visage : Skinoren</b><span class="ch">3</span><small>En couche fine sur la peau sèche, sur toutes les zones où tu fais des boutons : environ 2,5&nbsp;cm de crème. Mains lavées après.</small></li>
       <li><b>Crème solaire</b><span class="ch">4</span><small>Sur le visage, avant de sortir au soleil.</small></li>
     </ul>
-    <p class="note">Jours de séance : tout se fait à la douche de 8&nbsp;h&nbsp;20, pas au réveil. Mardi et vendredi : au lever. Le Benzac Wash remplace les deux crèmes sur ton dos à partir du mercredi 30&nbsp;décembre : en pharmacie, sans ordonnance, tube de 100&nbsp;g.</p>
+    <p class="note">Tout se fait à la douche de 8&nbsp;h&nbsp;20, après le parc. Le vendredi : au lever. Le soir, en rentrant de la salle : 3&nbsp;minutes au gel doux, rien de plus. Le Benzac Wash remplace les deux crèmes sur ton dos à partir du mercredi 30&nbsp;décembre : en pharmacie, sans ordonnance, tube de 100&nbsp;g.</p>
   </div>
   <div class="carte">
     <div class="tete"><h3>Le soir, vers 21&nbsp;h&nbsp;10</h3><span class="ch">visage : rétinol</span></div>
@@ -466,7 +470,7 @@
       <li><b>Ça gonfle :</b> tu arrêtes tout et tu fais examiner.</li>
       <li><b>Après la séance :</b> douche dès que tu rentres, t-shirt propre. La sueur qui sèche sur le dos entretient les boutons.</li>
       <li><b>Linge :</b> serviette de visage propre tous les 2 à 3 jours, une serviette blanche pour le dos, taie d'oreiller le mercredi et le dimanche, draps le dimanche.</li>
-      <li><b>Pas de lait :</b> c'est déjà dans tes repas.</li>
+      <li><b>Le lait :</b> tu as choisi de le garder. Fin janvier, compare avec tes photos de fin décembre : si rien n'a changé, c'est la première chose à enlever.</li>
     </ul>
     <p class="note">Les premières semaines de rétinol, la peau peut tirer et quelques boutons sortir. Compte 4 à 6 semaines pour juger le dos, 8 à 12 pour le visage, avec une photo toutes les 4 semaines, même endroit, même lumière.</p>
   </div>
@@ -483,7 +487,7 @@
     </ul>
     <p class="note">Environ 2&nbsp;700&nbsp;kcal et 135&nbsp;g de protéines. 2&nbsp;litres d'eau entre la rupture et l'aube. Pas de règle de la balance ce mois-là.</p>
     <ul class="l">
-      <li><b>Séances :</b> trois par semaine, en alternant (parc, salle, parc, puis salle, parc, salle), ou la semaine plancher. Jambes et cou : en plus, seulement si tu te sens bien.</li>
+      <li><b>Séances :</b> une par jour au plus, trois par semaine, en alternant (parc, salle, parc, puis salle, parc, salle), ou la semaine plancher. Jambes et cou : en plus, seulement si tu te sens bien.</li>
       <li><b>Quand :</b> dans l'heure avant la rupture, avec une série de moins par exercice et sans aller à l'échec ; ou après une rupture légère (dattes, eau, shake), le repas après la séance.</li>
     </ul>
   </div>
