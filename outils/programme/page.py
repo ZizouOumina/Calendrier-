@@ -12,8 +12,7 @@ X = {  # consignes courtes des blocs que la Batcave remplit elle-même
  'Coucher': "Au lit. Si tu ne dors pas au bout de 20 min, lève-toi, lis 10 min sous une lumière faible, et reviens.",
  'Trajet retour': "Retour tranquille, sans réviser.",
 }
-# dès le 26 décembre (nuit de travail du 26 au 27, puis une heure plus tôt chaque jour ; lever 05:30 et au lit à 22:00 dès le
-# 1er janvier) : la douche reprend le Skinoren, le vendredi reprend la mosquée
+# dès le 26 décembre : la douche reprend le Skinoren, le vendredi reprend la mosquée (lever 05:30, au lit à 22:00 dès le lundi 28)
 X26 = {
  'Douche + préparation': "Fenêtres ouvertes 10 min. Le visage au nettoyant, le corps au gel doux, le shampoing. Sèche en tamponnant, puis le "
    "Skinoren en couche fine, visage et dos ; les mains lavées après. Crème solaire sur le visage avant de sortir au soleil. Ça gonfle : tu "
@@ -115,12 +114,14 @@ h3{font-size:20px;margin:34px 0 8px}
 <ul class="rules">
 <li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, puis le reste du bloc.</li>
 <li>Fin de chaque tema : 3 min de page blanche, de tête. Tu ne relis que ce que tu as raté.</li>
-<li>En retard ? Chaque matière a sa liste de cours : tu la suis dans l'ordre, pas l'horloge. Le bloc suivant de la matière reprend où tu es.</li>
-<li>Toujours en retard le 2 janvier ? C'est la Doc qui passe après le 13 janvier, avec l'Antro : l'Anat, l'Epi et la Bio d'abord.</li>
+<li>En retard ? Les nouveaux cours d'abord, dans l'ordre : le bloc suivant de la matière reprend où tu es. C'est la révision du soir qui saute, jamais un cours.</li>
+<li>« Revoir » un cours : ses tableaux de tête, puis tous ses QCM. Tu ne relis pas le cours.</li>
+<li>La Doc et l'Antro commencent le 13 janvier au soir, après l'examen de Bio : avant, seulement l'Anat, l'Epi et la Bio.</li>
 <li>En avance : tu continues la liste de la matière.</li>
 <li>Les cartes d'un cours : importe son fichier, suspends ses detalle (tag:detalle -is:suspended, puis Cmd+A et Cmd+J), puis un paquet filtré « tag:anatomia-1 tag:tema-6.1 is:new ». Pour une autre matière : epidemiologia, biologia-celular, documentacion ou antropologia.</li>
-<li>Lever à 10:30 le dimanche 27 décembre, puis une heure plus tôt chaque jour : 9:00, 8:00, 7:00, 6:00, et 5:30 dès le 1er janvier. À l'heure, même après une mauvaise nuit. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
-<li>La séance du matin : jamais la veille d'un examen, ni avant l'épreuve. Séance ratée : elle ne se rattrape pas.</li>
+<li>Lever à 05:30 et au lit à 22:00, tous les jours, même après une mauvaise nuit. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
+<li>L'EMOM à 07:30, sauf le vendredi et les matins d'examen. La salle à 18:00, sauf le vendredi, la veille d'un examen et quand elle est fermée. Séance ratée : elle ne se rattrape pas.</li>
+<li>Deux shakes par jour, chacun en deux moitiés, jamais avec un repas.</li>
 <li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
 </ul>
 </div>
@@ -139,9 +140,10 @@ const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y,
 const mn = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAGES = [['Images d\'Anat', /Images d'Anat/, 'https://claude.ai/artifact/Bz6siCG6usUVbVeTZ4VGfT'], ['QCM', /page QCM|\d QCM/i, 'https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S'], ['Anat en tableaux', /Anat en tableaux/, 'https://claude.ai/artifact/S7zBvxqHP971V8oQm8Uakt']];
+const nom = l => String(l).replace(/^B\d · /, '');
 const lien = p => '<a href="' + p[2] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>';
 const liens = t => { const l = PAGES.filter(p => p[1].test(t || '')); return l.length ? '<div class="go">' + l.map(lien).join('') + '</div>' : ''; };
-const mat = l => /Examen/.test(l) ? 'exam' : /Anat|Consolidation|QCM 1\.1/.test(l) ? 'anat' : /\bEpi\b/.test(l) ? 'epi' : /\bBio\b/.test(l) ? 'bio' : /\bDoc\b/.test(l) ? 'doc' : /Antro/.test(l) ? 'antro' : /^Examen/.test(l) ? 'exam' : '';
+const mat = l => /Examen/.test(l) ? 'exam' : /Anat|Revoir|Consolidation|QCM 1\.1/.test(l) ? 'anat' : /\bEpi\b/.test(l) ? 'epi' : /\bBio\b/.test(l) ? 'bio' : /\bDoc\b/.test(l) ? 'doc' : /Antro/.test(l) ? 'antro' : /^Examen/.test(l) ? 'exam' : '';
 const blocs = j => { const b = P[j] || []; const n = P[JOURS[JOURS.indexOf(j) + 1]];
   return b.map((x, i) => ({h: x[0], l: x[1], c: x[2] || X[x[1]] || '', fin: i + 1 < b.length ? b[i + 1][0] : (n ? n[0][0] : null), demain: i + 1 >= b.length})); };
 /* la journée vécue : du lever jusqu'au coucher, même passé minuit (la fin de la nuit est écrite en tête du jour suivant) */
@@ -169,11 +171,11 @@ function rendNow(cur){
   const dort = x.l === 'Coucher';
   const dur = m => m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
   el.innerHTML = '<div class="k">Maintenant' + (reste !== null ? ' · encore ' + dur(reste) : '') + '</div>'
-    + '<div class="t">' + esc(dort ? 'Dors' : x.l) + '</div>'
+    + '<div class="t">' + esc(dort ? 'Dors' : nom(x.l)) + '</div>'
     + '<div class="h">' + esc(x.h) + (x.fin ? ' → ' + esc(x.fin) : '') + '</div>'
     + (x.c ? '<p class="c">' + esc(x.c) + '</p>' : '') + liens(x.c)
     + (tot ? '<div class="bar"><i style="width:' + Math.min(100, Math.round(100 * (cur.t - deb) / tot)) + '%"></i></div>' : '')
-    + (nxt ? '<div class="next">Ensuite, à ' + esc(nxt.h) + '\u00a0: <b>' + esc(nxt.l) + '</b></div>' : '');
+    + (nxt ? '<div class="next">Ensuite, à ' + esc(nxt.h) + '\u00a0: <b>' + esc(nom(nxt.l)) + '</b></div>' : '');
 }
 function rendExams(){
   const auj = dt(iso(new Date()));
@@ -189,8 +191,8 @@ function rendJours(){
 }
 function rendJour(cur){
   const d = dt(sel), b = vecue(sel);
-  document.getElementById('titre').textContent = JL[d.getDay()][0].toUpperCase() + JL[d.getDay()].slice(1) + ' ' + d.getDate() + ' ' + ML[d.getMonth()];
-  const etudes = b.filter(x => /^B\d · /.test(x.l)).map(x => x.l.replace(/^B\d · /, ''));
+  document.getElementById('titre').textContent = JL[d.getDay()][0].toUpperCase() + JL[d.getDay()].slice(1) + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + ML[d.getMonth()];
+  const etudes = b.filter(x => /^B\d · /.test(x.l)).map(x => nom(x.l));
   const ex = examDe(sel);
   document.getElementById('obj').textContent = (ex ? 'Examen ' + (/^[AE]/.test(ex[2]) ? "d'" : 'de ') + ex[2] + ' à ' + ex[1] + '. ' : '') + (etudes.length ? 'Au programme : ' + etudes.join(' · ') : '');
   const auj = iso(new Date());
@@ -198,7 +200,7 @@ function rendJour(cur){
     const ici = cur && cur.j === x.j && cur.i === x.i, passe = cur ? x.j < cur.j || (x.j === cur.j && x.i < cur.i) : x.j < auj;
     const m = mat(x.l);
     return '<li class="' + (ici ? 'ici' : passe ? 'passe' : '') + '"><div class="hh">' + esc(x.h) + (x.fin && i + 1 < b.length ? '<small>→ ' + esc(x.fin) + '</small>' : '') + '</div>'
-      + '<div class="l' + (m ? ' m-' + m : '') + '"><i></i>' + esc(x.l) + '</div>' + (x.c ? '<div class="c">' + esc(x.c) + liens(x.c) + '</div>' : '') + '</li>'; }).join('');
+      + '<div class="l' + (m ? ' m-' + m : '') + '"><i></i>' + esc(nom(x.l)) + '</div>' + (x.c ? '<div class="c">' + esc(x.c) + liens(x.c) + '</div>' : '') + '</li>'; }).join('');
 }
 function tout(){
   const cur = courant();
