@@ -664,7 +664,7 @@ compose('2026-12-26', [
 compose('2026-12-27', [
     ('13:05', 'Lever, lumière, shake', "Ton shake, puis la fin du 6.3."), ('13:20', 'Temps libre', "Le 6.3 est fini : 12 cours d'Anat sur 23."),
     ('14:45', 'Déjeuner', DEJ_DIMANCHE), ('17:15', '💪 Salle', "Épaules, dos, bras, avant-bras."), ('19:10', 'Douche + préparation'),
-    ('20:15', 'Coucher', "Au lit, tôt. Réveils à 05:30, 05:35 et 05:40, téléphone loin du lit, volume à fond.")])
+    ('20:15', 'Coucher', "Au lit. Réveils à 07:30, 07:35 et 07:40, téléphone loin du lit, volume à fond.")])
 # ── Samedi 26, 14:50 : « Lance les fiches des cours de biocell et de épi. Et les qcm » ───────────────────────────────────────
 # Un bloc d'Epi ou de Bio se fait donc comme un bloc d'Anat : la fiche, puis 10 QCM du tema ; les cartes passent à l'Anki. Les durées ne
 # bougent pas (1 min par diapo et 30 s par carte esencial, soit 8 min par page de fiche et 10 min de QCM) : les blocs non plus.
@@ -730,29 +730,33 @@ R.update({
 })
 MATIN = 'La prière de l\'aube, puis ta page de Coran.'
 # lundi 28 et mardi 29 : les onze derniers cours d'Anat, un par bloc (835 min), et 275 min d'anciens cours, l'après-midi et le soir
-# (lundi, à sa demande du dimanche soir : une marche à la place de l'EMOM, qui commence mardi ; les shakes seulement s'il a faim)
+# (lundi, à sa demande du dimanche soir : une marche à la place de l'EMOM, qui commence mardi ; les shakes seulement s'il a faim ; lever à
+# 07:30 : la journée glisse de deux heures, le 3.1 passe du lundi soir au mercredi 30, 06:50)
 FAIM = "Si tu as faim : "
 compose('2026-12-28', [
-    ('05:30', 'Lever, lumière, petit-déj', LEVER_5.replace("Puis la moitié de shake qui t'attend au frigo depuis hier, doucement.",
+    ('07:30', 'Lever, lumière, petit-déj', LEVER_5.replace("Puis la moitié de shake qui t'attend au frigo depuis hier, doucement.",
      "Puis, si tu as faim, une banane ou un peu de riz blanc.").replace("un grand verre d'eau", "un verre d'eau par petites gorgées")),
-    ('05:45', 60, cours_fiche('8', '06:45')), ('06:45', 'Prière + Coran (1 page)', MATIN),
-    ('07:00', 'Anki matinal', "Les cartes dues, les rouges d'abord. Stop à 07:30, même s'il en reste : la suite ce soir à 21:00."),
-    ('07:30', '🚶 Marche au parc, puis petit-déj au calme', "20 min de marche, tranquille. En rentrant : de l'eau par petites gorgées, puis une banane ou du riz "
-     "blanc si tu as faim. L'EMOM commence demain. Retour pour 08:20."),
-    ('08:20', 'Douche (demi-shake si tu as faim)', FAIM + MIXER_1[0].lower() + MIXER_1[1:] % '10:10' + " Pas faim ? Rien. Puis la douche. " + douche('2026-12-28')),
-    ('08:40', 90, cours_fiche('9.1', '10:10')), ('10:10', 'Pause', PAUSE_10 + " Si tu as faim : l'autre moitié de ton shake, ou une banane."), ('10:20', 70, cours_fiche('9.2', '11:30')),
-    ('11:30', 'Pause', PAUSE_10), ('11:40', 70, cours_fiche('10.1', '12:50', retard="Pas fini à %s ? Tu finis d'abord, puis tu manges.")),
-    ('12:50', 'Déjeuner', BOITE[0].upper() + BOITE[1:] + " Commence par la moitié, le reste si tu as encore faim. La prière de midi entre vers 13:05."),
-    ('13:25', '🚶 Marche au soleil', MARCHE_5.replace('14:20', '13:40')),
-    ('13:40', 50, cours_fiche('10.2', '14:30', " La suite du 10.1, et le plus court de la journée.")), ('14:30', 'Pause', PAUSE_10),
-    ('14:40', 90, cours_fiche('11', '16:10', " Le dernier cours nouveau de la journée.")),
-    ('16:10', 'Prière + demi-shake', "La prière de l'après-midi. Puis, si tu as faim, m" + MIXER_2[1:] + " Pas faim ? Une banane."),
-    ('16:30', 70, ('Revoir 1.1, 1.2, 2.2, 2.3 : tableaux + QCM', "« Anat en tableaux » : les 17 tableaux de 1.1, 1.2, 2.2 et 2.3 (pièges et détails). Puis "
-     "page QCM : touche ces 4 cours dans « Tes cours », puis « Mes erreurs », jusqu'à la dernière (une vingtaine). " + METHODE_REVOIR
-     + " Un cours d'aujourd'hui pas fini ? Tu le finis d'abord ici.")),
-    ('17:40', 'Pause', PAUSE_SOLEIL), ('18:05', 70, revoir('2.1')), ('19:15', 'Dîner', diner('2026-12-28').replace("Après, 1 orange et la créatine, 5 g.", "Commence par la moitié, le reste si tu as encore "
+    ('07:45', 'Prière + Coran (1 page)', "La prière de l'aube d'abord (jusqu'à 08:18), puis ta page de Coran."),
+    ('08:00', 60, cours_fiche('8', '09:00')),
+    ('09:00', '🚶 Marche dehors, 20 min', "20 min de marche, tranquille, à la lumière du jour. En rentrant : de l'eau par petites gorgées, puis une banane ou "
+     "du riz blanc si tu as faim. L'EMOM commence demain. Retour pour 09:20."),
+    ('09:20', 'Douche (demi-shake si tu as faim)', FAIM + MIXER_1[0].lower() + MIXER_1[1:] % '11:10' + " Pas faim ? Rien. Puis la douche. " + douche('2026-12-28')),
+    ('09:40', 90, cours_fiche('9.1', '11:10')), ('11:10', 'Pause', PAUSE_10 + " Si tu as faim : l'autre moitié de ton shake, ou une banane."),
+    ('11:20', 70, cours_fiche('9.2', '12:30')), ('12:30', 'Pause', PAUSE_10),
+    ('12:40', 70, cours_fiche('10.1', '13:50', retard="Pas fini à %s ? Tu finis d'abord, puis tu manges.")),
+    ('13:50', 'Déjeuner', "La prière de midi d'abord (elle entre vers 13:05). " + BOITE[0].upper() + BOITE[1:] + " Commence par la moitié, le reste si tu as "
+     "encore faim."),
+    ('14:25', '🚶 Marche au soleil', MARCHE_5.replace('14:20', '14:40')),
+    ('14:40', 50, cours_fiche('10.2', '15:30', " La suite du 10.1, et le plus court de la journée.")), ('15:30', 'Pause', PAUSE_10),
+    ('15:40', 90, cours_fiche('11', '17:10', " Le dernier cours nouveau de la journée.")),
+    ('17:10', 'Prière + demi-shake', "La prière de l'après-midi d'abord (jusque vers 17:50). Puis, si tu as faim, m" + MIXER_2[1:] + " Pas faim ? Une banane."),
+    ('17:40', 70, ('Revoir 1.1, 1.2, 2.2, 2.3 : tableaux + QCM', "La prière du coucher du soleil dès qu'elle entre (vers 17:50). « Anat en tableaux » : les 17 "
+     "tableaux de 1.1, 1.2, 2.2 et 2.3 (pièges et détails). Puis page QCM : touche ces 4 cours dans « Tes cours », puis « Mes erreurs », jusqu'à la "
+     "dernière (une vingtaine). " + METHODE_REVOIR + " Un cours d'aujourd'hui pas fini ? Tu le finis d'abord ici.")),
+    ('18:50', 'Anki', "Lance ton riz. Puis les cartes dues, les rouges d'abord. Stop à 19:15, même s'il en reste : la suite à 21:00."),
+    ('19:15', 'Dîner', diner('2026-12-28').replace("Après, 1 orange et la créatine, 5 g.", "Commence par la moitié, le reste si tu as encore "
      "faim. Après, 1 orange. Pas de créatine ce soir.")),
-    ('20:00', 60, revoir('3.1', note=" Stop à 21:00, même s'il en reste. Un cours d'aujourd'hui pas fini ? Tu le finis ici, et le 3.1 passe à mercredi.")),
+    ('20:00', 60, revoir('2.1', note=" Un cours d'aujourd'hui pas fini ? Tu le finis d'abord ici. Stop à 21:00, même s'il en reste.")),
     ('21:00', 'Anki du soir + bilan', ANKI_SOIR), ('21:10', 'Peau + étirements', PEAU_ACHAT), ('21:30', 'Écran off', ECRAN_5),
     ('21:45', 'Brossage de dents'), ('22:00', 'Coucher', coucher())])
 compose('2026-12-29', [
@@ -772,13 +776,18 @@ compose('2026-12-29', [
     ('21:10', 'Peau + étirements', PEAU), ('21:30', 'Écran off', ECRAN_5), ('21:45', 'Brossage de dents'), ('22:00', 'Coucher', coucher())])
 # du mercredi 30 au samedi 2 : l'Epi (1 053 min) puis la Bio (910 min) dans les blocs de 90 min ; les anciens cours d'Anat tôt le matin et le
 # soir, finis le jeudi 31 ; puis le 8, le 9.1 et le 9.2. La fin de la Bio tombe le dimanche 3 à 06:50.
-RATTRAPAGE = ("Anat : 3.1, ou les images", "Le 3.1 pas fini lundi ? Tu le finis ici : ses tableaux, puis « Série de 10 » à la chaîne. Déjà fait ? « Images "
-              "d'Anat » : deux fois 10 images de 3.1, 3.2 et 4, puis « Mes erreurs » sur la page QCM.")
-J('2026-12-30', [RATTRAPAGE, E, E, E, E, E, revoir('5')])
+# mercredi, 06:50 (40 min) : les 6 tableaux du 3.1 et ses 30 questions ratées ; ses 43 questions jamais vues passent au mercredi 6, à 16:10.
+REVOIR_31 = ('Revoir 3.1 : tableaux + QCM', "Le 3.1, celui qui te coûte le plus de points : ses 6 tableaux (« Anat en tableaux », onglet 3.1, les pièges "
+             "d'abord), puis, page QCM, touche 3.1 dans « Tes cours » et « Mes erreurs » : 30 questions que tu as ratées. " + METHODE_REVOIR
+             + " Stop à 07:30, même s'il en reste.")
+R['Anat : QCM 3.1 → 5'] = ("Page QCM : le 3.1 d'abord, « Série de 10 » à la chaîne, jusqu'à la dernière question (une quarantaine jamais vues). Puis une "
+                           "série de 10 de 3.2, de 4 et de 5. Puis « Images d'Anat » : 2 fois 10 images de 3.1, 3.2 et 4, les tissus où tu perds des points. "
+                           "Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.")
+J('2026-12-30', [REVOIR_31, E, E, E, E, E, revoir('5')])
 J('2026-12-31', [revoir('6.2')] + [E + Bi] * 5 + [revoir('6.3'), revoir('6.1', note=" Après lui, tous tes anciens cours sont revus.")])
 J('2027-01-01', [revoir('8', '9.2')] + [E + Bi] * 6 + [revoir('9.1')])
 J('2027-01-02', [Bi] * 7)
-# du dimanche 3 au mercredi 6 : l'Anat. Tous les tableaux et tous les QCM sont faits le mardi 5 à 10:10.
+# du dimanche 3 au mercredi 6 : l'Anat. Tous les tableaux sont faits le mardi 5 à 10:10, et tous les QCM, sauf la fin du 3.1 (mercredi 6).
 J('2027-01-03', [Bi, 'Anat : examen blanc', 'Anat : correction', V, V, 'Anat : questions écrites', V])
 for m, q in FILES.items(): assert m in ('Doc', 'Antro', 'Revoir') or not q['q'], ('pas fini', m, q['q'])
 J('2027-01-04', ['Anat : tes erreurs', V, 'Anat : images', 'Anat : examen blanc', 'Anat : correction', V, 'Epi : page blanche 1 → 7'])

@@ -1,5 +1,12 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 28 décembre, 02:00 — lundi commence à 07:30, le 3.1 passe à mercredi
+> **Lundi 28** : lever à 07:30. 08:00 le 8, 09:40 le 9.1, 11:20 le 9.2, 12:40 le 10.1, 14:40 le 10.2, 15:40 le 11 (fini à 17:10).
+>   Puis les anciens cours : 17:40 1.1 à 2.3, 20:00 le 2.1. Au lit à 22:00.
+> **Le 3.1** : mercredi 30 à 06:50, ses 6 tableaux et ses 30 questions ratées ; ses 43 questions jamais vues, mercredi 6 janvier à 16:10.
+> **Le reste ne bouge pas** : mardi 29 commence à 05:30, et l'Anat est toujours finie mardi à 15:10.
+> **Mis à jour** : l'agenda (lundi 28, mercredi 30 et mercredi 6), `outils/programme/gen.py`, « Programme des examens ».
+
 > ### Dimanche 27 décembre, 21:45 — les abdos ajoutés à la salle, lundi plus léger, objectif 75 à 78 kg
 > **Ce qu'il veut** : « Je veux un corps comme ça » (sec, épaules larges, dos en V, abdos visibles). Visé : 72 kg vers l'automne 2027,
 >   puis 75 à 78 kg, environ deux ans en tout.
