@@ -1,5 +1,16 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Lundi 28 décembre, 14:30 — lundi commence à 15:00, l'Anat finit mercredi 30 à 08:35
+> **Lundi 28** : 15:00 le 8, 16:15 le 9.1, 18:10 le 9.2, 20:05 le 10.1 (s'il tient ; sinon mardi 18:05). Au lit à 23:00.
+> **Mardi 29** (lever 08:00) : 08:40 le 10.2, 09:40 le 11, 11:20 le 12.1, 13:40 le 12.2, 15:00 le 13.1, 16:45 les courses, 18:05 le 13.2 ou le cours
+>   qui manque. Au lit à 22:00.
+> **Mercredi 30** (lever 06:30) : 07:15 le 7, les 23 cours sont vus à 08:35. L'Epi commence à 08:40, comme prévu. 18:05 le 3.1 et le 4, 20:00 le 5.
+> **Sport** : ni EMOM ni salle avant jeudi 31. L'EMOM commence jeudi à 07:30, la salle samedi 2. Lever à 05:30 dès jeudi.
+> **Les anciens cours déplacés** (1.1 à 2.3, 3.2) : lundi 4 janvier, 12:00 et 14:20, à la place du deuxième des trois examens blancs d'Anat. Il en
+>   reste deux : dimanche 3 et mardi 5.
+> **La cuisine de mercredi** : trois boîtes pour jeudi, vendredi et samedi. Un seul shake mercredi, les deux dès jeudi.
+> **Mis à jour** : l'agenda (28 → 31 décembre, 4 janvier, le plan du jour entier), `outils/programme/gen.py`, `page.py`, « Programme des examens ».
+
 > ### Lundi 28 décembre, 02:00 — lundi commence à 07:30, le 3.1 passe à mercredi
 > **Lundi 28** : lever à 07:30. 08:00 le 8, 09:40 le 9.1, 11:20 le 9.2, 12:40 le 10.1, 14:40 le 10.2, 15:40 le 11 (fini à 17:10).
 >   Puis les anciens cours : 17:40 1.1 à 2.3, 20:00 le 2.1. Au lit à 22:00.

@@ -119,9 +119,9 @@ h3{font-size:20px;margin:34px 0 8px}
 <li>La Doc et l'Antro commencent le 13 janvier au soir, après l'examen de Bio : avant, seulement l'Anat, l'Epi et la Bio.</li>
 <li>En avance : tu continues la liste de la matière.</li>
 <li>Les cartes d'un cours : importe son fichier, suspends ses detalle (tag:detalle -is:suspended, puis Cmd+A et Cmd+J), puis un paquet filtré « tag:anatomia-1 tag:tema-6.1 is:new ». Pour une autre matière : epidemiologia, biologia-celular, documentacion ou antropologia.</li>
-<li>Lever à 05:30 et au lit à 22:00, tous les jours, même après une mauvaise nuit. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
-<li>L'EMOM à 07:30, sauf le vendredi et les matins d'examen. La salle à 18:00, sauf le vendredi, la veille d'un examen et quand elle est fermée. Séance ratée : elle ne se rattrape pas.</li>
-<li>Deux shakes par jour, chacun en deux moitiés, jamais avec un repas.</li>
+<li>Lever à 05:30 et au lit à 22:00, tous les jours dès le jeudi 31 décembre, même après une mauvaise nuit. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
+<li>L'EMOM à 07:30 dès le jeudi 31 décembre, sauf le vendredi et les matins d'examen. La salle à 18:00 dès le samedi 2 janvier, sauf le vendredi, la veille d'un examen et quand elle est fermée. Séance ratée : elle ne se rattrape pas.</li>
+<li>Deux shakes par jour dès le jeudi 31 décembre, chacun en deux moitiés, jamais avec un repas.</li>
 <li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
 </ul>
 </div>
