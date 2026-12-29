@@ -49,11 +49,11 @@
 | Músculo | Eleva o deprime | Abduce o aduce | Rotación |
 |---|---|---|---|
 | Recto superior | **eleva** | aduce | medial |
-| Recto inferior | **deprime** | aduce | medial |
+| Recto inferior | **deprime** | aduce | medial (dice el curso; en realidad, **lateral**) |
 | Recto lateral | — | **abduce** | — |
 | Recto medial | — | **aduce** | — |
 | Oblicuo superior | **deprime** | abduce | medial |
-| Oblicuo inferior | **eleva** | abduce | **lateral** (el único) |
+| Oblicuo inferior | **eleva** | abduce | **lateral** (el único, según el curso) |
 
 - **Trampa:** el oblicuo «**superior**» **deprime** y el «**inferior**» **eleva**; los **dos oblicuos abducen**.
 - (d) **Rectos superior e inferior:** anillo tendinoso común (en la órbita, alrededor del foramen óptico) → región superocentral / inferocentral del globo.

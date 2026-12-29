@@ -80,7 +80,7 @@
 
 - (d) **Ramos del plexo cervical (tabla):** **superficiales** (sensitivos): occipital menor, auricular mayor (oído externo y ángulo de la mandíbula), cervical transverso y supraclavicular. **Profundos** (principalmente motores): asa cervical (infrahioideos y genihioideo), frénico y ramos segmentarios.
 - (d) **Organización del plexo braquial:** raíces (ramos anteriores) → **troncos** (superior, medio, inferior) → **divisiones** (anterior, posterior) → **fascículos o cordones** (lateral, medial, posterior) → **nervios**.
-- (d) **Sus 5 nervios terminales:** **axilar**: deltoides y redondo mayor · **musculocutáneo**: flexores del brazo · **radial**: posterior del brazo y antebrazo · **mediano**: anterior del antebrazo · **cubital**: anteromedial del antebrazo. Mediano y cubital: también algunos de la mano.
+- (d) **Sus 5 nervios terminales:** **axilar**: deltoides y redondo mayor (dice el curso; en realidad, redondo **menor**) · **musculocutáneo**: flexores del brazo · **radial**: posterior del brazo y antebrazo · **mediano**: anterior del antebrazo · **cubital**: anteromedial del antebrazo. Mediano y cubital: también algunos de la mano.
 
 ### Plexos lumbar, sacro y coxígeo
 
