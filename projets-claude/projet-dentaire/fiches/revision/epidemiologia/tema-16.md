@@ -131,7 +131,7 @@
 ### El virus y su evolución
 
 - **Virus:** **ARN de polaridad positiva**, familia **Flaviviridae**, **no cultivable**, con varios genotipos.
-- **Asociación principal:** el **90 %** es por **transfusiones**.
+- **Asociación principal:** el **90 %** es por **transfusiones** (dice el curso; hoy, en Europa, sobre todo drogas inyectadas, ~60 %: parte 10).
 - **Clínica:** suele ser **asintomática o leve**.
 - **Cronifica hasta el 85 %** (esquema: 70 %; tabla: 60-80 %) → **fibrosis, cirrosis, cáncer**.
 - (d) **Evolución de la infección aguda (esquema):** 15 % recuperación y eliminación · 15 % cirrosis rápida o aguda · 70 % infección persistente (40 % asintomática) → hepatitis crónica → 6 % insuficiencia hepática, 20 % cirrosis, 4 % carcinoma hepatocelular.

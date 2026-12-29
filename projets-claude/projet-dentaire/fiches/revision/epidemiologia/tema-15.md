@@ -113,7 +113,7 @@ La infección evoluciona por fases que **empeoran**: **aguda → crónica → SI
 
 - **Qué consigue:** reduce la **carga viral** (virus en sangre), incluso hasta hacerla **indetectable**.
 - **Supresión viral:** **<200 copias de VIH/ml** de sangre.
-- **Indetectable = NO transmite:** ni por **sexo**, ni por **agujas o jeringas**, ni de **madre a hijo**.
+- **Indetectable = NO transmite:** ni por **sexo**, ni por **agujas o jeringas**, ni de **madre a hijo** (dice el curso; en realidad, el riesgo cero solo está demostrado en el sexo; con agujas y de madre a hijo baja mucho, pero no es cero).
 
 ## 5. La transmisión
 

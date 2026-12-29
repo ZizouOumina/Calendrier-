@@ -175,7 +175,7 @@
 
 **Los pasos en la división (figura), desde el núcleo interfásico:**
 
-1. **Fosforilación** de las láminas → **profase** (envoltura en **fragmentos**).
+1. **Fosforilación** de las láminas → **profase** (envoltura en **fragmentos**). Ojo: según el tema 8, se rompe en la **prometafase**.
 2. **Desfosforilación** → **telofase temprana**.
 3. **Fusión de fragmentos de envoltura** → **telofase tardía**.
 4. **Fusión de cromosomas recubiertos**.

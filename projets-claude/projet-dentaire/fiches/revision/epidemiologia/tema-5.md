@@ -179,7 +179,7 @@
 | Gráfico | Para qué variables | Cómo es |
 |---|---|---|
 | Diagrama de barras | **nominales, ordinales y discretas** | **altura** proporcional a la frecuencia (huecos = valores no posibles) |
-| Diagrama de sectores | **cualitativas y cuasicuantitativas, NO ordinales** | **área** proporcional a la frecuencia |
+| Diagrama de sectores | **cualitativas y cuasicuantitativas, NO ordinales** (así en el curso; «cuasicuantitativa» suele ser otro nombre de «ordinal»: quédate con el NO) | **área** proporcional a la frecuencia |
 | Pictograma | **cualitativas** | — |
 | Histograma | **continuas agrupadas en intervalos** | X: límites exactos; Y: frecuencia; **sin espacio** entre rectángulos; su **área** = individuos del intervalo |
 | Polígono de frecuencias | **discretas** | **línea** trazada desde las barras o el histograma |

@@ -61,7 +61,7 @@ Normalmente es una **esfera de gran tamaño** con cromatina y **uno o varios nuc
 
 **Rotura y nueva formación de la envoltura durante la mitosis (figura):**
 
-1. **Fosforilación** de las láminas → **profase** (envoltura fragmentada).
+1. **Fosforilación** de las láminas → **profase** (envoltura fragmentada). Ojo: según el tema 8, se rompe en la **prometafase**.
 2. **Desfosforilación** → **telofase temprana**.
 3. **Fusión de los fragmentos** de envoltura → **telofase tardía**.
 4. **Fusión de los cromosomas recubiertos** → **núcleo interfásico**.

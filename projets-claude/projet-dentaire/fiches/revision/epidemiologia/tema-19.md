@@ -134,7 +134,7 @@ Se dividen según su **energía**.
 | **VIH-I** | **sarcoma de Kaposi** |
 | **VHS II y CMV** | **cuello uterino** |
 | **Helicobacter pylori** | **estómago** |
-| **Schistosoma haematobium** | **vejiga** (adenocarcinoma vesical) |
+| **Schistosoma haematobium** | **vejiga** (adenocarcinoma vesical, dice el curso; en realidad, sobre todo carcinoma escamoso) |
 | **Aflatoxina** (de hongos) | **hígado** (diap. 6: la clasifica como carcinógeno químico) |
 
 ### El medio ambiente

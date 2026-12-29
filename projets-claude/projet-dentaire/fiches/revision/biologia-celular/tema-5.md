@@ -71,7 +71,7 @@ La **PRS** (Partícula Reconocedora de Señal) es **citosólica**.
 - **Maduración y viaje:** la maduración de muchos acaba en el **Golgi**; viajan por **transporte vesicular**.
 - **Fosfolípidos nuevos:** entran en la hemimembrana citosólica y pasan a la otra por **flip-flop**.
 - (d) **Orgánulos que no incorporan vesículas** (mitocondrias y peroxisomas): reciben los lípidos con proteínas de intercambio (transportadores de lípidos). Figura: la de la fosfatidilcolina, del RE a la mitocondria.
-- (d) **Hormonas esteroideas:** salen del colesterol; su síntesis empieza en las mitocondrias y finaliza en el REL. Figura: LDL/HDL → colesterol → pregnenolona (mitocondria) → dehidroxicortisol (REL) → cortisol, de vuelta en la mitocondria.
+- (d) **Hormonas esteroideas:** salen del colesterol; su síntesis empieza en las mitocondrias y finaliza en el REL. Figura: LDL/HDL → colesterol → pregnenolona (mitocondria) → dehidroxicortisol (REL; así en la figura: es el desoxicortisol) → cortisol, de vuelta en la mitocondria.
 
 ### El glucógeno
 

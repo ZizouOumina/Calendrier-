@@ -165,7 +165,7 @@
 
 **Qué persigue:** crear **alarma social** y/o **intimidar al gobierno** (fines religiosos, económicos, políticos…).
 
-- (d) **Antecedente que cita el curso:** en las guerras entre franceses e indios americanos, los franceses distribuyeron **mantas infectadas con viruela**.
+- (d) **Antecedente que cita el curso:** en las guerras entre franceses e indios americanos, los franceses distribuyeron **mantas infectadas con viruela** (dice el curso; en realidad, fueron los británicos, en 1763).
 - (d) **Las 6 características básicas del agente:** disponibilidad, infectividad, letalidad, facilidad de producción, estabilidad y bajo coste.
 
 ### Las 3 categorías de agentes

@@ -4,7 +4,7 @@
 
 **Qué son:** **orgánulos** que suministran **la mayor parte de la energía (ATP)** de la célula.
 
-**Dónde están:** en **todas** las células de **animales, plantas y hongos**.
+**Dónde están:** en **todas** las células de **animales, plantas y hongos** (salvo los eritrocitos maduros).
 
 **Función:** al degradar glúcidos y lípidos, producen **energía (ATP)** y extraen nutrientes, **precursores de rutas metabólicas**.
 
@@ -117,7 +117,7 @@ La **supervivencia** de la célula depende de que sus mitocondrias estén **inta
 ### Las enfermedades mitocondriales
 
 - **Cuántas:** se conocen **más de 150**.
-- **Causa:** **mutaciones del ADNmt**; se heredan **solo de la madre**.
+- **Causa:** **mutaciones del ADNmt**; se heredan **solo de la madre** (otras, de genes del núcleo, no).
 - **Qué falla:** la **fosforilación oxidativa**. Hay menos capacidad de oxidar del todo las fuentes de energía (carbohidratos).
 - **Gravedad:** en general, **extremadamente severas**.
 - (d) **Tejidos afectados:** los que más ATP consumen: cerebro, corazón, hígado, músculo esquelético y ojos.

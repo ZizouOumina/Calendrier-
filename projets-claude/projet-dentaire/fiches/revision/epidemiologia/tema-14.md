@@ -96,7 +96,7 @@
 ### De origen vegetal: setas, mohos y leguminosas
 
 - (d) **Setas venenosas:** Amanita **phalloides, verna y muscaria**.
-- (d) **Micotoxinas:** toxinas de cientos de especies de **mohos/hongos** (cereales, frutos secos, café, cacao, especias…). Sus sustancias activas son todas **polipéptidos derivados del ácido lisérgico (LSD)**.
+- (d) **Micotoxinas:** toxinas de cientos de especies de **mohos/hongos** (cereales, frutos secos, café, cacao, especias…). Sus sustancias activas son todas **polipéptidos derivados del ácido lisérgico (LSD)** (dice el curso; en realidad, solo lo son las del cornezuelo).
 - (d) **Cornezuelo de centeno:** alcaloides del hongo **Claviceps purpurea** → **ergotismo**: alucinaciones, convulsiones, contracción arterial → **necrosis y gangrena**, sobre todo en extremidades. Aún hay brotes; la última intoxicación colectiva fue en Francia, 1951.
 - (d) **Latirismo:** por leguminosas **Lathyrus sativus** («almortas»; en España, gachas o aperitivo), con **aminoácidos tóxicos** sobre todo para el SN. Son tóxicas si forman **>30 % de la dieta** durante semanas o meses. Manifestación principal: **parálisis crónica de las piernas**.
 

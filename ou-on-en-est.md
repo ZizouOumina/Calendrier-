@@ -1,5 +1,17 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 09:25 — dix points des cours d'Epi et de Bio signalés, les 74 fiches relues
+> **Relecture** : les fiches des cinq matières lues en entier (Anat 23, Epi 20, Bio 13, Doc 8, Antro 10), chaque calcul d'Epi et chaque croisement de Bio
+>   refait : tous justes. En Doc et en Antro, rien de faux qui n'ait déjà sa note.
+> **Epi, six notes** : 5, « cuasicuantitativa » (souvent un autre nom d'« ordinal ») ; 13, les couvertures à la variole (les Britanniques, en 1763) ; 14,
+>   les mycotoxines (seules celles de l'ergot dérivent de l'acide lysergique) ; 15, « indetectable = no transmite » (risque nul démontré pour le sexe
+>   seulement) ; 16, « 90 % par transfusions » (aujourd'hui, en Europe, surtout les drogues injectées) ; 19, Schistosoma haematobium (surtout un carcinome
+>   épidermoïde).
+> **Bio, quatre notes** : 3 et 7, la rupture de l'enveloppe du noyau (leur figure dit profase, le tema 8 dit prometafase) ; 5, « dehidroxicortisol »
+>   (c'est le désoxycortisol) ; 6, les mitochondries (absentes des globules rouges mûrs) et leurs maladies (certaines viennent de gènes du noyau).
+> **Rien ne bouge ailleurs** : aucune réponse cochée ne change (au test, on répond comme le prof), les PDF gardent leurs numéros de page. Fiches, cartes du
+>   dépôt et cinq explications de QCM ; page QCM à jour.
+
 > ### Mardi 29 décembre, 08:55 — quatre erreurs du prof signalées dans les fiches d'Anat
 > **Relecture** : 979 QCM des cinq matières (tout le 7 et le 10.1 d'Anat, tous les calculs d'Epi, un échantillon de chaque autre cours), aucune
 >   mauvaise réponse cochée ; les 32 questions écrites de physio et les 23 fiches d'Anat relues en entier.
