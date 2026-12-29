@@ -748,8 +748,8 @@ NOMS['Epi']['18'] = 'Estilos de vida y salud'; NOMS['Bio']['14'] = 'Técnicas de
 CORRIGER_O = ("Puis « Corriger » : tu coches ce que tu avais, tu ajoutes le reste en rouge. Un cours où il te manque plus de la moitié : relis-le sur ta fiche, et "
               "refais la question de tête.")
 def ouvertes(m, *n, avant='', fin=''):
-    """Un bloc de questions ouvertes : un examen de 4 (blocs de 50 à 75 min) ou deux (blocs de 90 min)."""
-    q = "l'examen %d, 35 min" % n if len(n) == 1 else "les examens %d et %d, 30 min chacun" % n
+    """Un bloc de questions ouvertes : un examen de 4 (blocs de 50 à 75 min) ou deux (blocs de 90 min). En Antro, l'examen entier dure 1 h : 30 min."""
+    q = "l'examen %d, %d min" % (n[0], 30 if m == 'Antro' else 35) if len(n) == 1 else "les examens %d et %d, 30 min chacun" % n
     return ('%s : questions ouvertes' % m, avant + "Page « Questions ouvertes », onglet %s : %s, à la main, sans notes. Les idées, les mots exacts, les calculs : pas de "
             "longues phrases. %s%s" % (m, q, CORRIGER_O, fin))
 NOTE_O = "À l'examen %s, 4 questions ouvertes valent la moitié de la note : c'est à ça que tu t'entraînes. "
@@ -942,6 +942,22 @@ for m, nom, de in (('Doc', 'Documentación', 'de Doc'), ('Antro', 'Antropología
         R[m + ' : tes erreurs'] = ERREURS % nom
         FINI[m] = {'Doc': "la Doc est finie : page QCM, « Mes erreurs » de Doc.",
                    'Antro': "tout est vu, toutes les matières ! Le reste du bloc : page QCM, « Mes erreurs » d'Antro."}[m]
+# ── Mardi 29 décembre, 12:15 : l'examen d'Antro a aussi 1 à 4 questions à réponse libre (plan de trabajo). Dix examens de 4 questions sont prêts, calés sur
+# les activités du cours (paléopathologies, cas éthiques, « Médicos del tiempo », dates) ; les trois premiers couvrent les dix cours. Sept sont placés, trois
+# en réserve. Les pages blanches deviennent des questions ouvertes, plus un bloc de noms et de dates ; deux blocs d'erreurs deviennent des séries de QCM.
+def blanc_30(n, avant=''):
+    return ('Antro : examen blanc', avant + "Comme le vrai : 1 h chrono, sans notes, téléphone ailleurs. 30 min : page QCM, Antropología, examen blanc de 30 questions. Puis 30 min "
+            "à la main : « Questions ouvertes », onglet Antro, l'examen %d. Puis tu corriges, 30 min : tu coches ce que tu avais écrit, le reste en rouge ; et pour chaque QCM "
+            "raté, pourquoi. Tes deux notes sur ta feuille." % n)
+R.update({
+ 'Antro : QCM 1 → 5': SERIES % ('Antropología', '1', '5', '') + " Puis « Mes erreurs », jusqu'à la dernière.",
+ 'Antro : QCM 6 → 10': SERIES % ('Antropología', '6', '10', '') + " Puis « Mes erreurs », jusqu'à la dernière.",
+ 'Antro : noms et dates': "Les six chronologies de tes fiches : cours 2, 3, 6, 7, 9 et 10. Tu caches les noms, puis les dates, et tu redis à voix haute ; les ratés en rouge sur une "
+                          "feuille, puis tu les refais. Ensuite, pareil avec les cinq civilisations (cours 5) et « qui a fait quoi » (cours 8). Il te reste du temps ? "
+                          "« Questions ouvertes », onglet Antro, l'examen 8.",
+ 'Antro : dernier tour': "Léger : « Questions ouvertes », onglet Antro, « Ce qui manquait » : tu lis la question, tu réponds de tête, tu regardes. Puis ta feuille d'erreurs. "
+                         "Rien de nouveau.",
+})
 R["Doc : l'article"] = "IMRAD et les 9 types de publications : une page blanche de tête, puis vérifie avec tes fiches 7 et 6."
 R['Doc : Vancouver + PICO'] = ("Page « Exercices corrigés », onglet Doc : 20 types d'exercices (références Vancouver, citations, PICO, types d'études, facteur d'impact, indice h…), "
                                "un cas neuf à chaque fois. Tu écris toute la réponse sur une feuille, puis tu la tapes : chaque point, chaque virgule compte. Raté ? Tu lis "
@@ -954,11 +970,12 @@ assert not FILES['Doc']['q'], ('pas fini', FILES['Doc']['q'])
 J('2027-01-15', [N] * 8, anki=DA)
 assert not FILES['Antro']['q'], ('pas fini', FILES['Antro']['q'])
 J('2027-01-16', ["Doc : l'article", 'Doc : examen blanc', 'Doc : tes erreurs', 'Doc : page blanche 1 → 4', 'Doc : page blanche 5 → 8',
-                 'Antro : examen blanc', 'Antro : tes erreurs'], anki=DA)
+                 blanc_30(1, avant="À l'examen d'Antro, il y a aussi 1 à 4 questions à réponse libre : tu les travailles dès maintenant. "),
+                 ouvertes('Antro', 2)], anki=DA)
 J('2027-01-17', ['Doc : tes erreurs', 'Doc : examen blanc', 'Doc : tes erreurs', 'Doc : page blanche 1 → 4', 'Doc : page blanche 5 → 8',
                  'Doc : Vancouver + PICO', 'Doc : dernier tour', None], veille='08:30', anki=DA)
-jour('2027-01-18', examen_matin('2027-01-18', 'Doc', ['Antro : examen blanc', 'Antro : tes erreurs', 'Antro 1 → 5 : page blanche']))
-J('2027-01-19', ['Antro : tes erreurs', 'Antro : examen blanc', 'Antro : tes erreurs', 'Antro 1 → 5 : page blanche', 'Antro 6 → 10 : page blanche',
+jour('2027-01-18', examen_matin('2027-01-18', 'Doc', [blanc_30(3), 'Antro : QCM 1 → 5', ouvertes('Antro', 4)]))
+J('2027-01-19', ['Antro : tes erreurs', blanc_30(5), 'Antro : QCM 6 → 10', ouvertes('Antro', 6, 7), 'Antro : noms et dates',
                  'Antro : dernier tour', None, None], courses='soir', veille='08:30', anki=AN)
 jour('2027-01-20', examen_matin('2027-01-20', 'Antro', [], dernier=True))
 

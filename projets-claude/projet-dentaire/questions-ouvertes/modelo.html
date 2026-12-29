@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Questions ouvertes</title>
-<meta name="claude:search" content="Entraînement personnel aux questions ouvertes des examens : des séries de 4 questions en espagnol, 5 points et 45 minutes chacune, avec des problèmes à calculer, des cas et des tableaux à compléter. On répond à la main sur une feuille, puis la page montre les réponses attendues ; on coche ce qu'on avait écrit et la note se calcule. Un onglet par matière, un choix par cours ou par séance de laboratoire et la liste de ce qui manquait. Fond clair ou sombre, bandeau vert menthe. Autres noms : preguntas abiertas, desarrollo, examen blanc écrit.">
+<meta name="claude:search" content="Entraînement personnel aux questions ouvertes des examens : des séries de 4 questions en espagnol, 5 points et 30 ou 45 minutes chacune selon la matière, avec des problèmes à calculer, des cas anciens ou modernes et des tableaux à compléter. On répond à la main sur une feuille, puis la page montre les réponses attendues ; on coche ce qu'on avait écrit et la note se calcule. Un onglet par matière, un choix par cours ou par séance de laboratoire et la liste de ce qui manquait. Fond clair ou sombre, bandeau vert menthe. Autres noms : preguntas abiertas, desarrollo, examen blanc écrit.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,22 +126,22 @@ td.g{color:var(--mute);padding:10px}
 {
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nb=s=>esc(s).replace(/(\d)-(?=\d)/g,'$1\u2011'); // « 14-16 » reste sur une ligne
+const nb=s=>esc(s).replace(/(\d)-(?=\d)/g,'$1\u2011').replace(/(\d\)) /g,'$1\u00a0'); // « 14-16 » et « 3) un molar » restent ensemble
 const md=s=>nb(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const nu=v=>{const r=Math.round(v*100)/100;return r.toFixed(2).replace(/0$/,'').replace(/\.0?$/,'').replace('.',',')};
 const n2=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',');
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const V=1.25,MIN=45/4,B=window.BANCO,MAT=['epi','bio','antro'].filter(m=>B[m]);
+const V=1.25,MIN={epi:45/4,bio:45/4,antro:30/4},B=window.BANCO,MAT=['epi','bio','antro'].filter(m=>B[m]);
 
 /* ce que dit le plan de trabajo de chaque matière */
 const INFO={
  epi:'L\'examen : 40 QCM (5 points) et 4 questions ouvertes (5 points). Sous 30 % dans une des deux parties, c\'est elle qui fait la note.',
  bio:'L\'examen, 90 minutes : 40 QCM (5 points) et 4 questions ouvertes (5 points). Sous 30 % dans une des deux parties, c\'est elle qui fait la note.',
- antro:'L\'examen, 1 heure : 25 à 30 QCM et 1 à 4 questions à réponse libre.'};
+ antro:'L\'examen, 1 heure : 25 à 30 QCM et 1 à 4 questions à réponse libre. Le partage des points n\'est pas annoncé : ici, 5 points, comme en Epi et en Bio.'};
 const PAS={
  epi:'Écris <b>court</b>, en espagnol. Pour un problème : la formule, les chiffres, le résultat, puis <b>une phrase</b> qui l\'explique.',
  bio:'Écris <b>court</b>, en espagnol, avec le mot exact. Un schéma simple vaut mieux qu\'un long texte.',
- antro:'Écris <b>court</b>, en espagnol : la définition, les noms, les dates, puis un exemple.'};
+ antro:'Écris <b>court</b>, en espagnol : les noms, les dates, le mot exact. Pour un cas : ce que tu vois, <b>la cause</b>, puis ce qu\'on faisait à l\'époque.'};
 
 /* chaque question vaut 1,25 point, partagé entre toutes ses idées ; une case « =… » est donnée */
 const QS={},donne=c=>c[0]==='=';
@@ -191,9 +191,9 @@ function home(){
    <button type="button" class="btn main big1" data-e="${i<0?0:i}">${i<0?'Refaire l\'examen 1':`Commencer l'examen ${i+1}`}</button>
    <div class="exs">${ex.map((l,e)=>{const f=fait(e);return`<button type="button" data-e="${e}"><b>Examen ${e+1}</b><span>${lesT(l.map(q=>q.t))}</span>${f?`<span class="st f">${n2(noteE(e))}<small>sur ${nu(l.length*V)}, le ${jour(quand(e))}</small></span>`:'<span class="st">À faire</span>'}</button>`}).join('')}</div></section>
   <section><h2>Comment faire</h2><ol class="pas">
-   <li><span>Une feuille, un stylo, <b>45 minutes</b> pour 4 questions, sans notes.</span></li>
+   <li><span>Une feuille, un stylo, <b>${4*MIN[S.m]} minutes</b> pour 4 questions, sans notes.</span></li>
    <li><span>${PAS[S.m]}</span></li>
-   <li><span>Ne laisse <b>rien de vide</b> : ici, une erreur n'enlève pas de points.</span></li>
+   <li><span>Ne laisse <b>rien de vide</b> : ${S.m==='antro'?'une seule idée juste rapporte déjà des points':'ici, une erreur n\'enlève pas de points'}.</span></li>
    <li><span>Touche « Corriger » et coche ce que tu avais écrit. Le reste, ajoute-le <b>en rouge</b> sur ta feuille.</span></li></ol>
    <div class="bloc"><h2>Un seul cours</h2><select id="cours" aria-label="Choisir un cours"><option value="">Choisis un cours</option>${Object.keys(by).sort(parT).map(t=>`<option value="${t}">${leT(t)} · ${esc(nomT(S.m,t)[0])} (${by[t].length>1?by[t].length+' questions':'1 question'})</option>`).join('')}</select></div>
    ${manq?'<div class="bloc"><h2>Ce qui manquait</h2><p class="note" style="margin-top:8px">Tout ce que tu n\'avais pas écrit, cours par cours.</p><div class="row2" style="margin-top:10px"><button type="button" class="btn" data-a="manque">Le relire</button></div></div>':''}
@@ -206,7 +206,7 @@ const garde=()=>ls.set('qo-cours',S.a);
 const total=a=>a.ids.length*V;
 const acquisQ=(a,id)=>(a.b[id]||[]).reduce((x,y)=>x+y,0)/QS[id].n*V;
 const acquis=a=>a.ids.reduce((s,id)=>s+acquisQ(a,id),0);
-const minutes=a=>Math.round(a.ids.length*MIN);
+const minutes=a=>Math.round(a.ids.length*MIN[a.m]);
 const chrono=()=>{const a=S.a,s=Math.floor(((a.t1||Date.now())-a.t0)/1000),h=Math.floor(s/60);return`${h}:${String(s%60).padStart(2,'0')}`};
 function tic(){const a=S.a,h=document.getElementById('h');if(!a||a.t1||!h)return;h.textContent=chrono();h.classList.toggle('fin',Date.now()-a.t0>minutes(a)*6e4)}
 const caseQ=(q,i,on,html,l)=>`<button type="button" class="c" role="checkbox" aria-checked="${!!on}" data-k="${q.id}.${i}"><span${l!==undefined?` data-l="${esc(l)}"`:''}>${html}</span></button>`;
@@ -219,7 +219,7 @@ function paint(){
   const a=S.a,rep=!!a.t1;S.view='ex';document.body.classList.add('focus');clearInterval(horl);
   app.innerHTML=`<div class="feuille"><div class="barre"><b>${esc(a.titre)}</b><span class="h" id="h" role="${rep?'status':'timer'}">${rep?`${n2(acquis(a))} / ${nu(total(a))}`:chrono()}</span><button type="button" class="btn sm quiet" data-a="home">${rep?'Fermer':'Arrêter'}</button></div>
   <p class="note" style="margin-top:14px">${rep?`Coche ce que tu avais écrit, même avec d'autres mots. Dans le doute, ne coche pas. Tu as mis ${chrono()}.`:`${a.ids.length>1?a.ids.length+' questions':'1 question'}, ${nu(total(a))} points, ${minutes(a)} minutes. Réponds sur ta feuille.`}${rep&&a.ids.some(id=>lab(QS[id].t))?' <b>Pratiques :</b> si ton cahier dit autre chose, c\'est ton cahier qui compte.':''}</p>
-  ${a.ids.map((id,i)=>{const q=QS[id],long=q.e.length>90;return`<section class="q" lang="es"><h3>${i+1}. ${long?`${q.s[0].q&&/\d/.test(q.e)?'Problema':'Caso'}`:nb(q.e)} <span class="pts">(1,25 puntos)</span></h3>${long?`<p class="cas">${nb(q.e)}</p>`:''}
+  ${a.ids.map((id,i)=>{const q=QS[id],long=q.e.length>90;return`<section class="q" lang="es"><h3>${i+1}. ${long?`${a.m!=='antro'&&q.s[0].q&&/\d/.test(q.e)?'Problema':'Caso'}`:nb(q.e)} <span class="pts">(1,25 puntos)</span></h3>${long?`<p class="cas">${nb(q.e)}</p>`:''}
    ${q.s.map((s,j)=>`<div class="sb">${s.q?`<div class="sq"><p><b>${'abcdefg'[j]})</b> ${esc(s.q)}</p>${rep&&s.n>1?tout(id,j):''}</div>`:rep?`<div class="row2" style="margin-top:0">${tout(id,j)}</div>`:''}
     ${s.l?tableau(q,s,rep):rep?`<div class="cr">${s.r.map((r,x)=>caseQ(q,s.k+x,(a.b[id]||[])[s.k+x],md(r))).join('')}</div>`:''}</div>`).join('')}</section>`}).join('')}
   <div id="bas"></div></div>`;

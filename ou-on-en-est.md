@@ -1,5 +1,15 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 12:18 — l'Antro a ses questions à réponse libre, placées du 16 au 19 janvier
+> **« Questions ouvertes », onglet Antro** : 10 examens de 4 questions (40 questions, 428 idées à cocher), calés sur les activités du cours (paléopathologies
+>   dentaires, cas éthiques, « Médicos del tiempo », dates). Les trois premiers couvrent les dix cours. 30 minutes par examen, puisque le vrai dure une
+>   heure, QCM compris ; le partage des points n'est écrit nulle part, la page le dit. 5 277 vérifications, 0 échec.
+> **Page QCM** : l'examen blanc d'Antro passe à 30 questions en 30 minutes, avec le lien vers les questions à réponse libre.
+> **Agenda et programme** (10 blocs, aucune heure ni aucun rappel déplacé) : samedi 16, examen blanc complet (30 QCM + l'examen 1) et l'examen 2 ; lundi 18,
+>   examen blanc avec l'examen 3, QCM 1 → 5, l'examen 4 ; mardi 19, examen blanc avec l'examen 5, QCM 6 → 10, les examens 6 et 7, noms et dates (les
+>   chronologies des fiches), dernier tour. Les examens 8, 9 et 10 restent en réserve.
+> **Il ne reste que la Doc** sans questions ouvertes : la forme de son examen n'est écrite nulle part.
+
 > ### Mardi 29 décembre, 12:00 — les questions ouvertes d'Epi et de Bio sont dans l'agenda, et trois examens de plus
 > **Agenda et programme** (31 blocs du 4 au 20 janvier, aucune heure ni aucun rappel déplacé) : les « pages blanches » d'Epi et de Bio deviennent des
 >   questions ouvertes, au format de l'examen ; les examens blancs passent à 40 QCM + 4 questions ouvertes (90 minutes) ; Epi 18 le jeudi 7 à 18:05, Bio 14
@@ -8,7 +18,7 @@
 > **« Questions ouvertes »** : 11 examens en Epi (le 11e couvre les cours 18, 4, 6 et 19), 12 en Bio. Les 11 et 12 de Bio portent sur les six pratiques de
 >   labo, écrites d'après les critères du plan de trabajo, sans son cahier : la page le rappelle (« c'est ton cahier qui compte »). 3 903 vérifications, 0 échec.
 > **Page du programme** : bouton « Questions ouvertes » vers le bon onglet ; un même bloc n'est plus répété dans le résumé du jour.
-> **Reste à faire** : les questions à réponse libre d'Antro, avant le samedi 16, puis leurs blocs du 16 au 19 janvier.
+> **Reste à faire** : voir l'entrée de 12:18.
 
 > ### Mardi 29 décembre, 10:55 — la moitié de l'examen d'Epi et de Bio est écrite : 80 questions ouvertes, et les deux cours qui manquaient
 > **Les formats** (planes de trabajo, notés ici depuis le 11 décembre mais jamais mis dans le programme) : Epi, 40 QCM (5 points) + 4 questions ouvertes
