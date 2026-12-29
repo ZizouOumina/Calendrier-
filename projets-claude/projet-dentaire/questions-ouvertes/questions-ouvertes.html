@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Questions ouvertes</title>
-<meta name="claude:search" content="Entraînement personnel aux questions ouvertes des examens : des séries de 4 questions en espagnol, 5 points et 45 minutes chacune, avec des problèmes à calculer, des cas et des tableaux à compléter. On répond à la main sur une feuille, puis la page montre les réponses attendues ; on coche ce qu'on avait écrit et la note se calcule. Un onglet par matière, un choix par cours et la liste de ce qui manquait. Fond clair ou sombre, bandeau vert menthe. Autres noms : preguntas abiertas, desarrollo, examen blanc écrit.">
+<meta name="claude:search" content="Entraînement personnel aux questions ouvertes des examens : des séries de 4 questions en espagnol, 5 points et 45 minutes chacune, avec des problèmes à calculer, des cas et des tableaux à compléter. On répond à la main sur une feuille, puis la page montre les réponses attendues ; on coche ce qu'on avait écrit et la note se calcule. Un onglet par matière, un choix par cours ou par séance de laboratoire et la liste de ce qui manquait. Fond clair ou sombre, bandeau vert menthe. Autres noms : preguntas abiertas, desarrollo, examen blanc écrit.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,12 +122,12 @@ td.g{color:var(--mute);padding:10px}
 </header>
 <main class="band"><div class="wrap" id="app"></div></main>
 <script>
-/* Preguntas abiertas de Epidemiología: 10 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
+/* Preguntas abiertas de Epidemiología: 11 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
    Una pregunta = {t: tema, e: enunciado, s: apartados}. Un apartado = {q, r: [ideas que puntúan]} o {q, c: columnas, l: filas}.
    **negrita** = la palabra que hace falta · una casilla que empieza por «=» ya viene dada (no puntúa).
    Todo sale de las fiches/revision/epidemiologia/tema-<n>.md. */
 (window.BANCO=window.BANCO||{}).epi={nom:'Epi',titre:'Epidemiología',fichier:'Fiches Epi',
-tema:{1:['Salud y determinantes',2],2:['Demografía estática',7],3:['Demografía dinámica',12],4:['Información sanitaria',18],5:['Introducción a la estadística',22],6:['Asociación y contraste de hipótesis',27],7:['Epidemiología descriptiva',33],8:['Casos y controles',37],9:['Morbilidad y mortalidad',41],10:['Cohortes',46],11:['Ensayos clínicos',50],12:['Inmunización',55],13:['Enfermedades transmisibles',62],14:['Transmisión intestinal',67],15:['VIH',74],16:['Hepatitis',79],17:['Tuberculosis y gripe',84],19:['Cáncer',90],20:['Diabetes y obesidad',96],21:['Cardiovasculares y neurodegenerativas',103]},
+tema:{1:['Salud y determinantes',2],2:['Demografía estática',7],3:['Demografía dinámica',12],4:['Información sanitaria',18],5:['Introducción a la estadística',22],6:['Asociación y contraste de hipótesis',27],7:['Epidemiología descriptiva',33],8:['Casos y controles',37],9:['Morbilidad y mortalidad',41],10:['Cohortes',46],11:['Ensayos clínicos',50],12:['Inmunización',55],13:['Enfermedades transmisibles',62],14:['Transmisión intestinal',67],15:['VIH',74],16:['Hepatitis',79],17:['Tuberculosis y gripe',84],18:['Estilos de vida y salud',108],19:['Cáncer',90],20:['Diabetes y obesidad',96],21:['Cardiovasculares y neurodegenerativas',103]},
 ex:[
 [ /* ——— examen 1 ——— */
 {t:10,e:'Se sigue durante 10 años a 2.000 trabajadores sanos: 800 expuestos al amianto y 1.200 no expuestos. Al final hay 40 casos de cáncer de pulmón entre los expuestos y 15 entre los no expuestos.',s:[
@@ -350,16 +350,48 @@ ex:[
  {q:'¿Cuál pesa más y cuál se lleva casi todo el gasto?',r:['Pesa más el **estilo de vida**','Casi todo el gasto va al **sistema sanitario**, el que menos pesa']},
  {q:'¿Qué diferencia hay entre medicina preventiva y predictiva?',r:['Preventiva: **conservar y mejorar** la salud para no perderla','Predictiva: detecta la **predisposición genética** en la etapa **presintomática**']},
  {q:'¿Qué demostró John Snow?',r:['Que el **cólera** de Londres seguía al **agua**: las casas enfermas la recibían de la **desembocadura del Támesis**']}]}
+],
+[ /* ——— examen 11 ——— */
+{t:18,e:'Los estilos de vida y la promoción de la salud.',s:[
+ {q:'¿Qué es el estilo de vida, según la OMS?',r:['Una **forma general de vida**: la interacción entre las **condiciones de vida** y los **patrones individuales de conducta**','La determinan factores **socioculturales** y **características personales**']},
+ {q:'¿Qué es la promoción de la salud y qué documento la definió?',r:['Dar a la gente los medios para **mejorar su salud** y tener más **control** sobre ella','La **Carta de Ottawa**, de **1986**']},
+ {q:'Da las 4 características del estilo de vida.',r:['Es **conductual y observable**','Se **mantiene en el tiempo**: son hábitos','Es una **combinación de conductas**','Las conductas tienen algunas **causas en común**']},
+ {q:'¿Sobre qué 6 cosas se interviene?',r:['**Actividad física** y sedentarismo, y **alimentación**','**Tabaquismo** y **alcohol**','**Lesiones no intencionales** y **bienestar emocional**']},
+ {q:'¿Qué hacen los hidratos de carbono simples en la sangre? ¿Y en exceso?',r:['Se digieren rápido: **pico de glucosa** y liberación rápida de **insulina**','En exceso: **diabetes**, aterosclerosis y **obesidad**']},
+ {q:'Compara las grasas.',c:['Saturadas','Insaturadas'],l:[['A temperatura ambiente','**sólidas**','**líquidas**'],['Origen, sobre todo','**animal**','**vegetal**']]}]},
+{t:4,e:'Un equipo quiere conocer la salud bucodental de los mayores de una comunidad: les pasa un cuestionario y consulta los registros.',s:[
+ {q:'¿Qué es un sistema de información sanitaria?',r:['Un sistema dinámico de **vigilancia continua** sobre mortalidad, morbilidad y factores de riesgo','Estima la **magnitud** y la **tendencia** de los problemas de salud']},
+ {q:'Clasifica los sistemas según de dónde sale la información.',c:['De base poblacional','De los servicios sanitarios'],l:[['De quién sale','de **cada persona** o de una **muestra representativa**','de sus **usuarios**'],['Un registro','**mortalidad**, nacimientos…','conjunto mínimo de datos **hospitalarios**'],['Una notificación','**accidentes** de tráfico o laborales','**EDO**, toxicomanías…']]},
+ {q:'¿Cómo deben ser las preguntas del cuestionario? Da 4 rasgos.',r:['**Cerradas**, con opciones excluyentes','**No ambiguas**','**Cortas**, sin juicios de valor','**Sencillas** y en orden lógico']},
+ {q:'Distingue la fiabilidad y la validez.',r:['Fiabilidad: repite **los mismos resultados** si se aplica otra vez','Validez: mide **lo que se pretende medir**']},
+ {q:'¿Para qué sirve una escala de Likert? Pon un ejemplo de odontología.',r:['Convierte algo **subjetivo** en un **número**','El **GOHAI**, el índice de salud oral geriátrico: de siempre = 1 a nunca = 5']},
+ {q:'¿Con qué urgencia se declara cada enfermedad?',c:['Declaración'],l:[['Cólera, rabia','**urgente**'],['Hepatitis B','**no urgente**'],['Gripe, varicela','**semanal**']]}]},
+{t:6,e:'En una residencia viven 200 mayores y 20 ya tienen caries de raíz. Se sigue a los demás durante 2 años y aparecen 27 casos nuevos: 20 entre los 80 que toman un fármaco que seca la boca y 7 entre los 100 que no lo toman.',s:[
+ {q:'Calcula la prevalencia al inicio.',r:['Casos / población total = 20 / 200 = 0,10 → **10 %**']},
+ {q:'Calcula la incidencia acumulada. ¿Por qué no se divide por 200?',r:['Casos nuevos / población en riesgo = 27 / 180 = 0,15 → **15 % en 2 años**','Los 20 que ya la tienen **no están en riesgo**: salen del denominador']},
+ {q:'Completa la tabla 2×2.',c:['Con caries','Sin caries'],l:[['Con el fármaco','**20**','**60**'],['Sin el fármaco','**7**','**93**']]},
+ {q:'Calcula el RR e interprétalo.',r:['RR = (20 / 80) / (7 / 100) = 0,25 / 0,07 = **3,57**','RR > 1: **factor de riesgo**, el riesgo es 3,57 veces mayor']},
+ {q:'¿Qué diseño es y por qué no hace falta la OR?',r:['**Cohortes**: los grupos se forman por la **exposición** y se siguen en el tiempo','Aquí se puede calcular la **incidencia**; la OR es para **casos y controles**']},
+ {q:'En otro grupo, 5 personas se siguen 2, 4, 6, 8 y 10 años y hay 3 casos nuevos. Calcula la densidad de incidencia.',r:['Suma de los tiempos: **30 personas-año**','3 / 30 = 0,1 → **10 casos por 100 personas-año**']}]},
+{t:19,e:'Las causas del cáncer y su registro.',s:[
+ {q:'¿Qué hace maligno a un tumor?',r:['**Invade** los órganos y tejidos','Se propaga a distancia: las **metástasis**, la principal causa de muerte por cáncer']},
+ {q:'Da un ejemplo de cada tipo de carcinógeno.',c:['Ejemplo'],l:[['Físico','**rayos UV**, radiación ionizante'],['Químico','**amianto**, humo del tabaco, arsénico…'],['Biológico','**virus**, bacterias o parásitos']]},
+ {q:'¿Qué cáncer causa cada agente?',c:['Cáncer'],l:[['VPH 16 y 18','**cuello uterino**, vulva, ano'],['VHB y VHC','**hígado**'],['VEB','**linfoma de Burkitt**, nasofaríngeo…'],['Helicobacter pylori','**estómago**']]},
+ {q:'Un paciente fuma y bebe alcohol. ¿Qué cánceres le amenazan más y por qué?',r:['**Cavidad oral**, faringe, laringe y **esófago**','Hay **sinergismo**: el alcohol **multiplica** el efecto del tabaco']},
+ {q:'¿Cómo se reconoce una forma hereditaria?',r:['**Agregación familiar** e **inicio precoz**','A menudo es **bilateral** o multifocal']},
+ {q:'¿Para qué sirve un registro poblacional de cáncer y de dónde saca los datos?',r:['Para conocer la **incidencia**, la prevalencia, la **supervivencia** y la mortalidad','De **hospitales**, **laboratorios** y **certificados de defunción**']}]}
 ]
 ]};
 </script>
 <script>
-/* Preguntas abiertas de Biología celular y genética: 10 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
+/* Preguntas abiertas de Biología celular y genética: 12 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
    Una pregunta = {t: tema, e: enunciado, s: apartados}. Un apartado = {q, r: [ideas que puntúan]} o {q, c: columnas, l: filas}.
    **negrita** = la palabra que hace falta · una casilla que empieza por «=» ya viene dada (no puntúa).
-   La primera pregunta de cada examen es un problema de genética. Todo sale de las fiches/revision/biologia-celular/tema-<n>.md. */
+   La primera pregunta de cada examen es un problema de genética. Todo sale de las fiches/revision/biologia-celular/tema-<n>.md.
+   Exámenes 11 y 12: las 6 prácticas (P1 a P6), según los criterios del plan de trabajo; hechas sin su cuaderno, así que manda el cuaderno. */
 (window.BANCO=window.BANCO||{}).bio={nom:'Bio',titre:'Biología celular y genética',fichier:'Fiches Bio',
-tema:{1:['Introducción a la biología celular',2],2:['Membrana plasmática',9],3:['Citoesqueleto',19],4:['Síntesis y degradación de proteínas',24],5:['Sistema de endomembranas',28],6:['Mitocondria',34],7:['El núcleo interfásico',37],8:['Mitosis',43],9:['Meiosis',48],10:['Genética humana, aspectos generales',54],11:['Herencia mendeliana',60],12:['Transmisión de caracteres',65],13:['Polimorfismos genéticos',70],14:['Técnicas de análisis',77]},
+tema:{1:['Introducción a la biología celular',2],2:['Membrana plasmática',9],3:['Citoesqueleto',19],4:['Síntesis y degradación de proteínas',24],5:['Sistema de endomembranas',28],6:['Mitocondria',34],7:['El núcleo interfásico',37],8:['Mitosis',43],9:['Meiosis',48],10:['Genética humana, aspectos generales',54],11:['Herencia mendeliana',60],12:['Transmisión de caracteres',65],13:['Polimorfismos genéticos',70],14:['Técnicas de análisis',77],
+ P1:['Microscopio, micropipetas y diluciones'],P2:['Tinción y observación de células'],P3:['Mitosis en la raíz de cebolla'],P4:['Extracción y cuantificación de ADN'],P5:['PCR y electroforesis'],P6:['Genética humana: STR y parentesco']},
 ex:[
 [ /* ——— examen 1 ——— */
 {t:11,e:'En los ratones, el pelaje oscuro domina sobre el claro. Se cruza un macho oscuro heterocigoto con una hembra clara y nacen 60 crías.',s:[
@@ -622,6 +654,62 @@ ex:[
  {q:'¿Cómo participa la mitocondria en la apoptosis?',r:['Tras el estímulo, unas proteínas **pro-apoptósicas** se insertan en su membrana y forman **poros**','Sale el **citocromo c**','Empieza una **cascada** de reacciones que lleva a la apoptosis']},
  {q:'¿Cómo se forman las mitocondrias nuevas?',r:['**Nunca de novo**: crecen y se dividen en dos (**fisión**)']},
  {q:'¿Qué célula humana no tiene mitocondrias?',r:['El **eritrocito maduro**, que tampoco tiene núcleo']}]}
+],
+[ /* ——— examen 11: prácticas 1 a 4 ——— */
+{t:'P1',e:'Práctica 1: el microscopio, las micropipetas y las diluciones.',s:[
+ {q:'¿Para qué sirve cada parte del microscopio?',c:['Función'],l:[['Objetivo','junto a la muestra: da el **primer aumento**'],['Ocular','la lente por la que se **mira**: aumenta esa imagen'],['Condensador','**concentra** la luz sobre la muestra'],['Diafragma','regula **cuánta luz** pasa (el contraste)'],['Macrométrico','enfoque **grueso**, rápido'],['Micrométrico','enfoque **fino**']]},
+ {q:'¿Cómo se enfoca, paso a paso?',r:['Primero el objetivo de **menor aumento**, con el **macrométrico**','Luego se sube de objetivo con el **revólver** y se afina solo con el **micrométrico**']},
+ {q:'Ocular de 10X y objetivo de 40X: ¿cuántos aumentos hay?',r:['Ocular × objetivo = 10 × 40 = **400X**']},
+ {q:'Tienes una P2, una P20, una P200 y una P1000. Elige para cada volumen.',c:['Micropipeta','Punta (color habitual)'],l:[['1,5 µl','**P2**','**blanca**'],['15 µl','**P20**','**amarilla**'],['150 µl','**P200**','**amarilla**'],['750 µl','**P1000**','**azul**']]},
+ {q:'¿Cómo preparas 1 ml de una dilución 1:10? ¿Y qué queda si la repites 3 veces?',r:['**100 µl** de muestra + **900 µl** de disolvente','1:10 × 1:10 × 1:10 = **1:1000**']},
+ {q:'Tienes una disolución 5 M y quieres 100 ml a 0,5 M. ¿Cuánto tomas?',r:['C₁ × V₁ = C₂ × V₂ → V₁ = (0,5 × 100) / 5 = **10 ml**','Se completa con **90 ml** de disolvente']}]},
+{t:'P2',e:'Práctica 2: tiñes un frotis de la mejilla y lo observas.',s:[
+ {q:'Ordena los pasos.',r:['**Extensión**: con un bastoncillo, una capa **fina** en el portaobjetos','**Fijación**, con calor o alcohol: conserva las células y las pega al vidrio','**Tinción** con el colorante, el tiempo indicado','**Lavado** con agua, secado y cubreobjetos']},
+ {q:'¿Por qué se tiñe? ¿Qué parte tiñe más el azul de metileno?',r:['Las células son casi **transparentes**: el colorante da **contraste**','El **núcleo**: el colorante es **básico** y el ADN es **ácido**']},
+ {q:'¿Cuándo usas el objetivo de 100X y para qué es el aceite de inmersión?',r:['Para lo más pequeño, como las **bacterias**: 1.000 aumentos','El aceite tiene un **índice de refracción** como el del vidrio: la luz **no se desvía** y la imagen es nítida']},
+ {q:'¿Cómo reconoces cada célula?',c:['Tipo','Qué se ve'],l:[['De la mejilla','**eucariota** animal','plana, con un **núcleo** y sin pared'],['Bacteria','**procariota**','muy **pequeña**, sin núcleo'],['De la cebolla','**eucariota** vegetal','rectangular, con **pared celular**']]},
+ {q:'¿Dónde tiras el bastoncillo usado y el colorante que sobra?',r:['El bastoncillo, al contenedor de residuos **biológicos**','El colorante, al de residuos **químicos**, nunca por el fregadero']}]},
+{t:'P3',e:'Práctica 3: la mitosis en la punta de la raíz de la cebolla.',s:[
+ {q:'¿Por qué se usa la punta de la raíz?',r:['Ahí está el **meristemo**: sus células se **dividen** sin parar y se ven todas las fases']},
+ {q:'¿Para qué es cada paso?',c:['Finalidad'],l:[['Fijación, con alcohol y ácido acético','**detiene** la división y conserva las células'],['Hidrólisis, con ácido clorhídrico y calor','**ablanda** el tejido y separa las células'],['Tinción, con orceína o carmín acético','tiñe los **cromosomas**'],['Aplastamiento con el cubreobjetos','deja **una sola capa** de células']]},
+ {q:'¿Qué fase es cada dibujo?',c:['Fase'],l:[['Núcleo entero, con nucléolo','**interfase**'],['Hilos gruesos y desordenados, sin nucléolo','**profase**'],['Cromosomas en fila, en el centro','**metafase**'],['Dos grupos que van a los polos','**anafase**'],['Dos núcleos en la misma célula','**telofase**']]},
+ {q:'De 200 células, 190 están en interfase. Calcula el índice mitótico e interprétalo.',r:['Células en mitosis / total = 10 / 200 = **5 %**','La **interfase** es la fase más larga: el 95 % del ciclo']},
+ {q:'Un tumor tiene un índice mitótico mucho más alto. ¿Qué significa?',r:['Más células se están **dividiendo**: crece **deprisa**']},
+ {q:'¿Cómo se separan las dos células hijas? Compáralo con una célula animal.',r:['Vegetal: se forma una **placa celular** en el centro, la futura pared','Animal: las estrangula el **anillo contráctil** de actina y miosina']}]},
+{t:'P4',e:'Práctica 4: extraes el ADN de unas células de la boca y lo mides. La muestra, diluida 1:20, da A260 = 0,25 y A280 = 0,14.',s:[
+ {q:'¿Qué hace cada reactivo?',c:['Función'],l:[['Detergente (tampón de lisis)','**rompe las membranas**: disuelve los lípidos'],['Proteinasa K','**digiere las proteínas**'],['Etanol','**precipita** el ADN y lava las sales'],['Tampón de elución o agua','**redisuelve** el ADN limpio']]},
+ {q:'Con un kit de columna, ¿dónde está el ADN en cada etapa?',c:['Dónde está'],l:[['Lisis','en el **lisado**, el líquido del tubo'],['Unión','pegado a la **membrana de sílice** de la columna'],['Lavado','sigue en la **membrana**; las impurezas pasan'],['Elución','en el **líquido** que se recoge']]},
+ {q:'¿En qué se basa esta purificación?',r:['Con **mucha sal**, el ADN se une a la **sílice**; con **poca sal**, se suelta']},
+ {q:'Calcula la concentración de ADN.',r:['A260 = 1 equivale a **50 µg/ml** de ADN de doble cadena','0,25 × 50 × 20 = **250 µg/ml**, igual que 250 ng/µl']},
+ {q:'¿Es puro? Da las dos relaciones de pureza.',r:['A260/A280 = 0,25 / 0,14 = **1,79**: cerca de **1,8**, es puro','A260/A280 más baja: quedan **proteínas**','A260/A230 debe estar en **2,0-2,2**; más baja: quedan **sales** u otros restos']}]}
+],
+[ /* ——— examen 12: prácticas 5 y 6, y dos preguntas que las unen con la teoría ——— */
+{t:'P5',e:'Práctica 5: amplificas por PCR un fragmento de 500 pb y lo separas en un gel de agarosa. Pocillos: 1 marcador, 2 control positivo, 3 control negativo, 4 paciente A, 5 paciente B. Hay una banda de 500 pb en el 2 y en el 4.',s:[
+ {q:'¿Qué lleva el control negativo y para qué sirve?',r:['Todo menos el **ADN molde**: lleva agua en su lugar','Si diera banda, habría **contaminación**']},
+ {q:'Interpreta el gel.',r:['La PCR ha **funcionado**: el control positivo da la banda esperada','No hay **contaminación**: el negativo está vacío','El paciente A **tiene** el fragmento; en el B **no se detecta**']},
+ {q:'Si el control positivo no tuviera banda, ¿qué concluirías?',r:['**Nada**: la PCR ha fallado y hay que **repetirla**']},
+ {q:'¿Hacia dónde corre el ADN y qué fragmentos llegan más lejos?',r:['Hacia el polo **positivo**: su carga es **negativa**, por los fosfatos','Los más **pequeños**: pasan mejor por los poros del gel']},
+ {q:'¿Para qué es cada cosa?',c:['Para qué'],l:[['Tampón de carga','**hunde** la muestra en el pocillo y da **color** para seguirla'],['Marcador','bandas de **tamaño conocido**, para comparar'],['Colorante (bromuro de etidio, SYBR…)','se une al ADN y **brilla** con luz UV']]},
+ {q:'¿Cuántas copias dan 30 ciclos a partir de 1 molécula?',r:['2ⁿ = **2³⁰**, unos **mil millones** de copias']}]},
+{t:'P6',e:'Práctica 6: tres STR de una familia, en número de repeticiones. Madre: 8-11, 14-14 y 6-9. Hijo: 8-10, 14-16 y 9-9. Hombre 1: 10-12, 15-16 y 7-9. Hombre 2: 10-10, 14-17 y 6-8.',s:[
+ {q:'¿Qué alelo del hijo viene de cada progenitor?',c:['De la madre','Del padre'],l:[['STR 1','**8**','**10**'],['STR 2','**14**','**16**'],['STR 3','**9**','**9**']]},
+ {q:'¿Quién puede ser el padre? Justifícalo.',r:['El **hombre 1**: tiene el 10, el 16 y el 9','El hombre 2 queda **excluido**: le faltan el **16** y el **9**']},
+ {q:'¿Cuántas bandas da el hijo en cada STR?',r:['STR 1 y STR 2: **dos**, es **heterocigoto**','STR 3: **una**, es **homocigoto**']},
+ {q:'En el STR 1, ¿qué banda del hijo queda más abajo en el gel?',r:['La del **8**: con menos repeticiones, el fragmento es más **corto** y corre más']},
+ {q:'¿Por qué se estudian varios STR y no uno solo?',r:['Con uno solo, otra persona puede coincidir por **azar**; cuantos más, más **seguro**']},
+ {q:'En un árbol genealógico, ¿qué significa cada símbolo?',c:['Significado'],l:[['Cuadrado','**hombre**'],['Círculo','**mujer**'],['Relleno','**enfermo**'],['Tachado','**muerto**'],['Doble línea','matrimonio **consanguíneo**']]}]},
+{t:8,e:'La mitosis, del laboratorio a la clínica: el cáncer de la boca.',s:[
+ {q:'¿Por qué le importa el ciclo celular a un dentista?',r:['La mucosa de la boca es un epitelio de **recambio rápido**: sus células se **dividen** mucho','Al explorar la boca, puede ver una lesión **pronto**']},
+ {q:'¿Qué falla en una célula tumoral?',r:['Mutaciones que **inactivan los puntos de control** e **impiden la muerte celular**','Un **protooncogén** alterado pasa a **oncogén**: la célula se divide sin la señal']},
+ {q:'¿Cómo lo estudiarías en el laboratorio? Da 2 formas.',r:['Una **biopsia** teñida, al microscopio: se cuentan las **mitosis**','**Cariotipo** o FISH para los cromosomas; **PCR** y secuenciación para los genes']},
+ {q:'¿Por qué frena el tumor un fármaco que bloquea los microtúbulos?',r:['Sin **huso mitótico** no se reparten los cromosomas: la célula se para en **metafase**','La **colchicina** hace lo mismo para obtener el cariograma']},
+ {q:'¿Por qué esos tratamientos dan llagas en la boca?',r:['También frenan las células **sanas** que se dividen mucho, como las de la **mucosa**']}]},
+{t:14,e:'Quieres saber si una bacteria de la periodontitis está en la encía de un paciente. Tienes una muestra tomada con un hisopo.',s:[
+ {q:'Ordena el trabajo, de la muestra al resultado.',r:['**Extraer** el ADN: lisis y purificación','**Cuantificarlo** y ver si es puro, a 260 y 280 nm','**PCR** con cebadores de esa bacteria, y sus **controles**','**Electroforesis** en gel de agarosa y lectura de la banda']},
+ {q:'¿Qué hace que la PCR busque solo esa bacteria?',r:['Los **cebadores**: son complementarios de una secuencia que solo tiene ella']},
+ {q:'¿Y si quieres saber cuánta hay?',r:['**qPCR**, en tiempo real: la **fluorescencia** es proporcional al ADN formado']},
+ {q:'¿Por qué no basta con el microscopio ni siempre se puede cultivar?',r:['Al microscopio se ve la **forma**, pero no la **especie**','Muchas bacterias de la boca son difíciles o imposibles de **cultivar**']},
+ {q:'¿A qué contenedor va cada residuo?',c:['Contenedor'],l:[['El hisopo y las puntas usadas','**biológico**'],['El gel con bromuro de etidio','**químico**: es mutágeno'],['Una lanceta o una aguja','**punzantes**']]}]}
 ]
 ]};
 </script>
@@ -629,7 +717,8 @@ ex:[
 {
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const nb=s=>esc(s).replace(/(\d)-(?=\d)/g,'$1\u2011'); // « 14-16 » reste sur une ligne
+const md=s=>nb(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const nu=v=>{const r=Math.round(v*100)/100;return r.toFixed(2).replace(/0$/,'').replace(/\.0?$/,'').replace('.',',')};
 const n2=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',');
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -680,7 +769,10 @@ const fait=e=>EX()[e].every(q=>S.prog[q.id]);
 const noteE=e=>EX()[e].reduce((s,q)=>s+(noteQ(q.id)||0),0);
 const quand=e=>Math.max(...EX()[e].map(q=>S.prog[q.id]?S.prog[q.id][1]:0));
 const jour=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
-const parT=(a,b)=>parseFloat(a)-parseFloat(b);
+/* « P3 » = la pratique de labo 3 : après les cours, sans page dans les fiches */
+const lab=t=>String(t)[0]==='P',rang=t=>lab(t)?100+ +String(t).slice(1):parseFloat(t),parT=(a,b)=>rang(a)-rang(b);
+const leT=t=>lab(t)?'Pratique '+String(t).slice(1):String(t);
+const lesT=l=>{const u=[...new Set(l.map(String))].sort(parT),c=u.filter(t=>!lab(t)),p=u.filter(lab).map(t=>t.slice(1)),f=(n,a)=>a.length?n+(a.length>1?'s ':' ')+a.join(', '):'';return[c.length?'Cours '+c.join(', '):'',f('pratique',p)].filter(Boolean).join(' et ').replace(/^p/,'P')};
 function home(){
   S.view='home';S.a=null;ls.set('qo-cours',null);clearInterval(horl);document.body.classList.remove('focus');
   const ex=EX(),i=ex.findIndex((_,e)=>!fait(e)),mes=Object.values(QS).filter(q=>q.m===S.m),manq=mes.some(q=>S.prog[q.id]&&S.prog[q.id][0].includes('0'));
@@ -688,13 +780,13 @@ function home(){
   document.getElementById('sub').textContent=INFO[S.m];
   app.innerHTML=`${MAT.length>1?`<div class="tabs" role="group" aria-label="Matière">${MAT.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===S.m}">${esc(B[m].nom)}</button>`).join('')}</div>`:''}<div class="grid"><section><h2>${esc(B[S.m].titre)} : ${ex.length} examens</h2>
    <button type="button" class="btn main big1" data-e="${i<0?0:i}">${i<0?'Refaire l\'examen 1':`Commencer l'examen ${i+1}`}</button>
-   <div class="exs">${ex.map((l,e)=>{const f=fait(e);return`<button type="button" data-e="${e}"><b>Examen ${e+1}</b><span>Cours ${l.map(q=>q.t).sort(parT).filter((t,j,a)=>a.indexOf(t)===j).join(', ')}</span>${f?`<span class="st f">${n2(noteE(e))}<small>sur ${nu(l.length*V)}, le ${jour(quand(e))}</small></span>`:'<span class="st">À faire</span>'}</button>`}).join('')}</div></section>
+   <div class="exs">${ex.map((l,e)=>{const f=fait(e);return`<button type="button" data-e="${e}"><b>Examen ${e+1}</b><span>${lesT(l.map(q=>q.t))}</span>${f?`<span class="st f">${n2(noteE(e))}<small>sur ${nu(l.length*V)}, le ${jour(quand(e))}</small></span>`:'<span class="st">À faire</span>'}</button>`}).join('')}</div></section>
   <section><h2>Comment faire</h2><ol class="pas">
    <li><span>Une feuille, un stylo, <b>45 minutes</b> pour 4 questions, sans notes.</span></li>
    <li><span>${PAS[S.m]}</span></li>
    <li><span>Ne laisse <b>rien de vide</b> : ici, une erreur n'enlève pas de points.</span></li>
    <li><span>Touche « Corriger » et coche ce que tu avais écrit. Le reste, ajoute-le <b>en rouge</b> sur ta feuille.</span></li></ol>
-   <div class="bloc"><h2>Un seul cours</h2><select id="cours" aria-label="Choisir un cours"><option value="">Choisis un cours</option>${Object.keys(by).sort(parT).map(t=>`<option value="${t}">${t} · ${esc(nomT(S.m,t)[0])} (${by[t].length>1?by[t].length+' questions':'1 question'})</option>`).join('')}</select></div>
+   <div class="bloc"><h2>Un seul cours</h2><select id="cours" aria-label="Choisir un cours"><option value="">Choisis un cours</option>${Object.keys(by).sort(parT).map(t=>`<option value="${t}">${leT(t)} · ${esc(nomT(S.m,t)[0])} (${by[t].length>1?by[t].length+' questions':'1 question'})</option>`).join('')}</select></div>
    ${manq?'<div class="bloc"><h2>Ce qui manquait</h2><p class="note" style="margin-top:8px">Tout ce que tu n\'avais pas écrit, cours par cours.</p><div class="row2" style="margin-top:10px"><button type="button" class="btn" data-a="manque">Le relire</button></div></div>':''}
   </section></div>`;
 }
@@ -717,8 +809,8 @@ const tout=(id,j)=>`<button type="button" class="btn sm quiet" lang="fr" data-t=
 function paint(){
   const a=S.a,rep=!!a.t1;S.view='ex';document.body.classList.add('focus');clearInterval(horl);
   app.innerHTML=`<div class="feuille"><div class="barre"><b>${esc(a.titre)}</b><span class="h" id="h" role="${rep?'status':'timer'}">${rep?`${n2(acquis(a))} / ${nu(total(a))}`:chrono()}</span><button type="button" class="btn sm quiet" data-a="home">${rep?'Fermer':'Arrêter'}</button></div>
-  <p class="note" style="margin-top:14px">${rep?`Coche ce que tu avais écrit, même avec d'autres mots. Dans le doute, ne coche pas. Tu as mis ${chrono()}.`:`${a.ids.length>1?a.ids.length+' questions':'1 question'}, ${nu(total(a))} points, ${minutes(a)} minutes. Réponds sur ta feuille.`}</p>
-  ${a.ids.map((id,i)=>{const q=QS[id],long=q.e.length>90;return`<section class="q" lang="es"><h3>${i+1}. ${long?`${q.s[0].q&&/\d/.test(q.e)?'Problema':'Caso'}`:esc(q.e)} <span class="pts">(1,25 puntos)</span></h3>${long?`<p class="cas">${esc(q.e)}</p>`:''}
+  <p class="note" style="margin-top:14px">${rep?`Coche ce que tu avais écrit, même avec d'autres mots. Dans le doute, ne coche pas. Tu as mis ${chrono()}.`:`${a.ids.length>1?a.ids.length+' questions':'1 question'}, ${nu(total(a))} points, ${minutes(a)} minutes. Réponds sur ta feuille.`}${rep&&a.ids.some(id=>lab(QS[id].t))?' <b>Pratiques :</b> si ton cahier dit autre chose, c\'est ton cahier qui compte.':''}</p>
+  ${a.ids.map((id,i)=>{const q=QS[id],long=q.e.length>90;return`<section class="q" lang="es"><h3>${i+1}. ${long?`${q.s[0].q&&/\d/.test(q.e)?'Problema':'Caso'}`:nb(q.e)} <span class="pts">(1,25 puntos)</span></h3>${long?`<p class="cas">${nb(q.e)}</p>`:''}
    ${q.s.map((s,j)=>`<div class="sb">${s.q?`<div class="sq"><p><b>${'abcdefg'[j]})</b> ${esc(s.q)}</p>${rep&&s.n>1?tout(id,j):''}</div>`:rep?`<div class="row2" style="margin-top:0">${tout(id,j)}</div>`:''}
     ${s.l?tableau(q,s,rep):rep?`<div class="cr">${s.r.map((r,x)=>caseQ(q,s.k+x,(a.b[id]||[])[s.k+x],md(r))).join('')}</div>`:''}</div>`).join('')}</section>`}).join('')}
   <div id="bas"></div></div>`;
@@ -730,7 +822,7 @@ function bas(){
   const n=acquis(a),m=total(a),r=n/m,ex=B[a.m].ex,suite=a.ex?ex.findIndex((_,e)=>e!==a.ex-1&&!fait(e)):-1;
   const p=a.ids.map(id=>[QS[id].t,V-acquisQ(a,id)]).filter(x=>x[1]>.004).sort((x,y)=>y[1]-x[1]);
   z.innerHTML=`<section style="padding-top:26px"><div class="score"><span class="big">${n2(n)}</span><p>sur ${nu(m)}. ${r===0?'Coche d\'abord ce que tu avais écrit.':r<.3?'Sous les 30 % : relis les fiches ci-dessous, puis refais-le demain.':r<.5?'Le minimum est là. Relis ce qui manque, puis refais-le.':r<.8?'Bien. Ajoute en rouge ce qui manque.':'Très bien. Passe au suivant.'}</p></div>
-  ${p.length&&r>0?`<h3 style="margin-top:22px">Où sont partis tes points</h3><ul class="perd">${p.map(([t,c])=>`<li><span>${t} · ${esc(nomT(a.m,t)[0])} <span class="note">(« ${esc(B[a.m].fichier)} », page ${nomT(a.m,t)[1]})</span></span><span>−${n2(c)}</span></li>`).join('')}</ul>`:''}
+  ${p.length&&r>0?`<h3 style="margin-top:22px">Où sont partis tes points</h3><ul class="perd">${p.map(([t,c])=>`<li><span>${leT(t)} · ${esc(nomT(a.m,t)[0])} <span class="note">(${lab(t)?'ton cahier de pratiques':`« ${esc(B[a.m].fichier)} », page ${nomT(a.m,t)[1]}`})</span></span><span>−${n2(c)}</span></li>`).join('')}</ul>`:''}
   <div class="row2">${suite>=0?`<button type="button" class="btn main" data-e="${suite}">Examen ${suite+1}</button>`:''}<button type="button" class="btn" data-a="refaire">Le refaire</button><button type="button" class="btn quiet" data-a="home">Fermer</button></div></section>`;
 }
 function note(){const h=document.getElementById('h');if(h)h.textContent=`${n2(acquis(S.a))} / ${nu(total(S.a))}`}
@@ -746,7 +838,7 @@ function manque(){
   S.view='manque';document.body.classList.add('focus');const by={};
   Object.values(QS).forEach(q=>{const v=S.prog[q.id];if(!v||q.m!==S.m)return;q.s.forEach(s=>{const m=[];if(s.l){let k=s.k;s.l.forEach(r=>r.slice(1).forEach((c,j)=>{if(!donne(c)&&v[0][k++]==='0')m.push(`${esc(r[0])}, ${esc(s.c[j])}: ${md(c)}`)}))}else s.r.forEach((r,x)=>{if(v[0][s.k+x]==='0')m.push(md(r))});
     if(m.length)(by[q.t]||(by[q.t]=[])).push([q.e,s.q||'',m])})});
-  app.innerHTML=`<div class="feuille"><div class="barre"><b>Ce qui manquait</b><button type="button" class="btn sm quiet" data-a="home">Fermer</button></div><p class="note" style="margin-top:14px">Lis la question, réponds de tête, puis regarde.</p>${Object.keys(by).sort(parT).map(t=>`<h2 style="margin-top:28px">${t} · ${esc(nomT(S.m,t)[0])}</h2>${by[t].map(([e,q,m])=>`<div class="man" lang="es"><p class="cours">${esc(e)}</p>${q?`<p><b>${esc(q)}</b></p>`:''}<ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`).join('')}</div>`;scrollTo(0,0);
+  app.innerHTML=`<div class="feuille"><div class="barre"><b>Ce qui manquait</b><button type="button" class="btn sm quiet" data-a="home">Fermer</button></div><p class="note" style="margin-top:14px">Lis la question, réponds de tête, puis regarde.</p>${Object.keys(by).sort(parT).map(t=>`<h2 style="margin-top:28px">${leT(t)} · ${esc(nomT(S.m,t)[0])}</h2>${by[t].map(([e,q,m])=>`<div class="man" lang="es"><p class="cours">${esc(e)}</p>${q?`<p><b>${esc(q)}</b></p>`:''}<ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`).join('')}</div>`;scrollTo(0,0);
 }
 
 const go={home:()=>{ferme();home();scrollTo(0,0)},corr,manque,refaire:()=>{ferme();const a=S.a;ouvre(a.titre,a.ids,a.ex)}};
@@ -759,7 +851,7 @@ document.addEventListener('click',e=>{
   if(d.e!==undefined){ferme();const n=+d.e;ouvre('Examen '+(n+1),EX()[n].map(q=>q.id),n+1);return}
   if(d.a&&go[d.a])go[d.a]();
 });
-document.addEventListener('change',e=>{if(e.target.id==='cours'&&e.target.value){const t=e.target.value;ouvre('Cours '+t,Object.values(QS).filter(q=>q.m===S.m&&String(q.t)===t).map(q=>q.id))}});
+document.addEventListener('change',e=>{if(e.target.id==='cours'&&e.target.value){const t=e.target.value;ouvre(lab(t)?leT(t):'Cours '+t,Object.values(QS).filter(q=>q.m===S.m&&String(q.t)===t).map(q=>q.id))}});
 
 /* l'onglet : celui du lien, sinon la prochaine matière à passer */
 const lien=()=>{const h=location.hash.slice(1);return MAT.includes(h)?h:null};

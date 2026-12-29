@@ -1,5 +1,15 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 12:00 — les questions ouvertes d'Epi et de Bio sont dans l'agenda, et trois examens de plus
+> **Agenda et programme** (31 blocs du 4 au 20 janvier, aucune heure ni aucun rappel déplacé) : les « pages blanches » d'Epi et de Bio deviennent des
+>   questions ouvertes, au format de l'examen ; les examens blancs passent à 40 QCM + 4 questions ouvertes (90 minutes) ; Epi 18 le jeudi 7 à 18:05, Bio 14
+>   le vendredi 8 à 14:50. Le texte de chaque examen dit sa propre règle de points (Doc et Antro : règle inconnue, « regarde l'énoncé »). Agenda relu
+>   ensuite : 30 blocs sur 30 identiques au programme.
+> **« Questions ouvertes »** : 11 examens en Epi (le 11e couvre les cours 18, 4, 6 et 19), 12 en Bio. Les 11 et 12 de Bio portent sur les six pratiques de
+>   labo, écrites d'après les critères du plan de trabajo, sans son cahier : la page le rappelle (« c'est ton cahier qui compte »). 3 903 vérifications, 0 échec.
+> **Page du programme** : bouton « Questions ouvertes » vers le bon onglet ; un même bloc n'est plus répété dans le résumé du jour.
+> **Reste à faire** : les questions à réponse libre d'Antro, avant le samedi 16, puis leurs blocs du 16 au 19 janvier.
+
 > ### Mardi 29 décembre, 10:55 — la moitié de l'examen d'Epi et de Bio est écrite : 80 questions ouvertes, et les deux cours qui manquaient
 > **Les formats** (planes de trabajo, notés ici depuis le 11 décembre mais jamais mis dans le programme) : Epi, 40 QCM (5 points) + 4 questions ouvertes
 >   courtes (5 points) ; Bio, 40 QCM (50 %) + 4 questions ouvertes (50 %), 90 minutes ; 30 % minimum dans chaque partie pour les deux. Antro, 25 à 30 QCM +
@@ -11,8 +21,7 @@
 >   entrées plus bas : l'Epi 18 de cette année était dans le Drive depuis le 14 décembre, sous un nom illisible (« Tema%2018… ») ; trop lourd pour être lu
 >   d'ici, il sert pour ses quatre figures sans texte. Dans « Fiches Epi », le 18 est à la fin (page 108) : aucune page déjà écrite dans l'agenda ne bouge.
 > **Page QCM** : 5 751 questions ; examen blanc de 20, 40 ou 60 questions en Epi et en Bio (40 comme à l'examen), avec le lien vers les questions ouvertes.
-> **Reste à faire** : une question ouverte sur l'Epi 18, celles d'Antro (avant le samedi 16), et la place des deux cours et des questions ouvertes dans
->   l'agenda et le programme (rien ne change du 30 décembre au 2 janvier).
+> **Reste à faire** : voir l'entrée de 12:00.
 
 > ### Mardi 29 décembre, 09:45 — ce que vaut chaque cours d'Anat dans le simulacro du prof
 > **Compté question par question** (30 questions de test, 4 planches, 8 photos, 4 questions écrites ; le total fait bien 10) : les douze cours prévus de

@@ -1,9 +1,11 @@
-/* Preguntas abiertas de Biología celular y genética: 10 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
+/* Preguntas abiertas de Biología celular y genética: 12 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
    Una pregunta = {t: tema, e: enunciado, s: apartados}. Un apartado = {q, r: [ideas que puntúan]} o {q, c: columnas, l: filas}.
    **negrita** = la palabra que hace falta · una casilla que empieza por «=» ya viene dada (no puntúa).
-   La primera pregunta de cada examen es un problema de genética. Todo sale de las fiches/revision/biologia-celular/tema-<n>.md. */
+   La primera pregunta de cada examen es un problema de genética. Todo sale de las fiches/revision/biologia-celular/tema-<n>.md.
+   Exámenes 11 y 12: las 6 prácticas (P1 a P6), según los criterios del plan de trabajo; hechas sin su cuaderno, así que manda el cuaderno. */
 (window.BANCO=window.BANCO||{}).bio={nom:'Bio',titre:'Biología celular y genética',fichier:'Fiches Bio',
-tema:{1:['Introducción a la biología celular',2],2:['Membrana plasmática',9],3:['Citoesqueleto',19],4:['Síntesis y degradación de proteínas',24],5:['Sistema de endomembranas',28],6:['Mitocondria',34],7:['El núcleo interfásico',37],8:['Mitosis',43],9:['Meiosis',48],10:['Genética humana, aspectos generales',54],11:['Herencia mendeliana',60],12:['Transmisión de caracteres',65],13:['Polimorfismos genéticos',70],14:['Técnicas de análisis',77]},
+tema:{1:['Introducción a la biología celular',2],2:['Membrana plasmática',9],3:['Citoesqueleto',19],4:['Síntesis y degradación de proteínas',24],5:['Sistema de endomembranas',28],6:['Mitocondria',34],7:['El núcleo interfásico',37],8:['Mitosis',43],9:['Meiosis',48],10:['Genética humana, aspectos generales',54],11:['Herencia mendeliana',60],12:['Transmisión de caracteres',65],13:['Polimorfismos genéticos',70],14:['Técnicas de análisis',77],
+ P1:['Microscopio, micropipetas y diluciones'],P2:['Tinción y observación de células'],P3:['Mitosis en la raíz de cebolla'],P4:['Extracción y cuantificación de ADN'],P5:['PCR y electroforesis'],P6:['Genética humana: STR y parentesco']},
 ex:[
 [ /* ——— examen 1 ——— */
 {t:11,e:'En los ratones, el pelaje oscuro domina sobre el claro. Se cruza un macho oscuro heterocigoto con una hembra clara y nacen 60 crías.',s:[
@@ -266,5 +268,61 @@ ex:[
  {q:'¿Cómo participa la mitocondria en la apoptosis?',r:['Tras el estímulo, unas proteínas **pro-apoptósicas** se insertan en su membrana y forman **poros**','Sale el **citocromo c**','Empieza una **cascada** de reacciones que lleva a la apoptosis']},
  {q:'¿Cómo se forman las mitocondrias nuevas?',r:['**Nunca de novo**: crecen y se dividen en dos (**fisión**)']},
  {q:'¿Qué célula humana no tiene mitocondrias?',r:['El **eritrocito maduro**, que tampoco tiene núcleo']}]}
+],
+[ /* ——— examen 11: prácticas 1 a 4 ——— */
+{t:'P1',e:'Práctica 1: el microscopio, las micropipetas y las diluciones.',s:[
+ {q:'¿Para qué sirve cada parte del microscopio?',c:['Función'],l:[['Objetivo','junto a la muestra: da el **primer aumento**'],['Ocular','la lente por la que se **mira**: aumenta esa imagen'],['Condensador','**concentra** la luz sobre la muestra'],['Diafragma','regula **cuánta luz** pasa (el contraste)'],['Macrométrico','enfoque **grueso**, rápido'],['Micrométrico','enfoque **fino**']]},
+ {q:'¿Cómo se enfoca, paso a paso?',r:['Primero el objetivo de **menor aumento**, con el **macrométrico**','Luego se sube de objetivo con el **revólver** y se afina solo con el **micrométrico**']},
+ {q:'Ocular de 10X y objetivo de 40X: ¿cuántos aumentos hay?',r:['Ocular × objetivo = 10 × 40 = **400X**']},
+ {q:'Tienes una P2, una P20, una P200 y una P1000. Elige para cada volumen.',c:['Micropipeta','Punta (color habitual)'],l:[['1,5 µl','**P2**','**blanca**'],['15 µl','**P20**','**amarilla**'],['150 µl','**P200**','**amarilla**'],['750 µl','**P1000**','**azul**']]},
+ {q:'¿Cómo preparas 1 ml de una dilución 1:10? ¿Y qué queda si la repites 3 veces?',r:['**100 µl** de muestra + **900 µl** de disolvente','1:10 × 1:10 × 1:10 = **1:1000**']},
+ {q:'Tienes una disolución 5 M y quieres 100 ml a 0,5 M. ¿Cuánto tomas?',r:['C₁ × V₁ = C₂ × V₂ → V₁ = (0,5 × 100) / 5 = **10 ml**','Se completa con **90 ml** de disolvente']}]},
+{t:'P2',e:'Práctica 2: tiñes un frotis de la mejilla y lo observas.',s:[
+ {q:'Ordena los pasos.',r:['**Extensión**: con un bastoncillo, una capa **fina** en el portaobjetos','**Fijación**, con calor o alcohol: conserva las células y las pega al vidrio','**Tinción** con el colorante, el tiempo indicado','**Lavado** con agua, secado y cubreobjetos']},
+ {q:'¿Por qué se tiñe? ¿Qué parte tiñe más el azul de metileno?',r:['Las células son casi **transparentes**: el colorante da **contraste**','El **núcleo**: el colorante es **básico** y el ADN es **ácido**']},
+ {q:'¿Cuándo usas el objetivo de 100X y para qué es el aceite de inmersión?',r:['Para lo más pequeño, como las **bacterias**: 1.000 aumentos','El aceite tiene un **índice de refracción** como el del vidrio: la luz **no se desvía** y la imagen es nítida']},
+ {q:'¿Cómo reconoces cada célula?',c:['Tipo','Qué se ve'],l:[['De la mejilla','**eucariota** animal','plana, con un **núcleo** y sin pared'],['Bacteria','**procariota**','muy **pequeña**, sin núcleo'],['De la cebolla','**eucariota** vegetal','rectangular, con **pared celular**']]},
+ {q:'¿Dónde tiras el bastoncillo usado y el colorante que sobra?',r:['El bastoncillo, al contenedor de residuos **biológicos**','El colorante, al de residuos **químicos**, nunca por el fregadero']}]},
+{t:'P3',e:'Práctica 3: la mitosis en la punta de la raíz de la cebolla.',s:[
+ {q:'¿Por qué se usa la punta de la raíz?',r:['Ahí está el **meristemo**: sus células se **dividen** sin parar y se ven todas las fases']},
+ {q:'¿Para qué es cada paso?',c:['Finalidad'],l:[['Fijación, con alcohol y ácido acético','**detiene** la división y conserva las células'],['Hidrólisis, con ácido clorhídrico y calor','**ablanda** el tejido y separa las células'],['Tinción, con orceína o carmín acético','tiñe los **cromosomas**'],['Aplastamiento con el cubreobjetos','deja **una sola capa** de células']]},
+ {q:'¿Qué fase es cada dibujo?',c:['Fase'],l:[['Núcleo entero, con nucléolo','**interfase**'],['Hilos gruesos y desordenados, sin nucléolo','**profase**'],['Cromosomas en fila, en el centro','**metafase**'],['Dos grupos que van a los polos','**anafase**'],['Dos núcleos en la misma célula','**telofase**']]},
+ {q:'De 200 células, 190 están en interfase. Calcula el índice mitótico e interprétalo.',r:['Células en mitosis / total = 10 / 200 = **5 %**','La **interfase** es la fase más larga: el 95 % del ciclo']},
+ {q:'Un tumor tiene un índice mitótico mucho más alto. ¿Qué significa?',r:['Más células se están **dividiendo**: crece **deprisa**']},
+ {q:'¿Cómo se separan las dos células hijas? Compáralo con una célula animal.',r:['Vegetal: se forma una **placa celular** en el centro, la futura pared','Animal: las estrangula el **anillo contráctil** de actina y miosina']}]},
+{t:'P4',e:'Práctica 4: extraes el ADN de unas células de la boca y lo mides. La muestra, diluida 1:20, da A260 = 0,25 y A280 = 0,14.',s:[
+ {q:'¿Qué hace cada reactivo?',c:['Función'],l:[['Detergente (tampón de lisis)','**rompe las membranas**: disuelve los lípidos'],['Proteinasa K','**digiere las proteínas**'],['Etanol','**precipita** el ADN y lava las sales'],['Tampón de elución o agua','**redisuelve** el ADN limpio']]},
+ {q:'Con un kit de columna, ¿dónde está el ADN en cada etapa?',c:['Dónde está'],l:[['Lisis','en el **lisado**, el líquido del tubo'],['Unión','pegado a la **membrana de sílice** de la columna'],['Lavado','sigue en la **membrana**; las impurezas pasan'],['Elución','en el **líquido** que se recoge']]},
+ {q:'¿En qué se basa esta purificación?',r:['Con **mucha sal**, el ADN se une a la **sílice**; con **poca sal**, se suelta']},
+ {q:'Calcula la concentración de ADN.',r:['A260 = 1 equivale a **50 µg/ml** de ADN de doble cadena','0,25 × 50 × 20 = **250 µg/ml**, igual que 250 ng/µl']},
+ {q:'¿Es puro? Da las dos relaciones de pureza.',r:['A260/A280 = 0,25 / 0,14 = **1,79**: cerca de **1,8**, es puro','A260/A280 más baja: quedan **proteínas**','A260/A230 debe estar en **2,0-2,2**; más baja: quedan **sales** u otros restos']}]}
+],
+[ /* ——— examen 12: prácticas 5 y 6, y dos preguntas que las unen con la teoría ——— */
+{t:'P5',e:'Práctica 5: amplificas por PCR un fragmento de 500 pb y lo separas en un gel de agarosa. Pocillos: 1 marcador, 2 control positivo, 3 control negativo, 4 paciente A, 5 paciente B. Hay una banda de 500 pb en el 2 y en el 4.',s:[
+ {q:'¿Qué lleva el control negativo y para qué sirve?',r:['Todo menos el **ADN molde**: lleva agua en su lugar','Si diera banda, habría **contaminación**']},
+ {q:'Interpreta el gel.',r:['La PCR ha **funcionado**: el control positivo da la banda esperada','No hay **contaminación**: el negativo está vacío','El paciente A **tiene** el fragmento; en el B **no se detecta**']},
+ {q:'Si el control positivo no tuviera banda, ¿qué concluirías?',r:['**Nada**: la PCR ha fallado y hay que **repetirla**']},
+ {q:'¿Hacia dónde corre el ADN y qué fragmentos llegan más lejos?',r:['Hacia el polo **positivo**: su carga es **negativa**, por los fosfatos','Los más **pequeños**: pasan mejor por los poros del gel']},
+ {q:'¿Para qué es cada cosa?',c:['Para qué'],l:[['Tampón de carga','**hunde** la muestra en el pocillo y da **color** para seguirla'],['Marcador','bandas de **tamaño conocido**, para comparar'],['Colorante (bromuro de etidio, SYBR…)','se une al ADN y **brilla** con luz UV']]},
+ {q:'¿Cuántas copias dan 30 ciclos a partir de 1 molécula?',r:['2ⁿ = **2³⁰**, unos **mil millones** de copias']}]},
+{t:'P6',e:'Práctica 6: tres STR de una familia, en número de repeticiones. Madre: 8-11, 14-14 y 6-9. Hijo: 8-10, 14-16 y 9-9. Hombre 1: 10-12, 15-16 y 7-9. Hombre 2: 10-10, 14-17 y 6-8.',s:[
+ {q:'¿Qué alelo del hijo viene de cada progenitor?',c:['De la madre','Del padre'],l:[['STR 1','**8**','**10**'],['STR 2','**14**','**16**'],['STR 3','**9**','**9**']]},
+ {q:'¿Quién puede ser el padre? Justifícalo.',r:['El **hombre 1**: tiene el 10, el 16 y el 9','El hombre 2 queda **excluido**: le faltan el **16** y el **9**']},
+ {q:'¿Cuántas bandas da el hijo en cada STR?',r:['STR 1 y STR 2: **dos**, es **heterocigoto**','STR 3: **una**, es **homocigoto**']},
+ {q:'En el STR 1, ¿qué banda del hijo queda más abajo en el gel?',r:['La del **8**: con menos repeticiones, el fragmento es más **corto** y corre más']},
+ {q:'¿Por qué se estudian varios STR y no uno solo?',r:['Con uno solo, otra persona puede coincidir por **azar**; cuantos más, más **seguro**']},
+ {q:'En un árbol genealógico, ¿qué significa cada símbolo?',c:['Significado'],l:[['Cuadrado','**hombre**'],['Círculo','**mujer**'],['Relleno','**enfermo**'],['Tachado','**muerto**'],['Doble línea','matrimonio **consanguíneo**']]}]},
+{t:8,e:'La mitosis, del laboratorio a la clínica: el cáncer de la boca.',s:[
+ {q:'¿Por qué le importa el ciclo celular a un dentista?',r:['La mucosa de la boca es un epitelio de **recambio rápido**: sus células se **dividen** mucho','Al explorar la boca, puede ver una lesión **pronto**']},
+ {q:'¿Qué falla en una célula tumoral?',r:['Mutaciones que **inactivan los puntos de control** e **impiden la muerte celular**','Un **protooncogén** alterado pasa a **oncogén**: la célula se divide sin la señal']},
+ {q:'¿Cómo lo estudiarías en el laboratorio? Da 2 formas.',r:['Una **biopsia** teñida, al microscopio: se cuentan las **mitosis**','**Cariotipo** o FISH para los cromosomas; **PCR** y secuenciación para los genes']},
+ {q:'¿Por qué frena el tumor un fármaco que bloquea los microtúbulos?',r:['Sin **huso mitótico** no se reparten los cromosomas: la célula se para en **metafase**','La **colchicina** hace lo mismo para obtener el cariograma']},
+ {q:'¿Por qué esos tratamientos dan llagas en la boca?',r:['También frenan las células **sanas** que se dividen mucho, como las de la **mucosa**']}]},
+{t:14,e:'Quieres saber si una bacteria de la periodontitis está en la encía de un paciente. Tienes una muestra tomada con un hisopo.',s:[
+ {q:'Ordena el trabajo, de la muestra al resultado.',r:['**Extraer** el ADN: lisis y purificación','**Cuantificarlo** y ver si es puro, a 260 y 280 nm','**PCR** con cebadores de esa bacteria, y sus **controles**','**Electroforesis** en gel de agarosa y lectura de la banda']},
+ {q:'¿Qué hace que la PCR busque solo esa bacteria?',r:['Los **cebadores**: son complementarios de una secuencia que solo tiene ella']},
+ {q:'¿Y si quieres saber cuánta hay?',r:['**qPCR**, en tiempo real: la **fluorescencia** es proporcional al ADN formado']},
+ {q:'¿Por qué no basta con el microscopio ni siempre se puede cultivar?',r:['Al microscopio se ve la **forma**, pero no la **especie**','Muchas bacterias de la boca son difíciles o imposibles de **cultivar**']},
+ {q:'¿A qué contenedor va cada residuo?',c:['Contenedor'],l:[['El hisopo y las puntas usadas','**biológico**'],['El gel con bromuro de etidio','**químico**: es mutágeno'],['Una lanceta o una aguja','**punzantes**']]}]}
 ]
 ]};

@@ -541,6 +541,17 @@ PREPARER_APREM = "Sac : carte d'étudiant, pièce d'identité, 2 stylos, de l'ea
 TEL_ETEINT = "Téléphone éteint, au fond du sac, avant d'entrer dans la salle."
 RETOUR = "En rentrant : ce qui est tombé, en deux lignes dans tes notes. Puis un appel ou un message à ta famille."
 SUJET = "Lis tout le sujet d'abord. −1/3 par erreur : si tu peux éliminer au moins une réponse, réponds ; sinon laisse vide."
+# la forme de chaque examen (planes de trabajo). Points négatifs : écrits pour l'Anat, l'Epi et la Bio ; pas trouvés pour la Doc et l'Antro
+QCM_REGLE = "−1/3 par erreur : si tu peux éliminer au moins une réponse, réponds ; sinon laisse vide."
+VIDE = "Une réponse vide vaut zéro : écris toujours quelque chose, une idée, une formule, un schéma."
+REGARDE = ("Regarde si les erreurs enlèvent des points : si oui, réponds seulement quand tu peux éliminer au moins une réponse, et sinon laisse vide ; si non, réponds à "
+           "tout.")
+SUJETS = {
+ 'Anat': "45 min de test : 30 questions, 5 points. " + QCM_REGLE + " Puis 45 min : les planches, les photos et les questions écrites, 5 points. " + VIDE + " 30 % minimum dans chaque partie.",
+ 'Epi': "Lis tout le sujet d'abord. Le test : 40 questions, 5 points. " + QCM_REGLE + " Puis 4 questions ouvertes, 5 points. " + VIDE + " 30 % minimum dans chaque partie : garde la moitié du temps pour les questions ouvertes.",
+ 'Bio': "Lis tout le sujet d'abord. 90 min en tout : 45 min pour le test (40 questions, 5 points), 45 min pour les 4 questions ouvertes (5 points). " + QCM_REGLE + " " + VIDE + " 30 % minimum dans chaque partie.",
+ 'Antro': "Lis tout le sujet d'abord. 1 h en tout : un test de 25 à 30 questions, et 1 à 4 questions libres. " + REGARDE + " " + VIDE,
+ 'Doc': "Lis tout le sujet d'abord. " + REGARDE + " " + VIDE}
 def matin_examen(a, m):
     a('05:30', 'Lever, lumière, demi-shake', LEVER_5 + " Pas d'EMOM ce matin : l'examen d'abord.")
     a('05:45', 'Anki matinal', "Tes cartes dues, %s d'abord, sans forcer. Rien de nouveau." % m)
@@ -555,7 +566,7 @@ def examen_matin(iso, m, specs, dernier=False):
     matin_examen(a, m)
     a('07:10', 'Préparer · Examen · ' + EXAM[m], MIXER_1 % 'ton retour' + ' ' + PREPARER)
     a('07:50', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance. " + TEL_ETEINT)
-    a('08:30', 'Examen · ' + EXAM[m], SUJET); a('10:30', 'Trajet retour', RETOUR)
+    a('08:30', 'Examen · ' + EXAM[m], SUJETS.get(m, SUJET)); a('10:30', 'Trajet retour', RETOUR)
     if dernier:
         a('11:00', 'Temps libre', "Fini ! Tous les examens sont faits. L'autre moitié de ton shake, et repos. Ta séance si tu en as envie.")
         a('13:30', 'Déjeuner', DEJ_5); a('14:00', 'Temps libre', "Repos.")
@@ -586,7 +597,7 @@ def examen_aprem(iso, m, fin_ex, b1, b2, b6, b7):
     a('12:00', 'Temps libre', "Tout est prêt. Calme, pas de révision.")
     a('12:45', 'Trajet · Examen · ' + EXAM[m], "Pars maintenant : arrive 20 min en avance. La prière de midi entre juste après ton arrivée : "
       "fais-la avant d'entrer, si tu peux. " + TEL_ETEINT)
-    a('13:30', 'Examen · ' + EXAM[m], SUJET); a(fin_ex, 'Trajet retour', RETOUR)
+    a('13:30', 'Examen · ' + EXAM[m], SUJETS.get(m, SUJET)); a(fin_ex, 'Trajet retour', RETOUR)
     a(plus(fin_ex, 30), 'Prière + demi-shake', "La prière de midi d'abord, si tu n'as pas pu avant l'examen ; celle de l'après-midi dès qu'elle entre. "
       "Puis l'autre moitié du shake de ce matin.")
     a(plus(fin_ex, 50), 'Temps libre', "C'est fait. Repos, sans révision. Ta séance si tu en as envie : retour pour 17:40.")
@@ -709,7 +720,7 @@ BLANC = "Page QCM, %s : examen blanc de 60 questions sur tous les cours, chrono,
 CORRIGE = "Corrige l'examen blanc : pour chaque erreur, pourquoi, et relis le passage sur ta fiche."
 ERREURS = "Page QCM, %s : « Mes erreurs », jusqu'à la dernière. Puis ta feuille d'erreurs, sans regarder."
 R.update({
- 'Epi : QCM 1 → 10': SERIES % ('Epidemiología', '1', '10', ''), 'Epi : QCM 11 → 21': SERIES % ('Epidemiología', '11', '21', ' (sans le 18)'),
+ 'Epi : QCM 1 → 10': SERIES % ('Epidemiología', '1', '10', ''), 'Epi : QCM 11 → 21': SERIES % ('Epidemiología', '11', '21', ''),
  'Epi : examen blanc': BLANC % 'Epidemiología', 'Epi : examen blanc complet': BLANC.replace('Page QCM, %s :', 'Comme le vrai, page QCM, %s :') % 'Epidemiología',
  'Epi : correction': CORRIGE + " Puis page QCM, « Mes erreurs ».", 'Epi : correction + erreurs': CORRIGE + " Puis page QCM, « Mes erreurs », jusqu'à la dernière.",
  'Epi : tes erreurs': ERREURS % 'Epidemiología',
@@ -722,12 +733,45 @@ R.update({
  'Bio : génétique': "Page « Exercices corrigés », onglet Bio : 19 types d'exercices (croisements, maladies héréditaires, arbres, groupes sanguins, mutations), un cas "
                     "neuf à chaque fois. Sur une feuille, sans ouvrir la formule, puis tu tapes ton résultat. Raté ? Tu lis les étapes et tu en refais un tout de "
                     "suite. Objectif : les 19 types acquis mardi 12 à 07:30.",
- 'Bio : QCM 1 → 7': SERIES % ('Biología celular', '1', '7', ''), 'Bio : QCM 8 → 13': SERIES % ('Biología celular', '8', '13', ''),
+ 'Bio : QCM 1 → 7': SERIES % ('Biología celular', '1', '7', ''), 'Bio : QCM 8 → 14': SERIES % ('Biología celular', '8', '14', ''),
  'Bio : examen blanc': BLANC % 'Biología celular', 'Bio : tes erreurs': ERREURS % 'Biología celular',
 })
 for k in R:
     if k.startswith(('Epi : page blanche', 'Bio : page blanche')):
         R[k] = R[k].replace('vérifie dans le cours', 'vérifie avec ta fiche').replace('relis la diapo, redis-la', 'relis-le sur ta fiche, redis-le')
+# ── Mardi 29 décembre, 11:45 : la moitié de la note d'Epi et de Bio, ce sont 4 questions ouvertes ───────────────────────────────────────────
+# Les planes de trabajo le disent (40 QCM + 4 questions ouvertes, 30 % minimum dans chaque partie). Les pages blanches d'Epi et de Bio deviennent donc
+# des examens de 4 questions (page « Questions ouvertes », projets-claude/projet-dentaire/questions-ouvertes/questions-ouvertes.html : 11 en Epi, 12 en Bio dont
+# deux sur les pratiques de labo), et chaque examen blanc prend la forme du vrai. Les 5 premiers d'Epi et les 4 premiers de Bio couvrent tous les cours une fois.
+# L'Epi 18 et le Bio 14, retrouvés ce matin, entrent le jeudi 7 au soir et le vendredi 8. Rien ne change du 30 décembre au 3 janvier.
+NOMS['Epi']['18'] = 'Estilos de vida y salud'; NOMS['Bio']['14'] = 'Técnicas de análisis en genética humana'
+CORRIGER_O = ("Puis « Corriger » : tu coches ce que tu avais, tu ajoutes le reste en rouge. Un cours où il te manque plus de la moitié : relis-le sur ta fiche, et "
+              "refais la question de tête.")
+def ouvertes(m, *n, avant='', fin=''):
+    """Un bloc de questions ouvertes : un examen de 4 (blocs de 50 à 75 min) ou deux (blocs de 90 min)."""
+    q = "l'examen %d, 35 min" % n if len(n) == 1 else "les examens %d et %d, 30 min chacun" % n
+    return ('%s : questions ouvertes' % m, avant + "Page « Questions ouvertes », onglet %s : %s, à la main, sans notes. Les idées, les mots exacts, les calculs : pas de "
+            "longues phrases. %s%s" % (m, q, CORRIGER_O, fin))
+NOTE_O = "À l'examen %s, 4 questions ouvertes valent la moitié de la note : c'est à ça que tu t'entraînes. "
+def blanc_40(m, nom, n, label='examen blanc'):
+    return ('%s : %s' % (m, label), "Comme le vrai : 90 min chrono, sans notes, téléphone ailleurs. 45 min : page QCM, %s, examen blanc de 40 questions, −1/3. Puis 45 min à la "
+            "main : « Questions ouvertes », onglet %s, l'examen %d. Tu le corriges au bloc d'après." % (nom, m, n))
+CORRIGE_40 = ("D'abord page « Questions ouvertes », onglet %s, « Corriger » : tu coches ce que tu avais écrit, le reste en rouge. Puis les QCM : pour chaque erreur, pourquoi, "
+              "et relis le passage sur ta fiche. Puis page QCM, « Mes erreurs », jusqu'à la dernière. Tes deux notes sur ta feuille.")
+SANS_CARTES = " Pas de cartes Anki pour ce cours : la fiche et les QCM suffisent. Téléphone dans une autre pièce."
+EPI_18 = ('Epi 18', "Epi 18 · Estilos de vida y salud : ta fiche (page 108 du fichier « Fiches Epi », 4 pages), une partie à la fois : tu lis, tu caches, tu redis à voix "
+          "haute. Puis 10 QCM du tema. Puis sa question ouverte : page « Questions ouvertes », onglet Epi, « Un seul cours », le 18." + SANS_CARTES)
+BIO_14 = ('Bio 14', "Bio 14 · Técnicas de análisis en genética humana : ta fiche (page 77 du fichier « Fiches Bio », 5 pages), une partie à la fois : tu lis, tu caches, tu "
+          "redis à voix haute. Puis 10 QCM du tema." + SANS_CARTES)
+R.update({
+ 'Epi : correction': CORRIGE_40 % 'Epi' + " Il te reste du temps ? « Questions ouvertes », l'examen 11.", 'Epi : correction + erreurs': CORRIGE_40 % 'Epi',
+ 'Epi : formules': R['Epi : formules'].replace(" Rien de nouveau.", " Puis « Questions ouvertes », onglet Epi, « Ce qui manquait » : tu lis la question, tu réponds de tête, tu "
+                                               "regardes. Rien de nouveau."),
+ 'Bio : correction + erreurs': CORRIGE_40 % 'Bio',
+ 'Bio : dernier tour': "Léger : « Questions ouvertes », onglet Bio, « Ce qui manquait » : tu lis la question, tu réponds de tête, tu regardes. Puis tes schémas, de tête : mitose, "
+                       "méiose, membrane, mitochondrie. Rien de nouveau.",
+})
+assert 'Ce qui manquait' in R['Epi : formules']
 LISTE_29 = COURSES_SEMAINE[COURSES_SEMAINE.index('6 L de lait'):COURSES_SEMAINE.index(", créatine s'il en manque")]
 COURSES_29 = ("La pharmacie d'abord, elle ferme avant le supermarché : le Benzac Wash (gel lavant, sans ordonnance), pour ton dos dès demain matin ; il décolore le "
               "linge, il te faut une serviette blanche. Puis les courses, selon ce que tu as déjà : " + LISTE_29 + "." + PANIER + " Pas encore pris ? Druni ou Primor : "
@@ -855,25 +899,29 @@ REVOIR_4A = ('Revoir 1.1, 1.2, 2.1 : tableaux + QCM', "Trois anciens cours, sans
 REVOIR_4B = ('Revoir 2.2, 2.3, 3.2 : tableaux + QCM', "Trois anciens cours, sans les relire. Le 3.2 d'abord : ses 4 tableaux (« Anat en tableaux », onglet 3.2, les pièges en "
              "premier), puis, page QCM, touche 3.2 dans « Tes cours » et « Série de 10 » à la chaîne : 64 questions, 8 que tu as ratées et 56 jamais vues. Puis le 2.2 et "
              "le 2.3 : leurs 8 tableaux, puis touche 2.2 et 2.3 et « Série de 10 » : 15 questions. " + METHODE_REVOIR)
-J('2027-01-04', ['Anat : tes erreurs', V, 'Anat : images', REVOIR_4A, REVOIR_4B, V, 'Epi : page blanche 1 → 7'])
+J('2027-01-04', ['Anat : tes erreurs', V, 'Anat : images', REVOIR_4A, REVOIR_4B, V,
+                 ouvertes('Epi', 1, avant=NOTE_O % "d'Epi")])
 J('2027-01-05', ['Anat : tes erreurs', V, 'Anat : examen blanc complet', CORRECTION_5, physio(4, 5), 'Anat : images',
                  'Epi : calculs'], courses='avant')
 assert not FILES['Revoir']['q'], ('pas fini', FILES['Revoir']['q'])
 # mercredi 6, veille de l'Anat : soirée libre dès 20:00
 J('2027-01-06', ['Anat : tes erreurs', 'Anat : 30 QCM chrono', 'Anat : images', physio(6, 7, ", tous les cours. L'examen 8 est en réserve."), REVOIR_6,
                  'Anat : QCM 3.1 → 5', 'Anat : dernier tour', None], veille='13:30')
-# jeudi 7 : Anat à 13:30 ; le soir, l'Epi revient (page blanche)
+# jeudi 7 : Anat à 13:30 ; le soir, l'Epi revient : le 18, le plus facile, puis 4 questions ouvertes
 jour('2027-01-07', examen_aprem('2027-01-07', 'Anat', '15:00', 'Anat : dernier tour', 'Anat : tableaux, à la lecture',
-                                'Epi : page blanche 1 → 7', 'Epi : page blanche 8 → 14'))
-J('2027-01-08', ['Epi : QCM 1 → 10', 'Epi : QCM 11 → 21', 'Epi : calculs', 'Epi : page blanche 15 → 21', 'Bio : page blanche 1 → 5',
-                 'Epi : examen blanc', 'Epi : correction + erreurs', 'Epi : tes erreurs'], anki=AE)
-J('2027-01-09', ['Epi : tes erreurs', 'Epi : examen blanc', 'Epi : correction + erreurs', 'Epi : calculs', 'Epi : page blanche 1 → 7',
-                 'Bio : page blanche 6 → 9', 'Epi : page blanche 8 → 14'], anki=AE)
-J('2027-01-10', ['Epi : tes erreurs', 'Epi : examen blanc complet', 'Epi : correction', 'Epi : calculs', 'Bio : page blanche 10 → 13',
+                                EPI_18, ouvertes('Epi', 2)))
+EPI, BIO = 'Epidemiología', 'Biología celular'
+J('2027-01-08', ['Epi : QCM 1 → 10', 'Epi : QCM 11 → 21', 'Epi : calculs', ouvertes('Epi', 3), BIO_14,
+                 blanc_40('Epi', EPI, 4), 'Epi : correction + erreurs', ouvertes('Epi', 5)], anki=AE)
+J('2027-01-09', ['Epi : tes erreurs', blanc_40('Epi', EPI, 6), 'Epi : correction + erreurs', 'Epi : calculs', ouvertes('Epi', 7, 8),
+                 ouvertes('Bio', 1, 2, avant=NOTE_O % 'de Bio aussi'), ouvertes('Epi', 9)], anki=AE)
+J('2027-01-10', ['Epi : tes erreurs', blanc_40('Epi', EPI, 10, 'examen blanc complet'), 'Epi : correction', 'Epi : calculs', ouvertes('Bio', 3, 4),
                  'Bio : génétique', 'Epi : formules', None], veille='08:30', anki=AE)
-jour('2027-01-11', examen_matin('2027-01-11', 'Epi', ['Bio : QCM 1 → 7', 'Bio : QCM 8 → 13', 'Bio : tes erreurs']))
-J('2027-01-12', ['Bio : génétique', 'Bio : examen blanc', 'Bio : tes erreurs', 'Bio : page blanche 1 → 5', 'Bio : page blanche 6 → 9',
-                 'Bio : page blanche 10 → 13', None, None], courses='soir', veille='13:30', anki=AB)
+PRATIQUES = " Ton cahier de pratiques à côté pour corriger."
+jour('2027-01-11', examen_matin('2027-01-11', 'Epi', ['Bio : QCM 1 → 7', 'Bio : QCM 8 → 14',
+     ouvertes('Bio', 11, avant="Tes pratiques de labo peuvent aussi tomber à l'examen. ", fin=PRATIQUES)]))
+J('2027-01-12', ['Bio : génétique', blanc_40('Bio', BIO, 5), 'Bio : correction + erreurs', ouvertes('Bio', 6, 7), ouvertes('Bio', 8, 9),
+                 ouvertes('Bio', 10, 12, fin=" L'examen 12, ce sont tes pratiques : ton cahier à côté pour corriger."), None, None], courses='soir', veille='13:30', anki=AB)
 # mercredi 13 : Bio à 13:30. Le soir, la Doc commence : ses 8 cours (619 min) passent après l'examen de Bio, finis le jeudi 14 à 17:40. Avant, elle
 # était vue le 1er et le 2 janvier : c'est ce qui paie les tableaux et les QCM d'Anat (« faire tous les tableaux et QCM »).
 # Leurs fiches sont faites (mardi 29, dans la nuit). Les QCM entrent dans la banque lot par lot : un cours qui les a le dit dans son bloc, et les examens

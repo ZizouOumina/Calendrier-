@@ -10,7 +10,7 @@ for(const [m,b] of Object.entries(W.BANCO)){
   b.ex.forEach((x,i)=>{v(x.length===4,`${m} examen ${i+1} : ${x.length} questions`);x.forEach((q,j)=>{const ou=`${m} ${i+1}.${j+1}`;pris.add(String(q.t));v(b.tema[q.t],ou+' cours inconnu');v(!vus.has(q.e),ou+' énoncé en double');vus.add(q.e);
     q.s.forEach((s,k)=>{v(!!s.l!==!!s.r,ou+' apartado '+k);if(s.l)s.l.forEach(r=>v(r.length===s.c.length+1,ou+' colonnes : '+r[0]));
       const t=s.l?s.l.flatMap(r=>r.slice(1)).filter(c=>c[0]!=='='):s.r;t.forEach(r=>{v(/\*\*.+?\*\*/.test(r),ou+' sans mot clé : '+r);v((r.match(/\*\*/g)||[]).length%2===0,ou+' étoiles : '+r)})})})});
-  Object.keys(b.tema).forEach(t=>v(pris.has(t),`${m} : aucune question sur le cours ${t}`));
+  Object.entries(b.tema).forEach(([t,x])=>{v(pris.has(t),`${m} : aucune question sur le cours ${t}`);v(/^P\d+$/.test(t)?x.length===1:x[1]>0,`${m} : page du cours ${t}`)});
 }
 (async()=>{
   const nav=await chromium.launch();

@@ -1,9 +1,9 @@
-/* Preguntas abiertas de Epidemiología: 10 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
+/* Preguntas abiertas de Epidemiología: 11 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
    Una pregunta = {t: tema, e: enunciado, s: apartados}. Un apartado = {q, r: [ideas que puntúan]} o {q, c: columnas, l: filas}.
    **negrita** = la palabra que hace falta · una casilla que empieza por «=» ya viene dada (no puntúa).
    Todo sale de las fiches/revision/epidemiologia/tema-<n>.md. */
 (window.BANCO=window.BANCO||{}).epi={nom:'Epi',titre:'Epidemiología',fichier:'Fiches Epi',
-tema:{1:['Salud y determinantes',2],2:['Demografía estática',7],3:['Demografía dinámica',12],4:['Información sanitaria',18],5:['Introducción a la estadística',22],6:['Asociación y contraste de hipótesis',27],7:['Epidemiología descriptiva',33],8:['Casos y controles',37],9:['Morbilidad y mortalidad',41],10:['Cohortes',46],11:['Ensayos clínicos',50],12:['Inmunización',55],13:['Enfermedades transmisibles',62],14:['Transmisión intestinal',67],15:['VIH',74],16:['Hepatitis',79],17:['Tuberculosis y gripe',84],19:['Cáncer',90],20:['Diabetes y obesidad',96],21:['Cardiovasculares y neurodegenerativas',103]},
+tema:{1:['Salud y determinantes',2],2:['Demografía estática',7],3:['Demografía dinámica',12],4:['Información sanitaria',18],5:['Introducción a la estadística',22],6:['Asociación y contraste de hipótesis',27],7:['Epidemiología descriptiva',33],8:['Casos y controles',37],9:['Morbilidad y mortalidad',41],10:['Cohortes',46],11:['Ensayos clínicos',50],12:['Inmunización',55],13:['Enfermedades transmisibles',62],14:['Transmisión intestinal',67],15:['VIH',74],16:['Hepatitis',79],17:['Tuberculosis y gripe',84],18:['Estilos de vida y salud',108],19:['Cáncer',90],20:['Diabetes y obesidad',96],21:['Cardiovasculares y neurodegenerativas',103]},
 ex:[
 [ /* ——— examen 1 ——— */
 {t:10,e:'Se sigue durante 10 años a 2.000 trabajadores sanos: 800 expuestos al amianto y 1.200 no expuestos. Al final hay 40 casos de cáncer de pulmón entre los expuestos y 15 entre los no expuestos.',s:[
@@ -226,5 +226,35 @@ ex:[
  {q:'¿Cuál pesa más y cuál se lleva casi todo el gasto?',r:['Pesa más el **estilo de vida**','Casi todo el gasto va al **sistema sanitario**, el que menos pesa']},
  {q:'¿Qué diferencia hay entre medicina preventiva y predictiva?',r:['Preventiva: **conservar y mejorar** la salud para no perderla','Predictiva: detecta la **predisposición genética** en la etapa **presintomática**']},
  {q:'¿Qué demostró John Snow?',r:['Que el **cólera** de Londres seguía al **agua**: las casas enfermas la recibían de la **desembocadura del Támesis**']}]}
+],
+[ /* ——— examen 11 ——— */
+{t:18,e:'Los estilos de vida y la promoción de la salud.',s:[
+ {q:'¿Qué es el estilo de vida, según la OMS?',r:['Una **forma general de vida**: la interacción entre las **condiciones de vida** y los **patrones individuales de conducta**','La determinan factores **socioculturales** y **características personales**']},
+ {q:'¿Qué es la promoción de la salud y qué documento la definió?',r:['Dar a la gente los medios para **mejorar su salud** y tener más **control** sobre ella','La **Carta de Ottawa**, de **1986**']},
+ {q:'Da las 4 características del estilo de vida.',r:['Es **conductual y observable**','Se **mantiene en el tiempo**: son hábitos','Es una **combinación de conductas**','Las conductas tienen algunas **causas en común**']},
+ {q:'¿Sobre qué 6 cosas se interviene?',r:['**Actividad física** y sedentarismo, y **alimentación**','**Tabaquismo** y **alcohol**','**Lesiones no intencionales** y **bienestar emocional**']},
+ {q:'¿Qué hacen los hidratos de carbono simples en la sangre? ¿Y en exceso?',r:['Se digieren rápido: **pico de glucosa** y liberación rápida de **insulina**','En exceso: **diabetes**, aterosclerosis y **obesidad**']},
+ {q:'Compara las grasas.',c:['Saturadas','Insaturadas'],l:[['A temperatura ambiente','**sólidas**','**líquidas**'],['Origen, sobre todo','**animal**','**vegetal**']]}]},
+{t:4,e:'Un equipo quiere conocer la salud bucodental de los mayores de una comunidad: les pasa un cuestionario y consulta los registros.',s:[
+ {q:'¿Qué es un sistema de información sanitaria?',r:['Un sistema dinámico de **vigilancia continua** sobre mortalidad, morbilidad y factores de riesgo','Estima la **magnitud** y la **tendencia** de los problemas de salud']},
+ {q:'Clasifica los sistemas según de dónde sale la información.',c:['De base poblacional','De los servicios sanitarios'],l:[['De quién sale','de **cada persona** o de una **muestra representativa**','de sus **usuarios**'],['Un registro','**mortalidad**, nacimientos…','conjunto mínimo de datos **hospitalarios**'],['Una notificación','**accidentes** de tráfico o laborales','**EDO**, toxicomanías…']]},
+ {q:'¿Cómo deben ser las preguntas del cuestionario? Da 4 rasgos.',r:['**Cerradas**, con opciones excluyentes','**No ambiguas**','**Cortas**, sin juicios de valor','**Sencillas** y en orden lógico']},
+ {q:'Distingue la fiabilidad y la validez.',r:['Fiabilidad: repite **los mismos resultados** si se aplica otra vez','Validez: mide **lo que se pretende medir**']},
+ {q:'¿Para qué sirve una escala de Likert? Pon un ejemplo de odontología.',r:['Convierte algo **subjetivo** en un **número**','El **GOHAI**, el índice de salud oral geriátrico: de siempre = 1 a nunca = 5']},
+ {q:'¿Con qué urgencia se declara cada enfermedad?',c:['Declaración'],l:[['Cólera, rabia','**urgente**'],['Hepatitis B','**no urgente**'],['Gripe, varicela','**semanal**']]}]},
+{t:6,e:'En una residencia viven 200 mayores y 20 ya tienen caries de raíz. Se sigue a los demás durante 2 años y aparecen 27 casos nuevos: 20 entre los 80 que toman un fármaco que seca la boca y 7 entre los 100 que no lo toman.',s:[
+ {q:'Calcula la prevalencia al inicio.',r:['Casos / población total = 20 / 200 = 0,10 → **10 %**']},
+ {q:'Calcula la incidencia acumulada. ¿Por qué no se divide por 200?',r:['Casos nuevos / población en riesgo = 27 / 180 = 0,15 → **15 % en 2 años**','Los 20 que ya la tienen **no están en riesgo**: salen del denominador']},
+ {q:'Completa la tabla 2×2.',c:['Con caries','Sin caries'],l:[['Con el fármaco','**20**','**60**'],['Sin el fármaco','**7**','**93**']]},
+ {q:'Calcula el RR e interprétalo.',r:['RR = (20 / 80) / (7 / 100) = 0,25 / 0,07 = **3,57**','RR > 1: **factor de riesgo**, el riesgo es 3,57 veces mayor']},
+ {q:'¿Qué diseño es y por qué no hace falta la OR?',r:['**Cohortes**: los grupos se forman por la **exposición** y se siguen en el tiempo','Aquí se puede calcular la **incidencia**; la OR es para **casos y controles**']},
+ {q:'En otro grupo, 5 personas se siguen 2, 4, 6, 8 y 10 años y hay 3 casos nuevos. Calcula la densidad de incidencia.',r:['Suma de los tiempos: **30 personas-año**','3 / 30 = 0,1 → **10 casos por 100 personas-año**']}]},
+{t:19,e:'Las causas del cáncer y su registro.',s:[
+ {q:'¿Qué hace maligno a un tumor?',r:['**Invade** los órganos y tejidos','Se propaga a distancia: las **metástasis**, la principal causa de muerte por cáncer']},
+ {q:'Da un ejemplo de cada tipo de carcinógeno.',c:['Ejemplo'],l:[['Físico','**rayos UV**, radiación ionizante'],['Químico','**amianto**, humo del tabaco, arsénico…'],['Biológico','**virus**, bacterias o parásitos']]},
+ {q:'¿Qué cáncer causa cada agente?',c:['Cáncer'],l:[['VPH 16 y 18','**cuello uterino**, vulva, ano'],['VHB y VHC','**hígado**'],['VEB','**linfoma de Burkitt**, nasofaríngeo…'],['Helicobacter pylori','**estómago**']]},
+ {q:'Un paciente fuma y bebe alcohol. ¿Qué cánceres le amenazan más y por qué?',r:['**Cavidad oral**, faringe, laringe y **esófago**','Hay **sinergismo**: el alcohol **multiplica** el efecto del tabaco']},
+ {q:'¿Cómo se reconoce una forma hereditaria?',r:['**Agregación familiar** e **inicio precoz**','A menudo es **bilateral** o multifocal']},
+ {q:'¿Para qué sirve un registro poblacional de cáncer y de dónde saca los datos?',r:['Para conocer la **incidencia**, la prevalencia, la **supervivencia** y la mortalidad','De **hospitales**, **laboratorios** y **certificados de defunción**']}]}
 ]
 ]};

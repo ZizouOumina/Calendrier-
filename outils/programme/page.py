@@ -139,9 +139,9 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const mn = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PAGES = [['Images d\'Anat', /Images d'Anat/, 'https://claude.ai/artifact/Bz6siCG6usUVbVeTZ4VGfT'], ['QCM', /page QCM|\d QCM/i, 'https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S'], ['Anat en tableaux', /Anat en tableaux/, 'https://claude.ai/artifact/S7zBvxqHP971V8oQm8Uakt'], ['Questions de physio', /Questions de physio/, 'https://claude.ai/artifact/PVkkNLSEsPmaes22gnZLf3'], ['Exercices corrigés', /Exercices corrigés/, 'https://claude.ai/artifact/QQednc7aYtvAsjSDCBsbGS']];
+const PAGES = [['Images d\'Anat', /Images d'Anat/, 'https://claude.ai/artifact/Bz6siCG6usUVbVeTZ4VGfT'], ['QCM', /page QCM|\d QCM/i, 'https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S'], ['Anat en tableaux', /Anat en tableaux/, 'https://claude.ai/artifact/S7zBvxqHP971V8oQm8Uakt'], ['Questions de physio', /Questions de physio/, 'https://claude.ai/artifact/PVkkNLSEsPmaes22gnZLf3'], ['Exercices corrigés', /Exercices corrigés/, 'https://claude.ai/artifact/QQednc7aYtvAsjSDCBsbGS'], ['Questions ouvertes', /«\s?Questions ouvertes/, 'https://claude.ai/artifact/4XgYwTPTpfrU2ME1MBecUb']];
 const nom = l => String(l).replace(/^B\d · /, '');
-const lien = (p, i, l, t) => '<a href="' + p[2] + (/^Exercices/.test(p[0]) && /onglet (Epi|Bio|Doc)/.test(t || '') ? '#' + RegExp.$1.toLowerCase() : '') + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>';
+const lien = (p, i, l, t) => '<a href="' + p[2] + (/^(Exercices|Questions ouvertes)/.test(p[0]) && /onglet (Epi|Bio|Doc|Antro)/.test(t || '') ? '#' + RegExp.$1.toLowerCase() : '') + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>';
 const liens = t => { const l = PAGES.filter(p => p[1].test(t || '')); return l.length ? '<div class="go">' + l.map((p, i) => lien(p, i, l, t)).join('') + '</div>' : ''; };
 const mat = l => /Examen/.test(l) ? 'exam' : /Anat|Revoir|Consolidation|QCM 1\.1/.test(l) ? 'anat' : /\bEpi\b/.test(l) ? 'epi' : /\bBio\b/.test(l) ? 'bio' : /\bDoc\b/.test(l) ? 'doc' : /Antro/.test(l) ? 'antro' : /^Examen/.test(l) ? 'exam' : '';
 const blocs = j => { const b = P[j] || []; const n = P[JOURS[JOURS.indexOf(j) + 1]];
@@ -192,9 +192,9 @@ function rendJours(){
 function rendJour(cur){
   const d = dt(sel), b = vecue(sel);
   document.getElementById('titre').textContent = JL[d.getDay()][0].toUpperCase() + JL[d.getDay()].slice(1) + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + ML[d.getMonth()];
-  const etudes = b.filter(x => /^B\d · /.test(x.l)).map(x => nom(x.l));
+  const etudes = [...new Set(b.filter(x => /^B\d · /.test(x.l)).map(x => nom(x.l).replace(/ :/g, '\u00a0:')))];
   const ex = examDe(sel);
-  document.getElementById('obj').textContent = (ex ? 'Examen ' + (/^[AE]/.test(ex[2]) ? "d'" : 'de ') + ex[2] + ' à ' + ex[1] + '. ' : '') + (etudes.length ? 'Au programme : ' + etudes.join(' · ') : '');
+  document.getElementById('obj').textContent = (ex ? 'Examen ' + (/^[AE]/.test(ex[2]) ? "d'" : 'de ') + ex[2] + ' à ' + ex[1] + '. ' : '') + (etudes.length ? 'Au programme\u00a0: ' + etudes.join(' · ') : '');
   const auj = iso(new Date());
   document.getElementById('liste').innerHTML = b.map((x, i) => {
     const ici = cur && cur.j === x.j && cur.i === x.i, passe = cur ? x.j < cur.j || (x.j === cur.j && x.i < cur.i) : x.j < auj;
