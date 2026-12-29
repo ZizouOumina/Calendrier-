@@ -1,11 +1,13 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
-> ### Mardi 29 décembre, 08:45 — deux erreurs du prof signalées dans les fiches d'Anat
-> **Relecture** : 527 QCM (tout le 7 et le 10.1, un échantillon des autres cours d'Anat à partir du 6.3, tous les calculs d'Epi), aucune mauvaise réponse
->   cochée ; les fiches 6.3 à 13.2 relues en entier.
-> **Deux notes « dice el curso; en realidad… »** ajoutées, là où la diapo se trompe : 10.2, nervio axilar (la diapo 19 écrit redondo mayor ; en vrai,
->   le menor) et 7, recto inferior de l'œil (la diapo 6 dit rotation médiale ; en vrai, latérale). Fiches, « Anat en tableaux », cartes du dépôt et
->   explications des QCM ; la réponse cochée reste celle du prof. Le PDF garde ses 110 pages et ses numéros de page.
+> ### Mardi 29 décembre, 08:55 — quatre erreurs du prof signalées dans les fiches d'Anat
+> **Relecture** : 979 QCM des cinq matières (tout le 7 et le 10.1 d'Anat, tous les calculs d'Epi, un échantillon de chaque autre cours), aucune
+>   mauvaise réponse cochée ; les 32 questions écrites de physio et les 23 fiches d'Anat relues en entier.
+> **Quatre notes « dice el curso; en realidad… »** ajoutées, là où la diapo se trompe : 10.2, nervio axilar (la diapo 19 écrit redondo mayor ; en vrai,
+>   le menor) ; 7, recto inferior de l'œil (la diapo 6 dit rotation médiale ; en vrai, latérale) ; 3.2, elastina (la diapo 23 dit qu'elle s'étire
+>   « hasta 15 veces » ; en vrai, environ 1,5 à 2 fois sa longueur) ; 6.1, hueso frontal (la diapo 4 écrit « raíces de las órbitas » : c'est leur toit).
+>   Fiches, « Anat en tableaux », cartes du dépôt et explications des QCM ; la réponse cochée reste celle du prof. Le PDF garde ses 110 pages et ses
+>   numéros de page.
 
 > ### Mardi 29 décembre, 08:25 — la Doc a aussi ses exercices : la page s'appelle maintenant « Exercices corrigés »
 > **Page « Exercices corrigés »** (`questions-ouvertes/exercices-corriges.html`, privée ; avant : « Calculs et génétique ») : 66 types d'exercices, 27 d'Epi,

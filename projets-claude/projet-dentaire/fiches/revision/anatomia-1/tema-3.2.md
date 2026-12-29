@@ -48,7 +48,7 @@
 
 | | Colágeno | Reticulares (reticulina) | Elásticas (elastina) |
 |---|---|---|---|
-| Rasgos | la **más abundante**; grosor y longitud **variables**; **extremadamente fuerte y resistente**; **28 tipos** | **colágeno tipo III**; finas **redes o mallas** | se estira hasta **15 veces** y **recupera su forma** |
+| Rasgos | la **más abundante**; grosor y longitud **variables**; **extremadamente fuerte y resistente**; **28 tipos** | **colágeno tipo III**; finas **redes o mallas** | se estira hasta **15 veces** (dice el curso; en realidad, unas 1,5-2 veces) y **recupera su forma** |
 | Dónde | — | **estroma** de órganos **linfoides**, glándulas **endocrinas** y otros órganos (hígado, riñones, corazón) | tejidos que deben **expandirse** |
 
 - (d) **Formación del colágeno (figura):** cadenas pro-α → **procolágeno** → **tropocolágeno** (hélice de **280-300 nm**) → **fibrillas** (bandas cada **64 nm**: cada molécula se solapa ~¼ con la siguiente) → fibras de colágeno tipo I → **haces**.

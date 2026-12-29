@@ -10,7 +10,7 @@
 
 | Hueso | Qué forma | Relieves (figuras) |
 |---|---|---|
-| Frontal | la **frente**, las **raíces de las órbitas** y la mayor parte del **piso anterior** del cráneo | vista anterior: **escama**; borde, escotadura y foramen **supraorbitarios** |
+| Frontal | la **frente**, las **raíces de las órbitas** (dice el curso; es decir, su **techo**) y la mayor parte del **piso anterior** del cráneo | vista anterior: **escama**; borde, escotadura y foramen **supraorbitarios** |
 | Parietales | la mayor parte de los **lados y el techo** craneanos | — |
 | Temporales | las caras **laterales e inferiores** del cráneo y parte del piso | escama, apófisis **zigomática**, **mastoides**, **estiloides**, meatos auditivos **externo e interno**, **fosa mandibular**, **tubérculo articular**, parte **petrosa** |
 | Occipital | la región **posterior** y el mayor porcentaje de la **base** del cráneo | **foramen magno**, **cóndilos**, protuberancia occipital externa, líneas de la nuca |
