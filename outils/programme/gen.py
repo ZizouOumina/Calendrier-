@@ -541,13 +541,14 @@ PREPARER_APREM = "Sac : carte d'étudiant, pièce d'identité, 2 stylos, de l'ea
 TEL_ETEINT = "Téléphone éteint, au fond du sac, avant d'entrer dans la salle."
 RETOUR = "En rentrant : ce qui est tombé, en deux lignes dans tes notes. Puis un appel ou un message à ta famille."
 SUJET = "Lis tout le sujet d'abord. −1/3 par erreur : si tu peux éliminer au moins une réponse, réponds ; sinon laisse vide."
+# Anat : le plan de trabajo (septembre) dit 40 QCM, le simulacro du 13 décembre dit 30 « al igual que el examen final » : on garde 30, le plus récent.
 # la forme de chaque examen (planes de trabajo). Points négatifs : écrits pour l'Anat, l'Epi et la Bio ; pas trouvés pour la Doc et l'Antro
 QCM_REGLE = "−1/3 par erreur : si tu peux éliminer au moins une réponse, réponds ; sinon laisse vide."
 VIDE = "Une réponse vide vaut zéro : écris toujours quelque chose, une idée, une formule, un schéma."
 REGARDE = ("Regarde si les erreurs enlèvent des points : si oui, réponds seulement quand tu peux éliminer au moins une réponse, et sinon laisse vide ; si non, réponds à "
            "tout.")
 SUJETS = {
- 'Anat': "45 min de test : 30 questions, 5 points. " + QCM_REGLE + " Puis 45 min : les planches, les photos et les questions écrites, 5 points. " + VIDE + " 30 % minimum dans chaque partie.",
+ 'Anat': "45 min de test : 30 questions, 5 points. Compte-les d'abord : s'il y en a 40, c'est une minute par question. " + QCM_REGLE + " Puis 45 min : les planches, les photos et les questions écrites, 5 points. " + VIDE + " 30 % minimum dans chaque partie.",
  'Epi': "Lis tout le sujet d'abord. Le test : 40 questions, 5 points. " + QCM_REGLE + " Puis 4 questions ouvertes, 5 points. " + VIDE + " 30 % minimum dans chaque partie : garde la moitié du temps pour les questions ouvertes.",
  'Bio': "Lis tout le sujet d'abord. 90 min en tout : 45 min pour le test (40 questions, 5 points), 45 min pour les 4 questions ouvertes (5 points). " + QCM_REGLE + " " + VIDE + " 30 % minimum dans chaque partie.",
  'Antro': "Lis tout le sujet d'abord. 1 h en tout : un test de 25 à 30 questions, et 1 à 4 questions libres. " + REGARDE + " " + VIDE,

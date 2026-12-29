@@ -9,6 +9,8 @@
 >   examen blanc avec l'examen 3, QCM 1 → 5, l'examen 4 ; mardi 19, examen blanc avec l'examen 5, QCM 6 → 10, les examens 6 et 7, noms et dates (les
 >   chronologies des fiches), dernier tour. Les examens 8, 9 et 10 restent en réserve.
 > **Il ne reste que la Doc** sans questions ouvertes : la forme de son examen n'est écrite nulle part.
+> **Anat, nombre de QCM** : le plan de trabajo de septembre dit 40, le simulacro du 13 décembre dit 30 « al igual que el examen final ». Le programme garde 30,
+>   et le texte du jeudi 7 dit de compter les questions d'abord. Les pratiques (INR, groupes sanguins, système nerveux) sont notées à part : pas à l'examen.
 
 > ### Mardi 29 décembre, 12:00 — les questions ouvertes d'Epi et de Bio sont dans l'agenda, et trois examens de plus
 > **Agenda et programme** (31 blocs du 4 au 20 janvier, aucune heure ni aucun rappel déplacé) : les « pages blanches » d'Epi et de Bio deviennent des

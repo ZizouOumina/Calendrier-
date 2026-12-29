@@ -4,7 +4,8 @@
 
 ## Fiche matière (à compléter avec la guía docente)
 - Semestre : **S1** · Crédits ECTS : **6**
-- Partiel : jeudi 7 janvier 2027, 13:30, 90 min · format : 30 QCM (50 %, 45 min, −1/3 par erreur) + partie écrite (50 %, 45 min : 10 structures sur 4 planches 1 point, 8 photos d'histologie 1,5, physiologie 2,5), 30 % minimum dans chaque partie · poids dans la note finale : …
+- Partiel : jeudi 7 janvier 2027, 13:30, 90 min · format : 30 QCM (50 %, 45 min, −1/3 par erreur) + partie écrite (50 %, 45 min : 10 structures sur 4 planches 1 point, 8 photos d'histologie 1,5, physiologie 2,5), 30 % minimum dans chaque partie · poids dans la note finale : 50 %
+- Nombre de QCM : le simulacro du 13 décembre dit 30, « al igual que el examen final » ; le plan de trabajo de septembre disait 40. Les pratiques (groupes sanguins et INR, système nerveux, histologie) ont leurs propres questionnaires : l'examen porte sur la théorie.
 - Évaluation continue : … · Manuel de référence indiqué : …
 
 ## Approfondissement
