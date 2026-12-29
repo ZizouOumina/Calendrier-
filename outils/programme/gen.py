@@ -860,11 +860,10 @@ compose('2026-12-29', [
     ('17:40', 'Prière + goûter', "Debout au premier réveil : toutes les lumières allumées, un grand verre d'eau. La prière de l'après-midi si elle te manque (avant 17:50), puis celle du "
      "coucher du soleil dès qu'elle entre (vers 17:55). Une banane ou un skyr, si tu as faim. Il te manque à manger pour demain midi ? Va vite au supermarché, et commence à 18:30."),
     ('18:00', 60, cours_chrono('8', '18:35', '19:00', "Cinq cours ce soir, dans l'ordre ; les six derniers demain. ")), ('19:00', 'Pause', PAUSE_LOIN),
-    ('19:10', 'Temps libre', "Examen blanc du 8 : 60 QCM, 8,7/10."),
-    ('19:45', 75, cours_chrono('9.1', '20:50, ton riz lancé', '21:00', note=DEBOUT_45, apres=A_TABLE)),
-    ('21:00', 'Dîner', "La prière de la nuit d'abord. Ton riz, 100 g (cru), 3 œufs, 1 tomate et ¼ de concombre, 10 ml d'huile d'olive, sel iodé. Commence par la moitié, le "
-     "reste si tu as encore faim. Après, 1 orange. Pas de créatine ce soir."),
-    ('21:35', 60, cours_chrono('9.2', '22:25', '22:35')), ('22:35', 'Pause', "10 min debout : de l'eau, de l'air, loin des écrans. Pas de Red Bull ni de café : tu dors à 01:45."),
+    ('19:10', 'Temps libre', "Examen blanc du 8 : 60 QCM, 8,7/10. Puis 20 min de sieste, réveil à 20:25."),
+    ('20:30', 60, cours_chrono('9.1', '21:25', '21:30', apres=SUIVANT.replace('cours suivant', 'la suite'))),
+    ('21:30', 'Prière', "La prière de la nuit, un grand verre d'eau, puis le 9.2."),
+    ('21:35', 60, cours_chrono('9.2', '22:25', '22:35')), ('22:35', 'Pause', "10 min debout : de l'eau, de l'air, loin des écrans. Si tu as faim : une banane et un skyr. Pas de Red Bull ni de café : tu dors à 01:45."),
     ('22:45', 60, cours_chrono('10.1', '23:30', '23:45')), ('23:45', 'Pause', PAUSE_LOIN),
     ('23:55', 45, cours_chrono('10.2', '00:25', '00:40', "La suite du 10.1, et le dernier nouveau cours de la nuit. ", apres="Tu relis trois fois la même phrase ? Tu vas te coucher "
      "et tu le fais demain à 08:40, à la place des anciens cours de la matinée. %s : la suite, même si c'est flou."))])

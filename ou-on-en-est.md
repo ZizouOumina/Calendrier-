@@ -2,7 +2,7 @@
 
 > ### Mardi 29 décembre, 20:00 — le 8 est fait ; tous les anciens cours revus d'ici mercredi soir
 > **Où on en est** : 13 cours d'Anat vus sur 23 (1.1 → 6.3, et le 8). Examen blanc du 8 : 54 sur 60, 8,7/10. Restent le 9.1, le 9.2, le 10.1 et le 10.2 ce soir (de
->   19:45 à 00:40), puis mercredi 30 le 11, le 12.1, le 12.2, le 13.1, le 13.2 et le 7 (de 08:40 à 18:20).
+>   20:30 à 00:40, après 20 min de sieste ; pas de dîner, il a déjà mangé), puis mercredi 30 le 11, le 12.1, le 12.2, le 13.1, le 13.2 et le 7 (de 08:40 à 18:20).
 > **Sa demande (19:35)** : d'ici mercredi soir, avoir revu tous les cours, les tableaux, les QCM, les láminas et les images, et fini l'Anat.
 > **Ce qui rentre** : ses vraies vitesses, lues sur sa page QCM (16 s par question, 3 min pour une série de 10), libèrent la fin de chaque bloc du mercredi pour un
 >   ancien cours : ses tableaux, 2 min chacun, à voix haute, puis « Mes erreurs ». Le 1.1 et le 1.2 ce soir à 00:40 ; le 3.2, le 4, le 5, le 6.2, le 2.3 et le 2.2
