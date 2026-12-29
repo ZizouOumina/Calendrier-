@@ -1,5 +1,15 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 06:15 — toutes les matières ont leurs fiches, les premiers QCM de Doc sont en ligne
+> **Fiches d'Antro** : les 10 cours, dans `fiches/revision/antropologia/`, en un seul PDF de 59 pages (`outils/fiches/toutes.py`). Avec la Doc (50 pages),
+>   l'Anat, l'Epi et la Bio, chaque cours d'examen a maintenant sa fiche.
+> **QCM de Doc** : Doc 1 et 2, 132 questions, dans `qcm/documentacion.json` et sur la page QCM. Restent Doc 3 à 8 (avant le mercredi 13 au soir) et
+>   l'Antro (avant le vendredi 15) : deux cours par nuit.
+> **Agenda du 13 au 19 janvier** : chaque bloc de Doc et d'Antro donne la page de sa fiche ; 10 QCM en plus quand le cours a ses questions.
+> **`outils/programme/gen.py`** lit les fichiers de QCM de Doc et d'Antro : un cours couvert, son bloc change tout seul ; la matière entière couverte,
+>   l'examen blanc et « tes erreurs » passent sur la page QCM. À relancer après chaque lot, puis l'agenda à la main.
+> **Mis à jour** : l'agenda (29 décembre → 2 janvier et 13 → 19 janvier), « Programme des examens », la page QCM.
+
 > ### Mardi 29 décembre, 05:45 — les questions écrites de physio sont en ligne, l'Anat finit mercredi 30 à 21:10
 > **Lundi 28** : début à 22:00. Prévus dans la nuit : le 6.3, le 8, le 9.1, le 9.2, puis Anki. Au lit à 04:20. Ce qui est vraiment fait, il le dira mardi.
 > **Mardi 29** (lever 10:30) : 11:10 le 10.1, 12:30 le 10.2, 14:10 le 11, 15:55 le 12.1, 17:35 le 12.2, 19:00 les courses, 21:10 le 13.1. Au lit à 23:30.

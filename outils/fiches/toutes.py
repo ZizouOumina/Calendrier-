@@ -22,7 +22,7 @@ serre = lambda x: re.sub(r'\s+', '', x)       # un titre sur deux lignes perd so
 
 
 def corps(md):
-    h = markdown.markdown(md, extensions=['tables', 'sane_lists'])
+    h = markdown.markdown(re.sub(r'(\d) %', '\\1\u00a0%', md), extensions=['tables', 'sane_lists'])   # « 75 % » ne se coupe jamais en fin de ligne
     h = re.sub(r'<li>\(d\)\s*', '<li class="d"><span class="tag">detalle</span> ', h)
     h = re.sub(r'<p>\(d\)\s*', '<p class="d"><span class="tag">detalle</span> ', h)
     return re.sub(r'<table>.*?</table>', lambda m: m.group(0).replace('<table>', '<table class="court">', 1) if m.group(0).count('<tr>') <= 10 else m.group(0), h, flags=re.S)

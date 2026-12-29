@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """PROGRAMME_EXAMENS (21 déc → 20 janv) pour batcave.html. Sortie : programme.js"""
-import json, datetime, sys, copy
+import json, datetime, os, sys, copy
 NOMS = {'Anat': {'1.1':'Homeostasis I','1.2':'Homeostasis II','2.1':'Fisiología de la sangre','2.2':'Hemostasia y coagulación','2.3':'Grupos sanguíneos','3.1':'Histología y tejido epitelial','3.2':'Tejido conjuntivo','4':'Piel','5':'Introducción a la anatomía','6.1':'Sistema esquelético I','6.2':'Sistema esquelético II','6.3':'Tejido óseo y cartilaginoso','7':'Sistema muscular','8':'Tejido muscular','9.1':'Fisiología del músculo esquelético','9.2':'Músculo cardíaco y liso','10.1':'Sistema nervioso I','10.2':'Sistema nervioso II','11':'Tejido nervioso','12.1':'Potencial de acción','12.2':'Transmisión sináptica','13.1':'Sistema somatosensorial','13.2':'Sistema nervioso autónomo','14':'Mucosa oral','15':'Labios, lengua, paladar'},
  'Epi': {'1':'Salud y determinantes','2':'Demografía estática','3':'Demografía dinámica','4':'Sistemas de información sanitaria','5':'Introducción a la estadística','6':'Medidas de asociación y contraste de hipótesis','7':'Epidemiología descriptiva','8':'Casos y controles','9':'Morbilidad y mortalidad','10':'Cohortes','11':'Ensayos clínicos','12':'Inmunización','13':'Enfermedades transmisibles','14':'Transmisión intestinal','15':'VIH','16':'Hepatitis','17':'Tuberculosis y gripe','19':'Cáncer','20':'Diabetes y obesidad','21':'Cardiovasculares y neurodegenerativas'},
  'Bio': {'1':'Introducción','2':'Membrana plasmática','3':'Citoesqueleto','4':'Síntesis y degradación de proteínas','5':'Endomembranas','6':'Mitocondria','7':'Núcleo interfásico','8':'Mitosis','9':'Meiosis','10':'Genética humana','11':'Herencia mendeliana','12':'Transmisión mendeliana','13':'Polimorfismos'},
@@ -238,12 +238,20 @@ def etiquette(segs):
         else: out.append([m, [s]])
     return ' · '.join('%s %s' % (m, ', '.join(xs)) for m, xs in out)
 PAGES_FICHE = {}   # pages de la fiche de révision de chaque cours (Epi, Bio) ; vide jusqu'aux blocs du 28 décembre
+def page_fiche(m, t):   # où elle commence dans « Fiches Epi » ou « Fiches Bio » : page 1 le sommaire, puis les fiches dans l'ordre
+    n = 2
+    for x, k in PAGES_FICHE[m].items():
+        if x == t: return n
+        n += k
 A_LA_MAIN = {'Epi': ('2', '3', '5', '6', '8', '9', '10'), 'Bio': ()}   # les cours où il y a des calculs à refaire
+QCM_PRETS = {}   # Doc et Antro : les cours qui ont déjà leurs QCM dans la banque de la page ; les autres matières les ont tous
+def a_ses_qcm(m, t): return m not in QCM_PRETS or t in QCM_PRETS[m]
 def phrase_fiche(m, t, p):
     de = ("d'" if m[0] in 'AEIOU' else 'de ') + m + ' ' + t
-    if p == 'fin': return "Reprends la fiche %s où tu t'es arrêté, jusqu'au bout, puis ses 10 QCM." % de
+    if p == 'fin': return "Reprends la fiche %s où tu t'es arrêté, jusqu'au bout%s." % (de, ', puis ses 10 QCM' if a_ses_qcm(m, t) else '')
     if p == 'suite': return "Reprends la fiche %s où tu t'es arrêté ; tu t'arrêtes où tu es à la fin du bloc." % de
-    s = '%s : ta fiche de %d pages%s, puis 10 QCM du tema.' % (tema(m, t), PAGES_FICHE[m][t], ', chaque calcul refait à la main' if t in A_LA_MAIN[m] else '')
+    s = '%s : ta fiche (page %d du fichier « Fiches %s », %d pages)%s%s.' % (tema(m, t), page_fiche(m, t), m, PAGES_FICHE[m][t], ', chaque calcul refait à la main' if t in A_LA_MAIN[m] else '',
+                                                                            ', puis 10 QCM du tema' if a_ses_qcm(m, t) else '')
     return s if p == 'entier' else s[:-1] + " ; tu t'arrêtes où tu es à la fin du bloc."
 def phrase(m, t, p):
     if m == 'Revoir': return phrase_revoir(t, p)
@@ -259,8 +267,10 @@ DEMI = {80: (40, 35), 75: (40, 30), 70: (35, 30), 65: (30, 30), 60: (30, 25), 50
 METHODE_FICHE = ("Téléphone dans une autre pièce. La fiche, une partie à la fois : tu lis, tu caches, tu redis à voix haute ; les diapos ouvertes à "
                  "côté, pour les figures. Les 10 QCM sont sur la page QCM ; les ratés reviennent tout seuls dans « Mes erreurs ». Pas les cartes : elles "
                  "viennent à l'Anki. 45 min, 5 min debout, 40 min. En retard : le bloc suivant de la matière reprend où tu es.")
-def methode_s(d, fiche=False):
+PHRASE_QCM = " Les 10 QCM sont sur la page QCM ; les ratés reviennent tout seuls dans « Mes erreurs »."; assert PHRASE_QCM in METHODE_FICHE
+def methode_s(d, fiche=False, qcm=True):
     texte = METHODE_FICHE if fiche else METHODE_S
+    if fiche and not qcm: texte = texte.replace(PHRASE_QCM, ' Fin de cours : 3 min de page blanche, de tête.')
     if d == 40: return texte.replace('45 min, 5 min debout, 40 min', "40 min d'une traite")
     return texte if d not in DEMI else texte.replace('45 min, 5 min debout, 40 min', '%d min, 5 min debout, %d min' % DEMI[d])
 def bloc(n, spec, dur=None):
@@ -284,7 +294,7 @@ def bloc(n, spec, dur=None):
     c = ' Puis '.join(phrase(*s) for s in segs).replace(' Puis Reprends ', ' Puis reprends ').replace(' Puis Le ', ' Puis le ')
     if libre >= 15: c += ' Fini en avance ? ' + FINI[segs[-1][0]][0].upper() + FINI[segs[-1][0]][1:]
     if all(m == 'Revoir' for m, t, p in segs): return ('B%d · %s : tableaux + QCM' % (n, etiquette(segs)), c + ' ' + METHODE_REVOIR)
-    return ('B%d · %s' % (n, etiquette(segs)), c + ' ' + (METHODE_S if dur is None else methode_s(d, all(m in PAGES_FICHE for m, t, p in segs))))
+    return ('B%d · %s' % (n, etiquette(segs)), c + ' ' + (METHODE_S if dur is None else methode_s(d, all(m in PAGES_FICHE for m, t, p in segs), any(a_ses_qcm(m, t) for m, t, p in segs))))
 LEVER_S = "Debout tout de suite, même après une courte nuit. Prière, puis toutes les lumières allumées."
 ANKI_M = "Les cartes dues d'abord, toutes (les rouges, puis les révisions). Puis des nouvelles jusqu'à 08:00."
 ANKI_A = "Les cartes dues, puis des nouvelles jusqu'à 17:45."
@@ -794,7 +804,7 @@ compose('2026-12-29', [
      "reste si tu as encore faim. Après, 1 orange. Pas de créatine ce soir."),
     ('21:10', 90, cours_fiche('13.1', '22:40', COUPE_90, "Pas fini à %s ? Tu t'arrêtes : la fin passe à jeudi, 18:05.", "Le dernier de la journée. ")),
     ('22:40', 'Anki du soir + bilan', "Les cartes dues, les rouges d'abord, 20 min au plus. Puis deux lignes sur ta feuille : où tu en es dans chaque matière, ce qui passe à "
-     "demain."), ('23:00', 'Peau + étirements', PEAU), ('23:15', 'Écran off', ecran('07:30, 07:35, 07:40').replace('Tes habits de demain et ton sac prêts', 'Tes habits de demain prêts')),
+     "demain."), ('23:00', 'Peau + étirements', PEAU_BENZAC.replace("le Benzac Wash s'en occupe le matin", "le Benzac Wash commence demain matin")), ('23:15', 'Écran off', ecran('07:30, 07:35, 07:40').replace('Tes habits de demain et ton sac prêts', 'Tes habits de demain prêts')),
     ('23:25', 'Brossage de dents'), ('23:30', 'Coucher', "Au lit. Pas endormi au bout de 20 min : lève-toi, lumière faible, une lecture sur papier, et reviens quand tes yeux se "
      "ferment. Lever à 07:30.")])
 # du mercredi 30 au samedi 2 : l'Epi (1 053 min) puis la Bio (910 min) dans les blocs de 90 min ; les anciens cours d'Anat tôt le matin et le
@@ -859,6 +869,27 @@ J('2027-01-12', ['Bio : génétique', 'Bio : examen blanc', 'Bio : tes erreurs',
                  'Bio : page blanche 10 → 13', None, None], courses='soir', veille='13:30', anki=AB)
 # mercredi 13 : Bio à 13:30. Le soir, la Doc commence : ses 8 cours (619 min) passent après l'examen de Bio, finis le jeudi 14 à 17:40. Avant, elle
 # était vue le 1er et le 2 janvier : c'est ce qui paie les tableaux et les QCM d'Anat (« faire tous les tableaux et QCM »).
+# Leurs fiches sont faites (mardi 29, dans la nuit). Les QCM entrent dans la banque lot par lot : un cours qui les a le dit dans son bloc, et les examens
+# blancs passent à la page QCM quand tous les cours de la matière les ont.
+PAGES_FICHE.update({
+ 'Doc': {'1': 4, '2': 4, '3': 7, '4': 10, '5': 8, '6': 4, '7': 8, '8': 4},
+ 'Antro': {'1': 4, '2': 6, '3': 4, '4': 9, '5': 5, '6': 6, '7': 5, '8': 4, '9': 8, '10': 7}})
+A_LA_MAIN.update({'Doc': (), 'Antro': ()})
+def prets(f):
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../projets-claude/projet-dentaire/qcm', f)
+    return {q['tema'] for q in json.load(open(f, encoding='utf-8'))} if os.path.exists(f) else set()
+QCM_PRETS.update({'Doc': prets('documentacion.json'), 'Antro': prets('antropologia.json')})
+for m, nom, de in (('Doc', 'Documentación', 'de Doc'), ('Antro', 'Antropología', "d'Antro")):
+    for k in R:
+        if k.startswith(m) and 'page blanche' in k: R[k] = R[k].replace('puis vérifie dans le cours.', 'puis vérifie avec ta fiche.').replace('puis vérifie.', 'puis vérifie avec ta fiche.')
+    if QCM_PRETS[m] >= set(PAGES_FICHE[m]):
+        R[m + ' : examen blanc'] = (BLANC % nom).replace('60 questions', '30 questions') + ' ' + CORRIGE
+        R[m + ' : tes erreurs'] = ERREURS % nom
+        FINI[m] = {'Doc': "la Doc est finie : page QCM, « Mes erreurs » de Doc.",
+                   'Antro': "tout est vu, toutes les matières ! Le reste du bloc : page QCM, « Mes erreurs » d'Antro."}[m]
+R["Doc : l'article"] = "IMRAD et les 9 types de publications : une page blanche de tête, puis vérifie avec tes fiches 7 et 6."
+R['Doc : Vancouver + PICO'] = ("Écris de tête 5 références Vancouver (article, livre, chapitre de livre), puis 3 questions PICO et une équation de recherche. Vérifie avec tes "
+                               "fiches 3, 4 et 2 : chaque point, chaque virgule compte.")
 jour('2027-01-13', examen_aprem('2027-01-13', 'Bio', '15:30', 'Bio : dernier tour', 'Bio : génétique, à la lecture', D, D))
 J('2027-01-14', [D] * 6 + ['Doc : Vancouver + PICO'], anki=DA)
 assert not FILES['Doc']['q'], ('pas fini', FILES['Doc']['q'])
