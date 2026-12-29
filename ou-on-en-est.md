@@ -1,5 +1,19 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 17:35 — les onze derniers cours d'Anat au chrono, l'Epi dès jeudi
+> **Où on en est** : 12 cours d'Anat vus sur 23 (1.1 → 6.3). Les onze derniers sont placés, un par bloc : mardi soir le 8, le 9.1, le 9.2, le 10.1 et le 10.2 (de 18:00
+>   à 00:50), mercredi 30 le 11, le 12.1, le 12.2, le 13.1, le 13.2 et le 7 (de 08:40 à 18:20).
+> **Au chrono** (sa demande de 17:22 : un cours lui prend trop de temps, et il veut maîtriser les anciens) : chaque bloc a l'heure où la fiche se ferme, finie ou pas,
+>   puis 10 QCM, puis cours suivant. Rien à recopier, les diapos seulement pour les images. Le 7 fait 14 pages : mercredi, les noms et les actions ; les origines et
+>   les insertions, dimanche 3, dans « Revoir 7 ».
+> **Les anciens cours** : les 23 ont chacun leur bloc « Revoir » (tableaux de tête, puis QCM) entre le jeudi 31 et le mercredi 6. Le 3.1, celui où il a raté le plus de
+>   questions (30), passe en premier avec le 6.3, jeudi 31 ; le 6.1 passe au mercredi 6 avec le 4 et le 5 ; le 9.1 au lundi 4 au soir, le 6.2 au mardi 5 au soir.
+> **La suite** : Epi 1 → 21 du jeudi 31 à 06:50 au samedi 2 à 07:30 ; Bio 1 → 7 samedi 2, le reste du 3 au 10 janvier (dernier cours le dimanche 10 à 15:50, examen le
+>   13). Pour faire la place, passent en réserve sur la page : les questions ouvertes d'Epi 2, 3, 7, 8 et 11, celles de Bio 1 à 4, et un bloc de calculs d'Epi.
+> **Courses et pharmacie** : mercredi 30 à 18:30 ; le Benzac Wash commence le jeudi 31 au matin. EMOM dès le jeudi 31, salle dès le samedi 2, sans changement.
+> **Agenda** : le soir du 29 et le mercredi 30 refaits heure par heure, puis 33 blocs du 31 décembre au 11 janvier, relus un par un avec le programme : aucun écart. La
+>   Batcave n'est pas touchée (il la reprend après les examens). « Programme des examens » et « Programme de l'année » sont à jour.
+
 > ### Mardi 29 décembre, 12:18 — l'Antro a ses questions à réponse libre, placées du 16 au 19 janvier
 > **« Questions ouvertes », onglet Antro** : 10 examens de 4 questions (40 questions, 428 idées à cocher), calés sur les activités du cours (paléopathologies
 >   dentaires, cas éthiques, « Médicos del tiempo », dates). Les trois premiers couvrent les dix cours. 30 minutes par examen, puisque le vrai dure une

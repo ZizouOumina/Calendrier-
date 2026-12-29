@@ -20,7 +20,7 @@ X26 = {
  'Trajet mosquée': "Avant de fermer : clés, portefeuille, téléphone.",
  "Jumu'ah (khutba + prière ~14h)": "La khutba, puis la prière vers 14 h.",
 }
-# dès le mercredi 30 décembre (« Mets le Benzac ») : le dos au Benzac Wash sous la douche, le Skinoren sur le visage seulement
+# dès le jeudi 31 décembre (« Mets le Benzac ») : le dos au Benzac Wash sous la douche, le Skinoren sur le visage seulement
 X30 = {
  'Douche + préparation': "Fenêtres ouvertes 10 min. Le visage au nettoyant, le corps au gel doux, le shampoing, puis le dos et les épaules au Benzac "
    "Wash : peau mouillée, sans frotter, 1 à 5 minutes, et tu rinces bien. Sèche en tamponnant, le dos avec une serviette blanche (il décolore le "
@@ -30,7 +30,7 @@ X30 = {
 for iso_, j_ in P.items():
     if iso_ >= '2026-12-26':
         for b in j_:
-            x_ = X30 if iso_ >= '2026-12-30' and b[1] in X30 else X26
+            x_ = X30 if iso_ >= '2026-12-31' and b[1] in X30 else X26
             if len(b) == 2 and b[1] in x_: b.append(x_[b[1]])
 REGLAGES = ("Une seule fois : 1. Importe les 3 fichiers « -tri » avec « Mettre à jour ». 2. Suspends les detalle : cherche "
             "tag:detalle -is:suspended, puis Cmd+A et Cmd+J. 3. Options : 200 nouvelles par jour, 9999 révisions, les nouvelles "
@@ -113,6 +113,7 @@ h3{font-size:20px;margin:34px 0 8px}
 <h3>Les règles</h3>
 <ul class="rules">
 <li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, puis le reste du bloc.</li>
+<li>Les derniers cours d'Anat (mardi 29 au soir et mercredi 30) : c'est le chrono qui décide. À l'heure écrite, tu fermes la fiche, finie ou pas, et tu fais tes 10 QCM ; puis cours suivant, même si c'est flou.</li>
 <li>Fin de chaque tema : 3 min de page blanche, de tête. Tu ne relis que ce que tu as raté.</li>
 <li>En retard ? Les nouveaux cours d'abord, dans l'ordre : le bloc suivant de la matière reprend où tu es. C'est la révision du soir qui saute, jamais un cours.</li>
 <li>« Revoir » un cours : ses tableaux de tête, puis tous ses QCM. Tu ne relis pas le cours.</li>
