@@ -44,9 +44,31 @@ await p.waitForTimeout(1000);ok('base : arbol 4',base.docs['progreso/calc'].q.ar
 // lecture
 await p.click('[data-a=lire]');ok('lecture : 19 types',await p.locator('.lit').count()===19);await p.click('[data-a=tous]');ok('tous les exemples ouverts',await p.locator('details[open]').count()===24);for(const o of await debords(p))ok('lecture '+o,false);
 await p.click('[data-a=home]');
+// Doc : réponses écrites, groupes de citations
+await p.click('[data-m=doc]');ok('onglet Doc',await p.getAttribute('[data-m=doc]','aria-pressed')==='true');ok('Doc : la règle, pas la formule',(await p.textContent('#app')).includes('Règles et exemples')&&!/ormule/.test(await p.textContent('#app')));
+await p.click('[data-t=vart]');for(let k=0;k<30;k++){x=await etat(p);e=exo(x);if(e.p[0].a[0].includes(', ')&&e.p[1].a.length===4)break;await p.click('[data-a=home]');await p.click('[data-t=vart]')}
+ok('champ long : zone de texte',await p.locator('textarea#r1').count()===1);
+await p.fill('#r0',e.p[0].a[0].toUpperCase()+'.');await p.fill('#r1','  '+e.p[1].a[3].replace(/-/g,'–').replace(/ /g,'  '));await p.reload();await p.waitForTimeout(300);
+ok('texte repris après rechargement',(await p.inputValue('#r0')).startsWith(e.p[0].a[0].toUpperCase()));
+await p.focus('#r1');await p.keyboard.press('End');await p.keyboard.press('Enter');ok('Entrée dans la zone de texte : corrigé, majuscules, tirets, espaces et forme courte admis',await p.textContent('#bil h2').catch(()=>'')==='Tout est juste');
+await p.click('#bil [data-a=encore]');for(let k=0;k<30;k++){x=await etat(p);e=exo(x);if(e.p[0].a[0].includes(', '))break;await p.click('[data-a=home]');await p.click('[data-t=vart]')}
+await p.fill('#r0',e.p[0].a[0].replace(',',''));await p.fill('#r1',e.p[1].a[0].replace(';',':'));await p.click('[type=submit]');
+ok('virgule oubliée : fausse et surlignée',await p.locator('.qu').nth(0).locator('mark').textContent()===',');ok('deux-points à la place du point-virgule : surligné',await p.locator('.qu').nth(1).locator('mark').textContent()===';');ok('0 sur 2',await p.textContent('#bil h2')==='0 sur 2');ok('bouton : un autre cas',await p.textContent('#bil .btn.main')==='Refaire avec un autre cas');
+await p.click('#bil .btn.main');x=await etat(p);e=exo(x);await p.fill('#r0','"'+e.p[0].a[0]+'"');await p.fill('#r1',e.p[1].a[0].replace('. ','. "').replace(/$/,''));await p.click('[type=submit]');ok('signe en trop : dit et surligné',(await p.locator('.qu').nth(1).textContent()).includes('En trop dans la tienne'));
+await p.click('[data-a=home]');await p.click('[data-t=cnum]');for(let k=0;k<60;k++){x=await etat(p);e=exo(x);if(e.p.some(q=>q.c?.length>2))break;await p.click('[data-a=home]');await p.click('[data-t=cnum]')}
+{let k=0;for(let i=0;i<e.p.length;i++){const q=e.p[i];await p.fill('#r'+i,!q.c?String(q.v):q.c.length>2?`(${q.c[0]}–${q.c.at(-1)})`:q.c.length>1?q.c.slice().reverse().join(' y '):`[${q.c[0]}]`);k+=q.c?.length>2}
+await p.click('[type=submit]');ok('citations : (2–4), « 3 y 2 » et [1] admis, '+k+' suite(s)',await p.textContent('#bil h2')==='Tout est juste')}
+await p.click('[data-a=home]');await p.click('[data-t=vcual]');x=await etat(p);e=exo(x);await remplir(p,e,0,0);await p.click('[type=submit]');ok('choix long : la bonne réponse en vert',(await p.locator('.qu').first().textContent()).includes('La bonne réponse est en vert')&&await p.locator('.op.vrai').count()===2);
+await p.click('[data-a=home]');await p.click('[data-t=pico]');await p.click('[data-a=aide]');ok('bouton « Règle ouverte »',await p.textContent('[data-a=aide]')==='Règle ouverte');ok('note de la règle',(await p.textContent('#fo')).includes('Avec la règle ouverte'));
+await p.click('[data-a=home]');await p.click('[data-a=lire]');ok('lecture Doc : 20 types',await p.locator('.lit').count()===20);await p.click('[data-a=tous]');ok('30 exemples Doc ouverts',await p.locator('details[open]').count()===30);for(const o of await debords(p))ok('lecture Doc '+o,false);
+await p.click('[data-a=home]');
 // un autre appareil a fait mieux
 base.docs['progreso/calc'].q.rr=[2,9,8,Date.now()+5000];await p.goto('about:blank');await p.goto(URL+'#epi');await p.waitForTimeout(500);ok('le plus récent gagne',await p.textContent('[data-t=rr] .st')==='Acquis');ok('lien #epi',await p.getAttribute('[data-m=epi]','aria-pressed')==='true');
 await p.goto('about:blank');await p.goto(URL+'#bio');await p.waitForTimeout(300);ok('lien #bio',await p.getAttribute('[data-m=bio]','aria-pressed')==='true');
+await p.goto('about:blank');await p.goto(URL+'#doc');await p.waitForTimeout(300);ok('lien #doc',await p.getAttribute('[data-m=doc]','aria-pressed')==='true');
+// l'onglet ouvert tout seul suit les examens
+for(const[q,m]of[['2027-01-05T20:00','epi'],['2027-01-11T10:00','bio'],['2027-01-13T14:00','bio'],['2027-01-14T20:10','doc'],['2027-01-17T16:10','doc']]){const d=await b.newContext({viewport:{width:390,height:800},locale:'fr-FR'}),z=await d.newPage();await z.clock.setFixedTime(new Date(q+':00+01:00'));await z.goto(URL);await z.waitForTimeout(200);ok('onglet du '+q+' : '+m,await z.getAttribute(`[data-m=${m}]`,'aria-pressed')==='true');await d.close()}
+await p.goto('about:blank');await p.goto(URL+'#bio');await p.waitForTimeout(300);
 // tout acquis
 base.docs['progreso/calc'].q=Object.fromEntries(G.T.map((t,i)=>[t.id,[4,4,4,Date.now()+9000+i]]));await p.reload();await p.waitForTimeout(400);ok('tout acquis : message',(await p.textContent('#app')).includes('Tout est acquis'));ok('repart du plus ancien',(await p.textContent('.big1')).includes('Un carácter'));
 console.log(r,'raté(s), erreurs',JSON.stringify(err),'écritures',base.ecrits);await b.close();

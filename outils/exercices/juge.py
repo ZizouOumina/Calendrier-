@@ -1,6 +1,6 @@
 # Refait chaque exercice à partir du seul texte de l'énoncé, sans rien lire du générateur.
-# python3 -I outils/calculs/juge.py <dossier où essai.cjs a écrit essai.json>
-import json,re,sys,itertools
+# python3 -I outils/exercices/juge.py <dossier où essai.cjs a écrit essai.json>
+import json,os,re,sys,itertools
 from fractions import Fraction as Q
 from collections import Counter
 D=json.load(open(sys.argv[1]+'/essai.json',encoding='utf8'))
@@ -20,6 +20,89 @@ ORD='AB0'
 def grupo(al):
     s=set(al)-{'i'}; return 'AB' if len(s)==2 else ('A' if 'A' in s else 'B' if 'B' in s else '0')
 GEN=[('A','A'),('A','i'),('B','B'),('B','i'),('A','B'),('i','i')]
+# --- Doc : références, citations, PICO, plans d'étude, revues, recherche
+REVUES={'J Dent Res','Br Dent J','Int Dent J','J Dent','J Endod','J Periodontol','J Clin Periodontol','Caries Res','N Engl J Med','Oral Dis'}
+T7=open(os.path.dirname(os.path.abspath(__file__))+'/../../projets-claude/projet-dentaire/fiches/revision/documentacion/tema-7.md',encoding='utf8').read().split('\n')
+SYN=[{'caries','"tooth decay"'},{'child*','teenager*'},{'periodontitis','"gum disease"'},{'smoking','tobacco'},{'bruxism','"tooth grinding"'},{'stress','anxiety'},{'bullying','cyberbullying'},{'prevention','intervention*'},{'implant*','prosthe*'},{'diabetes','diabetic*'},{'"oral cancer"','"mouth neoplasms"'},{'screening','"early diagnosis"'}]
+def autores(s):  # « Rossi, D., Moreau, P.A. and Soler, C. » → « Rossi D, Moreau PA, Soler C »
+    L=re.findall(r"([A-Z][a-z]+), ((?:[A-Z]\.)+)",s); assert L and re.sub(r"[A-Z][a-z]+, (?:[A-Z]\.)+|, | and ",'',s)=='',s
+    return ', '.join(a+' '+b.replace('.','') for a,b in L)
+def courte(p,q):  # 312-318 → 312-8, comme « 435-9 » dans l'exercice du cours
+    if len(p)!=len(q): return q
+    for k in range(len(q)):
+        if p[k]!=q[k]: return q[k:]
+def h_de(l):
+    k=0
+    while sum(c>=k+1 for c in l)>=k+1: k+=1
+    return k
+AUT=r'[A-Z][a-z]+ [A-Z]{1,2}(?:, [A-Z][a-z]+ [A-Z]{1,2})*'
+def doc(i,x,n,R):
+    c=x['c']; q=x['p']; une=lambda k,test:[o for o in q[k]['o'] if test(o)]
+    def seule(k,test): L=une(k,test); assert len(L)==1,(q[k]['q'],L); return L[0]
+    if i=='vart':
+        au,y,ti,rv,v,no,p,z=re.fullmatch(r"(.*) \((\d{4})\), '(.*)', (.*), vol\. (\d+), no\. (\d+), pp\. (\d+)-(\d+)",c).groups(); ab=re.search(r'revista: (.*?)\.$',n)[1]; assert ab in REVUES and ab[0]==rv[0]
+        return [{autores(au)},{f'{ti}. {ab}. {y};{v}{m}:{p}-{f_}' for m in ('('+no+')','') for f_ in (z,courte(p,z))}]
+    if i=='vlib':
+        au,y,re_=re.fullmatch(r"(.*) \((\d{4})\), (.*)",c).groups(); L=re_.split(', '); ed=L.pop(1).replace(' edition','') if 'edition' in L[1] else ''; ti,edi,lu=L
+        return [{autores(au)},{f"{ti}. {ed+' ed. ' if ed else ''}{lu}: {edi}; {y}"}]
+    if i=='vcap':
+        au,y,tc,ed,s,ti,edi,lu,p,z=re.fullmatch(r"(.*) \((\d{4})\), '(.*)', in (.*) \((eds?)\.\), ([^,]*), ([^,]*), ([^,]*), pp\. (\d+)-(\d+)",c).groups(); assert (s=='eds')==(' and ' in ed) and not {a.split()[0] for a in autores(au).split(', ')}&{a.split()[0] for a in autores(ed).split(', ')}
+        return [{f'{autores(au)}. {tc}'},{f"In: {autores(ed)}, editor{'s' if s=='eds' else ''}. {ti}"},{f'{lu}: {edi}; {y}. p. {p}-{f_}' for f_ in (z,courte(p,z))}]
+    if i=='vcual':
+        A=re.compile(r'[A-C] · '+AUT+r'\. [^."]+\. ([^.]+)\. \d{4};\d+\(\d+\):\d+-\d+\.'); L=re.compile(r'[A-C] · '+AUT+r'\. [^.]+\. (London|New York|Boston|Madrid|Berlin|Paris|Dublin|Lisbon): [^.:;]+; \d{4}\.')
+        return [seule(0,lambda o:(m:=A.fullmatch(o)) and m[1] in REVUES),seule(1,lambda o:L.fullmatch(o))]
+    if i=='estilo':
+        def st(s):
+            if s.startswith('«'):
+                p=re.search(r'\((.*)\)',s)[1]; return 'Vancouver' if re.fullmatch(r'\d+(, \d+-\d+)?',p) else 'APA' if re.search(r', \d{4}$',p) else 'Harvard'
+            return 'APA' if ' & ' in s else 'Harvard' if re.match(r'[A-Z][a-z]+, (?:[A-Z]\.)+ and ',s) else 'Vancouver'
+        return [st(z['q']) for z in q]
+    if i=='cnum':
+        k=0;o=[]
+        for m in re.finditer(r'(?:([A-Z][a-z]+) )?\(([^)]*)\)',c):
+            z=len(re.findall(r'\b(?:19|20)\d\d\b',m[2])); o.append(list(range(k+1,k+z+1))); k+=z; assert q[len(o)-1]['q'] in c
+        return o+[k]
+    if i=='cran':
+        nu=int(re.search(r'«\w+ \((\d+)\)',n)[1]); G=set()
+        for z in re.search(r'confirman \((.*?)\)',n)[1].split(', '): a,_,b=z.partition('-'); G|=set(range(int(a),int(b or a)+1))
+        assert nu not in G; return [len(G),nu,'Sí' if int(re.search(r'\d+',q[2]['q'])[0]) in G else 'No']
+    if i=='orden': L=re.findall(r'\(([A-Z][a-z]+), \d{4}\)',c); assert len(set(L))==4; return [L[0],L[-1],min(L),max(L)]
+    if i=='pico':
+        d={z[1]:z[0] for z in R}; e=n.strip('«»'); P=re.match(r'En (.*?), ¿',e)[1]; reste=e[e.index('¿')+1:]
+        ty='Prognosis' if re.match(r'(qué riesgo|cuál es|cuántos)',reste) else 'Etiología' if re.search(r'aumenta el riesgo|favorecen? ',reste) else 'Diagnosis' if re.search(r'detecta|diagnostica|precisa',reste) else 'Tratamiento'
+        o=[z for z in d if z!=P]
+        if ty=='Prognosis': I=[z for z in o if (m:=re.search(r'\d+',z)) and m[0] in e]; C=[z for z in o if z=='irrelevante']
+        else: I=[z for z in o if reste.startswith(z)]; C=[z for z in o if z not in I and (re.search(r'(que|como) '+re.escape(z),reste) if ty in('Diagnosis','Tratamiento') else re.match(r'no |trabajar de día|dormirse sin',z))]
+        assert len(I)==len(C)==1,(e,I,C); O=[z for z in o if z not in I+C]; assert len(O)==1; return [d[P],d[I[0]],d[C[0]],d[O[0]],ty]
+    if i=='dise':
+        d=('RCT cruzado' if 'El azar decide' in n and 'prueban' in n else 'RCT de grupos paralelos') if 'azar' in n else 'Transversal' if 'una sola visita' in n else 'Cohorte prospectiva' if 'Se recluta hoy' in n and 'Se les sigue' in n else 'Cohorte retrospectiva' if 'archivos' in n and 'hasta hoy' in n else 'Caso-control' if re.search(r'pacientes con (.*?) y a \d+ personas sin \1',n) else '?'
+        return ['Interviene' if 'RCT' in d else 'Solo observa','Solo el presente' if d=='Transversal' else 'Del presente al pasado' if d in('Cohorte retrospectiva','Caso-control') else 'Del presente al futuro',d]
+    if i=='vari':
+        ex,ob=re.fullmatch(r'Experimento\. (.*) Observación\. (.*)',n).groups(); nu=lambda z:re.sub(r'^(el|la|los|las) ','',z); med=re.split(r'[Ss]e (?:mide|cuentan|compara)',ex)[-1]; fijo=re.findall(r'mism[oa]s? (?:tipo de |régimen de )?(\w+)',ex)+re.findall(r'(\w+)s iguales',ex)
+        VD=seule(0,lambda o:nu(o).split()[0] in med); K=seule(0,lambda o:nu(o) in fijo); assert VD!=K; VI=seule(0,lambda o:o not in(VD,K))
+        return [VI,VD,seule(2,lambda o:o!='la lectura' and not any(p_[:5].lower() in ob.lower() for p_ in nu(o).split() if len(p_)>3))]
+    if i=='prec':
+        V=f(re.search(r'es ('+NB+')',n)[1]); W=[[f(z[k]) for z in R] for k in(1,2)]; M=[sum(w)/5 for w in W]; D=[abs(m-V) for m in M]; E=[max(w)-min(w) for w in W]; assert abs(D[0]-D[1])>.3 and abs(E[0]-E[1])>.3
+        return M+['A' if D[0]<D[1] else 'B','A' if E[0]<E[1] else 'B']
+    if i=='fi':
+        y=int(re.search(r'JCR de (\d{4})',n)[1]); ci=f(re.search(r'recibido ('+NB+') citas',n)[1]); H=dict(zip(map(int,x['tab'][0][1:]),map(f,R[0][1:]))); v=ci/(H[y-1]+H[y-2]); o=f(re.search('FI de ('+NB+')',q[1]['q'])[1]); assert abs(v-o)>.25; return [v,'Esta' if v>o else 'La otra']
+    if i=='cuar': N,p=map(int,re.findall(r'\d+',n)); k=N//4; z=(p-1)//k; assert N%4==0; return [k,f'Q{z+1}',['25 % superior','Media-alta','Media-baja','25 % inferior'][z]]
+    if i=='hin': A,B=[list(map(int,z.split(', '))) for z in re.findall(r'[AB]: ([\d, ]+)\.',n)]; assert sum(A)!=sum(B); return [h_de(A),h_de(B),'A' if sum(A)>sum(B) else 'B']
+    if i=='ecu':
+        def bon(o):
+            m=re.fullmatch(r'[A-D] · \((.+?) OR (.+?)\) AND \((.+?) OR (.+?)\)(?: NOT (.+))?',o); return bool(m) and {m[1],m[2]} in SYN and {m[3],m[4]} in SYN and bool(m[5])==('no quieres' in n)
+        return [seule(0,bon)]+['Más' if 'OR' in z['q'] or 'asterisco' in z['q'] else 'Menos' for z in q[1:]]
+    if i=='trunc':
+        ra=re.search(r'Escribes (\w+)∗',n)[1]; L=re.search(r'artículos: (.*)\.$',n)[1].split(' · '); assert len(set(L))==len(L); return [sum(z.startswith(ra) for z in L),seule(1,lambda o:not o.startswith(ra))]
+    if i=='crib': w,p,d,a,b,k=[f(z) for z in re.findall(NB,n)]; return [w+p-d,w+p-d-a,w+p-d-a-b-k]
+    if i=='frase':
+        def sec(s):
+            s=s.strip('«»'); T=[k for k,l in enumerate(T7) if '«'+s+'»' in l and l.startswith('|')]; assert len(T)==1,(s,T); k=T[0]
+            while not T7[k].startswith('### Los '): k-=1
+            return next(z for z in('Introducción','Metodología','Resultados y Discusión','Conclusiones') if z in T7[k]).replace('Discusión','discusión')
+        return [sec(z['q']) for z in q]
+    if i=='tipo': return [None]*4  # deux listes courtes, relues à la main
+    raise KeyError(i)
 def solve(x):
     i=x['id'];e=x['e'];t=x['tab'];n=net(e);g=gras(e);R=t[1] if t else None
     c=lambda r,k:f(net(R[r][k]))
@@ -157,6 +240,7 @@ def solve(x):
             a,A,b,B=z.groups(); assert GC[a]==A and GC[b]==B and sum(u!=v for u,v in zip(a,b))==1; o.append('Silenciosa' if A==B else 'Nonsense' if B=='stop' else 'Missense')
         return o
     if i=='arbol': return None
+    if x['m']=='doc': return doc(i,x,n,R)
 bad=Counter();ok=Counter()
 for x in D:
     try: r=solve(x)
@@ -165,6 +249,12 @@ for x in D:
     q=x['p']
     if len(r)!=len(q): bad[x['id']]+=1; print('nombre de réponses',x['id'],r); continue
     for a,b in zip(r,q):
+        if a is None: continue
+        if b.get('a') or b.get('c'):
+            t=(set(b['a'])==a) if b.get('a') else b['c']==a
+            ok[x['id']]+=t; bad[x['id']]+=not t
+            if not t and bad[x['id']]<3: print('ÉCART',x['id'],x['s'],b['q'],'page',b.get('a') or b['c'],'juge',a)
+            continue
         t=(b['o'][b['v']]==a) if b.get('o') else (not isinstance(a,str) and abs(a-b['v'])<1e-6*max(1,abs(a)))
         if t: ok[x['id']]+=1
         else:

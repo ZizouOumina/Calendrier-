@@ -1,5 +1,5 @@
 # Arbres généalogiques : simulés par hérédité, gardés si une seule hérédité explique le dessin (vraisemblance).
-# python3 outils/calculs/arbres.py 8 <sortie.json>   → à coller dans la page, à la place de « const ARB=[…]; »
+# python3 outils/exercices/arbres.py 8 <sortie.json>   → à coller dans la page, à la place de « const ARB=[…]; »
 import random, json, sys
 Q=0.01
 MODES=['AD','AR','XD','XR','Y','MT']

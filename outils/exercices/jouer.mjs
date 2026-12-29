@@ -4,14 +4,14 @@ await p.goto(URL+'#'+m);await p.waitForTimeout(200);let n=0,bad=0;const R=(t,x)=
 for(const o of await debords(p))R('accueil',o);
 for(const t of G.T.filter(t=>t.m===m)){
   await p.click(`[data-t="${t.id}"]`);const vus=new Set();
-  for(let k=0;k<4;k++){const x=await etat(p),e=exo(x);vus.add(e.e+JSON.stringify([e.tab,e.p.map(q=>[q.q,q.o])])+(e.svg||''));
+  for(let k=0;k<4;k++){const x=await etat(p),e=exo(x);vus.add(e.e+(e.c||'')+JSON.stringify([e.tab,e.p.map(q=>[q.q,q.o])])+(e.svg||''));
     if(k===0)for(const o of await debords(p))R(t.id+' avant',o);
     const faux=k===3?Math.floor(e.p.length/2):-1;await remplir(p,e,k%3,faux);await p.click('[type=submit]');n++;
     const h=await p.textContent('#bil h2'),s=(await prog(p))[t.id];
-    if(k<3&&h!=='Tout est juste')R(t.id,`essai ${k} : ${h} | ${(await p.locator('.qu:not(.juste)').allTextContents()).join(' / ').slice(0,200)} | saisi ${(await p.locator('.ch input').evaluateAll(l=>l.map(i=>i.value))).join(' ; ')}`);
+    if(k<3&&h!=='Tout est juste')R(t.id,`essai ${k} : ${h} | ${(await p.locator('.qu:not(.juste)').allTextContents()).join(' / ').slice(0,200)} | saisi ${(await p.locator('.ch input,.ch textarea').evaluateAll(l=>l.map(i=>i.value))).join(' ; ')}`);
     if(k<3&&(s[0]!==k+1||s[2]!==k+1))R(t.id,'progrès '+s);
     if(k===3&&(h!==`${e.p.length-1} sur ${e.p.length}`||s[0]!==0||s[1]!==4||s[2]!==3))R(t.id,`faute non vue : ${h} ${s}`);
-    if(k===2||k===3)for(const o of await debords(p))R(t.id+' après',o);
+    if(k>0)for(const o of await debords(p))R(t.id+' après',o);
     if(k<3)await p.click('[data-a=encore]')}
   if(vus.size<Math.min(4,3))R(t.id,'énoncés répétés '+vus.size);
   await p.click('.barre [data-a=home]');

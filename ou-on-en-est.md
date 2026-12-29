@@ -1,5 +1,15 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 08:25 — la Doc a aussi ses exercices : la page s'appelle maintenant « Exercices corrigés »
+> **Page « Exercices corrigés »** (`questions-ouvertes/exercices-corriges.html`, privée ; avant : « Calculs et génétique ») : 66 types d'exercices, 27 d'Epi,
+>   19 de Bio et 20 de Doc. En Doc : références Vancouver à écrire (article, livre, chapitre), citations, PICO, plans d'étude, variables, facteur d'impact,
+>   quartile, indice h, équation de recherche, tri des articles, sections d'un article. Chaque point et chaque virgule comptent ; la page surligne ce qui diffère.
+>   Règles et pages : celles de ses fiches 1 à 7 ; les articles, les livres et les cas sont inventés.
+> **Contrôle** : 198 000 exercices tirés sans erreur ; un second programme en a refait 26 400 à partir du seul énoncé, aucun écart, et il attrape les
+>   1 200 erreurs glissées exprès (`outils/exercices/`).
+> **Agenda** : « Doc : Vancouver + PICO » (jeudi 14, 20:10 et dimanche 17, 16:10) et « Doc : dernier tour » (dimanche 17, 18:05) ouvrent l'onglet Doc ; les 8
+>   blocs d'Epi et de Bio ont le nouveau nom. Aucune heure changée. « Programme des examens » dit la même chose.
+
 > ### Mardi 29 décembre, 07:50 — les calculs d'Epi et la génétique de Bio ont leur page d'exercices
 > **Page « Calculs et génétique »** (`questions-ouvertes/calculs-genetique.html`, privée) : 46 types d'exercices, 27 d'Epi et 19 de Bio, en espagnol,
 >   avec des chiffres neufs à chaque fois. Il calcule à la main, tape son résultat, la page corrige et montre les étapes. Un type est acquis après 2 réussites

@@ -598,7 +598,7 @@ for k in ('Epi : formules', 'Antro : dernier tour', 'Doc : dernier tour'): R[k] 
 R['Doc : tes erreurs'] = "Ta feuille d'erreurs : refais chaque question ratée sans regarder."
 R.update({
  'Anat : tableaux, à la lecture': "« Anat en tableaux » : tes pièges, puis les tableaux des cours où tu hésites encore. Tu lis, tu caches, tu redis. Rien de nouveau, pas de chrono, pas de QCM.",
- 'Bio : génétique, à la lecture': "Page « Calculs et génétique », onglet Bio, « Formules et exemples » : relis les formules et un exemple corrigé de chaque type. Rien de nouveau, pas de chrono.",
+ 'Bio : génétique, à la lecture': "Page « Exercices corrigés », onglet Bio, « Formules et exemples » : relis les formules et un exemple corrigé de chaque type. Rien de nouveau, pas de chrono.",
 })
 AE, AB = "Les cartes dues, toutes, Epi d'abord.", "Les cartes dues, toutes, Bio d'abord."
 DA, AN = "Les cartes dues, toutes, Doc et Antro d'abord.", "Les cartes dues, toutes, Antro d'abord."
@@ -713,13 +713,13 @@ R.update({
  'Epi : examen blanc': BLANC % 'Epidemiología', 'Epi : examen blanc complet': BLANC.replace('Page QCM, %s :', 'Comme le vrai, page QCM, %s :') % 'Epidemiología',
  'Epi : correction': CORRIGE + " Puis page QCM, « Mes erreurs ».", 'Epi : correction + erreurs': CORRIGE + " Puis page QCM, « Mes erreurs », jusqu'à la dernière.",
  'Epi : tes erreurs': ERREURS % 'Epidemiología',
- # la page « Calculs et génétique » (projets-claude/projet-dentaire/questions-ouvertes/calculs-genetique.html, 29 décembre) : des chiffres neufs à chaque fois
- 'Epi : calculs': "Page « Calculs et génétique », onglet Epi : 27 types d'exercices, des chiffres neufs à chaque fois. Tu calcules à la main sur une feuille, sans "
+ # la page « Exercices corrigés » (projets-claude/projet-dentaire/questions-ouvertes/exercices-corriges.html, 29 décembre) : un cas neuf à chaque fois
+ 'Epi : calculs': "Page « Exercices corrigés », onglet Epi : 27 types d'exercices, des chiffres neufs à chaque fois. Tu calcules à la main sur une feuille, sans "
                   "ouvrir la formule, puis tu tapes ton résultat. Raté ? Tu lis les étapes et tu en refais un tout de suite. Objectif : les 27 types acquis "
                   "dimanche 10 à 13:30.",
- 'Epi : formules': "Sur une page, de tête : toutes les formules et les définitions d'Epi. Puis vérifie : « Calculs et génétique », onglet Epi, « Formules et exemples ». "
+ 'Epi : formules': "Sur une page, de tête : toutes les formules et les définitions d'Epi. Puis vérifie : « Exercices corrigés », onglet Epi, « Formules et exemples ». "
                    "Rien de nouveau.",
- 'Bio : génétique': "Page « Calculs et génétique », onglet Bio : 19 types d'exercices (croisements, maladies héréditaires, arbres, groupes sanguins, mutations), un cas "
+ 'Bio : génétique': "Page « Exercices corrigés », onglet Bio : 19 types d'exercices (croisements, maladies héréditaires, arbres, groupes sanguins, mutations), un cas "
                     "neuf à chaque fois. Sur une feuille, sans ouvrir la formule, puis tu tapes ton résultat. Raté ? Tu lis les étapes et tu en refais un tout de "
                     "suite. Objectif : les 19 types acquis mardi 12 à 07:30.",
  'Bio : QCM 1 → 7': SERIES % ('Biología celular', '1', '7', ''), 'Bio : QCM 8 → 13': SERIES % ('Biología celular', '8', '13', ''),
@@ -895,8 +895,10 @@ for m, nom, de in (('Doc', 'Documentación', 'de Doc'), ('Antro', 'Antropología
         FINI[m] = {'Doc': "la Doc est finie : page QCM, « Mes erreurs » de Doc.",
                    'Antro': "tout est vu, toutes les matières ! Le reste du bloc : page QCM, « Mes erreurs » d'Antro."}[m]
 R["Doc : l'article"] = "IMRAD et les 9 types de publications : une page blanche de tête, puis vérifie avec tes fiches 7 et 6."
-R['Doc : Vancouver + PICO'] = ("Écris de tête 5 références Vancouver (article, livre, chapitre de livre), puis 3 questions PICO et une équation de recherche. Vérifie avec tes "
-                               "fiches 3, 4 et 2 : chaque point, chaque virgule compte.")
+R['Doc : Vancouver + PICO'] = ("Page « Exercices corrigés », onglet Doc : 20 types d'exercices (références Vancouver, citations, PICO, types d'études, facteur d'impact, indice h…), "
+                               "un cas neuf à chaque fois. Tu écris toute la réponse sur une feuille, puis tu la tapes : chaque point, chaque virgule compte. Raté ? Tu lis "
+                               "les étapes et tu en refais un tout de suite. Objectif : les 20 types acquis dimanche 17 à 17:40.")
+R['Doc : dernier tour'] = "Léger : ta feuille d'erreurs, puis « Exercices corrigés », onglet Doc, « Règles et exemples ». Rien de nouveau."
 jour('2027-01-13', examen_aprem('2027-01-13', 'Bio', '15:30', 'Bio : dernier tour', 'Bio : génétique, à la lecture', D, D))
 J('2027-01-14', [D] * 6 + ['Doc : Vancouver + PICO'], anki=DA)
 assert not FILES['Doc']['q'], ('pas fini', FILES['Doc']['q'])
