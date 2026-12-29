@@ -1,5 +1,14 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 07:50 — les calculs d'Epi et la génétique de Bio ont leur page d'exercices
+> **Page « Calculs et génétique »** (`questions-ouvertes/calculs-genetique.html`, privée) : 46 types d'exercices, 27 d'Epi et 19 de Bio, en espagnol,
+>   avec des chiffres neufs à chaque fois. Il calcule à la main, tape son résultat, la page corrige et montre les étapes. Un type est acquis après 2 réussites
+>   de suite (4 pour les arbres). « Formules et exemples » : toutes les formules, avec un exemple corrigé de chaque type. Formules et pages : celles de ses fiches.
+> **Contrôle** : 138 000 exercices tirés sans erreur ; un second programme en a refait 18 400 à partir du seul énoncé, aucun écart (`outils/calculs/`).
+> **Agenda du 5 au 13 janvier** : les 4 blocs « Epi : calculs », « Epi : formules » et les 3 blocs « Bio : génétique » ouvrent la page au bon onglet. Aucune
+>   heure changée. « Programme des examens » dit la même chose.
+> **Reste** : savoir quels cours de la nuit sont vus (6.3, 8, 9.1, 9.2) et recaler l'Anat s'il en manque un.
+
 > ### Mardi 29 décembre, 07:10 — les QCM de Doc et d'Antro sont finis : chaque cours d'examen a ses questions
 > **QCM de Doc** : les 8 cours, 596 questions (`qcm/documentacion.json`). **QCM d'Antro** : les 10 cours, 818 questions (`qcm/antropologia.json`).
 >   Toutes tirées de ses cartes, une seule bonne réponse, relues contre les cartes. Avec l'Anat (1 700), l'Epi (1 599) et la Bio (1 016) : 5 729 questions.

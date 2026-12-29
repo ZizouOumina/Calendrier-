@@ -45,7 +45,7 @@ def typo(t):
 data = typo(json.dumps(P, ensure_ascii=False, separators=(',', ':'))).replace('<', '\\u003c')
 extra = typo(json.dumps(X, ensure_ascii=False, separators=(',', ':'))).replace('<', '\\u003c')
 html = r'''<title>Programme des examens</title>
-<meta name="claude:search" content="Un emploi du temps minute par minute, du 21 décembre au 20 janvier : révisions, séances de sport, repas et sommeil, avec la consigne de chaque bloc. En haut, le bloc en cours, le temps qui reste et le bloc suivant ; dessous, la journée entière, et une rangée de jours pour passer d'un jour à l'autre. Chaque bloc de révision ouvre directement la page qu'il demande (images, QCM, tableaux, questions écrites). Sobre : fond blanc, une couleur par matière, comme un planning de révisions.">
+<meta name="claude:search" content="Un emploi du temps minute par minute, du 21 décembre au 20 janvier : révisions, séances de sport, repas et sommeil, avec la consigne de chaque bloc. En haut, le bloc en cours, le temps qui reste et le bloc suivant ; dessous, la journée entière, et une rangée de jours pour passer d'un jour à l'autre. Chaque bloc de révision ouvre directement la page qu'il demande (images, QCM, tableaux, questions écrites, calculs). Sobre : fond blanc, une couleur par matière, comme un planning de révisions.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -139,10 +139,10 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const mn = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PAGES = [['Images d\'Anat', /Images d'Anat/, 'https://claude.ai/artifact/Bz6siCG6usUVbVeTZ4VGfT'], ['QCM', /page QCM|\d QCM/i, 'https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S'], ['Anat en tableaux', /Anat en tableaux/, 'https://claude.ai/artifact/S7zBvxqHP971V8oQm8Uakt'], ['Questions de physio', /Questions de physio/, 'https://claude.ai/artifact/PVkkNLSEsPmaes22gnZLf3']];
+const PAGES = [['Images d\'Anat', /Images d'Anat/, 'https://claude.ai/artifact/Bz6siCG6usUVbVeTZ4VGfT'], ['QCM', /page QCM|\d QCM/i, 'https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S'], ['Anat en tableaux', /Anat en tableaux/, 'https://claude.ai/artifact/S7zBvxqHP971V8oQm8Uakt'], ['Questions de physio', /Questions de physio/, 'https://claude.ai/artifact/PVkkNLSEsPmaes22gnZLf3'], ['Calculs et génétique', /Calculs et génétique/, 'https://claude.ai/artifact/QQednc7aYtvAsjSDCBsbGS']];
 const nom = l => String(l).replace(/^B\d · /, '');
-const lien = p => '<a href="' + p[2] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>';
-const liens = t => { const l = PAGES.filter(p => p[1].test(t || '')); return l.length ? '<div class="go">' + l.map(lien).join('') + '</div>' : ''; };
+const lien = (p, i, l, t) => '<a href="' + p[2] + (/^Calculs/.test(p[0]) && /onglet (Epi|Bio)/.test(t || '') ? '#' + RegExp.$1.toLowerCase() : '') + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>';
+const liens = t => { const l = PAGES.filter(p => p[1].test(t || '')); return l.length ? '<div class="go">' + l.map((p, i) => lien(p, i, l, t)).join('') + '</div>' : ''; };
 const mat = l => /Examen/.test(l) ? 'exam' : /Anat|Revoir|Consolidation|QCM 1\.1/.test(l) ? 'anat' : /\bEpi\b/.test(l) ? 'epi' : /\bBio\b/.test(l) ? 'bio' : /\bDoc\b/.test(l) ? 'doc' : /Antro/.test(l) ? 'antro' : /^Examen/.test(l) ? 'exam' : '';
 const blocs = j => { const b = P[j] || []; const n = P[JOURS[JOURS.indexOf(j) + 1]];
   return b.map((x, i) => ({h: x[0], l: x[1], c: x[2] || X[x[1]] || '', fin: i + 1 < b.length ? b[i + 1][0] : (n ? n[0][0] : null), demain: i + 1 >= b.length})); };

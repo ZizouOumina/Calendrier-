@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calculs et génétique</title>
+<meta name="claude:search" content="Exercices personnels de calcul d'épidémiologie et de problèmes de génétique, en espagnol, avec des chiffres neufs à chaque fois : risque relatif, odds ratio, incidence, mortalité, croisements, arbres généalogiques, groupes sanguins, mutations. On calcule à la main, on tape le résultat, la page corrige et montre les étapes. 46 types à acquérir, les formules et un exemple corrigé de chacun. Fond clair ou sombre, bandeau vert menthe. Autres noms : problemas de epidemiología y genética, générateur d'exercices.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1112);--ink:light-dark(#111619,#e8f1ef);--mute:light-dark(#56616a,#9fb3b0);
+--line:light-dark(#dfe6e8,#223231);--card:light-dark(#f4f8f7,#111b1c);--mint:light-dark(#bdf2d8,#16392f);
+--deep:light-dark(#0a5c52,#7be3c4);--on:light-dark(#ffffff,#06201b);
+--ok:light-dark(#0f7442,#63d99c);--okbg:light-dark(#e0f6ea,#113323);
+--ko:light-dark(#b0261d,#ff8f84);--kobg:light-dark(#fdeceb,#3a1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+header{background:var(--mint);overflow:hidden;padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4vw,40px))!important}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px}
+header svg{flex:none;width:clamp(200px,31vw,370px);height:auto;margin-block:-4px}
+header svg text{font:700 34px "Space Grotesk",Inter,sans-serif;fill:var(--deep);text-anchor:middle}
+@media(max-width:680px){header svg{display:none}}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700}
+h3{font-size:19px;font-weight:700;line-height:1.3}
+p{margin:0}ol,ul{margin:0;padding:0;list-style:none}
+.sub{margin-top:10px;opacity:.88;max-width:52ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:12px;min-height:44px}
+:is(button,a,summary):focus-visible,.op input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:clamp(22px,3vw,34px);max-width:640px}
+.tabs button{border:2px solid var(--line);background:transparent;padding:10px 14px;text-align:left;line-height:1.3}
+.tabs b{display:block;font:700 18px/1.25 "Space Grotesk",Inter,sans-serif}
+.tabs span{font-size:14px;color:var(--mute)}
+.tabs [aria-pressed=true]{border-color:var(--deep);background:var(--mint)}
+.tabs [aria-pressed=true] span{color:inherit;opacity:.85}
+.acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,1.5vw,20px) clamp(28px,5vw,64px);align-items:start;grid-template-areas:"a b" "l l"}
+.aa{grid-area:a}.ab{grid-area:b}.al{grid-area:l;columns:2;column-gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.acc{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "l"}.al{columns:1}.ab{margin-top:28px}}
+.cap{display:flex;align-items:baseline;gap:12px}
+.big{font-size:clamp(46px,8vw,66px);font-weight:700;color:var(--deep)}
+.pro{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:12px}
+.pro i{display:block;height:100%;background:var(--deep);border-radius:5px}
+.nb{white-space:nowrap}
+.gr{padding-top:28px;break-inside:avoid}
+.ty button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:11px 2px}
+.ty button:hover b{color:var(--deep)}
+.ty b{font-weight:600;line-height:1.35}
+.ty span{font-size:14px;color:var(--mute);grid-column:1}
+.ty .st{grid-column:2;grid-row:1/3;font-weight:600;font-size:15px;white-space:nowrap}
+.ty .st.a{color:var(--ok)}.ty .st.r{color:var(--ko)}
+.pas{counter-reset:p;margin-top:14px;display:grid;gap:12px}
+.pas>li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+.pas>li::before{content:counter(p);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);font:700 16px "Space Grotesk",Inter,sans-serif}
+.note{font-size:14px;color:var(--mute)}
+.btn{border:2px solid var(--ink);background:transparent;padding:8px 18px;font-weight:600}
+.btn.main{background:var(--deep);border-color:var(--deep);color:var(--on)}
+.btn.quiet{border-color:var(--line)}
+.btn.sm{padding:4px 12px;font-size:14px}
+.btn.big1{display:block;width:100%;font:700 19px/1.2 "Space Grotesk",Inter,sans-serif;padding:13px 18px;margin-top:20px}
+.big1 small{display:block;font:500 14px/1.35 Inter,sans-serif;margin-top:3px;opacity:.92}
+.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.bloc{margin-top:34px}.bloc p{margin-top:8px}
+.barre{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:1px solid var(--line)}
+.barre b{font:700 18px/1.2 "Space Grotesk",Inter,sans-serif}
+.barre button{flex:none}
+.focus header{display:none}.focus main{padding-top:0}
+.feuille{max-width:760px;margin:0 auto}
+.enu{font-size:18px;line-height:1.6;margin-top:22px}
+.tw{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+tr>:first-child{text-align:left}
+thead th{background:var(--card);font-weight:700}tbody th{font-weight:500}
+.fig{margin:18px 0 4px;background:var(--card);border-radius:14px;padding:14px 8px;display:grid;place-items:center}
+.arb{width:100%;height:auto;display:block}
+.arb path{fill:none;stroke:var(--ink);stroke-width:2}
+.arb rect,.arb circle{fill:var(--bg);stroke:var(--ink);stroke-width:2.2}
+.arb .af{fill:var(--ink)}
+.arb text{font:600 17px Inter,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.arb .gen{font:700 17px "Space Grotesk",Inter,sans-serif;fill:var(--mute)}
+.qs{margin-top:22px;display:grid;gap:18px}
+.qu{border:0;margin:0;padding:0}
+.qu label.l,.qu legend{display:block;font-weight:600;padding:0;margin-bottom:6px}
+.ch{display:flex;align-items:center;gap:10px}
+.ch input{width:min(100%,210px);height:48px;border:2px solid var(--mute);border-radius:12px;background:var(--bg);padding:0 14px;font-size:18px;font-variant-numeric:tabular-nums}
+.ch input:focus{outline:3px solid var(--deep);outline-offset:1px;border-color:var(--deep)}
+.ch input::placeholder{color:var(--mute);opacity:.6}
+.ch .btn{width:46px;padding:0;font-size:20px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{position:relative;cursor:pointer}
+.op input{position:absolute;inset:0;opacity:0;cursor:inherit;margin:0;width:100%;height:100%}
+.op span{display:grid;place-items:center;min-height:46px;min-width:58px;border:2px solid var(--line);border-radius:12px;padding:6px 15px;line-height:1.3}
+.op:hover span{border-color:var(--mute)}
+.op input:checked+span{border-color:var(--deep);background:var(--mint);font-weight:600}
+.fait .op{cursor:default}.fait .op span{border-color:var(--line)!important}
+.fait .op input:checked+span{background:var(--kobg);border-color:var(--ko)!important}
+.fait .op.vrai input+span{background:var(--okbg);border-color:var(--ok)!important;font-weight:600}
+.fait .ch input{border-color:var(--ko);background:var(--kobg)}
+.fait .juste .ch input{border-color:var(--ok);background:var(--okbg)}
+.rep{margin-top:6px;font-weight:600;color:var(--ko)}
+.juste .rep{color:var(--ok)}
+.rep small{font:400 15px Inter,sans-serif;color:var(--ink)}
+.manque{color:var(--ko);font-weight:600;margin-top:14px}
+.fo{display:grid;gap:7px}
+.fo li{padding-left:18px;position:relative;line-height:1.5}
+.fo li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--deep)}
+.boite{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:20px}
+.boite .note{margin-top:10px}
+.bil{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.bil>p{margin-top:8px}.bil h3{margin-top:26px}
+.pasos{counter-reset:p;display:grid;gap:10px;margin-top:12px}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;line-height:1.55;overflow-wrap:break-word}
+.pasos li::before{content:counter(p)".";font-weight:700;color:var(--deep)}
+.lit{padding:20px 0;border-bottom:1px solid var(--line)}
+.lit .fo{margin-top:10px}.lit h3+.note{margin-top:2px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--deep);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin-left:2px}
+details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+details .enu{font-size:16px;margin-top:4px}
+.rq{margin-top:12px;display:grid;gap:3px}
+@media(max-width:600px){table{font-size:15px}th,td{padding:7px 6px}.enu{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Calculs et génétique</h1>
+      <p class="sub">Un exercice neuf à chaque fois. Tu le fais à la main, tu tapes ton résultat, et la page te montre les étapes.</p>
+    </div>
+    <svg viewBox="0 0 370 150" aria-hidden="true"><g fill="none" stroke="var(--deep)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="13" width="138" height="124" rx="10"/><path d="M74 13V137M5 75H143M247 38H293M270 38V80M218 100V80H322V100M270 80V100"/><rect x="211" y="20" width="36" height="36" rx="3" fill="var(--deep)"/><circle cx="311" cy="38" r="18" fill="var(--mint)"/><circle cx="218" cy="118" r="18" fill="var(--mint)"/><rect x="252" y="100" width="36" height="36" rx="3" fill="var(--deep)"/><circle cx="322" cy="118" r="18" fill="var(--deep)"/></g><text x="39" y="55">a</text><text x="108" y="55">b</text><text x="39" y="118">c</text><text x="108" y="118">d</text></svg>
+  </div>
+</header>
+<main class="band"><div class="wrap" id="app"></div></main>
+<script>
+{
+/* ——— 48 arbres généalogiques (outils/calculs/arbres.py) : m = hérédité, w = largeur, i = personnes [génération, place, sexe, malade, numéro], f = familles, x = explication ——— */
+const ARB=[{"m":0,"w":8,"i":[[1,2.5,0,1,1],[1,3.5,1,0,2],[2,0.0,0,1,1],[2,1.0,1,0,2],[3,0.0,1,1,1],[3,1.0,1,1,2],[2,3.25,1,1,3],[2,4.25,0,0,4],[3,2.5,0,1,3],[3,3.5,1,0,4],[4,2.0,0,1,1],[4,3.0,1,0,2],[4,4.0,1,1,3],[3,5.0,1,1,5],[2,6.0,1,1,5],[2,7.0,0,0,6],[3,6.5,0,1,6]],"f":[[0,1,[2,6,14]],[2,3,[4,5]],[6,7,[8,13]],[8,9,[10,11,12]],[14,15,[16]]],"x":["Hay enfermos en **todas las generaciones**, y cada enfermo tiene un progenitor enfermo: es dominante.","El varón I-1 la pasa a su hijo II-1. De varón a varón: no va ligada al X ni es mitocondrial.","Enferman hombres y mujeres: no va ligada al Y."]},{"m":0,"w":8,"i":[[1,2.0,0,1,1],[1,3.0,1,0,2],[2,0.0,1,1,1],[2,1.0,0,0,2],[3,0.5,1,1,1],[2,2.0,0,1,3],[2,3.0,0,0,4],[2,5.0,1,1,5],[2,6.0,0,0,6],[3,4.0,0,0,2],[3,5.0,0,0,3],[3,6.0,1,1,4],[3,7.0,1,1,5]],"f":[[0,1,[2,5,6,7]],[2,3,[4]],[7,8,[9,10,11,12]]],"x":["Hay enfermos en **todas las generaciones**, y cada enfermo tiene un progenitor enfermo: es dominante.","El varón I-1 la pasa a su hijo II-3. De varón a varón: no va ligada al X ni es mitocondrial.","Enferman hombres y mujeres: no va ligada al Y."]},{"m":0,"w":5,"i":[[1,1.5,0,0,1],[1,2.5,1,1,2],[2,0.0,1,0,1],[2,1.5,0,1,2],[2,2.5,1,0,3],[3,1.0,0,1,1],[3,2.0,1,1,2],[3,3.0,1,1,3],[2,4.0,0,1,4]],"f":[[0,1,[2,3,8]],[3,4,[5,6,7]]],"x":["Hay enfermos en **todas las generaciones**, y cada enfermo tiene un progenitor enfermo: es dominante.","El varón II-2 la pasa a su hijo III-1. De varón a varón: no va ligada al X ni es mitocondrial.","Enferman hombres y mujeres: no va ligada al Y."]},{"m":0,"w":8,"i":[[1,3.0,0,0,1],[1,4.0,1,1,2],[2,0.0,0,0,1],[2,3.0,0,1,2],[2,4.0,1,0,3],[3,1.0,0,1,1],[3,2.5,0,1,2],[3,3.5,1,0,3],[4,2.0,0,1,1],[4,3.0,1,0,2],[4,4.0,1,1,3],[3,5.0,1,0,4],[3,6.0,1,1,5],[2,7.0,0,1,4]],"f":[[0,1,[2,3,13]],[3,4,[5,6,11,12]],[6,7,[8,9,10]]],"x":["Hay enfermos en **todas las generaciones**, y cada enfermo tiene un progenitor enfermo: es dominante.","El varón II-2 la pasa a su hijo III-1. De varón a varón: no va ligada al X ni es mitocondrial.","Enferman hombres y mujeres: no va ligada al Y."]},{"m":0,"w":6,"i":[[1,2.0,0,1,1],[1,3.0,1,0,2],[2,0.0,1,0,1],[2,1.0,0,0,2],[3,0.5,0,0,1],[2,2.0,0,1,3],[2,3.0,1,0,4],[3,2.5,1,1,2],[2,4.0,1,1,5],[2,5.0,0,0,6]],"f":[[0,1,[2,5,8,9]],[2,3,[4]],[5,6,[7]]],"x":["Hay enfermos en **todas las generaciones**, y cada enfermo tiene un progenitor enfermo: es dominante.","El varón I-1 la pasa a su hijo II-3. De varón a varón: no va ligada al X ni es mitocondrial.","Enferman hombres y mujeres: no va ligada al Y."]},{"m":0,"w":8,"i":[[1,3.0,0,1,1],[1,4.0,1,0,2],[2,1.0,0,1,1],[2,2.0,1,0,2],[3,0.0,0,0,1],[3,1.0,1,1,2],[3,2.0,0,0,3],[3,3.0,1,1,4],[2,4.0,1,1,3],[2,5.0,1,1,4],[2,6.0,0,1,5],[2,7.0,1,0,6],[3,6.5,1,0,5]],"f":[[0,1,[2,8,9,10]],[2,3,[4,5,6,7]],[10,11,[12]]],"x":["Hay enfermos en **todas las generaciones**, y cada enfermo tiene un progenitor enfermo: es dominante.","El varón I-1 la pasa a su hijo II-1. De varón a varón: no va ligada al X ni es mitocondrial.","Enferman hombres y mujeres: no va ligada al Y."]},{"m":0,"w":7,"i":[[1,2.25,0,0,1],[1,3.25,1,1,2],[2,0.5,0,1,1],[2,1.5,1,0,2],[3,0.0,0,1,1],[3,1.0,1,0,2],[3,2.0,0,1,3],[2,3.0,1,1,3],[2,4.0,0,0,4],[3,3.5,0,1,4],[2,5.0,0,0,5],[2,6.0,1,0,6],[3,5.0,1,0,5],[3,6.0,1,0,6]],"f":[[0,1,[2,7,10]],[2,3,[4,5,6]],[7,8,[9]],[10,11,[12,13]]],"x":["Hay enfermos en **todas las generaciones**, y cada enfermo tiene un progenitor enfermo: es dominante.","El varón II-1 la pasa a su hijo III-1. De varón a varón: no va ligada al X ni es mitocondrial.","Enferman hombres y mujeres: no va ligada al Y."]},{"m":0,"w":7,"i":[[1,2.5,0,0,1],[1,3.5,1,1,2],[2,1.0,0,0,1],[2,2.0,1,0,2],[3,0.0,0,0,1],[3,1.0,0,0,2],[3,2.0,0,0,3],[3,3.0,0,0,4],[2,4.0,0,1,3],[2,5.0,0,1,4],[2,6.0,1,0,5],[3,5.0,0,1,5],[3,6.0,0,0,6]],"f":[[0,1,[2,8,9]],[2,3,[4,5,6,7]],[9,10,[11,12]]],"x":["Hay enfermos en **todas las generaciones**, y cada enfermo tiene un progenitor enfermo: es dominante.","El varón II-4 la pasa a su hijo III-5. De varón a varón: no va ligada al X ni es mitocondrial.","Enferman hombres y mujeres: no va ligada al Y."]},{"m":1,"w":6,"i":[[1,2.0,0,0,1],[1,3.0,1,0,2],[2,0.0,1,0,1],[2,1.0,1,0,2],[2,2.0,1,1,3],[2,3.0,0,0,4],[3,2.0,1,0,1],[3,3.0,1,0,2],[2,4.0,1,1,5],[2,5.0,0,1,6]],"f":[[0,1,[2,3,4,8,9]],[4,5,[6,7]]],"x":["I-1 y I-2 están **sanos** y tienen una hija enferma (II-3): es recesiva y los dos son **portadores**.","No va ligada al X: una mujer enferma recibiría un alelo de su padre, y I-1 estaría enfermo."]},{"m":1,"w":6,"i":[[1,2.0,0,0,1],[1,3.0,1,0,2],[2,0.0,1,0,1],[2,1.0,1,1,2],[2,2.0,0,0,3],[2,3.0,0,0,4],[2,4.0,1,0,5],[3,3.0,1,0,1],[3,4.0,0,0,2],[4,3.0,0,0,1],[4,4.0,0,0,2],[2,5.0,0,1,6]],"f":[[0,1,[2,3,4,5,11]],[5,6,[7]],[7,8,[9,10]]],"x":["I-1 y I-2 están **sanos** y tienen una hija enferma (II-2): es recesiva y los dos son **portadores**.","No va ligada al X: una mujer enferma recibiría un alelo de su padre, y I-1 estaría enfermo."]},{"m":1,"w":8,"i":[[1,2.5,0,0,1],[1,3.5,1,0,2],[2,0.0,1,1,1],[2,1.0,0,0,2],[3,0.5,0,0,1],[2,2.5,1,0,3],[2,3.5,0,0,4],[3,2.0,1,1,2],[3,3.0,1,0,3],[3,4.0,1,0,4],[2,5.0,0,0,5],[2,6.0,0,0,6],[2,7.0,1,0,7],[3,6.0,0,0,5],[3,7.0,1,0,6]],"f":[[0,1,[2,5,10,11]],[2,3,[4]],[5,6,[7,8,9]],[11,12,[13,14]]],"x":["I-1 y I-2 están **sanos** y tienen una hija enferma (II-1): es recesiva y los dos son **portadores**.","No va ligada al X: una mujer enferma recibiría un alelo de su padre, y I-1 estaría enfermo."]},{"m":1,"w":5,"i":[[1,1.0,0,0,1],[1,2.0,1,0,2],[2,0.0,1,0,1],[2,1.0,0,0,2],[3,0.0,0,0,1],[3,1.0,0,0,2],[2,2.0,1,1,3],[2,3.0,1,1,4],[2,4.0,0,0,5],[3,3.5,0,0,3]],"f":[[0,1,[2,6,7]],[2,3,[4,5]],[7,8,[9]]],"x":["I-1 y I-2 están **sanos** y tienen una hija enferma (II-3): es recesiva y los dos son **portadores**.","No va ligada al X: una mujer enferma recibiría un alelo de su padre, y I-1 estaría enfermo."]},{"m":1,"w":7,"i":[[1,1.75,0,0,1],[1,2.75,1,0,2],[2,0.0,1,0,1],[2,1.0,0,0,2],[3,0.5,0,1,1],[2,2.0,1,1,3],[2,3.0,0,0,4],[3,2.5,0,0,2],[2,4.5,0,0,5],[2,5.5,1,0,6],[3,4.0,1,0,3],[3,5.0,1,0,4],[3,6.0,1,0,5]],"f":[[0,1,[2,5,8]],[2,3,[4]],[5,6,[7]],[8,9,[10,11,12]]],"x":["I-1 y I-2 están **sanos** y tienen una hija enferma (II-3): es recesiva y los dos son **portadores**.","No va ligada al X: una mujer enferma recibiría un alelo de su padre, y I-1 estaría enfermo."]},{"m":1,"w":6,"i":[[1,1.0,0,0,1],[1,2.0,1,0,2],[2,0.0,0,0,1],[2,1.0,1,0,2],[3,0.0,0,1,1],[3,1.0,1,1,2],[2,2.0,1,1,3],[2,3.0,0,0,4],[2,4.0,1,0,5],[3,3.0,0,1,3],[3,4.0,0,0,4],[3,5.0,1,0,5],[4,4.5,1,0,1]],"f":[[0,1,[2,6,7]],[2,3,[4,5]],[7,8,[9,10]],[10,11,[12]]],"x":["I-1 y I-2 están **sanos** y tienen una hija enferma (II-3): es recesiva y los dos son **portadores**.","No va ligada al X: una mujer enferma recibiría un alelo de su padre, y I-1 estaría enfermo."]},{"m":1,"w":8,"i":[[1,2.5,0,0,1],[1,3.5,1,0,2],[2,0.0,0,0,1],[2,1.0,1,0,2],[3,0.0,0,0,1],[3,1.0,1,0,2],[2,2.0,0,0,3],[2,3.0,1,0,4],[3,2.0,1,0,3],[3,3.0,0,0,4],[2,4.0,1,0,5],[2,5.0,1,1,6],[2,6.0,1,0,7],[2,7.0,0,0,8],[3,6.5,0,1,5]],"f":[[0,1,[2,6,10,11,12]],[2,3,[4,5]],[6,7,[8,9]],[12,13,[14]]],"x":["I-1 y I-2 están **sanos** y tienen una hija enferma (II-6): es recesiva y los dos son **portadores**.","No va ligada al X: una mujer enferma recibiría un alelo de su padre, y I-1 estaría enfermo."]},{"m":1,"w":8,"i":[[1,2.5,0,0,1],[1,3.5,1,0,2],[2,0.0,1,0,1],[2,1.0,0,0,2],[3,0.5,1,1,1],[2,2.0,0,1,3],[2,3.0,1,0,4],[3,2.0,0,0,2],[3,3.0,1,0,3],[2,4.0,0,1,5],[2,5.0,0,0,6],[2,6.0,1,0,7],[2,7.0,0,0,8],[3,6.5,1,0,4]],"f":[[0,1,[2,5,9,10,11]],[2,3,[4]],[5,6,[7,8]],[11,12,[13]]],"x":["II-2 y II-1 están **sanos** y tienen una hija enferma (III-1): es recesiva y los dos son **portadores**.","No va ligada al X: una mujer enferma recibiría un alelo de su padre, y II-2 estaría enfermo."]},{"m":2,"w":8,"i":[[1,2.5,0,1,1],[1,3.5,1,0,2],[2,0.0,0,0,1],[2,2.5,1,1,2],[2,3.5,0,0,3],[3,1.0,1,0,1],[3,2.5,0,1,2],[3,3.5,1,0,3],[4,2.0,1,1,1],[4,3.0,0,0,2],[4,4.0,0,0,3],[3,5.0,0,1,4],[2,6.0,1,1,4],[2,7.0,0,0,5],[3,6.0,0,0,5],[3,7.0,0,1,6]],"f":[[0,1,[2,3,12]],[3,4,[5,6,11]],[6,7,[8,9,10]],[12,13,[14,15]]],"x":["El varón I-1 la pasa a **todas sus hijas** (II-2 y II-4) y a **ningún hijo varón** (II-1).","La mujer II-2 tiene hijos enfermos (III-2 y III-4) y sanos (III-1).","Con una autosómica dominante, el padre también la pasaría a hijos varones."]},{"m":2,"w":7,"i":[[1,2.0,0,0,1],[1,3.0,1,1,2],[2,0.0,0,0,1],[2,2.0,0,1,2],[2,3.0,1,0,3],[3,1.0,0,0,1],[3,2.0,0,0,2],[3,3.0,0,0,3],[3,4.0,1,1,4],[2,5.0,0,1,4],[2,6.0,1,0,5],[3,5.0,1,1,5],[3,6.0,0,0,6],[4,5.5,1,0,1]],"f":[[0,1,[2,3,9]],[3,4,[5,6,7,8]],[9,10,[11]],[11,12,[13]]],"x":["El varón II-2 la pasa a **su hija** (III-4) y a **ningún hijo varón** (III-1, III-2 y III-3).","La mujer I-2 tiene hijos enfermos (II-2 y II-4) y sanos (II-1).","Con una autosómica dominante, el padre también la pasaría a hijos varones."]},{"m":2,"w":7,"i":[[1,2.0,0,1,1],[1,3.0,1,0,2],[2,0.0,0,0,1],[2,2.25,1,1,2],[2,3.25,0,0,3],[3,1.5,0,1,1],[3,2.5,1,0,2],[4,1.0,0,0,1],[4,2.0,1,1,2],[4,3.0,0,0,3],[3,4.0,1,0,3],[2,5.0,1,1,4],[2,6.0,0,0,5],[3,5.5,0,1,4]],"f":[[0,1,[2,3,11]],[3,4,[5,10]],[5,6,[7,8,9]],[11,12,[13]]],"x":["El varón I-1 la pasa a **todas sus hijas** (II-2 y II-4) y a **ningún hijo varón** (II-1).","La mujer II-2 tiene hijos enfermos (III-1) y sanos (III-3).","Con una autosómica dominante, el padre también la pasaría a hijos varones."]},{"m":2,"w":8,"i":[[1,2.62,0,1,1],[1,3.62,1,0,2],[2,0.25,1,1,1],[2,1.25,0,0,2],[3,0.0,0,0,1],[3,1.5,0,1,2],[3,2.5,1,0,3],[4,1.0,1,1,1],[4,2.0,1,1,2],[4,3.0,1,1,3],[2,4.0,0,0,3],[2,5.0,0,0,4],[2,6.0,0,0,5],[2,7.0,1,0,6],[3,6.0,1,0,4],[3,7.0,0,0,5]],"f":[[0,1,[2,10,11,12]],[2,3,[4,5]],[5,6,[7,8,9]],[12,13,[14,15]]],"x":["El varón I-1 la pasa a **su hija** (II-1) y a **ningún hijo varón** (II-3, II-4 y II-5).","La mujer II-1 tiene hijos enfermos (III-2) y sanos (III-1).","Con una autosómica dominante, el padre también la pasaría a hijos varones."]},{"m":2,"w":6,"i":[[1,2.0,0,1,1],[1,3.0,1,0,2],[2,0.0,1,1,1],[2,1.0,0,0,2],[2,2.0,1,1,3],[2,3.0,0,0,4],[3,2.0,0,0,1],[3,3.0,0,1,2],[3,4.0,1,0,3],[4,3.0,0,0,1],[4,4.0,1,1,2],[2,5.0,0,0,5]],"f":[[0,1,[2,3,4,11]],[4,5,[6,7]],[7,8,[9,10]]],"x":["El varón I-1 la pasa a **todas sus hijas** (II-1 y II-3) y a **ningún hijo varón** (II-2 y II-5).","La mujer II-3 tiene hijos enfermos (III-2) y sanos (III-1).","Con una autosómica dominante, el padre también la pasaría a hijos varones."]},{"m":2,"w":8,"i":[[1,2.88,0,1,1],[1,3.88,1,0,2],[2,1.25,1,1,1],[2,2.25,0,0,2],[3,0.5,0,1,1],[3,1.5,1,0,2],[4,0.0,1,1,1],[4,1.0,0,0,2],[4,2.0,1,1,3],[3,3.0,1,0,3],[2,4.0,1,1,3],[2,5.5,0,0,4],[2,6.5,1,0,5],[3,5.0,0,0,4],[3,6.0,0,0,5],[3,7.0,1,0,6]],"f":[[0,1,[2,10,11]],[2,3,[4,9]],[4,5,[6,7,8]],[11,12,[13,14,15]]],"x":["El varón I-1 la pasa a **todas sus hijas** (II-1 y II-3) y a **ningún hijo varón** (II-4).","La mujer II-1 tiene hijos enfermos (III-1) y sanos (III-3).","Con una autosómica dominante, el padre también la pasaría a hijos varones."]},{"m":2,"w":8,"i":[[1,1.5,0,0,1],[1,2.5,1,1,2],[2,0.0,1,0,1],[2,1.0,0,1,2],[2,2.0,1,0,3],[3,1.5,1,1,1],[2,4.0,0,1,4],[2,5.0,1,0,5],[3,3.0,1,1,2],[3,4.0,1,1,3],[3,5.0,0,0,4],[3,6.0,1,1,5],[3,7.0,0,0,6],[4,6.0,1,0,1],[4,7.0,0,1,2]],"f":[[0,1,[2,3,6]],[3,4,[5]],[6,7,[8,9,10,11]],[11,12,[13,14]]],"x":["El varón II-4 la pasa a **todas sus hijas** (III-2, III-3 y III-5) y a **ningún hijo varón** (III-4).","La mujer I-2 tiene hijos enfermos (II-2 y II-4) y sanos (II-1).","Con una autosómica dominante, el padre también la pasaría a hijos varones."]},{"m":2,"w":8,"i":[[1,3.0,0,0,1],[1,4.0,1,1,2],[2,0.0,0,1,1],[2,1.0,1,0,2],[3,0.0,1,1,1],[3,1.0,1,1,2],[2,2.0,1,0,3],[2,4.0,0,1,4],[2,5.0,1,0,5],[3,3.0,1,1,3],[3,4.0,0,0,4],[3,5.0,1,1,5],[3,6.0,1,1,6],[2,7.0,0,1,6]],"f":[[0,1,[2,6,7,13]],[2,3,[4,5]],[7,8,[9,10,11,12]]],"x":["El varón II-4 la pasa a **todas sus hijas** (III-3, III-5 y III-6) y a **ningún hijo varón** (III-4).","La mujer I-2 tiene hijos enfermos (II-1, II-4 y II-6) y sanos (II-3).","Con una autosómica dominante, el padre también la pasaría a hijos varones."]},{"m":3,"w":8,"i":[[1,2.0,0,1,1],[1,3.0,1,0,2],[2,0.0,1,0,1],[2,1.0,0,0,2],[3,0.0,0,1,1],[3,1.0,0,1,2],[3,2.0,1,0,3],[4,1.5,1,0,1],[2,3.0,1,0,3],[2,5.0,0,0,4],[2,6.0,1,0,5],[3,4.0,0,0,4],[3,5.0,1,0,5],[3,6.0,0,0,6],[3,7.0,0,0,7]],"f":[[0,1,[2,8,9]],[2,3,[4,5]],[5,6,[7]],[9,10,[11,12,13,14]]],"x":["Solo enferman **varones**.","La madre II-1 está sana: es **portadora**.","El varón enfermo I-1 no la pasa a ningún hijo varón: no va ligada al Y."]},{"m":3,"w":7,"i":[[1,1.75,0,0,1],[1,2.75,1,0,2],[2,0.0,0,1,1],[2,1.0,1,0,2],[2,2.0,1,0,3],[2,3.0,0,1,4],[2,4.5,0,1,5],[2,5.5,1,0,6],[3,4.0,1,0,1],[3,5.0,1,0,2],[3,6.0,0,0,3]],"f":[[0,1,[2,3,4,5,6]],[6,7,[8,9,10]]],"x":["Solo enferman **varones**.","La madre I-2 está sana: es **portadora**.","El varón enfermo II-5 no la pasa a ningún hijo varón: no va ligada al Y."]},{"m":3,"w":8,"i":[[1,2.75,0,1,1],[1,3.75,1,0,2],[2,0.5,1,0,1],[2,1.5,0,0,2],[3,0.0,1,0,1],[3,1.0,1,0,2],[3,2.0,0,1,3],[2,3.0,0,0,3],[2,4.0,1,0,4],[2,5.0,0,0,5],[3,4.0,0,1,4],[3,5.0,1,0,5],[2,6.0,0,0,6],[2,7.0,1,0,7],[3,6.5,1,0,6]],"f":[[0,1,[2,7,8,12]],[2,3,[4,5,6]],[8,9,[10,11]],[12,13,[14]]],"x":["Solo enferman **varones**.","Las madres II-1 y II-4 están sanas: son **portadoras**.","El varón enfermo I-1 no la pasa a ningún hijo varón: no va ligada al Y."]},{"m":3,"w":8,"i":[[1,3.0,0,1,1],[1,4.0,1,0,2],[2,0.0,0,0,1],[2,1.5,1,0,2],[2,2.5,0,0,3],[3,1.0,1,0,1],[3,2.0,0,0,2],[3,3.0,0,0,3],[2,4.5,1,0,4],[2,5.5,0,0,5],[3,4.0,0,1,4],[3,5.0,0,0,5],[3,6.0,0,1,6],[2,7.0,1,0,6]],"f":[[0,1,[2,3,8,13]],[3,4,[5,6,7]],[8,9,[10,11,12]]],"x":["Solo enferman **varones**.","La madre II-4 está sana: es **portadora**.","El varón enfermo I-1 no la pasa a ningún hijo varón: no va ligada al Y."]},{"m":3,"w":8,"i":[[1,2.0,0,1,1],[1,3.0,1,0,2],[2,0.0,0,0,1],[2,1.5,1,0,2],[2,2.5,0,0,3],[3,1.0,1,0,1],[3,2.0,0,1,2],[3,3.0,0,1,3],[2,5.0,0,0,4],[2,6.0,1,0,5],[3,4.0,0,0,4],[3,5.0,1,0,5],[3,6.0,1,0,6],[3,7.0,0,0,7]],"f":[[0,1,[2,3,8]],[3,4,[5,6,7]],[8,9,[10,11,12,13]]],"x":["Solo enferman **varones**.","La madre II-2 está sana: es **portadora**.","El varón enfermo I-1 no la pasa a ningún hijo varón: no va ligada al Y."]},{"m":3,"w":8,"i":[[1,2.5,0,1,1],[1,3.5,1,0,2],[2,0.0,1,0,1],[2,1.0,0,0,2],[2,2.0,0,0,3],[2,3.0,1,0,4],[3,2.5,1,0,1],[2,4.0,1,0,5],[2,5.0,0,0,6],[3,4.0,0,0,2],[3,5.0,0,1,3],[2,6.0,1,0,7],[2,7.0,0,0,8],[3,6.0,0,1,4],[3,7.0,0,1,5]],"f":[[0,1,[2,3,4,7,11]],[4,5,[6]],[7,8,[9,10]],[11,12,[13,14]]],"x":["Solo enferman **varones**.","Las madres II-5 y II-7 están sanas: son **portadoras**.","El varón enfermo I-1 no la pasa a ningún hijo varón: no va ligada al Y."]},{"m":3,"w":6,"i":[[1,2.25,0,1,1],[1,3.25,1,0,2],[2,0.5,1,0,1],[2,1.5,0,0,2],[3,0.0,0,0,1],[3,1.0,0,0,2],[3,2.0,0,1,3],[2,3.0,1,0,3],[2,4.0,0,0,4],[3,3.0,1,0,4],[3,4.0,0,1,5],[2,5.0,0,0,5]],"f":[[0,1,[2,7,11]],[2,3,[4,5,6]],[7,8,[9,10]]],"x":["Solo enferman **varones**.","Las madres II-1 y II-3 están sanas: son **portadoras**.","El varón enfermo I-1 no la pasa a ningún hijo varón: no va ligada al Y."]},{"m":3,"w":8,"i":[[1,2.0,0,1,1],[1,3.0,1,0,2],[2,0.0,1,0,1],[2,1.5,1,0,2],[2,2.5,0,0,3],[3,1.0,0,1,1],[3,2.0,1,0,2],[4,1.5,0,0,1],[3,3.0,0,1,3],[2,5.0,0,0,4],[2,6.0,1,0,5],[3,4.0,1,0,4],[3,5.0,1,0,5],[3,6.0,1,0,6],[3,7.0,1,0,7]],"f":[[0,1,[2,3,9]],[3,4,[5,8]],[5,6,[7]],[9,10,[11,12,13,14]]],"x":["Solo enferman **varones**.","La madre II-2 está sana: es **portadora**.","El varón enfermo I-1 no la pasa a ningún hijo varón: no va ligada al Y."]},{"m":4,"w":8,"i":[[1,2.25,0,1,1],[1,3.25,1,0,2],[2,0.0,0,1,1],[2,1.5,1,0,2],[2,2.5,0,0,3],[3,1.0,1,0,1],[3,2.0,1,0,2],[3,3.0,1,0,3],[3,4.0,0,0,4],[4,3.0,0,0,1],[4,4.0,1,0,2],[2,5.5,0,1,4],[2,6.5,1,0,5],[3,5.0,1,0,5],[3,6.0,1,0,6],[3,7.0,0,1,7]],"f":[[0,1,[2,3,11]],[3,4,[5,6,7]],[7,8,[9,10]],[11,12,[13,14,15]]],"x":["Solo enferman **varones**, y cada enfermo la pasa a **todos sus hijos varones**.","Las hijas están sanas y no la transmiten: IV-1, hijo de III-3, está sano.","De varón a varón: no va ligada al X."]},{"m":4,"w":8,"i":[[1,3.25,0,1,1],[1,4.25,1,0,2],[2,0.5,1,0,1],[2,1.5,0,0,2],[3,0.0,0,0,1],[3,1.0,0,0,2],[3,2.0,0,0,3],[2,3.0,0,1,3],[2,4.0,1,0,4],[3,3.0,0,1,4],[3,4.0,0,1,5],[2,5.0,1,0,5],[2,6.0,0,0,6],[3,5.5,1,0,6],[2,7.0,0,1,7]],"f":[[0,1,[2,7,11,14]],[2,3,[4,5,6]],[7,8,[9,10]],[11,12,[13]]],"x":["Solo enferman **varones**, y cada enfermo la pasa a **todos sus hijos varones**.","Las hijas están sanas y no la transmiten: III-1, III-2 y III-3, hijos de II-1, están sanos.","De varón a varón: no va ligada al X."]},{"m":4,"w":7,"i":[[1,2.75,0,1,1],[1,3.75,1,0,2],[2,0.5,1,0,1],[2,1.5,0,0,2],[3,0.0,1,0,1],[3,1.0,0,0,2],[4,0.0,0,0,1],[4,1.0,0,0,2],[3,2.0,1,0,3],[2,3.5,0,1,3],[2,4.5,1,0,4],[3,3.0,0,1,4],[3,4.0,1,0,5],[3,5.0,0,1,6],[2,6.0,0,1,5]],"f":[[0,1,[2,9,14]],[2,3,[4,8]],[4,5,[6,7]],[9,10,[11,12,13]]],"x":["Solo enferman **varones**, y cada enfermo la pasa a **todos sus hijos varones**.","Las hijas están sanas y no la transmiten: IV-1 y IV-2, hijos de III-1, están sanos.","De varón a varón: no va ligada al X."]},{"m":4,"w":7,"i":[[1,3.25,0,1,1],[1,4.25,1,0,2],[2,1.5,0,1,1],[2,2.5,1,0,2],[3,0.0,0,1,1],[3,1.5,1,0,2],[3,2.5,0,0,3],[4,1.0,0,0,1],[4,2.0,1,0,2],[4,3.0,0,0,3],[3,4.0,0,1,4],[2,5.0,1,0,3],[2,6.0,0,1,4]],"f":[[0,1,[2,11,12]],[2,3,[4,5,10]],[5,6,[7,8,9]]],"x":["Solo enferman **varones**, y cada enfermo la pasa a **todos sus hijos varones**.","Las hijas están sanas y no la transmiten: IV-1 y IV-3, hijos de III-2, están sanos.","De varón a varón: no va ligada al X."]},{"m":4,"w":8,"i":[[1,2.25,0,1,1],[1,3.25,1,0,2],[2,0.0,0,1,1],[2,1.0,1,0,2],[3,0.0,0,1,1],[3,1.0,0,1,2],[2,2.0,1,0,3],[2,3.0,1,0,4],[2,4.0,0,0,5],[3,3.0,0,0,3],[3,4.0,0,0,4],[2,5.5,0,1,6],[2,6.5,1,0,7],[3,5.0,0,1,5],[3,6.0,1,0,6],[3,7.0,0,1,7]],"f":[[0,1,[2,6,7,11]],[2,3,[4,5]],[7,8,[9,10]],[11,12,[13,14,15]]],"x":["Solo enferman **varones**, y cada enfermo la pasa a **todos sus hijos varones**.","Las hijas están sanas y no la transmiten: III-3 y III-4, hijos de II-4, están sanos.","De varón a varón: no va ligada al X."]},{"m":4,"w":8,"i":[[1,1.75,0,1,1],[1,2.75,1,0,2],[2,0.0,1,0,1],[2,1.0,1,0,2],[2,2.0,0,1,3],[2,4.5,0,1,4],[2,5.5,1,0,5],[3,3.0,1,0,1],[3,4.0,1,0,2],[3,5.0,0,0,3],[4,4.0,0,0,1],[4,5.0,1,0,2],[3,6.0,0,1,4],[3,7.0,1,0,5]],"f":[[0,1,[2,3,4,5]],[5,6,[7,8,12,13]],[8,9,[10,11]]],"x":["Solo enferman **varones**, y cada enfermo la pasa a **todos sus hijos varones**.","Las hijas están sanas y no la transmiten: IV-1, hijo de III-2, está sano.","De varón a varón: no va ligada al X."]},{"m":4,"w":8,"i":[[1,3.25,0,1,1],[1,4.25,1,0,2],[2,0.5,0,1,1],[2,1.5,1,0,2],[3,0.0,0,1,1],[3,1.0,0,1,2],[3,2.0,1,0,3],[2,4.0,1,0,3],[2,5.0,0,0,4],[3,3.0,1,0,4],[3,4.0,0,0,5],[3,5.0,1,0,6],[3,6.0,0,0,7],[2,7.0,1,0,5]],"f":[[0,1,[2,7,13]],[2,3,[4,5,6]],[7,8,[9,10,11,12]]],"x":["Solo enferman **varones**, y cada enfermo la pasa a **todos sus hijos varones**.","Las hijas están sanas y no la transmiten: III-5 y III-7, hijos de II-3, están sanos.","De varón a varón: no va ligada al X."]},{"m":4,"w":8,"i":[[1,2.5,0,1,1],[1,3.5,1,0,2],[2,0.0,0,1,1],[2,1.0,0,1,2],[2,3.0,1,0,3],[2,4.0,0,0,4],[3,2.0,0,0,1],[3,3.0,1,0,2],[4,2.0,1,0,1],[4,3.0,0,0,2],[3,4.0,1,0,3],[3,5.0,0,0,4],[2,6.0,0,1,5],[2,7.0,1,0,6],[3,6.0,1,0,5],[3,7.0,0,1,6]],"f":[[0,1,[2,3,4,12]],[4,5,[6,10,11]],[6,7,[8,9]],[12,13,[14,15]]],"x":["Solo enferman **varones**, y cada enfermo la pasa a **todos sus hijos varones**.","Las hijas están sanas y no la transmiten: III-1 y III-4, hijos de II-3, están sanos.","De varón a varón: no va ligada al X."]},{"m":5,"w":8,"i":[[1,2.25,0,0,1],[1,3.25,1,1,2],[2,0.0,1,1,1],[2,1.0,0,0,2],[3,0.5,0,1,1],[2,2.0,1,1,3],[2,3.0,0,0,4],[3,2.5,0,1,2],[2,4.0,1,1,5],[2,5.5,0,1,6],[2,6.5,1,0,7],[3,5.0,0,0,3],[3,6.0,0,0,4],[3,7.0,1,0,5]],"f":[[0,1,[2,5,8,9]],[2,3,[4]],[5,6,[7]],[9,10,[11,12,13]]],"x":["La mujer I-2 la pasa a **todos sus hijos**, varones y mujeres (II-1, II-3, II-5 y II-6).","El varón II-6 está enfermo, pero sus hijos (III-3, III-4 y III-5) están sanos: los varones no la transmiten."]},{"m":5,"w":7,"i":[[1,1.25,0,0,1],[1,2.25,1,1,2],[2,0.0,1,1,1],[2,1.0,0,0,2],[3,0.5,0,1,1],[2,2.0,0,1,3],[2,3.5,1,1,4],[2,4.5,0,0,5],[3,3.0,1,1,2],[3,4.0,0,1,3],[3,5.0,0,1,4],[3,6.0,1,0,5],[4,5.0,0,0,1],[4,6.0,0,0,2]],"f":[[0,1,[2,5,6]],[2,3,[4]],[6,7,[8,9,10]],[10,11,[12,13]]],"x":["La mujer I-2 la pasa a **todos sus hijos**, varones y mujeres (II-1, II-3 y II-4).","El varón III-4 está enfermo, pero sus hijos (IV-1 y IV-2) están sanos: los varones no la transmiten."]},{"m":5,"w":8,"i":[[1,2.0,0,0,1],[1,3.0,1,1,2],[2,0.0,0,1,1],[2,1.0,1,1,2],[2,2.0,1,1,3],[2,3.0,0,0,4],[3,2.0,1,1,1],[3,3.0,1,1,2],[2,5.0,0,1,5],[2,6.0,1,0,6],[3,4.0,1,0,3],[3,5.0,1,0,4],[3,6.0,0,0,5],[3,7.0,1,0,6]],"f":[[0,1,[2,3,4,8]],[4,5,[6,7]],[8,9,[10,11,12,13]]],"x":["La mujer I-2 la pasa a **todos sus hijos**, varones y mujeres (II-1, II-2, II-3 y II-5).","El varón II-5 está enfermo, pero sus hijos (III-3, III-4, III-5 y III-6) están sanos: los varones no la transmiten."]},{"m":5,"w":7,"i":[[1,2.5,0,0,1],[1,3.5,1,1,2],[2,0.0,1,1,1],[2,1.5,0,1,2],[2,2.5,1,0,3],[3,1.0,1,0,1],[3,2.0,0,0,2],[3,3.0,1,0,3],[2,4.0,0,1,4],[2,5.0,1,0,5],[3,4.0,0,0,4],[3,5.0,0,0,5],[2,6.0,1,1,6]],"f":[[0,1,[2,3,8,12]],[3,4,[5,6,7]],[8,9,[10,11]]],"x":["La mujer I-2 la pasa a **todos sus hijos**, varones y mujeres (II-1, II-2, II-4 y II-6).","El varón II-2 está enfermo, pero sus hijos (III-1, III-2 y III-3) están sanos: los varones no la transmiten."]},{"m":5,"w":8,"i":[[1,2.5,0,0,1],[1,3.5,1,1,2],[2,0.0,1,1,1],[2,1.0,0,1,2],[2,2.0,1,0,3],[3,1.0,0,0,1],[3,2.0,0,0,2],[2,3.0,1,1,4],[2,4.0,0,0,5],[3,3.5,0,1,3],[2,5.0,1,1,6],[2,6.0,0,1,7],[2,7.0,1,0,8],[3,6.0,1,0,4],[3,7.0,1,0,5]],"f":[[0,1,[2,3,7,10,11]],[3,4,[5,6]],[7,8,[9]],[11,12,[13,14]]],"x":["La mujer I-2 la pasa a **todos sus hijos**, varones y mujeres (II-1, II-2, II-4, II-6 y II-7).","El varón II-2 está enfermo, pero sus hijos (III-1 y III-2) están sanos: los varones no la transmiten."]},{"m":5,"w":6,"i":[[1,2.0,0,0,1],[1,3.0,1,1,2],[2,0.0,1,1,1],[2,1.0,0,0,2],[3,0.5,0,1,1],[3,1.5,1,0,2],[4,0.0,1,0,1],[4,1.0,0,0,2],[4,2.0,0,0,3],[2,3.0,0,1,3],[2,4.0,1,1,4],[2,5.0,1,1,5]],"f":[[0,1,[2,9,10,11]],[2,3,[4]],[4,5,[6,7,8]]],"x":["La mujer I-2 la pasa a **todos sus hijos**, varones y mujeres (II-1, II-3, II-4 y II-5).","El varón III-1 está enfermo, pero sus hijos (IV-1, IV-2 y IV-3) están sanos: los varones no la transmiten."]},{"m":5,"w":5,"i":[[1,1.0,0,0,1],[1,2.0,1,1,2],[2,0.0,0,1,1],[2,1.0,1,1,2],[2,2.0,0,0,3],[3,1.0,0,1,1],[3,2.0,1,0,2],[4,1.0,1,0,1],[4,2.0,0,0,2],[2,3.0,0,1,4],[2,4.0,1,0,5],[3,3.5,0,0,3]],"f":[[0,1,[2,3,9]],[3,4,[5]],[5,6,[7,8]],[9,10,[11]]],"x":["La mujer I-2 la pasa a **todos sus hijos**, varones y mujeres (II-1, II-2 y II-4).","El varón III-1 está enfermo, pero sus hijos (IV-1 y IV-2) están sanos: los varones no la transmiten."]},{"m":5,"w":7,"i":[[1,1.75,0,0,1],[1,2.75,1,1,2],[2,0.0,1,1,1],[2,1.0,0,1,2],[2,2.0,1,1,3],[2,3.0,0,0,4],[3,2.5,0,1,1],[2,4.5,0,1,5],[2,5.5,1,0,6],[3,4.0,1,0,2],[3,5.0,0,0,3],[4,4.5,1,0,1],[3,6.0,0,0,4]],"f":[[0,1,[2,3,4,7]],[4,5,[6]],[7,8,[9,12]],[9,10,[11]]],"x":["La mujer I-2 la pasa a **todos sus hijos**, varones y mujeres (II-1, II-2, II-3 y II-5).","El varón II-5 está enfermo, pero sus hijos (III-2 y III-4) están sanos: los varones no la transmiten."]}];
+/* GÉNÉRATEURS : DÉBUT */
+/* ——— outils : hasard à graine, chiffres à l'espagnole ——— */
+const RND=s=>{let a=s>>>0;const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  return{r,i:(x,y)=>x+Math.floor(r()*(y-x+1)),p:l=>l[Math.floor(r()*l.length)],b:(q=.5)=>r()<q,m:l=>{const z=l.slice();for(let i=z.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[z[i],z[j]]=[z[j],z[i]]}return z}}};
+const F=(v,d=0)=>{const n=Math.abs(v)<.5*10**-d?0:v,s=(Math.abs(n)+1e-9).toFixed(d).split('.');return(n<0?'−':'')+s[0].replace(/\B(?=(\d{3})+$)/g,'.')+(s[1]?','+s[1]:'')};
+const K=v=>{if(!v)return'0';const d=Math.max(0,3-Math.floor(Math.log10(Math.abs(v))));return F(v,Math.min(d,8)).replace(/(,\d*?)0+$/,'$1').replace(/,$/,'')};
+const frac=v=>{for(const k of[1,2,4,8,16]){const n=v/100*k;if(Math.abs(n-Math.round(n))<1e-9)return k===1?String(Math.round(n)):Math.round(n)+'/'+k}return''};
+const Y=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l[l.length-1];
+const redo=(R,g,n)=>Math.round(R.i(g[0],g[1])/n)*n;
+
+/* ——— les types d'exercices : add(id, matière, groupe, nom, page de la fiche, formules, générateur) ——— */
+const T=[];const add=(id,m,g,n,pg,fo,gen,k=2)=>T.push({id,m,g,n,pg,fo,gen,k});
+const GR={epi:['Asociación','Frecuencia','Mortalidad','Población'],bio:['Cruces','Enfermedades y árboles','Grupos sanguíneos y ADN']};
+const LEE=['Factor de riesgo','Factor de protección','No hay asociación'];
+const lee=v=>v>1.0001?0:v<.9999?1:2;
+const COH=[['fumadores','no fumadores','cáncer de pulmón','10 años',1],['fumadores','no fumadores','enfermedad coronaria','8 años',1],['personas con hipertensión sin tratar','personas con tensión normal','accidente vascular cerebral','5 años',1],['niños que toman refrescos a diario','niños que no los toman','caries','3 años',1],['personas que bebieron agua contaminada','personas que no la bebieron','diarrea','2 semanas',1],['niños que usan dentífrico fluorado','niños que usan dentífrico sin flúor','caries','2 años',-1],['personas que hacen ejercicio a diario','personas sedentarias','diabetes','10 años',-1],['personas vacunadas','personas sin vacunar','gripe','un invierno',-1],['zurdos','diestros','caries','4 años',0]];
+const CYC=[['cáncer de pulmón','Fumaban','No fumaban',1],['cáncer oral','Fumaban','No fumaban',1],['periodontitis','Fumaban','No fumaban',1],['cáncer de endometrio','Tomaban estrógenos','No los tomaban',1],['infarto de miocardio','Tenían hipertensión','No la tenían',1],['cáncer de colon','Comían fibra a diario','No la comían a diario',-1],['caries','Usaban dentífrico fluorado','No lo usaban',-1],['cáncer de mama','Dieta rica en fitoestrógenos','Dieta pobre en fitoestrógenos',-1],['caries','Eran zurdos','Eran diestros',0]];
+const coh=(R,t)=>{for(;;){
+  if(!t){const u=R.i(4,30),w=R.i(4,30),k=R.i(2,8);if(u===w)continue;return{a:u*k,N1:u*50,c:w*k,N0:w*50}}
+  const N1=R.i(4,40)*50,N0=R.i(4,40)*50,io=R.i(40,160)/1000,rr=t>0?R.i(14,55)/10:R.i(20,75)/100,c=Math.round(N0*io),a=Math.round(N1*io*rr);
+  if(a<6||c<6||a>N1*.6)continue;const v=a/N1/(c/N0),o=a*(N0-c)/(c*(N1-a));
+  if((t>0?v<1.25:v>.8)||Math.abs(o-v)/v<.04)continue;return{a,N1,c,N0}}};
+const cyc=(R,t)=>{for(;;){
+  if(!t){const a=R.i(5,18),c=R.i(20,45),k=R.p([2,3]);return{a,b:a*k,c,d:c*k}}
+  const n1=R.i(5,25)*10,n0=R.p([n1,2*n1]),p0=R.i(15,60)/100,o=t>0?R.i(15,70)/10:R.i(12,70)/100,a=Math.round(n1*o*p0/(1-p0+o*p0)),c=n1-a,b=Math.round(n0*p0),d=n0-b;
+  if(Math.min(a,b,c,d)<5)continue;const v=a*d/b/c,rr=a/(a+b)/(c/(c+d));
+  if((t>0?v<1.3:v>.77)||Math.abs(rr-v)/v<.04)continue;return{a,b,c,d}}};
+const dice=(v,q)=>v>1.0001?`${q} > 1 → **factor de riesgo**.`:v<.9999?`${q} < 1 → **factor de protección**.`:`${q} = 1 → **no hay asociación**.`;
+const pasoRR=({a,N1,c,N0})=>{const i=a/N1,o=c/N0;return[`Ie = ${F(a)} / ${F(N1)} = ${K(i)} → **${F(i*100,1)} %**.`,`Io = ${F(c)} / ${F(N0)} = ${K(o)} → **${F(o*100,1)} %**.`,`RR = Ie / Io = ${K(i)} / ${K(o)} = **${F(i/o,2)}**.`]};
+const pasoOR=({a,b,c,d})=>`OR = (a × d) / (b × c) = (${F(a)} × ${F(d)}) / (${F(b)} × ${F(c)}) = ${F(a*d)} / ${F(b*c)} = **${F(a*d/b/c,2)}**.`;
+
+/* Epi : asociación */
+add('rr','epi',0,'Riesgo relativo (RR)',[[10,'48']],['Ie = a / (a + b)','Io = c / (c + d)','**RR = Ie / Io**','> 1 riesgo · = 1 no hay asociación · < 1 protección'],R=>{
+  const x=R.p(COH),n=coh(R,x[4]),v=n.a/n.N1/(n.c/n.N0),t=R.b();
+  return{e:`Se sigue durante ${x[3]} a **${F(n.N1)} ${x[0]}** y a **${F(n.N0)} ${x[1]}**. Nadie está enfermo al empezar.`+(t?` Casos nuevos de ${x[2]}: **${F(n.a)}** en los primeros y **${F(n.c)}** en los segundos.`:` Resultado para ${x[2]}:`),
+    tab:t?null:[['','Enfermos','Sanos'],[['Expuestos',F(n.a),F(n.N1-n.a)],['No expuestos',F(n.c),F(n.N0-n.c)]]],
+    p:[{q:'Ie, incidencia en expuestos',u:'%',v:n.a/n.N1*100,d:1},{q:'Io, incidencia en no expuestos',u:'%',v:n.c/n.N0*100,d:1},{q:'RR',v,d:2,r:.01},{q:'¿Qué es la exposición?',o:LEE,v:lee(v)}],
+    s:[...pasoRR(n),dice(v,'RR')+(v>1.0001?` Los expuestos tienen **${F(v,2)} veces** el riesgo de los no expuestos.`:v<.9999?` Los expuestos tienen un **${F((1-v)*100)} % menos** de riesgo.`:' Los dos grupos tienen el mismo riesgo.')]}});
+add('or','epi',0,'Odds ratio (OR)',[[8,'39']],['**OR = (a × d) / (b × c)**','a: casos expuestos · b: controles expuestos','c: casos no expuestos · d: controles no expuestos'],R=>{
+  const x=R.p(CYC),n=cyc(R,x[3]),v=n.a*n.d/n.b/n.c;
+  return{e:`Estudio de casos y controles sobre ${x[0]}.`,tab:[['','Casos','Controles'],[[x[1],F(n.a),F(n.b)],[x[2],F(n.c),F(n.d)]]],
+    p:[{q:'OR',v,d:2,r:.01},{q:'¿Qué es la exposición?',o:LEE,v:lee(v)}],
+    s:[`a = ${F(n.a)} · b = ${F(n.b)} · c = ${F(n.c)} · d = ${F(n.d)}.`,pasoOR(n),dice(v,'OR')]}});
+add('dis','epi',0,'¿RR u OR?',[[6,'28']],['Cohortes (grupos por **exposición**, se siguen en el tiempo) → **RR**','Casos y controles (grupos por **enfermedad**, se mira el pasado) → **OR**'],R=>{
+  if(R.b()){const x=R.p(COH.filter(z=>z[4])),n=coh(R,x[4]),v=n.a/n.N1/(n.c/n.N0);
+    return{e:`Se elige a **${F(n.N1)} ${x[0]}** y a **${F(n.N0)} ${x[1]}**. Nadie está enfermo. Se les sigue durante ${x[3]} y aparecen **${F(n.a)}** y **${F(n.c)}** casos de ${x[2]}.`,
+      p:[{q:'¿Qué medida usas?',o:['RR','OR'],v:0},{q:'Su valor',v,d:2,r:.01}],s:['Los grupos se eligen por la **exposición** y se siguen hacia delante: **cohortes** → **RR**.',...pasoRR(n)]}}
+  const x=R.p(CYC.filter(z=>z[3])),n=cyc(R,x[3]),v=n.a*n.d/n.b/n.c;
+  return{e:`Se elige a **${F(n.a+n.c)} pacientes** con ${x[0]} y a **${F(n.b+n.d)} personas sanas**, y se revisa su pasado. «${x[1]}»: **${F(n.a)}** pacientes y **${F(n.b)}** sanos.`,
+    p:[{q:'¿Qué medida usas?',o:['RR','OR'],v:1},{q:'Su valor',v,d:2,r:.01}],
+    s:['Los grupos se eligen por la **enfermedad** y se mira hacia atrás: **casos y controles** → **OR**.',`No expuestos: ${F(n.a+n.c)} − ${F(n.a)} = ${F(n.c)} pacientes y ${F(n.b+n.d)} − ${F(n.b)} = ${F(n.d)} sanos.`,pasoOR(n)]}});
+add('inv','epi',0,'OR al cambiar la exposición',[[8,'40']],['Si se cambia quién es el expuesto, la OR se invierte: **OR₂ = 1 / OR₁**'],R=>{
+  const x=R.p(CYC.filter(z=>z[3])),n=cyc(R,x[3]),v=n.a*n.d/n.b/n.c;
+  return{e:`Casos y controles sobre ${x[0]}. Calcula la OR dos veces, cambiando quién es el expuesto.`,tab:[['','Casos','Controles'],[[x[1],F(n.a),F(n.b)],[x[2],F(n.c),F(n.d)]]],
+    p:[{q:`OR, expuestos = «${x[1]}»`,v,d:2,r:.01},{q:`OR, expuestos = «${x[2]}»`,v:1/v,d:2,r:.01},{q:`¿Qué es «${x[1]}»?`,o:LEE.slice(0,2),v:lee(v)}],
+    s:[`«${x[1]}»: (${F(n.a)} × ${F(n.d)}) / (${F(n.b)} × ${F(n.c)}) = **${F(v,2)}**.`,`«${x[2]}»: (${F(n.c)} × ${F(n.b)}) / (${F(n.d)} × ${F(n.a)}) = **${F(1/v,2)}**.`,`${dice(v,'La primera OR')} La otra categoría es lo contrario.`]}});
+add('ic','epi',0,'Leer un IC del 95 %',[[6,'31']],['El IC **no incluye el 1** → significativo, p < 0,05','El IC **incluye el 1** → no significativo, p ≥ 0,05','Más **estrecho** → más **preciso**'],R=>{
+  for(;;){const ti=R.m(R.p([[0,1,2],[0,0,2],[1,0,1],[2,0,2],[1,2,2]])),f=R.i(0,2),E=ti.map((t,j)=>{const w=j===f?R.i(8,13)/100:R.i(35,60)/100,r=t===0?Math.exp(w)*R.i(108,150)/100:t===1?Math.exp(-w)*R.i(55,92)/100:Math.exp(R.i(-55,55)/100*w);return[r,r*Math.exp(-w),r*Math.exp(w)].map(z=>Math.round(z*100)/100)});
+    const an=E.map(z=>z[2]-z[1]);if(E.some((z,j)=>ti[j]===0?z[1]<1.03:ti[j]===1?z[2]>.97:z[1]>.97||z[2]<1.03))continue;if(an.some((z,j)=>j!==f&&an[f]>z*.6))continue;
+    const L=['A','B','C'],o=['Riesgo','Protección','No significativo'];
+    return{e:'Tres estudios dan su RR con el intervalo de confianza del 95 %. Di qué muestra cada uno.',tab:[['Estudio','RR','IC 95 %'],E.map((z,j)=>[L[j],F(z[0],2),`${F(z[1],2)} – ${F(z[2],2)}`])],
+      p:[...L.map((l,j)=>({q:`Estudio ${l}`,o,v:ti[j]})),{q:'¿Cuál es el más preciso?',o:L,v:f}],
+      s:[...E.map((z,j)=>`${L[j]}: ${F(z[1],2)} – ${F(z[2],2)} ${ti[j]===0?'está entero **por encima de 1** → factor de riesgo, p < 0,05: se rechaza H0.':ti[j]===1?'está entero **por debajo de 1** → factor de protección, p < 0,05: se rechaza H0.':'**incluye el 1** → no significativo, p ≥ 0,05: no se rechaza H0.'}`),`El intervalo más estrecho es el de **${L[f]}**: es la estimación más precisa.`]}}});
+add('media','epi',0,'IC del 95 % de una media',[[6,'31']],['**IC 95 % = X̄ ± 1,96 × s / √n**'],R=>{
+  const x=R.p([['la tensión arterial sistólica','mmHg',[116,142],[10,24]],['la glucemia en ayunas','mg/dl',[84,112],[8,22]],['la talla','cm',[158,179],[6,12]],['el peso','kg',[58,84],[8,16]]]),rn=R.p([5,6,7,8,10,12,15,20]),n=rn*rn,X=R.i(...x[2]),s=R.i(...x[3]),m=1.96*s/rn;
+  return{e:`En una muestra al azar de **${n}** personas, la media de ${x[0]} es **${X} ${x[1]}** y la desviación estándar, **${s} ${x[1]}**.`,
+    p:[{q:'Margen de error',u:x[1],v:m,d:2},{q:'Límite inferior del IC',u:x[1],v:X-m,d:2,t:.04},{q:'Límite superior del IC',u:x[1],v:X+m,d:2,t:.04}],
+    s:[`√n = √${n} = ${rn}, y s / √n = ${s} / ${rn} = ${K(s/rn)}.`,`Margen de error = 1,96 × ${K(s/rn)} = **${F(m,2)}**.`,`${X} − ${F(m,2)} = **${F(X-m,2)}** y ${X} + ${F(m,2)} = **${F(X+m,2)}**.`]}});
+
+/* Epi : frecuencia */
+add('ia','epi',1,'Incidencia acumulada y prevalencia',[[6,'27']],['**IA = casos nuevos / población en riesgo al inicio**','**P = casos presentes / población total**','En riesgo: solo los que están **sanos** al empezar'],R=>{
+  const x=R.p([['Una empresa tiene','trabajadores','diabetes','5 años'],['Un pueblo tiene','adultos','hipertensión','6 años'],['Un club tiene','socios','asma','3 años'],['Un colegio tiene','niños','caries','2 años']]),S=R.i(5,30)*50,P0=Math.max(4,Math.round(S*R.i(6,25)/100)),N=S+P0,c=Math.max(5,Math.round(S*R.i(20,280)/1000));
+  return{e:`${x[0]} **${F(N)}** ${x[1]}. El primer día, **${F(P0)}** ya tienen ${x[2]}. En los **${x[3]}** siguientes aparecen **${F(c)}** casos nuevos. Nadie se cura, muere ni se va.`,
+    p:[{q:'Población en riesgo al inicio',v:S,x:1},{q:`IA en ${x[3]}`,u:'%',v:c/S*100,d:1},{q:'Prevalencia al final',u:'%',v:(P0+c)/N*100,d:1}],
+    s:[`En riesgo, los sanos: ${F(N)} − ${F(P0)} = **${F(S)}**.`,`IA = ${F(c)} / ${F(S)} = ${K(c/S)} → **${F(c/S*100,1)} %** en ${x[3]}.`,`Al final están enfermos ${F(P0)} + ${F(c)} = ${F(P0+c)}: P = ${F(P0+c)} / ${F(N)} = **${F((P0+c)/N*100,1)} %**.`]}});
+add('di','epi',1,'Densidad de incidencia',[[6,'27']],['**DI = casos nuevos / suma de los tiempos en riesgo** (personas-año)','**IA = casos nuevos / personas sanas al inicio**'],R=>{
+  for(;;){const n=R.i(5,8),k=R.i(2,n-2),an=Array.from({length:n},()=>R.i(2,15)),en=R.m(an.map((_,j)=>j<k)),t=an.reduce((a,b)=>a+b),L='ABCDEFGH';if(k/t*100<2)continue;
+    return{e:`Se sigue a **${n}** personas sanas. Los años de quien enferma se cuentan hasta el diagnóstico.`,tab:[['Persona','Años seguida','¿Enferma?'],an.map((a,j)=>[L[j],String(a),en[j]?'**Sí**':'No'])],
+      p:[{q:'IA',u:'%',v:k/n*100,d:1},{q:'Personas-año',v:t,x:1},{q:'DI, por 100 personas-año',v:k/t*100,d:1}],
+      s:[`Casos nuevos: **${k}** de ${n}. IA = ${k} / ${n} = **${F(k/n*100,1)} %**.`,`Personas-año = ${an.join(' + ')} = **${t}**.`,`DI = ${k} / ${t} = ${K(k/t)} → **${F(k/t*100,1)} por 100 personas-año**.`]}}});
+add('trab','epi',1,'Un grupo seguido año a año',[[9,'44']],['**P = enfermos ese día / total ese día**','**IA = casos nuevos / sanos al inicio**','**DI = casos nuevos / personas-año en riesgo**'],R=>{
+  for(;;){const n=R.i(4,6),D=R.i(6,9),y=R.i(2004,2012),an=Array.from({length:n},()=>R.b(.68)?y+R.i(1,D-1):0),k=an.filter(Boolean).length,q=y+R.i(2,D-1),pr=an.filter(a=>a&&a<=q).length;if(k<2||!pr||pr===n||k===n)continue;
+    const r=an.map(a=>a?a-y:D),t=r.reduce((a,b)=>a+b);
+    return{e:`Se sigue a **${n}** trabajadores sanos del 1 de enero de ${y} al 31 de diciembre de ${y+D-1} (**${D} años**). Quien enferma, enferma el 1 de enero de ese año y no se cura.`,tab:[['Trabajador','Enferma en'],an.map((a,j)=>[String(j+1),a?String(a):'no enferma'])],
+      p:[{q:`Prevalencia el 1 de enero de ${q}`,u:'%',v:pr/n*100,d:1},{q:`IA en ${D} años`,u:'%',v:k/n*100,d:1},{q:'DI, por 100 personas-año',v:k/t*100,d:1}],
+      s:[`El 1 de enero de ${q} hay ${pr} enfermo${pr>1?'s':''} de ${n}: P = ${pr} / ${n} = **${F(pr/n*100,1)} %**.`,`IA = ${k} / ${n} = **${F(k/n*100,1)} %** en ${D} años.`,`Años en riesgo: ${r.join(' + ')} = **${t}** (quien no enferma cuenta ${D}).`,`DI = ${k} / ${t} = ${K(k/t)} → **${F(k/t*100,1)} por 100 personas-año**.`]}}});
+add('preva','epi',1,'Prevalencia puntual',[[9,'44']],['**P = afectados presentes ese día / población ese día**','No cuentan los que aún no han enfermado ni los ya curados'],R=>{
+  const N=R.p([20,25,40,50,80,100])*1000,a=R.i(6,40),b=R.i(3,25),c=R.i(4,40),z=R.b()?R.i(2,a-3):0,d=R.i(3,12),v=(a+b-z)/N*1e4;
+  return{e:`En una ciudad de **${F(N)}** habitantes hay **${a}** casos de hepatitis A en enero, **${b}** más el ${d} de febrero y **${c}** en marzo. ${z?`El 20 de febrero ya se han curado **${z}** de los de enero.`:'Hasta marzo no se cura nadie.'}`,
+    p:[{q:'Casos presentes el 28 de febrero',v:a+b-z,x:1},{q:'Prevalencia ese día, por 10.000 habitantes',v,d:2}],
+    s:[`El 28 de febrero: ${a} + ${b}${z?` − ${z}`:''} = **${a+b-z}** casos. Los de marzo aún no cuentan${z?', los curados ya no':''}.`,`P = ${a+b-z} / ${F(N)} = ${K(v/1e4)} → **${F(v,2)} por 10.000 habitantes**.`]}});
+add('frec','epi',1,'Tabla de frecuencias',[[5,'25']],['**Frecuencia relativa = frecuencia absoluta / total**','Acumulada: se suman todas las anteriores'],R=>{
+  const x=R.p(['hijos','hermanos','empastes']),f=Array.from({length:6},(_,j)=>R.i(8,90-j*9)),N=f.reduce((a,b)=>a+b),ac=k=>f.slice(0,k+1).reduce((a,b)=>a+b,0),i=R.i(0,5),m=R.i(2,4),u=R.i(2,4),w=R.i(1,2),z=R.i(w+2,5),su=f.slice(w,z+1),ss=su.reduce((a,b)=>a+b),ult=R.b();
+  return{e:`Encuesta: ¿cuántos ${x} tiene cada persona?`,tab:[[`N.º de ${x}`,'Personas'],f.map((v,j)=>[String(j),String(v)])],
+    p:[{q:'Total de personas',v:N,x:1},{q:`Con ${i} ${i===1?x.slice(0,-1):x}`,u:'%',v:f[i]/N*100,d:1},{q:`Menos de ${m} ${x}: n.º de personas`,v:ac(m-1),x:1},ult?{q:`${u} ${x} o menos`,u:'%',v:ac(u)/N*100,d:1}:{q:`Entre ${w} y ${z} ${x}, los dos incluidos`,u:'%',v:ss/N*100,d:1}],
+    s:[`Total = ${f.join(' + ')} = **${N}**.`,`Con ${i}: ${f[i]} / ${N} = ${K(f[i]/N)} → **${F(f[i]/N*100,1)} %**.`,`Menos de ${m}: ${f.slice(0,m).join(' + ')} = **${ac(m-1)}** (el ${m} no entra).`,ult?`${u} o menos: ${f.slice(0,u+1).join(' + ')} = ${ac(u)}, y ${ac(u)} / ${N} = **${F(ac(u)/N*100,1)} %**.`:`Entre ${w} y ${z}: ${su.join(' + ')} = ${ss}, y ${ss} / ${N} = **${F(ss/N*100,1)} %**.`]}});
+
+/* Epi : mortalidad */
+add('mortal','epi',2,'Tasa bruta de mortalidad y crecimiento natural',[[3,'13']],['**TBM = muertes del año / población a mitad del año × 1.000**','**Crecimiento natural = (nacimientos − muertes) / población × 1.000**'],R=>{
+  for(;;){const N=R.i(40,900)*1000,B=Math.round(N*R.i(60,260)/1e4),D=Math.round(N*R.i(55,150)/1e4),g=(B-D)/N*1000;if(Math.abs(g)<1)continue;
+    return{e:`Provincia de **${F(N)}** habitantes a 1 de julio. En el año hay **${F(B)}** nacimientos y **${F(D)}** muertes.`,
+      p:[{q:'Tasa bruta de mortalidad',u:'‰',v:D/N*1000,d:1},{q:'Tasa de crecimiento natural',u:'‰',v:g,d:1,n:1},{q:'Sin contar las migraciones, la población…',o:['Crece','Disminuye'],v:g>0?0:1}],
+      s:[`TBM = ${F(D)} / ${F(N)} × 1.000 = **${F(D/N*1000,1)} ‰**.`,`Crecimiento natural = (${F(B)} − ${F(D)}) / ${F(N)} × 1.000 = ${F(B-D)} / ${F(N)} × 1.000 = **${F(g,1)} ‰**.`,g>0?'Es positivo: **crece**.':'Es negativo: **disminuye**.']}}});
+add('infantil','epi',2,'Mortalidad infantil, neonatal y postneonatal',[[3,'13']],['**Infantil = muertes < 1 año / nacidos vivos × 1.000**','**Neonatal = muertes antes del mes / nacidos vivos × 1.000**','**Postneonatal = muertes de 1 mes a 1 año / nacidos vivos × 1.000**','El denominador es siempre el mismo'],R=>{
+  const B=R.i(20,300)*100,a=Math.max(5,Math.round(B*R.i(20,160)/1e4)),b=Math.max(3,Math.round(B*R.i(10,110)/1e4)),c=R.i(3,30);
+  return{e:`En un año nacen vivos **${F(B)}** niños. Mueren **${a}** antes del mes de vida, **${b}** entre el mes y el año y **${c}** entre 1 y 4 años.`,
+    p:[{q:'Mortalidad neonatal',u:'‰',v:a/B*1000,d:2},{q:'Mortalidad postneonatal',u:'‰',v:b/B*1000,d:2},{q:'Mortalidad infantil',u:'‰',v:(a+b)/B*1000,d:2}],
+    s:[`Neonatal = ${a} / ${F(B)} × 1.000 = **${F(a/B*1000,2)} ‰**.`,`Postneonatal = ${b} / ${F(B)} × 1.000 = **${F(b/B*1000,2)} ‰**.`,`Infantil: todas las muertes antes del año, ${a} + ${b} = ${a+b}. ${a+b} / ${F(B)} × 1.000 = **${F((a+b)/B*1000,2)} ‰**. Las de 1 a 4 años no cuentan.`]}});
+add('letal','epi',2,'Mortalidad y letalidad',[[9,'42']],['**Mortalidad = muertos / población**','**Letalidad = muertos / enfermos × 100**'],R=>{
+  for(;;){const N=R.p([20,30,40,50,60,80,120,200])*1000,e=R.i(40,900),m=Math.round(e*R.i(3,60)/100),v=m/N*1e4;if(m<4||v<1.5||v>80)continue;
+    return{e:`En una ciudad de **${F(N)}** habitantes, **${F(e)}** personas tienen la enfermedad y **${F(m)}** mueren por ella en un año.`,
+      p:[{q:'Mortalidad, por 10.000 habitantes',v,d:1},{q:'Letalidad',u:'%',v:m/e*100,d:1}],
+      s:[`Mortalidad: entre **toda la población**. ${F(m)} / ${F(N)} × 10.000 = **${F(v,1)} por 10.000 habitantes**.`,`Letalidad: solo entre **los enfermos**. ${F(m)} / ${F(e)} × 100 = **${F(m/e*100,1)} %**.`]}}});
+add('tmp','epi',2,'Mortalidad proporcional y específica',[[9,'42']],['**TMP = muertes por esa causa / total de muertes × 100**','**TME = mortalidad general × TMP / 100**','La TMP **no** dice el riesgo de morir: lo dice la TME'],R=>{
+  for(;;){let gA,gB,pA,pB;if(R.b(.4)){const k=R.p([2,3]);gB=R.i(4,12);gA=gB*k;pA=R.i(1,6)*5;pB=pA*k;if(pB>60)continue}else{gA=R.i(5,30);gB=R.i(5,30);pA=R.i(1,9)*5;pB=R.i(1,9)*5}
+    if(gA===gB||pA===pB)continue;const a=gA*pA/100,b=gB*pB/100;if(a!==b&&Math.abs(a-b)/Math.max(a,b)<.08)continue;const c=R.p(['cardiopatía isquémica','cáncer','enfermedad respiratoria']);
+    return{e:`Dos poblaciones y una causa de muerte, ${c}.`,tab:[['','A','B'],[['Mortalidad general (por 1.000)',String(gA),String(gB)],[`TMP por ${c}`,pA+' %',pB+' %']]],
+      p:[{q:'TME en A, por 1.000',v:a,d:2},{q:'TME en B, por 1.000',v:b,d:2},{q:'¿Dónde hay más riesgo de morir por esta causa?',o:['En A','En B','Igual'],v:a===b?2:a>b?0:1}],
+      s:[`A: ${gA} × ${pA} / 100 = **${F(a,2)} por 1.000**.`,`B: ${gB} × ${pB} / 100 = **${F(b,2)} por 1.000**.`,a===b?'Las TME son iguales: el riesgo es **el mismo**, aunque la TMP sea distinta.':`La TME más alta es la de **${a>b?'A':'B'}**${(a>b)===(pA>pB)?'':', aunque su TMP sea más baja'}.`]}}});
+add('apvp','epi',2,'Años potenciales de vida perdidos (APVP)',[[3,'14'],[9,'42']],['**APVP = Σ muertes × (límite − edad)**','El límite es 70 años (Epi 3) o 65 (Epi 9): lo dice el enunciado','**Tasa = APVP / población hasta el límite × 1.000**'],R=>{
+  const L=R.p([65,70]),ed=[...R.m([5,10,15,20,25,30,35,40,45,50,55,60]).slice(0,3).sort((a,b)=>a-b),R.p([75,80])],d=ed.map(()=>R.i(1,12)),ap=ed.reduce((a,x,j)=>a+(x<L?d[j]*(L-x):0),0),N=R.i(10,90)*1000;
+  return{e:`Muertes por accidente en un año. El límite es **${L} años** y hay **${F(N)}** personas de 1 a ${L} años.`,tab:[['Edad al morir','Muertes'],ed.map((x,j)=>[x+' años',String(d[j])])],
+    p:[{q:'APVP',u:'años',v:ap,x:1},{q:'Tasa de APVP, por 1.000 personas',v:ap/N*1000,d:1}],
+    s:[...ed.map((x,j)=>x<L?`${x} años: ${d[j]} × (${L} − ${x}) = **${F(d[j]*(L-x))}**.`:`${x} años: por encima del límite, **no cuenta**.`),`Suma: **${F(ap)} años**.`,`Tasa = ${F(ap)} / ${F(N)} × 1.000 = **${F(ap/N*1000,1)} por 1.000**.`]}});
+add('swa','epi',2,'Índice de Swaroop-Uemura',[[3,'14']],['**Swaroop-Uemura = fallecidos > 50 años / total de fallecidos × 100**','Alto → situación sanitaria adecuada (países desarrollados: 90 %)'],R=>{
+  const al=R.b(),t=R.i(40,900)*500,m=Math.round(t*(al?R.i(860,930):R.i(300,500))/1000),r=t-m,a=Math.round(r*R.i(20,45)/100);
+  return{e:'Defunciones de un país en un año, por edad.',tab:[['Edad','Fallecidos'],[['Menos de 20 años',F(a)],['De 20 a 50 años',F(r-a)],['Más de 50 años',F(m)]]],
+    p:[{q:'Total de fallecidos',v:t,x:1},{q:'Índice de Swaroop-Uemura',u:'%',v:m/t*100,d:1},{q:'¿Cómo es la situación sanitaria?',o:['Adecuada','Mala'],v:al?0:1}],
+    s:[`Total = ${F(a)} + ${F(r-a)} + ${F(m)} = **${F(t)}**.`,`${F(m)} / ${F(t)} × 100 = **${F(m/t*100,1)} %**.`,al?'Es alto, cerca del 90 % de los países desarrollados: situación **adecuada**.':'Es bajo, muchas personas mueren antes de los 50 años: situación **mala**.']}});
+
+/* Epi : población */
+add('crec','epi',3,'Crecimiento total de una población',[[3,'16']],['**CV = nacimientos − defunciones**','**SM = inmigrantes − emigrantes**','**CT = CV + SM**'],R=>{
+  for(;;){const [B,D,I,E]=[0,0,0,0].map(()=>R.i(900,9900)*50),cv=B-D,sm=I-E,ct=cv+sm;if(Math.min(...[cv,sm,ct].map(Math.abs))<4000)continue;
+    const o=['Crece por los dos','Crece solo por las migraciones','Crece solo por los nacimientos','Disminuye'],k=ct<0?3:cv>0&&sm>0?0:sm>0?1:2,sg=v=>(v>0?'+':'')+F(v);
+    return{e:`En un año, un país tiene **${F(B)}** nacimientos, **${F(D)}** defunciones, **${F(I)}** inmigrantes y **${F(E)}** emigrantes.`,
+      p:[{q:'Crecimiento vegetativo (CV)',v:cv,x:1,n:1},{q:'Saldo migratorio (SM)',v:sm,x:1,n:1},{q:'Crecimiento total (CT)',v:ct,x:1,n:1},{q:'¿Qué le pasa a la población?',o,v:k}],
+      s:[`CV = ${F(B)} − ${F(D)} = **${sg(cv)}**.`,`SM = ${F(I)} − ${F(E)} = **${sg(sm)}**.`,`CT = ${sg(cv)} ${sm<0?'−':'+'} ${F(Math.abs(sm))} = **${sg(ct)}** → ${['crece por los dos','crece solo por el saldo migratorio','crece solo por el crecimiento vegetativo','disminuye'][k]}.`]}}});
+add('natal','epi',3,'Natalidad y fecundidad',[[3,'12']],['**TBN = nacidos vivos / población a mitad del año × 1.000**','**Tasa de fecundidad general = nacidos vivos / mujeres de 15 a 49 años × 1.000**'],R=>{
+  const N=R.i(40,900)*1000,M=Math.round(N*R.i(500,515)/1e5)*100,W=Math.round(N*R.i(190,255)/1e5)*100,B=Math.round(N*R.i(65,300)/1e4);
+  return{e:`A 1 de julio, una provincia tiene **${F(N)}** habitantes: **${F(M)}** son mujeres y **${F(W)}** de ellas tienen de 15 a 49 años. Ese año nacen vivos **${F(B)}** niños.`,
+    p:[{q:'Tasa bruta de natalidad',u:'‰',v:B/N*1000,d:1},{q:'Tasa de fecundidad general',u:'‰',v:B/W*1000,d:1}],
+    s:[`TBN: entre **toda la población**. ${F(B)} / ${F(N)} × 1.000 = **${F(B/N*1000,1)} ‰**.`,`Fecundidad: solo entre **las mujeres de 15 a 49 años**. ${F(B)} / ${F(W)} × 1.000 = **${F(B/W*1000,1)} ‰**.`]}});
+add('migra','epi',3,'Tasas de migración',[[3,'13']],['**Inmigración = inmigrantes / población × 1.000**','**Emigración = emigrantes / población × 1.000**','**Neta = (inmigrantes − emigrantes) / población × 1.000**'],R=>{
+  for(;;){const N=R.i(40,900)*1000,I=Math.round(N*R.i(20,260)/1e4),E=Math.round(N*R.i(20,260)/1e4),t=v=>v/N*1000;if(Math.abs(t(I-E))<1)continue;
+    return{e:`Provincia de **${F(N)}** habitantes a mitad del año. Llegan **${F(I)}** personas y se van **${F(E)}**.`,
+      p:[{q:'Tasa de inmigración',u:'‰',v:t(I),d:1},{q:'Tasa de emigración',u:'‰',v:t(E),d:1},{q:'Tasa neta',u:'‰',v:t(I-E),d:1,n:1}],
+      s:[`Inmigración = ${F(I)} / ${F(N)} × 1.000 = **${F(t(I),1)} ‰**.`,`Emigración = ${F(E)} / ${F(N)} × 1.000 = **${F(t(E),1)} ‰**.`,`Neta = (${F(I)} − ${F(E)}) / ${F(N)} × 1.000 = **${F(t(I-E),1)} ‰**${I<E?': negativa, se van más de los que llegan':''}.`]}}});
+add('masc','epi',3,'Masculinidad y feminidad',[[3,'13']],['**Índice de masculinidad = hombres / mujeres × 100**','**Proporción de feminidad = mujeres / población total × 100**','Ojo: cambia el denominador'],R=>{
+  for(;;){const H=R.i(80,900)*100,M=R.i(80,900)*100,r=H/M;if(r<.72||r>1.35||Math.abs(r-1)<.03)continue;
+    return{e:`En una ciudad viven **${F(H)}** hombres y **${F(M)}** mujeres.`,p:[{q:'Índice de masculinidad',v:r*100,d:1},{q:'Proporción de feminidad',u:'%',v:M/(H+M)*100,d:1}],
+      s:[`Masculinidad = ${F(H)} / ${F(M)} × 100 = **${F(r*100,1)}** hombres por cada 100 mujeres.`,`Feminidad: el denominador es **el total**, ${F(H)} + ${F(M)} = ${F(H+M)}. ${F(M)} / ${F(H+M)} × 100 = **${F(M/(H+M)*100,1)} %**.`]}}});
+add('dep','epi',3,'Relación de dependencia',[[2,'11']],['**Total = (< 15 + > 65) / 15-65 años × 100**','**Juvenil = < 15 / 15-65 años × 100**','**Senil = > 65 / 15-65 años × 100**'],R=>{
+  const b=R.i(200,900)*100,j=redo(R,[b*.18,b*.75],100),s=redo(R,[b*.06,b*.45],100);
+  return{e:'Población de una comarca por edad.',tab:[['Edad','Personas'],[['Menos de 15 años',F(j)],['De 15 a 65 años',F(b)],['Más de 65 años',F(s)]]],
+    p:[{q:'Dependencia juvenil',u:'%',v:j/b*100,d:1},{q:'Dependencia senil',u:'%',v:s/b*100,d:1},{q:'Dependencia total',u:'%',v:(j+s)/b*100,d:1}],
+    s:[`Juvenil = ${F(j)} / ${F(b)} × 100 = **${F(j/b*100,1)} %**.`,`Senil = ${F(s)} / ${F(b)} × 100 = **${F(s/b*100,1)} %**.`,`Total = (${F(j)} + ${F(s)}) / ${F(b)} × 100 = **${F((j+s)/b*100,1)} %**. El denominador es siempre la población de 15 a 65 años.`]}});
+add('ie','epi',3,'Índice de envejecimiento',[[3,'12']],['**IE = población > 65 años / población 0-15 años × 100**','Población envejecida: más del **12 %** de mayores de 65'],R=>{
+  const N=R.i(200,900)*100,v=R.b(.6),o=Math.round(N*(v?R.i(140,250):R.i(40,100))/1e5)*100,j=Math.round(N*R.i(130,300)/1e5)*100;
+  return{e:`En una comarca de **${F(N)}** habitantes, **${F(j)}** tienen de 0 a 15 años y **${F(o)}**, más de 65.`,
+    p:[{q:'Índice de envejecimiento',u:'%',v:o/j*100,d:1},{q:'Mayores de 65 en la población',u:'%',v:o/N*100,d:1},{q:'¿Es una población envejecida?',o:['Sí','No'],v:v?0:1}],
+    s:[`IE = ${F(o)} / ${F(j)} × 100 = **${F(o/j*100,1)}** mayores de 65 por cada 100 menores de 15.`,`${F(o)} / ${F(N)} × 100 = **${F(o/N*100,1)} %**.`,v?'Más del 12 % → **envejecida**.':'Menos del 12 % → **no envejecida**.']}});
+add('vejez','epi',3,'Índice de vejez e índice de Sauvy',[[2,'11'],[3,'15']],['**Vejez = población ≥ 65 años / total × 100**','**Sauvy = población ≥ 50 años / población ≤ 20 años × 100**','Sauvy > 30 vieja · 20-30 madura · < 20 joven'],R=>{
+  const k=R.i(0,2),q=R.i(150,700)*100,sa=[R.i(45,260),R.i(22,28),R.i(9,17)][k]/100,m=Math.round(q*sa/100)*100,v=Math.max(100,Math.round(m*R.i(25,45)/1e4)*100),a=redo(R,[q*.7,q*1.5],100),t=q+a+m,S=m/q*100;
+  return{e:'Población de una región por edad.',tab:[['Edad','Personas'],[['Hasta 20 años',F(q)],['De 21 a 49 años',F(a)],['De 50 a 64 años',F(m-v)],['65 años y más',F(v)]]],
+    p:[{q:'Índice de vejez',u:'%',v:v/t*100,d:1},{q:'Índice de Sauvy',u:'%',v:S,d:1},{q:'Según Sauvy, la población es',o:['Vieja','Madura','Joven'],v:S>30?0:S>=20?1:2}],
+    s:[`Total = ${F(q)} + ${F(a)} + ${F(m-v)} + ${F(v)} = ${F(t)}. Vejez = ${F(v)} / ${F(t)} × 100 = **${F(v/t*100,1)} %**.`,`50 años y más: ${F(m-v)} + ${F(v)} = ${F(m)}. Sauvy = ${F(m)} / ${F(q)} × 100 = **${F(S,1)} %**.`,S>30?'Más de 30 → **vieja**.':S>=20?'Entre 20 y 30 → **madura**.':'Menos de 20 → **joven**.']}});
+add('friz','epi',3,'Índice de Friz',[[2,'11']],['**Friz = población < 20 años / población 30-50 años × 100**','> 160 joven · 60-160 madura · < 60 vieja'],R=>{
+  const k=R.i(0,2),b=R.i(150,900)*100,a=Math.round(b*[R.i(168,260),R.i(68,150),R.i(24,53)][k]/1e4)*100,o=R.i(60,600)*100,v=a/b*100;
+  return{e:`En una comarca viven **${F(a)}** menores de 20 años, **${F(b)}** personas de 30 a 50 años y **${F(o)}** mayores de 65.`,p:[{q:'Índice de Friz',v,d:1},{q:'La población es',o:['Joven','Madura','Vieja'],v:v>160?0:v>=60?1:2}],
+    s:[`Friz = ${F(a)} / ${F(b)} × 100 = **${F(v,1)}**. Los mayores de 65 no entran.`,v>160?'Más de 160 → **joven**.':v>=60?'Entre 60 y 160 → **madura**.':'Menos de 60 → **vieja**.']}});
+add('burg','epi',3,'Índice de Burgdöfer',[[2,'11']],['**Burgdöfer = población 6-15 años / población 45-65 años × 100**','Más jóvenes → progresiva · semejantes → estacionaria · menos → regresiva'],R=>{
+  const k=R.i(0,2),b=R.i(150,900)*100,a=Math.round(b*[R.i(135,250),R.i(98,102),R.i(35,72)][k]/1e4)*100,v=a/b*100;
+  return{e:`En una región viven **${F(a)}** niños de 6 a 15 años y **${F(b)}** adultos de 45 a 65.`,p:[{q:'Índice de Burgdöfer',v,d:1},{q:'La población es',o:['Progresiva','Estacionaria','Regresiva'],v:k}],
+    s:[`Burgdöfer = ${F(a)} / ${F(b)} × 100 = **${F(v,1)}**.`,['Hay más niños que adultos de 45 a 65 → **progresiva** (joven).','Los dos grupos son semejantes → **estacionaria** (madura).','Hay menos niños que adultos de 45 a 65 → **regresiva** (envejecida).'][k]]}});
+add('sund','epi',3,'Índice de Sundbärg',[[2,'11']],['**X1 = población 0-14 años / población 15-49 años × 100**','**X2 = población > 50 años / población 15-49 años × 100**','X1 > X2 progresiva · X1 < X2 regresiva · aproximadas → estacionaria'],R=>{
+  const k=R.i(0,2),b=R.i(200,900)*100,x=R.i(28,62),y=k===0?x-R.i(14,22):k===1?x+R.p([-1,1]):x+R.i(16,50),a=Math.round(b*x/1e4)*100,o=Math.round(b*y/1e4)*100;
+  return{e:'Población de un país pequeño por edad.',tab:[['Edad','Personas'],[['De 0 a 14 años',F(a)],['De 15 a 49 años',F(b)],['Más de 50 años',F(o)]]],p:[{q:'X1',u:'%',v:a/b*100,d:1},{q:'X2',u:'%',v:o/b*100,d:1},{q:'La población es',o:['Progresiva','Estacionaria','Regresiva'],v:k}],
+    s:[`X1 = ${F(a)} / ${F(b)} × 100 = **${F(a/b*100,1)} %**.`,`X2 = ${F(o)} / ${F(b)} × 100 = **${F(o/b*100,1)} %**.`,['X1 > X2: hay más jóvenes que mayores → **progresiva**.','X1 y X2 son casi iguales → **estacionaria**.','X1 < X2: hay más mayores que jóvenes → **regresiva**.'][k]]}});
+
+/* Bio : cruces */
+const CAR=[['semillas','amarillas','verdes'],['semillas','lisas','rugosas'],['flores','moradas','blancas'],['vainas','verdes','amarillas'],['vainas','infladas','contraídas'],['tallo','alto','enano']];
+const cruz=(a,b)=>{const o={};for(const x of a)for(const y of b){const k=[x,y].sort().join('');o[k]=(o[k]||0)+25}return o};
+const RAT={'AA×aa':'todos Aa','Aa×Aa':'1 AA : 2 Aa : 1 aa','Aa×aa':'1 Aa : 1 aa','AA×Aa':'1 AA : 1 Aa','aa×aa':'todos aa'};
+const pr=v=>{const f=frac(v);return f&&f.includes('/')?`${f} = **${K(v)} %**`:`**${K(v)} %**`};
+add('mono','bio',0,'Un carácter: dominante y recesivo',[[11,'62']],['AA × aa → todos Aa','Aa × Aa → 1 AA : 2 Aa : 1 aa (fenotipos **3 : 1**)','Aa × aa → 1 Aa : 1 aa'],R=>{
+  const c=R.p(CAR),k=R.p(['AA×aa','Aa×Aa','Aa×aa','AA×Aa']),[g,h]=k.split('×'),o=cruz(g,h),N=R.i(10,120)*4,d=`de ${c[0]} ${c[1]}`,r=`de ${c[0]} ${c[2]}`,re=o.aa||0,he=o.Aa||0;
+  const tx={'AA×aa':`Se cruza una planta ${d} de **raza pura** con otra ${r}.`,'Aa×Aa':`Se cruzan dos plantas **heterocigóticas** ${d}.`,'Aa×aa':`Se cruza una planta **heterocigótica** ${d} con otra ${r}.`,'AA×Aa':`Se cruza una planta ${d} de **raza pura** con otra **heterocigótica**.`}[k];
+  return{e:`${tx} Salen **${N}** descendientes. (${c[0][0].toUpperCase()+c[0].slice(1)} ${c[1]}: dominante.)`,p:[{q:`Con ${c[0]} ${c[1]}`,pr:1,v:100-re},{q:'Heterocigóticos',pr:1,v:he},{q:`N.º esperado de plantas con ${c[0]} ${c[2]}`,v:N*re/100,x:1}],
+    s:[`${g} × ${h} → **${RAT[k]}**.`,`${c[0][0].toUpperCase()+c[0].slice(1)} ${c[1]} (AA y Aa): ${pr(100-re)}. Heterocigóticos (Aa): ${pr(he)}.`,re?`${c[0][0].toUpperCase()+c[0].slice(1)} ${c[2]} (aa): ${frac(re)} de ${N} = **${N*re/100}**.`:`Nadie es aa: **0** plantas con ${c[0]} ${c[2]}.`]}});
+add('retro','bio',0,'Deducir el genotipo de los padres',[[11,'62']],['Todos dominantes al cruzar con aa → el otro es **AA**','Mitad y mitad (**1 : 1**) → **Aa × aa**','**3 : 1** → **Aa × Aa**'],R=>{
+  const [c,D,r]=R.p(CAR),k=R.i(0,3),N=R.i(20,60)*4,e=Math.round(N*R.i(-4,4)/200),n=[N,N/2+e,N*3/4+e,N][k],d=`de ${c} ${D}`,q=`de ${c} ${r}`;
+  return{e:`${k<2?`Se cruza una planta ${d} con otra ${q}`:`Se cruzan dos plantas ${d}`}. Salen **${N}** plantas${N-n?`: **${n}** ${d} y **${N-n}** ${q}`:`, **todas** ${d}`}. (${c[0].toUpperCase()+c.slice(1)} ${D}: dominante.)`,
+    p:[{q:'Proporción de la descendencia',o:['Todos iguales','3 : 1','1 : 1'],v:[0,2,1,0][k]},{q:'Genotipos de los padres',o:['AA × aa','Aa × aa','Aa × Aa','AA × AA o AA × Aa'],v:k}],
+    s:[N-n?`${n} y ${N-n}: ${e?'casi ':''}**${k===1?'1 : 1':'3 : 1'}**.`:'Todas salen dominantes.',['El recesivo (aa) solo da **a**. Como nadie sale recesivo, el dominante nunca da a: es **AA**.','El recesivo (aa) solo da **a**. La mitad sale recesiva: el dominante da a la mitad de las veces, es **Aa**.','Salen recesivos (aa) y los dos padres son dominantes: los dos llevan **a**. Son **Aa × Aa**.','Nadie sale aa: al menos uno de los padres nunca da a, es **AA**. El otro puede ser AA o Aa.'][k]]}});
+add('inter','bio',0,'Herencia intermedia y codominante',[[11,'63']],['El heterocigoto tiene **su propio fenotipo** (rosa, naranja, MN)','RB × RB → 1 : 2 : 1','RB × RR → mitad y mitad'],R=>{
+  const c=R.p([['R','B','roja','rosa','blanca',1],['R','A','roja','naranja','amarilla',1],['M','N','M','MN','N',0]]),g=[c[0]+c[0],c[0]+c[1],c[1]+c[1]],[i,j]=R.p([[1,1],[1,0],[1,2],[0,2]]),o={};for(const x of g[i])for(const y of g[j]){const k=x===y?x+x:g[1];o[k]=(o[k]||0)+25}
+  const v=g.map(k=>o[k]||0),f=[c[2],c[3],c[4]];
+  return{e:c[5]?`Una planta tiene flores rojas, ${c[1]==='B'?'blancas o rosas: la rosa':'amarillas o naranjas: la naranja'} es **heterocigótica**. Se cruza una planta de flor **${f[i]}** con otra de flor **${f[j]}**.`:`El grupo sanguíneo MN es **codominante**. Un hombre del grupo **${f[i]}** y una mujer del grupo **${f[j]}** tienen hijos.`,
+    p:f.map((n,k)=>({q:c[5]?`Flor ${n}`:`Grupo ${n}`,pr:1,v:v[k]})),
+    s:[`${c[5]?`Flor ${f[0]} = ${g[0]}, ${f[1]} = ${g[1]}, ${f[2]} = ${g[2]}`:`M = MM, MN = MN, N = NN`}.`,`${g[i]} × ${g[j]} → **${v.map((x,k)=>x?`${x/25===4?'todos':x/(i===1&&j===1?25:50)} ${g[k]}`:'').filter(Boolean).join(' : ')}**.`,v.map((x,k)=>`${k?f[k]:f[k][0].toUpperCase()+f[k].slice(1)}: ${pr(x)}`).join(' · ')+'.']}});
+add('gam','bio',0,'Los gametos',[[11,'62']],['Cada gameto lleva **un alelo de cada gen**','Un gen en heterocigosis da **2** opciones; en homocigosis, **1**','Los genes se reparten de forma independiente: se **multiplica**'],R=>{
+  for(;;){const g=[R.p(['AA','Aa','Aa','aa']),R.p(['BB','Bb','Bb','bb'])];if(g[0][0]===g[0][1]&&g[1][0]===g[1][1]&&R.b(.8))continue;const u=g.map(x=>[...new Set(x)]),L=u[0].flatMap(x=>u[1].map(y=>x+y)),t=R.b(.8)?R.p(L):R.p(['AB','Ab','aB','ab']),v=L.includes(t)?100/L.length:0;
+    return{e:`Un individuo tiene el genotipo **${g.join('')}**. Los dos genes están en cromosomas distintos.`,p:[{q:'¿Cuántos gametos distintos forma?',v:L.length,x:1},{q:`Probabilidad del gameto ${t}`,pr:1,v}],
+      s:[`De ${g[0]} sale ${u[0].join(' o ')}; de ${g[1]}, ${u[1].join(' o ')}.`,`Gametos: ${u[0].length} × ${u[1].length} = **${L.length}** (${L.join(', ')}).`,v?`${t}: ${pr(v)}.`:`${t} no puede salir: **0 %**.`]}}});
+const DI=[['AaBb','AaBb'],['AaBb','aabb'],['AaBb','aaBb'],['AaBb','Aabb'],['Aabb','aaBb'],['AaBB','aabb'],['AABb','aaBb'],['AaBb','AABb'],['AaBb','AaBB']];
+const lin=(l,a,b,D,r)=>{const o=cruz(a,b),h=100-(o[l+l]||0);return h===100?`todas ${D}s`:h?`${frac(h)} ${D}s y ${frac(100-h)} ${r}s`:`todas ${r}s`};
+add('dihib','bio',0,'Dos caracteres a la vez',[[11,'62 et 64']],['Se hace **cada carácter por separado** y se **multiplica**','AaBb × AaBb → **9 : 3 : 3 : 1**'],R=>{
+  const [g,h]=R.m(R.p(DI)),A=cruz(g.slice(0,2),h.slice(0,2)),B=cruz(g.slice(2),h.slice(2)),ra=(A.aa||0)/100,rb=(B.bb||0)/100,v=[(1-ra)*(1-rb),(1-ra)*rb,ra*(1-rb),ra*rb].map(z=>z*100),n=['Amarillas lisas','Amarillas rugosas','Verdes lisas','Verdes rugosas'];
+  return{e:`Guisantes: amarillo (A) domina sobre verde (a) y liso (B) sobre rugoso (b). Cruce **${g} × ${h}**. ¿Cómo son las semillas de los hijos?`,p:n.map((q,k)=>({q,pr:1,v:v[k]})),
+    s:[`Color, ${g.slice(0,2)} × ${h.slice(0,2)}: ${lin('a',g.slice(0,2),h.slice(0,2),'amarilla','verde')}.`,`Forma, ${g.slice(2)} × ${h.slice(2)}: ${lin('b',g.slice(2),h.slice(2),'lisa','rugosa')}.`,...n.map((q,k)=>`${q}: ${frac([1-ra,1-ra,ra,ra][k]*100)} × ${frac([1-rb,rb,1-rb,rb][k]*100)} = ${pr(v[k])}.`)]}});
+add('geno','bio',0,'Dos caracteres: probabilidad de un genotipo',[[11,'62 et 64']],['P(AaBb) = P(Aa) × P(Bb)'],R=>{
+  for(;;){const [g,h]=R.m(R.p(DI)),A=cruz(g.slice(0,2),h.slice(0,2)),B=cruz(g.slice(2),h.slice(2)),L=R.m(['AA','Aa','aa'].flatMap(x=>['BB','Bb','bb'].map(y=>[x,y]))),z=[...L.filter(([x,y])=>A[x]&&B[y]).slice(0,2),L.find(([x,y])=>!(A[x]&&B[y]))].filter(Boolean);if(z.length<2)continue;const q=R.m(z),P=([x,y])=>(A[x]||0)*(B[y]||0)/100;
+    return{e:`Cruce **${g} × ${h}**. ¿Qué probabilidad tiene cada genotipo en los hijos?`,p:q.map(k=>({q:k.join(''),pr:1,v:P(k)})),
+      s:[`${g.slice(0,2)} × ${h.slice(0,2)} → ${Object.keys(A).sort().map(k=>A[k]===100?`todos ${k}`:`${k} ${frac(A[k])}`).join(', ')}.`,`${g.slice(2)} × ${h.slice(2)} → ${Object.keys(B).sort().map(k=>B[k]===100?`todos ${k}`:`${k} ${frac(B[k])}`).join(', ')}.`,...q.map(k=>P(k)?`${k.join('')}: ${frac(A[k[0]])} × ${frac(B[k[1]])} = ${pr(P(k))}.`:`${k.join('')}: **0 %**, no sale ${A[k[0]]?k[1]:k[0]}.`)]}}});
+add('dint','bio',0,'Color intermedio y hoja dominante',[[11,'64']],['Color (intermedio): RB × RB → 1 : 2 : 1','Hoja (dominante): Aa × Aa → 3 : 1','Se **multiplican**'],R=>{
+  const [c1,c2]=R.m(R.p([['RB','RB'],['RB','RR'],['RB','BB'],['RB','RB']])),[h1,h2]=R.m(R.p([['Aa','Aa'],['Aa','aa'],['Aa','Aa']])),C={RR:0,RB:0,BB:0};for(const x of c1)for(const y of c2)C[x===y?x+x:'RB']+=25;const aa=cruz(h1,h2).aa,n=[['RR','roja'],['RB','rosa'],['BB','blanca']],z=R.m(n.filter(k=>C[k[0]]).flatMap(k=>[[k,1],[k,0]])).slice(0,3);
+  return{e:`En una planta, el color de la flor es **intermedio** (RR roja, RB rosa, BB blanca) y la hoja alargada (A) **domina** sobre la pequeña (a). Cruce **${c1}${h1} × ${c2}${h2}**.`,p:z.map(([k,l])=>({q:`Flor ${k[1]}, hoja ${l?'alargada':'pequeña'}`,pr:1,v:C[k[0]]*(l?100-aa:aa)/100})),
+    s:[`Color, ${c1} × ${c2}: ${n.filter(k=>C[k[0]]).map(k=>`${frac(C[k[0]])} ${k[1]}`).join(', ')}.`,`Hoja, ${h1} × ${h2}: ${frac(100-aa)} alargada y ${frac(aa)} pequeña.`,...z.map(([k,l])=>`${k[1][0].toUpperCase()+k[1].slice(1)} y ${l?'alargada':'pequeña'}: ${frac(C[k[0]])} × ${frac(l?100-aa:aa)} = ${pr(C[k[0]]*(l?100-aa:aa)/100)}.`)]}});
+
+/* Bio : enfermedades y árboles */
+add('ad','bio',1,'Autosómica dominante',[[12,'66']],['Enferman **AA y Aa**; aa está sano','Aa × aa → **50 %** · Aa × Aa → **75 %**','Cada nacimiento es **independiente**: el riesgo no cambia'],R=>{
+  const d=R.p(['polidactilia','osteogénesis imperfecta']),k=R.p([0,0,1,2,3]),X=[['Aa','aa',`Un hombre con ${d}, **hijo de una mujer sana**, y una mujer sana`,'Su madre es aa y le ha dado **a**: él es **Aa**. La mujer sana es **aa**.'],['Aa','Aa',`Un hombre y una mujer con ${d}, los dos **heterocigotos**,`,'Los dos son **Aa**.'],['AA','aa',`Un hombre con ${d}, **homocigoto**, y una mujer sana`,'Él es **AA** y ella, **aa**.'],['aa','aa',`Un hombre sano y una mujer sana, **hija de un hombre con ${d}**,`,'Los dos están sanos: son **aa**. Un sano no la transmite.']][k],v=100-(cruz(X[0],X[1]).aa||0);
+  return{e:`${X[2]} esperan un hijo. La enfermedad es **autosómica dominante**.`,p:[{q:'Probabilidad de que esté afectado',pr:1,v},{q:v?'Si nace afectado, riesgo del siguiente':'Riesgo del segundo hijo',pr:1,v},{q:'Probabilidad de que los dos primeros estén afectados',pr:1,v:v*v/100}],
+    s:[X[3],`${X[0]} × ${X[1]} → ${RAT[X[0]+'×'+X[1]]}: afectados ${pr(v)}.`,`El siguiente tiene el **mismo** riesgo, ${K(v)} %: cada nacimiento es independiente.`,`Los dos: ${frac(v)} × ${frac(v)} = ${pr(v*v/100)}.`]}});
+add('ar','bio',1,'Autosómica recesiva',[[12,'66']],['Enferma solo **aa**; Aa es **portador sano**','Aa × Aa → **25 %** enfermos, **50 %** portadores','Dos padres sanos con un hijo enfermo → los dos son **Aa**'],R=>{
+  const d=R.p(['albinismo','fibrosis quística','drepanocitosis']),k=R.p([0,0,1,2,3]),X=[['Aa','Aa',`Un hombre y una mujer **sanos** tienen una hija con ${d}. Esperan otro hijo.`,'La hija es aa: ha recibido **a** de cada uno. Los dos padres son **Aa**.'],['Aa','aa',`Un hombre sano, **hijo de una mujer con ${d}**, y una mujer con ${d} esperan un hijo.`,'La madre de él es aa y le ha dado **a**: está sano, así que es **Aa**. Ella es **aa**.'],['AA','Aa',`Un hombre sano **no portador** y una mujer **portadora** de ${d} esperan un hijo.`,'Él es **AA** y ella, **Aa**.'],['AA','aa',`Un hombre sano **no portador** y una mujer con ${d} esperan un hijo.`,'Él es **AA** y ella, **aa**.']][k],o=cruz(X[0],X[1]);
+  return{e:`${X[2]} La enfermedad es **autosómica recesiva**. ¿Cómo puede ser ese hijo?`,p:[{q:'Afectado',pr:1,v:o.aa||0},{q:'Portador sano',pr:1,v:o.Aa||0},{q:'Sano no portador',pr:1,v:o.AA||0}],
+    s:[X[3],`${X[0]} × ${X[1]} → **${RAT[X[0]+'×'+X[1]]}**.`,`Afectado (aa): ${pr(o.aa||0)} · portador (Aa): ${pr(o.Aa||0)} · no portador (AA): ${pr(o.AA||0)}.`]}});
+add('xr','bio',1,'Ligada al X recesiva',[[12,'67 et 68']],['El hijo varón recibe el X **de su madre**; la hija, uno de cada progenitor','Varón Xa Y: **enfermo**. Mujer XA Xa: **portadora**','Un varón enfermo la pasa a **todas sus hijas** y a **ningún hijo**'],R=>{
+  const d=R.p(['hemofilia','daltonismo']),X=R.p([['XA Xa','XA Y',`Una mujer **portadora** de ${d} y un hombre sano`,50,0,50],['XA Xa','XA Y',`Una mujer sana, **hija de un hombre con ${d}**, y un hombre sano`,50,0,50],['XA XA','Xa Y',`Una mujer sana **no portadora** y un hombre con ${d}`,0,0,100],['XA Xa','Xa Y',`Una mujer **portadora** y un hombre con ${d}`,50,50,50],['Xa Xa','XA Y',`Una mujer con ${d} y un hombre sano`,100,0,100]]),cl=X[2].includes('hija de');
+  return{e:`${X[2]} tienen hijos. La enfermedad va **ligada al X** y es **recesiva**.`,p:[{q:'De los hijos varones, afectados',pr:1,v:X[3]},{q:'De las hijas, afectadas',pr:1,v:X[4]},{q:'De las hijas, portadoras sanas',pr:1,v:X[5]}],
+    s:[(cl?'Su padre solo tiene un X, el enfermo, y se lo ha dado: ella es **portadora**. ':'')+`Cruce: ${X[0]} × ${X[1]}.`,`Los varones reciben el X de su madre (${X[0]}): afectados ${pr(X[3])}.`,`Las hijas reciben ${X[1].slice(0,2)} de su padre y un X de su madre: afectadas ${pr(X[4])}, portadoras ${pr(X[5])}.`]}});
+add('xd','bio',1,'Ligada al X dominante',[[12,'67 et 68']],['Basta **un XA** para estar enfermo','Varón enfermo → **todas** sus hijas, **ningún** hijo varón','Mujer heterocigota → la **mitad** de hijas e hijos'],R=>{
+  const d='raquitismo hipofosfatémico',X=R.p([['XA Xa','Xa Y',`Una mujer con ${d}, **hija de una mujer sana**, y un hombre sano`,50,50],['XA Xa','Xa Y',`Una mujer con ${d}, **heterocigota**, y un hombre sano`,50,50],['Xa Xa','XA Y',`Una mujer sana y un hombre con ${d}`,100,0],['XA XA','Xa Y',`Una mujer con ${d}, **homocigota**, y un hombre sano`,100,100],['XA Xa','XA Y',`Una mujer con ${d}, **heterocigota**, y un hombre también afectado`,100,50]]),t=(X[3]+X[4])/2;
+  return{e:`${X[2]} tienen hijos. La enfermedad va **ligada al X** y es **dominante**.`,p:[{q:'De las hijas, afectadas',pr:1,v:X[3]},{q:'De los hijos varones, afectados',pr:1,v:X[4]},{q:'De todos los hijos, afectados',pr:1,v:t}],
+    s:[(X[2].includes('hija de')?'Su madre sana es Xa Xa y le ha dado Xa: ella es **XA Xa**. ':'')+`Cruce: ${X[0]} × ${X[1]}.`,`Las hijas reciben ${X[1].slice(0,2)} de su padre y un X de su madre: afectadas ${pr(X[3])}.`,`Los varones reciben el X de su madre: afectados ${pr(X[4])}.`,`Nacen tantas hijas como hijos: (${K(X[3])} + ${K(X[4])}) / 2 = **${K(t)} %**.`]}});
+add('ym','bio',1,'Ligada al Y y mitocondrial',[[12,'68']],['Ligada al Y: de padre a **todos los hijos varones**, a ninguna hija','Mitocondrial: la madre la pasa a **todos** sus hijos; el padre, a **ninguno**'],R=>{
+  const y='hipertricosis auricular (**ligada al Y**)',m='una encefalopatía **mitocondrial**',X=R.p([[`Un hombre con ${y} tiene hijos con una mujer sana. Sus hijas se casan con hombres sanos.`,100,0,'Hijos varones de sus hijas, afectados',0,['El Y pasa de padre a hijo varón: **todos** los varones, **100 %**.','Las hijas no reciben el Y: **0 %**.','Los hijos de sus hijas reciben el Y de **su** padre, sano: **0 %**.']],[`Un hombre con ${y} tiene hijos con una mujer sana. Sus hijos varones se casan con mujeres sanas.`,100,0,'Hijos varones de sus hijos varones, afectados',100,['El Y pasa de padre a hijo varón: **todos** los varones, **100 %**.','Las hijas no reciben el Y: **0 %**.','Sus hijos varones pasan ese mismo Y a **todos** sus hijos varones: **100 %**.']],[`Una mujer con ${m} tiene hijos con un hombre sano. Sus hijos varones se casan con mujeres sanas.`,100,100,'Hijos de sus hijos varones, afectados',0,['Las mitocondrias vienen de la madre: **todos** los varones, **100 %**.','También a **todas** las hijas: **100 %**.','Los varones la padecen, pero **no la transmiten**: **0 %**.']],[`Una mujer con ${m} tiene hijos con un hombre sano. Sus hijas se casan con hombres sanos.`,100,100,'Hijos de sus hijas, afectados',100,['Las mitocondrias vienen de la madre: **todos** los varones, **100 %**.','También a **todas** las hijas: **100 %**.','Cada hija la pasa a **todos** sus hijos: **100 %**.']],[`Un hombre con ${m} tiene hijos con una mujer sana. Sus hijas se casan con hombres sanos.`,0,0,'Hijos de sus hijas, afectados',0,['El padre **no transmite** sus mitocondrias: **0 %** de los varones.','Tampoco a las hijas: **0 %**.','Las hijas están sanas: **0 %** en sus hijos.']]]);
+  return{e:X[0],p:[{q:'Hijos varones afectados',pr:1,v:X[1]},{q:'Hijas afectadas',pr:1,v:X[2]},{q:X[3],pr:1,v:X[4]}],s:X[5]}});
+const HER=['Autosómica dominante','Autosómica recesiva','Ligada al X dominante','Ligada al X recesiva','Ligada al Y','Mitocondrial'];
+const arbre=t=>{const u=46,h=84,x0=34,y0=22,X=i=>x0+i[1]*u+u/2,Yy=i=>y0+(i[0]-1)*h,W=x0+t.w*u,ng=Math.max(...t.i.map(i=>i[0])),H=y0+(ng-1)*h+42;let l='',s='';
+  for(const [a,b,ch] of t.f){const A=t.i[a],B=t.i[b],y=Yy(A),xm=(X(A)+X(B))/2;l+=`M${X(A)} ${y}H${X(B)}`;if(!ch.length)continue;const c=ch.map(k=>t.i[k]),yc=Yy(c[0]),yb=yc-26,xs=c.map(X);l+=`M${xm} ${y}V${yb}M${Math.min(xm,...xs)} ${yb}H${Math.max(xm,...xs)}`;xs.forEach(q=>l+=`M${q} ${yb}V${yc}`)}
+  for(const i of t.i){const x=X(i),y=Yy(i),c=i[3]?' class="af"':'';s+=i[2]?`<circle${c} cx="${x}" cy="${y}" r="13"/>`:`<rect${c} x="${x-12}" y="${y-12}" width="24" height="24"/>`;s+=`<text x="${x}" y="${y+31}">${i[4]}</text>`}
+  for(let g=1;g<=ng;g++)s+=`<text class="gen" x="10" y="${y0+(g-1)*h+5}">${['I','II','III','IV'][g-1]}</text>`;
+  return`<svg class="arb" viewBox="0 0 ${W+4} ${H}" style="max-width:${Math.round(W*1.12)}px" role="img" aria-label="Árbol genealógico"><path d="${l}"/>${s}</svg>`};
+add('arbol','bio',1,'Leer un árbol genealógico',[[12,'65 et 68']],['Padres sanos, hijo enfermo → **recesiva**','De **varón a varón** → no va ligada al X ni es mitocondrial','Varón enfermo: todas las hijas y ningún hijo → **X dominante**','Solo varones, con madres sanas → **X recesiva**','Todos los hijos varones de un enfermo → **ligada al Y**','Todos los hijos de una mujer enferma, ninguno de un varón → **mitocondrial**'],R=>{const t=R.p(ARB);
+  return{e:'Cuadrado: varón. Círculo: mujer. Relleno: enfermo. ¿Qué tipo de herencia es la más probable?',svg:arbre(t),p:[{q:'Tipo de herencia',o:HER,v:t.m}],s:[...t.x,`Conclusión: **${HER[t.m][0].toLowerCase()+HER[t.m].slice(1)}**.`]}},4);
+
+/* Bio : grupos y ADN */
+const GEN=['IA IA','IA i','IB IB','IB i','IA IB','ii'],GRU=['A','B','AB','0'];
+const gs=g=>g==='ii'?'0':g==='IA IB'?'AB':g.includes('IA')?'A':'B',al=g=>g==='ii'?['i','i']:g.split(' ');
+const une=(x,y)=>{const o=['IA','IB','i'],z=[x,y].sort((a,b)=>o.indexOf(a)-o.indexOf(b));return z[0]==='i'?'ii':z.join(' ')};
+const hijos=(g,h)=>al(g).flatMap(x=>al(h).map(y=>une(x,y)));
+const quien=(R,g,f)=>g==='ii'||g==='IA IB'?`del grupo **${gs(g)}**`:`del grupo **${gs(g)}**, ${!g.includes('i')?(f?'homocigota':'homocigoto'):R.b()?(f?'hija':'hijo')+' de una persona del grupo **0**':f?'heterocigota':'heterocigoto'},`;
+add('ab0','bio',2,'Hijos según el sistema AB0',[[13,'72']],['A: IA IA o IA i · B: IB IB o IB i · AB: IA IB · 0: ii','IA e IB son **codominantes**; i es **recesivo**'],R=>{
+  for(;;){const g=R.p(GEN),h=R.p(GEN),L=hijos(g,h),v=GRU.map(k=>L.filter(x=>gs(x)===k).length*25);if(g==='ii'&&h==='ii'||(v.includes(100)&&R.b(.7)))continue;
+    return{e:`Un hombre ${quien(R,g,0)} y una mujer ${quien(R,h,1)} tienen hijos. ¿Qué grupos pueden salir?`,p:GRU.map((k,j)=>({q:`Grupo ${k}`,pr:1,v:v[j]})),
+      s:[`Él es **${g}** y ella, **${h}**.`,`Hijos posibles: ${L.join(' · ')}.`,GRU.map((k,j)=>v[j]?`${k}: ${pr(v[j])}`:'').filter(Boolean).join(' · ')+'. '+(v.includes(0)?`Imposible: ${Y(GRU.filter((k,j)=>!v[j]))}.`:'')]}}});
+add('ab0p','bio',2,'¿Puede ser el padre?',[[13,'72']],['El hijo recibe **un alelo de cada progenitor**','Un hijo del grupo 0 (ii) necesita una **i** de cada uno','Un padre AB nunca tiene hijos del grupo 0'],R=>{
+  const gn=k=>GEN.filter(g=>gs(g)===k),ok=(m,h,p)=>gn(m).some(a=>gn(p).some(b=>hijos(b,a).some(x=>gs(x)===h)));
+  for(;;){const m=R.p(GRU),h=R.p(GRU),v=GRU.map(p=>ok(m,h,p));if(!v.includes(true)||!v.includes(false))continue;
+    const da=[...new Set(gn(m).flatMap(al))],ne=[...new Set(gn(h).flatMap(g=>{const [x,y]=al(g);return[...(da.includes(x)?[y]:[]),...(da.includes(y)?[x]:[])]}))];
+    return{e:`Una mujer del grupo **${m}** tiene un hijo del grupo **${h}**. ¿Puede ser el padre un hombre de este grupo? (Sin fenotipo Bombay.)`,p:GRU.map((k,j)=>({q:`Grupo ${k}`,o:['Sí','No'],v:v[j]?0:1})),
+      s:[`El hijo ${h} es ${gn(h).join(' o ')}. La madre ${m} puede dar ${da.join(' o ')}.`,`El padre tiene que dar **${ne.join(' o ')}**.`,`Pueden: **${Y(GRU.filter((_,j)=>v[j]))}**. No pueden: **${Y(GRU.filter((_,j)=>!v[j]))}**.`]}}});
+add('bomb','bio',2,'Locus H y fenotipo Bombay',[[13,'72']],['Con **hh** no hay antígeno H: el grupo es **0**, sea cual sea el locus I','Con HH o Hh, manda el locus I'],R=>{
+  const z=R.m([['hh',R.p(GEN.slice(0,5))],[R.p(['HH','Hh']),R.p(GEN.slice(0,5))],[R.p(['HH','Hh','hh']),R.p(GEN)]]),g=z.map(x=>x[0]==='hh'?'0':gs(x[1]));
+  return{e:'¿Qué grupo sanguíneo muestra cada persona?',tab:[['Persona','Locus H','Locus I'],z.map((x,j)=>[String(j+1),x[0],x[1]])],p:z.map((x,j)=>({q:`Persona ${j+1}`,o:GRU,v:GRU.indexOf(g[j])})),
+    s:z.map((x,j)=>x[0]==='hh'?`Persona ${j+1}: **hh**, no hay antígeno H y nada que modificar → grupo **0** (fenotipo Bombay).`:`Persona ${j+1}: ${x[0]}, hay antígeno H. ${x[1]} → grupo **${g[j]}**.`)}});
+add('trans','bio',2,'¿A quién se puede transfundir?',[[13,'71']],['El receptor no debe tener **anticuerpos contra los antígenos del donante**','0 da a todos · AB recibe de todos'],R=>{
+  const ag={A:'A',B:'B',AB:'AB','0':''},ok=(d,r)=>[...ag[d]].every(x=>ag[r].includes(x)),k=R.p(GRU),don=R.b(),v=GRU.map(z=>don?ok(k,z):ok(z,k)),ac=k==='A'?'anti-B':k==='B'?'anti-A':k==='AB'?'ningún anticuerpo':'anti-A y anti-B';
+  return{e:don?`Un **donante** es del grupo **${k}**. ¿Puede recibir su sangre una persona de este grupo?`:`Un **paciente** es del grupo **${k}**. ¿Puede recibir sangre de un donante de este grupo?`,p:GRU.map((z,j)=>({q:`Grupo ${z}`,o:['Sí','No'],v:v[j]?0:1})),
+    s:[don?`El donante ${k} tiene ${k==='0'?'**ningún** antígeno A ni B':k==='AB'?'los antígenos **A y B**':`el antígeno **${k}**`}.`:`El paciente ${k} tiene en su suero **${ac}**.`,don?(k==='0'?'Nadie tiene anticuerpos contra él: es donante universal.':`No puede ir a quien tenga ${k==='AB'?'anti-A o anti-B':'anti-'+k}.`):(k==='AB'?'Puede recibir cualquier sangre.':`No puede recibir glóbulos con ${k==='0'?'antígeno A ni B':'el antígeno '+(k==='A'?'B':'A')}.`),`Sí: **${Y(GRU.filter((_,j)=>v[j]))}**${v.includes(false)?`. No: **${Y(GRU.filter((_,j)=>!v[j]))}**`:''}.`]}});
+add('vntr','bio',2,'Paternidad con VNTR',[[13,'76']],['El hijo recibe **un alelo de cada progenitor**','Lo que no viene de la madre viene del padre'],R=>{
+  const n=()=>R.i(3,14),pa=(x,y)=>x<=y?[x,y]:[y,x],tx=z=>z.join('-');
+  if(R.b())for(;;){const p=pa(n(),n()),m=pa(n(),n());if(new Set([...p,...m]).size<3)continue;const H=p.flatMap(x=>m.map(y=>tx(pa(x,y)))),si=[...new Set(H)],no=[...new Set([tx(p),tx(m),tx(pa(p[0],p[0])),tx(pa(p[0],n())),tx(pa(m[1],n())),tx(pa(n(),n()))])].filter(z=>!si.includes(z));if(no.length<2)continue;const z=R.m([...R.m(si).slice(0,2),...R.m(no).slice(0,2)]);if(z.length<3)continue;
+    return{e:`Número de repeticiones de un VNTR. Padre: **${tx(p)}**. Madre: **${tx(m)}**. ¿Puede ser hijo suyo una persona con estos alelos?`,p:z.map(q=>({q,o:['Sí','No'],v:si.includes(q)?0:1})),
+      s:[`Del padre recibe ${[...new Set(p)].join(' o ')}; de la madre, ${[...new Set(m)].join(' o ')}.`,`Hijos posibles: **${Y(si)}**.`]}}
+  for(;;){const m=pa(n(),n()),x=n(),de=R.p(m),h=pa(x,de);if(m.includes(x)||x===de)continue;const c=[pa(x,n()),pa(n(),n()),pa(n(),n())];if(c[1].includes(x)||c[2].includes(x)||new Set(c.map(tx)).size<3)continue;const z=R.m(c),v=z.findIndex(q=>q.includes(x));
+    return{e:`Número de repeticiones de un VNTR. Madre: **${tx(m)}**. Hijo: **${tx(h)}**. ¿Cuál de estos hombres puede ser el padre?`,p:[{q:'El padre',o:z.map((q,j)=>`${'ABC'[j]}: ${tx(q)}`),v}],
+      s:[`El hijo tiene ${tx(h)}. El **${de}** viene de la madre (${tx(m)}).`,`El **${x}** tiene que venir del padre: solo lo tiene **${'ABC'[v]}** (${tx(z[v])}).`]}}});
+const AA3={F:'Phe',L:'Leu',S:'Ser',Y:'Tyr',C:'Cys',W:'Trp',P:'Pro',H:'His',Q:'Gln',R:'Arg',I:'Ile',M:'Met',T:'Thr',N:'Asn',K:'Lys',V:'Val',A:'Ala',D:'Asp',E:'Glu',G:'Gly','*':'stop'};
+const COD=c=>AA3['FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'['UCAG'.indexOf(c[0])*16+'UCAG'.indexOf(c[1])*4+'UCAG'.indexOf(c[2])]];
+add('mut','bio',2,'Tipos de mutación puntual',[[13,'74']],['**Silenciosa**: el mismo aminoácido','**Missense**: otro aminoácido','**Nonsense**: un codón de stop','**Frameshift**: se añade o se pierde una base y cambia el marco'],R=>{
+  const o=['Silenciosa','Missense','Nonsense','Frameshift'],caso=t=>{if(t===3)return[R.p(['Se **inserta** una base en medio de un codón','Se **pierde** una base en medio de un codón']),3,'cambia el **marco de lectura** de todos los codones siguientes'];
+    for(;;){const c=Array.from({length:3},()=>R.p([...'UCAG'])).join(''),a=COD(c);if(a==='stop')continue;const j=R.i(0,2),b=R.p([...'UCAG'].filter(x=>x!==c[j])),d=c.slice(0,j)+b+c.slice(j+1),e=COD(d),k=e==='stop'?2:e===a?0:1;if(k!==t)continue;return[`${c} (${a}) → ${d} (${e==='stop'?'stop':e})`,t,['sigue siendo '+a+': la proteína es **la misma**',`${a} pasa a ser ${e}: **otro aminoácido**`,'aparece un **stop** antes de tiempo: proteína **incompleta**'][t]]}};
+  const z=R.m([0,1,2,3]).map(caso);
+  return{e:'¿Qué tipo de mutación es cada una? (Codones del ARNm.)',p:z.map(x=>({q:x[0],o,v:x[1],l:1})),s:z.map(x=>`${x[0]}: ${x[2]} → **${o[x[1]].toLowerCase()}**.`)}});
+/* GÉNÉRATEURS : FIN */
+
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* gras, et rien de coupé en fin de ligne : 50 %, II-7, XA Xa */
+const md=s=>esc(s).replace(/ (?=[%‰])/g,'\u00a0').replace(/p (&lt;|≥) 0,05/g,'p\u00a0$1\u00a00,05').replace(/\b(XA|Xa|IA|IB) (?=(?:XA|Xa|IA|IB|Y|i)\b)/g,'$1\u00a0').replace(/\b(?:[IV]+|\d+)-\d+/g,'<span class="nb">$&</span>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const TT=Object.fromEntries(T.map(t=>[t.id,t]));
+const MAT={epi:['Epi : calculs','Examen lundi 11 janvier, 08:30','Fiches Epi'],bio:['Bio : génétique','Examen mercredi 13 janvier, 13:30','Fiches Bio']};
+const fiche=t=>`« ${MAT[t.m][2]} », ${t.pg.map(([c,p])=>`page${/ /.test(p)?'s':''} ${p} (cours ${c})`).join(' et ')}`;
+
+/* ——— ce qu'il a fait : prog[type] = [réussites de suite, faits, justes, quand] ——— */
+const S={v:'home',m:'epi',x:null,prog:ls.get('calc-prog',{})};
+let E=null,db=null,pend={},tmr=0,exists=null,busy=false;
+const valide=(id,v)=>TT[id]&&Array.isArray(v)&&v.length===4&&v.every(n=>Number.isFinite(n)&&n>=0);
+for(const id in S.prog)if(!valide(id,S.prog[id]))delete S.prog[id];
+const acq=t=>(S.prog[t.id]?.[0]||0)>=t.k;
+function later(ms){clearTimeout(tmr);tmr=setTimeout(flush,ms)}
+async function flush(){
+  if(!db||busy||!Object.keys(pend).length)return;
+  const p=pend;pend={};busy=true;
+  try{const ref=db.doc('progreso/calc');if(exists===null)exists=(await ref.get()).exists;
+    if(exists)await ref.update({q:p,t:Date.now()});else{await ref.set({q:{...S.prog},t:Date.now()});exists=true}
+  }catch(e){pend={...p,...pend};exists=null;setTimeout(()=>later(0),5000)}
+  busy=false;if(Object.keys(pend).length)later(700);
+}
+async function loadProg(){
+  try{const s=await db.doc('progreso/calc').get();exists=s.exists;const q=s.exists?(s.data().q||{}):{};
+    for(const id in q){const v=q[id];if(valide(id,v)&&(!S.prog[id]||v[3]>S.prog[id][3]))S.prog[id]=v.slice()}
+    for(const id in S.prog)if(!q[id]||S.prog[id][3]>q[id][3])pend[id]=S.prog[id];
+    ls.set('calc-prog',S.prog);if(Object.keys(pend).length)later(700);if(S.v==='home')home();
+  }catch(e){}
+}
+
+/* ——— accueil ——— */
+const vieux=(a,b)=>(S.prog[a.id]?.[3]||0)-(S.prog[b.id]?.[3]||0);
+const suivant=(m,sauf)=>{const L=T.filter(t=>t.m===m&&t.id!==sauf),r=L.filter(t=>!acq(t));return(r.length?r:L).sort(vieux)[0]};
+const etat=t=>{const p=S.prog[t.id];return!p?['','À faire']:acq(t)?['a','Acquis']:p[0]?['',`${p[0]} sur ${t.k}`]:['r','À refaire']};
+function vue(v,f){S.v=v;document.body.classList.toggle('focus',v!=='home')}
+function home(){
+  vue('home');S.x=null;E=null;ls.set('calc-cours',null);
+  const m=S.m,L=T.filter(t=>t.m===m),n=L.filter(acq).length,deb=L.every(t=>!S.prog[t.id]);
+  const tot=L.reduce((s,t)=>s+t.k,0),fait=L.reduce((s,t)=>s+Math.min(t.k,S.prog[t.id]?.[0]||0),0);
+  app.innerHTML=`<div class="tabs">${Object.keys(MAT).map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===m}"><b>${MAT[k][0]}</b><span>${MAT[k][1]}</span></button>`).join('')}</div>
+  <div class="acc"><section class="aa">
+   <div class="cap"><span class="big">${n}</span><p>${n>1?'types acquis':'type acquis'} sur ${L.length}</p></div>
+   <div class="pro"><i style="width:${fait/tot*100}%"></i></div>
+   <p class="note" style="margin-top:8px">${fait} réussite${fait>1?'s':''} sur les ${tot} qu'il faut</p>
+   <button type="button" class="btn main big1" data-a="suite">${deb?'Commencer':'Continuer'}<small lang="es">${esc(suivant(m).n)}</small></button>
+   ${n===L.length?'<p class="note" style="margin-top:10px">Tout est acquis. « Continuer » repart du plus ancien : un raté le remet à refaire.</p>':''}
+   <div class="bloc"><h2>À la lecture</h2><p>Toutes les formules, avec un exemple corrigé de chaque type.</p><div class="row2" style="margin-top:12px"><button type="button" class="btn" data-a="lire">Formules et exemples</button></div></div>
+  </section><section class="al">${GR[m].map((g,j)=>`<div class="gr"><h3 lang="es">${g}</h3><div class="ty">${L.filter(t=>t.g===j).map(t=>{const[c,s]=etat(t);return`<button type="button" data-t="${t.id}"><b lang="es">${esc(t.n)}</b><span>${fiche(t)}</span><span class="st ${c}">${s}</span></button>`}).join('')}</div></div>`).join('')}
+  </section><section class="ab">
+   <h2>Comment faire</h2><ol class="pas">
+   <li><span>Lis l'énoncé et fais tout le calcul <b>sur une feuille</b>, formule comprise.</span></li>
+   <li><span>${m==='epi'?'Tape ton résultat. Arrondis à la fin seulement.':'Tape ton résultat en %. Sur ordinateur, <b>3/4</b> marche aussi.'}</span></li>
+   <li><span>Raté ? Lis les étapes, puis refais-le tout de suite <b>${m==='epi'?"avec d'autres chiffres":'avec un autre cas'}</b>.</span></li>
+   <li><span>Un type est <b>acquis</b> après 2 réussites de suite sans ouvrir la formule${m==='bio'?' (4 pour les arbres)':''}.</span></li></ol>
+   <p class="note" style="margin-top:22px">Les chiffres et les cas sont inventés. Les formules sont celles de tes fiches.</p>
+  </section></div>`;
+}
+
+/* ——— un exercice : S.x = {id, s: graine, r: réponses, ok: corrigé, aide: formule ouverte, t} ——— */
+const enonce=e=>e.e+JSON.stringify([e.tab,e.p.map(q=>[q.q,q.o])])+(e.svg||'');
+const court=s=>{let h=5381;for(let i=0;i<s.length;i++)h=h*33+s.charCodeAt(i)|0;return h};
+function neuf(id){
+  const vus=ls.get('calc-vus',{}),d=Array.isArray(vus[id])?vus[id]:[];let s=0,h=0;
+  for(let k=0;k<40;k++){s=Math.floor(Math.random()*4294967296);h=court(enonce(TT[id].gen(RND(s))));if(!d.includes(h))break}
+  vus[id]=[h,...d].slice(0,4);ls.set('calc-vus',vus);
+  S.x={id,s,r:[],ok:0,aide:0,t:Date.now()};S.m=TT[id].m;ls.set('calc-m',S.m);garde();paint();scrollTo(0,0);
+}
+const garde=()=>ls.set('calc-cours',S.x);
+const tableau=t=>`<div class="tw"><table lang="es"><thead><tr>${t[0].map(c=>`<th scope="col">${md(c)}</th>`).join('')}</tr></thead><tbody>${t[1].map(r=>`<tr>${r.map((c,j)=>j?`<td>${md(c)}</td>`:`<th scope="row">${md(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const corps=e=>`<p class="enu" lang="es">${md(e.e)}</p>${e.tab?tableau(e.tab):''}${e.svg?`<div class="fig">${e.svg}</div>`:''}`;
+const juste=q=>q.o?q.o[q.v]:q.pr?`${K(q.v)} %${/\//.test(frac(q.v))?` (${frac(q.v)})`:''}`:F(q.v,q.d||0)+(q.u?' '+q.u:'');
+
+/* ce qu'il a tapé → les valeurs possibles (virgule ou point, séparateur de milliers, fraction) */
+function lit(s,q){
+  const pc=/%/.test(s),z=String(s).replace(/[−–—]/g,'-').replace(/[^\d.,/+-]/g,'');if(!/\d/.test(z))return[];
+  const n=w=>{const p=(w.match(/\./g)||[]).length,c=(w.match(/,/g)||[]).length,o=[];
+    if(p&&c)o.push(w.lastIndexOf(',')>w.lastIndexOf('.')?+w.replace(/\./g,'').replace(',','.'):+w.replace(/,/g,''));
+    else if(p+c===1){o.push(+w.replace(',','.'));if(/[.,]\d{3}$/.test(w))o.push(+w.replace(/[.,]/,''))}
+    else o.push(+w.replace(/[.,]/g,''));return o.filter(Number.isFinite)};
+  const fr=z.split('/');let o;
+  if(fr.length===2){const a=n(fr[0])[0],b=n(fr[1])[0];o=b?[a/b]:[]}else o=n(z);
+  if(q.pr&&!pc)o=o.concat(o.filter(v=>v>0&&v<=1).map(v=>v*100));
+  return o;
+}
+const tol=q=>q.x?1e-6:q.t??(q.pr?.6:Math.max(1.01*10**-(q.d||0),Math.abs(q.v)*(q.r||.003)));
+const bon=(q,r)=>q.o?+r===q.v&&r!==''&&r!=null:lit(r??'',q).some(v=>Math.abs(v-q.v)<=tol(q));
+const vide=(q,r)=>r==null||String(r).trim()==='';
+function indice(q,r){
+  if(q.o||vide(q,r)||!q.v)return'';const L=lit(r,q);
+  if(L.some(v=>Math.abs(-v-q.v)<=tol(q)))return' Le calcul est bon, le signe est faux.';
+  if(L.some(v=>[-4,-3,-2,-1,1,2,3,4].some(k=>v&&Math.abs(v*10**k-q.v)<=tol(q))))return' Le calcul est bon, l\'unité est fausse.';
+  return'';
+}
+function question(q,i){
+  const x=S.x,r=x.r[i],ok=x.ok&&bon(q,r);
+  const faux=vide(q,r)?'Pas rempli. La réponse :':'Faux. La réponse :',rep=!x.ok?'':q.o?(ok?'':`<p class="rep" lang="fr">${faux} <span lang="es">${esc(juste(q))}</span></p>`):`<p class="rep" lang="fr">${ok?'Juste :':faux} ${esc(juste(q))}.<small>${indice(q,r)}</small></p>`;
+  if(q.o)return`<fieldset class="qu${ok?' juste':''}"><legend>${md(q.q)}</legend><div class="ops">${q.o.map((o,j)=>`<label class="op${x.ok&&j===q.v?' vrai':''}"><input type="radio" name="r${i}" value="${j}"${String(r)===String(j)?' checked':''}${x.ok?' disabled':''}><span>${esc(o)}</span></label>`).join('')}</div>${rep}</fieldset>`;
+  return`<div class="qu${ok?' juste':''}"><label class="l" for="r${i}">${md(q.q)}</label><div class="ch"><input id="r${i}" name="r${i}" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<E.p.length-1?'next':'done'}" value="${esc(r??'')}" placeholder="${q.x||q.pr?'0':F(0,q.d||0)}"${x.ok?' readonly':''}>${q.n&&!x.ok?`<button type="button" class="btn quiet" data-s="${i}" aria-label="Changer le signe">±</button>`:''}<span>${esc(q.pr?'%':q.u||'')}</span></div>${rep}</div>`;
+}
+const autre=t=>t.id==='arbol'?'Un autre arbre':t.m==='bio'?'Refaire avec un autre cas':"Refaire avec d'autres chiffres";
+const formule=t=>`<ul class="fo" lang="es">${t.fo.map(f=>`<li>${md(f)}</li>`).join('')}</ul><p class="note">${fiche(t)}</p>`;
+function paint(){
+  const x=S.x,t=TT[x.id];E=t.gen(RND(x.s));vue('ex');
+  app.innerHTML=`<div class="feuille"><div class="barre"><b lang="es">${esc(t.n)}</b><button type="button" class="btn sm quiet" data-a="home">Fermer</button></div>
+  <form id="f" novalidate class="${x.ok?'fait':''}">${corps(E)}<div class="qs" id="qs" lang="es">${E.p.map(question).join('')}</div>
+  <p class="manque" id="mq" role="status" hidden></p>
+  ${x.ok?'':`<div class="row2"><button type="submit" class="btn main">Corriger</button><button type="button" class="btn quiet" data-a="aide" aria-expanded="${!!x.aide}">${x.aide?'Formule ouverte':'Voir la formule'}</button></div>`}</form>
+  ${x.aide&&!x.ok?`<div class="boite" id="fo">${formule(t)}<p class="note">Avec la formule ouverte, cet exercice ne compte pas pour « acquis ».</p></div>`:''}
+  ${x.ok?bilan(t):''}</div>`;
+}
+function bilan(t){
+  const x=S.x,n=E.p.length,j=E.p.filter((q,i)=>bon(q,x.r[i])).length,tout=j===n,s=S.prog[t.id]?.[0]||0,a=s>=t.k,meme=!tout||x.aide||(t.k>2&&!a);
+  const msg=!tout?'Lis les étapes, puis refais-en un tout de suite.':x.aide?'Refais-le sans ouvrir la formule : là, il comptera.':a?'Ce type est acquis.':t.k-s===1?'Encore une réussite et ce type est acquis.':`Encore ${t.k-s} réussites de suite et ce type est acquis.`;
+  const b1=`<button type="button" class="btn ${meme?'main':''}" data-a="encore">${tout&&t.id!=='arbol'?'Encore un du même type':autre(t)}</button>`,b2=`<button type="button" class="btn ${meme?'':'main'}" data-a="suite">Type suivant</button>`;
+  return`<section class="bil" id="bil"><h2 role="status">${tout?'Tout est juste':`${j} sur ${n}`}</h2><p>${msg}</p><div class="row2">${meme?b1+b2:b2+b1}</div>
+  <h3>Les étapes</h3><ol class="pasos" lang="es">${E.s.map(p=>`<li><span>${md(p)}</span></li>`).join('')}</ol>
+  <div class="boite">${formule(t)}</div></section>`;
+}
+let force=false;
+function corrige(){
+  const x=S.x;if(!x||x.ok)return;const v=E.p.findIndex((q,i)=>vide(q,x.r[i]));
+  if(v>=0&&!force){force=true;const m=document.getElementById('mq');m.hidden=false;m.textContent='Il manque une réponse. Si tu ne sais pas, touche encore « Corriger ».';(document.getElementById('r'+v)||app.querySelector(`[name=r${v}]`))?.focus();return}
+  const tout=E.p.every((q,i)=>bon(q,x.r[i])),p=S.prog[x.id]||[0,0,0,0];
+  S.prog[x.id]=[tout?p[0]+(x.aide?0:1):0,p[1]+1,p[2]+(tout?1:0),Date.now()];
+  pend[x.id]=S.prog[x.id];ls.set('calc-prog',S.prog);later(700);
+  x.ok=1;garde();paint();const q=app.querySelector('.qu:not(.juste)');
+  if(tout)document.getElementById('bil').scrollIntoView({block:'nearest'});else q?.scrollIntoView({block:'start'});
+  app.querySelector('#bil .btn.main')?.focus({preventScroll:true});
+}
+
+/* ——— à la lecture : formules et un exemple de chaque type ——— */
+function lire(){
+  vue('lire');const m=S.m;S.x=null;ls.set('calc-cours',null);
+  app.innerHTML=`<div class="feuille"><div class="barre"><b>Formules et exemples</b><button type="button" class="btn sm quiet" data-a="home">Fermer</button></div>
+  <div class="row2"><button type="button" class="btn quiet" data-a="tous">Ouvrir tous les exemples</button></div>
+  ${GR[m].map((g,j)=>`<h2 lang="es" style="margin-top:34px">${g}</h2>${T.filter(t=>t.m===m&&t.g===j).map(t=>{const L=[].concat(EXEMPLE[t.id]||7);return`<section class="lit"><h3 lang="es">${esc(t.n)}</h3><p class="note">${fiche(t)}</p><ul class="fo" lang="es">${t.fo.map(f=>`<li>${md(f)}</li>`).join('')}</ul>
+   ${L.map((s,k)=>{const e=t.gen(RND(s));return`<details><summary>${L.length>1?'Exemple corrigé '+(k+1):'Un exemple corrigé'}</summary>${corps(e)}<ul class="rq" lang="es">${e.p.map(q=>`<li>${md(q.q)}${/[?…]$/.test(q.q)?'':':'} <b>${md(juste(q))}</b></li>`).join('')}</ul><ol class="pasos" lang="es">${e.s.map(p=>`<li><span>${md(p)}</span></li>`).join('')}</ol></details>`}).join('')}</section>`}).join('')}`).join('')}</div>`;
+  scrollTo(0,0);
+}
+/* graines choisies : le cas le plus typique de chaque type, et un arbre de chaque hérédité */
+const EXEMPLE={rr:19,or:8,dis:1,inv:6,ic:8,media:35,ia:4,di:7,trab:1,preva:4,frec:1,mortal:1,infantil:1,letal:1,tmp:1,apvp:1,swa:7,crec:7,natal:1,migra:2,masc:1,dep:1,ie:1,vejez:7,friz:2,burg:2,sund:2,mono:15,retro:4,inter:7,gam:2,dihib:7,geno:7,dint:4,ad:1,ar:1,xr:1,xd:12,ym:6,arbol:[7,9,14,1,2,4],ab0:22,ab0p:6,bomb:3,trans:8,vntr:1,mut:1};
+
+const go={home:()=>{home();scrollTo(0,0)},suite:()=>neuf(suivant(S.x?TT[S.x.id].m:S.m,S.x?.id).id),encore:()=>neuf(S.x.id),lire,
+  aide(){const x=S.x;if(x.aide){document.getElementById('fo')?.scrollIntoView({block:'nearest'});return}x.aide=1;garde();const y=scrollY;paint();scrollTo(0,y);document.getElementById('fo').scrollIntoView({block:'nearest'})},
+  tous(b){const D=[...app.querySelectorAll('details')],o=D.some(d=>!d.open);D.forEach(d=>d.open=o);b.textContent=o?'Fermer tous les exemples':'Ouvrir tous les exemples'}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.m){S.m=d.m;ls.set('calc-m',d.m);home();app.querySelector(`[data-m="${d.m}"]`)?.focus({preventScroll:true});return}
+  if(d.t){neuf(d.t);return}
+  if(d.s){const i=document.getElementById('r'+d.s);i.value=/^\s*[-−]/.test(i.value)?i.value.replace(/^\s*[-−]\s*/,''):'−'+i.value;S.x.r[d.s]=i.value;garde();i.focus();return}
+  if(d.a&&go[d.a]){force=false;go[d.a](b)}
+});
+app.addEventListener('input',e=>{const n=e.target.name;if(!S.x||S.x.ok||!/^r\d+$/.test(n||''))return;S.x.r[+n.slice(1)]=e.target.value;garde();force=false;document.getElementById('mq').hidden=true});
+app.addEventListener('submit',e=>{e.preventDefault();corrige()});
+app.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type!=='text')return;const L=[...app.querySelectorAll('#qs input[type=text]')],s=L[L.indexOf(e.target)+1];if(s&&!s.value){e.preventDefault();s.focus()}});
+
+const sain=x=>x&&TT[x.id]&&Number.isInteger(x.s)&&x.s>=0&&Array.isArray(x.r)&&typeof x.t==='number'&&Date.now()-x.t<1728e5;
+function start(d){
+  const h=location.hash.slice(1),m=ls.get('calc-m',null);
+  S.m=MAT[h]?h:MAT[d?.m]?d.m:MAT[m]?m:Date.now()<Date.parse('2027-01-11T08:30:00+01:00')?'epi':'bio';
+  const x=sain(d?.x)?d.x:ls.get('calc-cours',null);
+  if(sain(x)&&(!MAT[h]||TT[x.id].m===h)){S.x=x;S.m=TT[x.id].m;paint()}else home();
+}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(MAT[h]&&S.v==='home'){S.m=h;home()}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({x:S.x,m:S.m}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+window.claude?.use?.('db')?.then(d=>{if(d){db=d;loadProg()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
