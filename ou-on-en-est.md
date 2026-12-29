@@ -1,5 +1,18 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 20:00 — le 8 est fait ; tous les anciens cours revus d'ici mercredi soir
+> **Où on en est** : 13 cours d'Anat vus sur 23 (1.1 → 6.3, et le 8). Examen blanc du 8 : 54 sur 60, 8,7/10. Restent le 9.1, le 9.2, le 10.1 et le 10.2 ce soir (de
+>   19:45 à 00:40), puis mercredi 30 le 11, le 12.1, le 12.2, le 13.1, le 13.2 et le 7 (de 08:40 à 18:20).
+> **Sa demande (19:35)** : d'ici mercredi soir, avoir revu tous les cours, les tableaux, les QCM, les láminas et les images, et fini l'Anat.
+> **Ce qui rentre** : ses vraies vitesses, lues sur sa page QCM (16 s par question, 3 min pour une série de 10), libèrent la fin de chaque bloc du mercredi pour un
+>   ancien cours : ses tableaux, 2 min chacun, à voix haute, puis « Mes erreurs ». Le 1.1 et le 1.2 ce soir à 00:40 ; le 3.2, le 4, le 5, le 6.2, le 2.3 et le 2.2
+>   mercredi, dans les blocs ; le 3.1, le 2.1 et le 6.1 mercredi de 20:20 à 21:30. En tout, 58 tableaux et 157 erreurs. En retard, c'est l'ancien cours qui saute,
+>   jamais le nouveau. L'Anki du mercredi soir saute aussi ; il reprend jeudi à 05:45.
+> **Ce qui ne rentre pas** : les 242 questions jamais vues de 1.1 → 6.2, qui restent dans les blocs « Revoir » du jeudi 31 au mercredi 6 ; les 92 láminas et les 127
+>   photos, qui passent toutes une fois dans les trois blocs d'images : squelette et photos du muscle lundi 4, système nerveux et photos du 3.2 et du 11 mardi 5,
+>   muscles et le reste des photos mercredi 6.
+> **Agenda et programme** : 31 événements changés, relus avec le programme : aucun écart. La page du programme est au même plan.
+
 > ### Mardi 29 décembre, 17:35 — les onze derniers cours d'Anat au chrono, l'Epi dès jeudi
 > **Où on en est** : 12 cours d'Anat vus sur 23 (1.1 → 6.3). Les onze derniers sont placés, un par bloc : mardi soir le 8, le 9.1, le 9.2, le 10.1 et le 10.2 (de 18:00
 >   à 00:50), mercredi 30 le 11, le 12.1, le 12.2, le 13.1, le 13.2 et le 7 (de 08:40 à 18:20).
