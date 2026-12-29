@@ -1,5 +1,14 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 09:45 — ce que vaut chaque cours d'Anat dans le simulacro du prof
+> **Compté question par question** (30 questions de test, 4 planches, 8 photos, 4 questions écrites ; le total fait bien 10) : les douze cours prévus de
+>   lundi soir à mercredi (6.3, 7 et 8 → 13.2) valent 6,3 points sur 10 : 19 des 30 questions de test, 1,9 des 2,5 points de physiologie, 0,6 sur 1 en
+>   planches et 0,6 sur 1,5 en photos.
+> **Par cours, en points** : 6.3 1,2 · 3.1 0,9 · 13.2 0,9 · 2.1 0,7 · 12.1 0,65 · 2.2 0,6 · 6.1 0,6 · 10.1 0,5 · 7, 8, 9.1, 9.2 et 10.2 0,5 chacun · 12.2 0,4 ·
+>   1.2 et 3.2 0,3 · 1.1, 2.3, 11 et 13.1 0,2 · 4, 5 et 6.2 0.
+> **À quoi ça sert** : c'est une indication (le prof écrit que ces questions ne reviendront pas), pas une raison de sauter un cours. En cas de retard, la
+>   révision du 9.1 puis celle du 6.2 passent au lundi 4 et au mardi 5 au soir ; celles du 6.3 et du 6.1 restent à leur place.
+
 > ### Mardi 29 décembre, 09:40 — quatorze points des cours d'Epi, de Bio et d'Antro signalés, les 74 fiches relues
 > **Relecture** : les fiches des cinq matières lues en entier (Anat 23, Epi 20, Bio 13, Doc 8, Antro 10), chaque calcul d'Epi et chaque croisement de Bio
 >   refait : tous justes. En Doc, rien de faux qui n'ait déjà sa note.
