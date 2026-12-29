@@ -1,5 +1,13 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 07:10 — les QCM de Doc et d'Antro sont finis : chaque cours d'examen a ses questions
+> **QCM de Doc** : les 8 cours, 596 questions (`qcm/documentacion.json`). **QCM d'Antro** : les 10 cours, 818 questions (`qcm/antropologia.json`).
+>   Toutes tirées de ses cartes, une seule bonne réponse, relues contre les cartes. Avec l'Anat (1 700), l'Epi (1 599) et la Bio (1 016) : 5 729 questions.
+> **Page QCM** : les deux matières y sont ; série de 10, examen blanc et « Mes erreurs » marchent comme pour les autres.
+> **Agenda du 13 au 19 janvier** : chaque fin de cours de Doc et d'Antro donne 10 QCM du tema ; les examens blancs et « tes erreurs » de ces deux
+>   matières se font sur la page QCM (26 textes, aucune heure changée). « Programme des examens » dit la même chose.
+> **Reste** : savoir quels cours de la nuit sont vus (6.3, 8, 9.1, 9.2) et recaler l'Anat s'il en manque un.
+
 > ### Mardi 29 décembre, 06:15 — toutes les matières ont leurs fiches, les premiers QCM de Doc sont en ligne
 > **Fiches d'Antro** : les 10 cours, dans `fiches/revision/antropologia/`, en un seul PDF de 59 pages (`outils/fiches/toutes.py`). Avec la Doc (50 pages),
 >   l'Anat, l'Epi et la Bio, chaque cours d'examen a maintenant sa fiche.
