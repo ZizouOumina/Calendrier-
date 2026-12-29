@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Questions de physio</title>
+<meta name="claude:search" content="Entraînement personnel aux questions écrites de physiologie : 8 examens de 4 questions en espagnol, 2,5 points et 25 minutes chacun, avec des schémas à légender et des tableaux à compléter. On répond à la main sur une feuille, puis la page montre les réponses attendues ; on coche ce qu'on avait écrit et la note se calcule. Un choix par cours et la liste de ce qui manquait. Fond clair ou sombre, bandeau vert menthe. Autres noms : preguntas breves de fisiología, questions ouvertes, examen blanc écrit.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1112);--ink:light-dark(#111619,#e8f1ef);--mute:light-dark(#56616a,#9fb3b0);
+--line:light-dark(#dfe6e8,#223231);--card:light-dark(#f4f8f7,#111b1c);--mint:light-dark(#bdf2d8,#16392f);
+--deep:light-dark(#0a5c52,#7be3c4);--on:light-dark(#ffffff,#06201b);
+--ok:light-dark(#0f7442,#63d99c);--okbg:light-dark(#e0f6ea,#113323);
+--ko:light-dark(#b0261d,#ff8f84);
+--nerf:light-dark(#f7e3b4,#4a3b17);--mus:light-dark(#f2c9c4,#4b2523);--ves:light-dark(#0a5c52,#7be3c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+header{background:var(--mint);overflow:hidden;padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4vw,40px))!important}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px}
+header svg{flex:none;width:clamp(180px,30vw,360px);height:auto;margin-block:-6px}
+@media(max-width:680px){header svg{display:none}}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700}
+h3{font-size:19px;font-weight:700;line-height:1.3}
+p{margin:0}ol,ul{margin:0;padding:0;list-style:none}
+.sub{margin-top:10px;opacity:.88;max-width:52ch}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:12px;min-height:44px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.exs{display:grid;gap:0;margin-top:14px}
+.exs button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:12px 2px}
+.exs button:hover b{color:var(--deep)}
+.exs b{font:700 18px/1.25 "Space Grotesk",Inter,sans-serif}
+.exs span{font-size:14px;color:var(--mute);grid-column:1}
+.exs .st{grid-column:2;grid-row:1/3;font-size:15px;font-weight:600;color:var(--mute);text-align:right;white-space:nowrap}
+.exs .st.f{font:700 20px/1.1 "Space Grotesk",Inter,sans-serif;color:var(--deep)}
+.exs .st small{display:block;font:400 13px/1.3 Inter,sans-serif;color:var(--mute)}
+.pas{counter-reset:p;margin-top:14px;display:grid;gap:12px}
+.pas li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+.pas li::before{content:counter(p);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);font:700 16px "Space Grotesk",Inter,sans-serif}
+.note{font-size:14px;color:var(--mute)}
+.btn{border:2px solid var(--ink);background:transparent;padding:8px 18px;font-weight:600}
+.btn.main{background:var(--deep);border-color:var(--deep);color:var(--on)}
+.btn.quiet{border-color:var(--line)}
+.btn.sm{padding:4px 12px;font-size:14px}
+.btn.big1{display:block;width:100%;font:700 19px/1.2 "Space Grotesk",Inter,sans-serif;padding:14px 18px;margin-top:18px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+select{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:6px 12px;width:100%;margin-top:10px;font-size:16px}
+.bloc{margin-top:32px}
+.barre{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.barre b{font:700 18px/1.2 "Space Grotesk",Inter,sans-serif}
+.barre .h{font:700 20px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--deep);white-space:nowrap}
+.barre .h.fin{color:var(--ko)}
+.focus header{display:none}.focus main{padding-top:0}
+.feuille{max-width:820px;margin:0 auto}
+.q{padding:26px 0 30px;border-bottom:1px solid var(--line)}
+.q>h3 .pts,.sq .pts{font:500 14px/1.4 Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.fig{margin:16px 0 4px;background:var(--card);border-radius:14px;padding:10px;display:grid;place-items:center}
+.fig svg{width:min(100%,440px);height:auto;display:block}
+svg text{font:600 14px Inter,system-ui,sans-serif;fill:var(--ink)}
+svg .t{font:700 18px "Space Grotesk",Inter,sans-serif}
+svg .n circle{fill:var(--deep)}svg .n text{fill:var(--on);font:700 14px "Space Grotesk",Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+svg .l{stroke:var(--ink);stroke-width:1.5;fill:none}
+.sb{margin-top:20px}
+.sq{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.sq p{flex:1}.sq p>b:first-child{font-family:"Space Grotesk",Inter,sans-serif}
+.cr{display:grid;gap:6px;margin-top:10px}
+.c{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);padding:9px 12px;line-height:1.45;font-weight:400}
+.c::before{content:"";width:24px;height:24px;border-radius:7px;border:2px solid var(--mute);display:block}
+.c[aria-checked=true]{background:var(--okbg);border-color:var(--ok)}
+.c[aria-checked=true]::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.c b{font-weight:700}
+.tw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--card);font-weight:700}tbody th{font-weight:600;width:26%}
+td.v{height:54px}
+td .c{height:100%;border:0;border-radius:8px;padding:6px 8px;gap:8px;grid-template-columns:22px minmax(0,1fr)}
+td .c::before{width:20px;height:20px;border-radius:6px}
+td.r{padding:4px}
+@media(max-width:640px){
+ table.v{font-size:13px;table-layout:fixed}table.v th,table.v td{padding:6px;overflow-wrap:break-word;hyphens:auto}table.v thead th:first-child{width:28%}table.v.d thead th:first-child{width:42%}
+ table.k thead{display:none}table.k,table.k tbody,table.k tr,table.k th,table.k td{display:block;width:auto;border:0;padding:0}
+ table.k tr{border-top:1px solid var(--line);padding:10px 0}table.k tr:first-child{border-top:0;padding-top:0}
+ table.k tbody th{font-weight:700;margin-bottom:6px}
+ table.k td{margin-top:6px}table.k td .c{border:2px solid var(--line);border-radius:12px;padding:8px 12px;grid-template-columns:26px minmax(0,1fr);gap:12px}
+ table.k td .c[aria-checked=true]{border-color:var(--ok)}
+ table.k td .c span::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
+}
+.score{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin-top:8px}
+.big{font-size:clamp(50px,9vw,80px);font-weight:700;color:var(--deep)}
+.perd{margin-top:14px;display:grid;gap:0;max-width:640px}
+.perd li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.perd li>span:last-child{flex:none;white-space:nowrap;font-weight:600;color:var(--ko)}
+.man{padding:18px 0;border-bottom:1px solid var(--line)}
+.man .cours{font-size:14px;color:var(--mute)}
+.man ul{margin-top:6px;display:grid;gap:4px}
+.man li{padding-left:18px;position:relative}.man li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ko)}
+@media print{.barre,.row2,header{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Questions de physio</h1>
+      <p class="sub">À l'examen, elles valent 2,5 points sur 10. Ici, 8 examens de 4 questions au même format : tu écris à la main, puis tu te corriges point par point.</p>
+    </div>
+    <svg viewBox="0 0 360 150" aria-hidden="true"><path d="M0 112H92Q108 111 118 96C130 60 134 12 148 12S166 70 184 118C194 136 214 134 230 122Q246 112 266 112H360" fill="none" stroke="var(--deep)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 96H360" stroke="var(--deep)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".55"/></svg>
+  </div>
+</header>
+<main class="band"><div class="wrap" id="app"></div></main>
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const nu=v=>{const r=Math.round(v*100)/100;return r.toFixed(2).replace(/0$/,'').replace(/\.0?$/,'').replace('.',',')};
+const n2=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',');
+const pts=v=>nu(v)+(v===1?' punto':' puntos');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PT=.05,DUREE=25;
+
+/* cours : [titre, page dans « Fiches Anat »] */
+const TEMA={'1.1':['Homeostasis I',2],'1.2':['Homeostasis II',6],'2.1':['Fisiología de la sangre',9],'2.2':['Hemostasia y coagulación',15],'2.3':['Grupos sanguíneos',18],'4':['Piel',31],'6.3':['Tejido óseo y cartilaginoso',47],'8':['Tejido muscular',66],'9.1':['Músculo esquelético',70],'9.2':['Músculo cardíaco y liso',75],'10.2':['Sistema nervioso II',85],'11':['Tejido nervioso',88],'12.1':['Potencial de acción',93],'12.2':['Transmisión sináptica',97],'13.1':['Sistema somatosensorial',101],'13.2':['Sistema nervioso autónomo',107]};
+
+/* ——— les schémas ——— */
+const num=(n,x,y,x2,y2)=>`${x2!==undefined?`<path class="l" d="M${x} ${y}L${x2} ${y2}"/>`:''}<g class="n"><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y}">${n}</text></g>`;
+const svg=(w,h,t,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t)}">${b}</svg>`;
+const tubo=(x,l,p)=>{const y0=16,H=150,r=H*p/100,t=y0+H-r;return`<clipPath id="tb${l}"><path d="M${x} ${y0}h46v${H-23}a23 23 0 0 1-46 0z"/></clipPath><g clip-path="url(#tb${l})"><rect x="${x}" y="${y0+12}" width="46" height="${H}" fill="#f1d077"/><rect x="${x}" y="${t-5}" width="46" height="6" fill="#fffaf0"/><rect x="${x}" y="${t+1}" width="46" height="${r}" fill="#b3292f"/></g><path class="l" d="M${x} ${y0}v${H-23}a23 23 0 0 0 46 0V${y0}"/><text x="${x+53}" y="${t+r/2+5}">${p} %</text><text class="t" x="${x+23}" y="194" text-anchor="middle">${l}</text>`};
+const bulbo='M138 0V34C138 66 66 62 66 108C66 140 108 148 165 148S264 140 264 108C264 62 192 66 192 34V0';
+const ves=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="var(--bg)" stroke="var(--ves)" stroke-width="2.5"/><g fill="var(--ves)"><circle cx="${x-3}" cy="${y-2}" r="1.8"/><circle cx="${x+3.5}" cy="${y-1}" r="1.8"/><circle cx="${x}" cy="${y+4}" r="1.8"/></g>`;
+const FIG={
+ tubos:()=>svg(330,200,'Tres tubos de sangre centrifugada: A con 45 %, B con 30 % y C con 70 % de la columna en rojo',tubo(14,'A',45)+tubo(122,'B',30)+tubo(230,'C',70)),
+ sarc:()=>{const z=x=>`<path class="l" style="stroke-width:3.5" d="M${x} 48${[1,2,3,4,5,6,7].map(i=>`L${x+(i%2?6:-6)} ${48+i*15-7}`).join('')}L${x} 153"/>`;const f=[62,86,115,139],g=[74,100.5,127];
+  return svg(330,232,'Sarcómero con cinco elementos numerados',
+  f.map(y=>`<path d="M40 ${y}H134M196 ${y}H290" stroke="var(--deep)" stroke-width="3.5" stroke-linecap="round"/>`).join('')
+  +g.map(y=>`<path d="M95 ${y}H235" stroke="#c2413a" stroke-width="8" stroke-linecap="round"/>`).join('')
+  +`<path d="M165 60V141" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="4 3"/>`+z(40)+z(290)
+  +`<path class="l" d="M42 42V35H93V42M136 42V35H194V42M95 188V196H235V188"/>`
+  +num(2,67.5,18)+num(4,165,18)+num(1,290,20,290,46)+num(5,165,170,165,143)+num(3,165,214))},
+ union:()=>svg(330,262,'Unión entre el axón de una motoneurona y una fibra muscular, con cuatro elementos numerados',
+  `<path d="${bulbo}Z" fill="var(--nerf)"/><path class="l" d="${bulbo}"/>`
+  +[[112,112],[140,124],[168,112],[196,124],[222,110],[150,94],[184,92]].map(p=>ves(...p)).join('')
+  +`<path d="M14 176H98v24h9v-24h22v24h9v-24h22v24h9v-24h22v24h9v-24h22v24h9v-24H316V256H14Z" fill="var(--mus)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>`
+  +[118,149,180,211].map(x=>`<rect x="${x-6}" y="168" width="12" height="13" rx="3" fill="#c2413a"/>`).join('')
+  +`<text x="165" y="238" text-anchor="middle">Fibra muscular</text><path class="l" d="M165 6V26M160 20l5 7 5-7"/>`
+  +num(1,296,62,250,86)+num(2,34,74,102,108)+num(3,300,152,262,160)+num(4,34,140,112,172)),
+ sinapsis:()=>svg(330,262,'Sinapsis química entre dos neuronas, con cinco elementos numerados',
+  `<path d="${bulbo}Z" fill="var(--nerf)"/><path class="l" d="${bulbo}"/>`
+  +[[122,96],[150,112],[178,92],[206,112],[232,100],[165,68]].map(p=>ves(...p)).join('')
+  +`<path d="M150 148q4-16 15-16t15 16" fill="var(--bg)" stroke="var(--ves)" stroke-width="2.5"/>`+[[158,156],[166,162],[173,155],[164,168],[176,166],[154,164]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="var(--ves)"/>`).join('')
+  +`<g fill="#c2413a"><rect x="58" y="90" width="17" height="8" rx="3"/><rect x="58" y="112" width="17" height="8" rx="3"/></g><path class="l" d="M36 105H92M86 100l7 5-7 5"/><text x="4" y="110">Ca²⁺</text>`
+  +`<path d="M40 184C70 176 110 178 150 178h30c40 0 80-2 110 6l-22 72H62Z" fill="var(--nerf)" stroke="var(--ink)" stroke-width="1.5"/>`
+  +`<g fill="var(--deep)"><rect x="150" y="170" width="9" height="20" rx="3"/><rect x="170" y="170" width="9" height="20" rx="3"/></g>`
+  +num(1,296,56,244,80)+num(2,34,62,62,88)+num(3,300,104,243,100)+num(4,306,162,232,164)+num(5,86,228,150,188)),
+ pa:()=>svg(330,226,'Curva del potencial de membrana durante un potencial de acción, con cinco puntos numerados',
+  `<path class="l" d="M36 14V212H322"/><text x="42" y="22">mV</text><text x="318" y="206" text-anchor="end">tiempo</text>`
+  +`<path d="M36 78H322M36 150H292" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/><text x="286" y="72" text-anchor="middle">0 mV</text>`
+  +`<path d="M36 172H92Q106 171 114 150C124 118 128 36 139 36S158 132 172 172C179 190 194 192 206 187C222 180 236 172 256 172H318" fill="none" stroke="var(--deep)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`
+  +num(1,62,192)+num(2,306,150)+num(3,92,104,121,112)+num(4,186,104,155,108)+num(5,232,198,209,190)),
+ sna:()=>{const via=(y,l,g,c)=>`<text class="t" x="6" y="${y-30}">${l}</text><rect x="6" y="${y-20}" width="58" height="40" rx="10" fill="var(--nerf)" stroke="var(--ink)" stroke-width="1.5"/><text x="26" y="${y+5}" text-anchor="middle" style="font-size:13px">SNC</text><ellipse cx="${g}" cy="${y}" rx="24" ry="19" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 4"/><path d="M54 ${y}H${g-12}" stroke="var(--deep)" stroke-width="5" fill="none"/><path d="M${g-5} ${y-7}L${g-12} ${y}l7 7" stroke="var(--deep)" stroke-width="3" fill="none"/><path d="M${g+6} ${y}H238" stroke="#c2413a" stroke-width="3.5" stroke-dasharray="7 4" fill="none"/><path d="M245 ${y-7}L238 ${y}l7 7" stroke="#c2413a" stroke-width="3" fill="none"/><circle cx="52" cy="${y}" r="7" fill="var(--deep)"/><circle cx="${g+6}" cy="${y}" r="7" fill="#c2413a"/><rect x="248" y="${y-20}" width="78" height="40" rx="10" fill="var(--mus)" stroke="var(--ink)" stroke-width="1.5"/><text x="287" y="${y+5}" text-anchor="middle">Corazón</text><text x="${g}" y="${y+36}" text-anchor="middle" style="font-size:13px">ganglio</text>`;
+  return svg(330,206,'Dos vías autónomas del SNC al corazón: en A el ganglio está cerca del SNC, en B está cerca del corazón',via(48,'A',104)+via(150,'B',206))},
+ celulas:()=>{const n=14,cx=276,cy=56,P=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n,r=i%2?18:27;P.push(`${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}`)}
+  return svg(330,130,'Tres glóbulos rojos: A muy hinchado, B normal, C arrugado',`<g fill="#c9484a" stroke="var(--ink)" stroke-width="1.5"><circle cx="62" cy="56" r="48"/><circle cx="174" cy="56" r="35"/><path d="M${P.join('L')}Z" stroke-linejoin="round"/></g><ellipse cx="174" cy="56" rx="16" ry="15" fill="#e79a97"/>${['A','B','C'].map((l,i)=>`<text class="t" x="${[62,174,276][i]}" y="126" text-anchor="middle">${l}</text>`).join('')}`)}
+};
+
+/* ——— les questions : e = énoncé, f = schéma, s = sous-questions (q ; r = points attendus ; c + l = tableau). Chaque point vaut 0,05. ——— */
+const EX=[
+[
+ {t:'1.1',e:'La membrana plasmática controla qué sustancias entran en la célula y cuáles salen.',s:[
+  {q:'Completa la tabla sobre tres tipos de transporte.',c:['Difusión facilitada','Transporte activo primario','Transporte activo secundario'],l:[
+   ['Dirección del transporte','**A favor** del gradiente','**En contra** del gradiente','Un soluto **en contra**, acoplado al **Na⁺**, que va **a favor**'],
+   ['De dónde sale la energía','**No gasta** energía','Del **ATP**, directamente','Del **gradiente de Na⁺** que crea la bomba Na⁺/K⁺'],
+   ['Un ejemplo','Los iones por un **canal iónico**, o una molécula por un carrier','La **bomba Na⁺/K⁺**','La **glucosa**, que entra junto con el Na⁺']]},
+  {q:'¿Cuántos iones mueve la bomba Na⁺/K⁺ y en qué sentido? ¿Qué controla así en la célula?',r:['Saca **3 Na⁺** e introduce **2 K⁺**.','El **volumen celular**.']},
+  {q:'Un tóxico bloquea la bomba Na⁺/K⁺. ¿Qué le pasa a la entrada de glucosa acoplada al Na⁺? ¿Por qué?',r:['**Se para**: sin la bomba desaparece el **gradiente de Na⁺** que la mueve.']}]},
+ {t:'2.1',f:'tubos',e:'Los tubos A, B y C contienen sangre centrifugada de tres personas.',s:[
+  {q:'¿Cómo se llama el valor que marca cada tubo y qué mide? ¿Qué forma la capa fina entre el plasma y los glóbulos rojos?',r:['El **hematocrito**: el porcentaje de **glóbulos rojos** de la sangre.','La **capa leucoplaquetaria**: **glóbulos blancos** y **plaquetas**.']},
+  {q:'El tubo A es normal. Completa la tabla sobre los otros dos.',c:['Tubo B','Tubo C'],l:[
+   ['Nombre de la alteración','**Anemia**','**Policitemia**'],
+   ['Qué significa','La sangre **no lleva O₂ suficiente** a las células','Hay **demasiados eritrocitos**'],
+   ['Una causa','Falta de **hierro** (ferropénica) o de **vitamina B12** (perniciosa)','Vivir en **altitud**']]},
+  {q:'La persona del tubo C vive en la alta montaña. Explica cómo su cuerpo ha producido más eritrocitos: estímulo, órgano, hormona y lugar de acción.',r:['Estímulo: la **hipoxia** (falta de O₂).','Órgano: los **riñones**.','Hormona: la **eritropoyetina** (EPO).','Lugar: la **médula ósea**, donde acelera la división y la maduración de los precursores.']},
+  {q:'¿Qué tres sustancias necesita la médula ósea para formar eritrocitos? ¿Cómo son los eritrocitos si falta vitamina B12 o ácido fólico, y por qué?',r:['**Vitamina B12, ácido fólico y hierro**.','Hay menos y son más grandes: **macrocitos**.','Además, son **frágiles**.','El ácido fólico es necesario para **sintetizar ADN**.']},
+  {q:'¿Por qué un eritrocito no puede reproducirse? ¿Qué ventaja le da su forma de disco bicóncavo?',r:['**No tiene núcleo** ni orgánulos.','Más **superficie para la difusión** del gas (y se deforma para pasar por los capilares).']}]},
+ {t:'6.3',e:'El cartílago no es igual en todo el cuerpo. Completa la tabla.',s:[
+  {c:['Hialino','Elástico','Fibrocartílago'],l:[
+   ['Tipo de colágeno','**II**','Sobre todo **II** (más muchas fibras elásticas)','**I y II**'],
+   ['¿Tiene pericondrio?','**Sí** (salvo el articular)','**Sí**','**No**'],
+   ['Un lugar del cuerpo','Septo nasal, laringe, anillos traqueales, **superficies articulares**','**Oído externo**, **epiglotis**, trompas de Eustaquio','**Discos intervertebrales**, **sínfisis púbica**']]}]},
+ {t:'9.1',f:'sarc',e:'La figura representa un sarcómero en reposo.',s:[
+  {q:'Nombra los elementos señalados con los números 1 a 5.',r:['1: **línea Z** (disco Z)','2: **banda I**','3: **banda A**','4: **zona H**','5: **línea M**']},
+  {q:'¿Qué filamentos hay en la zona 2? ¿Y en la zona 4?',r:['En la 2, **solo finos** (actina).','En la 4, **solo gruesos** (miosina).']},
+  {q:'¿Qué zonas se acortan durante la contracción y cuál mantiene su longitud? ¿Qué filamentos se mueven y hacia dónde?',r:['Se acorta la **banda I**.','Se acorta la **zona H**.','La **banda A** mantiene su longitud.','Los **filamentos finos** se deslizan hacia el **centro del sarcómero**, movidos por las cabezas de miosina.']}]}
+],
+[
+ {t:'2.1',e:'Una persona se clava una astilla y la herida se infecta con bacterias.',s:[
+  {q:'¿Qué leucocito llega primero? ¿Cómo elimina a las bacterias?',r:['El **neutrófilo**.','Las **fagocita**.','Las destruye con **lisozima**, **defensinas** y **oxidantes fuertes**.']},
+  {q:'¿Cómo se llama la salida de los leucocitos del capilar? ¿Y su atracción hacia la infección? Explica brevemente cada una.',r:['**Diapédesis**.','El leucocito rueda, se adhiere y pasa **entre las células endoteliales**.','**Quimiotaxis**.','Lo atraen **señales químicas**.']},
+  {q:'¿En qué célula se convierte el monocito en los tejidos? ¿Qué nombre recibe esa célula en el hígado? ¿Y en el sistema nervioso?',r:['**Macrófago**.','Hígado: **células de Kupffer**.','Sistema nervioso: **microglía**.']},
+  {q:'En la médula ósea roja, ¿de qué célula madre vienen los neutrófilos y de cuál los linfocitos? ¿Qué célula gigante da las plaquetas?',r:['Neutrófilos, de la célula madre **mieloide**; linfocitos, de la **linfoide**.','El **megacariocito**, que se fragmenta.']}]},
+ {t:'9.1',f:'union',e:'La figura representa la unión entre una motoneurona y una fibra muscular esquelética.',s:[
+  {q:'Nombra los elementos señalados con los números 1 a 4.',r:['1: **bulbo terminal sináptico**','2: **vesículas de acetilcolina** (ACh)','3: **hendidura sináptica**','4: **receptores nicotínicos** de la placa motora']},
+  {q:'Explica qué ocurre desde que el impulso nervioso llega a 1 hasta que la fibra muscular genera un potencial de acción.',r:['Aumenta la permeabilidad al **Ca²⁺**, que **entra** en el bulbo.','El Ca²⁺ hace que las vesículas **liberen ACh** a la hendidura.','La ACh se une a los **receptores nicotínicos** (canales regulados por ligando).','**Entra Na⁺**: potencial de placa.','Se abren los canales regulados por voltaje: **potencial de acción**, que recorre el sarcolema.']},
+  {q:'Explica el acoplamiento excitación-contracción. Usa estas palabras: túbulo T, Ca²⁺, troponina, tropomiosina, actina.',r:['El potencial de acción recorre los **túbulos T**.','El **retículo sarcoplásmico** abre sus canales y libera **Ca²⁺**.','El Ca²⁺ se une a la **troponina C**, que cambia de forma.','La **tropomiosina** se desplaza y deja libres los **sitios activos de la actina**.','La **miosina** se une a la actina y se contrae el sarcómero.']},
+  {q:'¿Por qué un solo impulso no produce una contracción sin fin?',r:['La **acetilcolinesterasa** degrada enseguida la ACh de la hendidura.','Cesan los potenciales de acción y el **retículo reabsorbe el Ca²⁺**, con bombas que gastan ATP.']},
+  {q:'¿Qué falla en la miastenia gravis?',r:['Es **autoinmune**: el cuerpo fabrica **anticuerpos** contra sí mismo.','Bloquean o destruyen los **receptores de ACh** e impiden la contracción.']}]},
+ {t:'6.3',e:'El hueso se renueva durante toda la vida. Completa la tabla sobre sus células.',s:[
+  {c:['Osteoblasto','Osteocito','Osteoclasto'],l:[
+   ['Un rasgo de la célula','**Cúbica**, con polaridad y citoplasma basófilo','En una **laguna**, con prolongaciones en los **canalículos**','**Grande y multinucleada**'],
+   ['Función','**Secreta el osteoide** (matriz orgánica)','**Mantiene** el tejido óseo y controla la **calcemia**','**Reabsorbe** el hueso'],
+   ['De qué célula viene','De la célula **osteoprogenitora**','Del **osteoblasto**, atrapado en la matriz','De células madre de **granulocitos-macrófagos**']]}]},
+ {t:'1.2',e:'El pH de la sangre cambia muy poco, aunque el metabolismo produce ácidos sin parar.',s:[
+  {q:'¿Cuál es el pH normal de la sangre? ¿Qué es un ácido? ¿Qué es una base?',r:['**7,4** (± 0,04): ligeramente alcalino.','Ácido: **dona protones** (H⁺).','Base: **recibe protones**.']},
+  {q:'Después de correr aumenta el ácido láctico. ¿Cómo actúa el tampón bicarbonato y qué le pasa entonces al pH?',r:['El **HCO₃⁻ capta los H⁺**.','Se forma **ácido carbónico** (H₂CO₃).','El pH, que había bajado, **vuelve a subir**.']},
+  {q:'¿Qué dos órganos terminan la regulación del pH? ¿Qué controla cada uno?',r:['Los **pulmones**.','Eliminan **CO₂**: ajustan la frecuencia respiratoria y el volumen corriente.','Los **riñones**.','Eliminan **H⁺** y excretan o reabsorben **HCO₃⁻**.']},
+  {q:'Nombra una proteína de la sangre que también actúa como tampón.',r:['La **hemoglobina**.']}]}
+],
+[
+ {t:'9.1',e:'Durante una contracción, la miosina y la actina se unen y se separan muchas veces.',s:[
+  {q:'Describe los cuatro pasos del ciclo de contracción.',r:['La cabeza de miosina degrada el **ATP** en **ADP + Pi** y se **activa**.','Se une a la actina: **puente cruzado**.','**Golpe de potencia**: rota hacia el centro del sarcómero, libera el ADP y desliza el filamento fino.','Fija un **nuevo ATP** y **se separa** de la actina.']},
+  {q:'¿Qué dos sustancias hacen falta en el sarcoplasma para que el ciclo se repita?',r:['**Ca²⁺**.','**ATP**.']},
+  {q:'Explica el rigor mortis.',r:['Al morir, el **Ca²⁺ sale del retículo** y los filamentos se deslizan.','**Sin ATP**, los puentes **no se separan** de la actina.']},
+  {q:'¿Qué pasa en la relajación con la acetilcolina, con el Ca²⁺ y con la tropomiosina?',r:['La **acetilcolinesterasa** desdobla la ACh: cesan los potenciales de acción.','El **retículo reabsorbe el Ca²⁺**, con bombas que gastan ATP.','La **tropomiosina** vuelve a **bloquear** la actina.']},
+  {q:'¿Qué es una contracción tetánica completa?',r:['Con más de **80-100 estímulos por segundo**, el músculo **no llega a relajarse** entre ellos.']}]},
+ {t:'13.2',f:'sna',e:'Los esquemas A y B representan las dos vías autónomas que llegan al corazón.',s:[
+  {q:'Completa la tabla.',c:['Vía A','Vía B'],l:[
+   ['División del sistema nervioso autónomo','**Simpática**','**Parasimpática**'],
+   ['De qué zona del SNC sale la división','Médula **torácica y lumbar**','**Tronco del encéfalo** y médula **sacra**'],
+   ['Dónde está el ganglio','**Cerca de la médula** (cadena paravertebral)','**Cerca del órgano** o en su pared'],
+   ['Neurotransmisor de la neurona preganglionar','**Acetilcolina**','**Acetilcolina**'],
+   ['Neurotransmisor de la neurona posganglionar','**Noradrenalina**','**Acetilcolina**']]},
+  {q:'¿Qué tipo de receptor colinérgico tienen las neuronas posganglionares? ¿Y el corazón en la vía B?',r:['**Nicotínico**.','**Muscarínico**.']},
+  {q:'¿Qué efecto tiene cada vía sobre el corazón?',r:['A: **aumenta** la frecuencia y la fuerza.','B: **disminuye** la frecuencia.']},
+  {q:'La médula suprarrenal es una excepción. ¿Qué neurona la inerva? ¿Qué libera a la sangre?',r:['Una **preganglionar simpática**, directamente.','**Adrenalina y noradrenalina**.']},
+  {q:'¿Por qué la noradrenalina actúa más tiempo que la acetilcolina?',r:['La ACh se inactiva **de inmediato**, por la **acetilcolinesterasa**.','La noradrenalina se inactiva **lentamente**: **recaptación** y enzimas (COMT y MAO).']}]},
+ {t:'11',e:'La neuroglía sostiene y protege a las neuronas.',s:[
+  {q:'Completa la tabla.',c:['¿SNC o SNP?','Función'],l:[
+   ['Astrocito','**SNC**','**Aislar y proteger**: contacta con los capilares (**barrera hematoencefálica**)'],
+   ['Microglía','**SNC**','**Fagocitar** los productos celulares dañados'],
+   ['Célula ependimaria','**SNC**','Producir y controlar el **LCR**'],
+   ['Célula satélite','**SNP**','**Encapsular y proteger** las neuronas de los ganglios']]},
+  {q:'La mayoría de los tumores cerebrales del adulto son gliales. ¿Por qué?',r:['La **glía sí se divide**; la mayoría de las neuronas del adulto, no.']}]},
+ {t:'2.1',e:'Una vacuna prepara al cuerpo para fabricar anticuerpos.',s:[
+  {q:'¿Qué linfocitos dan los anticuerpos? ¿En qué célula se convierten para fabricarlos? ¿Qué linfocitos los estimulan?',r:['Los **linfocitos B**.','En **células plasmáticas**.','Los **T colaboradores** (helper), con interleucinas.']},
+  {q:'¿Dónde maduran los linfocitos B? ¿Y los T?',r:['B: en la **médula ósea**.','T: en el **timo**.']},
+  {q:'¿Qué inmunoglobulina corresponde a cada descripción? 1: la de la respuesta primaria. 2: atraviesa la placenta. 3: está en las mucosas y en la leche materna. 4: interviene en las alergias.',r:['1: **IgM**','2: **IgG**','3: **IgA**','4: **IgE**']},
+  {q:'¿A qué inmunidad pertenecen los linfocitos B y T? Nombra dos células de la otra.',r:['A la **adaptativa** (específica).','Dos de la innata: **macrófagos**, **neutrófilos** o **células NK**.']}]}
+],
+[
+ {t:'1.2',e:'Después de comer, la glucemia sube. Un rato más tarde vuelve a su valor anterior.',s:[
+  {q:'¿Qué es la homeostasis? ¿Qué líquido forma el medio interno?',r:['La propiedad de **regular el medio interno** para mantener **estables** las condiciones vitales.','El **líquido extracelular** (LEC).']},
+  {q:'¿Qué tipo de retroalimentación regula la glucemia? ¿Qué hace con el estímulo? Da otro ejemplo.',r:['**Negativa**.','Lo **revierte**: devuelve el factor a su valor previo.','**Presión arterial**, gases sanguíneos o regulación endocrina.']},
+  {q:'¿Qué hace la retroalimentación positiva? Da dos ejemplos útiles.',r:['**Potencia** el estímulo original.','La **coagulación** sanguínea.','La inducción del **parto**.']},
+  {t:'4',q:'Hace calor y sudas. ¿Qué sistema regula la temperatura? ¿Qué glándulas dan ese sudor acuoso? ¿Qué sistema genera el calor del cuerpo?',r:['El sistema **tegumentario** (la piel).','Las sudoríparas **ecrinas**.','El sistema **muscular**.']},
+  {q:'¿Por qué debe ser constante la composición iónica a los dos lados de la membrana?',r:['Para que se produzca el **potencial de membrana**.']}]},
+ {t:'12.1',f:'pa',e:'La curva representa un potencial de acción en el axón de una neurona.',s:[
+  {q:'Nombra lo que señalan los números 1 a 5.',r:['1: **potencial de reposo**','2: **umbral**','3: **despolarización**','4: **repolarización**','5: **hiperpolarización**']},
+  {q:'¿Cuántos milivoltios hay, aproximadamente, en 1, en 2 y en el pico?',r:['En 1: **−70 mV**.','En 2: **−55 mV**.','En el pico: **+30 mV**.']},
+  {q:'¿Qué canales se abren en 3 y qué ion se mueve? ¿Y en 4?',r:['En 3 se abren los **canales de Na⁺** dependientes de voltaje.','**Entra Na⁺**.','En 4 se abren los **canales de K⁺** dependientes de voltaje, más lentos.','**Sale K⁺**.']},
+  {q:'¿Por qué aparece la fase 5? ¿Qué proteína equilibra después la concentración de los dos iones? ¿Cómo?',r:['Los canales de **K⁺ siguen abiertos** y sale demasiado K⁺.','La **bomba Na⁺/K⁺**.','Saca **3 Na⁺** e introduce **2 K⁺**.']},
+  {q:'¿Qué significa que el potencial de acción es de tipo «todo o nada»? ¿En qué zona del axón se genera y por qué?',r:['Si el estímulo **no alcanza el umbral, no hay** potencial de acción; si lo alcanza, es **completo**.','En el **segmento inicial**.','Es el punto de **menor umbral**: tiene muchos canales de Na⁺ de voltaje.']}]},
+ {t:'2.3',e:'Antes de una transfusión hay que conocer el grupo sanguíneo. Completa la tabla.',s:[
+  {c:['Grupo A','Grupo AB','Grupo O'],l:[
+   ['Antígenos en los glóbulos rojos','**A**','**A y B**','**Ninguno**'],
+   ['Anticuerpos en el plasma','**Anti-B**','**Ninguno**','**Anti-A y anti-B**'],
+   ['De qué grupos puede recibir','**A y O**','De **todos**','**Solo de O**']]}]},
+ {t:'13.1',e:'El médico golpea con un martillo el tendón de la rodilla y la pierna da una patada.',s:[
+  {q:'Nombra, en orden, las cinco partes del arco reflejo y qué es cada una en este caso.',r:['Receptor: los **husos musculares**.','Neurona **aferente** (sensitiva).','Centro de integración: la **médula espinal**.','Neurona **eferente** (motora).','Efector: el **cuádriceps**.']},
+  {t:'10.2',q:'¿Por qué raíz entra la información en la médula? ¿Dónde están los cuerpos de esas neuronas? ¿Por qué raíz sale la orden?',r:['Por la raíz **dorsal** (posterior).','En el **ganglio de la raíz posterior**, fuera de la médula.','Por la raíz **ventral** (anterior).']},
+  {q:'¿Qué les pasa a los músculos de la corva? ¿Por qué?',r:['Se **relajan**.','Son **antagonistas**: se **inhibe** su motoneurona.']},
+  {q:'Este reflejo, ¿es medular o craneal? ¿Somático o autónomo?',r:['**Medular** y **somático**.']}]}
+],
+[
+ {t:'12.1',e:'Antes de una extracción, el dentista inyecta un anestésico local cerca del nervio.',s:[
+  {q:'¿Qué canales bloquea el anestésico? ¿Por qué el paciente no siente dolor?',r:['Los **canales de Na⁺ dependientes de voltaje**: no se abren.','Los potenciales de acción **no pasan** de la zona bloqueada.','El dolor **no llega al SNC**.']},
+  {q:'Completa la tabla sobre los dos tipos de conducción.',c:['Continua','Saltatoria'],l:[
+   ['Tipo de axón','**No mielinizado**','**Mielinizado**'],
+   ['Dónde se genera el potencial de acción','En **cada segmento** de la membrana','Solo en los **nódulos de Ranvier**'],
+   ['Velocidad','**Menor**','**Mucho mayor**']]},
+  {t:'11',q:'¿Qué hace la mielina? ¿Qué célula la forma en el SNP? ¿Y en el SNC?',r:['**Aísla** el axón: impide la fuga de iones.','SNP: la célula de **Schwann**.','SNC: el **oligodendrocito**.']}]},
+ {t:'9.2',e:'El corazón y el intestino se contraen sin que lo decidas, pero no de la misma manera.',s:[
+  {q:'En el corazón, el Ca²⁺ que entra provoca la salida de más Ca²⁺. Explica ese mecanismo paso a paso.',r:['Se propaga el **potencial de acción** por los **túbulos T**.','Se abren los **canales de Ca²⁺ tipo L** y **entra Ca²⁺**.','Ese Ca²⁺ abre los **receptores de rianodina** (RyR) del retículo.','**Sale mucho más Ca²⁺ del retículo**: es la CICR.','El Ca²⁺ se une a la **troponina** y empieza la contracción.']},
+  {q:'¿Por qué no le basta al corazón con el Ca²⁺ de su retículo?',r:['Su retículo está **menos desarrollado** y **no almacena suficiente** Ca²⁺.']},
+  {q:'¿Qué uniones hacen que el corazón funcione como una sola célula? ¿Cómo se llama esa propiedad? ¿Qué células inician el latido?',r:['Los **discos intercalares**, con uniones **gap**.','**Sincitio funcional**.','Las células **autorrítmicas**, que actúan como **marcapasos**.']},
+  {q:'En el músculo liso, ¿qué ocurre desde que aumenta el Ca²⁺ en la fibra hasta que aumenta la tensión?',r:['El Ca²⁺ se une a la **calmodulina**.','El complejo calmodulina-Ca²⁺ activa la **MLCK** (quinasa de cadenas ligeras de miosina).','La MLCK **fosforila** la cabeza de miosina: aumenta su actividad ATPasa.','Los **puentes cruzados** se deslizan por la actina.']},
+  {q:'Compara el músculo liso unitario y el multiunitario: conexión entre las fibras, respuesta y un ejemplo.',r:['Unitario: fibras unidas por **uniones gap**.','Unitario: al estimular una, se contraen **muchas**.','Unitario, ejemplo: vísceras huecas (**intestino**, estómago, vejiga).','Multiunitario: fibras separadas, cada una con **sus terminaciones nerviosas**; solo se contrae la estimulada.','Multiunitario, ejemplo: **erectores del pelo**, músculos oculares internos o arterias grandes.']}]},
+ {t:'2.1',e:'Los granulocitos no hacen todos lo mismo. Completa la tabla.',s:[
+  {c:['Neutrófilo','Eosinófilo','Basófilo'],l:[
+   ['Proporción de los leucocitos','**50-70 %**','**1-4 %**','**0-1 %**'],
+   ['Gránulos','**Finos**','**Grandes, rojo-anaranjados**, con peroxidasa','**Azul-morados**, con **heparina** e **histamina**'],
+   ['Función','El primero contra las **bacterias**: las fagocita','Destruye **parásitos** y combate la inflamación (neutraliza la histamina)','Libera histamina y heparina: **vasodilatación** y más **permeabilidad capilar**']]}]},
+ {t:'6.3',e:'Los huesos se forman por dos caminos distintos.',s:[
+  {q:'Completa la tabla.',c:['Osificación intramembranosa','Osificación endocondral'],l:[
+   ['De qué tejido parte','Del conjuntivo **mesenquimal**','De un molde de **cartílago hialino**'],
+   ['Cómo se forma el hueso','Las células mesenquimatosas dan **osteoblastos**; su osteoide se **mineraliza**','El **cartílago se sustituye por hueso**: infiltran capilares y células osteogénicas'],
+   ['Un ejemplo','**Huesos planos del cráneo**, mandíbula','**Huesos largos**: centro primario en la diáfisis, secundario en la epífisis']]},
+  {q:'¿Qué célula reabsorbe el hueso y cuál lo forma? ¿Qué dice la ley de Wolff?',r:['Lo reabsorbe el **osteoclasto**.','Lo forma el **osteoblasto**.','El hueso se deposita y se resorbe **según los esfuerzos** que recibe.']},
+  {q:'La ortodoncia mueve los dientes porque el alvéolo se remodela. ¿Qué tipo de hueso hay allí? Di otro lugar donde aparece en el adulto.',r:['Hueso **no laminar** (primario o inmaduro).','Donde los **tendones** se insertan en el hueso, o en el **callo óseo** de una fractura.']}]}
+],
+[
+ {t:'2.3',e:'Una mujer Rh− está embarazada por segunda vez de un feto Rh+.',s:[
+  {q:'¿Qué antígeno tienen los glóbulos rojos Rh+? Antes de su primer embarazo, ¿tenía la madre anticuerpos anti-Rh?',r:['El antígeno **Rh** (antígeno **D**).','**No**, en circunstancias normales.']},
+  {q:'Explica qué pasa en el primer embarazo, entre los dos embarazos y en el segundo.',r:['En el primero, **antígenos Rh+ del feto pasan a la madre**.','La madre se **sensibiliza**: tiene anticuerpos **anti-Rh**, que permanecen en su sangre.','En el segundo, esos **anti-Rh pasan al feto**.','Provocan la **hemólisis** de sus glóbulos rojos.']},
+  {q:'¿Cómo se llama esta enfermedad?',r:['**Eritroblastosis fetal** (enfermedad hemolítica del recién nacido).']},
+  {q:'Una persona Rh− recibe dos veces sangre Rh+. ¿Qué pasa cada vez?',r:['La primera vez se **sensibiliza**: produce anti-Rh.','La segunda, esos anti-Rh provocan **aglutinación y hemólisis**.']},
+  {q:'¿Qué grupo es el donante universal, y por qué? ¿Cuál es el receptor universal? Indica ABO y Rh.',r:['**O−**.','Sus glóbulos rojos **no tienen antígenos** A, B ni Rh.','**AB+**.']}]},
+ {t:'12.2',f:'sinapsis',e:'La figura representa una sinapsis química entre dos neuronas.',s:[
+  {q:'Nombra los elementos señalados con los números 1 a 5.',r:['1: **terminal presináptico** (terminal del axón)','2: **canal de Ca²⁺** dependiente de voltaje','3: **vesícula** con neurotransmisor','4: **hendidura sináptica**','5: **receptor** postsináptico (canal dependiente de ligando)']},
+  {q:'Explica qué ocurre desde que el impulso llega a 1 hasta que responde la neurona postsináptica.',r:['El impulso **despolariza** la membrana presináptica.','Se abren los canales de Ca²⁺ y **entra Ca²⁺**.','Las vesículas se fusionan con la membrana: **exocitosis** del neurotransmisor.','El neurotransmisor **se une a su receptor** y se abre el canal.','Aparece un **potencial postsináptico**, excitatorio o inhibitorio.']},
+  {q:'Compara el PPSE y el PPSI: efecto en la membrana e iones que lo producen.',r:['PPSE: **despolariza**, acerca al umbral.','PPSE: **entra Na⁺**.','PPSI: **hiperpolariza**, el potencial de acción es más difícil.','PPSI: canales de **K⁺** o de **Cl⁻**.']},
+  {q:'¿Por qué hay que eliminar el neurotransmisor de la hendidura? Nombra las tres formas de hacerlo.',r:['Si se queda, influye **indefinidamente** en la célula postsináptica.','**Difusión**.','**Degradación enzimática** (ejemplo: acetilcolinesterasa).','**Captación** por las células: la neurona que lo liberó o la neuroglia.']}]},
+ {t:'8',e:'Los tres tipos de músculo no tienen la misma estructura. Completa la tabla.',s:[
+  {c:['Esquelético','Cardíaco','Liso'],l:[
+   ['Núcleos de cada célula','**Muchos, periféricos**','**Uno o dos, centrales**','**Uno, central**'],
+   ['Túbulos T','**Sí**: en las uniones de las bandas A e I, forman **tríadas**','**Sí**, grandes: en las líneas Z, forman **díadas**','**No**: en su lugar, **caveolas**'],
+   ['Capacidad de regeneración','**Limitada**, gracias a las células satélite','**Prácticamente nula**','**Mayor**: sus células se dividen']]}]},
+ {t:'13.1',e:'Para enhebrar una aguja hacen falta movimientos finos de los dedos y una postura estable.',s:[
+  {q:'¿Qué sistema motor controla los dedos y cuál la postura? ¿De dónde sale cada uno?',r:['Los dedos: el **piramidal**.','Sale de la **corteza motora** primaria y premotora.','La postura: el **extrapiramidal**.','Sale de **núcleos del tronco encefálico**.']},
+  {q:'¿Dónde cruzan las vías piramidales? ¿Qué consecuencia tiene?',r:['En el **bulbo raquídeo**.','Cada hemisferio controla el **lado opuesto** del cuerpo.']},
+  {q:'¿Qué hace el cerebelo durante el movimiento? ¿Qué aparece si se lesiona?',r:['**Coordina**: corrige la fuerza y la dirección si no coinciden con lo planeado.','**Descoordinación motora**.']},
+  {q:'En la enfermedad de Parkinson, ¿qué estructura se pierde? ¿Qué neurotransmisor falta? Di un signo.',r:['La **sustancia negra**, de los núcleos de la base.','La **dopamina**.','**Temblor de reposo**, movimiento enlentecido o rigidez.']}]}
+],
+[
+ {t:'13.1',e:'A un paciente le duele una muela y se toca la mejilla con la mano.',s:[
+  {q:'¿Qué receptor detecta el dolor? ¿Qué es la transducción?',r:['El **nociceptor** (terminación nerviosa libre).','Convertir la **energía del estímulo** en un **potencial graduado**.']},
+  {q:'Describe las tres neuronas que llevan el dolor de la muela hasta la corteza. Di dónde cruza la vía.',r:['La 1.ª va por el **nervio trigémino** hasta el **tronco encefálico**.','La 2.ª va del tronco al **tálamo**.','La 2.ª **cruza la línea media** en el tronco (protuberancia y bulbo).','La 3.ª va del tálamo a la **corteza somatosensorial primaria**.','Llega al **hemisferio opuesto** a la muela.']},
+  {q:'¿Cómo se llama esa vía? ¿Qué vía lleva el tacto de la mano? ¿Y el dolor de la mano?',r:['**Trigeminotalámica**.','Tacto: **dorsal-lemnisco medial**.','Dolor: **espinotalámica** (anterolateral).']},
+  {q:'¿Por qué los labios y la mano ocupan tanto espacio en el homúnculo sensorial?',r:['El tamaño es proporcional al **número de receptores**, y allí hay muchos.']},
+  {q:'¿Cómo sabe el cerebro que un estímulo es más intenso?',r:['Por la **frecuencia de descarga** de la fibra (y por el número de receptores activados).']}]},
+ {t:'2.2',e:'Después de una extracción dental se forma un coágulo en el alvéolo.',s:[
+  {q:'Nombra, en orden, los tres mecanismos de la hemostasia.',r:['1.º: **vasoespasmo**','2.º: **tapón plaquetario**','3.º: **coágulo de fibrina** (coagulación)']},
+  {q:'En la cascada, ¿en qué se convierte la protrombina y gracias a qué? ¿Y el fibrinógeno?',r:['La protrombina, en **trombina**.','Gracias a la **protrombinasa**.','El fibrinógeno, en **fibrina**.','Gracias a la **trombina**.']},
+  {q:'Compara la vía extrínseca y la intrínseca: qué la inicia y a qué velocidad actúa.',r:['Extrínseca: un **traumatismo tisular**, que libera el **factor tisular**.','Extrínseca: **rápida**, segundos.','Intrínseca: la sangre toca el **colágeno** del endotelio lesionado.','Intrínseca: **más lenta**, minutos.']},
+  {q:'A un paciente le falta vitamina K. ¿Qué órgano fabrica menos protrombina? ¿Por qué sangra más? ¿Qué ion es también un factor de la coagulación?',r:['El **hígado**.','Con menos protrombina hay menos trombina y **menos fibrina**.','El **Ca²⁺** (factor IV).']},
+  {q:'¿Qué es la retracción del coágulo? ¿Cómo se disuelve al final?',r:['Las **plaquetas tiran de las fibras** y acercan los bordes.','**Fibrinólisis**: la **plasmina** degrada la fibrina.']},
+  {q:'¿En qué se diferencian un trombo y un émbolo?',r:['Trombo: coágulo formado dentro de un **vaso no dañado**.','Émbolo: coágulo, burbuja de aire o gota de grasa **arrastrado por la sangre**.']}]},
+ {t:'11',e:'Los canales iónicos no se abren todos por la misma razón. Completa la tabla.',s:[
+  {c:['Dependiente de ligando','Activado mecánicamente','Dependiente de voltaje'],l:[
+   ['Qué lo abre','Un **ligando químico**: neurotransmisor, hormona o ion','**Tacto, presión**, vibración o estiramiento','Un cambio en el **potencial de membrana**'],
+   ['En qué parte de la neurona está','**Dendritas y somas** de interneuronas y motoras','**Dendritas** de neuronas sensitivas','**Axones** de todas las neuronas'],
+   ['Qué potencial origina','Potencial **graduado**','Potencial **graduado**','Potencial **de acción**']]}]},
+ {t:'2.1',e:'La hemoglobina transporta los gases de la sangre.',s:[
+  {q:'Describe la hemoglobina: cadenas, grupo que une el O₂ y número máximo de moléculas de O₂.',r:['**4 globinas**: 2 α y 2 β.','Cada una con un **grupo hemo** con **Fe²⁺**.','Hasta **4 O₂**.']},
+  {q:'¿Cómo se llama la hemoglobina unida al O₂? ¿Y la unida al CO₂? ¿Y la que tiene el hierro en Fe³⁺?',r:['Con O₂: **oxihemoglobina**.','Con CO₂: **carbaminohemoglobina**.','Con Fe³⁺: **metahemoglobina**.']},
+  {q:'¿Cuánto vive un eritrocito? ¿Qué células destruyen los eritrocitos viejos y en qué órgano?',r:['Unos **120 días**.','Los **macrófagos**, en el **bazo** (y el hígado).']},
+  {q:'¿Qué ocurre después con la globina, con el hierro y con el resto del hemo?',r:['Globina: **aminoácidos** reutilizables.','Hierro: con la **transferrina** a la **médula ósea**, para nueva hemoglobina.','Resto del hemo: biliverdina y después **bilirrubina**.']}]}
+],
+[
+ {t:'12.1',e:'Una neurona recibe primero un estímulo débil y después otro más fuerte.',s:[
+  {q:'Completa la tabla.',c:['Potencial graduado','Potencial de acción'],l:[
+   ['Intensidad','**Variable**: depende de la fuerza del estímulo','**Elevada**, de tipo **todo o nada**'],
+   ['Distancia','**Corta**: disminuye al avanzar','**Larga**, sin pérdida de intensidad'],
+   ['Canales que lo originan','Activados **mecánicamente** o por **ligando**','Dependientes de **voltaje**']]},
+  {q:'¿Qué es el umbral? ¿Cuánto vale en muchas neuronas?',r:['El nivel de despolarización que **dispara un potencial de acción**.','Unos **−55 mV**.']},
+  {q:'¿Qué diferencia hay entre el período refractario absoluto y el relativo? ¿Por qué existe el absoluto?',r:['Absoluto: **no es posible** otro potencial de acción.','Relativo: sí es posible, con un estímulo **más potente**.','Muchos **canales de Na⁺ están inactivos** hasta la repolarización.']},
+  {q:'Si el estímulo supera mucho el umbral, ¿es más alto el potencial de acción?',r:['**No**: hay **varios seguidos**, todos de la misma altura.']}]},
+ {t:'1.2',f:'celulas',e:'Las células A, B y C eran iguales. Cada una se ha puesto en una solución de NaCl distinta.',s:[
+  {q:'Completa la tabla.',c:['Célula A','Célula B','Célula C'],l:[
+   ['Tipo de solución','**Hipotónica**','**Isotónica**','**Hipertónica**'],
+   ['NaCl de ejemplo','**0,45 %**','**0,9 %**','**1,3 %**'],
+   ['Hacia dónde va el agua','**Entra** en la célula (del LEC al LIC)','Flujo neto **nulo**','**Sale** de la célula (del LIC al LEC)']]},
+  {q:'Define ósmosis y presión osmótica.',r:['Ósmosis: **flujo neto de agua** a través de una membrana **semipermeable**, hacia donde hay **más solutos**.','Presión osmótica: la necesaria para **detener ese flujo**.']},
+  {q:'¿Cómo se reparte el agua entre el LIC y el LEC? ¿Y dentro del LEC?',r:['LIC **2/3** y LEC **1/3**.','LEC: intersticial **3/4** y plasma **1/4**.']},
+  {q:'¿Qué dos presiones actúan en la pared del capilar? ¿Hacia dónde lleva el líquido cada una?',r:['La presión **hidrostática**.','**Saca** el líquido al intersticio.','La presión **oncótica**, de las proteínas del plasma.','**Retiene** el líquido en el capilar.']},
+  {q:'Si el hígado fabrica poca albúmina, ¿qué pasa con el líquido? ¿Por qué?',r:['Sale **más líquido al intersticio**, porque baja la **presión oncótica**.']}]},
+ {t:'13.2',e:'Un susto activa el simpático. Después de comer, en reposo, domina el parasimpático.',s:[
+  {q:'Completa la tabla con el efecto de cada división.',c:['Simpático','Parasimpático'],l:[
+   ['Pupila','**Dilatación**','**Contracción**'],
+   ['Bronquios','**Broncodilatación**','**Broncoconstricción** y moco'],
+   ['Glándulas salivales','Secreción **viscosa** (vasoconstricción)','Secreción **abundante** (vasodilatación)'],
+   ['Tubo digestivo','**Disminuye** la motilidad y la secreción','**Aumenta** la motilidad y la secreción']]},
+  {q:'¿Cómo se llama que un órgano reciba inervación de las dos divisiones?',r:['**Inervación dual**.']}]},
+ {t:'11',e:'No todos los tejidos se reparan igual después de una lesión.',s:[
+  {t:'8',q:'¿Qué células permiten regenerar el músculo esquelético? ¿Por qué el corazón casi no se regenera?',r:['Las **células satélite**.','El corazón **no tiene** células satélite.']},
+  {q:'Se corta un nervio del brazo. ¿Con qué condición puede regenerarse? Explica las fases.',r:['Si los **somas** de las neuronas están **intactos**.','**Degeneración distal** del axón.','Se fagocita la mielina y **proliferan las células de Schwann**.','Salen **brotes del axón**; uno persiste y crece hacia distal.','Llega a la **célula efectora** y se **mieliniza**.']},
+  {q:'¿Y si la lesión está en el SNC?',r:['La regeneración es **casi inexistente**.']},
+  {q:'¿Qué cubierta de tejido conectivo rodea cada axón? ¿Y cada fascículo? ¿Y el nervio entero?',r:['Cada axón: **endoneuro**.','Cada fascículo: **perineuro**.','El nervio: **epineuro**.']}]}
+]];
+
+/* chaque question reçoit son numéro, et chaque sous-question ses points */
+const QS={};
+EX.forEach((l,e)=>l.forEach((q,i)=>{q.id=(e+1)+'-'+(i+1);let k=0;q.s.forEach(s=>{s.k=k;s.n=s.l?s.l.reduce((a,r)=>a+r.length-1,0):s.r.length;k+=s.n});q.n=k;QS[q.id]=q}));
+
+/* ——— ce qu'il a coché : prog[id] = [suite de 0 et 1, quand] ——— */
+const S={view:'home',prog:ls.get('fis-prog',{}),a:null};
+let db=null,pend={},tmr=0,exists=null,busy=false,horl=0;
+const valide=(id,v)=>QS[id]&&Array.isArray(v)&&typeof v[0]==='string'&&v[0].length===QS[id].n&&/^[01]+$/.test(v[0]);
+for(const id in S.prog)if(!valide(id,S.prog[id]))delete S.prog[id];
+const compte=b=>b.split('1').length-1;
+const noteQ=id=>S.prog[id]?compte(S.prog[id][0])*PT:null;
+function later(ms){clearTimeout(tmr);tmr=setTimeout(flush,ms)}
+async function flush(){
+  if(!db||busy||!Object.keys(pend).length)return;
+  const p=pend;pend={};busy=true;
+  try{const ref=db.doc('progreso/fisio');if(exists===null)exists=(await ref.get()).exists;
+    if(exists)await ref.update({q:p,t:Date.now()});else{await ref.set({q:{...S.prog},t:Date.now()});exists=true}
+  }catch(e){pend={...p,...pend};exists=null;setTimeout(()=>later(0),5000)}
+  busy=false;if(Object.keys(pend).length)later(700);
+}
+async function loadProg(){
+  try{const s=await db.doc('progreso/fisio').get();exists=s.exists;const q=s.exists?(s.data().q||{}):{};
+    for(const id in q){const v=q[id];if(valide(id,v)&&(!S.prog[id]||v[1]>S.prog[id][1]))S.prog[id]=v.slice()}
+    for(const id in S.prog)if(!q[id]||S.prog[id][1]>q[id][1])pend[id]=S.prog[id];
+    ls.set('fis-prog',S.prog);if(Object.keys(pend).length)later(700);if(S.view==='home')home();
+  }catch(e){}
+}
+const saveSes=o=>{if(db)db.collection('sesiones').add(o).catch(()=>{})};
+
+/* ——— accueil ——— */
+const fait=e=>EX[e].every(q=>S.prog[q.id]);
+const noteE=e=>EX[e].reduce((s,q)=>s+(noteQ(q.id)||0),0);
+const quand=e=>Math.max(...EX[e].map(q=>S.prog[q.id]?S.prog[q.id][1]:0));
+const jour=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+function home(){
+  S.view='home';S.a=null;ls.set('fis-cours',null);clearInterval(horl);document.body.classList.remove('focus');
+  const i=EX.findIndex((_,e)=>!fait(e)),manq=Object.keys(S.prog).some(id=>S.prog[id][0].includes('0'));
+  const by={};Object.values(QS).forEach(q=>(by[q.t]||(by[q.t]=[])).push(q));
+  app.innerHTML=`<div class="grid"><section><h2>Les 8 examens</h2>
+   <button type="button" class="btn main big1" data-e="${i<0?0:i}">${i<0?'Refaire l\'examen 1':`Commencer l'examen ${i+1}`}</button>
+   <div class="exs">${EX.map((l,e)=>{const f=fait(e);return`<button type="button" data-e="${e}"><b>Examen ${e+1}</b><span>Cours ${l.map(q=>q.t).sort((a,b)=>a-b).filter((t,j,a)=>a.indexOf(t)===j).join(', ')}</span>${f?`<span class="st f">${n2(noteE(e))}<small>sur 2,5, le ${jour(quand(e))}</small></span>`:'<span class="st">À faire</span>'}</button>`}).join('')}</div></section>
+  <section><h2>Comment faire</h2><ol class="pas">
+   <li><span>Une feuille, un stylo, <b>25 minutes</b>, sans notes. À l'examen, tu as 45 minutes pour toutes les questions courtes : la physio en est la moitié.</span></li>
+   <li><span>Écris <b>court</b>, en espagnol, avec le mot exact. Un point = une idée.</span></li>
+   <li><span>Ne laisse <b>rien de vide</b> : sur la feuille de la prof, seul le test enlève des points.</span></li>
+   <li><span>Touche « Corriger » et coche ce que tu avais écrit. Le reste, ajoute-le <b>en rouge</b> sur ta feuille.</span></li></ol>
+   <div class="bloc"><h2>Un seul cours</h2><select id="cours" aria-label="Choisir un cours"><option value="">Choisis un cours</option>${Object.keys(by).sort((a,b)=>parseFloat(a)-parseFloat(b)||a.localeCompare(b)).map(t=>`<option value="${t}">${t} · ${TEMA[t][0]} (${by[t].length>1?by[t].length+' questions':'1 question'})</option>`).join('')}</select></div>
+   ${manq?'<div class="bloc"><h2>Ce qui manquait</h2><p class="note" style="margin-top:8px">Tout ce que tu n\'avais pas écrit, cours par cours.</p><div class="row2" style="margin-top:10px"><button type="button" class="btn" data-a="manque">Le relire</button></div></div>':''}
+  </section></div>`;
+}
+
+/* ——— un examen (ou un cours) : S.a = {titre, ids, t0, t1, b: {id: [0, 1, …]}} ——— */
+function ouvre(titre,ids,ex){S.a={titre,ids,ex:ex||0,t0:Date.now(),t1:0,b:{}};garde();paint();scrollTo(0,0)}
+const garde=()=>ls.set('fis-cours',S.a);
+const total=a=>a.ids.reduce((s,id)=>s+QS[id].n,0)*PT;
+const acquis=a=>a.ids.reduce((s,id)=>s+(a.b[id]||[]).reduce((x,y)=>x+y,0),0)*PT;
+const chrono=()=>{const a=S.a,s=Math.floor(((a.t1||Date.now())-a.t0)/1000),h=Math.floor(s/60);return`${h}:${String(s%60).padStart(2,'0')}`};
+function tic(){const a=S.a,h=document.getElementById('h');if(!a||a.t1||!h)return;h.textContent=chrono();const f=Date.now()-a.t0>minutes(a)*6e4;h.classList.toggle('fin',f)}
+const minutes=a=>Math.max(5,Math.round(total(a)*10));
+function tableau(q,s,rep){
+  const b=S.a.b[q.id]||[];let k=s.k;
+  return`<div class="tw"><table class="${rep?'k':'v'}${s.c.length<3?' d':''}" lang="es"><thead><tr><th></th>${s.c.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.l.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c,j)=>{if(!rep)return'<td class="v"></td>';const i=k++;return`<td class="r"><button type="button" class="c" role="checkbox" aria-checked="${!!b[i]}" data-k="${q.id}.${i}"><span data-l="${esc(s.c[j])}">${md(c)}</span></button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function paint(){
+  const a=S.a,rep=!!a.t1;S.view='ex';document.body.classList.add('focus');clearInterval(horl);
+  app.innerHTML=`<div class="feuille"><div class="barre"><b>${esc(a.titre)}</b><span class="h" id="h" role="${rep?'status':'timer'}">${rep?`${n2(acquis(a))} / ${nu(total(a))}`:chrono()}</span><button type="button" class="btn sm quiet" data-a="home">${rep?'Fermer':'Arrêter'}</button></div>
+  <p class="note" style="margin-top:14px">${rep?`Coche ce que tu avais écrit, même avec d'autres mots. Dans le doute, ne coche pas. Tu as mis ${chrono()}.`:`${a.ids.length>1?a.ids.length+' questions':'1 question'}, ${nu(total(a))} ${total(a)>=2?'points':'point'}, ${minutes(a)} minutes. Réponds sur ta feuille.`}</p>
+  ${a.ids.map((id,i)=>{const q=QS[id],un=q.s.length===1;return`<section class="q" lang="es"><h3>${i+1}. ${esc(q.e)} <span class="pts">(${pts(q.n*PT)}${un&&q.s[0].l?'; 0,05 por casilla':''})</span></h3>${q.f?`<div class="fig">${FIG[q.f]()}</div>`:''}
+   ${q.s.map((s,j)=>`<div class="sb">${un?'':`<div class="sq"><p><b>${'ABCDEF'[j]})</b> ${esc(s.q)} <span class="pts">(${nu(s.n*PT)}${s.l?'; 0,05 por casilla':''})</span></p>${rep&&s.n>1?`<button type="button" class="btn sm quiet" lang="fr" data-t="${id}.${j}">Tout</button>`:''}</div>`}
+    ${un&&rep?`<div class="row2" style="margin-top:0"><button type="button" class="btn sm quiet" lang="fr" data-t="${id}.${j}">Tout</button></div>`:''}
+    ${s.l?tableau(q,s,rep):rep?`<div class="cr">${s.r.map((r,x)=>`<button type="button" class="c" role="checkbox" aria-checked="${!!(a.b[id]||[])[s.k+x]}" data-k="${id}.${s.k+x}"><span>${md(r)}</span></button>`).join('')}</div>`:''}</div>`).join('')}</section>`}).join('')}
+  <div id="bas"></div></div>`;
+  bas();if(!rep)horl=setInterval(tic,1000);
+}
+function pertes(){const a=S.a,p={};a.ids.forEach(id=>{const q=QS[id],b=a.b[id]||[];q.s.forEach(s=>{for(let i=0;i<s.n;i++)if(!b[s.k+i]){const t=s.t||q.t;p[t]=(p[t]||0)+1}})});return Object.entries(p).sort((x,y)=>y[1]-x[1])}
+function bas(){
+  const a=S.a,z=document.getElementById('bas');if(!z)return;
+  if(!a.t1){z.innerHTML='<div class="row2"><button type="button" class="btn main" data-a="corr">Corriger</button></div>';return}
+  const n=acquis(a),m=total(a),p=pertes(),r=n/m,suite=a.ex&&EX.findIndex((_,e)=>e!==a.ex-1&&!fait(e));
+  z.innerHTML=`<section style="padding-top:26px"><div class="score"><span class="big">${n2(n)}</span><p>sur ${nu(m)}. ${r===0?'Coche d\'abord ce que tu avais écrit.':r<.3?'Sous les 30 % : relis les fiches ci-dessous, puis refais-le demain.':r<.5?'Le minimum est là. Relis ce qui manque, puis refais-le.':r<.8?'Bien. Ajoute en rouge ce qui manque.':'Très bien. Passe au suivant.'}</p></div>
+  ${p.length&&r>0?`<h3 style="margin-top:22px">Où sont partis tes points</h3><ul class="perd">${p.map(([t,c])=>`<li><span>${t} · ${esc(TEMA[t][0])} <span class="note">(« Fiches Anat », page ${TEMA[t][1]})</span></span><span>−${n2(c*PT)}</span></li>`).join('')}</ul>`:''}
+  <div class="row2">${suite>=0&&suite!==false&&a.ex?`<button type="button" class="btn main" data-e="${suite}">Examen ${suite+1}</button>`:''}<button type="button" class="btn" data-a="refaire">Le refaire</button><button type="button" class="btn quiet" data-a="home">Fermer</button></div></section>`;
+}
+function note(){const h=document.getElementById('h');if(h)h.textContent=`${n2(acquis(S.a))} / ${nu(total(S.a))}`}
+function coche(ids){
+  const a=S.a,t=Date.now();ids.forEach(id=>{const s=Array.from({length:QS[id].n},(_,i)=>(a.b[id]||[])[i]?1:0).join('');S.prog[id]=[s,t];pend[id]=S.prog[id]});
+  ls.set('fis-prog',S.prog);later(700);garde();note();bas();
+}
+function corr(){const a=S.a;a.t1=Date.now();garde();paint();scrollTo(0,0)}
+function ferme(){const a=S.a;if(a&&a.t1&&acquis(a)>0){coche(a.ids);saveSes({titre:a.titre,ini:a.t0,fin:a.t1,nota:Math.round(acquis(a)*100)/100,max:Math.round(total(a)*100)/100,det:JSON.stringify(a.ids.map(id=>[id,S.prog[id][0]]))})}}
+
+/* ——— tout ce qui manquait, par cours ——— */
+function manque(){
+  S.view='manque';document.body.classList.add('focus');const by={};
+  Object.values(QS).forEach(q=>{const v=S.prog[q.id];if(!v)return;q.s.forEach(s=>{const m=[];if(s.l){let k=s.k;s.l.forEach(r=>r.slice(1).forEach((c,j)=>{if(v[0][k++]==='0')m.push(`${esc(r[0])}, ${esc(s.c[j])}: ${md(c)}`)}))}else s.r.forEach((r,x)=>{if(v[0][s.k+x]==='0')m.push(md(r))});
+    if(m.length){const t=s.t||q.t;(by[t]||(by[t]=[])).push([s.l?q.e:s.q,m])}})});
+  app.innerHTML=`<div class="feuille"><div class="barre"><b>Ce qui manquait</b><button type="button" class="btn sm quiet" data-a="home">Fermer</button></div><p class="note" style="margin-top:14px">Lis la question, réponds de tête, puis regarde.</p>${Object.keys(by).sort((a,b)=>parseFloat(a)-parseFloat(b)||a.localeCompare(b)).map(t=>`<h2 style="margin-top:28px">${t} · ${esc(TEMA[t][0])}</h2>${by[t].map(([q,m])=>`<div class="man" lang="es"><p><b>${esc(q)}</b></p><ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`).join('')}</div>`;scrollTo(0,0);
+}
+
+const go={home:()=>{ferme();home();scrollTo(0,0)},corr,manque,refaire:()=>{ferme();const a=S.a;ouvre(a.titre,a.ids,a.ex)}};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.k){const i=d.k.lastIndexOf('.'),id=d.k.slice(0,i),k=+d.k.slice(i+1),b=S.a.b[id]||(S.a.b[id]=Array(QS[id].n).fill(0));b[k]=b[k]?0:1;t.setAttribute('aria-checked',!!b[k]);coche([id]);return}
+  if(d.t){const i=d.t.lastIndexOf('.'),id=d.t.slice(0,i),s=QS[id].s[+d.t.slice(i+1)],b=S.a.b[id]||(S.a.b[id]=Array(QS[id].n).fill(0)),plein=b.slice(s.k,s.k+s.n).every(Boolean);for(let x=0;x<s.n;x++){b[s.k+x]=plein?0:1;app.querySelector(`[data-k="${id}.${s.k+x}"]`)?.setAttribute('aria-checked',!plein)}coche([id]);return}
+  if(d.e!==undefined){ferme();const n=+d.e;ouvre('Examen '+(n+1),EX[n].map(q=>q.id),n+1);return}
+  if(d.a&&go[d.a])go[d.a]();
+});
+document.addEventListener('change',e=>{if(e.target.id==='cours'&&e.target.value){const t=e.target.value;ouvre('Cours '+t,Object.values(QS).filter(q=>q.t===t).map(q=>q.id))}});
+
+const bon=a=>a&&typeof a.t0==='number'&&Array.isArray(a.ids)&&a.ids.length&&a.ids.every(i=>QS[i])&&a.b&&typeof a.b==='object';
+function start(d){const a=d&&bon(d.a)?d.a:ls.get('fis-cours',null);if(bon(a)&&Date.now()-a.t0<864e5){S.a=a;paint()}else home()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({a:S.a}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+window.claude?.use?.('db')?.then(d=>{if(d){db=d;loadProg()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

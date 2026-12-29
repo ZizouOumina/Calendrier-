@@ -603,7 +603,8 @@ J = lambda iso, *x, **k: jour(iso, journee(iso, *x, **k))
 # Le reste glisse d'un jour : Epi, Bio et Doc du 28 décembre au 2 janvier ; l'Antro (98 pages, examen le 20) passe après
 # l'examen de Bio, les 14 et 15 janvier. Les quatre jours pleins d'Anat (3 → 6 janvier) ne bougent pas.
 FILES['Anat']['q'] = []
-COMMENT_FICHE = {'7': "Ta fiche et ton appli d'anatomie : région par région, tu regardes le muscle, tu caches, tu dis son nom, où il s'attache et ce qu'il fait."}
+PAGE_ANAT = {'6.3': 47, '7': 52, '8': 66, '9.1': 70, '9.2': 75, '10.1': 79, '10.2': 85, '11': 88, '12.1': 93, '12.2': 97, '13.1': 101, '13.2': 107}   # « Fiches Anat » (outils/fiches/toutes.py)
+COMMENT_FICHE = {'7': "Ta fiche (page 52 du fichier « Fiches Anat ») et ton appli d'anatomie : région par région, tu regardes le muscle, tu caches, tu dis son nom, où il s'attache et ce qu'il fait."}
 # 26 décembre, 11:30 : « je dois pouvoir reconnaître les images, donc faut que je m'entraîne là-dessus et j'ai des laminas aussi ». À l'examen, 2,5 points
 # sur 10 sont des images (10 structures sur 4 planches, 8 photos d'histologie). La page « Images d'Anat » (outils/images) : à la fin de chaque
 # cours qui a des images, dans les blocs de QCM du matin, et dans les blocs « images » du 4 et du 6 janvier.
@@ -611,15 +612,17 @@ IMAGES_COURS = {'6.3': '10 images du cours', '8': '10 images du cours', '9.2': '
                 '10.1': "4 planches de l'encéphale", '10.2': '4 planches de la moelle et des nerfs'}
 R.update({
  'Anat : images': "« Images d'Anat » : « Comme à l'examen » avec tous les cours cochés (2,5 points), puis « Mes ratées » en « De tête », jusqu'à la dernière. Puis tes 3 láminas de tête : squelette, nerveux, muscles.",
- 'Anat : examen blanc complet': "Comme le vrai : 90 min chrono, sans notes, téléphone ailleurs. 45 min : page QCM, examen blanc de 30 questions. Puis 45 min : « Images d'Anat », « Comme à l'examen » (2,5 points), et 3 questions de physio écrites à la main (2,5 points).",
+ 'Anat : examen blanc complet': "Comme le vrai : 90 min chrono, sans notes, téléphone ailleurs. 45 min : page QCM, examen blanc de 30 questions. Puis 45 min à la main : « Images d'Anat », « Comme à l'examen » (2,5 points), et « Questions de physio », l'examen 3 (4 questions, 2,5 points). Tu corriges les questions écrites à 12:00, pas avant.",
  'Anat : tes erreurs': R['Anat : tes erreurs'] + " Puis « Mes ratées » dans « Images d'Anat ».",
  'Anat : dernier tour': "Léger : ta feuille d'erreurs, puis « Mes ratées » dans « Images d'Anat ». Rien de nouveau, pas de chrono.",
 })
-def cours_fiche(t, fin, note='', retard=None):
-    """Un cours d'Anat dans un bloc, avec sa fiche ; ses cartes viennent à l'Anki."""
+def cours_fiche(t, fin, note='', retard=None, avant=''):
+    """Un cours d'Anat dans un bloc, avec sa fiche ; ses cartes viennent à l'Anki. avant : ce qu'il lit en premier ; note : le découpage du bloc."""
     d, c = QTE['Anat'][t]
-    return ('Anat ' + t, tema('Anat', t) + '. ' + (COMMENT_FICHE.get(t) or "Ta fiche, une partie à la fois : tu lis, tu caches, tu redis à voix haute. "
-            "Les %d diapos ouvertes à côté, pour les images." % d) + " Puis une série de 10 QCM du tema"
+    fiche = COMMENT_FICHE.get(t) or ("Ta fiche (page %d du fichier « Fiches Anat »), une partie à la fois : tu lis, tu caches, tu redis à voix haute. Les %d "
+                                     "diapos ouvertes à côté, pour les images." % (PAGE_ANAT[t], d))
+    if avant.endswith(' : '): fiche = fiche[0].lower() + fiche[1:]
+    return ('Anat ' + t, tema('Anat', t) + '. ' + avant + fiche + " Puis une série de 10 QCM du tema"
             + (" et, dans « Images d'Anat », " + IMAGES_COURS[t] + " (moins de 10 min)" if t in IMAGES_COURS else '') + ". Pas les cartes : "
             "elles viennent à l'Anki." + note + " Téléphone dans une autre pièce. " + (retard or "Pas fini à %s ? Tu finis d'abord, le cours suivant se décale.").replace('%s', fin))
 # ── Samedi 26 : le départ repoussé trois fois (12:00, 15:00, 17:00), puis, à 17:11, « je commence demain à 5h30 […] ce soir dodo super tôt et
@@ -642,6 +645,21 @@ SOIR_26 = ("Pas de révision ce soir. La laverie, et tu ranges l'appart pendant 
            "du soleil. À 19:00 : ton riz au rice cooker.")
 VEILLE_27 = ("Prépare demain : la fiche du 6.3 ouverte sur ton bureau, ton réveil à 05:30, loin du lit. Lumières basses.")
 PEAU_ACHAT = PEAU + " Pas encore de rétinol ? Le nettoyant, l'hydratant, c'est tout."
+# 29 décembre, 05:20 : la page « Questions de physio » (projets-claude/projet-dentaire/questions-ouvertes/questions-physio.html), 8 examens de 4
+# questions comme la partie Fisiología du simulacro (2,5 points, 25 min), avec les réponses modèles. Un seul examen par bloc serait trop court : deux.
+def physio(a, b, fin=''):
+    return ('Anat : questions écrites', "Page « Questions de physio » : examens %d et %d, 25 min chacun, à la main sur une feuille, sans notes, téléphone ailleurs. "
+            "Après chaque examen, « Corriger » : tu coches ce que tu avais écrit, tu ajoutes le reste en rouge. Il te reste du temps ? « Ce qui manquait »%s" % (a, b, fin or '.'))
+CORRECTION_5 = ('Anat : correction', "Corrige l'examen blanc. Les questions écrites d'abord : « Questions de physio », examen 3, « Corriger », tu coches ce que tu avais "
+                "écrit, le reste en rouge. Puis les QCM : pour chaque erreur, pourquoi, et relis le passage sur ta fiche. Redessine de tête les tableaux de ces "
+                "cours. Puis page QCM, « Mes erreurs », jusqu'à la dernière.")
+def nuit(iso, n, lignes):
+    """La fin d'une nuit de travail (après minuit), écrite en tête du lendemain ; n : le numéro du dernier bloc d'avant minuit."""
+    g = []
+    for h, x, *c in lignes:
+        if isinstance(x, int): n += 1; g.append([h, *bloc(n, c[0], x)])
+        else: g.append([h, x] + [y for y in c if y])
+    NUIT[iso] = g
 def compose(iso, lignes):
     """Une journée écrite à la main. (heure, label[, consigne]), ou (heure, durée en minutes, spec) pour un bloc, numéroté dans l'ordre."""
     FAITS['hier'], FAITS['auj'] = FAITS['auj'], []
@@ -661,9 +679,9 @@ compose('2026-12-26', [
     ('19:20', 'Dîner', diner('2026-12-26') + " Prépare ton shake de demain dans le blender, au frigo."), ('20:00', 'Temps libre', VEILLE_27),
     ('20:30', 'Écran off', "Écrans éteints, téléphone qui charge hors de la chambre. Lumière douce."), ('20:40', 'Peau + étirements', PEAU_ACHAT),
     ('21:15', 'Brossage de dents'), ('21:30', 'Coucher', coucher(lever='05:30'))])
-# Dimanche 27, tel qu'il s'est passé : levé à 13:05, le 6.3 fini à 13:16, la salle à 17:15, au lit à 20:15.
+# Dimanche 27, tel qu'il s'est passé : levé à 13:05, la salle à 17:15, au lit à 20:15 ; pas de cours (« ce soir j'ai rien fait »).
 compose('2026-12-27', [
-    ('13:05', 'Lever, lumière, shake', "Ton shake, puis la fin du 6.3."), ('13:20', 'Temps libre', "Le 6.3 est fini : 12 cours d'Anat sur 23."),
+    ('13:05', 'Lever, lumière, shake', "Ton shake."), ('13:20', 'Temps libre', "11 cours d'Anat sur 23, de 1.1 à 6.2. Le 6.3 est le prochain."),
     ('14:45', 'Déjeuner', DEJ_DIMANCHE), ('17:15', '💪 Salle', "Épaules, dos, bras, avant-bras."), ('19:10', 'Douche + préparation'),
     ('20:15', 'Coucher', "Au lit. Réveils à 07:30, 07:35 et 07:40, téléphone loin du lit, volume à fond.")])
 # ── Samedi 26, 14:50 : « Lance les fiches des cours de biocell et de épi. Et les qcm » ───────────────────────────────────────
@@ -693,11 +711,10 @@ R.update({
 for k in R:
     if k.startswith(('Epi : page blanche', 'Bio : page blanche')):
         R[k] = R[k].replace('vérifie dans le cours', 'vérifie avec ta fiche').replace('relis la diapo, redis-la', 'relis-le sur ta fiche, redis-le')
-BENZAC = ("À la pharmacie : le Benzac Wash (gel lavant, sans ordonnance), pour ton dos dès demain matin ; il décolore le linge, il te faut une "
-          "serviette blanche.")
-COURSES_29 = COURSES_SEMAINE.replace('cuisine de demain soir. Retour pour 19:15.', "cuisine de demain midi. " + BENZAC + " Pas encore pris ? Druni ou "
-                                     "Primor : " + RETINOL + ". Retour pour 17:50, l'heure de la prière.").replace(", créatine s'il en manque", '')
-assert COURSES_29.endswith('la prière.') and 'créatine' not in COURSES_29
+LISTE_29 = COURSES_SEMAINE[COURSES_SEMAINE.index('6 L de lait'):COURSES_SEMAINE.index(", créatine s'il en manque")]
+COURSES_29 = ("La pharmacie d'abord, elle ferme avant le supermarché : le Benzac Wash (gel lavant, sans ordonnance), pour ton dos dès demain matin ; il décolore le "
+              "linge, il te faut une serviette blanche. Puis les courses, selon ce que tu as déjà : " + LISTE_29 + "." + PANIER + " Pas encore pris ? Druni ou Primor : "
+              + RETINOL + ". Au retour : 400 g de poulet au congélateur pour dimanche, 300 g au frigo pour la cuisine de demain midi, et ton riz lancé à 20:05.")
 # ── Dimanche 27, 20:01 : tous les tableaux et tous les QCM d'Anat ─────────────────────────────────────────────────────────────
 # Ce qui reste, cours par cours : (tableaux, où ils sont, QCM ratés à la dernière réponse, QCM jamais vus), d'après sa page QCM lue le
 # 27 décembre à 15:42 ; pour les cours du 28 et du 29, la première série de 10 est déjà ôtée. 3 min par tableau, 36 s par question.
@@ -730,67 +747,81 @@ R.update({
                       "cours. Puis page QCM, « Mes erreurs », jusqu'à la dernière.",
 })
 MATIN = 'La prière de l\'aube, puis ta page de Coran.'
-# lundi 28, mardi 29 et mercredi 30 au matin : les onze derniers cours d'Anat, un par bloc. Lundi commence à 15:00 ; le retour vers 05:30 se fait en trois
-# jours (08:00, 06:30, 05:30) ; ni EMOM ni salle avant le jeudi 31, un seul shake le mercredi, puis tout reprend.
+# ── Lundi 28, 17:12 : « je vais réviser jusque 4 h du matin » ; 17:50 : « je n'ai pas fait le 6.3 » ; 21:48 : « je commence à 22h00 » ─────────────
+# Les douze derniers cours d'Anat, un par bloc, dans l'ordre : quatre dans la nuit de lundi à mardi (22:00 → 03:35), six mardi (lever 10:30), deux mercredi
+# (18:05 et 20:00) : finis mercredi 30 à 21:10. Un cours qui manque encore : jeudi 31, 18:05. Lever 07:30 mercredi, 05:30 jeudi. Les anciens cours du mardi et du
+# mercredi soir (3.1, 4 et 5) passent au mercredi 6 janvier. Ni EMOM ni salle avant le jeudi 31, un seul shake le mercredi, puis tout reprend.
 FINIS = "Pas fini à %s ? Tu finis d'abord, puis tu manges."
+PAUSE_LOIN = "10 min debout : de l'eau, de l'air, loin des écrans."
+COUPE_90 = " 45 min, 5 min debout, 40 min."
 def ecran(h): x = ECRAN_5.replace('05:30, 05:35, 05:40', h); assert x != ECRAN_5; return x
 compose('2026-12-28', [
     ('13:00', 'Lever, lumière', "Debout, toutes les lumières allumées, de l'eau par petites gorgées."), ('14:15', 'Douche', douche('2026-12-28')),
     ('14:35', 'Prière + manger léger', "La prière de midi (avant 15:30). Puis de l'eau par petites gorgées, et un peu de riz blanc ou de pâtes nature, avec une "
      "banane. Petite quantité, doucement."),
-    ('15:00', 60, cours_fiche('8', '16:00')), ('16:00', 'Prière + pause', "La prière de l'après-midi, de l'eau par petites gorgées, 5 min à la fenêtre ou dehors."),
-    ('16:15', 90, cours_fiche('9.1', '17:45')),
-    ('17:45', 'Prière + pause', "La prière du coucher du soleil dès qu'elle entre (vers 17:50). De l'eau, une banane si tu as faim, loin des écrans."),
-    ('18:10', 70, cours_fiche('9.2', '19:20', " Ton riz lancé à 18:50.", FINIS)),
-    ('19:20', 'Dîner', "La prière de la nuit dès qu'elle entre (vers 19:20). Du riz blanc, 100 g (cru), peu gras, avec 2 œufs si tu as faim. Commence par la "
-     "moitié. Pas de créatine ce soir."),
-    ('20:05', 70, cours_fiche('10.1', '21:15', " Le dernier de la journée, si tu tiens. Trop fatigué ? Il passe à demain, 18:05.", "Stop à %s.")),
-    ('21:15', 'Anki du soir + bilan', "Les cartes dues, les rouges d'abord, 20 min au plus. Puis deux lignes sur ta feuille : ce qui est fait, ce qui passe à demain."),
-    ('21:35', 'Peau + étirements', PEAU_ACHAT), ('22:30', 'Écran off', ecran('08:00, 08:05, 08:10')), ('22:45', 'Brossage de dents'),
-    ('23:00', 'Coucher', coucher(lever='08:00'))])
+    ('15:00', 'Temps libre', "Les cours commencent ce soir à 22:00, jusqu'à 04:00."),
+    ('17:50', 'Prière + pause', "La prière du coucher du soleil dès qu'elle entre (vers 17:50). De l'eau, une banane si tu as faim."), ('18:10', 'Temps libre'),
+    ('20:25', 'Dîner', "La prière de la nuit d'abord. Du riz blanc, 100 g (cru), peu gras, avec 2 œufs si tu as faim. Commence par la moitié. Pas de créatine ce soir."),
+    ('21:05', 'Temps libre', "Ta fiche du 6.3 ouverte sur ton bureau, un grand verre d'eau."),
+    ('22:00', 75, cours_fiche('6.3', '23:15', " 40 min, 5 min debout, 30 min.")),
+    ('23:15', 'Pause', "10 min debout : de l'eau, de l'air. Pas de Red Bull ni de café : tu dors à 04:20."), ('23:25', 60, cours_fiche('8', '00:25'))])
+nuit('2026-12-29', 2, [
+    ('00:25', 'Pause : tu manges un peu', "Une banane et un skyr, de l'eau, 10 min debout."), ('00:45', 90, cours_fiche('9.1', '02:15', COUPE_90)), ('02:15', 'Pause', PAUSE_LOIN),
+    ('02:25', 70, cours_fiche('9.2', '03:35', avant="Le dernier cours de la nuit. ", retard="Tu relis trois fois la même phrase ? Tu vas te coucher, tu le fais mardi à "
+     "11:10. Pas fini à %s ? Tu continues jusqu'à 04:00, l'Anki saute.")),
+    ('03:35', 'Anki : les cartes dues', "Les cartes dues, les rouges d'abord : elles te ramènent tes anciens cours. Pas de nouvelles cartes à cette heure-ci. Stop à 04:00."),
+    ('04:00', 'Peau (version courte)', "Sans les étirements ce soir. Visage au nettoyant, dos rincé à l'eau tiède, séché en tamponnant. Si tu as déjà le rétinol et que c'est "
+     "ton soir : un petit pois pour tout le visage, sur peau sèche, pas au coin des yeux, des narines ni des lèvres ; les mains lavées après. Hydratant si ça tire. Pas "
+     "encore de rétinol ? Le nettoyant, l'hydratant, c'est tout. Puis deux lignes sur ta feuille : ce qui est fait, ce qui reste."),
+    ('04:10', 'Écran off', "Écrans éteints. Ton téléphone reste dans la chambre, loin du lit, volume à fond. Un réveil à 07:50 pour la prière, puis trois pour te lever : "
+     "10:30, 10:35, 10:40. Lumière douce."), ('04:15', 'Brossage de dents'),
+    ('04:20', 'Coucher', "Au lit. Pas endormi au bout de 20 min : lève-toi, lumière faible, une lecture sur papier, et reviens quand tes yeux se ferment. 07:50 pour la prière, "
+     "tu te recouches, et lever à 10:30."),
+    ('07:50', "Prière de l'aube, puis tu te recouches", "La prière de l'aube (avant 08:18). Lumière faible, pas de téléphone, et tu te recouches jusqu'à 10:30.")])
 compose('2026-12-29', [
-    ('08:00', 'Lever, lumière', "Debout au premier réveil. Toutes les lumières allumées, les toilettes, un verre d'eau, et la prière tout de suite."),
-    ('08:05', 'Prière + Coran (1 page)', "La prière de l'aube d'abord (avant 08:18), puis ta page de Coran."),
-    ('08:20', 'Petit-déj + douche', "Une banane et un skyr, ou un peu de riz blanc. Pas de shake aujourd'hui. Puis la douche. " + douche('2026-12-29')),
-    ('08:40', 50, cours_fiche('10.2', '09:30', " La suite du 10.1, et le plus court de la journée.")),
-    ('09:30', 'Pause', "10 min debout : de l'eau, de l'air, une banane si tu as faim."), ('09:40', 90, cours_fiche('11', '11:10')), ('11:10', 'Pause', PAUSE_10),
-    ('11:20', 90, cours_fiche('12.1', '12:50', retard=FINIS)),
-    ('12:50', 'Déjeuner', "Des pâtes, 100 g (cru), 2 ou 3 œufs, 1 tomate, un peu d'huile d'olive, sel iodé. Commence par la moitié, le reste si tu as encore faim. Une "
-     "boîte de poulet de dimanche ? Seulement si elle est restée au frigo et qu'elle sent bon ; un doute, tu la jettes. La prière de midi entre vers 13:05."),
-    ('13:25', '🚶 Marche au soleil', MARCHE_5.replace('14:20', '13:40')), ('13:40', 70, cours_fiche('12.2', '14:50')), ('14:50', 'Pause', PAUSE_10),
-    ('15:00', 90, cours_fiche('13.1', '16:30', retard="Pas fini à %s ? Tu le finis à 18:05.")),
-    ('16:30', 'Prière + goûter', "La prière de l'après-midi. Puis une banane ou un skyr, si tu as faim."), ('16:45', '🛒 Courses', COURSES_29),
-    ('18:05', 85, cours_fiche('13.2', '19:30', " La prière du coucher du soleil d'abord (vers 17:50), ton riz lancé à 19:00. Il manque un cours (le 10.1, ou la fin "
-     "du 13.1) ? C'est lui que tu fais ici, et le 13.2 passe à mercredi soir, 18:05.", FINIS)),
-    ('19:30', 'Dîner', "La prière de la nuit d'abord. Ton riz, 100 g (cru), 3 œufs, 1 tomate et ¼ de concombre, 10 ml d'huile d'olive, sel iodé. Commence par la "
-     "moitié, le reste si tu as encore faim. Après, 1 orange. Pas de créatine ce soir."),
-    ('20:15', 'Anki du soir + bilan', "Les cartes dues, les rouges d'abord, 40 min au plus. Puis deux lignes sur ta feuille : où tu en es dans chaque "
-     "matière, ce qui passe à demain."),
-    ('21:10', 'Peau + étirements', PEAU), ('21:30', 'Écran off', ecran('06:30, 06:35, 06:40')), ('21:45', 'Brossage de dents'), ('22:00', 'Coucher', coucher(lever='06:30'))])
+    ('10:30', 'Lever, lumière', "Debout au premier réveil. Toutes les lumières allumées, les toilettes, un grand verre d'eau."),
+    ('10:40', 'Petit-déj + douche', "Une banane et un skyr, ou un peu de riz blanc. Pas de shake aujourd'hui. Puis la douche. " + douche('2026-12-29')),
+    ('11:10', 70, cours_fiche('10.1', '12:20', avant="Il manque un cours de cette nuit (6.3, 8, 9.1 ou 9.2) ? Commence par lui : tout se décale, dans l'ordre, et tu me "
+     "l'écris, je recale. Sinon : ")),
+    ('12:20', 'Pause', PAUSE_10), ('12:30', 50, cours_fiche('10.2', '13:20', retard=FINIS, avant="La suite du 10.1, et le plus court de la journée. ")),
+    ('13:20', 'Déjeuner', "La prière de midi d'abord. Des pâtes, 100 g (cru), 2 ou 3 œufs, 1 tomate, un peu d'huile d'olive, sel iodé. Commence par la moitié, le reste si tu "
+     "as encore faim. Une boîte de poulet de dimanche ? Seulement si elle est restée au frigo et qu'elle sent bon ; un doute, tu la jettes."),
+    ('14:00', '🚶 Marche au soleil', MARCHE_5.replace('14:20', '14:10')), ('14:10', 90, cours_fiche('11', '15:40', COUPE_90)),
+    ('15:40', 'Prière + goûter', "La prière de l'après-midi. Puis une banane ou un skyr, si tu as faim."), ('15:55', 90, cours_fiche('12.1', '17:25', COUPE_90)),
+    ('17:25', 'Pause', PAUSE_LOIN), ('17:35', 70, cours_fiche('12.2', '18:45', retard="Pas fini à %s ? La prière, les courses, et tu le finis après le dîner.")),
+    ('18:45', 'Prière + pause', "La prière du coucher du soleil (avant 19:20), un verre d'eau, puis tu sors faire les courses."), ('19:00', '🛒 Courses', COURSES_29),
+    ('20:30', 'Dîner', "La prière de la nuit d'abord. Ton riz, 100 g (cru), 3 œufs, 1 tomate et ¼ de concombre, 10 ml d'huile d'olive, sel iodé. Commence par la moitié, le "
+     "reste si tu as encore faim. Après, 1 orange. Pas de créatine ce soir."),
+    ('21:10', 90, cours_fiche('13.1', '22:40', COUPE_90, "Pas fini à %s ? Tu t'arrêtes : la fin passe à jeudi, 18:05.", "Le dernier de la journée. ")),
+    ('22:40', 'Anki du soir + bilan', "Les cartes dues, les rouges d'abord, 20 min au plus. Puis deux lignes sur ta feuille : où tu en es dans chaque matière, ce qui passe à "
+     "demain."), ('23:00', 'Peau + étirements', PEAU), ('23:15', 'Écran off', ecran('07:30, 07:35, 07:40').replace('Tes habits de demain et ton sac prêts', 'Tes habits de demain prêts')),
+    ('23:25', 'Brossage de dents'), ('23:30', 'Coucher', "Au lit. Pas endormi au bout de 20 min : lève-toi, lumière faible, une lecture sur papier, et reviens quand tes yeux se "
+     "ferment. Lever à 07:30.")])
 # du mercredi 30 au samedi 2 : l'Epi (1 053 min) puis la Bio (910 min) dans les blocs de 90 min ; les anciens cours d'Anat tôt le matin et le
-# soir (3.1, 4, 5, 6.1, 6.2, 6.3 ; les autres lundi 4) ; puis le 8, le 9.1 et le 9.2. La fin de la Bio tombe le dimanche 3 à 06:50.
-# mercredi, 18:05 : les 6 tableaux du 3.1 et ses 30 questions ratées, puis le 4 ; ses 43 questions jamais vues passent au mercredi 6, à 16:10.
-REVOIR_31 = ('Revoir 3.1 et 4 : tableaux + QCM', "Il manque un cours d'Anat (le 13.2, ou la fin du 7) ? C'est lui d'abord ; les tableaux d'ici passent au mercredi 6, "
-             "14:20. Tout est vu ? Le 3.1, celui qui te coûte le plus de points : ses 6 tableaux (« Anat en tableaux », onglet 3.1, les pièges d'abord), puis, page "
-             "QCM, touche 3.1 dans « Tes cours » et « Mes erreurs » : 30 questions que tu as ratées. Puis le 4 : ses 5 tableaux (onglet 4), puis touche 4 et "
-             "« Série de 10 » : 12 questions. " + METHODE_REVOIR + " Ton riz lancé à 18:45.")
-R['Anat : QCM 3.1 → 5'] = ("Page QCM : le 3.1 d'abord, « Série de 10 » à la chaîne, jusqu'à la dernière question (une quarantaine jamais vues). Puis une "
-                           "série de 10 de 3.2, de 4 et de 5. Puis « Images d'Anat » : 2 fois 10 images de 3.1, 3.2 et 4, les tissus où tu perds des points. "
-                           "Objectif 8/10 ; chaque erreur sur ta feuille, en rouge.")
+# soir dès le jeudi 31 (6.1, 6.2, 6.3, puis 8, 9.1, 9.2 ; les autres lundi 4 et mercredi 6). La fin de la Bio tombe le dimanche 3 à 06:50.
 compose('2026-12-30', [
-    ('06:30', 'Lever, lumière', "Debout au premier réveil. Toutes les lumières allumées, les toilettes, la balance, un grand verre d'eau."),
-    ('06:45', 'Prière + Coran (1 page)', "La prière de l'aube dès qu'elle entre (vers 06:45), puis ta page de Coran."),
-    ('06:55', 'Petit-déj + douche', "Une banane et un skyr. Puis la douche. " + douche('2026-12-30')),
-    ('07:15', 80, cours_fiche('7', '08:35', " Le dernier cours de l'Anat.", "Pas fini à %s ? Tu le finis ce soir à 18:05.")),
+    ('07:30', 'Lever, lumière', "Debout au premier réveil. Toutes les lumières allumées, les toilettes, la balance, un grand verre d'eau."),
+    ('07:40', 'Prière + Coran (1 page)', "La prière de l'aube d'abord (avant 08:18), puis ta page de Coran."),
+    ('07:55', 'Petit-déj + douche', "Une banane et un skyr. Puis la douche. " + douche('2026-12-30')),
     ('08:40', 90, E), ('10:10', 'Pause + demi-shake', "Mixe ton shake (" + COMPO + ") et bois-en la moitié, doucement. L'autre moitié au frigo, pour 15:50. Pas faim ? "
      "Une banane. De l'eau, de l'air."), ('10:20', 90, E), ('11:50', 'Pause', PAUSE_10), ('12:00', 90, E), ('13:30', 'Déjeuner', DEJ_30),
     ('14:00', '🚶 Marche au soleil', MARCHE_5), ('14:20', 90, E),
     ('15:50', 'Prière + demi-shake', "La prière de l'après-midi. Puis l'autre moitié de ton shake, doucement. Un seul shake aujourd'hui ; les deux reprennent demain."),
     ('16:10', 90, E), ('17:40', 'Pause', "La prière du coucher du soleil dès qu'elle entre (vers 17:50). De l'eau, de l'air, loin des écrans."),
-    ('18:05', 70, REVOIR_31), ('19:15', 'Dîner', diner('2026-12-30').replace("Après, 1 orange et la créatine, 5 g.", "Après, 1 orange. La créatine reprend demain soir, 5 g.")),
-    ('20:00', 60, revoir('5')), ('21:00', 'Anki du soir + bilan', ANKI_SOIR), ('21:10', 'Peau + étirements', peau('2026-12-30')), ('21:30', 'Écran off', ECRAN_5),
-    ('21:45', 'Brossage de dents'), ('22:00', 'Coucher', coucher())])
-J('2026-12-31', [revoir('6.2')] + [E + Bi] * 5 + [revoir('6.3'), revoir('6.1')])
+    ('18:05', 70, cours_fiche('13.2', '19:15', " Ton riz lancé à 18:45.", FINIS)),
+    ('19:15', 'Dîner', diner('2026-12-30').replace("Après, 1 orange et la créatine, 5 g.", "Après, 1 orange. La créatine reprend demain soir, 5 g.")),
+    ('20:00', 70, cours_fiche('7', '21:10', " 40 min, 5 min debout, 25 min.", "Pas fini à %s ? Tu t'arrêtes : la fin passe à jeudi, 18:05.",
+     "Le dernier cours de l'Anat : après lui, les 23 sont vus. ")),
+    ('21:10', 'Peau + étirements', peau('2026-12-30')), ('21:30', 'Écran off', ECRAN_5), ('21:45', 'Brossage de dents'), ('22:00', 'Coucher', coucher())])
+# mercredi 6 : le 3.1 (celui qui lui coûte le plus de points), le 4 et le 5 : 17 tableaux, puis leurs 91 questions
+REVOIR_6 = ('Revoir 3.1, 4 et 5 : tableaux', "« Anat en tableaux » : le 3.1 d'abord (6 tableaux, les pièges en premier), puis le 4 (5 tableaux) et le 5 (6 tableaux). S'il te reste "
+            "du temps : tes pièges des autres cours. " + METHODE_REVOIR)
+R['Anat : QCM 3.1 → 5'] = ("Page QCM. Le 3.1 : touche 3.1 dans « Tes cours » et « Mes erreurs », les 30 questions que tu as ratées. Puis le 4 : « Série de 10 », 12 questions. "
+                           "Puis le 5 : « Série de 10 » à la chaîne, 49 questions. S'il te reste du temps : les questions jamais vues du 3.1. Objectif 8/10 ; chaque erreur "
+                           "sur ta feuille, en rouge. Téléphone dans une autre pièce.")
+REVOIR_31 = (revoir('6.3')[0], "Il manque un cours d'Anat, ou la fin d'un cours ? C'est lui d'abord, avec sa fiche ; les tableaux du 6.3 passent au mercredi 6, 14:20. Tout est "
+             "vu ? " + revoir('6.3')[1])
+J('2026-12-31', [revoir('6.2')] + [E + Bi] * 5 + [REVOIR_31, revoir('6.1')])
 for b in P['2026-12-31']:
     if b[1].startswith('Lever'): b[1:] = ['Lever, lumière, petit-déj', LEVER_5.replace("Puis la moitié de shake qui t'attend au frigo depuis hier, doucement.",
                                           "Puis une banane et un skyr (pas de shake au frigo ce matin).")]; assert 'skyr' in b[2]
@@ -798,7 +829,7 @@ retouche('2026-12-31', emom('')[0], "Le premier. Tu y vas si tu as mangé normal
 J('2027-01-01', [revoir('8', '9.2')] + [E + Bi] * 6 + [revoir('9.1')])
 J('2027-01-02', [Bi] * 7)
 # du dimanche 3 au mercredi 6 : l'Anat. Tous les tableaux sont faits le mardi 5 à 10:10, et tous les QCM, sauf la fin du 3.1 (mercredi 6).
-J('2027-01-03', [Bi, 'Anat : examen blanc', 'Anat : correction', V, V, 'Anat : questions écrites', V])
+J('2027-01-03', [Bi, 'Anat : examen blanc', 'Anat : correction', V, V, physio(1, 2), V])
 for m, q in FILES.items(): assert m in ('Doc', 'Antro', 'Revoir') or not q['q'], ('pas fini', m, q['q'])
 # lundi 4 : les anciens cours que le 28 et le 29 n'ont pas pris (175 min), à la place du deuxième des trois examens blancs et de sa correction
 REVOIR_4A = ('Revoir 1.1, 1.2, 2.1 : tableaux + QCM', "Trois anciens cours, sans les relire. Le 2.1 d'abord : ses 7 tableaux (« Anat en tableaux », onglet 2.1, le piège "
@@ -808,11 +839,11 @@ REVOIR_4B = ('Revoir 2.2, 2.3, 3.2 : tableaux + QCM', "Trois anciens cours, sans
              "premier), puis, page QCM, touche 3.2 dans « Tes cours » et « Série de 10 » à la chaîne : 64 questions, 8 que tu as ratées et 56 jamais vues. Puis le 2.2 et "
              "le 2.3 : leurs 8 tableaux, puis touche 2.2 et 2.3 et « Série de 10 » : 15 questions. " + METHODE_REVOIR)
 J('2027-01-04', ['Anat : tes erreurs', V, 'Anat : images', REVOIR_4A, REVOIR_4B, V, 'Epi : page blanche 1 → 7'])
-J('2027-01-05', ['Anat : tes erreurs', V, 'Anat : examen blanc complet', 'Anat : correction', 'Anat : questions écrites', 'Anat : images',
+J('2027-01-05', ['Anat : tes erreurs', V, 'Anat : examen blanc complet', CORRECTION_5, physio(4, 5), 'Anat : images',
                  'Epi : calculs'], courses='avant')
 assert not FILES['Revoir']['q'], ('pas fini', FILES['Revoir']['q'])
 # mercredi 6, veille de l'Anat : soirée libre dès 20:00
-J('2027-01-06', ['Anat : tes erreurs', 'Anat : 30 QCM chrono', 'Anat : images', 'Anat : questions écrites', 'Anat : tableaux',
+J('2027-01-06', ['Anat : tes erreurs', 'Anat : 30 QCM chrono', 'Anat : images', physio(6, 7, ", tous les cours. L'examen 8 est en réserve."), REVOIR_6,
                  'Anat : QCM 3.1 → 5', 'Anat : dernier tour', None], veille='13:30')
 # jeudi 7 : Anat à 13:30 ; le soir, l'Epi revient (page blanche)
 jour('2027-01-07', examen_aprem('2027-01-07', 'Anat', '15:00', 'Anat : dernier tour', 'Anat : tableaux, à la lecture',

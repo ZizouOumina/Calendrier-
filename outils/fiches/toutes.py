@@ -1,6 +1,6 @@
-"""Toutes les fiches de révision en trois PDF (Anat, Epi, Bio), avec un sommaire cliquable et des pages numérotées de bout en bout.
+"""Toutes les fiches de révision, un PDF par matière (Anat, Epi, Bio, Doc, Antro), avec un sommaire cliquable et des pages numérotées de bout en bout.
 
-Usage : python3 -B outils/fiches/toutes.py <dossier de sortie>
+Usage : NODE_PATH=$(npm root -g) python3 -B outils/fiches/toutes.py <dossier de sortie> ["Fiches Doc" …]
 """
 import glob, html, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +11,8 @@ from fiches import CSS
 ICI = os.path.dirname(os.path.abspath(__file__))
 REV = os.path.join(ICI, '../../projets-claude/projet-dentaire/fiches/revision')
 MATIERES = [('Fiches Anat', 'anatomia-1', 'Anatomía y fisiología I'), ('Fiches Epi', 'epidemiologia', 'Epidemiología'),
-            ('Fiches Bio', 'biologia-celular', 'Biología celular')]
+            ('Fiches Bio', 'biologia-celular', 'Biología celular'), ('Fiches Doc', 'documentacion', 'Documentación'),
+            ('Fiches Antro', 'antropologia', 'Antropología')]
 SOMMAIRE = """
 .som{break-after:page}
 .som a{display:flex;align-items:baseline;gap:8pt;color:#15181c;text-decoration:none;font-size:12.5pt;line-height:1.35;padding:4.6pt 2pt;border-bottom:1px solid #d5dee0}
@@ -56,6 +57,7 @@ def fait(nom, dossier, matiere, sortie):
     for f in sorted(glob.glob(os.path.join(REV, dossier, 'tema-*.md')), key=lambda f: cle(os.path.basename(f)[5:-3])):
         md = open(f, encoding='utf-8').read(); t = os.path.basename(f)[5:-3]
         fiches.append((t, re.sub(r'^#\s*%s\s*·\s*' % re.escape(t), '', md.splitlines()[0]).strip(), md))
+    if not fiches: return print(nom, ': pas encore de fiches')
     src, pdf = os.path.join(sortie, dossier + '.html'), os.path.join(sortie, nom + '.pdf')
     pages = {}
     for _ in range(2):                       # deux passages : le premier donne les pages, le second les écrit au sommaire

@@ -1,5 +1,17 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 05:45 — les questions écrites de physio sont en ligne, l'Anat finit mercredi 30 à 21:10
+> **Lundi 28** : début à 22:00. Prévus dans la nuit : le 6.3, le 8, le 9.1, le 9.2, puis Anki. Au lit à 04:20. Ce qui est vraiment fait, il le dira mardi.
+> **Mardi 29** (lever 10:30) : 11:10 le 10.1, 12:30 le 10.2, 14:10 le 11, 15:55 le 12.1, 17:35 le 12.2, 19:00 les courses, 21:10 le 13.1. Au lit à 23:30.
+> **Mercredi 30** (lever 07:30) : l'Epi dès 08:40, comme prévu ; 18:05 le 13.2, 20:00 le 7. Les 23 cours d'Anat sont vus à 21:10.
+> **Un cours manque ?** Il passe en premier, dans l'ordre ; place de secours jeudi 31 à 18:05. Les tableaux du 3.1, du 4 et du 5 : mercredi 6, 14:20.
+> **« Questions de physio »** (https://claude.ai/artifact/PVkkNLSEsPmaes22gnZLf3) : 8 examens de 4 questions écrites (2,5 points, 25 min), sur le modèle du
+>   simulacro, avec réponses modèles et points à cocher. Au programme : dimanche 3 à 16:10, mardi 5 (examen blanc et 14:20), mercredi 6 à 12:00.
+>   Source : `projets-claude/projet-dentaire/questions-ouvertes/questions-physio.html`, envoyée telle quelle.
+> **Fiches de Doc** : les 8 cours, dans `fiches/revision/documentacion/`, et en un seul PDF de 50 pages (`outils/fiches/toutes.py`). Restent l'Antro (10 fiches)
+>   et les QCM de Doc et d'Antro.
+> **Mis à jour** : l'agenda (28 → 31 décembre, 3, 5 et 6 janvier), `outils/programme/gen.py` et `page.py`, « Programme des examens ».
+
 > ### Lundi 28 décembre, 14:30 — lundi commence à 15:00, l'Anat finit mercredi 30 à 08:35
 > **Lundi 28** : 15:00 le 8, 16:15 le 9.1, 18:10 le 9.2, 20:05 le 10.1 (s'il tient ; sinon mardi 18:05). Au lit à 23:00.
 > **Mardi 29** (lever 08:00) : 08:40 le 10.2, 09:40 le 11, 11:20 le 12.1, 13:40 le 12.2, 15:00 le 13.1, 16:45 les courses, 18:05 le 13.2 ou le cours
