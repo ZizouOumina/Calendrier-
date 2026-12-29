@@ -1,6 +1,7 @@
 """Toutes les fiches de révision, un PDF par matière (Anat, Epi, Bio, Doc, Antro), avec un sommaire cliquable et des pages numérotées de bout en bout.
 
-Usage : NODE_PATH=$(npm root -g) python3 -B outils/fiches/toutes.py <dossier de sortie> ["Fiches Doc" …]
+Usage : NODE_PATH=$(npm root -g) python3 -B outils/fiches/toutes.py <dossier de sortie> ["Fiches Doc" | "Fiche Bio 14" …]
+« Fiche Bio 14 » : un seul cours, sans sommaire. TARD : un cours arrivé après coup se met à la fin, pour ne pas bouger les pages déjà écrites dans son agenda.
 """
 import glob, html, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +14,7 @@ REV = os.path.join(ICI, '../../projets-claude/projet-dentaire/fiches/revision')
 MATIERES = [('Fiches Anat', 'anatomia-1', 'Anatomía y fisiología I'), ('Fiches Epi', 'epidemiologia', 'Epidemiología'),
             ('Fiches Bio', 'biologia-celular', 'Biología celular'), ('Fiches Doc', 'documentacion', 'Documentación'),
             ('Fiches Antro', 'antropologia', 'Antropología')]
+TARD = {'epidemiologia': ('18',)}
 SOMMAIRE = """
 .som{break-after:page}
 .som a{display:flex;align-items:baseline;gap:8pt;color:#15181c;text-decoration:none;font-size:12.5pt;line-height:1.35;padding:4.6pt 2pt;border-bottom:1px solid #d5dee0}
@@ -52,14 +54,18 @@ def debuts(pdf, fiches):
     return {t: sig[serre('%s · %s' % (t, titre))] for t, titre, _ in fiches}, len(r.pages)
 
 
-def fait(nom, dossier, matiere, sortie):
+def fait(nom, dossier, matiere, sortie, seul=None):
     fiches = []
-    for f in sorted(glob.glob(os.path.join(REV, dossier, 'tema-*.md')), key=lambda f: cle(os.path.basename(f)[5:-3])):
+    rang = lambda f: (os.path.basename(f)[5:-3] in TARD.get(dossier, ()), cle(os.path.basename(f)[5:-3]))
+    for f in sorted(glob.glob(os.path.join(REV, dossier, 'tema-%s.md' % (seul or '*'))), key=rang):
         md = open(f, encoding='utf-8').read(); t = os.path.basename(f)[5:-3]
         fiches.append((t, re.sub(r'^#\s*%s\s*·\s*' % re.escape(t), '', md.splitlines()[0]).strip(), md))
     if not fiches: return print(nom, ': pas encore de fiches')
     src, pdf = os.path.join(sortie, dossier + '.html'), os.path.join(sortie, nom + '.pdf')
     pages = {}
+    if seul:
+        open(src, 'w', encoding='utf-8').write(re.sub(r'<nav class="som">.*?</nav>', '', page(fiches, matiere, pages), flags=re.S)); imprime(src, pdf); os.remove(src)
+        return print(nom, len(PdfReader(pdf).pages), 'pages', flush=True)
     for _ in range(2):                       # deux passages : le premier donne les pages, le second les écrit au sommaire
         open(src, 'w', encoding='utf-8').write(page(fiches, matiere, pages)); imprime(src, pdf); pages, n = debuts(pdf, fiches)
     assert list(pages.values()) == sorted(pages.values()) and all('>%s</span></a>' % p in open(src, encoding='utf-8').read() for p in pages.values())
@@ -70,3 +76,5 @@ if __name__ == '__main__':
     voulu = sys.argv[2:]                     # par exemple « Fiches Anat » pour une seule matière
     for m in MATIERES:
         if not voulu or m[0] in voulu: fait(*m, os.path.abspath(sys.argv[1]))
+        for v in voulu:                      # « Fiche Bio 14 »
+            if v.startswith(m[0].replace('Fiches', 'Fiche') + ' '): fait(v, m[1], m[2], os.path.abspath(sys.argv[1]), v.split()[-1])

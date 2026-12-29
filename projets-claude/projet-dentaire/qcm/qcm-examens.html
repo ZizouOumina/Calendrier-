@@ -1,5 +1,5 @@
 <title>QCM des examens</title>
-<meta name="claude:search" content="Un entraîneur de QCM d'examen en espagnol pour la première année d'odontologie, une matière par onglet. On choisit ses cours, puis on lance une série de 10 questions, un examen blanc chronométré de 20, 30 ou 60 questions ou la révision de ses erreurs, avec correction expliquée et barème négatif d'un tiers. Un code à 4 chiffres permet de refaire l'examen blanc d'un ami pour comparer les notes. Ressemble à une plateforme d'annales. Une fiche reprend les questions ratées et chaque cours en entier.">
+<meta name="claude:search" content="Un entraîneur de QCM d'examen en espagnol pour la première année d'odontologie, une matière par onglet. On choisit ses cours, puis on lance une série de 10 questions, un examen blanc chronométré de 20 à 60 questions (40 en Epi et en Bio, comme le vrai) ou la révision de ses erreurs, avec correction expliquée et barème négatif d'un tiers. Un code à 4 chiffres permet de refaire l'examen blanc d'un ami pour comparer les notes. Ressemble à une plateforme d'annales. Une fiche reprend les questions ratées et chaque cours en entier.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,21 +132,23 @@ const TIT={"ana":{"1.1":"Homeostasis I","1.2":"Homeostasis II","2.1":"Fisiologí
 "bio":{"1":"Introducción a la Biología Celular","2":"Membrana plasmática","3":"Citoesqueleto","4":"Síntesis y degradación de proteínas","5":"Sistema de endomembranas","6":"Mitocondria","7":"El núcleo interfásico","8":"Mitosis","9":"Meiosis","10":"Aspectos generales de la genética humana","11":"Herencia mendeliana","12":"Transmisión de caracteres mendelianos","13":"Polimorfismos genéticos","14":"Técnicas de análisis en genética humana"},
 "doc":{"1":"Fuentes de información, primarias y secundarias","2":"Bases de datos en Ciencias de la Salud","3":"Honestidad académica, plagio y citas (Vancouver)","4":"El método científico: la pregunta de investigación","5":"El método científico: hipótesis, diseño y análisis","6":"Tipos de publicaciones científicas","7":"El artículo científico","8":"Ética de la publicación y de la investigación"},
 "antro":{"1":"Introducción a la Antropología y a las Ciencias de la Salud","2":"La salud y la enfermedad en la historia","3":"Desarrollo histórico de la ética profesional","4":"La paleodontología","5":"La odontología en la Antigüedad","6":"La medicina medieval","7":"Odontología renacentista","8":"Medicina dental en el siglo XVIII","9":"La odontología en el siglo XIX","10":"El siglo XX"}};
-const SERIE=10,EXAM=30,EXAM_MIN=45,DAY=864e5,NIV=['','facile','moyen','difficile'],L='ABCD';
+const SERIE=10,DAY=864e5,NIV=['','facile','moyen','difficile'],L='ABCD';
 const SITE='https://claude.ai/artifact/2MgesYg2mfgzzPbTjemDc5';
 // Codes à 4 chiffres : les cours (une plage de cours qui se suivent), la longueur et la variante du tirage.
 // Plages qui partent du 1er cours : 110 variantes chacune ; autres plages : 3 ; 9867 à 9999 : examens recopiés tels quels.
-const LENS=[20,30,60],VA=110,VB=3,FIX0=9867,FIXES={"ana":{"9999":{"ids":["q-ana-2.2-014","q-ana-4-047","q-ana-5-062","q-ana-3.1-057","q-ana-5-021","q-ana-2.1-106","q-ana-2.1-030","q-ana-2.3-019","q-ana-2.2-021","q-ana-3.2-029","q-ana-3.1-076","q-ana-3.1-041","q-ana-3.2-075","q-ana-3.1-093","q-ana-2.1-019","q-ana-2.1-055","q-ana-3.1-096","q-ana-3.1-124","q-ana-3.2-076","q-ana-3.1-029","q-ana-2.1-104","q-ana-2.1-023","q-ana-4-020","q-ana-2.3-011","q-ana-3.2-045","q-ana-3.1-056","q-ana-3.2-005","q-ana-1.1-037","q-ana-5-024","q-ana-1.1-008","q-ana-2.3-048","q-ana-2.2-009","q-ana-2.1-108","q-ana-3.1-032","q-ana-4-001","q-ana-3.1-108","q-ana-1.2-037","q-ana-5-057","q-ana-2.2-002","q-ana-1.2-013","q-ana-2.3-050","q-ana-2.1-008","q-ana-1.1-011","q-ana-1.2-016","q-ana-2.2-049","q-ana-3.1-067","q-ana-5-011","q-ana-2.3-035","q-ana-1.2-038","q-ana-3.2-066","q-ana-3.2-046","q-ana-2.1-105","q-ana-4-007","q-ana-4-003","q-ana-3.1-048","q-ana-5-072","q-ana-3.2-067","q-ana-5-070","q-ana-2.1-024","q-ana-1.1-038"],"nota":7.1}}};
+// L'examen de chaque matière : questions, minutes pour elles, longueurs proposées (Epi et Bio : 40 QCM ; Antro : 25 à 30)
+const FMT={ana:[30,45,[20,30,60]],epi:[40,45,[20,40,60]],bio:[40,45,[20,40,60]],doc:[30,45,[20,30,60]],antro:[30,40,[20,30,60]]},lens=k=>FMT[k][2],exn=k=>lens(k)[S.exR];
+const VA=110,VB=3,FIX0=9867,FIXES={"ana":{"9999":{"ids":["q-ana-2.2-014","q-ana-4-047","q-ana-5-062","q-ana-3.1-057","q-ana-5-021","q-ana-2.1-106","q-ana-2.1-030","q-ana-2.3-019","q-ana-2.2-021","q-ana-3.2-029","q-ana-3.1-076","q-ana-3.1-041","q-ana-3.2-075","q-ana-3.1-093","q-ana-2.1-019","q-ana-2.1-055","q-ana-3.1-096","q-ana-3.1-124","q-ana-3.2-076","q-ana-3.1-029","q-ana-2.1-104","q-ana-2.1-023","q-ana-4-020","q-ana-2.3-011","q-ana-3.2-045","q-ana-3.1-056","q-ana-3.2-005","q-ana-1.1-037","q-ana-5-024","q-ana-1.1-008","q-ana-2.3-048","q-ana-2.2-009","q-ana-2.1-108","q-ana-3.1-032","q-ana-4-001","q-ana-3.1-108","q-ana-1.2-037","q-ana-5-057","q-ana-2.2-002","q-ana-1.2-013","q-ana-2.3-050","q-ana-2.1-008","q-ana-1.1-011","q-ana-1.2-016","q-ana-2.2-049","q-ana-3.1-067","q-ana-5-011","q-ana-2.3-035","q-ana-1.2-038","q-ana-3.2-066","q-ana-3.2-046","q-ana-2.1-105","q-ana-4-007","q-ana-4-003","q-ana-3.1-048","q-ana-5-072","q-ana-3.2-067","q-ana-5-070","q-ana-2.1-024","q-ana-1.1-038"],"nota":7.1}}};
 const app=document.getElementById('app'),mats=document.getElementById('mats');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(x,d=1)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const key=id=>id.replace(/\./g,'_');
 const tsort=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||(x[1]||0)-(y[1]||0)};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const S={mat:'ana',tema:'',banks:{},bytes:{},prog:{},exists:{},ses:{},view:'home',quiz:null,ask:false,sel:{},exN:30,share:null,code:'',codeMsg:''};
+const S={mat:'ana',tema:'',banks:{},bytes:{},prog:{},exists:{},ses:{},view:'home',quiz:null,ask:false,sel:{},exR:1,share:null,code:'',codeMsg:''};
 let db=null,timer=0;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-Object.assign(S.prog,ls.get('qcm-prog',{}));Object.assign(S.sel,ls.get('qcm-sel',{}));S.exN=[20,30,60].includes(ls.get('qcm-exn',30))?ls.get('qcm-exn',30):30;
+Object.assign(S.prog,ls.get('qcm-prog',{}));Object.assign(S.sel,ls.get('qcm-sel',{}));S.exR=[0,1,2].includes(ls.get('qcm-exr',-1))?ls.get('qcm-exr',1):Math.max(0,[20,30,60].indexOf(ls.get('qcm-exn',30)));
 const localSes=ls.get('qcm-ses',[]);
 const cur=()=>MATS.find(m=>m.k===S.mat);
 const bank=k=>S.banks[k]||[];
@@ -207,17 +209,19 @@ function stats(k,list){
 function temas(k){const t={};for(const q of bank(k))(t[q.tema]||(t[q.tema]=[])).push(q);return Object.keys(t).sort(tsort).map(x=>({t:x,qs:t[x]}))}
 function pool(k,sel){const b=bank(k);return sel&&sel.length?b.filter(q=>sel.includes(q.tema)):b}
 // Les cours choisis (aucun = tous) et leur nom court : « 1.1 → 5 », « 2.1, 3.2 »
+// L'autre partie de l'examen : elle se travaille sur une autre page
+const OUV={epi:'À l’examen, ces QCM valent 5 points. Les 5 autres viennent de 4 questions ouvertes, à travailler ici :'};
 function selOf(k){const T=temas(k).map(g=>g.t);return (S.sel[k]||[]).filter(t=>T.includes(t))}
 function selLab(k,sel){const T=temas(k).map(g=>g.t),runs=[];for(const i of sel.map(t=>T.indexOf(t)).sort((a,b)=>a-b)){const r=runs[runs.length-1];if(r&&i===r[1]+1)r[1]=i;else runs.push([i,i])}return runs.map(([a,b])=>a===b?T[a]:b===a+1?T[a]+', '+T[b]:T[a]+' → '+T[b]).join(', ')}
-function exMin(n){return Math.max(10,Math.round(n*EXAM_MIN/EXAM))}
+function exMin(n,k){return Math.max(10,Math.round(n*FMT[k][1]/FMT[k][0]))}
 function dur(m){return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'')}
 // Examen à partager : matière, note ×10, puis 3 caractères par question (le cours, puis son numéro, en base 36)
 function codeOf(k,ids,nota){const T=Object.keys(TIT[k]||{}).sort(tsort);let s='';for(const id of ids||[]){const m=/^q-[a-z]+-([\d.]+)-(\d+)$/.exec(id),i=m?T.indexOf(m[1]):-1,n=m?+m[2]:-1;if(i<0||i>35||n<0||n>1295)return '';s+=i.toString(36)+n.toString(36).padStart(2,'0')}return s?k+'-'+Math.round(Math.max(0,Math.min(10,+nota||0))*10)+'-'+s:''}
 function decode(str){const m=/(ana|epi|bio|doc|antro)-(\d{1,3})-([0-9a-z]+)/.exec(String(str||'').toLowerCase());if(!m||m[3].length%3)return null;const k=m[1],T=Object.keys(TIT[k]||{}).sort(tsort),ids=[];for(let i=0;i<m[3].length;i+=3){const t=T[parseInt(m[3][i],36)];if(!t)return null;ids.push('q-'+k+'-'+t+'-'+String(parseInt(m[3].slice(i+1,i+3),36)).padStart(3,'0'))}return {k,nota:Math.min(100,+m[2])/10,ids,code:m[0]}}
 function partage(k,ids,nota,tema,c4){const m=MATS.find(x=>x.k===k),n=(ids||[]).length;c4=c4||fixeOf(k,ids);
-  if(c4)return {code:c4,text:`Examen blanc · ${m.nom} · code ${c4}\n${n} questions, ${tema?'cours '+tema:'tous les cours'}, ${dur(exMin(n))}. Mon score : ${num(+nota)}/10.\nSur le site, onglet ${m.nom}, tape ${c4} dans « Examen d'un pote » :\n${SITE}#${k}-${c4}`};
+  if(c4)return {code:c4,text:`Examen blanc · ${m.nom} · code ${c4}\n${n} questions, ${tema?'cours '+tema:'tous les cours'}, ${dur(exMin(n,k))}. Mon score : ${num(+nota)}/10.\nSur le site, onglet ${m.nom}, tape ${c4} dans « Examen d'un pote » :\n${SITE}#${k}-${c4}`};
   const code=codeOf(k,ids,nota);if(!code)return null;
-  return {code,text:`Fais le même examen blanc que moi en ${m.nom} : ${n} questions${tema?' sur les cours '+tema:''}, ${dur(exMin(n))}.\n\nOuvre ce lien : ${SITE}#${code}\n\nSi l'examen ne s'ouvre pas tout seul, colle ce code sur le site, dans « Examen d'un pote » :\n${code}\n\nMon score : ${num(+nota)}/10. À toi !`}}
+  return {code,text:`Fais le même examen blanc que moi en ${m.nom} : ${n} questions${tema?' sur les cours '+tema:''}, ${dur(exMin(n,k))}.\n\nOuvre ce lien : ${SITE}#${code}\n\nSi l'examen ne s'ouvre pas tout seul, colle ce code sur le site, dans « Examen d'un pote » :\n${code}\n\nMon score : ${num(+nota)}/10. À toi !`}}
 function shareBox(){return S.share?`<div class="share"><b>Message à envoyer à tes potes</b><textarea id="sharetxt" readonly rows="8">${esc(S.share.text)}</textarea><div class="row2" style="margin-top:8px"><button class="btn main" data-copy>Copier le message</button><button class="btn quiet" data-unshare>Fermer</button></div><p class="note" id="copymsg" style="margin-top:6px">${/^\d{4}$/.test(S.share.code)?'Ou dis-leur juste le code : '+S.share.code+'.':'Pas de code à 4 chiffres pour cet examen (il date d’avant les codes, ou ta compilation saute des cours) : envoie tout le message.'}</p></div>`:''}
 function lancerCode(str){
   const s=String(str||''),s0=s.replace(/\s/g,''),c=/^\d{4}$/.test(s0)?s0:((/code\s*:?\s*(\d{4})(?!\d)/i.exec(s)||[])[1]||'');
@@ -253,7 +257,7 @@ function pickErr(k,tema){
   return all.sort((p,r)=>P[key(p.id)][5]-P[key(r.id)][5]).filter((q,i)=>i<SERIE||P[key(q.id)][5]<=now).slice(0,SERIE);
 }
 function pickExam(k,sel,len,r){
-  r=r||Math.random;const all=pool(k,sel),N=Math.min(len||S.exN,all.length),by={},out=[];
+  r=r||Math.random;const all=pool(k,sel),N=Math.min(len||exn(k),all.length),by={},out=[];
   for(const q of all)(by[q.tema]||(by[q.tema]=[])).push(q);
   for(const t of Object.keys(by).sort(tsort)){const share=Math.max(1,Math.round(N*by[t].length/all.length));out.push(...shuffleR(by[t].slice(),r).slice(0,share))}
   if(out.length<N){const used=new Set(out.map(q=>q.id));out.push(...shuffleR(all.filter(q=>!used.has(q.id)),r).slice(0,N-out.length))}
@@ -266,22 +270,22 @@ function plages(k){const T=temas(k).map(g=>g.t),A=[],B=[];for(let i=0;i<T.length
 function usedCodes(k){return new Set([...ls.get('qcm-c4',[]).filter(x=>x.startsWith(k+'-')).map(x=>x.slice(k.length+1)),...(S.ses[k]||[]).concat(localSes.filter(x=>x.mat===k)).map(x=>x.code4).filter(Boolean)])}
 function marque(k,c){const u=ls.get('qcm-c4',[]);if(!u.includes(k+'-'+c)){u.push(k+'-'+c);ls.set('qcm-c4',u.slice(-2000))}}
 function code4Of(k,sel,len,used){
-  const {T,A,B}=plages(k),li=LENS.indexOf(len),L3=LENS.length;if(li<0||!T.length)return '';let i=0,j=T.length-1;
+  const {T,A,B}=plages(k),li=lens(k).indexOf(len),L3=lens(k).length;if(li<0||!T.length)return '';let i=0,j=T.length-1;
   if(sel.length){const ix=sel.map(t=>T.indexOf(t)).sort((a,b)=>a-b);if(ix[0]<0||ix.some((x,n)=>x!==ix[0]+n))return '';i=ix[0];j=ix[ix.length-1]}
   const a=A.findIndex(p=>p[0]===i&&p[1]===j),b=B.findIndex(p=>p[0]===i&&p[1]===j);if(a<0&&b<0)return '';
   const V=a>=0?VA:VB,base=a>=0?(a*L3+li)*VA:A.length*L3*VA+(b*L3+li)*VB,libres=[];
   for(let v=0;v<V;v++){const c=String(base+v).padStart(4,'0');if(base+v<FIX0&&!used.has(c))libres.push(c)}
   return libres.length?libres[Math.floor(Math.random()*libres.length)]:'';
 }
-function code4Dec(k,c){const {T,A,B}=plages(k),n=+c,L3=LENS.length,bA=A.length*L3*VA;let p=null,li=0;
+function code4Dec(k,c){const {T,A,B}=plages(k),n=+c,L3=lens(k).length,bA=A.length*L3*VA;let p=null,li=0;
   if(n<bA){const g=Math.floor(n/VA);p=A[Math.floor(g/L3)];li=g%L3}else if(n<FIX0){const g=Math.floor((n-bA)/VB);p=B[Math.floor(g/L3)];li=g%L3}
-  return p?{sel:T.slice(p[0],p[1]+1),len:LENS[li]}:null}
+  return p?{sel:T.slice(p[0],p[1]+1),len:lens(k)[li]}:null}
 function fixeOf(k,ids){const F=FIXES[k]||{},s=(ids||[]).join();return Object.keys(F).find(c=>F[c].ids.join()===s)||''}
 function start(mode,list,extra){
-  const k=S.mat,sel=selOf(k),c4=(extra&&extra.code4)||(!list&&mode==='exam'?code4Of(k,sel,S.exN,usedCodes(k)):''),rq=c4?mulberry32(+c4+7919):Math.random,qs=list||(mode==='serie'?pickSerie(k,sel):mode==='exam'?pickExam(k,sel,S.exN,c4?mulberry32(+c4):null):pickErr(k,sel));
+  const k=S.mat,sel=selOf(k),c4=(extra&&extra.code4)||(!list&&mode==='exam'?code4Of(k,sel,exn(k),usedCodes(k)):''),rq=c4?mulberry32(+c4+7919):Math.random,qs=list||(mode==='serie'?pickSerie(k,sel):mode==='exam'?pickExam(k,sel,exn(k),c4?mulberry32(+c4):null):pickErr(k,sel));
   if(c4)marque(k,c4);
   if(!qs.length)return;
-  S.quiz={mode,mat:k,code4:c4,tema:selLab(k,list&&mode==='exam'?[...new Set(qs.map(q=>q.tema))]:sel),items:qs.map(q=>({q,ord:shuffleR([0,1,2,3],rq),pick:null,done:false})),i:0,t0:Date.now(),lim:mode==='exam'?Math.max(10,Math.round(qs.length*EXAM_MIN/EXAM))*6e4:0,end:0};if(extra)Object.assign(S.quiz,extra);
+  S.quiz={mode,mat:k,code4:c4,tema:selLab(k,list&&mode==='exam'?[...new Set(qs.map(q=>q.tema))]:sel),items:qs.map(q=>({q,ord:shuffleR([0,1,2,3],rq),pick:null,done:false})),i:0,t0:Date.now(),lim:mode==='exam'?exMin(qs.length,k)*6e4:0,end:0};if(extra)Object.assign(S.quiz,extra);
   S.view='quiz';S.ask=false;S.share=null;render();window.scrollTo(0,0);startTick();
 }
 function startTick(){clearInterval(timer.t);timer.t=setInterval(tick,1000);tick()}
@@ -323,21 +327,21 @@ function home(){
   if(b===null||b===undefined)return `<p class="note">Chargement des questions de ${esc(m.nom)}… <span id="bytes"></span></p>`;
   const j=jours(m.ex),head=`<div class="hero"><h2>${esc(m.nom)}</h2><p class="note" style="margin:0">Examen ${esc(dateFr(m.ex))} à ${m.h} · dans ${j} jour${j>1?'s':''}</p></div>`;
   if(!b.length)return head+`<div class="empty"><h3>Les questions arrivent bientôt</h3><p style="margin-top:6px">Elles s'écrivent à partir de tes cartes, cours par cours, au moins 50 par cours. Elles apparaîtront ici dès qu'elles sont relues.</p></div>`;
-  const T=temas(k),sel=selOf(k),pl=pool(k,sel),s=stats(k,pl),sc=s.vu?Math.round(100*s.o/s.vu):0,err=pickErr(k,sel).length,dueN=s.due,nP=pl.filter(q=>rates(k,q)>0).length,P=S.prog[k]||{},vus=T.filter(g=>g.qs.some(q=>P[key(q.id)])).map(g=>g.t),nEx=Math.min(S.exN,pl.length),qui=sel.length?(sel.length>1?'tes '+sel.length+' cours':'le cours '+sel[0]):'tous les cours';
+  const T=temas(k),sel=selOf(k),pl=pool(k,sel),s=stats(k,pl),sc=s.vu?Math.round(100*s.o/s.vu):0,err=pickErr(k,sel).length,dueN=s.due,nP=pl.filter(q=>rates(k,q)>0).length,P=S.prog[k]||{},vus=T.filter(g=>g.qs.some(q=>P[key(q.id)])).map(g=>g.t),nEx=Math.min(exn(k),pl.length),qui=sel.length?(sel.length>1?'tes '+sel.length+' cours':'le cours '+sel[0]):'tous les cours';
   const chips=`<h3>Tes cours</h3><div class="chips" role="group" aria-label="Cours de la séance"><button class="chip q" data-selall aria-pressed="${!sel.length}">Tous</button>${vus.length&&vus.length<T.length?`<button class="chip q" data-selvus aria-pressed="${sel.join()===vus.join()}">Déjà vus (${vus.length})</button>`:''}${T.map(g=>`<button class="chip" data-tsel="${esc(g.t)}" aria-pressed="${sel.includes(g.t)}" title="${esc((TIT[k]||{})[g.t]||'')} · ${g.qs.length} questions">${esc(g.t)}</button>`).join('')}</div>
     <p class="note" style="margin-top:8px">${sel.length?`Ta compilation : ${esc(selLab(k,sel))} · ${num(pl.length,0)} questions. Série, examen blanc, erreurs et fiche ne prennent que ces cours.`:'Touche les cours à mettre dans ta compilation. Sans choix, tous les cours y passent.'}${m.hors?` Les cours ${m.hors.join(' et ')} sont retirés : pas à l'examen.`:''}</p>`;
   const ses=(S.ses[k]||localSes.filter(x=>x.mat===k)).slice(0,6);
   const dc=S.code?(/^\d{4}$/.test(S.code)?{c4:S.code}:decode(S.code)):null;
-  return head+(dc?`<div class="confirm" style="margin:0 0 18px"><b>Un pote t'envoie un examen blanc${dc.c4?' : code '+dc.c4:''}.</b> ${dc.c4?'Mêmes questions, même ordre, même chrono que lui.':`${dc.ids.length} questions, ${dur(exMin(dc.ids.length))}. Son score s'affichera à la fin.`}<div class="row2"><button class="btn main" data-code>Lancer l'examen</button><button class="btn quiet" data-nocode>Plus tard</button></div></div>`:'')+`<div class="grid"><section>
+  return head+(dc?`<div class="confirm" style="margin:0 0 18px"><b>Un pote t'envoie un examen blanc${dc.c4?' : code '+dc.c4:''}.</b> ${dc.c4?'Mêmes questions, même ordre, même chrono que lui.':`${dc.ids.length} questions, ${dur(exMin(dc.ids.length,dc.k))}. Son score s'affichera à la fin.`}<div class="row2"><button class="btn main" data-code>Lancer l'examen</button><button class="btn quiet" data-nocode>Plus tard</button></div></div>`:'')+`<div class="grid"><section>
     ${chips}
     <div class="kpis"><div class="kpi"><b>${num(s.vu,0)}</b><span>vues sur ${num(s.n,0)}</span></div><div class="kpi"><b>${s.vu?sc+' %':'–'}</b><span>justes à la dernière réponse</span></div><div class="kpi"><b>${s.due}</b><span>erreurs à revoir</span></div></div>
     <div class="act">
       <button class="go" data-go="serie"><span><b>Série de 10</b><br><span>tes erreurs du jour d'abord, puis du neuf ; correction à chaque question</span></span><span aria-hidden="true">→</span></button>
-      <button class="go alt" data-go="exam"><span><b>Examen blanc</b><br><span>${nEx} questions sur ${qui} · ${dur(exMin(nEx))} · correction à la fin</span></span><span aria-hidden="true">→</span></button>
+      <button class="go alt" data-go="exam"><span><b>Examen blanc</b><br><span>${nEx} questions sur ${qui} · ${dur(exMin(nEx,k))} · correction à la fin</span></span><span aria-hidden="true">→</span></button>
       <button class="go alt" data-go="err"${err?'':' disabled'}><span><b>Mes erreurs</b><br><span>${err?(dueN?dueN+' à revoir aujourd\'hui':'aucune à revoir aujourd\'hui ; les prochaines en avance'):'aucune pour l\'instant'}</span></span><span aria-hidden="true">→</span></button>
       <button class="go alt" data-fiche="pieges"><span><b>Ma fiche</b><br><span>${nP?nP+' piège'+(nP>1?'s':'')+' : tes':'Tes'} questions ratées, écrites comme le cours, et tout le cours tema par tema</span></span><span aria-hidden="true">→</span></button>
     </div>
-    <label for="exn">Longueur de l'examen blanc</label><select id="exn">${[20,30,60].map(n=>`<option value="${n}"${n===S.exN?' selected':''}>${n} questions · ${dur(exMin(n))}</option>`).join('')}</select>
+    <label for="exn">Longueur de l'examen blanc</label><select id="exn">${lens(k).map((n,i)=>`<option value="${i}"${i===S.exR?' selected':''}>${n} questions · ${dur(exMin(n,k))}${n===FMT[k][0]&&k!=='doc'?' (comme à l’examen)':''}</option>`).join('')}</select>${OUV[k]?`<p class="note" style="margin-top:8px">${OUV[k]} <a href="https://claude.ai/artifact/4XgYwTPTpfrU2ME1MBecUb#${k}">Questions ouvertes</a></p>`:''}
     <label for="code">Examen d'un pote</label><form class="codebox" data-codeform><input id="code" value="${esc(S.code)}" placeholder="Son code à 4 chiffres" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Lancer</button></form>${S.codeMsg?`<p class="note" style="color:var(--ko)">${esc(S.codeMsg)}</p>`:''}
     <p class="note">Une question ratée ou laissée en blanc revient le lendemain, puis 3 et 7 jours plus tard tant que tu la réussis. Clavier : 1 à 4 pour répondre, 0 pour « je ne sais pas », Entrée pour la suivante.</p>
   </section><section>
@@ -403,7 +407,7 @@ function fiche(){
 function render(){document.body.classList.toggle('focus',S.view!=='home'&&S.view!=='fiche');paintMats();app.innerHTML=S.view==='quiz'&&S.quiz?quiz():S.view==='fin'&&S.quiz?fin():S.view==='fiche'?fiche():home();if(S.view==='quiz')tick()}
 
 mats.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;if(S.view==='quiz'&&S.quiz&&!S.quiz.end)return;S.mat=b.dataset.mat;S.tema='';S.share=null;S.view='home';const m=cur();loadBank(m);loadProg(m.k);render()});
-app.addEventListener('change',e=>{if(e.target.id==='tema'){S.tema=e.target.value;render()}else if(e.target.id==='exn'){S.exN=+e.target.value;ls.set('qcm-exn',S.exN);render()}});
+app.addEventListener('change',e=>{if(e.target.id==='tema'){S.tema=e.target.value;render()}else if(e.target.id==='exn'){S.exR=+e.target.value;ls.set('qcm-exr',S.exR);render()}});
 app.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('[data-codeform]'))lancerCode((document.getElementById('code')||{}).value)});
 window.addEventListener('hashchange',()=>{fromHash();paintMats();render()});
 app.addEventListener('click',e=>{
@@ -441,9 +445,9 @@ document.addEventListener('keydown',e=>{
   else if(Q.mode==='exam'&&kk==='arrowright'){next(1)}else if(Q.mode==='exam'&&kk==='arrowleft'){next(-1)}
 });
 
-window.claude?.hot?.snapshot?.(()=>({mat:S.mat,tema:S.tema,view:S.view,quiz:S.quiz,sel:S.sel,exN:S.exN}));
+window.claude?.hot?.snapshot?.(()=>({mat:S.mat,tema:S.tema,view:S.view,quiz:S.quiz,sel:S.sel,exR:S.exR}));
 function boot(h){
-  if(h&&h.mat){S.mat=h.mat;S.tema=h.tema||'';if(h.sel)S.sel=h.sel;if([20,30,60].includes(h.exN))S.exN=h.exN;if(h.quiz&&(h.view==='quiz'||h.view==='fin')){S.quiz=h.quiz;S.view=h.view}}
+  if(h&&h.mat){S.mat=h.mat;S.tema=h.tema||'';if(h.sel)S.sel=h.sel;if([0,1,2].includes(h.exR))S.exR=h.exR;if(h.quiz&&(h.view==='quiz'||h.view==='fin')){S.quiz=h.quiz;S.view=h.view}}
   fromHash();
   paintMats();MATS.forEach(loadBank);render();if(S.view==='quiz')startTick();
   window.claude?.use?.('db').then(d=>{if(!d)return;db=d;MATS.forEach(m=>loadProg(m.k))}).catch(()=>{});
