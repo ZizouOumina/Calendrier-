@@ -4,7 +4,7 @@
 
 ## Fiche matière (à compléter avec la guía docente)
 - Semestre : **S1** · Crédits ECTS : **6**
-- Partiel : date … · format (test, desarrollo, pratique, oral) : … · poids dans la note finale : …
+- Partiel : lundi 11 janvier 2027, 08:30 · format : 40 QCM (5 points, 4 options, −1/3 par erreur) + 4 questions ouvertes courtes (5 points : problèmes, cas, tableaux à compléter), temas 1 à 21, 30 % minimum dans chaque partie · poids dans la note finale : 50 %
 - Évaluation continue : … · Manuel de référence indiqué : …
 
 ## Approfondissement

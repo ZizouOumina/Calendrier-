@@ -4,7 +4,7 @@
 
 ## Fiche matière (à compléter avec la guía docente)
 - Semestre : **S1** · Crédits ECTS : **3**
-- Partiel : date … · format (test, desarrollo, pratique, oral) : … · poids dans la note finale : …
+- Partiel : lundi 18 janvier 2027, 08:30 · format : pas trouvé, la guía ne le dit pas · poids dans la note finale : 50 % (informes 20 %, caso 30 %)
 - Évaluation continue : … · Manuel de référence indiqué : …
 
 ## Approfondissement

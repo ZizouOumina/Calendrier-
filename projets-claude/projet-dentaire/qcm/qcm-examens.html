@@ -210,7 +210,7 @@ function temas(k){const t={};for(const q of bank(k))(t[q.tema]||(t[q.tema]=[])).
 function pool(k,sel){const b=bank(k);return sel&&sel.length?b.filter(q=>sel.includes(q.tema)):b}
 // Les cours choisis (aucun = tous) et leur nom court : « 1.1 → 5 », « 2.1, 3.2 »
 // L'autre partie de l'examen : elle se travaille sur une autre page
-const OUV={epi:'À l’examen, ces QCM valent 5 points. Les 5 autres viennent de 4 questions ouvertes, à travailler ici :'};
+const OUV={epi:'À l’examen, ces QCM valent 5 points. Les 5 autres viennent de 4 questions ouvertes, à travailler ici :'};OUV.bio=OUV.epi;
 function selOf(k){const T=temas(k).map(g=>g.t);return (S.sel[k]||[]).filter(t=>T.includes(t))}
 function selLab(k,sel){const T=temas(k).map(g=>g.t),runs=[];for(const i of sel.map(t=>T.indexOf(t)).sort((a,b)=>a-b)){const r=runs[runs.length-1];if(r&&i===r[1]+1)r[1]=i;else runs.push([i,i])}return runs.map(([a,b])=>a===b?T[a]:b===a+1?T[a]+', '+T[b]:T[a]+' → '+T[b]).join(', ')}
 function exMin(n,k){return Math.max(10,Math.round(n*FMT[k][1]/FMT[k][0]))}

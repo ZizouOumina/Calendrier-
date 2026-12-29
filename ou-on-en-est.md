@@ -1,5 +1,19 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mardi 29 décembre, 10:55 — la moitié de l'examen d'Epi et de Bio est écrite : 80 questions ouvertes, et les deux cours qui manquaient
+> **Les formats** (planes de trabajo, notés ici depuis le 11 décembre mais jamais mis dans le programme) : Epi, 40 QCM (5 points) + 4 questions ouvertes
+>   courtes (5 points) ; Bio, 40 QCM (50 %) + 4 questions ouvertes (50 %), 90 minutes ; 30 % minimum dans chaque partie pour les deux. Antro, 25 à 30 QCM +
+>   1 à 4 questions à réponse libre, une heure. Doc : format pas trouvé. Tout est maintenant dans `matieres/*.md`, avec les dates.
+> **« Questions ouvertes »** (page privée, https://claude.ai/artifact/4XgYwTPTpfrU2ME1MBecUb) : des séries de 4 questions en espagnol, 5 points, 45 minutes,
+>   réponses modèles à cocher. 40 en Epi, 40 en Bio (la première de chaque examen de Bio est un problème de génétique). Sources : `questions-ouvertes/banco/*.js`
+>   et `modelo.html`, montés par `outils/questions/construire.py`, testés par `outils/questions/essai.cjs` (3 296 vérifications, 0 échec).
+> **Bio 14 et Epi 18** : fiche, cartes (43 et 33) et QCM (68 et 58), faits avec les diapos d'un cours antérieur de la même matière. À corriger dans les
+>   entrées plus bas : l'Epi 18 de cette année était dans le Drive depuis le 14 décembre, sous un nom illisible (« Tema%2018… ») ; trop lourd pour être lu
+>   d'ici, il sert pour ses quatre figures sans texte. Dans « Fiches Epi », le 18 est à la fin (page 108) : aucune page déjà écrite dans l'agenda ne bouge.
+> **Page QCM** : 5 751 questions ; examen blanc de 20, 40 ou 60 questions en Epi et en Bio (40 comme à l'examen), avec le lien vers les questions ouvertes.
+> **Reste à faire** : une question ouverte sur l'Epi 18, celles d'Antro (avant le samedi 16), et la place des deux cours et des questions ouvertes dans
+>   l'agenda et le programme (rien ne change du 30 décembre au 2 janvier).
+
 > ### Mardi 29 décembre, 09:45 — ce que vaut chaque cours d'Anat dans le simulacro du prof
 > **Compté question par question** (30 questions de test, 4 planches, 8 photos, 4 questions écrites ; le total fait bien 10) : les douze cours prévus de
 >   lundi soir à mercredi (6.3, 7 et 8 → 13.2) valent 6,3 points sur 10 : 19 des 30 questions de test, 1,9 des 2,5 points de physiologie, 0,6 sur 1 en
