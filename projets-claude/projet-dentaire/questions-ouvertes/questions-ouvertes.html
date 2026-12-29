@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Questions ouvertes</title>
+<meta name="claude:search" content="Entraînement personnel aux questions ouvertes des examens : des séries de 4 questions en espagnol, 5 points et 45 minutes chacune, avec des problèmes à calculer, des cas et des tableaux à compléter. On répond à la main sur une feuille, puis la page montre les réponses attendues ; on coche ce qu'on avait écrit et la note se calcule. Un onglet par matière, un choix par cours et la liste de ce qui manquait. Fond clair ou sombre, bandeau vert menthe. Autres noms : preguntas abiertas, desarrollo, examen blanc écrit.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1112);--ink:light-dark(#111619,#e8f1ef);--mute:light-dark(#56616a,#9fb3b0);
+--line:light-dark(#dfe6e8,#223231);--card:light-dark(#f4f8f7,#111b1c);--mint:light-dark(#bdf2d8,#16392f);
+--deep:light-dark(#0a5c52,#7be3c4);--on:light-dark(#ffffff,#06201b);
+--ok:light-dark(#0f7442,#63d99c);--okbg:light-dark(#e0f6ea,#113323);
+--ko:light-dark(#b0261d,#ff8f84);
+--papier:light-dark(#ffffff,#0f2723)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+header{background:var(--mint);overflow:hidden;padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4vw,40px))!important}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px}
+header svg{flex:none;width:clamp(180px,30vw,360px);height:auto;margin-block:-6px}
+@media(max-width:680px){header svg{display:none}}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700}
+h3{font-size:19px;font-weight:700;line-height:1.3}
+p{margin:0}ol,ul{margin:0;padding:0;list-style:none}
+.sub{margin-top:10px;opacity:.88;max-width:52ch}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:12px;min-height:44px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.exs{display:grid;gap:0;margin-top:14px}
+.exs button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:12px 2px}
+.exs button:hover b{color:var(--deep)}
+.exs b{font:700 18px/1.25 "Space Grotesk",Inter,sans-serif}
+.exs span{font-size:14px;color:var(--mute);grid-column:1}
+.exs .st{grid-column:2;grid-row:1/3;font-size:15px;font-weight:600;color:var(--mute);text-align:right;white-space:nowrap}
+.exs .st.f{font:700 20px/1.1 "Space Grotesk",Inter,sans-serif;color:var(--deep)}
+.exs .st small{display:block;font:400 13px/1.3 Inter,sans-serif;color:var(--mute)}
+.pas{counter-reset:p;margin-top:14px;display:grid;gap:12px}
+.pas li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+.pas li::before{content:counter(p);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);font:700 16px "Space Grotesk",Inter,sans-serif}
+.note{font-size:14px;color:var(--mute)}
+.btn{border:2px solid var(--ink);background:transparent;padding:8px 18px;font-weight:600}
+.btn.main{background:var(--deep);border-color:var(--deep);color:var(--on)}
+.btn.quiet{border-color:var(--line)}
+.btn.sm{padding:4px 12px;font-size:14px}
+.btn.big1{display:block;width:100%;font:700 19px/1.2 "Space Grotesk",Inter,sans-serif;padding:14px 18px;margin-top:18px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+select{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:6px 12px;width:100%;margin-top:10px;font-size:16px}
+.bloc{margin-top:32px}
+.barre{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.barre b{font:700 18px/1.2 "Space Grotesk",Inter,sans-serif}
+.barre .h{font:700 20px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--deep);white-space:nowrap}
+.barre .h.fin{color:var(--ko)}
+.focus header{display:none}.focus main{padding-top:0}
+.feuille{max-width:820px;margin:0 auto}
+.q{padding:26px 0 30px;border-bottom:1px solid var(--line)}
+.q>h3 .pts,.sq .pts{font:500 14px/1.4 Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.sb{margin-top:20px}
+.sq{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.sq p{flex:1}.sq p>b:first-child{font-family:"Space Grotesk",Inter,sans-serif}
+.cr{display:grid;gap:6px;margin-top:10px}
+.c{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);padding:9px 12px;line-height:1.45;font-weight:400}
+.c::before{content:"";width:24px;height:24px;border-radius:7px;border:2px solid var(--mute);display:block}
+.c[aria-checked=true]{background:var(--okbg);border-color:var(--ok)}
+.c[aria-checked=true]::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.c b{font-weight:700}
+.tw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--card);font-weight:700}tbody th{font-weight:600;width:26%}
+td.v{height:54px}
+td .c{height:100%;border:0;border-radius:8px;padding:6px 8px;gap:8px;grid-template-columns:22px minmax(0,1fr)}
+td .c::before{width:20px;height:20px;border-radius:6px}
+td.r{padding:4px}
+td.g{color:var(--mute);padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{border:2px solid var(--line);background:transparent;padding:8px 18px;font:700 17px/1.2 "Space Grotesk",Inter,sans-serif}
+.tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--on)}
+.cas{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px;line-height:1.55}
+@media(max-width:640px){
+ table.v{font-size:13px;table-layout:fixed}table.v th,table.v td{padding:6px;overflow-wrap:break-word;hyphens:auto}table.v thead th:first-child{width:28%}table.v.d thead th:first-child{width:42%}
+ table.k thead{display:none}table.k,table.k tbody,table.k tr,table.k th,table.k td{display:block;width:auto;border:0;padding:0}
+ table.k tr{border-top:1px solid var(--line);padding:10px 0}table.k tr:first-child{border-top:0;padding-top:0}
+ table.k tbody th{font-weight:700;margin-bottom:6px}
+ table.k td{margin-top:6px}table.k td .c{border:2px solid var(--line);border-radius:12px;padding:8px 12px;grid-template-columns:26px minmax(0,1fr);gap:12px}
+ table.k td .c[aria-checked=true]{border-color:var(--ok)}
+ table.k td.g{padding:4px 2px}table.k td .c span::before,table.k td.g span::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
+}
+.score{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin-top:8px}
+.big{font-size:clamp(50px,9vw,80px);font-weight:700;color:var(--deep)}
+.perd{margin-top:14px;display:grid;gap:0;max-width:640px}
+.perd li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.perd li>span:last-child{flex:none;white-space:nowrap;font-weight:600;color:var(--ko)}
+.man{padding:18px 0;border-bottom:1px solid var(--line)}
+.man .cours{font-size:14px;color:var(--mute)}
+.man ul{margin-top:6px;display:grid;gap:4px}
+.man li{padding-left:18px;position:relative}.man li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ko)}
+@media print{.barre,.row2,header{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Questions ouvertes</h1>
+      <p class="sub" id="sub">Tu écris à la main, puis tu te corriges point par point avec la réponse modèle.</p>
+    </div>
+    <svg viewBox="0 0 360 190" aria-hidden="true"><g transform="rotate(-5 170 95)"><path d="M62 14h190l26 26v136H62z" fill="var(--papier)"/><path d="M252 14v26h26z" fill="var(--deep)" opacity=".35"/><g stroke="var(--deep)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M86 44h108M86 66h160M86 88h132"/><path d="M86 112h76v44h-76zM124 112v44M86 134h76" stroke-width="3"/></g></g><g transform="rotate(38 280 100)"><path d="M271 20h20v94l-10 22-10-22z" fill="var(--deep)"/><path d="M271 36h20" stroke="var(--papier)" stroke-width="4"/><path d="M271 114h20l-10 22z" fill="var(--papier)"/><path d="M277.500 128h7l-3.500 8z" fill="var(--deep)"/></g></svg>
+  </div>
+</header>
+<main class="band"><div class="wrap" id="app"></div></main>
+<script>
+/* Preguntas abiertas de Epidemiología: 10 exámenes de 4 preguntas (1,25 puntos cada una, 5 en total).
+   Una pregunta = {t: tema, e: enunciado, s: apartados}. Un apartado = {q, r: [ideas que puntúan]} o {q, c: columnas, l: filas}.
+   **negrita** = la palabra que hace falta · una casilla que empieza por «=» ya viene dada (no puntúa).
+   Todo sale de las fiches/revision/epidemiologia/tema-<n>.md. */
+(window.BANCO=window.BANCO||{}).epi={nom:'Epi',titre:'Epidemiología',fichier:'Fiches Epi',
+tema:{1:['Salud y determinantes',2],2:['Demografía estática',7],3:['Demografía dinámica',12],4:['Información sanitaria',18],5:['Introducción a la estadística',22],6:['Asociación y contraste de hipótesis',27],7:['Epidemiología descriptiva',33],8:['Casos y controles',37],9:['Morbilidad y mortalidad',41],10:['Cohortes',46],11:['Ensayos clínicos',50],12:['Inmunización',55],13:['Enfermedades transmisibles',62],14:['Transmisión intestinal',67],15:['VIH',74],16:['Hepatitis',79],17:['Tuberculosis y gripe',84],19:['Cáncer',90],20:['Diabetes y obesidad',96],21:['Cardiovasculares y neurodegenerativas',103]},
+ex:[
+[ /* ——— examen 1 ——— */
+{t:10,e:'Se sigue durante 10 años a 2.000 trabajadores sanos: 800 expuestos al amianto y 1.200 no expuestos. Al final hay 40 casos de cáncer de pulmón entre los expuestos y 15 entre los no expuestos.',s:[
+ {q:'Plantea la hipótesis de trabajo y la hipótesis nula.',r:['De trabajo (H1): el amianto **sí se asocia** con el cáncer de pulmón','Nula (H0): **no hay asociación**, el riesgo es igual en expuestos y no expuestos']},
+ {q:'¿Cuál es la variable independiente y cuál la dependiente?',r:['Independiente (la exposición): el **amianto**','Dependiente (el resultado): el **cáncer de pulmón**']},
+ {q:'¿Qué tipo de estudio es? Justifícalo.',r:['Estudio de **cohortes** (prospectivo)','Los grupos se forman **por la exposición**, todos sanos, y se siguen **hacia delante**']},
+ {q:'Completa la tabla cuadricelular.',c:['Enfermos','Sanos','Total'],l:[['Expuestos','**40**','**760**','=800'],['No expuestos','**15**','**1.185**','=1.200']]},
+ {q:'Calcula la medida de asociación e interprétala.',r:['Ie = 40 / 800 = **0,05** · Io = 15 / 1.200 = **0,0125**','**RR** = 0,05 / 0,0125 = **4**','RR > 1, factor de riesgo: los expuestos tienen **4 veces más riesgo** que los no expuestos']},
+ {q:'Cita 2 ventajas y 2 inconvenientes de este tipo de estudio.',r:['Una ventaja: **calcula la incidencia y el RR**','Otra: secuencia **causa-efecto** clara, menos sesgos al medir la exposición, o más evidencia','Un inconveniente: **caro y largo**, con pérdidas','Otro: **no sirve en enfermedades raras**, muestra grande, o pocos factores de riesgo']}]},
+{t:1,e:'La definición de salud de la OMS (1946).',s:[
+ {q:'Escríbela.',r:['«Un estado de **bienestar completo, físico, psíquico y social**','y no solamente la simple **ausencia de enfermedad**»']},
+ {q:'Cita 2 aspectos positivos.',r:['Es la primera **en términos positivos**','Incluye por primera vez las áreas **mental y social**']},
+ {q:'Cita los 4 aspectos negativos.',r:['**Equipara bienestar a salud**','Es más un **deseo** que una realidad (**utopía**)','Es **estática**: no hay grados de salud','Es **subjetiva**: solo habla del bienestar']},
+ {q:'¿Qué cambia Terris en 1975?',r:['Quita la palabra **«completo»**: la salud no es un absoluto','Añade la **capacidad para funcionar**: un aspecto **objetivo**, que se puede medir']}]},
+{t:12,e:'Los dos tipos de inmunización.',s:[
+ {q:'Completa la tabla.',c:['Activa','Pasiva'],l:[['En qué consiste','el cuerpo forma **sus propios anticuerpos** o respuesta celular','recibe **inmunoglobulinas de otro huésped**'],['Protección','**intensa y prolongada**','**inmediata, pero corta**'],['¿Memoria inmunológica?','**sí**','**no**'],['Forma natural','la **infección**','la **leche materna**'],['Forma artificial','la **vacuna**','la **gammaglobulina** (sueros)']]},
+ {q:'¿Cuándo se usa la pasiva?',r:['Ante **efectos muy graves**','o si **no existe vacuna**']}]},
+{t:14,e:'Una pareja come judías en conserva hechas en casa. Al día siguiente los dos tienen visión borrosa, boca seca y dificultad para tragar. Están conscientes.',s:[
+ {q:'¿Qué enfermedad sospechas y cuál es el agente?',r:['**Botulismo**','Agente: **Clostridium botulinum**']},
+ {q:'¿Es una infección, una intoxicación o una infestación? ¿Por qué?',r:['Una **intoxicación**','Se ingieren **toxinas ya formadas** en el alimento: enferma la toxina, no la bacteria']},
+ {q:'¿Por qué aparece en una conserva casera?',r:['Las **esporas** resisten el calor y están muy difundidas en el ambiente','**Sin oxígeno** germinan, crecen y producen la toxina']},
+ {q:'¿Cómo evoluciona y cuál es el mayor peligro?',r:['**Parálisis flácida descendente**: cuello y brazos, después los músculos respiratorios','El peligro: la **insuficiencia respiratoria**']},
+ {q:'¿Se contagia entre personas? Cita 2 medidas preventivas.',r:['**No** se transmite de persona a persona','Una medida: calentar a **90 ºC**, que destruye la toxina','Otra: **refrigeración**, acidificación o salazón']}]}
+],
+[ /* ——— examen 2 ——— */
+{t:8,e:'Se comparan 200 pacientes con cáncer oral y 200 personas sin él. Habían fumado 120 de los enfermos y 60 de los sanos.',s:[
+ {q:'Plantea la hipótesis de trabajo y la hipótesis nula.',r:['De trabajo (H1): fumar **sí se asocia** con el cáncer oral','Nula (H0): **no hay asociación** entre fumar y el cáncer oral']},
+ {q:'¿Cuál es la variable independiente y cuál la dependiente?',r:['Independiente (la exposición): el **tabaco**','Dependiente (el resultado): el **cáncer oral**']},
+ {q:'¿Qué tipo de estudio es? Justifícalo.',r:['**Casos y controles** (observacional, analítico)','Los grupos se forman **por la enfermedad** y se mira **hacia atrás** la exposición']},
+ {q:'Completa la tabla cuadricelular.',c:['Casos','Controles'],l:[['Fumaban','**120**','**60**'],['No fumaban','**80**','**140**'],['Total','=200','=200']]},
+ {q:'Calcula la medida de asociación e interprétala.',r:['La **OR**: aquí no se puede calcular la incidencia','OR = (a × d) / (b × c) = (120 × 140) / (60 × 80) = **3,5**','OR > 1, factor de riesgo: haber fumado es **3,5 veces más probable** en los casos que en los controles']},
+ {q:'Cita 2 ventajas y 2 inconvenientes de este tipo de estudio.',r:['Una ventaja: sirve para enfermedades **poco frecuentes** o de **larga latencia**','Otra: es **corto**, con menos muestra, o estudia varios factores de riesgo','Un inconveniente: **sesgos** fáciles (selección, memoria)','Otro: **no da incidencia ni prevalencia**, o la secuencia temporal es difícil']}]},
+{t:7,e:'Brote, epidemia, endemia, pandemia y ESPII no son lo mismo.',s:[
+ {c:['Definición','Un ejemplo'],l:[['Brote','aumento **repentino** de casos en una **zona muy específica**','**dengue**'],['Epidemia','aumento **inesperado** de casos en una **región** determinada','**sarampión**'],['Endemia','casos de forma **regular** en una zona o región','**varicela**'],['Pandemia','la misma enfermedad a la vez en **más de dos continentes**','**influenza A(H1N1)**'],['ESPII','evento extraordinario, con riesgo de **propagarse a otros países**','**COVID-19**']]}]},
+{t:15,e:'La infección por VIH sin tratamiento.',s:[
+ {q:'Completa la tabla de las 3 fases.',c:['Cuándo','Qué pasa'],l:[['Infección aguda','**2-4 semanas** tras la infección','síntomas **gripales**; mucho virus, **alto riesgo de transmisión**'],['Infección crónica','tras la aguda, **10 años o más**','**sin síntomas** (latencia); el virus sigue multiplicándose poco'],['SIDA','la **fase final**','**infecciones oportunistas** y/o cáncer']]},
+ {q:'¿Con qué criterios se diagnostica el SIDA?',r:['**CD4 < 200/mm³**','o ciertas **infecciones oportunistas**']},
+ {q:'¿Qué es el periodo ventana y qué consecuencia tiene?',r:['El tiempo entre la **infección** y los **anticuerpos detectables** (suele ser de 2 a 8 semanas)','La prueba puede salir **negativa aunque haya infección**']}]},
+{t:2,e:'Las pirámides de población.',s:[
+ {q:'¿Qué es una pirámide y qué va en cada eje?',r:['La representación gráfica de una población por **edad y sexo**','Eje vertical: los **grupos de edad**, de 5 en 5 años','Eje horizontal: el n.º o el **% de personas**; **hombres a la izquierda**, mujeres a la derecha']},
+ {q:'Completa la tabla de los 3 tipos.',c:['Progresiva','Estancada','Regresiva'],l:[['Otro nombre','**triangular** (pagoda)','**campana** (estacionaria)','**bulbo** (hucha)'],['Forma','**base ancha**, vértice afilado','base intermedia: **equilibrio** entre edades','**base estrecha**, más ancha arriba'],['Tendencia','**crecimiento**','hacia el **envejecimiento**','**descenso**'],['Países','**en vías de desarrollo**','**desarrollados**','**desarrollados**, con alto nivel']]}]}
+],
+[ /* ——— examen 3 ——— */
+{t:9,e:'En una ciudad de 50.000 habitantes, el 1 de enero hay 400 personas con la enfermedad X. Durante el año aparecen 200 casos nuevos y mueren por ella 30 personas. En total, ese año mueren 450 personas en la ciudad.',s:[
+ {q:'Calcula la prevalencia el 1 de enero.',r:['400 / 50.000 = 0,008 = **0,8 %**']},
+ {q:'Calcula la incidencia acumulada del año.',r:['Población a riesgo: 50.000 − 400 = **49.600** (los enfermos ya no están a riesgo)','200 / 49.600 = 0,004 = **4 por 1.000**']},
+ {q:'Calcula la mortalidad y la letalidad de la enfermedad X.',r:['Mortalidad: 30 / 50.000 = **6 por 10.000** habitantes','Enfermos del año: 400 + 200 = **600**','Letalidad: 30 / 600 = **5 %**']},
+ {q:'Calcula la mortalidad proporcional. ¿Mide el riesgo de morir por X?',r:['30 / 450 = **6,7 %** de todas las muertes','**No**: solo dice cuánto pesa X entre todas las muertes']},
+ {q:'Explica la diferencia entre mortalidad y letalidad.',r:['Mortalidad: muertos entre **toda la población**','Letalidad: muertos entre los **enfermos**']}]},
+{t:5,e:'Variables y gráficos.',s:[
+ {q:'Completa la tabla.',c:['Tipo de variable','Un gráfico adecuado'],l:[['Grupo sanguíneo','**cualitativa nominal**','**barras** o sectores'],['Intensidad del dolor (leve, moderado, intenso)','**cualitativa ordinal**','**barras**'],['Número de dientes con caries','**cuantitativa discreta**','**barras** o polígono de frecuencias'],['Presión intraocular','**cuantitativa continua**','**histograma**']]},
+ {q:'¿Qué es una variable de confusión? Pon un ejemplo en el estudio del tabaco y el cáncer de pulmón.',r:['La que no se controla ni se elimina: **influye en el efecto sin ser la causa**','Ejemplo: el **alcohol**']},
+ {q:'¿En qué se diferencian la estadística descriptiva y la inferencial?',r:['Descriptiva: **describe** los datos (media, mediana, moda, varianza…)','Inferencial: **saca conclusiones** más allá de los datos (t-test, ANOVA, regresión…)']}]},
+{t:17,e:'El diagnóstico de la tuberculosis.',s:[
+ {q:'Completa la tabla.',c:['Frotis (baciloscopia)','Cultivo'],l:[['Técnica','tinción de **Ziehl-Neelsen**, al microscopio','medio de **Loewenstein-Jensen**'],['Resultado','en **24-48 h**','en **30-40 días**'],['Por qué se usa','**sencillo, barato y rápido**','identifica la **cepa** y permite el **antibiograma**']]},
+ {q:'¿Cómo se hace el Mantoux y cuándo se lee?',r:['**0,1 ml de PPD** por vía **intradérmica**','Se mide la **pápula** a las **24, 48 y 72 h**']},
+ {q:'¿Por qué un Mantoux positivo no basta para el diagnóstico?',r:['Solo indica **contacto** con Mycobacterium o con la vacuna **BCG**','Se une a la **radiografía**, el frotis y el cultivo']},
+ {q:'¿Cuándo deja de contagiar un paciente tratado?',r:['Tras **2-3 semanas** de tratamiento']}]},
+{t:19,e:'La prevención del cáncer.',s:[
+ {q:'Completa la tabla de los 3 niveles.',c:['En qué consiste','Un ejemplo'],l:[['Primaria','reducir o evitar los **factores de riesgo**','**no fumar**, vacuna del VPH, evitar el sol…'],['Secundaria','**diagnóstico precoz**, cribado','**mamografía**, citología, colonoscopia…'],['Terciaria','**tratamiento** + rehabilitación','**cirugía**, radioterapia, quimioterapia…']]},
+ {q:'¿Qué prueba se usa para detectar pronto cada cáncer?',c:['Prueba'],l:[['Mama','**mamografía** (y autoexploración)'],['Cuello uterino','**citología**'],['Colon','**análisis de heces**, colonoscopia']]},
+ {q:'Explica la relación entre tabaco y cáncer.',r:['Es el factor de riesgo **más importante**: ~**22 %** de las muertes por cáncer','Relación **lineal, sin umbral**','Al dejarlo el riesgo baja a los **10-15 años**, pero nunca iguala al de un no fumador']}]}
+],
+[ /* ——— examen 4 ——— */
+{t:3,e:'Una provincia tiene 800.000 habitantes a 1 de julio. En el año hay 6.400 nacidos vivos y 7.600 defunciones; de ellas, 24 de menores de 1 año (16 antes del mes de vida). Llegan 9.000 inmigrantes y se van 4.000 personas.',s:[
+ {q:'Calcula las tasas brutas de natalidad y de mortalidad.',r:['Natalidad: 6.400 / 800.000 × 1.000 = **8 ‰**','Mortalidad: 7.600 / 800.000 × 1.000 = **9,5 ‰**']},
+ {q:'Calcula la mortalidad infantil, la neonatal y la postneonatal.',r:['Las tres se dividen entre los **nacidos vivos** del año','Infantil: 24 / 6.400 × 1.000 = **3,75 ‰**','Neonatal: 16 / 6.400 × 1.000 = **2,5 ‰**','Postneonatal: 8 / 6.400 × 1.000 = **1,25 ‰**']},
+ {q:'Calcula el crecimiento natural, el saldo migratorio y el crecimiento total.',r:['Natural: 6.400 − 7.600 = **−1.200**','Saldo migratorio: 9.000 − 4.000 = **+5.000**','Total: −1.200 + 5.000 = **+3.800**']},
+ {q:'Interprétalo.',r:['La población **crece solo por la inmigración**: hay más muertes que nacimientos']},
+ {q:'¿Por qué tiene tanto valor la mortalidad infantil?',r:['Porque **refleja el nivel socioeconómico**']}]},
+{t:11,e:'El enmascaramiento y el diseño de un ensayo clínico.',s:[
+ {q:'¿Qué busca el enmascaramiento?',r:['Que no se conozcan hechos que puedan **sesgar** los resultados','**Repartir por igual el efecto placebo**']},
+ {q:'Completa la tabla.',c:['Quién no sabe el tratamiento'],l:[['Abierto','**nadie**: todos lo saben'],['Simple ciego','normalmente, el **paciente**'],['Doble ciego','**pacientes e investigadores**'],['Triple ciego','además, otras personas, como el **analista de datos**']]},
+ {q:'¿En qué se diferencian un ensayo en paralelo y uno cruzado?',r:['En paralelo: cada paciente recibe **una sola** alternativa','Cruzado: el **mismo sujeto recibe las dos**, con un periodo de **blanqueo** en medio']},
+ {q:'Explica los 2 errores que hay que evitar.',r:['**Co-intervención**: un tratamiento adicional en uno de los grupos','**Contaminación**: dar por accidente las dos maniobras a algunos pacientes']}]},
+{t:13,e:'La cadena epidemiológica.',s:[
+ {q:'Nombra en orden los 6 eslabones.',r:['1. **Agente** · 2. **Reservorio** · 3. **Puerta de salida**','4. **Método de transmisión** · 5. **Puerta de entrada** · 6. **Huésped susceptible**']},
+ {q:'Aplícala al dengue.',c:['En el dengue'],l:[['Agente','**virus del dengue**'],['Reservorio','**humanos** (y algunos animales)'],['Transmisión','picadura del mosquito **Aedes** (vector)'],['Puertas de salida y de entrada','la **piel**']]},
+ {q:'¿Para qué sirve conocerla?',r:['Para saber **dónde aplicar la prevención y el control**']},
+ {q:'¿Qué diferencia hay entre control y erradicación?',r:['Control: **reduce** la enfermedad hasta que no sea un problema sanitario; puede seguir la transmisión','Erradicación: **elimina** del todo la enfermedad y su transmisión']}]},
+{t:20,e:'Mujer de 1,60 m y 80 kg. Cintura, 100 cm; cadera, 105 cm. Glucemia en ayunas, 118 mg/dl.',s:[
+ {q:'Calcula el IMC y clasifícalo.',r:['80 / 1,60² = 80 / 2,56 = **31,25 kg/m²**','**Obesidad tipo I** (30-34,9)']},
+ {q:'Calcula el índice cintura/cadera e interprétalo.',r:['100 / 105 = **0,95**','En la mujer, más de 0,9: **obesidad androide** (central), la de más riesgo **metabólico y cardiovascular**']},
+ {q:'¿Qué indica su glucemia y qué prueba harías?',r:['Entre 100 y 126: **prediabetes**','**Curva de tolerancia**: 75 g de glucosa y glucemia a las **2 horas** (diabetes si es ≥ 200)']},
+ {q:'Cita una limitación del IMC.',r:['No distingue la **masa magra** de la **masa grasa**']},
+ {q:'Da 3 recomendaciones para prevenir la obesidad.',r:['Limitar la energía de **grasas y azúcares**','Más **frutas, verduras, legumbres**, cereales integrales y frutos secos','**Actividad física**: 150 min a la semana los adultos']}]}
+],
+[ /* ——— examen 5 ——— */
+{t:6,e:'Un ensayo compara un barniz de flúor con un placebo en 1.000 niños. A los 2 años, para la aparición de caries: RR = 0,70 (IC 95 %: 0,52–0,94); p = 0,02.',s:[
+ {q:'Escribe H0 y H1.',r:['H0: **no hay asociación**, el barniz no cambia el riesgo de caries','H1: **sí hay asociación**, el barniz cambia el riesgo de caries']},
+ {q:'Interpreta el RR.',r:['RR < 1: el barniz es un **factor de protección**','El riesgo de caries es un **30 % menor**']},
+ {q:'¿Es significativo? Razónalo con la p y con el IC.',r:['p = 0,02 es **menor de 0,05**: se **rechaza H0**','El IC 95 % **no incluye el 1**']},
+ {q:'¿Qué añade el IC al valor p?',r:['La **magnitud** del efecto en la población: entre 0,52 y 0,94','La **precisión**: cuanto más estrecho, más preciso']},
+ {q:'¿Y si el IC 95 % fuera 0,45–1,10?',r:['Incluye el 1: **no es significativo**, no se puede rechazar H0']},
+ {q:'Define el error tipo I y el error tipo II.',r:['Tipo I (α): rechazar H0 **siendo cierta**, un **falso positivo**','Tipo II (β): no rechazar H0 **siendo falsa**, un **falso negativo**']}]},
+{t:4,e:'La vigilancia epidemiológica y los brotes.',s:[
+ {q:'Completa la tabla de la clasificación de caso.',c:['Qué cumple'],l:[['Sospechoso','compatible con la **clínica**'],['Probable','además, **relación epidemiológica** con un caso confirmado o zona endémica'],['Confirmado','clínica y **laboratorio**']]},
+ {q:'Cita los 4 objetivos de la vigilancia epidemiológica.',r:['**Identificar** los problemas de salud','**Guiar** las intervenciones de salud pública','Sugerir **hipótesis** para investigar','**Planificar** y difundir la información']},
+ {q:'¿Cuándo se habla de brote? Cita 2 supuestos.',r:['Un aumento **significativo** de casos frente a lo esperado','Otro: una zona hasta entonces **libre**, una **intoxicación** colectiva o una incidencia catastrófica']},
+ {q:'¿Cuáles son los 2 primeros pasos para investigarlo?',r:['**Confirmar** que existe el brote','**Definir e identificar** los casos']}]},
+{t:16,e:'Las hepatitis víricas.',s:[
+ {q:'Completa la tabla.',c:['A','B','C'],l:[['Transmisión','**fecal-oral**','**sangre**, sexual y vertical','**sangre** (parenteral)'],['¿Se hace crónica?','**no**','**sí**, a veces','**sí**, en la mayoría'],['¿Hay vacuna?','**sí**','**sí**','**no**'],['Gravedad','**menos grave**','**grave**','**grave**']]},
+ {q:'¿Por qué la hepatitis D solo aparece con la B? ¿Cómo se previene?',r:['No tiene **envoltura propia**: usa el **HBsAg** del virus B','Con la **vacuna de la hepatitis B**']},
+ {q:'¿Cuál es la coinfección más grave?',r:['**B + D**: llega antes al carcinoma hepatocelular y a la muerte']}]},
+{t:21,e:'Las enfermedades cardiovasculares (ECV).',s:[
+ {q:'Clasifica los factores de riesgo.',c:['Cuáles son'],l:[['Mayores no modificables','**edad, sexo, antecedentes** personales y familiares'],['Mayores modificables','**tabaco, HTA, diabetes, dislipidemia**'],['Condicionantes','**obesidad, sedentarismo**, HDL bajo, triglicéridos altos']]},
+ {q:'Completa la tabla de la prevención.',c:['En quién','Cómo'],l:[['Primaria','personas **sanas**','**dieta, ejercicio, peso, no fumar**'],['Secundaria','quienes **ya tienen una ECV**','**ácido acetilsalicílico**, betabloqueantes, IECA y estatinas']]},
+ {q:'¿Cómo daña el tabaco?',r:['La **nicotina**: daña el endotelio, espasmo coronario, ↑ LDL y ↓ HDL','El **monóxido de carbono**: menos O₂ al miocardio y más agregación de las plaquetas']},
+ {q:'¿Qué 4 factores forman el síndrome metabólico?',r:['**HTA, diabetes, obesidad e hiperlipidemia**']}]}
+],
+[ /* ——— examen 6 ——— */
+{t:9,e:'Se sigue a 5 odontólogos sanos, hasta 10 años, para ver si aparece una dermatitis por los guantes. Ana: 10 años, sana. Beatriz: enferma a los 4 años. Carlos: deja el estudio a los 6 años, sano. David: enferma a los 8 años. Elena: 10 años, sana.',s:[
+ {q:'Calcula la incidencia acumulada.',r:['2 casos nuevos / 5 personas a riesgo = **40 %** en 10 años']},
+ {q:'Calcula la densidad de incidencia.',r:['Personas-tiempo: 10 + 4 + 6 + 8 + 10 = **38 años**','2 / 38 = 0,053 = **5,3 casos por 100 personas-año**']},
+ {q:'¿Por qué es mejor aquí la densidad de incidencia?',r:['Porque **no se sigue a todos el mismo tiempo**: Carlos se va a los 6 años']},
+ {q:'Completa la tabla.',c:['Prevalencia','Incidencia'],l:[['Qué casos cuenta','los **existentes** en un momento','los **nuevos** en un periodo'],['Denominador','**toda la población** en ese momento','la población **a riesgo**'],['Tipo de medida','**estática**','**dinámica**']]},
+ {q:'Cita 2 situaciones que suben la prevalencia.',r:['Un tratamiento **paliativo** o menos mortalidad: los enfermos viven más','**Más incidencia** o la detección precoz']}]},
+{t:8,e:'Los sesgos en los estudios de casos y controles.',s:[
+ {q:'Completa la tabla.',c:['En qué consiste','Un ejemplo'],l:[['De selección','casos y controles **no son comparables** por cómo se eligen','controles de un **hospital**'],['De información','la exposición o el desenlace **se determinan mal**','sesgo de **memoria**'],['De confusión','una **variable extraña** explica el resultado','la **edad**, en tabaco y cáncer de pulmón']]},
+ {q:'Explica la falacia de Berkson y la de Neyman.',r:['Berkson: con controles **hospitalizados**, porque los expuestos al factor **ingresan más**','Neyman: con una exposición ligada a la **supervivencia**: por las muertes precoces quedan los no expuestos']},
+ {q:'¿Qué es el emparejamiento y qué consigue?',r:['Que casos y controles sean **homogéneos** (edad, sexo…) salvo en la exposición','Controla las **variables de confusión** conocidas']},
+ {q:'¿Cuántos controles por caso?',r:['**1** si hay casos suficientes; más si hay pocos, hasta **4**']}]},
+{t:12,e:'Los tipos de vacunas.',s:[
+ {q:'Completa la tabla.',c:['Vivas atenuadas','Inactivadas'],l:[['Qué contienen','microorganismos **sin poder patógeno que se reproducen**','microorganismos **inactivados**, aún inmunogénicos'],['Respuesta','**humoral y celular**','**menos potente**'],['Dosis','suele bastar **1**','**varias**'],['¿Adyuvantes?','**no**','**sí**'],['Un ejemplo','**triple vírica**, varicela, polio oral, BCG…','**gripe**, rabia, polio inyectable, hepatitis A y B…']]},
+ {q:'¿Cuál es el principal peligro de las vivas y a quién no se le ponen?',r:['Pueden **infectar al inmunodeprimido**','Contraindicadas en **inmunodeprimidos** y en el **embarazo**']},
+ {q:'¿Qué es la cadena de frío y a qué temperatura se conservan las vacunas?',r:['Lo que garantiza la **potencia** de la vacuna desde la fabricación hasta la administración','Entre **2 y 8 ºC**, sin congelar']}]},
+{t:14,e:'En una boda, 60 invitados comen tarta de crema: 45 de ellos tienen vómitos y calambres a las 3 horas, sin fiebre. De los 60 que no la comen, enferman 5.',s:[
+ {q:'¿Es un brote de ETA? ¿Por qué?',r:['**Sí**: **dos o más personas** con una enfermedad semejante tras comer **el mismo alimento**']},
+ {q:'¿Qué agente sospechas? Da 3 razones.',r:['**Staphylococcus aureus**','Incubación muy corta: **1-6 h**','**Sin fiebre**, con vómitos y calambres','Alimento típico: pastelería con **crema o nata**']},
+ {q:'Calcula el RR de comer la tarta e interprétalo.',r:['Ie = 45 / 60 = **0,75** · Io = 5 / 60 = **0,083**','RR = 0,75 / 0,083 = **9**: **9 veces más riesgo** de enfermar si se come la tarta']},
+ {q:'¿Bastaría con calentar el alimento? ¿Qué lo habría evitado?',r:['**No**: calentar **no destruye la toxina**','Una buena **refrigeración** y el control de los **manipuladores portadores**']}]}
+],
+[ /* ——— examen 7 ——— */
+{t:9,e:'En una región hay 19.000 personas de 1 a 70 años. En un año mueren 3 por accidente de tráfico: a los 20, a los 35 y a los 60 años. El límite de edad que se usa es 70 años.',s:[
+ {q:'¿Qué miden los años potenciales de vida perdidos (APVP)?',r:['La **mortalidad prematura**: los años que se **dejan de vivir** por cada causa, hasta un límite de edad']},
+ {q:'Calcúlalos.',r:['70 − 20 = **50** · 70 − 35 = **35** · 70 − 60 = **10**','APVP = 50 + 35 + 10 = **95 años**']},
+ {q:'Calcula la tasa de APVP.',r:['95 / 19.000 × 1.000 = **5 por 1.000**']},
+ {q:'¿Para qué sirven?',r:['Para **planificar** y fijar **prioridades** en salud']},
+ {q:'En la población A mueren 30 de cada 1.000 personas, el 10 % por cardiopatía. En la B, 15 de cada 1.000, el 20 % por cardiopatía. ¿Dónde es mayor el riesgo de morir por cardiopatía?',r:['A: 30 × 10 / 100 = **3 por 1.000**','B: 15 × 20 / 100 = **3 por 1.000**','El riesgo es **el mismo**: la mortalidad proporcional **no mide el riesgo**']}]},
+{t:2,e:'El censo y el padrón municipal.',s:[
+ {q:'Completa la tabla.',c:['Censo','Padrón municipal'],l:[['Qué es','los datos de **todos los habitantes de un país** en un momento','el **registro administrativo de los vecinos** del municipio'],['Responsable','el **Estado** (INE)','el **municipio**'],['Carácter','universal, obligatorio y **secreto**','universal, obligatorio y **público**'],['Para qué sirve','interés **estadístico**','**prueba la residencia** y el domicilio'],['Renovación','cada **10 años** (desde 2021, anual con registros)','**continua**']]},
+ {q:'¿Qué diferencia hay entre población de hecho y de derecho?',r:['De hecho: la que **está presente** (residentes y transeúntes)','De derecho: la **empadronada** (residentes presentes y ausentes)']}]},
+{t:10,e:'Compara los 3 diseños.',s:[
+ {q:'Completa la tabla.',c:['Cohortes','Casos y controles','Ensayo clínico'],l:[['Los grupos se forman por','la **exposición**','la **enfermedad**','el **azar**'],['¿El investigador interviene?','**no**, observa','**no**, observa','**sí**, es experimental'],['Sentido','**hacia delante**','**hacia atrás**','**hacia delante**'],['Medida de asociación','**RR**','**OR**','**RR**']]},
+ {q:'¿Cuál da la mejor evidencia de causa-efecto y por qué?',r:['El **ensayo clínico controlado**','La **asignación aleatoria** hace grupos comparables y reduce los sesgos']},
+ {q:'¿Cuál elegirías para una enfermedad rara y por qué?',r:['**Casos y controles**','Se parte de los **enfermos**; una cohorte necesitaría una muestra enorme y muchos años']}]},
+{t:20,e:'La diabetes mellitus.',s:[
+ {q:'Completa la tabla.',c:['Tipo 1','Tipo 2'],l:[['Mecanismo','se destruyen las **células β** del páncreas','**resistencia a la insulina**'],['A quién afecta','**niños** y adultos jóvenes','**adultos**; mucho más frecuente'],['Tratamiento','dieta e **insulina**','**dieta**, a veces antidiabéticos orales o insulina'],['Prevención primaria','**ninguna** ha demostrado servir','cambiar el **estilo de vida**']]},
+ {q:'¿Qué valores indican diabetes?',r:['Glucemia en ayunas **≥ 126 mg/dl**','A las 2 h de la curva de tolerancia **≥ 200 mg/dl**','HbA1c **> 6,5 %**']},
+ {q:'Cita los 4 síntomas clásicos.',r:['**Poliuria** y **polidipsia**','**Polifagia** y **pérdida de peso**']},
+ {q:'Cita 3 complicaciones crónicas.',r:['Dos, por ejemplo: **retinopatía** (ceguera) y **nefropatía** (diálisis)','Otra: **neuropatía**, arteriopatía periférica (amputación), ACV o cardiopatía isquémica']}]}
+],
+[ /* ——— examen 8 ——— */
+{t:8,e:'Se quiere saber si usar hilo dental a diario protege de la periodontitis. Lo usaban 30 de 100 pacientes con periodontitis y 60 de 100 personas sanas.',s:[
+ {q:'Plantea la hipótesis de trabajo y la hipótesis nula.',r:['De trabajo (H1): el hilo dental **sí se asocia** con menos periodontitis','Nula (H0): **no hay asociación**']},
+ {q:'¿Qué tipo de estudio es? ¿Cuáles son las variables?',r:['**Casos y controles**: se parte de la enfermedad y se mira hacia atrás','Independiente: el **hilo dental** · dependiente: la **periodontitis**']},
+ {q:'Completa la tabla cuadricelular.',c:['Casos','Controles'],l:[['Usaban hilo','**30**','**60**'],['No lo usaban','**70**','**40**'],['Total','=100','=100']]},
+ {q:'Calcula la medida de asociación e interprétala.',r:['OR = (30 × 40) / (60 × 70) = 1.200 / 4.200 = **0,29**','OR < 1: usar hilo dental es un **factor de protección**']},
+ {q:'¿Demuestra que el hilo dental evita la periodontitis? Razónalo.',r:['**No**: hay una **asociación**, pero falta asegurar que el hilo iba **antes** (secuencia temporal)','Puede haber **sesgos** (memoria) o **variables de confusión**, como el cepillado']}]},
+{t:17,e:'La gripe.',s:[
+ {q:'Completa la tabla de los 4 tipos de virus.',c:['Qué causa','¿Subtipos?'],l:[['A','**epidemias** casi cada invierno','**sí**'],['B','**epidemias** casi cada invierno','**no**'],['C','enfermedad **leve**, sin epidemias','**no**'],['D','infecta sobre todo al **ganado**','=—']]},
+ {q:'¿Qué 2 proteínas dan nombre a los subtipos del A?',r:['**Hemaglutinina (H)** y **neuroaminidasa (N)**']},
+ {q:'¿Cómo se transmite y cuánto dura la incubación?',r:['Por el aire: **gotitas de Flügge** al toser o estornudar, a 1-2 m','También por **superficies** contaminadas','Incubación: **1-5 días** (media 2)']},
+ {q:'¿Cuál es la medida de elección para prevenirla y a quién se recomienda?',r:['La **vacuna anual**','**Embarazadas, niños de 6 meses a 5 años, mayores de 65, crónicos y sanitarios**']},
+ {q:'¿Cómo se declara, comparada con la tuberculosis?',r:['Gripe: **numérica, agregada**, cada semana','Tuberculosis: **individual**']}]},
+{t:3,e:'Los problemas de salud de una comunidad.',s:[
+ {q:'Completa la tabla de las técnicas cualitativas.',c:['En qué consiste'],l:[['Informadores clave','cuestionarios y entrevistas a **personas que viven o trabajan en la comunidad**'],['Técnica Delphi','se **intercambian** los resultados de los cuestionarios hasta el **consenso**'],['Grupo nominal','en grupo, se **identifican y ordenan** los problemas'],['Brainstorming','se **generan ideas sin valorarlas**'],['Fórum comunitario','**asamblea abierta**']]},
+ {q:'Explica las 3 etapas para abordar los problemas.',r:['A) **Describirlos**: población, estado de salud y determinantes','B) **Ordenarlos por prioridad**','C) **Programa de intervención** para cada uno']},
+ {q:'¿Qué se valora para dar prioridad?',r:['Del problema: su **magnitud y severidad**','De la solución: pertinencia, **factibilidad económica**, aceptabilidad, recursos y legalidad']}]},
+{t:21,e:'La demencia.',s:[
+ {q:'Cita los 3 criterios.',r:['Alteración **adquirida y persistente en 2 o más esferas** (memoria, lenguaje, visuoespacial, ejecutiva, conducta)','**Interfiere con las actividades** habituales','**Conciencia normal**']},
+ {q:'Nombra las 4 demencias.',r:['**Alzheimer** y **vascular**','**Cuerpos de Lewy** y **frontotemporal**']},
+ {q:'¿Qué mecanismo comparten la mayoría de las enfermedades neurodegenerativas?',r:['**Agregados de proteínas mal plegadas** que llevan a la **muerte celular**']},
+ {q:'Completa la tabla de la prevención.',c:['A quién','Qué se hace'],l:[['Primaria','población general **sin la enfermedad**','**actividad física, dieta sana, controlar la HTA**, no fumar'],['Secundaria','**deterioro cognitivo leve**','**diagnóstico temprano** y seguimiento'],['Terciaria','**demencia leve-moderada**','**rehabilitación y estimulación cognitiva**, ayuda a cuidadores']]}]}
+],
+[ /* ——— examen 9 ——— */
+{t:2,e:'Población de una comarca por edades: 0-14 años, 12.000; 15-19, 4.000; 20-29, 10.000; 30-49, 32.000; 50-64, 20.000; 65 y más, 22.000. Total, 100.000.',s:[
+ {q:'Calcula el índice de Friz e interprétalo.',r:['Menores de 20 / 30-49 años × 100 = 16.000 / 32.000 × 100 = **50**','Menos de 60: población **vieja**']},
+ {q:'Calcula el índice de Sundbärg e interprétalo.',r:['La base, 15-49 años: 4.000 + 10.000 + 32.000 = **46.000**','X1 = 12.000 / 46.000 × 100 = **26,1** · X2 = 42.000 / 46.000 × 100 = **91,3**','X1 < X2: población **regresiva**']},
+ {q:'Calcula la dependencia total.',r:['(12.000 + 22.000) / 66.000 × 100 = **51,5 %**']},
+ {q:'Calcula el índice de vejez y el de envejecimiento.',r:['Vejez (mayores de 65 / **total**): 22.000 / 100.000 = **22 %**','Envejecimiento (mayores de 65 / **niños**): 22.000 / 12.000 = **183 %**']},
+ {q:'¿Qué forma tendrá su pirámide?',r:['**Regresiva** (bulbo): base estrecha, más ancha arriba']}]},
+{t:5,e:'El método y la muestra.',s:[
+ {q:'Completa la tabla de los tipos de muestreo.',c:['Cómo se eligen'],l:[['Aleatorio simple','de una lista, **al azar**'],['Aleatorio sistemático','el primero al azar y el resto a **intervalos constantes**'],['Estratificado','se divide la población en **estratos** y se elige al azar en ellos'],['Por conglomerado','grupos **heterogéneos** divididos en grupos **homogéneos**'],['No aleatorio','**selección intencionada**: más sesgos']]},
+ {q:'¿Qué diferencia hay entre población y muestra?',r:['Población: el conjunto sobre el que se quieren **sacar conclusiones**','Muestra: un **subconjunto** accesible, que debe ser **representativo**']},
+ {q:'Ordena las etapas del método científico.',r:['**Problema** → **hipótesis** → **recogida y análisis** de los datos','→ **confrontarlos** con la hipótesis → **conclusiones** → nuevas predicciones']},
+ {q:'¿En qué se diferencian la fase descriptiva y la analítica del método epidemiológico?',r:['Descriptiva: **tiempo, lugar y persona** (qué, quiénes, dónde, cuándo)','Analítica: **comprueba hipótesis** (cómo, por qué)']}]},
+{t:13,e:'La transmisión de las enfermedades.',s:[
+ {q:'Completa la tabla de la clasificación epidemiológica.',c:['Cómo se transmite','Un ejemplo'],l:[['Fecal-oral','**agua y alimentos** contaminados con **heces**','**hepatitis A**, salmonelosis…'],['Cutáneo-mucosa','**contacto directo** por la piel o las mucosas','**herpes**, hepatitis B, VIH…'],['Aerógena','sale y entra por las **vías respiratorias**','**neumococo**, meningococo…'],['Por artrópodo','un **vector** la transmite','**paludismo**, dengue, peste…']]},
+ {q:'¿Qué 2 requisitos tiene la transmisión indirecta?',r:['Que el agente **sobreviva** un tiempo fuera del reservorio','Que haya un **vehículo o vector**']},
+ {q:'¿Qué diferencia hay entre un vector mecánico y uno biológico?',r:['Mecánico: **solo transporta** el agente','Biológico: el agente **se reproduce dentro** del vector']},
+ {q:'Define antroponosis y zoonosis.',r:['Antroponosis: de **humano a humano**','Zoonosis: de **animales a personas**, y viceversa']}]},
+{t:15,e:'La transmisión y la prevención del VIH.',s:[
+ {q:'¿Qué líquidos lo transmiten?',r:['**Sangre**, **semen** y líquido preseminal','Secreciones **vaginales** y rectales, y **leche materna**']},
+ {q:'¿En qué 3 momentos pasa de madre a hijo?',r:['En el **embarazo** (placenta)','En el **parto**','Después, con la **lactancia**']},
+ {q:'Cita 4 medidas para evitarlo.',r:['**Tratamiento antirretroviral** a la madre','**Cesárea** si hay más de 1.000 copias/ml','**Tratamiento al niño**','**No dar el pecho**']},
+ {q:'¿Qué es la PrEP?',r:['**Profilaxis preexposición**: medicamentos que toman las personas en riesgo **para no contraerlo**']},
+ {q:'¿Es lo mismo VIH que SIDA?',r:['**No**: el VIH es el **virus** y el SIDA la **fase final**, con manifestaciones clínicas','**No todos** los portadores del VIH desarrollan SIDA']}]}
+],
+[ /* ——— examen 10 ——— */
+{t:11,e:'Se sortea a 200 pacientes con periodontitis: 100 usan un colutorio nuevo y 100 un placebo idéntico. Ni ellos ni los odontólogos saben qué recibe cada uno. A los 6 meses mejoran 60 con el colutorio y 40 con el placebo.',s:[
+ {q:'¿Qué tipo de estudio es? Descríbelo con precisión.',r:['**Ensayo clínico controlado**, terapéutico','**Aleatorizado** y **en paralelo**','**Doble ciego**']},
+ {q:'Calcula el RR de mejorar e interprétalo.',r:['0,60 / 0,40 = **1,5**','Con el colutorio la probabilidad de mejorar es un **50 % mayor**']},
+ {q:'¿Qué debe saber el paciente para dar su consentimiento informado?',r:['Que es un **proyecto experimental**, con asignación **aleatoria**','Que ni él ni el médico **saben qué recibe**','Los **efectos secundarios**','Que puede **no participar o abandonar** en cualquier fase']},
+ {q:'¿Quién lo aprueba antes de empezar y qué declaración fija los principios éticos?',r:['El **comité de ética**','La **Declaración de Helsinki**']},
+ {q:'Cita 2 ventajas y 2 desventajas.',r:['Una ventaja: la **mejor evidencia** de causa-efecto','Otra: el azar **controla los factores** que influyen, examina efectos adversos, o es repetible','Una desventaja: **costoso** o con un seguimiento largo','Otra: **muestras muy seleccionadas**, cuestiones éticas o falta de adherencia']}]},
+{t:7,e:'La causalidad en epidemiología.',s:[
+ {q:'Cita y explica 5 criterios de causalidad.',r:['**Fuerza de asociación**: más incidencia en expuestos que en no expuestos','**Secuencia temporal**: la causa va **antes** que la enfermedad','**Dosis-respuesta**: a más exposición, más enfermedad','**Consistencia**: otros estudios y poblaciones dan resultados similares','**Plausibilidad biológica** (o coherencia, especificidad, experimentabilidad, analogía)']},
+ {q:'¿Qué 3 condiciones debe cumplir un factor de riesgo?',r:['Estar **asociado estadísticamente** a la enfermedad','**Precederla**','Que la asociación **no se deba a un error**']},
+ {q:'Completa la tabla.',c:['Descriptiva','Analítica'],l:[['Qué hace','mide la **frecuencia y la distribución** (tiempo, lugar, persona)','**explica la causa** y mide la asociación'],['Un estudio típico','**transversal**','**cohortes** o casos y controles']]}]},
+{t:16,e:'Un odontólogo sin vacunar se pincha con la aguja de un portador de hepatitis B.',s:[
+ {q:'¿En qué fluidos hay más virus?',r:['**Sangre, suero** y exudados de heridas']},
+ {q:'Si se contagia, ¿cómo puede evolucionar la hepatitis aguda?',r:['**90 %**: curación','**1 %**: fulminante','**9 %**: HBsAg **más de 6 meses** (puede ser portador o tener hepatitis crónica)','La crónica puede llevar a **cirrosis y carcinoma**']},
+ {q:'¿Qué vacuna le faltaba y cómo es?',r:['La de la **hepatitis B**: inactivada, intramuscular, **3 dosis**']},
+ {q:'Cita 2 medidas más para evitar el contagio en la clínica.',r:['**Esterilizar** el material','Eliminar bien los **residuos punzocortantes**']},
+ {q:'¿En qué se diferencian las hepatitis A y E de las B, C y D?',r:['A y E: **fecal-oral**, incubación corta, **no se hacen crónicas**','B, C y D: **parenteral**, incubación larga, **sí se hacen crónicas**']}]},
+{t:1,e:'La prevención y los determinantes de la salud.',s:[
+ {q:'Completa la tabla de los 3 niveles de prevención.',c:['Otro nombre','Estrategias'],l:[['Primaria','**universal**','**promoción, educación y protección** de la salud'],['Secundaria','**selectiva**','**detección temprana** e intervención breve'],['Terciaria','**indicada**','**tratamiento, rehabilitación** y prevención de secuelas']]},
+ {q:'Cita los 4 determinantes de Lalonde.',r:['**Biología** y **medio ambiente**','**Sistema de salud** y **estilo de vida**']},
+ {q:'¿Cuál pesa más y cuál se lleva casi todo el gasto?',r:['Pesa más el **estilo de vida**','Casi todo el gasto va al **sistema sanitario**, el que menos pesa']},
+ {q:'¿Qué diferencia hay entre medicina preventiva y predictiva?',r:['Preventiva: **conservar y mejorar** la salud para no perderla','Predictiva: detecta la **predisposición genética** en la etapa **presintomática**']},
+ {q:'¿Qué demostró John Snow?',r:['Que el **cólera** de Londres seguía al **agua**: las casas enfermas la recibían de la **desembocadura del Támesis**']}]}
+]
+]};
+</script>
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const nu=v=>{const r=Math.round(v*100)/100;return r.toFixed(2).replace(/0$/,'').replace(/\.0?$/,'').replace('.',',')};
+const n2=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const V=1.25,MIN=45/4,B=window.BANCO,MAT=['epi','bio','antro'].filter(m=>B[m]);
+
+/* ce que dit le plan de trabajo de chaque matière */
+const INFO={
+ epi:'L\'examen : 40 QCM (5 points) et 4 questions ouvertes (5 points). Sous 30 % dans une des deux parties, c\'est elle qui fait la note.',
+ bio:'L\'examen, 90 minutes : 40 QCM (5 points) et 4 questions ouvertes (5 points). Sous 30 % dans une des deux parties, c\'est elle qui fait la note.',
+ antro:'L\'examen, 1 heure : 25 à 30 QCM et 1 à 4 questions à réponse libre.'};
+const PAS={
+ epi:'Écris <b>court</b>, en espagnol. Pour un problème : la formule, les chiffres, le résultat, puis <b>une phrase</b> qui l\'explique.',
+ bio:'Écris <b>court</b>, en espagnol, avec le mot exact. Un schéma simple vaut mieux qu\'un long texte.',
+ antro:'Écris <b>court</b>, en espagnol : la définition, les noms, les dates, puis un exemple.'};
+
+/* chaque question vaut 1,25 point, partagé entre toutes ses idées ; une case « =… » est donnée */
+const QS={},donne=c=>c[0]==='=';
+MAT.forEach(m=>B[m].ex.forEach((l,e)=>l.forEach((q,i)=>{q.m=m;q.id=`${m}-${e+1}-${i+1}`;let k=0;q.s.forEach(s=>{s.k=k;s.n=s.l?s.l.reduce((a,r)=>a+r.slice(1).filter(c=>!donne(c)).length,0):s.r.length;k+=s.n});q.n=k;QS[q.id]=q})));
+
+/* ——— ce qu'il a coché : prog[id] = [suite de 0 et 1, quand] ——— */
+const S={view:'home',m:MAT[0],prog:ls.get('qo-prog',{}),a:null};
+let db=null,pend={},tmr=0,exists=null,busy=false,horl=0;
+const valide=(id,v)=>QS[id]&&Array.isArray(v)&&typeof v[0]==='string'&&v[0].length===QS[id].n&&/^[01]+$/.test(v[0]);
+for(const id in S.prog)if(!valide(id,S.prog[id]))delete S.prog[id];
+const compte=b=>b.split('1').length-1;
+const noteQ=id=>S.prog[id]?compte(S.prog[id][0])/QS[id].n*V:null;
+function later(ms){clearTimeout(tmr);tmr=setTimeout(flush,ms)}
+async function flush(){
+  if(!db||busy||!Object.keys(pend).length)return;
+  const p=pend;pend={};busy=true;
+  try{const ref=db.doc('progreso/abiertas');if(exists===null)exists=(await ref.get()).exists;
+    if(exists)await ref.update({q:p,t:Date.now()});else{await ref.set({q:{...S.prog},t:Date.now()});exists=true}
+  }catch(e){pend={...p,...pend};exists=null;setTimeout(()=>later(0),5000)}
+  busy=false;if(Object.keys(pend).length)later(700);
+}
+async function loadProg(){
+  try{const s=await db.doc('progreso/abiertas').get();exists=s.exists;const q=s.exists?(s.data().q||{}):{};
+    for(const id in q){const v=q[id];if(valide(id,v)&&(!S.prog[id]||v[1]>S.prog[id][1]))S.prog[id]=v.slice()}
+    for(const id in S.prog)if(!q[id]||S.prog[id][1]>q[id][1])pend[id]=S.prog[id];
+    ls.set('qo-prog',S.prog);if(Object.keys(pend).length)later(700);if(S.view==='home')home();
+  }catch(e){}
+}
+const saveSes=o=>{if(db)db.collection('sesiones').add(o).catch(()=>{})};
+
+/* ——— accueil ——— */
+const EX=()=>B[S.m].ex,nomT=(m,t)=>B[m].tema[t];
+const fait=e=>EX()[e].every(q=>S.prog[q.id]);
+const noteE=e=>EX()[e].reduce((s,q)=>s+(noteQ(q.id)||0),0);
+const quand=e=>Math.max(...EX()[e].map(q=>S.prog[q.id]?S.prog[q.id][1]:0));
+const jour=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const parT=(a,b)=>parseFloat(a)-parseFloat(b);
+function home(){
+  S.view='home';S.a=null;ls.set('qo-cours',null);clearInterval(horl);document.body.classList.remove('focus');
+  const ex=EX(),i=ex.findIndex((_,e)=>!fait(e)),mes=Object.values(QS).filter(q=>q.m===S.m),manq=mes.some(q=>S.prog[q.id]&&S.prog[q.id][0].includes('0'));
+  const by={};mes.forEach(q=>(by[q.t]||(by[q.t]=[])).push(q));
+  document.getElementById('sub').textContent=INFO[S.m];
+  app.innerHTML=`${MAT.length>1?`<div class="tabs" role="group" aria-label="Matière">${MAT.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===S.m}">${esc(B[m].nom)}</button>`).join('')}</div>`:''}<div class="grid"><section><h2>${esc(B[S.m].titre)} : ${ex.length} examens</h2>
+   <button type="button" class="btn main big1" data-e="${i<0?0:i}">${i<0?'Refaire l\'examen 1':`Commencer l'examen ${i+1}`}</button>
+   <div class="exs">${ex.map((l,e)=>{const f=fait(e);return`<button type="button" data-e="${e}"><b>Examen ${e+1}</b><span>Cours ${l.map(q=>q.t).sort(parT).filter((t,j,a)=>a.indexOf(t)===j).join(', ')}</span>${f?`<span class="st f">${n2(noteE(e))}<small>sur ${nu(l.length*V)}, le ${jour(quand(e))}</small></span>`:'<span class="st">À faire</span>'}</button>`}).join('')}</div></section>
+  <section><h2>Comment faire</h2><ol class="pas">
+   <li><span>Une feuille, un stylo, <b>45 minutes</b> pour 4 questions, sans notes.</span></li>
+   <li><span>${PAS[S.m]}</span></li>
+   <li><span>Ne laisse <b>rien de vide</b> : ici, une erreur n'enlève pas de points.</span></li>
+   <li><span>Touche « Corriger » et coche ce que tu avais écrit. Le reste, ajoute-le <b>en rouge</b> sur ta feuille.</span></li></ol>
+   <div class="bloc"><h2>Un seul cours</h2><select id="cours" aria-label="Choisir un cours"><option value="">Choisis un cours</option>${Object.keys(by).sort(parT).map(t=>`<option value="${t}">${t} · ${esc(nomT(S.m,t)[0])} (${by[t].length>1?by[t].length+' questions':'1 question'})</option>`).join('')}</select></div>
+   ${manq?'<div class="bloc"><h2>Ce qui manquait</h2><p class="note" style="margin-top:8px">Tout ce que tu n\'avais pas écrit, cours par cours.</p><div class="row2" style="margin-top:10px"><button type="button" class="btn" data-a="manque">Le relire</button></div></div>':''}
+  </section></div>`;
+}
+
+/* ——— un examen (ou un cours) : S.a = {m, titre, ids, t0, t1, b: {id: [0, 1, …]}} ——— */
+function ouvre(titre,ids,ex){S.a={m:S.m,titre,ids,ex:ex||0,t0:Date.now(),t1:0,b:{}};garde();paint();scrollTo(0,0)}
+const garde=()=>ls.set('qo-cours',S.a);
+const total=a=>a.ids.length*V;
+const acquisQ=(a,id)=>(a.b[id]||[]).reduce((x,y)=>x+y,0)/QS[id].n*V;
+const acquis=a=>a.ids.reduce((s,id)=>s+acquisQ(a,id),0);
+const minutes=a=>Math.round(a.ids.length*MIN);
+const chrono=()=>{const a=S.a,s=Math.floor(((a.t1||Date.now())-a.t0)/1000),h=Math.floor(s/60);return`${h}:${String(s%60).padStart(2,'0')}`};
+function tic(){const a=S.a,h=document.getElementById('h');if(!a||a.t1||!h)return;h.textContent=chrono();h.classList.toggle('fin',Date.now()-a.t0>minutes(a)*6e4)}
+const caseQ=(q,i,on,html,l)=>`<button type="button" class="c" role="checkbox" aria-checked="${!!on}" data-k="${q.id}.${i}"><span${l!==undefined?` data-l="${esc(l)}"`:''}>${html}</span></button>`;
+function tableau(q,s,rep){
+  const b=S.a.b[q.id]||[];let k=s.k;
+  return`<div class="tw"><table class="${rep?'k':'v'}${s.c.length<3?' d':''}"><thead><tr><th></th>${s.c.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.l.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c,j)=>{if(donne(c))return`<td class="g"><span data-l="${esc(s.c[j])}">${esc(c.slice(1))}</span></td>`;if(!rep)return'<td class="v"></td>';const i=k++;return`<td class="r">${caseQ(q,i,b[i],md(c),s.c[j])}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const tout=(id,j)=>`<button type="button" class="btn sm quiet" lang="fr" data-t="${id}.${j}">Tout</button>`;
+function paint(){
+  const a=S.a,rep=!!a.t1;S.view='ex';document.body.classList.add('focus');clearInterval(horl);
+  app.innerHTML=`<div class="feuille"><div class="barre"><b>${esc(a.titre)}</b><span class="h" id="h" role="${rep?'status':'timer'}">${rep?`${n2(acquis(a))} / ${nu(total(a))}`:chrono()}</span><button type="button" class="btn sm quiet" data-a="home">${rep?'Fermer':'Arrêter'}</button></div>
+  <p class="note" style="margin-top:14px">${rep?`Coche ce que tu avais écrit, même avec d'autres mots. Dans le doute, ne coche pas. Tu as mis ${chrono()}.`:`${a.ids.length>1?a.ids.length+' questions':'1 question'}, ${nu(total(a))} points, ${minutes(a)} minutes. Réponds sur ta feuille.`}</p>
+  ${a.ids.map((id,i)=>{const q=QS[id],long=q.e.length>90;return`<section class="q" lang="es"><h3>${i+1}. ${long?`${q.s[0].q&&/\d/.test(q.e)?'Problema':'Caso'}`:esc(q.e)} <span class="pts">(1,25 puntos)</span></h3>${long?`<p class="cas">${esc(q.e)}</p>`:''}
+   ${q.s.map((s,j)=>`<div class="sb">${s.q?`<div class="sq"><p><b>${'abcdefg'[j]})</b> ${esc(s.q)}</p>${rep&&s.n>1?tout(id,j):''}</div>`:rep?`<div class="row2" style="margin-top:0">${tout(id,j)}</div>`:''}
+    ${s.l?tableau(q,s,rep):rep?`<div class="cr">${s.r.map((r,x)=>caseQ(q,s.k+x,(a.b[id]||[])[s.k+x],md(r))).join('')}</div>`:''}</div>`).join('')}</section>`}).join('')}
+  <div id="bas"></div></div>`;
+  bas();if(!rep)horl=setInterval(tic,1000);
+}
+function bas(){
+  const a=S.a,z=document.getElementById('bas');if(!z)return;
+  if(!a.t1){z.innerHTML='<div class="row2"><button type="button" class="btn main" data-a="corr">Corriger</button></div>';return}
+  const n=acquis(a),m=total(a),r=n/m,ex=B[a.m].ex,suite=a.ex?ex.findIndex((_,e)=>e!==a.ex-1&&!fait(e)):-1;
+  const p=a.ids.map(id=>[QS[id].t,V-acquisQ(a,id)]).filter(x=>x[1]>.004).sort((x,y)=>y[1]-x[1]);
+  z.innerHTML=`<section style="padding-top:26px"><div class="score"><span class="big">${n2(n)}</span><p>sur ${nu(m)}. ${r===0?'Coche d\'abord ce que tu avais écrit.':r<.3?'Sous les 30 % : relis les fiches ci-dessous, puis refais-le demain.':r<.5?'Le minimum est là. Relis ce qui manque, puis refais-le.':r<.8?'Bien. Ajoute en rouge ce qui manque.':'Très bien. Passe au suivant.'}</p></div>
+  ${p.length&&r>0?`<h3 style="margin-top:22px">Où sont partis tes points</h3><ul class="perd">${p.map(([t,c])=>`<li><span>${t} · ${esc(nomT(a.m,t)[0])} <span class="note">(« ${esc(B[a.m].fichier)} », page ${nomT(a.m,t)[1]})</span></span><span>−${n2(c)}</span></li>`).join('')}</ul>`:''}
+  <div class="row2">${suite>=0?`<button type="button" class="btn main" data-e="${suite}">Examen ${suite+1}</button>`:''}<button type="button" class="btn" data-a="refaire">Le refaire</button><button type="button" class="btn quiet" data-a="home">Fermer</button></div></section>`;
+}
+function note(){const h=document.getElementById('h');if(h)h.textContent=`${n2(acquis(S.a))} / ${nu(total(S.a))}`}
+function coche(ids){
+  const a=S.a,t=Date.now();ids.forEach(id=>{const s=Array.from({length:QS[id].n},(_,i)=>(a.b[id]||[])[i]?1:0).join('');S.prog[id]=[s,t];pend[id]=S.prog[id]});
+  ls.set('qo-prog',S.prog);later(700);garde();note();bas();
+}
+function corr(){const a=S.a;a.t1=Date.now();garde();paint();scrollTo(0,0)}
+function ferme(){const a=S.a;if(a&&a.t1&&acquis(a)>0){coche(a.ids);saveSes({m:a.m,titre:a.titre,ini:a.t0,fin:a.t1,nota:Math.round(acquis(a)*100)/100,max:total(a),det:JSON.stringify(a.ids.map(id=>[id,S.prog[id][0]]))})}}
+
+/* ——— tout ce qui manquait, par cours ——— */
+function manque(){
+  S.view='manque';document.body.classList.add('focus');const by={};
+  Object.values(QS).forEach(q=>{const v=S.prog[q.id];if(!v||q.m!==S.m)return;q.s.forEach(s=>{const m=[];if(s.l){let k=s.k;s.l.forEach(r=>r.slice(1).forEach((c,j)=>{if(!donne(c)&&v[0][k++]==='0')m.push(`${esc(r[0])}, ${esc(s.c[j])}: ${md(c)}`)}))}else s.r.forEach((r,x)=>{if(v[0][s.k+x]==='0')m.push(md(r))});
+    if(m.length)(by[q.t]||(by[q.t]=[])).push([q.e,s.q||'',m])})});
+  app.innerHTML=`<div class="feuille"><div class="barre"><b>Ce qui manquait</b><button type="button" class="btn sm quiet" data-a="home">Fermer</button></div><p class="note" style="margin-top:14px">Lis la question, réponds de tête, puis regarde.</p>${Object.keys(by).sort(parT).map(t=>`<h2 style="margin-top:28px">${t} · ${esc(nomT(S.m,t)[0])}</h2>${by[t].map(([e,q,m])=>`<div class="man" lang="es"><p class="cours">${esc(e)}</p>${q?`<p><b>${esc(q)}</b></p>`:''}<ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`).join('')}</div>`;scrollTo(0,0);
+}
+
+const go={home:()=>{ferme();home();scrollTo(0,0)},corr,manque,refaire:()=>{ferme();const a=S.a;ouvre(a.titre,a.ids,a.ex)}};
+const boites=id=>S.a.b[id]||(S.a.b[id]=Array(QS[id].n).fill(0));
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.k){const i=d.k.lastIndexOf('.'),id=d.k.slice(0,i),k=+d.k.slice(i+1),b=boites(id);b[k]=b[k]?0:1;t.setAttribute('aria-checked',!!b[k]);coche([id]);return}
+  if(d.t){const i=d.t.lastIndexOf('.'),id=d.t.slice(0,i),s=QS[id].s[+d.t.slice(i+1)],b=boites(id),plein=b.slice(s.k,s.k+s.n).every(Boolean);for(let x=0;x<s.n;x++){b[s.k+x]=plein?0:1;app.querySelector(`[data-k="${id}.${s.k+x}"]`)?.setAttribute('aria-checked',!plein)}coche([id]);return}
+  if(d.m){S.m=d.m;try{history.replaceState(null,'','#'+d.m)}catch(e){}home();return}
+  if(d.e!==undefined){ferme();const n=+d.e;ouvre('Examen '+(n+1),EX()[n].map(q=>q.id),n+1);return}
+  if(d.a&&go[d.a])go[d.a]();
+});
+document.addEventListener('change',e=>{if(e.target.id==='cours'&&e.target.value){const t=e.target.value;ouvre('Cours '+t,Object.values(QS).filter(q=>q.m===S.m&&String(q.t)===t).map(q=>q.id))}});
+
+/* l'onglet : celui du lien, sinon la prochaine matière à passer */
+const lien=()=>{const h=location.hash.slice(1);return MAT.includes(h)?h:null};
+const prochaine=()=>{const n=Date.now(),o=[['epi','2027-01-11T08:30+01:00'],['bio','2027-01-13T15:00+01:00'],['antro','2027-01-20T10:00+01:00']].find(([m,d])=>MAT.includes(m)&&n<Date.parse(d));return o?o[0]:MAT[0]};
+addEventListener('hashchange',()=>{const m=lien();if(m&&S.view==='home'&&m!==S.m){S.m=m;home()}});
+const bon=a=>a&&typeof a.t0==='number'&&MAT.includes(a.m)&&Array.isArray(a.ids)&&a.ids.length&&a.ids.every(i=>QS[i])&&a.b&&typeof a.b==='object';
+function start(d){const a=d&&bon(d.a)?d.a:ls.get('qo-cours',null);S.m=lien()||(d&&MAT.includes(d.m)?d.m:prochaine());if(bon(a)&&Date.now()-a.t0<864e5){S.a=a;S.m=a.m;paint()}else home()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({a:S.a,m:S.m}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+window.claude?.use?.('db')?.then(d=>{if(d){db=d;loadProg()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
