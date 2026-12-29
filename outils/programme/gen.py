@@ -861,46 +861,42 @@ compose('2026-12-29', [
      "coucher du soleil dès qu'elle entre (vers 17:55). Une banane ou un skyr, si tu as faim. Il te manque à manger pour demain midi ? Va vite au supermarché, et commence à 18:30."),
     ('18:00', 60, cours_chrono('8', '18:35', '19:00', "Cinq cours ce soir, dans l'ordre ; les six derniers demain. ")), ('19:00', 'Pause', PAUSE_LOIN),
     ('19:10', 'Temps libre', "Examen blanc du 8 : 60 QCM, 8,7/10. Puis 20 min de sieste, réveil à 20:25."),
-    ('20:30', 60, cours_chrono('9.1', '21:25', '21:30', apres=SUIVANT.replace('cours suivant', 'la suite'))),
-    ('21:30', 'Prière', "La prière de la nuit, un grand verre d'eau, puis le 9.2."),
-    ('21:35', 60, cours_chrono('9.2', '22:25', '22:35')), ('22:35', 'Pause', "10 min debout : de l'eau, de l'air, loin des écrans. Si tu as faim : une banane et un skyr. Pas de Red Bull ni de café : tu dors à 01:45."),
-    ('22:45', 60, cours_chrono('10.1', '23:30', '23:45')), ('23:45', 'Pause', PAUSE_LOIN),
-    ('23:55', 45, cours_chrono('10.2', '00:25', '00:40', "La suite du 10.1, et le dernier nouveau cours de la nuit. ", apres="Tu relis trois fois la même phrase ? Tu vas te coucher "
-     "et tu le fais demain à 08:40, à la place des anciens cours de la matinée. %s : la suite, même si c'est flou."))])
-nuit('2026-12-30', 6, [
-    ('00:40', 25, ('Revoir 1.1 et 1.2 : tableaux + erreurs', "Deux anciens cours que tu connais déjà bien : leurs %d tableaux (« Anat en tableaux », onglets 1.1 et 1.2), %s. Puis page "
-     "QCM, touche 1.1 et 1.2 dans « Tes cours » et « Mes erreurs » : %d questions. Tes yeux se ferment ? Au lit : ils reviennent lundi 4."
-     % (RESTE['1.1'][0] + RESTE['1.2'][0], VITE, RESTE['1.1'][2] + RESTE['1.2'][2]))),
-    ('01:05', 'Peau (version courte)', "Sans les étirements ce soir. Visage au nettoyant, dos rincé à l'eau tiède, séché en tamponnant. Si tu as déjà le rétinol et que c'est "
-     "ton soir : un petit pois pour tout le visage, sur peau sèche, pas au coin des yeux, des narines ni des lèvres ; les mains lavées après. Hydratant si ça tire. Pas "
-     "encore de rétinol ? Le nettoyant, l'hydratant, c'est tout. Puis deux lignes sur ta feuille : ce qui est fait, ce qui reste."),
-    ('01:15', 'Écran off', "Écrans éteints. Ton téléphone reste dans la chambre, loin du lit, volume à fond, trois réveils : 08:00, 08:05, 08:10. Lumière douce."),
-    ('01:20', 'Brossage de dents'),
-    ('01:25', 'Coucher', "Au lit. Pas endormi au bout de 20 min : lève-toi, lumière faible, une lecture sur papier, et reviens quand tes yeux se ferment. Lever à 08:00.")])
+    ('20:30', 95, ('Anat 9.1', tema('Anat', '9.1') + ". Commencé ce soir : la fin de la fiche et ses 10 QCM sont demain à 06:30.")),
+    ('22:05', 'Prière', "La prière de la nuit, un grand verre d'eau."), ('22:10', 'Temps libre', "Le reste du 9.1 attend demain matin."),
+    ('23:40', 'Peau (version courte)', "Sans les étirements ce soir. Le visage au nettoyant, l'hydratant si ça tire."), ('23:45', 'Brossage de dents'),
+    ('23:50', 'Écran off', "Écrans éteints. Ton téléphone reste dans la chambre, loin du lit, volume à fond, trois réveils : 05:30, 05:35, 05:40."),
+    ('23:55', 'Coucher', "Au lit. Pas endormi au bout de 20 min : lève-toi, lumière faible, une lecture sur papier, et reviens quand tes yeux se ferment. Lever à 05:30.")])
 # du jeudi 31 au dimanche 3 : l'Epi (1 053 min) puis la Bio (910 min) dans les blocs de 90 min ; les anciens cours d'Anat tôt le matin et le soir (6.3 et 3.1 jeudi,
 # 8 et 9.2 vendredi, 9.1 lundi 4, 6.2 mardi 5 ; les autres lundi 4 et mercredi 6). La Bio s'arrête le dimanche 3 à 07:30, au cours 8 : l'Anat d'abord. Ses cours 8 (fin)
 # à 13 passent aux blocs du vendredi 8 (12:00), du samedi 9 (14:20, 16:10) et du dimanche 10 (14:20), à la place de trois séries de questions ouvertes (Epi 3, 7 et 8 ;
 # Bio 1 à 4), qui restent en réserve sur la page.
+# Mardi 29, 23:41 : « j'ai envie de dormir, j'ai même pas fini le 9.1 », puis « demain je me réveille tôt, je vais à la bu, j'y serai à 6h30 ». Mercredi : la fin du 9.1 et huit
+# cours, un par bloc, chaque fiche fermée à l'heure de sa vraie vitesse (le 8 : 1 302 mots en 1 h ; le 9.1 : 1 862 mots en près de 1 h 30, soit 20 à 22 mots par minute). Plus aucun ancien
+# cours ce jour-là : chacun a déjà son bloc « Revoir », du jeudi 31 au mercredi 6. Le 7 passe au jeudi 31 à 18:05, à la place du 6.3, qui rejoint le 8 et le 9.2 au vendredi 1er à 06:50.
+def bu(spec): return (spec[0], spec[1].replace('Téléphone dans une autre pièce.', 'Téléphone dans ton sac.'))
 compose('2026-12-30', [
-    ('08:00', 'Lever, lumière', "Debout au premier réveil. Toutes les lumières allumées, les toilettes, la balance, un grand verre d'eau."),
-    ('08:05', 'Prière + Coran (1 page)', "La prière de l'aube d'abord (avant 08:18), puis ta page de Coran."),
-    ('08:20', 'Petit-déj + douche', "Une banane et un skyr. Puis la douche. " + douche('2026-12-30')),
-    ('08:40', 90, cours_chrono('11', '09:45', '10:10', "Les six derniers cours de l'Anat aujourd'hui, un par bloc, et un ancien cours à la fin de chaque bloc. Il manque un cours d'hier "
-     "soir ? Commence par lui, et rattrape en sautant les anciens cours. ", DEBOUT_45, SUIVANT + SAUTE, '3.2')), ('10:10', 'Pause + demi-shake', "Mixe ton shake (" + COMPO + ") et bois-en la moitié, doucement. L'autre moitié au frigo, pour 15:30. Pas faim ? "
-     "Une banane. De l'eau, de l'air."), ('10:20', 90, cours_chrono('12.1', '11:30', '11:50', note=DEBOUT_45, apres=SUIVANT + SAUTE, vieux='4')), ('11:50', 'Pause', PAUSE_10),
-    ('12:00', 70, cours_chrono('12.2', '12:50', '13:10', apres=A_TABLE + SAUTE, vieux='5')),
-    ('13:10', 'Déjeuner', "Prière de midi, puis ta boîte s'il t'en reste une au congélateur, réchauffée jusqu'à ce que ça fume ; sinon des pâtes, 100 g (cru), et 3 œufs. Avec : " + SALADE + "."),
-    ('13:40', '🚶 Marche au soleil', MARCHE_5.replace('14:20', '14:00')), ('14:00', 90, cours_chrono('13.1', '15:10', '15:30', note=DEBOUT_45, apres=SUIVANT + SAUTE, vieux='6.2', plus=" et, dans « Images d'Anat », 4 planches des os des membres")),
-    ('15:30', 'Prière + demi-shake', "La prière de l'après-midi. Puis l'autre moitié de ton shake, doucement. Un seul shake aujourd'hui ; les deux reprennent demain."),
-    ('15:50', 70, cours_chrono('13.2', '16:40', '17:00', apres=SUIVANT + SAUTE, vieux='2.3')), ('17:00', 'Pause', PAUSE_LOIN),
-    ('17:10', 70, cours_chrono('7', '17:55', '18:20', "Le dernier cours de l'Anat : après lui, les 23 sont vus. ", apres="%s : stop, l'Anat est finie.", vieux='2.2')),
-    ('18:20', 'Prière + pause', "L'Anat est finie ! La prière du coucher du soleil (avant 19:20), un verre d'eau, puis tu sors faire les courses."),
+    ('05:30', 'Lever, lumière', "Debout au premier réveil. Toutes les lumières allumées, les toilettes, la balance, un grand verre d'eau."),
+    ('05:40', 'Petit-déj + douche', "Une banane et un skyr. Puis la douche. " + douche('2026-12-30') + " Dans ton sac : ton ordi chargé et son chargeur, ta carte étudiante, de l'eau, deux bananes, un "
+     "skyr, une poignée d'amandes, et de quoi manger à midi."),
+    ('06:05', 'Trajet BU', "À 06:30, c'est la Sala 24 horas de l'Universidad de Alicante qui est ouverte (Biblioteca General). Ta carte étudiante sur toi, ils peuvent la demander."),
+    ('06:30', 45, ('Anat 9.1 (fin)', tema('Anat', '9.1') + ". Aujourd'hui : la fin du 9.1, puis huit cours, un par bloc, à ta vraie vitesse. Les anciens cours reviennent à partir de demain. "
+     "Le 9.1 fini hier soir ? Ses 10 QCM, puis le 9.2 tout de suite. Sinon, ta fiche, là où tu t'es arrêté : tu lis, tu caches, tu redis à voix haute. À 07:00, tu fermes la fiche, finie ou pas : une série de 10 QCM du tema. Levé plus tard ? Commence quand même "
+     "ici, et suis l'ordre : ce qui manque ce soir passe à demain. Téléphone dans ton sac.")),
+    ('07:15', 'Prière + Coran (1 page)', "La prière de l'aube d'abord (avant 08:18), puis ta page de Coran."),
+    ('07:25', 70, bu(cours_chrono('9.2', '08:25', '08:35'))), ('08:35', 'Pause', "10 min debout : de l'eau, de l'air. Une banane et une poignée d'amandes."),
+    ('08:45', 100, bu(cours_chrono('10.1', '10:15', '10:25', note=DEBOUT_45))), ('10:25', 'Pause', PAUSE_10),
+    ('10:35', 50, bu(cours_chrono('10.2', '11:15', '11:25', "La suite du 10.1. "))), ('11:25', 'Pause', "5 min debout : de l'eau, de l'air."),
+    ('11:30', 90, bu(cours_chrono('11', '12:50', '13:00', note=DEBOUT_45, apres=A_TABLE))),
+    ('13:00', 'Déjeuner', "Prière de midi, puis tu manges. Tu restes à la BU : une boîte de thon ou de sardines, du pain, un fruit. Tu rentres : des pâtes, 100 g (cru), et 3 œufs."),
+    ('13:30', '🚶 Marche au soleil', MARCHE_5.replace('Retour au bureau pour 14:20', 'Retour à ta place pour 13:45') + " Un coup de barre ? 10 min de sieste à la place, tête sur la table, réveil mis."),
+    ('13:45', 85, bu(cours_chrono('12.1', '15:00', '15:10', note=DEBOUT_45))), ('15:10', 'Pause', PAUSE_10),
+    ('15:20', 70, bu(cours_chrono('12.2', '16:20', '16:30'))),
+    ('16:30', 'Prière + pause', "La prière de l'après-midi. Un skyr et une banane, de l'eau, de l'air."),
+    ('16:45', 95, bu(cours_chrono('13.1', '18:10', '18:20', note=DEBOUT_45, apres="%s : tu ranges, même si c'est flou. Ce qui te manque revient dans les blocs « Revoir »."))),
+    ('18:20', 'Prière + pause', "La prière du coucher du soleil (avant 19:20), un verre d'eau, puis les courses sur le chemin du retour."),
     ('18:30', '🛒 Courses', COURSES_29),
     ('19:55', 'Dîner', diner('2026-12-30').replace("Après, 1 orange et la créatine, 5 g.", "Après, 1 orange. La créatine reprend demain soir, 5 g.")),
-    ('20:20', 70, ('Revoir 3.1, 2.1 et 6.1 : tableaux + erreurs', "Les trois plus gros, et tous les cours sont revus une fois. Un tableau (« Anat en tableaux »), " + VITE.replace('chacun', 'pas plus')
-     + ". Le 3.1 d'abord : ses %d tableaux, puis page QCM, touche 3.1 dans « Tes cours » et « Mes erreurs », %d questions. Puis le 2.1 : %d tableaux, %d erreurs. Puis le 6.1 : %d tableaux, "
-     "%d erreurs. Téléphone dans une autre pièce. 21:30 : stop, même si ce n'est pas fini ; le 3.1 revient demain à 20:00, le 2.1 lundi 4, le 6.1 mercredi 6. Écris sur ta feuille ce qui manque."
-     % tuple(x for t in ('3.1', '2.1', '6.1') for x in (RESTE[t][0], RESTE[t][2])))),
+    ('20:20', 70, cours_chrono('13.2', '21:20', '21:30', apres="%s : stop. Il ne reste que le 7, demain à 18:05.")),
     ('21:30', 'Écran off', ECRAN_5), ('21:35', 'Peau (version courte)', "Les étirements reprennent demain soir. Visage au nettoyant, dos rincé à l'eau tiède, séché en tamponnant. Si c'est ton soir "
      "de rétinol : un petit pois pour tout le visage, sur peau sèche, pas au coin des yeux, des narines ni des lèvres ; les mains lavées après. Hydratant si ça tire. Sur le dos, rien : le Benzac "
      "Wash commence demain matin."),
@@ -913,15 +909,15 @@ R['Anat : QCM 4, 5 et 6.1'] = ("Page QCM. Le 6.1 : touche 6.1 dans « Tes cours 
                                "autre pièce.")
 REVOIR_31B = (revoir('3.1')[0], "L'ancien cours qui te coûte le plus de points. " + revoir('3.1')[1].replace("onglet 3.1)", "onglet 3.1, les pièges en premier)")
               + " Pas fini à 21:00 ? La fin passe au mercredi 6, 16:10.")
-REVOIR_31 = (revoir('6.3')[0], "Il manque un cours d'Anat, ou la fin d'un cours ? C'est lui d'abord, avec sa fiche ; les tableaux du 6.3 passent au mercredi 6, 14:20. Tout est "
-             "vu ? " + revoir('6.3')[1])
-J('2026-12-31', [E + Bi] * 6 + [REVOIR_31, REVOIR_31B])
+SEPT_31 = cours_chrono('7', '19:00', '19:15', "Le dernier cours de l'Anat : après lui, les 23 sont vus. Il manque un autre cours d'hier ? C'est lui d'abord. ",
+                       apres="%s : stop, l'Anat est finie.")
+J('2026-12-31', [E + Bi] * 6 + [SEPT_31, REVOIR_31B])
 for b in P['2026-12-31']:
     if b[1].startswith('Lever'): b[1:] = ['Lever, lumière, petit-déj', LEVER_5.replace("Puis la moitié de shake qui t'attend au frigo depuis hier, doucement.",
                                           "Puis une banane et un skyr (pas de shake au frigo ce matin).")]; assert 'skyr' in b[2]
 retouche('2026-12-31', emom('')[0], "Le premier. Tu y vas si tu as mangé normalement mardi et mercredi ; sinon, 20 min de marche à la place, et il commence samedi. " + emom('2026-12-31')[1])
 retouche('2026-12-31', 'Déjeuner', DEJ_31)
-J('2027-01-01', [revoir('8', '9.2')] + [E + Bi] * 7)
+J('2027-01-01', [('Revoir 6.3, 8 et 9.2 : tableaux + QCM', revoir('6.3', '8', '9.2')[1])] + [E + Bi] * 7)
 J('2027-01-02', [E + Bi] * 7)
 # du dimanche 3 au mercredi 6 : l'Anat. Tous les tableaux sont faits le mardi 5 à 10:10, et tous les QCM, sauf la fin du 3.1 (mercredi 6).
 J('2027-01-03', [E + Bi, 'Anat : examen blanc', 'Anat : correction', V, V, physio(1, 2), V])

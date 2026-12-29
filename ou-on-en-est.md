@@ -1,5 +1,17 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 30 décembre, 00:05 — le 30 à la BU dès 06:30, neuf blocs à sa vraie vitesse
+> **Où on en est** : 13 cours d'Anat vus sur 23 (1.1 → 6.3, et le 8). Le 9.1 commencé mardi à 20:30 ; sa fin et ses 10 QCM sont mercredi à 06:30.
+> **Sa demande (23:42)** : se lever tôt et réviser à la BU dès 06:30.
+> **Sa vraie vitesse, mesurée mardi soir** : le 8, 1 302 mots de fiche en 1 h ; le 9.1, 1 862 mots en près d'1 h 30. Soit 20 à 22 mots par minute : c'est de là que
+>   viennent les heures de fermeture des fiches du mercredi.
+> **Mercredi 30** : la fin du 9.1 à 06:30, le 9.2 à 07:25, le 10.1 à 08:45, le 10.2 à 10:35, le 11 à 11:30, le 12.1 à 13:45, le 12.2 à 15:20, le 13.1 à 16:45, le 13.2 à
+>   20:20. 11 h 15 d'étude, que des nouveaux cours : les anciens reviennent dans les blocs « Revoir », dès jeudi soir.
+> **Déplacés** : le 7 passe au jeudi 31 à 18:05 (après lui, les 23 cours sont vus) ; « Revoir 6.3 » rejoint le 8 et le 9.2, vendredi 1er à 06:50.
+> **À refaire mercredi soir** : l'Epi du 31 décembre au 2 janvier (35 959 mots de fiche pour environ 1 050 min de blocs, il en faudrait environ 1 700) et la Bio 1 à 13
+>   (23 583 mots pour environ 900 min, il en faudrait environ 1 100). Le point de 18:25 refait ce plan à sa vitesse, avec des choix clairs.
+> **Agenda et programme** : 31 événements changés et 2 supprimés, relus avec le programme : aucun écart. La page du programme est au même plan.
+
 > ### Mardi 29 décembre, 20:00 — le 8 est fait ; tous les anciens cours revus d'ici mercredi soir
 > **Où on en est** : 13 cours d'Anat vus sur 23 (1.1 → 6.3, et le 8). Examen blanc du 8 : 54 sur 60, 8,7/10. Restent le 9.1, le 9.2, le 10.1 et le 10.2 ce soir (de
 >   20:30 à 00:40, après 20 min de sieste ; pas de dîner, il a déjà mangé), puis mercredi 30 le 11, le 12.1, le 12.2, le 13.1, le 13.2 et le 7 (de 08:40 à 18:20).
