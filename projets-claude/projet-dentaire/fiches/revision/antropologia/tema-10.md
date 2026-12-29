@@ -165,7 +165,7 @@
 
 ### Las prótesis: Gysi y Williams
 
-- **Alfred Gysi, 1909:** inventó el **primer articulador**. Hizo posible construir **prótesis completas** con una **mejor oclusión**.
+- **Alfred Gysi, 1909:** inventó el **primer articulador** (dice el curso; en realidad ya había otros en el s. XIX). Hizo posible construir **prótesis completas** con una **mejor oclusión**.
 - **James Leon Williams:** descubrió la **placa dental**.
 - **Cómo mejoró Williams la estética de las prótesis:** en **1914** publicó un estudio que relacionaba la **forma de la cara** con la **forma de los dientes**.
 
@@ -213,7 +213,7 @@
 
 - **Cuándo entra España en la CEE:** en **1982** (dice el curso; en realidad en 1986, y CEE es la Comunidad Económica Europea, no «Comisión»).
 - **Qué se crea entonces:** un **protocolo** para la **formación profesional** de los odontólogos y la **formación universitaria**, de acuerdo con las **directivas europeas**.
-- **Qué se regula en 1984:** las profesiones auxiliares de **Técnico Dental** e **Higienista Dental**, y los cambios en las **Facultades de Odontología**.
+- **Qué se regula en 1984:** las profesiones auxiliares de **Técnico Dental** e **Higienista Dental**, y los cambios en las **Facultades de Odontología** (dice el curso; en realidad las regula la Ley 10/1986).
 - **Cómo lo presenta el curso:** España, ya «como miembro de pleno derecho» (en realidad lo fue de la CEE desde 1986).
 
 ## 8. Cronología del tema
@@ -252,7 +252,7 @@
 | Década de 1960 | — | las **coronas de porcelana** adheridas al metal, el **composite** y las **resinas** |
 | 1962 | la **ADA** | prohíbe la **discriminación racial** |
 | 1982 (dice el curso; en realidad 1986) | España | entra en la **CEE** |
-| 1984 | España | regula al **Técnico Dental** y al **Higienista Dental** |
+| 1984 (dice el curso; en realidad 1986) | España | regula al **Técnico Dental** y al **Higienista Dental** |
 
 ## 9. Las especialidades, comparadas
 

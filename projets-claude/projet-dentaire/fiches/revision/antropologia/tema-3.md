@@ -50,7 +50,7 @@
 | | Asaf ben Berachiah | Maimónides |
 |---|---|---|
 | Cuándo | **s. VI d. C.** | **s. XII d. C.** |
-| Su obra | un **juramento** | la **Oración del Médico** |
+| Su obra | un **juramento** | la **Oración del Médico** (dice el curso; hoy se atribuye a Marcus Herz, s. XVIII) |
 | Qué dice | normas parecidas a las del **Juramento Hipocrático**, pero de orden **religioso** | la **orientación moral del médico**: el **deber** de ofrecer a sus pacientes **todos los recursos científicos a su alcance**, para prestar servicios médicos de la **máxima calidad** |
 
 ### El juramento de Asaf y el hipocrático

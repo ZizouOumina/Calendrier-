@@ -164,7 +164,7 @@ La **odontología** no existía como **profesión independiente**.
 
 | Fecha | Autor | Obra | Qué decía |
 |---|---|---|---|
-| s. II a. C. | **Rufus M.M.** | «Artis Medicae Principes» | amamantar a los niños hasta los **diez años** |
+| s. II a. C. (dice el curso; en realidad s. I-II d. C.) | **Rufus M.M.** | «Artis Medicae Principes» | amamantar a los niños hasta los **diez años** |
 | 30-95 | **Quintiliano M.F.** | «De institutione oratoria» | hasta que el niño tenga **tres años** |
 | 98-139 | **Soranus de Éfeso** | «Enfermedades de la mujer» | empezar a comer **sólidos** a partir de los **seis meses** |
 | 320-400 | **Oribasio de Pérgamo** | «Sinagogas médicas» | alimentar con leche materna hasta los **dos años** |
