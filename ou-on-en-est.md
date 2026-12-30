@@ -1,5 +1,21 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Mercredi 30 décembre, 16:15 — la journée repart à 15:00 ; tout le plan est refait jusqu'au 13 janvier
+> **Où on en est** : 14 cours d'Anat vus sur 23 (1.1 → 6.3, le 8 et le 9.1). Examen blanc du 9.1 à 15:26 : 45 sur 60, 6,7/10. Le 9.2 est en cours depuis 15:30.
+> **Ce soir** : le 9.2, le 10.1 à 17:00, le 10.2 à 18:55, le 11 à 20:30, le 12.1 à 22:10, et le 12.2 à 23:45 en bonus. Coucher à 01:30.
+> **Jeudi 31** : lever à 10:00. Le 13.2 à 10:45 (ou le 12.2 d'abord, et le 13.2 prend l'heure de l'EMOM), le 13.1 à 14:50, le 7 à 16:45 : les 23 cours sont vus à
+>   17:45. Puis l'Epi 1 à 4, de 18:05 à 23:20.
+> **Le lever** : 10:00 jeudi, puis 30 min plus tôt chaque jour, jusqu'à 06:30 le jeudi 7 (examen d'Anat), 06:00 le 8 et 05:30 dès le samedi 9. Les levers à 05:30 et à
+>   07:30 n'ont pas tenu depuis le 26 : le plan repart d'une heure réaliste, et l'avance par petits pas.
+> **À sa vraie vitesse** : 18,5 mots de fiche par minute, 21 s par question. Un cours entier par bloc, avec l'heure où la fiche se ferme. En Epi et en Bio, il saute les
+>   lignes grises « detalle » au premier passage (31 % des mots en Epi, 9 % en Bio) : les QCM ramènent les plus utiles.
+> **Epi** : 19 cours sur 21 vus samedi 2 au soir ; le 20 et le 21 jeudi 7 au soir, le 18 vendredi 8 au matin ; puis ses QCM, deux examens blancs et les calculs.
+> **Anat** : rien d'autre du dimanche 3 au mercredi 6 : les blocs « Revoir », deux examens blancs, les questions écrites et les trois blocs d'images.
+> **Bio** : 1 à 14 du vendredi 8 au mardi 12, midi ; puis l'examen blanc et sa correction, et la génétique le matin de l'examen.
+> **À refaire vers le 10 janvier** : la Doc et l'Antro (du mercredi 13 au soir au mardi 19), avec sa vitesse mesurée en Epi. À 18,5 mots par minute, l'Antro demande
+>   environ 980 min, et le vendredi 15 en a 625 : le reste devra passer au samedi 16.
+> **Agenda et programme** : 233 changements (dont 27 suppressions), puis 380 événements relus un par un avec le plan : aucun écart. La page du programme est au même plan.
+
 > ### Mercredi 30 décembre, 00:20 — le 30 à la BU de 08:40 à 18:35, huit blocs à sa vraie vitesse
 > **Où on en est** : 13 cours d'Anat vus sur 23 (1.1 → 6.3, et le 8). Le 9.1 commencé mardi à 20:30 ; sa fin et ses 10 QCM sont mercredi à 08:40.
 > **Sa demande (23:42)** : réviser à la BU mercredi matin. D'abord écrit pour un lever à 05:30 ; à minuit passé, il demande si c'est une bonne idée : le lever passe à 07:30.

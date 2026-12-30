@@ -113,16 +113,17 @@ h3{font-size:20px;margin:34px 0 8px}
 <h3>Les règles</h3>
 <ul class="rules">
 <li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, puis le reste du bloc.</li>
-<li>Les derniers cours d'Anat (mercredi 30, puis le 13.1 et le 7 jeudi 31 au soir) : c'est le chrono qui décide. À l'heure écrite, tu fermes la fiche, finie ou pas, et tu fais tes 10 QCM. Mercredi, que des nouveaux cours : les anciens reviennent dans les blocs « Revoir », dès vendredi matin.</li>
+<li>Un cours, un bloc : c'est l'heure écrite qui décide. À cette heure-là, tu fermes la fiche, finie ou pas, et tu fais tes 10 QCM. Ce qui te manque revient : l'Anat dans les blocs « Revoir » (vendredi matin, puis du dimanche 3 au mercredi 6), l'Epi et la Bio avec les QCM.</li>
+<li>Fiches d'Epi et de Bio : au premier passage, tu sautes les lignes grises « detalle ». Les QCM ramènent les plus utiles.</li>
 <li>Fin de chaque tema : 3 min de page blanche, de tête. Tu ne relis que ce que tu as raté.</li>
-<li>En retard ? Les nouveaux cours d'abord, dans l'ordre : le bloc suivant de la matière reprend où tu es. C'est la révision du soir qui saute, jamais un cours.</li>
+<li>En retard ? Les nouveaux cours d'abord, dans l'ordre. C'est la révision du soir qui saute, jamais un cours.</li>
 <li>« Revoir » un cours : ses tableaux de tête, puis tous ses QCM. Tu ne relis pas le cours.</li>
 <li>La Doc et l'Antro commencent le 13 janvier au soir, après l'examen de Bio : avant, seulement l'Anat, l'Epi et la Bio.</li>
 <li>En avance : tu continues la liste de la matière.</li>
 <li>Les cartes d'un cours : importe son fichier, suspends ses detalle (tag:detalle -is:suspended, puis Cmd+A et Cmd+J), puis un paquet filtré « tag:anatomia-1 tag:tema-6.1 is:new ». Pour une autre matière : epidemiologia, biologia-celular, documentacion ou antropologia.</li>
-<li>Au lit à 22:00 dès le mercredi 30 décembre, lever à 05:30 dès le jeudi 31, tous les jours, même après une mauvaise nuit. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
-<li>L'EMOM à 07:30 dès le jeudi 31 décembre, sauf le vendredi et les matins d'examen. La salle à 18:00 dès le samedi 2 janvier, sauf le vendredi, la veille d'un examen et quand elle est fermée. Séance ratée : elle ne se rattrape pas.</li>
-<li>Deux shakes par jour dès le jeudi 31 décembre, chacun en deux moitiés, jamais avec un repas.</li>
+<li>Lever à 10:00 jeudi 31, puis 30 min plus tôt chaque jour : 09:30 vendredi, 09:00 samedi, jusqu'à 06:30 jeudi 7 (examen d'Anat) et 05:30 dès le samedi 9. Levé plus tard ? Tu commences quand même par le premier bloc, et tu suis l'ordre. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
+<li>L'EMOM en fin de matinée jusqu'au mercredi 6, puis à 07:30 dès le samedi 9, sauf le vendredi et les matins d'examen. La salle à 18:00 dès le samedi 2 janvier, sauf le vendredi, la veille d'un examen et quand elle est fermée. Séance ratée : elle ne se rattrape pas.</li>
+<li>Un shake jeudi 31, puis deux par jour, chacun en deux moitiés, jamais avec un repas.</li>
 <li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
 </ul>
 </div>
