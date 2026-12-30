@@ -14,6 +14,8 @@
 > **Bio** : 1 à 14 du vendredi 8 au mardi 12, midi ; puis l'examen blanc et sa correction, et la génétique le matin de l'examen.
 > **À refaire vers le 10 janvier** : la Doc et l'Antro (du mercredi 13 au soir au mardi 19), avec sa vitesse mesurée en Epi. À 18,5 mots par minute, l'Antro demande
 >   environ 980 min, et le vendredi 15 en a 625 : le reste devra passer au samedi 16.
+> **À lui demander le mercredi 6 janvier** : les cours de la fac du 7 au 13 sont encore dans son agenda, dont l'Epi jeudi 7 et vendredi 8 à 15:30, juste avant l'examen du 11.
+>   Il n'y va plus ; si l'un des deux est une révision, on déplace un bloc.
 > **Agenda et programme** : 233 changements (dont 27 suppressions), puis 380 événements relus un par un avec le plan : aucun écart. La page du programme est au même plan.
 
 > ### Mercredi 30 décembre, 00:20 — le 30 à la BU de 08:40 à 18:35, huit blocs à sa vraie vitesse
