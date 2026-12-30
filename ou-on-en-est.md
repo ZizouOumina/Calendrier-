@@ -1,5 +1,21 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 31 décembre, 00:20 — le plan repart du 10.1, jeudi à 10:45 ; l'Epi commence vendredi soir
+> **Où on en est** : 15 cours d'Anat vus sur 23 (1.1 → 6.3, le 8, le 9.1 et le 9.2). Le 9.2 : ses 57 questions faites, 49 justes, 8,3/10, finies mercredi à 18:38.
+>   Dans la page QCM, aucune trace du 10.1 ni de la suite (lu à 00:13) : ils sont comptés comme pas faits.
+> **Jeudi 31** : le 10.1 à 10:45, les courses à 12:30 (la pharmacie d'abord), le 10.2 à 14:50, le 11 à 16:00, le 12.1 à 18:15, le 12.2 à 20:30, puis « ce qui manque,
+>   ou le 13.2 » à 21:55. Cinq cours au lieu de sept.
+> **Vendredi 1er** : le 13.2 à 10:10, le 7 à 11:50, le 13.1 à 15:00 : les 23 cours sont vus à 16:35. Puis l'Epi 1 à 4, de 16:55 à 22:30.
+> **Epi** : 5 à 11 samedi 2 ; le 12 lundi 4 au soir et le 13 mardi 5 au soir (un seul par soir) ; 14 et 15 jeudi 7 au soir ; 16 à 21 vendredi 8, finis à 15:40.
+>   Puis ses erreurs, les deux examens blancs, les calculs et les formules, samedi 9 et dimanche 10.
+> **Anat, du 3 au 6** : le dimanche ne bouge pas ; les blocs « Revoir » du lundi au mercredi sont resserrés, les deux examens blancs et les trois blocs d'images restent.
+> **Bio** : 1 à 14, du vendredi 8 à 16:10 au mardi 12, midi. Rien ne change le mardi 12 ni le mercredi 13.
+> **Sorti pour faire de la place** : deux examens de physiologie écrite (en réserve : 4, 5 et 7), « tes erreurs » du lundi 4, « 30 QCM chrono », « Epi : QCM 1 → 21 »,
+>   les questions ouvertes d'Epi du 8 et le second bloc de calculs.
+> **S'il manque encore un cours** : l'Anat d'abord, toujours. Le cours d'Epi du lundi ou du mardi saute en premier, et passe au vendredi 8.
+> **Sport** : pas d'EMOM jeudi 31, il commence samedi 2. La salle ne change pas.
+> **Agenda et programme** : 76 changements depuis 23:50, puis 374 événements relus un par un avec le plan : aucun écart. La page du programme est au même plan.
+
 > ### Mercredi 30 décembre, 16:15 — la journée repart à 15:00 ; tout le plan est refait jusqu'au 13 janvier
 > **Où on en est** : 14 cours d'Anat vus sur 23 (1.1 → 6.3, le 8 et le 9.1). Examen blanc du 9.1 à 15:26 : 45 sur 60, 6,7/10. Le 9.2 est en cours depuis 15:30.
 > **Ce soir** : le 9.2, le 10.1 à 17:00, le 10.2 à 18:55, le 11 à 20:30, le 12.1 à 22:10, et le 12.2 à 23:45 en bonus. Coucher à 01:30.
