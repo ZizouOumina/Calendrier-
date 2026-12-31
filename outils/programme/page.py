@@ -113,11 +113,11 @@ h3{font-size:20px;margin:34px 0 8px}
 <h3>Les règles</h3>
 <ul class="rules">
 <li>Chaque bloc : but et heure de fin sur ta feuille, téléphone dans une autre pièce. 45 min, 5 min debout, puis le reste du bloc.</li>
-<li>Un cours, un bloc : c'est l'heure écrite qui décide. À cette heure-là, tu fermes la fiche, finie ou pas, et tu fais tes 10 QCM. Ce qui te manque revient : l'Anat vendredi 1er au matin, puis mardi 5 et mercredi 6 ; l'Epi et la Bio avec les QCM.</li>
+<li>Comprendre d'abord : une seule lecture, une partie à la fois, puis tu caches et tu redis l'idée avec tes mots. Par cœur, une seule chose par cours : elle est écrite dans son bloc. Le reste s'apprend en corrigeant tes QCM.</li>
+<li>Un cours, un bloc : c'est l'heure écrite qui décide. À cette heure-là, tu fermes la fiche, finie ou pas, et tu fais tes 10 QCM.</li>
 <li>Fiches d'Epi et de Bio : au premier passage, tu sautes les lignes grises « detalle ». Les QCM ramènent les plus utiles.</li>
-<li>Fin de chaque tema : 3 min de page blanche, de tête. Tu ne relis que ce que tu as raté.</li>
-<li>L'ordre : l'Anat vendredi 1er au matin, l'Epi 1 à 21 de vendredi 15:00 à lundi 09:10, puis la Bio. Ce qui reste de Bio mercredi 6 à 10:00 passe après l'examen d'Anat.</li>
-<li>En retard ? Tu gardes l'ordre : le cours qui manque ouvre le bloc suivant. L'Epi d'abord, puis la Bio. Les blocs d'Anat ne sautent jamais ; la révision du soir, oui.</li>
+<li>L'ordre : l'Anat vendredi 1er au matin, l'Epi 1 à 21 de vendredi 15:00 à dimanche 14:35, la Bio 1 à 14 de dimanche 15:55 à mardi 18:20. Mercredi 6, que de l'Anat.</li>
+<li>En retard ? Tu gardes l'ordre : le cours qui manque va dans le bloc « ce qui manque, sinon QCM » du jour, sinon il ouvre le lendemain. L'Epi d'abord, puis la Bio. Les blocs d'Anat ne sautent jamais. Mercredi 6 à 10:00, ce qui reste passe après l'examen d'Anat.</li>
 <li>Revoir un cours d'Anat : ses tableaux de tête, puis ses QCM. Tu ne relis pas le cours.</li>
 <li>La Doc et l'Antro commencent le 13 janvier au soir, après l'examen de Bio : avant, seulement l'Anat, l'Epi et la Bio.</li>
 <li>En avance : tu continues la liste de la matière.</li>
@@ -143,7 +143,7 @@ const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y,
 const mn = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAGES = [['Images d\'Anat', /Images d'Anat/, 'https://claude.ai/artifact/Bz6siCG6usUVbVeTZ4VGfT'], ['QCM', /page QCM|\d QCM/i, 'https://claude.ai/artifact/4vcH7aPNbP5bzGHQwibx6S'], ['Anat en tableaux', /Anat en tableaux/, 'https://claude.ai/artifact/S7zBvxqHP971V8oQm8Uakt'], ['Questions de physio', /Questions de physio/, 'https://claude.ai/artifact/PVkkNLSEsPmaes22gnZLf3'], ['Exercices corrigés', /Exercices corrigés/, 'https://claude.ai/artifact/QQednc7aYtvAsjSDCBsbGS'], ['Questions ouvertes', /«\s?Questions ouvertes/, 'https://claude.ai/artifact/4XgYwTPTpfrU2ME1MBecUb']];
-const nom = l => String(l).replace(/^B\d · /, '');
+const nom = l => String(l).replace(/^B\d+ · /, '');
 const lien = (p, i, l, t) => '<a href="' + p[2] + (/^(Exercices|Questions ouvertes)/.test(p[0]) && /onglet (Epi|Bio|Doc|Antro)/.test(t || '') ? '#' + RegExp.$1.toLowerCase() : '') + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>';
 const liens = t => { const l = PAGES.filter(p => p[1].test(t || '')); return l.length ? '<div class="go">' + l.map((p, i) => lien(p, i, l, t)).join('') + '</div>' : ''; };
 const mat = l => /Examen/.test(l) ? 'exam' : /Anat|Revoir|Consolidation|QCM 1\.1/.test(l) ? 'anat' : /\bEpi\b/.test(l) ? 'epi' : /\bBio\b/.test(l) ? 'bio' : /\bDoc\b/.test(l) ? 'doc' : /Antro/.test(l) ? 'antro' : /^Examen/.test(l) ? 'exam' : '';
@@ -195,7 +195,7 @@ function rendJours(){
 function rendJour(cur){
   const d = dt(sel), b = vecue(sel);
   document.getElementById('titre').textContent = JL[d.getDay()][0].toUpperCase() + JL[d.getDay()].slice(1) + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + ML[d.getMonth()];
-  const etudes = [...new Set(b.filter(x => /^B\d · /.test(x.l)).map(x => nom(x.l).replace(/ :/g, '\u00a0:')))];
+  const etudes = [...new Set(b.filter(x => /^B\d+ · /.test(x.l)).map(x => nom(x.l).replace(/ :/g, '\u00a0:')))];
   const ex = examDe(sel);
   document.getElementById('obj').textContent = (ex ? 'Examen ' + (/^[AE]/.test(ex[2]) ? "d'" : 'de ') + ex[2] + ' à ' + ex[1] + '. ' : '') + (etudes.length ? 'Au programme\u00a0: ' + etudes.join(' · ') : '');
   const auj = iso(new Date());

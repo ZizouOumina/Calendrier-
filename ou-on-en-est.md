@@ -1,5 +1,24 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 31 décembre, 14:05 — des temps courts : comprendre d'abord, une seule chose par cœur par cours
+> **Ce qu'il a dit (13:36)** : « Je prenais trop de temps parce que j'apprenais par cœur. » Il veut un temps par cours, pour l'Anat et « pareil pour tout le reste ».
+> **La règle** : une seule lecture pour comprendre, puis on redit l'idée avec ses mots ; à l'heure écrite, la fiche se ferme, puis 10 QCM. Par cœur, une seule chose par
+>   cours, écrite dans son bloc (les 12 nerfs crâniens, la formule de l'OR, le tableau des hépatites…). Le reste s'apprend en corrigeant les QCM.
+> **Temps de lecture + QCM, en minutes** (environ 32 mots par minute sans les lignes grises, contre 18,5 quand il apprenait par cœur) :
+>   Anat 10.1 60, 10.2 30, 11 50, 12.1 45, 12.2 35, 13.2 35, 13.1 45 (5 h) ;
+>   Epi 1 à 21 : 40, 50, 55, 30, 45, 60, 25, 40, 55, 40, 35, 50, 40, 45, 40, 35, 50, 35, 40, 35, 30 (14 h 35) ;
+>   Bio 1 à 14 : 55, 85, 45, 40, 60, 35, 50, 55, 50, 45, 45, 45, 55, 45 (11 h 50) ;
+>   Doc 1 à 8 : 35, 35, 65, 90, 75, 35, 75, 40 (7 h 30) ; Antro 1 à 10 : 40, 50, 50, 85, 55, 65, 55, 40, 85, 80 (10 h 05).
+> **Jeudi 31** : 10.1 à 14:45, 10.2 à 16:00, 11 à 16:35, 12.1 à 17:35, 12.2 à 18:40, 13.2 à 19:20, 13.1 à 20:40, les 7 en QCM à 21:35. Coucher à 00:30, lever à 09:30.
+> **La suite** : l'Anat vendredi 1er au matin ; l'Epi de vendredi 15:00 à dimanche 14:35 (7, 9 et 5 cours) ; la Bio de dimanche 15:55 à mardi 5 à 18:20 (2, 7 et 5 cours) ;
+>   le mercredi 6, que de l'Anat. Les 35 cours d'Epi et de Bio sont vus avant l'examen d'Anat : la question du mercredi après-midi ne se pose plus.
+> **Les marges** : un bloc « ce qui manque, sinon QCM » chaque jour (45 min vendredi, 60 samedi, 60 et 30 dimanche, 75 lundi, 45 mardi), et mercredi 6 jusqu'à 10:00.
+> **Ce qui bouge après l'examen** : le 7 au soir, « Epi : QCM 1 → 21 » puis les erreurs ; le 8 au matin, les calculs et les points faibles d'Epi, à la place des cours 13 et 14 de Bio.
+> **À vérifier ce soir** : le temps par cours est un calcul, pas une mesure. L'heure de fin de chaque série de 10 QCM (page QCM) donne sa vraie vitesse. S'il ne tient pas les
+>   temps, les blocs s'allongent. Doc et Antro se recalent vers le 10 janvier, avec cette vitesse.
+> **Agenda et programme** : 86 changements, puis 269 blocs du 31 au 9 relus un par un avec le plan, sans écart. La page du programme est au même plan
+>   (corrigé au passage : les repères de bloc à deux chiffres s'y affichaient).
+
 > ### Jeudi 31 décembre, 13:40 — sept cours d'Anat aujourd'hui, puis l'Epi d'un trait, puis la Bio
 > **Sa décision (12:45)** : il a fait le 7 et le 9.2 ; il veut finir aujourd'hui les sept cours d'Anat qui restent, revoir l'Anat vendredi matin, puis faire toute l'Epi en
 >   2 ou 3 jours, et toute la Bio en 2 ou 3 jours, avant l'examen d'Anat.
