@@ -909,7 +909,7 @@ def fiche_chrono(m, t, debut, duree, avant='', apres=SUITE_E, partie=None):
     fiche = "Ta fiche, là où tu t'es arrêté : " + comment if partie == 'fin' else (
         "Ta fiche (page %d du fichier « Fiches %s »), une partie à la fois : " % (page_fiche(m, t), m) + comment)
     if coeur: avant = (avant + temps_de(duree)).strip() + ' '; fiche += " Les lignes grises « detalle », tu les sautes. Par cœur, juste ça : %s." % coeur
-    ferme = " À %s, tu t'arrêtes où tu es : la fin et les 10 QCM sont au bloc suivant de Bio." % h(fin) if partie == 'début' else (
+    ferme = " À %s, tu t'arrêtes où tu es : la fin et les 10 QCM sont au bloc suivant %s." % (h(fin), {'Epi': "d'Epi", 'Bio': 'de Bio'}[m]) if partie == 'début' else (
         " À %s, tu fermes la fiche, finie ou pas : une série de 10 QCM du tema." % h(fin - 5))
     return ('%s %s' % (m, t) + (' (%s)' % partie if partie else ''), tema(m, t) + '. ' + avant + fiche + ('' if coeur else GRIS) + (" Chaque calcul, tu le refais à la main." if t in A_LA_MAIN[m] else '')
             + (DEBOUT_45 if duree >= 75 and 'min debout' not in avant else '') + ferme + " Pas de cartes : les QCM suffisent. Téléphone dans une autre pièce."
@@ -969,21 +969,17 @@ compose('2026-12-31', [
     ('16:00', 115, ('Anat 10.1 (fin)', "Fini à 17:40, 60 QCM compris.")),
     ('17:55', 'Prière + demi-shake', "La prière du coucher du soleil dès qu'elle entre (vers 18:00). Puis mixe ton shake du jour (" + COMPO + ") et bois-en la moitié, doucement. L'autre moitié au frigo : "
      "c'est ton petit-déj de demain, 09:30. Trop plein ? Tu en laisses, sans forcer."),
-    ('18:15', 35, comprendre('10.2', '18:40', '18:50', "les plexus, leurs racines et leurs nerfs", MINUTEUR % '35 min')),
-    ('18:55', 55, comprendre('11', '19:35', '19:50', "le tableau des cellules de la glie", MINUTEUR % '55 min', "%s : tu manges, même si c'est flou. Les QCM t'apprendront le reste.")),
-    ('19:50', 'Dîner', diner('2026-12-31').replace("La prière de la nuit dès qu'elle entre.", "La prière de la nuit d'abord, pendant que le riz cuit.")),
-    ('20:35', 50, comprendre('12.1', '21:20', '21:25', "les phases du potentiel d'action, et le canal de chacune (Na⁺ ou K⁺)", MINUTEUR % '50 min', "%s : pause, même si c'est flou. Les QCM t'apprendront le reste.")),
-    ('21:25', 'Pause', PAUSE_COURTE),
-    ('21:35', 40, comprendre('12.2', '22:10', '22:15', "les récepteurs : muscariniques et nicotiniques, α et β", MINUTEUR % '40 min')),
-    ('22:20', 45, comprendre('13.2', '23:00', '23:05', "le tableau sympathique et parasympathique, organe par organe", "Le dernier de ce soir. " + MINUTEUR % '45 min',
-                             "%s : fini pour ce soir, même si c'est flou. Le 13.1 t'attend demain à 10:10.")),
-    ('23:05', 'Temps libre', "Fini. Soirée libre."), ('23:30', 'Peau + étirements', peau('2026-12-31'))])
+    ('18:15', 60, ('Anat 10.2', "Fini à 19:14, 53 QCM compris.")), ('19:35', 80, ('Anat 12.1', "La fiche finie à 20:40, puis les premiers QCM. Les autres reviennent dans tes séries.")),
+    ('21:00', 'Retour de la BU'), ('21:25', 'Dîner', diner('2026-12-31')),
+    ('22:05', 50, comprendre('12.2', '22:50', '22:55', "les récepteurs : muscariniques et nicotiniques, α et β", "Le dernier de ce soir. 50 min, pas plus : mets un minuteur. ")),
+    ('22:55', 'Marge : le 13.2, si tu as de l\'énergie', "Encore de l'énergie ? Commence le 13.2 : ce que tu lis ce soir, tu ne l'as plus demain. Sinon, soirée libre."),
+    ('23:30', 'Peau + étirements', peau('2026-12-31'))])
 nuit('2027-01-01', 7, [('00:10', 'Écran off', ecran('09:30, 09:35, 09:40')), ('00:15', 'Brossage de dents'), ('00:30', 'Coucher', coucher(lever='09:30'))])
 # ── Jeudi 31, 12:50 : « demain matin je revois l'anat. Puis je finis l'épi en 2-3 jours maximum. Puis la biocell en 2-3 jours aussi. Je dois finir la biocell avant anat aussi » ──
-# Vendredi matin : l'Anat. L'Epi du vendredi 15:00 au lundi 4 à 09:10 : 21 cours, 1 300 min à sa vitesse. La Bio du lundi 4 au mercredi 6 à 10:00 : 11 cours sur 14 (890 min) ; les trois
-# derniers (235 min) jeudi 7 au soir et vendredi 8 au matin, parce que du mercredi 11:45 à l'examen, c'est que de l'Anat. Entre-temps l'Anat garde un bloc par jour : cartes et images samedi
-# et dimanche, les planches du squelette lundi, l'examen blanc complet mardi à 13:50 (l'heure du vrai) ; mercredi, sa correction, les images, les questions écrites, les erreurs.
-# Après l'examen : plus que des révisions d'Epi, puis de Bio ; un cours qui manque prend la place d'un bloc de questions ouvertes. Pas de cartes Anki en Epi ni en Bio : les QCM. L'Anki, c'est
+# Vendredi 1er : les quatre derniers cours d'Anat, vus à 18:50. L'Epi du vendredi 18:55 au lundi 4 à 11:05 : 21 cours, 1 230 min à sa vitesse. La Bio en deux fois : 7 cours du lundi 12:15
+# au mardi 5 à 18:20, les 7 autres du jeudi 7 à 18:05 au vendredi 8 à 16:15, parce que le mercredi 6 et jusqu'à l'examen, c'est que de l'Anat. Entre-temps l'Anat garde un bloc par jour :
+# examen blanc samedi, cartes et images dimanche et lundi, l'examen blanc complet mardi à 13:50 (l'heure du vrai), sa correction le soir ; mercredi, les tableaux, les images, les questions écrites, les erreurs.
+# Après l'examen : les 7 derniers cours de Bio, puis que des révisions, d'Epi puis de Bio ; un cours qui manque prend la place d'un bloc de questions ouvertes. Pas de cartes Anki en Epi ni en Bio : les QCM. L'Anki, c'est
 # l'Anat, jusqu'au 7. Il en fait 1 à 3 par jour en ce moment : s'il prend du retard, l'ordre reste (Epi, puis Bio) et la fin de la Bio passe après le 7, jamais l'Anat.
 PAGES_FICHE['Epi']['18'] = 4; PAGES_FICHE['Bio']['14'] = 5   # retrouvés le 29 : à la fin des fichiers
 assert page_fiche('Epi', '18') == 108 and page_fiche('Bio', '14') == 77
@@ -992,9 +988,15 @@ assert page_fiche('Epi', '18') == 108 and page_fiche('Bio', '14') == 77
 # Epi : 21 cours, 875 min (elle en prenait 1 300) ; Bio : 14 cours, 710 min (au lieu de 1 120). Le par cœur, c'est une seule chose par cours : ce qui n'a pas de « pourquoi » (des noms,
 # des valeurs, des formules, un tableau). L'Epi tient de vendredi 15:00 à dimanche 14:35, la Bio jusqu'à mardi 18:20 : les 14 cours sont vus avant l'examen d'Anat, et mercredi reste à l'Anat.
 # Chaque soir a sa marge pour le cours qui manque : 45, 60, 30, 75 et 45 min, puis mercredi matin jusqu'à 10:00. Le vrai test, c'est jeudi 31 au soir : sept cours d'Anat à ces temps-là.
-TEMPS = {'Epi': dict(zip(map(str, range(1, 22)), (40, 50, 55, 30, 45, 60, 25, 40, 55, 40, 35, 50, 40, 45, 40, 35, 50, 35, 40, 35, 30))),
-         'Bio': dict(zip(map(str, range(1, 15)), (55, 85, 45, 40, 60, 35, 50, 55, 50, 45, 45, 45, 55, 45)))}
-assert sum(TEMPS['Epi'].values()) == 875 and sum(TEMPS['Bio'].values()) == 710
+# ── Jeudi 31, 23:35 : sa vraie vitesse ──
+# Le 10.2 : 621 mots en 39 min ; le 12.1 : 1 178 mots en 80 min environ, avec cinq explications demandées en route. Donc 15 mots par minute tout compris, 21 sans les questions, et non 32.
+# L'Epi et la Bio passent à 20 mots par minute, plus 5 min pour 10 QCM : environ 1 h par cours d'Epi, 1 h 15 par cours de Bio. Les blocs « ce qui manque » du soir partent dans ces temps-là.
+# L'ordre ne change pas : l'Anat finie vendredi à 18:50 (quatre cours, 1 h 05 à 1 h 40 chacun), l'Epi de vendredi 18:55 à lundi 11:05, la Bio ensuite : 7 cours avant l'examen d'Anat, 7 après, finis
+# vendredi 8 à 16:15. Mercredi 6 reste à l'Anat : ses tableaux du matin (2.1 à 6.3) pèsent 4 points sur 10 au simulacro. S'il va plus vite, il prend le cours suivant, et la Bio finit plus tôt.
+# À vérifier : sa vitesse en Epi, vendredi soir et samedi matin.
+TEMPS = {'Epi': dict(zip(map(str, range(1, 22)), (55, 65, 75, 40, 60, 85, 35, 55, 75, 50, 55, 75, 55, 70, 55, 50, 75, 50, 55, 55, 40))),
+         'Bio': dict(zip(map(str, range(1, 15)), (80, 130, 70, 60, 85, 45, 70, 70, 85, 60, 70, 80, 85, 70)))}
+assert sum(TEMPS['Epi'].values()) == 1230 and sum(TEMPS['Bio'].values()) == 1060
 COEUR.update({
  'Epi': {
   '1': "les définitions de l'OMS et de Terris, les 4 déterminants de Lalonde, les 3 niveaux de prévention",
@@ -1003,6 +1005,7 @@ COEUR.update({
   '4': "les 3 façons de déclarer une EDO, et le cas sospechoso, probable, confirmado",
   '5': "les types de variables, avec le graphique de chacun, et les types de muestreo",
   '6': "les formules (IA, DI, prévalence, RR, OR), et les erreurs de type I et II",
+  '6 début': "les formules (IA, DI, prévalence, RR, OR)", '6 fin': "les erreurs de type I et II",
   '7': "les 4 échelles de mesure, et brote, epidemia, endemia, pandemia",
   '8': "la formule de l'OR, et Berkson contre Neyman",
   '9': "les formules (mortalité, létalité, mortalité infantile, prévalence, incidence)",
@@ -1011,6 +1014,7 @@ COEUR.update({
   '12': "quels vaccins sont vivants atténués et lesquels inactivés, et les intervalles",
   '13': "les 6 maillons de la chaîne, et les 4 types de transmission avec leurs exemples",
   '14': "le tableau des 4 bactéries : réservoir, incubation, symptômes",
+  '14 début': "le tableau des 4 bactéries : l'agent et son réservoir", '14 fin': "le même tableau : incubation et symptômes",
   '15': "les 3 phases, le periodo ventana et les liquides qui transmettent",
   '16': "le tableau A, B, C, D, E : transmission, incubation, vaccin, gravité",
   '17': "le Mantoux (les mm), la quimioprofilaxis primaire et secondaire, et la grippe A, B, C, D",
@@ -1020,6 +1024,7 @@ COEUR.update({
   '21': "les valeurs de la tension, et les facteurs modifiables ou non"},
  'Bio': {
   '1': "procariota contre eucariota, la fonction de chaque organite, et l'unité et la liaison des 4 biomolécules",
+  '1 début': "procariota contre eucariota, et la fonction de chaque organite", '1 fin': "l'unité et la liaison des 4 biomolécules",
   '2 début': "les transports, passif ou actif, avec un exemple de chaque",
   '2 fin': "le tableau des 6 uniones : le filament et la fonction de chacune",
   '3': "le tableau des 3 filaments : diamètre, protéine, fonction",
@@ -1049,51 +1054,54 @@ def anki_anat(h): return "Que l'Anat : tes cartes dues, celles que tu peux jusqu
 def cartes_images(h, fin=''):
     return ('Anat : cartes + images', "Pour garder l'Anat en tête : 20 min de cartes Anki dues (que l'Anat, rien de nouveau), puis « Images d'Anat », « De tête », 4 séries, là où tu rates le plus. "
             "%s : stop.%s" % (h, fin))
-BLANC_1 = ('Anat : examen blanc + correction', "Il te manque encore un cours ? C'est lui d'abord, et l'examen blanc passe à 12:25, à la place des points faibles. Page QCM, Anatomía : examen blanc de 60 questions sur tous les cours "
-           "(1.1 → 13.2), −1/3, sans notes, téléphone ailleurs : environ 30 min. Ta note sur ta feuille. Puis la correction, tout de suite : pour chaque erreur, pourquoi, et tu relis le passage "
-           "sur ta fiche. 12:15 : stop.")
-FAIBLES_1 = ('Anat : revoir tes points faibles', "Les deux cours qui t'ont coûté le plus de points ce matin. Pour chacun : ses tableaux (« Anat en tableaux » jusqu'au 7, ta fiche à partir du 8), puis, page QCM, "
-             "touche le cours dans « Tes cours » et « Série de 10 » à la chaîne. " + METHODE_REVOIR + " 13:10 : tu te prépares pour la mosquée.")
+BLANC_2 = ('Anat : examen blanc + correction', "Page QCM, Anatomía : examen blanc de 60 questions sur tous les cours (1.1 → 13.2), −1/3, sans notes, téléphone ailleurs : 25 min au plus. Ta note sur ta "
+           "feuille. Puis la correction, tout de suite : pour chaque erreur, pourquoi, et tu relis le passage sur ta fiche. 17:50 : ton riz lancé, ton sac, et tu pars à la salle.")
+def anat_13_1(partie):
+    """Le 13.1, coupé en deux par la prière du coucher du soleil."""
+    lire = ", une partie à la fois : une seule lecture, pour comprendre, puis tu caches et tu redis l'idée avec tes mots, pas mot pour mot. "
+    if partie == 'début':
+        return ('Anat 13.1 (début)', tema('Anat', '13.1') + ". Le dernier cours d'Anat. Ta fiche (page %d du fichier « Fiches Anat »), parties 1 à 4" % PAGE_ANAT['13.1'] + lire + "Tu ne recopies rien ; "
+                "les 64 diapos, seulement pour les images. Les lignes grises « detalle », tu les sautes. Par cœur, juste ça : les 3 voies : ce qu'elles conduisent, et où elles croisent. À 17:50, tu "
+                "t'arrêtes où tu es : la fin après la prière. Téléphone dans une autre pièce.")
+    return ('Anat 13.1 (fin)', tema('Anat', '13.1') + ". Ta fiche, parties 5 et 6" + lire + "Les lignes grises « detalle », tu les sautes. À 18:45, tu fermes la fiche, finie ou pas : une série de 10 QCM du tema. "
+            "Téléphone dans une autre pièce. 18:50 : toute l'Anat est vue.")
+assert QTE['Anat']['13.1'][0] == 64
 compose('2027-01-01', [
     ('09:30', 'Lever, lumière, demi-shake', LEVER_5), ('09:45', 'Douche + préparation', douche('2027-01-01')), ('10:00', 'Prière + Coran (1 page)', RATTRAPEE),
-    ('10:10', 45, comprendre('13.1', '10:50', '10:55', "les 3 voies : ce qu'elles conduisent, et où elles croisent", "Il te manque un cours d'hier ? C'est lui d'abord, puis celui-ci : après lui, l'Anat est vue "
-                             "en entier. 45 min, pas plus : mets un minuteur. ", "%s : l'examen blanc, même si c'est flou. Les QCM t'apprendront le reste.")),
-    ('11:00', 75, BLANC_1), ('12:15', 'Pause + demi-shake', "10 min loin des écrans. " + MIXER_1 % '16:35'), ('12:25', 45, FAIBLES_1),
+    ('10:10', 65, comprendre('12.2', '11:10', '11:15', "les récepteurs : muscariniques et nicotiniques, α et β", "Déjà lu hier soir ? Une série de 10 QCM, et tu passes au 13.2 : tout avance d'une heure. "
+                             "1 h 05, pas plus : mets un minuteur. ", "%s : pause, même si c'est flou. Les QCM t'apprendront le reste.")),
+    ('11:15', 'Pause + demi-shake', "10 min loin des écrans. " + MIXER_1 % '16:35'),
+    ('11:25', 90, comprendre('13.2', '12:45', '12:55', "le tableau sympathique et parasympathique, organe par organe", "De tes derniers cours, c'est celui qui rapporte le plus. 1 h 30, pas plus : "
+                             "mets un minuteur. ", "%s : tu te prépares pour la mosquée, même si c'est flou. Les QCM t'apprendront le reste.")),
     ('13:15', 'Trajet mosquée'), ('13:30', "Jumu'ah (khutba + prière ~14h)"), ('14:30', 'Déjeuner', DEJ_VENDREDI.replace('20 min : le bloc reprend à 14:50.', '30 min : le bloc reprend à 15:00.')),
-    vu('Epi', '1', '15:00', "L'Epi commence : ses 21 cours d'ici à dimanche 14:35, un par bloc. ", apres=STOP_E), vu('Epi', '2', '15:45', apres=STOP_E),
-    ('16:35', 'Prière + demi-shake', mixer_2('21:10')), vu('Epi', '3', '16:55', apres=STOP_E),
-    ('17:50', 'Prière + pause', "La prière du coucher du soleil dès qu'elle entre (vers 18:00), un verre d'eau, de l'air, et ton riz lancé."),
-    vu('Epi', '4', '18:05', apres=STOP_E), vu('Epi', '5', '18:40', apres=A_TABLE_E), ('19:25', 'Dîner', diner('2027-01-01')),
-    vu('Epi', '6', '20:10', "Le RR et l'OR reviennent demain, aux cours 8 et 10 : comprends bien ces deux-là. ", apres=STOP_E), ('21:10', 'Pause + demi-shake', MOITIE_SOIR),
-    vu('Epi', '7', '21:20', apres=STOP_E), ('21:50', 45, marge('Epi', 'Epidemiología', '1', '7', '22:35', 40)),
-    ('22:35', 'Anki du soir + bilan', anki_anat('23:20') + " Puis deux lignes sur ta feuille : où tu en es, ce qui passe à demain."),
+    ('15:00', 95, comprendre('11', '16:20', '16:35', "le tableau des cellules de la glie", "1 h 35, pas plus : mets un minuteur. ", "%s : pause, même si c'est flou. Les QCM t'apprendront le reste.")),
+    ('16:35', 'Prière + demi-shake', mixer_2('21:40')), ('16:55', 55, anat_13_1('début')),
+    ('17:50', 'Prière + pause', "La prière du coucher du soleil dès qu'elle entre (vers 18:00), un verre d'eau, de l'air."), ('18:05', 45, anat_13_1('fin')),
+    vu('Epi', '1', '18:55', "Ton riz lancé d'abord. L'Epi commence : ses 21 cours d'ici à lundi 11:05, un par bloc. ", apres=A_TABLE_E), ('19:50', 'Dîner', diner('2027-01-01')),
+    vu('Epi', '2', '20:35', apres=STOP_E), ('21:40', 'Pause + demi-shake', MOITIE_SOIR), vu('Epi', '3', '21:50', "Il te manque un cours d'aujourd'hui ? C'est lui d'abord. ", apres=STOP_E),
+    ('23:05', 'Anki du soir + bilan', anki_anat('23:20') + " Puis deux lignes sur ta feuille : où tu en es, ce qui passe à demain."),
     ('23:30', 'Peau + étirements', peau('2027-01-01')), ('23:50', 'Écran off', ecran('09:00, 09:05, 09:10'))])
 nuit('2027-01-02', 8, [('00:10', 'Brossage de dents'), ('00:30', 'Coucher', coucher(lever='09:00'))])
-# ── Samedi 2 : l'Epi 8 → 16 ; le premier EMOM ──
+# ── Samedi 2 : l'Epi 4 → 11 ; le premier EMOM ; l'examen blanc d'Anat à 17:10 ──
 compose('2027-01-02', [
-    ('09:00', 'Lever, lumière, demi-shake', LEVER_5), ('09:15', 'Prière + Coran (1 page)', RATTRAPEE), vu('Epi', '8', '09:25', RATTRAPE, apres=STOP_E), vu('Epi', '9', '10:10', apres=STOP_E),
-    ('11:10',) + emom('2027-01-02', retour='12:00'), ('12:00', 'Demi-shake + douche', mixer('2027-01-02', '16:05')), vu('Epi', '10', '12:20', apres=A_TABLE_E),
-    ('13:05', 'Déjeuner', DEJ_5 + " Puis 10 min dehors, au soleil."), vu('Epi', '11', '13:50', apres=STOP_E), vu('Epi', '12', '14:30', apres=STOP_E), vu('Epi', '13', '15:25', apres=STOP_E),
-    ('16:05', 'Prière + demi-shake', mixer_2('21:35')), vu('Epi', '14', '16:20', apres=STOP_E), ('17:10', 40, cartes_images('17:50', " Ton riz lancé, ton sac prêt.")),
-    ('18:00',) + salle('2027-01-02', 'haut'), ('19:30', 'Dîner', diner('2027-01-02', True)), vu('Epi', '15', '20:15', apres=STOP_E),
-    vu('Epi', '16', '21:00', "Après lui, il en reste 5. ", apres=STOP_E), ('21:35', 'Pause + demi-shake', MOITIE_SOIR), ('21:45', 60, marge('Epi', 'Epidemiología', '8', '16', '22:45', 40)),
-    ('22:45', 'Anki du soir + bilan', ANKI_SOIR), ('23:00', 'Peau + étirements', peau('2027-01-02')),
+    ('09:00', 'Lever, lumière, demi-shake', LEVER_5), ('09:15', 'Prière + Coran (1 page)', RATTRAPEE), vu('Epi', '4', '09:25', RATTRAPE, apres=STOP_E), vu('Epi', '5', '10:10', apres=STOP_E),
+    ('11:10',) + emom('2027-01-02', retour='12:00'), ('12:00', 'Demi-shake + douche', mixer('2027-01-02', '16:05')),
+    cours('Epi', '6', '12:20', 45, "Le RR et l'OR reviennent cet après-midi, aux cours 8 et 10 : comprends bien ces deux-là. ", partie='début'), ('13:05', 'Déjeuner', DEJ_5 + " Puis 10 min dehors, au soleil."),
+    cours('Epi', '6', '13:50', 40, partie='fin', apres=STOP_E), vu('Epi', '7', '14:30', apres=STOP_E), vu('Epi', '8', '15:10', apres=STOP_E), ('16:05', 'Prière + demi-shake', mixer_2('21:35')),
+    vu('Epi', '10', '16:20', "Avant le 9, exprès : son RR va avec l'OR du 8. ", apres=STOP_E), ('17:10', 40, BLANC_2),
+    ('18:00',) + salle('2027-01-02', 'haut'), ('19:30', 'Dîner', diner('2027-01-02', True)), vu('Epi', '9', '20:15', apres=STOP_E), ('21:35', 'Pause + demi-shake', MOITIE_SOIR),
+    vu('Epi', '11', '21:45', "Après lui, il en reste 10. ", apres=STOP_E), ('22:45', 'Anki du soir + bilan', ANKI_SOIR), ('23:00', 'Peau + étirements', peau('2027-01-02')),
     ('23:20', 'Écran off', ecran('08:30, 08:35, 08:40')), ('23:40', 'Brossage de dents'), ('23:59', 'Coucher', coucher(lever='08:30'))])
 b = [x for x in P['2027-01-02'] if x[1] == emom('')[0]]; assert len(b) == 1
 b[0][2] = "Le premier. Pas en forme ? 20 min de marche à la place. " + b[0][2]
-# ── Dimanche 3 : l'Epi 17 → 21, son premier examen blanc entier, puis la Bio 1 et 2 ──
-EPI_FINI = ('Epi : examen blanc + correction', "Il te manque un cours d'Epi ? C'est lui d'abord. Sinon, page QCM, Epidemiología : « Examen blanc » de 40 questions sur les 21 cours, −1/3, sans notes, téléphone "
-            "ailleurs : comme la partie test du vrai, environ 20 min. Ta note sur ta feuille. Puis la correction, tout de suite : pour chaque erreur, pourquoi, et tu relis le passage sur ta fiche. "
-            "15:40 : stop.")
+# ── Dimanche 3 : l'Epi 12 → 18 ──
 compose('2027-01-03', [
-    ('08:30', 'Lever, lumière, demi-shake', LEVER_5), ('08:45', 'Prière + Coran (1 page)', RATTRAPEE), vu('Epi', '17', '08:55', RATTRAPE, apres=STOP_E), vu('Epi', '18', '09:50', apres=STOP_E),
-    vu('Epi', '19', '10:30', apres=STOP_E), ('11:15',) + emom('2027-01-03', retour='12:05'), ('12:05', 'Demi-shake + douche', mixer('2027-01-03', '15:40')),
-    vu('Epi', '20', '12:25', apres=A_TABLE_E), ('13:05', 'Déjeuner', DEJ_DIMANCHE), ('13:50', '🚶 Marche au soleil', marche('14:05')),
-    vu('Epi', '21', '14:05', "Le dernier : après lui, les 21 cours d'Epi sont vus. ", apres=STOP_E), ('14:40', 60, EPI_FINI), ('15:40', 'Prière + demi-shake', mixer_2('21:00')),
-    vu('Bio', '1', '15:55', "La Bio commence : ses 14 cours d'ici à mardi 18:20. Il te manque un cours d'Epi ? Tu le finis d'abord. ", apres=STOP_E), ('16:55', 40, cartes_images('17:35')),
-    ('17:35', 'Pause', PAUSE_SALLE), ('18:00',) + salle('2027-01-03', 'jambes'), ('19:30', 'Dîner', diner('2027-01-03', True)), cours('Bio', '2', '20:15', 45, partie='début'),
-    ('21:00', 'Pause + demi-shake', MOITIE_SOIR), cours('Bio', '2', '21:10', 40, partie='fin', apres=STOP_E), ('21:55', 30, marge('Bio', 'Biología celular', '1', '2', '22:25', 20)),
-    ('22:30', 'Anki du soir + bilan', ANKI_SOIR),
+    ('08:30', 'Lever, lumière, demi-shake', LEVER_5), ('08:45', 'Prière + Coran (1 page)', RATTRAPEE), vu('Epi', '12', '08:55', RATTRAPE, apres=STOP_E), vu('Epi', '13', '10:15', apres=STOP_E),
+    ('11:15',) + emom('2027-01-03', retour='12:05'), ('12:05', 'Demi-shake + douche', mixer('2027-01-03', '15:40')), cours('Epi', '14', '12:25', 40, partie='début'),
+    ('13:05', 'Déjeuner', DEJ_DIMANCHE), ('13:50', '🚶 Marche au soleil', marche('14:05')), cours('Epi', '14', '14:05', 30, partie='fin', apres=STOP_E), vu('Epi', '15', '14:40', apres=STOP_E),
+    ('15:40', 'Prière + demi-shake', mixer_2('21:30')), vu('Epi', '16', '15:55', apres=STOP_E), ('16:55', 40, cartes_images('17:35')),
+    ('17:35', 'Pause', PAUSE_SALLE), ('18:00',) + salle('2027-01-03', 'jambes'), ('19:30', 'Dîner', diner('2027-01-03', True)), vu('Epi', '17', '20:15', apres=STOP_E),
+    ('21:30', 'Pause + demi-shake', MOITIE_SOIR), vu('Epi', '18', '21:40', "Après lui, il en reste 3. ", apres=STOP_E), ('22:30', 'Anki du soir + bilan', ANKI_SOIR),
     ('22:45', 'Peau + étirements', peau('2027-01-03')), ('23:05', 'Écran off', ecran('08:00, 08:05, 08:10')), ('23:25', 'Brossage de dents'), ('23:45', 'Coucher', coucher(lever='08:00'))])
 # Les images avant l'examen : le squelette lundi (40 planches), le système nerveux et les muscles mercredi (52), et six séries de photos. Une série : 4 planches de 5 noms, ou 10 photos.
 IMAGES_4 = ('Anat : cartes + images', "15 min de cartes Anki dues (que l'Anat, rien de nouveau). Puis « Images d'Anat », toutes les láminas du squelette, 40 planches : touche Crâne, Colonne et thorax, Os des "
@@ -1103,11 +1111,12 @@ IMAGES_6 = ('Anat : images', "« Images d'Anat ». Les láminas du système nerv
             "« Mes ratées ».")
 compose('2027-01-04', [
     ('08:00', 'Lever, lumière, demi-shake', LEVER_5), ('08:10', 'Prière + Coran (1 page)', AUBE),
-    vu('Bio', '3', '08:25', RATTRAPE, apres=STOP_E), vu('Bio', '4', '09:15', apres=STOP_E), vu('Bio', '5', '10:00', apres=STOP_E),
-    ('11:05',) + emom('2027-01-04', retour='11:55'), ('11:55', 'Demi-shake + douche', mixer('2027-01-04', '15:40')), vu('Bio', '6', '12:15', apres=A_TABLE_E),
-    ('13:05', 'Déjeuner', DEJ_5), ('13:35', '🚶 Marche au soleil', marche('13:50')), vu('Bio', '7', '13:50', apres=STOP_E), vu('Bio', '8', '14:45', apres=STOP_E),
-    ('15:40', 'Prière + demi-shake', mixer_2('21:35')), vu('Bio', '9', '15:55', "Après lui, il en reste 5. ", apres=STOP_E), ('16:50', 60, IMAGES_4), ('18:00',) + salle('2027-01-04', 'haut'),
-    ('19:30', 'Dîner', diner('2027-01-04', True)), ('20:15', 75, marge('Bio', 'Biología celular', '1', '9', '21:30', 40, " Il reste du temps ? « Mes erreurs » d'Epi.")),
+    vu('Epi', '19', '08:25', RATTRAPE, apres=STOP_E), vu('Epi', '20', '09:25', apres=STOP_E), vu('Epi', '21', '10:25', "Le dernier : après lui, les 21 cours d'Epi sont vus. ", apres=STOP_E),
+    ('11:05',) + emom('2027-01-04', retour='11:55'), ('11:55', 'Demi-shake + douche', mixer('2027-01-04', '15:40')),
+    cours('Bio', '1', '12:15', 50, "La Bio commence : 7 cours avant ton examen d'Anat, 7 après. Il te manque un cours d'Epi ? Tu le finis d'abord. ", partie='début'),
+    ('13:05', 'Déjeuner', DEJ_5), ('13:35', '🚶 Marche au soleil', marche('13:50')), cours('Bio', '1', '13:50', 30, partie='fin', apres=STOP_E), cours('Bio', '2', '14:25', 75, partie='début'),
+    ('15:40', 'Prière + demi-shake', mixer_2('21:35')), cours('Bio', '2', '15:55', 55, partie='fin', apres=STOP_E), ('16:50', 60, IMAGES_4), ('18:00',) + salle('2027-01-04', 'haut'),
+    ('19:30', 'Dîner', diner('2027-01-04', True)), vu('Bio', '3', '20:15', apres=STOP_E),
     ('21:35', 'Pause + demi-shake', MOITIE_SOIR), ('21:45', 'Anki du soir + bilan', ANKI_SOIR),
     ('22:00', 'Peau + étirements', peau('2027-01-04')), ('22:20', 'Écran off', ecran('07:30, 07:35, 07:40')), ('22:45', 'Brossage de dents'), ('23:15', 'Coucher', coucher(lever='07:30'))])
 # mardi 5 : l'examen blanc complet à 13:50, l'heure du vrai ; les courses à 16:10, les magasins ferment plus tôt la veille des Rois
@@ -1115,24 +1124,23 @@ R['Anat : examen blanc complet'] = "Ne le saute pas, même en retard. " + R['Ana
 assert 'ce soir à 20:00' in R['Anat : examen blanc complet']
 CORRECTION_6 = (CORRECTION_5[0], CORRECTION_5[1].replace("Corrige l'examen blanc.", "Corrige l'examen blanc de 13:50.") + " 21:20 : stop."); assert '13:50' in CORRECTION_6[1]
 compose('2027-01-05', [
-    ('07:30', 'Lever, lumière, demi-shake', LEVER_5), ('07:45', 'Prière + Coran (1 page)', AUBE), vu('Bio', '10', '08:00', RATTRAPE, apres=STOP_E), vu('Bio', '11', '08:50', apres=STOP_E),
-    vu('Bio', '12', '09:45', apres=STOP_E),
-    ('10:40',) + emom('2027-01-05', retour='11:30'), ('11:30', 'Demi-shake + douche', mixer('2027-01-05', '15:55')), vu('Bio', '13', '11:50', apres=A_TABLE_E),
+    ('07:30', 'Lever, lumière, demi-shake', LEVER_5), ('07:45', 'Prière + Coran (1 page)', AUBE), vu('Bio', '4', '08:00', RATTRAPE, apres=STOP_E), vu('Bio', '5', '09:05', apres=STOP_E),
+    ('10:40',) + emom('2027-01-05', retour='11:30'), ('11:30', 'Demi-shake + douche', mixer('2027-01-05', '15:55')), vu('Bio', '7', '11:50', "Avant le 6, exprès : c'est lui qui tient ici. ", apres=A_TABLE_E),
     ('13:05', 'Déjeuner', DEJ_5), ('13:35', '🚶 Marche au soleil', marche('13:50')), ('13:50', 90, 'Anat : examen blanc complet'), ('15:20', 'Anki', anki_anat('15:55')),
     ('15:55', 'Prière + demi-shake', mixer_2('21:25')),
     ('16:10', '🛒 Courses', COURSES_SEMAINE.replace('Retour pour 19:15.', "Pars à l'heure : c'est la veille des Rois, les magasins ferment plus tôt, et demain ils sont fermés. Retour pour 17:20.")),
-    ('17:20', 'Pause', "15 min loin des écrans : debout, de l'eau, de l'air."), vu('Bio', '14', '17:35', "Le dernier : après lui, les 14 cours de Bio sont vus. " + COUCHANT, apres=STOP_E),
-    ('18:25', 45, marge('Bio', 'Biología celular', '10', '14', '19:10', 40)), ('19:15', 'Dîner', diner('2027-01-05')), ('20:00', 80, CORRECTION_6), ('21:25', 'Pause + demi-shake', MOITIE_SOIR), ('21:35', 'Anki du soir + bilan', ANKI_SOIR), ('21:45', 'Peau + étirements', peau('2027-01-05')),
+    ('17:20', 'Pause', "15 min loin des écrans : debout, de l'eau, de l'air."), vu('Bio', '6', '17:35', "Après lui, la moitié de la Bio est vue. " + COUCHANT, apres=STOP_E),
+    ('18:25', 45, marge('Bio', 'Biología celular', '1', '7', '19:10', 40)), ('19:15', 'Dîner', diner('2027-01-05')), ('20:00', 80, CORRECTION_6), ('21:25', 'Pause + demi-shake', MOITIE_SOIR), ('21:35', 'Anki du soir + bilan', ANKI_SOIR), ('21:45', 'Peau + étirements', peau('2027-01-05')),
     ('22:05', 'Écran off', ecran('07:00, 07:05, 07:10')), ('22:25', 'Brossage de dents'), ('22:45', 'Coucher', coucher(lever='07:00'))])
 # mercredi 6, veille de l'Anat : que de l'Anat ; soirée libre dès 20:00. Le matin, les tableaux des anciens cours qui ont rapporté le plus de points au simulacro (2.1, 2.2, 3.1, 3.2, 6.1, 6.3) :
-# « je sais que je ne maîtrise pas les anciens cours ». C'est aussi la dernière marge de la Bio, jusqu'à 10:00. Les examens écrits 3 (mardi), 1, 7, 5 et 6 couvrent à eux cinq 13 des 14 cours de physio.
+# « je sais que je ne maîtrise pas les anciens cours ». La Bio qui reste attend le jeudi soir. Les examens écrits 3 (mardi), 1, 7, 5 et 6 couvrent à eux cinq 13 des 14 cours de physio.
 def tableaux_6(ts, n, h, avant=''):
     """Les tableaux d'anciens cours, la veille de l'examen : n tableaux à 3 min, puis une série de 10 sur ces cours."""
     ts = ', '.join(ts[:-1]) + ' et ' + ts[-1] if len(ts) > 1 else ts[0]
     return ('Anat : tableaux ' + ts, avant + "« Anat en tableaux », les %d tableaux du %s, 3 min chacun : tu lis, tu caches, tu redessines de tête, tu corriges en rouge. Puis, page QCM, touche ces cours "
             "dans « Tes cours » et « Série de 10 » à la chaîne. Téléphone dans une autre pièce. %s : stop." % (n, ts, h))
 compose('2027-01-06', [
-    ('07:00', 'Lever, lumière, demi-shake', LEVER_5), ('07:15', 'Prière + Coran (1 page)', AUBE), ('07:30', 75, tableaux_6(('2.1', '2.2', '3.1', '3.2'), 21, '08:45', "Il te manque un cours de Bio ? C'est lui, jusqu'à 10:00, et tu sautes ces tableaux ; à 10:00, il passe après ton examen. ")),
+    ('07:00', 'Lever, lumière, demi-shake', LEVER_5), ('07:15', 'Prière + Coran (1 page)', AUBE), ('07:30', 75, tableaux_6(('2.1', '2.2', '3.1', '3.2'), 21, '08:45', "Que de l'Anat aujourd'hui : la Bio attend demain soir. ")),
     ('08:50', 65, tableaux_6(('6.1', '6.3'), 18, '09:55')), ('10:00', 'Anki', anki_anat('10:30')),
     ('10:35',) + emom('2027-01-06', retour='11:25'), ('11:25', 'Demi-shake + douche', mixer('2027-01-06', '15:35')), ('11:45', 80, physio(1, 7, ". 13:05 : stop.")),
     ('13:15', 'Déjeuner', DEJ_5), ('13:45', '🚶 Marche au soleil', marche('14:00')), ('14:00', 90, IMAGES_6), ('15:35', 'Prière + demi-shake', mixer_2('20:45')),
@@ -1148,7 +1156,7 @@ def matin(iso, avant, lignes):
         if isinstance(x, int): n += 1; g.append([h, *bloc(n, c[0], x)]); DUREES[iso + ' ' + h] = x
         else: g.append([h, x] + [y for y in c if y])
     P[iso] = g + [b for b in P[iso] if b[0] >= avant]
-# ── Du jeudi 7 au soir au mardi 12 : plus que des révisions, l'Epi d'abord ; pour l'Epi, 10 examens de questions ouvertes sur 11 ──
+# ── Du jeudi 7 au soir au vendredi 8 à 16:15, les 7 derniers cours de Bio ; puis plus que des révisions jusqu'au mardi 12, l'Epi d'abord ; pour l'Epi, 10 examens de questions ouvertes sur 11 ──
 EPI, BIO = 'Epidemiología', 'Biología celular'
 def bio(t, debut, duree, avant='', partie=None): return fiche_chrono('Bio', t, debut, duree, avant, STOP_E, partie)
 MANQUE_E = "Il te manque un cours d'Epi ou de Bio ? C'est lui à la place, l'Epi d'abord. "
@@ -1159,10 +1167,9 @@ R.update({
  'Bio : génétique': R['Bio : génétique'].replace('Objectif : les 19 types acquis mardi 12 à 07:30.', "Objectif : chaque type une fois, avant 08:40.")})
 assert 'avant 08:40' in R['Bio : génétique']
 def genetique(h): return ('Bio : génétique', MANQUE_B + R['Bio : génétique'].replace('avant 08:40', 'avant ' + h))
-# jeudi 7 : Anat à 13:30 ; le soir, une série par cours d'Epi, puis ses erreurs
+# jeudi 7 : Anat à 13:30 ; le soir, deux cours de Bio
 jour('2027-01-07', examen_aprem('2027-01-07', 'Anat', '15:00', 'Anat : dernier tour', 'Anat : tableaux, à la lecture',
-                                ('Epi : QCM 1 → 21', MANQUE_E + "L'Epi revient : page QCM, Epidemiología, une série de 10 par cours, du 1 au 21, sans relire avant. Note tes 4 cours les plus bas : "
-                                 "ils sont à toi demain à 08:35. 19:15 : stop, la suite à 20:00."), ('Epi : tes erreurs', "Les séries qui manquent d'abord. " + R['Epi : tes erreurs'])))
+                                bio('8', '18:05', 70, "L'Anat est derrière toi. La Bio reprend : 7 cours d'ici à demain 16:15. "), bio('10', '20:00', 60, "Avant le 9, exprès : le plus léger, pour ce soir. ")))
 DUREES.update({'2027-01-07 18:05': 70, '2027-01-07 20:00': 60})
 matin('2027-01-07', '10:30', [
     ('06:30', 'Lever, lumière, demi-shake', LEVER_5 + " Pas d'EMOM ce matin : l'examen d'abord."),
@@ -1174,17 +1181,20 @@ retouche('2027-01-07', 'Écran off', ecran('06:00, 06:05, 06:10')); retouche('20
 def qcm_matin(nom, h): return "Plus de cartes : page QCM, %s, « Mes erreurs », puis « Série de 10 » à la chaîne jusqu'à %s." % (nom, h)
 compose('2027-01-08', [
     ('06:00', 'Lever, lumière, demi-shake', LEVER_5), ('06:10', 'Douche + préparation'), ('06:20', 'QCM du matin', qcm_matin(EPI, '06:35')), ('06:35', 'Prière + Coran (1 page)', CORAN_REPOS),
-    ('06:50', 90, ('Epi : calculs', MANQUE_E + R['Epi : calculs'].replace('Objectif : les 27 types une fois, avant 15:50.', "08:20 : stop, la suite demain à 14:20."))),
-    ('08:20', 'Pause + demi-shake', "15 min loin des écrans. " + MIXER_1 % '11:25'),
-    ('08:35', 75, ('Epi : revoir tes points faibles', "Tes 4 cours les plus bas d'hier soir, 15 min chacun : ta fiche, un tableau à la fois, tu lis, tu caches, tu redis, tu corriges en rouge. Puis une série "
-                   "de 10 sur chacun. 09:50 : stop.")), ('09:50', 'Pause', PAUSE_COURTE), ('10:00', 85, 'Epi : QCM 1 → 21'),
-    ('11:25', 'Pause + demi-shake', MOITIE), ('11:40', 70, ouvertes('Epi', 1, avant=MANQUE_E + NOTE_O % "d'Epi", fin=" 12:50 : tu te prépares pour la mosquée.")),
-    ('13:15', 'Trajet mosquée'), ('13:30', "Jumu'ah (khutba + prière ~14h)"), ('14:30', 'Déjeuner', DEJ_VENDREDI), ('14:50', 55, ouvertes('Epi', 2, avant=MANQUE_E)),
-    ('15:50', 'Prière + demi-shake', SHAKE_2), ('16:10', 90, ouvertes('Epi', 3, 5, avant=MANQUE_E)), ('17:40', 'Pause', PAUSE_SOLEIL), ('18:05', 70, 'Bio : QCM 1 → 14'),
-    ('19:15', 'Dîner', diner('2027-01-08')), ('20:00', 60, 'Epi : tes erreurs'), ('21:00', 'Anki du soir + bilan', ANKI_SOIR), ('21:10', 'Peau + étirements', peau('2027-01-08')),
+    vu('Bio', '9', '06:50', RATTRAPE, apres=STOP_E), ('08:20', 'Pause + demi-shake', "15 min loin des écrans. " + MIXER_1 % '11:25'), vu('Bio', '11', '08:35', apres=STOP_E),
+    ('09:50', 'Pause', PAUSE_COURTE), vu('Bio', '12', '10:00', apres=STOP_E), ('11:25', 'Pause + demi-shake', MOITIE),
+    vu('Bio', '14', '11:40', "Avant le 13, exprès : c'est lui qui tient ici. ", apres="%s : tu te prépares pour la mosquée, même si c'est flou. Ce qui te manque revient avec les QCM."),
+    ('13:15', 'Trajet mosquée'), ('13:30', "Jumu'ah (khutba + prière ~14h)"), ('14:30', 'Déjeuner', DEJ_VENDREDI), vu('Bio', '13', '14:50', "Le dernier : après lui, les 14 cours de Bio sont vus. ", apres=STOP_E),
+    ('16:15', 'Prière + demi-shake', SHAKE_2),
+    ('16:35', 75, ('Epi : QCM 1 → 21', "L'Epi revient : page QCM, Epidemiología, une série de 10 par cours, du 1 au 21, sans relire avant. Note tes 4 cours les plus bas : ils sont à toi à 18:05. "
+                   "17:50 : stop, les séries qui manquent passent au bloc d'après.")), ('17:50', 'Pause', PAUSE_SOLEIL.replace('25 min', '15 min')),
+    ('18:05', 70, ('Epi : revoir tes points faibles', "Les séries de QCM qui manquent d'abord. Puis tes 4 cours les plus bas, 12 min chacun : ta fiche, un tableau à la fois, tu lis, tu caches, tu redis, tu corriges en "
+                   "rouge. 19:15 : stop.")),
+    ('19:15', 'Dîner', diner('2027-01-08')),
+    ('20:00', 60, ('Epi : calculs', R['Epi : calculs'].replace('Objectif : les 27 types une fois, avant 15:50.', "21:00 : stop, la suite demain à 14:20."))), ('21:00', 'Anki du soir + bilan', ANKI_SOIR), ('21:10', 'Peau + étirements', peau('2027-01-08')),
     ('21:30', 'Écran off', ECRAN_5), ('21:45', 'Brossage de dents'), ('22:00', 'Coucher', coucher())])
-J('2027-01-09', ['Epi : tes erreurs', blanc_40('Epi', EPI, 4), 'Epi : correction + erreurs', ouvertes('Epi', 6, 7, avant=MANQUE_E), 'Epi : calculs', genetique('17:40'), 'Bio : tes erreurs'], anki=qcm_matin(EPI, '06:35'))
-J('2027-01-10', ['Epi : tes erreurs', blanc_40('Epi', EPI, 10, 'examen blanc complet'), 'Epi : correction', ouvertes('Epi', 8, 9, avant=MANQUE_E), 'Epi : QCM 1 → 21',
+J('2027-01-09', ['Epi : tes erreurs', blanc_40('Epi', EPI, 4), 'Epi : correction + erreurs', ouvertes('Epi', 2, 3, avant=MANQUE_E + NOTE_O % "d'Epi"), 'Epi : calculs', genetique('17:40'), 'Bio : tes erreurs'], anki=qcm_matin(EPI, '06:35'))
+J('2027-01-10', ['Epi : tes erreurs', blanc_40('Epi', EPI, 10, 'examen blanc complet'), 'Epi : correction', ouvertes('Epi', 1, 5, avant=MANQUE_E), 'Epi : QCM 1 → 21',
                  ('Epi : calculs', R['Epi : calculs'].replace('Objectif : les 27 types une fois, avant 15:50.', "Objectif : les types ratés hier, acquis avant 17:40.")), 'Epi : formules', None],
   veille='08:30', anki=qcm_matin(EPI, '06:35'))
 assert 'ratés hier' in str(P['2027-01-10']) and 'la suite demain à 14:20' in str(P['2027-01-08'])

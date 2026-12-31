@@ -1,5 +1,23 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 1er janvier, 00:05 — 19 cours d'Anat vus sur 23 ; le plan passe à sa vraie vitesse
+> **Où on en est** : le 10.2 fini à 19:14 (53 QCM), la fiche du 12.1 à 20:40. Restent 12.2, 13.2, 11 et 13.1. Le 12.2 était prévu jeudi à 22:05 : rien sur la page QCM,
+>   à lui demander.
+> **Les QCM du 12.1** : un examen blanc de 60 questions, commencé à 20:40 et arrêté à la 19e (la bibliothèque fermait à 21:00). Sur ces 19 : 16 justes, 3 fausses, 7,9/10.
+>   La page affiche 2,5/10 parce qu'elle compte les 41 questions qu'il n'a pas vues.
+> **Sa vraie vitesse** : 621 mots en 39 min (10.2), 1 178 mots en 80 à 86 min (12.1, explications comprises), soit environ 15 mots par minute. Le plan de jeudi en comptait
+>   32 : chaque cours prend deux fois le temps prévu.
+> **Les temps refaits, à 20 mots par minute plus 5 min pour 10 QCM** :
+>   Epi 1 à 21 : 55, 65, 75, 40, 60, 85, 35, 55, 75, 50, 55, 75, 55, 70, 55, 50, 75, 50, 55, 55, 40 (20 h 30) ;
+>   Bio 1 à 14 : 80, 130, 70, 60, 85, 45, 70, 70, 85, 60, 70, 80, 85, 70 (17 h 40). Doc et Antro ne bougent pas encore.
+> **Vendredi 1er** : 12.2 à 10:10, 13.2 à 11:25, 11 à 15:00, 13.1 à 16:55 et 18:05, l'Anat vue à 18:50. Puis Epi 1 à 18:55, 2 à 20:35, 3 à 21:50.
+> **La suite** : Epi 4 à 11 samedi, 12 à 18 dimanche, 19 à 21 lundi, finie à 11:05. Bio 1 à 7 de lundi 12:15 à mardi 18:20. Mercredi 6, que de l'Anat, l'examen jeudi 7.
+>   Bio 8 à 14 de jeudi 18:05 à vendredi 8 à 16:15.
+> **Ce que le plan ne tient pas** : il voulait toute la Bio avant l'examen d'Anat ; sept cours passent après. S'il va plus vite, il prend le cours d'après et la Bio finit plus tôt.
+> **Ce qui sort** : les blocs « ce qui manque » du soir (vendredi, samedi, dimanche) et l'examen blanc d'Epi du dimanche, mangés par les cours. Celui de mardi 18:25 reste.
+> **À vérifier** : 20 mots par minute est une hypothèse, pas une mesure. Les heures de fin des séries d'Epi 1, 2 et 3, vendredi soir, diront si les blocs tiennent.
+> **Agenda et programme** : 69 changements du 1er au 10 janvier, puis 334 blocs relus un par un avec le plan, sans écart. La page du programme est au même plan.
+
 > ### Jeudi 31 décembre, 17:55 — le 10.1 fini à 17:40 ; cinq cours ce soir, le 13.1 vendredi à 10:10
 > **Où on en est** : 17 cours d'Anat vus sur 23. Le 10.1, prévu jusqu'à 15:45, a fini à 17:40, avec 60 QCM au lieu de 10 : 51 justes, 4 faux, 5 blancs, 8,3/10, en 15 min.
 > **Ce qu'il a dit** : « J'avance trop lentement. » La première mesure lui donne raison sur le temps (1 h prévue, près de 3 h avec la pause) et tort sur le niveau (8,3/10 du
