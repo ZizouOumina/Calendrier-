@@ -1,5 +1,16 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 31 décembre, 17:55 — le 10.1 fini à 17:40 ; cinq cours ce soir, le 13.1 vendredi à 10:10
+> **Où on en est** : 17 cours d'Anat vus sur 23. Le 10.1, prévu jusqu'à 15:45, a fini à 17:40, avec 60 QCM au lieu de 10 : 51 justes, 4 faux, 5 blancs, 8,3/10, en 15 min.
+> **Ce qu'il a dit** : « J'avance trop lentement. » La première mesure lui donne raison sur le temps (1 h prévue, près de 3 h avec la pause) et tort sur le niveau (8,3/10 du
+>   premier coup). C'est la fiche qui prend le temps, pas les QCM.
+> **Ce soir** : 10.2 à 18:15 (35 min), 11 à 18:55 (55), dîner à 19:50, 12.1 à 20:35 (50), 12.2 à 21:35 (40), 13.2 à 22:20 (45), fini à 23:05. Un peu plus de temps par cours
+>   (225 min au lieu de 195), un minuteur, et 10 QCM au lieu de 60 : l'examen blanc du lendemain reprend tout.
+> **Vendredi 1er** : le 13.1 à 10:10 (0,2 point au simulacro, le plus petit des six), l'examen blanc à 11:00, les points faibles à 12:25. L'Epi garde son départ à 15:00.
+> **Le bloc « les 7 cours en QCM » du jeudi soir sort** : l'examen blanc de vendredi le remplace.
+> **À vérifier à 23:10** : les heures de fin des séries du soir donnent sa vraie vitesse. Si les temps ne tiennent pas, les blocs d'Epi et de Bio s'allongent.
+> **Agenda et programme** : 13 blocs changés, chacun relu dans la réponse de l'agenda ; la page du programme est au même plan.
+
 > ### Jeudi 31 décembre, 14:05 — des temps courts : comprendre d'abord, une seule chose par cœur par cours
 > **Ce qu'il a dit (13:36)** : « Je prenais trop de temps parce que j'apprenais par cœur. » Il veut un temps par cours, pour l'Anat et « pareil pour tout le reste ».
 > **La règle** : une seule lecture pour comprendre, puis on redit l'idée avec ses mots ; à l'heure écrite, la fiche se ferme, puis 10 QCM. Par cœur, une seule chose par

@@ -958,26 +958,26 @@ def comprendre(t, stop, fin, coeur, avant='', apres=SUITE_C):
         assert txt.count(x) == 1, (t, x)
         txt = txt.replace(x, y)
     return lab, txt
-QCM_31 = ('Anat : les 7 cours en QCM', "Il te manque un cours ? C'est lui, maintenant. Sinon, page QCM : touche les 7 cours du jour (10.1 à 13.2) dans « Tes cours », puis « Examen blanc » de 30 questions, "
-          "−1/3 : environ 15 min. Tu corriges tout de suite : pour chaque erreur, pourquoi, et tu relis le passage sur ta fiche. C'est ça, ton par cœur. Puis « Mes erreurs ». 22:35 : fini, l'Anat "
-          "est vue en entier.")
+# Jeudi 31, 17:48 : le 10.1 vient de finir (17:40 au lieu de 15:45 ; 60 questions en 15 min, 51 justes, 8,3/10). « J'avance trop lentement. » Cinq cours ce soir, avec un peu plus de temps
+# chacun (225 min au lieu de 195), 10 QCM et pas 60 ; le 13.1 (0,2 point au simulacro) passe à vendredi 10:10, l'examen blanc à 11:00 et les points faibles à 12:25. L'Epi garde 15:00.
+MINUTEUR = "%s, pas plus : mets un minuteur. 10 QCM, pas 60 : demain, l'examen blanc reprend tout. "
 compose('2026-12-31', [
     ('10:00', 'Lever, lumière, petit-déj', LEVER_5.replace("Puis la moitié de shake qui t'attend au frigo depuis hier, doucement.", "Puis une banane et un skyr (pas de shake au frigo ce matin).")),
     ('10:20', 'Prière + Coran (1 page)', RATTRAPEE), ('12:55', '🛒 Courses', COURSES_31), ('14:00', 'Douche', douche('2026-12-31')), ('14:15', 'Déjeuner', DEJ_31),
     ('14:45', 60, comprendre('10.1', '15:35', '15:45', "les 12 nerfs crâniens (sensitif, moteur ou mixte)", "1 h, pas plus. ")),
     ('15:45', 'Prière + pause', "La prière de l'après-midi, un verre d'eau, de l'air."),
-    ('16:00', 30, comprendre('10.2', '16:20', '16:30', "les plexus, leurs racines et leurs nerfs", "30 min, pas plus. ")),
-    ('16:35', 50, comprendre('11', '17:10', '17:25', "le tableau des cellules de la glie", "50 min, pas plus. ")), ('17:25', 'Pause', PAUSE_COURTE),
-    ('17:35', 45, comprendre('12.1', '18:15', '18:20', "les phases du potentiel d'action, et le canal de chacune (Na⁺ ou K⁺)", "45 min, pas plus. ")),
-    ('18:20', 'Prière + demi-shake', "La prière du coucher du soleil d'abord (avant 19:20). Puis mixe ton shake du jour (" + COMPO + ") et bois-en la moitié, doucement. L'autre moitié au frigo : "
+    ('16:00', 115, ('Anat 10.1 (fin)', "Fini à 17:40, 60 QCM compris.")),
+    ('17:55', 'Prière + demi-shake', "La prière du coucher du soleil dès qu'elle entre (vers 18:00). Puis mixe ton shake du jour (" + COMPO + ") et bois-en la moitié, doucement. L'autre moitié au frigo : "
      "c'est ton petit-déj de demain, 09:30. Trop plein ? Tu en laisses, sans forcer."),
-    ('18:40', 35, comprendre('12.2', '19:10', '19:15', "les récepteurs : muscariniques et nicotiniques, α et β", "35 min, pas plus. ")),
-    ('19:20', 35, comprendre('13.2', '19:50', '19:55', "le tableau sympathique et parasympathique, organe par organe", "35 min, pas plus. ",
-                             "%s : tu manges, même si c'est flou. Les QCM t'apprendront le reste.")),
-    ('19:55', 'Dîner', diner('2026-12-31').replace("La prière de la nuit dès qu'elle entre.", "La prière de la nuit d'abord, pendant que le riz cuit.")),
-    ('20:40', 45, comprendre('13.1', '21:20', '21:25', "les 3 voies : ce qu'elles conduisent, et où elles croisent", "Le dernier cours. 45 min, pas plus. ",
-                             "%s : pause, même si c'est flou. Les QCM t'apprendront le reste.")),
-    ('21:25', 'Pause', PAUSE_COURTE), ('21:35', 60, QCM_31), ('22:35', 'Temps libre', "Fini. Soirée libre."), ('23:30', 'Peau + étirements', peau('2026-12-31'))])
+    ('18:15', 35, comprendre('10.2', '18:40', '18:50', "les plexus, leurs racines et leurs nerfs", MINUTEUR % '35 min')),
+    ('18:55', 55, comprendre('11', '19:35', '19:50', "le tableau des cellules de la glie", MINUTEUR % '55 min', "%s : tu manges, même si c'est flou. Les QCM t'apprendront le reste.")),
+    ('19:50', 'Dîner', diner('2026-12-31').replace("La prière de la nuit dès qu'elle entre.", "La prière de la nuit d'abord, pendant que le riz cuit.")),
+    ('20:35', 50, comprendre('12.1', '21:20', '21:25', "les phases du potentiel d'action, et le canal de chacune (Na⁺ ou K⁺)", MINUTEUR % '50 min', "%s : pause, même si c'est flou. Les QCM t'apprendront le reste.")),
+    ('21:25', 'Pause', PAUSE_COURTE),
+    ('21:35', 40, comprendre('12.2', '22:10', '22:15', "les récepteurs : muscariniques et nicotiniques, α et β", MINUTEUR % '40 min')),
+    ('22:20', 45, comprendre('13.2', '23:00', '23:05', "le tableau sympathique et parasympathique, organe par organe", "Le dernier de ce soir. " + MINUTEUR % '45 min',
+                             "%s : fini pour ce soir, même si c'est flou. Le 13.1 t'attend demain à 10:10.")),
+    ('23:05', 'Temps libre', "Fini. Soirée libre."), ('23:30', 'Peau + étirements', peau('2026-12-31'))])
 nuit('2027-01-01', 7, [('00:10', 'Écran off', ecran('09:30, 09:35, 09:40')), ('00:15', 'Brossage de dents'), ('00:30', 'Coucher', coucher(lever='09:30'))])
 # ── Jeudi 31, 12:50 : « demain matin je revois l'anat. Puis je finis l'épi en 2-3 jours maximum. Puis la biocell en 2-3 jours aussi. Je dois finir la biocell avant anat aussi » ──
 # Vendredi matin : l'Anat. L'Epi du vendredi 15:00 au lundi 4 à 09:10 : 21 cours, 1 300 min à sa vitesse. La Bio du lundi 4 au mercredi 6 à 10:00 : 11 cours sur 14 (890 min) ; les trois
@@ -1049,14 +1049,16 @@ def anki_anat(h): return "Que l'Anat : tes cartes dues, celles que tu peux jusqu
 def cartes_images(h, fin=''):
     return ('Anat : cartes + images', "Pour garder l'Anat en tête : 20 min de cartes Anki dues (que l'Anat, rien de nouveau), puis « Images d'Anat », « De tête », 4 séries, là où tu rates le plus. "
             "%s : stop.%s" % (h, fin))
-BLANC_1 = ('Anat : examen blanc + correction', "Il te manque un cours d'hier ? C'est lui d'abord, et l'examen blanc passe à 11:50. Page QCM, Anatomía : examen blanc de 60 questions sur tous les cours "
+BLANC_1 = ('Anat : examen blanc + correction', "Il te manque encore un cours ? C'est lui d'abord, et l'examen blanc passe à 12:25, à la place des points faibles. Page QCM, Anatomía : examen blanc de 60 questions sur tous les cours "
            "(1.1 → 13.2), −1/3, sans notes, téléphone ailleurs : environ 30 min. Ta note sur ta feuille. Puis la correction, tout de suite : pour chaque erreur, pourquoi, et tu relis le passage "
-           "sur ta fiche. 11:25 : stop.")
+           "sur ta fiche. 12:15 : stop.")
 FAIBLES_1 = ('Anat : revoir tes points faibles', "Les deux cours qui t'ont coûté le plus de points ce matin. Pour chacun : ses tableaux (« Anat en tableaux » jusqu'au 7, ta fiche à partir du 8), puis, page QCM, "
-             "touche le cours dans « Tes cours » et « Série de 10 » à la chaîne. " + METHODE_REVOIR + " 12:55 : tu te prépares pour la mosquée.")
+             "touche le cours dans « Tes cours » et « Série de 10 » à la chaîne. " + METHODE_REVOIR + " 13:10 : tu te prépares pour la mosquée.")
 compose('2027-01-01', [
     ('09:30', 'Lever, lumière, demi-shake', LEVER_5), ('09:45', 'Douche + préparation', douche('2027-01-01')), ('10:00', 'Prière + Coran (1 page)', RATTRAPEE),
-    ('10:10', 75, BLANC_1), ('11:35', 'Pause + demi-shake', "15 min loin des écrans. " + MIXER_1 % '16:35'), ('11:50', 65, FAIBLES_1),
+    ('10:10', 45, comprendre('13.1', '10:50', '10:55', "les 3 voies : ce qu'elles conduisent, et où elles croisent", "Il te manque un cours d'hier ? C'est lui d'abord, puis celui-ci : après lui, l'Anat est vue "
+                             "en entier. 45 min, pas plus : mets un minuteur. ", "%s : l'examen blanc, même si c'est flou. Les QCM t'apprendront le reste.")),
+    ('11:00', 75, BLANC_1), ('12:15', 'Pause + demi-shake', "10 min loin des écrans. " + MIXER_1 % '16:35'), ('12:25', 45, FAIBLES_1),
     ('13:15', 'Trajet mosquée'), ('13:30', "Jumu'ah (khutba + prière ~14h)"), ('14:30', 'Déjeuner', DEJ_VENDREDI.replace('20 min : le bloc reprend à 14:50.', '30 min : le bloc reprend à 15:00.')),
     vu('Epi', '1', '15:00', "L'Epi commence : ses 21 cours d'ici à dimanche 14:35, un par bloc. ", apres=STOP_E), vu('Epi', '2', '15:45', apres=STOP_E),
     ('16:35', 'Prière + demi-shake', mixer_2('21:10')), vu('Epi', '3', '16:55', apres=STOP_E),
