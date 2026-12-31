@@ -1,5 +1,21 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Jeudi 31 décembre, 13:40 — sept cours d'Anat aujourd'hui, puis l'Epi d'un trait, puis la Bio
+> **Sa décision (12:45)** : il a fait le 7 et le 9.2 ; il veut finir aujourd'hui les sept cours d'Anat qui restent, revoir l'Anat vendredi matin, puis faire toute l'Epi en
+>   2 ou 3 jours, et toute la Bio en 2 ou 3 jours, avant l'examen d'Anat.
+> **Où on en est** : 16 cours d'Anat vus sur 23 (1.1 → 9.2, le 7 compris, fait avec son appli d'anatomie : « rien dans la page QCM » ne veut pas dire « pas fait »).
+> **Jeudi 31** : le 10.1 à 14:45, le 10.2 à 16:30, le 11 à 17:20, le 12.1 à 19:00, le 12.2 à 20:55, le 13.2 à 22:00, le 13.1 à 23:10 (ou vendredi 10:10). Coucher à 01:00.
+> **Vendredi 1er, matin** : examen blanc de 60 questions sur 1.1 → 13.2 et sa correction à 10:10, les points faibles à 11:50.
+> **Epi 1 à 21** : de vendredi 15:00 à lundi 4 à 09:10 (6 cours vendredi, 7 samedi, 7 dimanche, 1 lundi). Le 7 passe avant le 6 : il n'en dépend pas, et il est court le soir.
+> **Bio** : 1 à 11 de lundi 09:15 à mercredi 6 à 10:00 ; le 12 jeudi 7 au soir, 13 et 14 vendredi 8 au matin, finis à 09:50. Pour les 14 avant le 7, il manque environ
+>   235 minutes : ce serait tout l'après-midi d'Anat du mercredi 6. C'est à lui de choisir.
+> **Anat, du 2 au 6** : cartes et images 40 à 45 min par jour ; l'examen blanc complet mardi 5 à 13:50 ; le mercredi 6, que de l'Anat dès 11:45.
+> **Règle du retard** : on garde l'ordre, l'Epi d'abord, puis la Bio. Les blocs d'Anat ne sautent jamais. Ce qui n'est pas vu mercredi à 10:00 passe après l'examen.
+> **Du 8 au 12** : les QCM, les questions ouvertes, les calculs et la génétique prennent la place des cours d'Epi et de Bio, déjà vus.
+> **Le vrai risque** : ce plan demande 5 à 7 cours par jour ; il en fait 1 à 3 ces derniers jours. Le point se fait chaque soir, et le plan suit sa vraie vitesse.
+> **Plus de cartes pour l'Epi et la Bio** : les QCM suffisent. Anki ne garde que l'Anat jusqu'au 7.
+> **Agenda et programme** : 142 changements, puis 367 événements relus un par un avec le plan, champ par champ. La page du programme est au même plan.
+
 > ### Jeudi 31 décembre, 00:20 — le plan repart du 10.1, jeudi à 10:45 ; l'Epi commence vendredi soir
 > **Où on en est** : 15 cours d'Anat vus sur 23 (1.1 → 6.3, le 8, le 9.1 et le 9.2). Le 9.2 : ses 57 questions faites, 49 justes, 8,3/10, finies mercredi à 18:38.
 >   Dans la page QCM, aucune trace du 10.1 ni de la suite (lu à 00:13) : ils sont comptés comme pas faits.
