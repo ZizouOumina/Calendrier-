@@ -1,5 +1,11 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 1er janvier, 18:45 — page QCM : un examen blanc de 120 questions
+> **Ce qui change** : « Longueur de l'examen blanc » propose 120 questions dans les cinq matières (3 h au chrono en Anat, au même rythme que l'examen). Il l'a demandé pour tous ses cours d'Anat déjà vus.
+>   Un examen blanc en cours reste dans le navigateur (clé `qcm-run`) : page fermée ou rechargée, il reprend à la même question tant que son temps court.
+> **Les codes** : ceux à 4 chiffres ne bougent pas (constante `NL`, les trois premières longueurs, comme sur le site des potes) ; un examen de 120 se partage par le code long.
+> **Vérifié** : 46 contrôles dans le navigateur, dont 14 codes qui donnent le même examen avant et après ; page en ligne modifiée par les mêmes remplacements (version `1798825250-0b8a`).
+
 > ### Vendredi 1er janvier, 15:30 — vendredi en repos ; les 4 derniers cours d'Anat samedi, puis l'Epi, puis la Bio
 > **Où on en est** : 19 cours d'Anat vus sur 23 (1.1 à 10.2, et le 12.1). Restent 12.2, 13.2, 11 et 13.1, 5 h 50 à sa vraie vitesse. L'Epi et la Bio ne sont pas commencées.
 >   Vendredi est une journée de repos : il n'y reste que le 12.2 à 18:05, s'il en a envie.
