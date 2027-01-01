@@ -1,5 +1,19 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 1er janvier, 15:30 — vendredi en repos ; les 4 derniers cours d'Anat samedi, puis l'Epi, puis la Bio
+> **Où on en est** : 19 cours d'Anat vus sur 23 (1.1 à 10.2, et le 12.1). Restent 12.2, 13.2, 11 et 13.1, 5 h 50 à sa vraie vitesse. L'Epi et la Bio ne sont pas commencées.
+>   Vendredi est une journée de repos : il n'y reste que le 12.2 à 18:05, s'il en a envie.
+> **Samedi 2** : lever à 09:00, pas de sport. 12.2 à 09:30, 13.2 à 11:10, 11 à 14:30, 13.1 à 16:25 et 18:15 : toute l'Anat vue à 19:00. De vraies pauses entre les cours, et la
+>   soirée libre s'il ne manque rien.
+> **L'Epi, 21 cours (20 h 30)** : sept dimanche 3, sept lundi 4, six mardi 5, le 17 jeudi 7 à 18:05. Mercredi 6, que de l'Anat, l'examen le lendemain.
+> **La Bio, 14 cours (17 h 40)** : le 10 jeudi 7 à 20:00, sept vendredi 8, le 9 et le 6 samedi 9, les quatre derniers lundi 11 après l'examen d'Epi. Le mardi 12 sert à s'entraîner.
+> **L'entraînement gardé** : Anat, l'examen blanc complet de mardi 5 et tout le mercredi 6 ; Epi, samedi 9 jusqu'à 15:50 et dimanche 10 en entier ; Bio, deux examens blancs,
+>   la génétique et les questions ouvertes mardi 12. Ce qui sort : les trois blocs d'Epi de vendredi 8 et ceux de Bio de lundi 11, pris par les cours.
+> **Si samedi saute aussi** : l'Anat passe à dimanche, l'Epi finit vendredi 8, la Bio mardi 12 au matin. Ça rentre, avec moins d'entraînement à la fin.
+> **Le sport** : l'EMOM et la salle reprennent dimanche 3, avec 20 min de marche ou du repos à la place s'il n'est pas en forme.
+> **À vérifier** : 20 mots par minute en Epi et en Bio reste une hypothèse. Les heures de fin des séries d'Epi 1 à 7, dimanche soir, diront si les blocs tiennent.
+> **Agenda et programme** : 11 changements vendredi, puis 76 du samedi 2 au mercredi 13. 338 blocs relus un par un avec le plan, sans écart. La page du programme est au même plan.
+
 > ### Vendredi 1er janvier, 00:05 — 19 cours d'Anat vus sur 23 ; le plan passe à sa vraie vitesse
 > **Où on en est** : le 10.2 fini à 19:14 (53 QCM), la fiche du 12.1 à 20:40. Restent 12.2, 13.2, 11 et 13.1. Le 12.2 était prévu jeudi à 22:05 : rien sur la page QCM,
 >   à lui demander.

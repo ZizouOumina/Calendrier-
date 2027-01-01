@@ -116,15 +116,15 @@ h3{font-size:20px;margin:34px 0 8px}
 <li>Comprendre d'abord : une seule lecture, une partie à la fois, puis tu caches et tu redis l'idée avec tes mots. Par cœur, une seule chose par cours : elle est écrite dans son bloc. Le reste s'apprend en corrigeant tes QCM.</li>
 <li>Un cours, un bloc : c'est l'heure écrite qui décide. À cette heure-là, tu fermes la fiche, finie ou pas, et tu fais tes 10 QCM.</li>
 <li>Fiches d'Epi et de Bio : au premier passage, tu sautes les lignes grises « detalle ». Les QCM ramènent les plus utiles.</li>
-<li>L'ordre : l'Anat finie vendredi 1er à 18:50, l'Epi 1 à 21 de vendredi 18:55 à lundi 11:05, la Bio 1 à 7 de lundi 12:15 à mardi 18:20. Mercredi 6, que de l'Anat. La Bio 8 à 14 après l'examen d'Anat, de jeudi 7 à 18:05 à vendredi 8 à 16:15. Tu vas plus vite ? Tu prends le cours d'après.</li>
-<li>En retard ? Tu gardes l'ordre : le cours qui manque va dans le bloc « ce qui manque, sinon QCM » du jour, sinon il ouvre le lendemain. L'Epi d'abord, puis la Bio. Les blocs d'Anat ne sautent jamais. Mercredi 6 à 10:00, ce qui reste passe après l'examen d'Anat.</li>
+<li>L'ordre : samedi 2, les 4 derniers cours d'Anat. L'Epi 1 à 21 de dimanche 3 à jeudi 7 au soir. Mercredi 6, que de l'Anat. La Bio 1 à 14 de jeudi 7 au soir à lundi 11 au soir. Tu vas plus vite ? Tu prends le cours d'après.</li>
+<li>En retard ? Tu gardes l'ordre : le cours qui manque ouvre le lendemain. L'Epi d'abord, puis la Bio. Les blocs d'Anat ne sautent jamais. Mercredi 6, ce qui reste d'Epi passe après l'examen d'Anat.</li>
 <li>Revoir un cours d'Anat : ses tableaux de tête, puis ses QCM. Tu ne relis pas le cours.</li>
 <li>La Doc et l'Antro commencent le 13 janvier au soir, après l'examen de Bio : avant, seulement l'Anat, l'Epi et la Bio.</li>
 <li>En avance : tu continues la liste de la matière.</li>
 <li>Les cartes : que l'Anat jusqu'au 7 janvier, celles qui sont dues, rien de nouveau. En Epi et en Bio, les QCM les remplacent.</li>
-<li>Lever à 09:30 vendredi 1er, puis 30 min plus tôt chaque jour : 09:00 samedi, 08:30 dimanche, jusqu'à 06:30 jeudi 7 (examen d'Anat) et 05:30 dès le samedi 9. Levé plus tard ? Tu commences quand même par le premier bloc, et tu suis l'ordre. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
-<li>L'EMOM commence samedi 2, en fin de matinée jusqu'au mercredi 6, puis à 07:30 dès le samedi 9, sauf le vendredi et les matins d'examen. La salle à 18:00 dès le samedi 2 janvier, sauf le vendredi, la veille d'un examen et quand elle est fermée. Séance ratée : elle ne se rattrape pas.</li>
-<li>Un shake jeudi 31, puis deux par jour, chacun en deux moitiés, jamais avec un repas.</li>
+<li>Lever à 09:00 samedi 2, puis 30 min plus tôt chaque jour : 08:30 dimanche, 08:00 lundi, jusqu'à 06:30 jeudi 7 (examen d'Anat) et 05:30 dès le samedi 9. Levé plus tard ? Tu commences quand même par le premier bloc, et tu suis l'ordre. Écrans éteints une demi-heure avant le lit. Sieste : 20 min au plus, avant 15:00.</li>
+<li>L'EMOM commence dimanche 3, en fin de matinée jusqu'au mercredi 6, puis à 07:30 dès le samedi 9, sauf le vendredi et les matins d'examen. La salle à 18:00 dès le dimanche 3 janvier, sauf le vendredi, la veille d'un examen et quand elle est fermée. Séance ratée : elle ne se rattrape pas.</li>
+<li>Deux shakes par jour, chacun en deux moitiés, jamais avec un repas.</li>
 <li>QCM à −1/3 : si tu peux éliminer une réponse, réponds ; sinon laisse vide.</li>
 </ul>
 </div>
