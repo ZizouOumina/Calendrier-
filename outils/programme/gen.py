@@ -1047,7 +1047,7 @@ def vu(m, t, debut, *x, **k):
     return cours(m, t, debut, TEMPS[m][t], *x, **k)
 def anki_anat(h): return "Que l'Anat : tes cartes dues, celles que tu peux jusqu'à %s. Rien de nouveau. Plus de cartes dues ? Page QCM, « Mes erreurs » d'Anat." % h
 def cartes_images(h, fin=''):
-    return ('Anat : cartes + images', "Pour garder l'Anat en tête : 20 min de cartes Anki dues (que l'Anat, rien de nouveau), puis « Images d'Anat », « De tête », 4 séries, là où tu rates le plus. "
+    return ('Anat : cartes + le 7 (muscles)', "Pour garder l'Anat en tête : 10 min de cartes Anki dues (que l'Anat, rien de nouveau). Puis le 7 : page QCM, touche 7 et fais deux « Série de 10 ». Puis « Images d'Anat », « Muscles tête et cou », « De tête », 3 séries. "
             "%s : stop.%s" % (h, fin))
 def anat_13_1(partie, h, fin=None):
     """Le 13.1, coupé en deux par la prière du coucher du soleil."""
@@ -1103,7 +1103,7 @@ for lab, x in ((emom('')[0], "Le premier. Pas en forme ? 20 min de marche à la 
     b = [y for y in P['2027-01-03'] if y[1] == lab]; assert len(b) == 1, lab
     b[0][2] = x + b[0][2]
 # Les images avant l'examen : le squelette lundi (40 planches), le système nerveux et les muscles mercredi (52), et six séries de photos. Une série : 4 planches de 5 noms, ou 10 photos.
-IMAGES_4 = ('Anat : cartes + images', "15 min de cartes Anki dues (que l'Anat, rien de nouveau). Puis « Images d'Anat », toutes les láminas du squelette, 40 planches : touche Crâne, Colonne et thorax, Os des "
+IMAGES_4 = ('Anat : cartes + images', "10 min de cartes Anki dues (que l'Anat, rien de nouveau). Puis le 7 : page QCM, touche 7 et une « Série de 10 ». Puis « Images d'Anat », toutes les láminas du squelette, 40 planches : touche Crâne, Colonne et thorax, Os des "
             "membres, puis « De tête », 10 séries. Puis « Mes ratées ». 17:50 : stop, ton sac.")
 IMAGES_6 = ('Anat : images', "« Images d'Anat ». Les láminas du système nerveux et des muscles, 52 planches : touche Encéphale, Moelle et nerfs, Muscles tête et cou, Muscles du tronc, Muscles des "
             "membres, puis « De tête », 13 séries. Puis les photos : touche 2.1, 3.1, 3.2, 4, 6.3, 8 et 9.2, 11, et 6 séries. Puis « Comme à l'examen » avec tous les cours (2,5 points), et "

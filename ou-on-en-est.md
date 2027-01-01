@@ -1,5 +1,11 @@
 # Où on en est — samedi 19 septembre 2026, au soir
 
+> ### Vendredi 1er janvier, 20:00 — l'Anat déjà vue : le 3.1 et le 2.1 ce soir, le 7 dimanche et lundi
+> **Pourquoi** : ce sont les trois cours à consolider en premier ; le 7, fait avec son appli, n'avait jamais été travaillé en QCM.
+> **Agenda** : ce soir à 20:35, les tableaux et 10 QCM du 3.1, puis du 2.1, s'il en a envie ; dimanche 3 à 16:55, 20 QCM du 7 et les muscles de la tête et du cou ;
+>   lundi 4 à 16:50, 10 QCM du 7 avant le squelette.
+> **Fichiers** : `gen.py` a les deux textes de dimanche et de lundi ; la page du programme les prendra au prochain changement de plan.
+
 > ### Vendredi 1er janvier, 18:45 — page QCM : un examen blanc de 120 questions
 > **Ce qui change** : « Longueur de l'examen blanc » propose 120 questions dans les cinq matières (3 h au chrono en Anat, au même rythme que l'examen). Il l'a demandé pour tous ses cours d'Anat déjà vus.
 >   Un examen blanc en cours reste dans le navigateur (clé `qcm-run`) : page fermée ou rechargée, il reprend à la même question tant que son temps court.
